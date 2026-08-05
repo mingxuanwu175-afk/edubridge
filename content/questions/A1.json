@@ -1,57 +1,57 @@
 {
   "criterion_id": "A1",
-  "version": "1.0.0",
-  "selection": "deterministic by (checkpoint_id, times_targeted); no dynamic generation in V1",
+  "version": "1.1.0",
+  "selection": "deterministic by (checkpoint_id, answer attempts); no dynamic generation in V1",
   "sets": {
     "persona": [
-      { "id": "A1.persona.q01", "en": "Who is going to use what you make?", "zh": "谁会使用你要做的东西？" },
-      { "id": "A1.persona.q02", "en": "How would you describe this person to someone who has never met them?", "zh": "如果对方从未见过这个人，你会怎么向他描述？" },
-      { "id": "A1.persona.q03", "en": "What is this person's age, role, or daily routine?", "zh": "这个人的年龄、身份或者日常安排是什么样的？" },
-      { "id": "A1.persona.q04", "en": "Where does this person spend the hours in which they would use it?", "zh": "在会用到你的方案的那段时间里，这个人通常待在哪里？" },
-      { "id": "A1.persona.q05", "en": "What does this person already own, or already do, to get through this situation?", "zh": "面对这种情况，这个人现在已经拥有什么，或者已经在做什么？" },
-      { "id": "A1.persona.q06", "en": "What matters most to this person when they choose something in this category?", "zh": "在挑选这一类东西时，这个人最看重什么？" },
-      { "id": "A1.persona.q07", "en": "What makes this person different from someone else who might use the same thing?", "zh": "是什么让这个人不同于其他也许会用到同一样东西的人？" },
-      { "id": "A1.persona.q08", "en": "Which single person did you have in mind while writing this, and how do you know them?", "zh": "你写的时候脑海中具体是哪一个人，你是怎么认识他的？" }
+      { "id": "A1.persona.q01", "en": "Who's this for — who actually ends up using it?", "zh": "这东西做出来，到底是谁在用？" },
+      { "id": "A1.persona.q02", "en": "If I've never met this person, how would you describe them to me?", "zh": "如果我完全没见过这个人，你会怎么跟我介绍他？" },
+      { "id": "A1.persona.q03", "en": "How old are they, what do they do all day — what's their life like?", "zh": "这个人多大、平时做什么、一天是怎么过的？" },
+      { "id": "A1.persona.q04", "en": "Picture the hours they'd actually be using it — where are they spending that time?", "zh": "在会用到它的那些时间里，这个人一般待在哪儿？" },
+      { "id": "A1.persona.q05", "en": "How do they get by right now — what do they already use or do?", "zh": "现在没有你这个东西，他是怎么对付过去的——已经在用什么、做什么？" },
+      { "id": "A1.persona.q06", "en": "When they're choosing one of these, what matters most to them?", "zh": "挑这类东西的时候，这个人最在乎什么？" },
+      { "id": "A1.persona.q07", "en": "Plenty of people might use the same thing — what makes your person different from them?", "zh": "很多人都可能用同一样东西——你的这个人跟他们不一样在哪？" },
+      { "id": "A1.persona.q08", "en": "Be honest — when you wrote this, whose face was in your head, and how do you know them?", "zh": "说实话，写的时候你脑子里浮现的是谁？你是怎么认识他的？" }
     ],
     "problem": [
-      { "id": "A1.problem.q01", "en": "What is not working right now for this person?", "zh": "对这个人来说，现在什么地方不顺利？" },
-      { "id": "A1.problem.q02", "en": "What happens today, before anything new gets made?", "zh": "在任何新东西被做出来之前，今天发生的是什么？" },
-      { "id": "A1.problem.q03", "en": "Which part of the current situation does this person find hardest?", "zh": "在目前的情况里，这个人觉得最难的是哪一部分？" },
-      { "id": "A1.problem.q04", "en": "What does this person have to do to work around the difficulty?", "zh": "为了绕开这个困难，这个人不得不做些什么？" },
-      { "id": "A1.problem.q05", "en": "When did you first notice this difficulty, and what were you looking at?", "zh": "你最早是在什么时候注意到这个困难的，当时你正看着什么？" },
-      { "id": "A1.problem.q06", "en": "How would you finish this sentence — \"The problem is that ...\"?", "zh": "如果要把「问题在于……」这句话补完，你会怎么写？" },
-      { "id": "A1.problem.q07", "en": "What exactly fails, and at what moment does it fail?", "zh": "究竟是什么失效了，它在哪一刻失效？" },
-      { "id": "A1.problem.q08", "en": "How is this difficulty different from a general complaint about the same topic?", "zh": "这个困难，和一句关于同类话题的泛泛抱怨，区别在哪里？" }
+      { "id": "A1.problem.q01", "en": "So for this person, what's not working right now?", "zh": "对这个人来说，现在到底哪里不对劲？" },
+      { "id": "A1.problem.q02", "en": "Forget what you're planning to make for a second — what happens today, as things are?", "zh": "先不管你要做什么——今天、现在，事情是什么样的？" },
+      { "id": "A1.problem.q03", "en": "Out of all of it, which part is hardest for them?", "zh": "这一整件事里，最让他头疼的是哪一部分？" },
+      { "id": "A1.problem.q04", "en": "When it gets in their way, what do they end up doing to get around it?", "zh": "被卡住的时候，他都是怎么绕过去的？" },
+      { "id": "A1.problem.q05", "en": "Think back — when did you first notice this, and what were you looking at right then?", "zh": "回想一下——你第一次注意到这个问题是什么时候？当时你正看着什么？" },
+      { "id": "A1.problem.q06", "en": "Finish this out loud: \"The problem is that…\" — how does it end?", "zh": "把这句话说完：「问题就在于……」——后半句是什么？" },
+      { "id": "A1.problem.q07", "en": "Pin it down for me — what exactly goes wrong, and at what moment?", "zh": "帮我钉死它——到底是什么出了问题？是在哪一刻出的？" },
+      { "id": "A1.problem.q08", "en": "If someone said \"that's just a generic complaint\", how would you show them it's sharper than that?", "zh": "如果有人说「这不就是句普通抱怨吗」，你怎么让他看出这比抱怨具体？" }
     ],
     "context": [
-      { "id": "A1.context.q01", "en": "Where does this happen?", "zh": "这件事发生在哪里？" },
-      { "id": "A1.context.q02", "en": "What is this person doing at the moment the difficulty appears?", "zh": "困难出现的那一刻，这个人正在做什么？" },
-      { "id": "A1.context.q03", "en": "At what time of day does this come up, and how often?", "zh": "这种情况在一天中的什么时候出现，多久出现一次？" },
-      { "id": "A1.context.q04", "en": "What else is going on around this person at that moment?", "zh": "那个时刻，这个人周围还在发生什么？" },
-      { "id": "A1.context.q05", "en": "What is in the space with them, and how much room do they have?", "zh": "那个空间里还有什么，这个人有多大的活动余地？" },
-      { "id": "A1.context.q06", "en": "How long does the situation last each time it happens?", "zh": "每一次这种情况会持续多久？" },
-      { "id": "A1.context.q07", "en": "Who else is present when this happens?", "zh": "这件事发生时，还有谁在场？" },
-      { "id": "A1.context.q08", "en": "What has to be true about the surroundings for this difficulty to appear at all?", "zh": "周围环境要满足什么条件，这个困难才会出现？" }
+      { "id": "A1.context.q01", "en": "Where does this actually happen?", "zh": "这件事实际上发生在哪儿？" },
+      { "id": "A1.context.q02", "en": "The moment it goes wrong — what are they in the middle of doing?", "zh": "出问题的那一刻，他手上正在干什么？" },
+      { "id": "A1.context.q03", "en": "When does this usually hit — what time of day, and how often?", "zh": "这事一般什么时候冒出来？一天里的哪个时段，多久一次？" },
+      { "id": "A1.context.q04", "en": "Right then, what else is going on around them?", "zh": "就在那个时候，他周围还发生着什么？" },
+      { "id": "A1.context.q05", "en": "If I were standing next to them when this happens, what would I see?", "zh": "如果这事发生时我就站在他旁边，我会看到什么？" },
+      { "id": "A1.context.q06", "en": "Each time it happens, how long does it drag on?", "zh": "每次发生，这情况要拖多久？" },
+      { "id": "A1.context.q07", "en": "Who else is around when this happens?", "zh": "这事发生的时候，旁边还有谁在？" },
+      { "id": "A1.context.q08", "en": "What has to line up around them for this to even happen?", "zh": "周围得凑齐什么条件，这个问题才会冒出来？" }
     ],
     "justification": [
-      { "id": "A1.justification.q01", "en": "Why is this worth solving?", "zh": "这件事为什么值得解决？" },
-      { "id": "A1.justification.q02", "en": "What happens to this person if nothing changes?", "zh": "如果什么都不改变，这个人会怎么样？" },
-      { "id": "A1.justification.q03", "en": "What does this difficulty cost the person — in time, effort, comfort, or something else?", "zh": "这个困难让这个人付出了什么——时间、精力、舒适，或者别的什么？" },
-      { "id": "A1.justification.q04", "en": "How does this affect the person beyond the moment it happens?", "zh": "除了发生的那一刻，这件事还怎样影响这个人？" },
-      { "id": "A1.justification.q05", "en": "Who else is affected when this person struggles with it?", "zh": "当这个人被这件事困住时，还有谁受到影响？" },
-      { "id": "A1.justification.q06", "en": "What would be different in this person's day if the difficulty disappeared?", "zh": "如果这个困难消失了，这个人的一天会有什么不同？" },
-      { "id": "A1.justification.q07", "en": "What makes this more urgent than the other difficulties this person has?", "zh": "与这个人面对的其他困难相比，是什么让这一件更紧迫？" },
-      { "id": "A1.justification.q08", "en": "How would you convince someone who thinks this difficulty is too small to bother with?", "zh": "如果有人觉得这个困难小到不值一提，你会怎么说服他？" }
+      { "id": "A1.justification.q01", "en": "Straight up — why is this worth solving at all?", "zh": "说白了，这事凭什么值得去解决？" },
+      { "id": "A1.justification.q02", "en": "If nothing changes, what happens to them?", "zh": "如果一切照旧，这个人会怎么样？" },
+      { "id": "A1.justification.q03", "en": "What is this costing them — time, energy, comfort, something else?", "zh": "这件事让他搭进去了什么——时间、精力、舒服，还是别的？" },
+      { "id": "A1.justification.q04", "en": "Say this keeps happening every day — what does that start to do to them?", "zh": "假如这事天天都来一遍——时间一长，会对他造成什么？" },
+      { "id": "A1.justification.q05", "en": "When they're stuck with this, who else feels it?", "zh": "他被这事困住的时候，还有谁跟着受影响？" },
+      { "id": "A1.justification.q06", "en": "Imagine it's just gone tomorrow — what changes in their day?", "zh": "想象这问题明天突然消失了——他的一天会有什么不一样？" },
+      { "id": "A1.justification.q07", "en": "They've got other problems too — why does this one jump the queue?", "zh": "他手上麻烦事不止这一件——凭什么这件排最前面？" },
+      { "id": "A1.justification.q08", "en": "Someone says \"that's too small to bother with\" — what do you say back?", "zh": "有人说「这点小事犯不着」——你怎么回他？" }
     ],
     "evidence": [
-      { "id": "A1.evidence.q01", "en": "How do you know this difficulty is real?", "zh": "你怎么知道这个困难是真实存在的？" },
-      { "id": "A1.evidence.q02", "en": "Who told you about this, and what did they say?", "zh": "谁跟你讲过这件事，他说了什么？" },
-      { "id": "A1.evidence.q03", "en": "What did you see with your own eyes, and when?", "zh": "你亲眼看到了什么，是在什么时候？" },
-      { "id": "A1.evidence.q04", "en": "How many people have you watched or spoken to about this?", "zh": "关于这件事，你观察过或者交谈过多少人？" },
-      { "id": "A1.evidence.q05", "en": "What did you find when you looked outside your own experience?", "zh": "在你自己的经历之外，你查到了什么？" },
-      { "id": "A1.evidence.q06", "en": "What would you photograph to show someone this situation?", "zh": "要让别人看懂这个情境，你会拍下什么？" },
-      { "id": "A1.evidence.q07", "en": "What numbers or measurements describe how often, or how badly, this happens?", "zh": "哪些数字或者测量结果能说明这件事发生得有多频繁、有多严重？" },
-      { "id": "A1.evidence.q08", "en": "What would someone who doubts you need to see before they believed it?", "zh": "一个怀疑你的人，需要看到什么才会相信？" }
+      { "id": "A1.evidence.q01", "en": "How do you know this is real, and not just a feeling?", "zh": "你怎么知道这是真事，而不只是一种感觉？" },
+      { "id": "A1.evidence.q02", "en": "Who's told you about this — and what exactly did they say?", "zh": "谁跟你说起过这事？他原话是怎么说的？" },
+      { "id": "A1.evidence.q03", "en": "What have you seen with your own eyes, and when was that?", "zh": "你亲眼见过什么？是在什么时候？" },
+      { "id": "A1.evidence.q04", "en": "How many people have you actually watched or talked to about this?", "zh": "为这事你真正观察过、聊过的有几个人？" },
+      { "id": "A1.evidence.q05", "en": "When you looked beyond your own experience, what did you find?", "zh": "跳出你自己的经历去查过之后，你找到了什么？" },
+      { "id": "A1.evidence.q06", "en": "If you had to photograph this to show someone, what would you aim the camera at?", "zh": "如果要拍张照让别人看懂这个情况，你会把镜头对准什么？" },
+      { "id": "A1.evidence.q07", "en": "What numbers could you put on it — how often, how bad?", "zh": "这事能用什么数字说清楚——多常发生、有多严重？" },
+      { "id": "A1.evidence.q08", "en": "Picture the biggest doubter you know — what would they need to see before they believed you?", "zh": "想一个最不信你的人——他得看到什么才肯信？" }
     ]
   }
 }
