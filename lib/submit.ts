@@ -24,7 +24,11 @@ export interface SubmitRow {
 export interface AnswerGroup {
   pointId: string;
   name: string;
-  /** the student's words, verbatim, in the order they were typed */
+  /**
+   * The server-verified excerpts that carried this checkpoint — the green
+   * spans, verbatim. Attempts that did not confirm the checkpoint have no
+   * matching part and are not collected (product-owner refinement, P12).
+   */
   texts: string[];
 }
 
@@ -58,7 +62,10 @@ export function buildSubmitReport(
   ui: UiCopy,
   statuses: Record<string, PointStatus>,
   priorityPointId: string | null,
-  sessionAnswers: Record<string, { questionId: string; text: string; at: string }[]> = {}
+  sessionAnswers: Record<
+    string,
+    { questionId: string; text: string; span?: string | null; at: string }[]
+  > = {}
 ): SubmitReport {
   const toRow = (row: ChecklistRowVM): SubmitRow => {
     const status = statuses[row.pointId] ?? row.status;
@@ -97,13 +104,16 @@ export function buildSubmitReport(
       )[0];
 
   const groups: AnswerGroup[] = view.rows
-    .map((row) => ({
-      pointId: row.pointId,
-      name: row.name,
-      texts: (sessionAnswers[row.pointId] ?? [])
-        .map((a) => a.text)
-        .filter((t) => t.trim().length > 0),
-    }))
+    .map((row) => {
+      const spans = (sessionAnswers[row.pointId] ?? [])
+        .map((a) => a.span ?? null)
+        .filter((s): s is string => s !== null && s.trim().length > 0);
+      return {
+        pointId: row.pointId,
+        name: row.name,
+        texts: [...new Set(spans)],
+      };
+    })
     .filter((g) => g.texts.length > 0);
 
   const answers =

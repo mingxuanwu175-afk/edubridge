@@ -40,8 +40,15 @@ export interface QuickCheckState {
   statuses: Record<string, PointStatus>;
   confirmedByAnswer: string[];
   skipped: string[];
-  /** every answer attempt this session, verbatim, grouped by checkpoint */
-  answers: Record<string, { questionId: string; text: string; at: string }[]>;
+  /**
+   * Every answer attempt this session, grouped by checkpoint. `text` is the
+   * full verbatim answer; `span` is the server-verified excerpt that carried
+   * the checkpoint (null for attempts that did not confirm it).
+   */
+  answers: Record<
+    string,
+    { questionId: string; text: string; span: string | null; at: string }[]
+  >;
   questionHistory: QuestionHistory;
   active: {
     priority: ScanViewModel["priority"];
@@ -163,9 +170,20 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
 
       const mergedRows = view.rows.map((row) => {
         const status = nextStatuses[row.pointId];
-        return status === row.status
-          ? row
-          : { ...row, status, statusLabel: view.statusLabels[status] ?? row.statusLabel };
+        // Carryover keeps its quote: a re-scan cannot re-derive the span an
+        // answer earned, but the row should not lose its green evidence.
+        const prevRow = state.view?.rows.find((p) => p.pointId === row.pointId);
+        const keepQuote =
+          status === "satisfied" && !row.evidenceQuote && prevRow?.evidenceQuote
+            ? prevRow.evidenceQuote
+            : row.evidenceQuote;
+        if (status === row.status && keepQuote === row.evidenceQuote) return row;
+        return {
+          ...row,
+          status,
+          statusLabel: view.statusLabels[status] ?? row.statusLabel,
+          evidenceQuote: keepQuote,
+        };
       });
       const satisfiedCount = mergedRows.filter((r) => r.status === "satisfied").length;
       const mergedView = { ...view, rows: mergedRows, satisfiedCount };
@@ -218,7 +236,8 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       };
 
       // Verbatim answer log for the submit read — every attempt, the
-      // student's own words, never rewritten.
+      // student's own words, never rewritten. The verified span records
+      // WHICH sentences carried the checkpoint (the green part).
       const answers = {
         ...state.answers,
         [r.pointId]: [
@@ -226,6 +245,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           {
             questionId: state.active.question?.id ?? "",
             text: action.answerText,
+            span: r.updatedRow?.evidenceQuote ?? null,
             at: new Date().toISOString(),
           },
         ],

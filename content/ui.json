@@ -73,7 +73,7 @@
     "stronger_template": "If you want it stronger before submitting: {name} is the gap that matters most right now.",
     "all_clear": "Every checkpoint is shown in your draft. Nothing this tool checks stands between you and submitting — read it once more with your own eyes, then hand it in.",
     "answers_heading": "Your answers from this session",
-    "answers_note": "These are your own words from this session, exactly as you typed them — weave them into your draft yourself.",
+    "answers_note": "Your own words from this session — just the part that carried each checkpoint, exactly as you typed it. Weave them into your draft yourself.",
     "copy_button": "Copy all as text",
     "copied_note": "Copied."
   },

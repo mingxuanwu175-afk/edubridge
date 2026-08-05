@@ -63,6 +63,46 @@ describe("buildSubmitReport (pure client, zero AI)", () => {
     expect(report.strongerLine).toBeNull();
   });
 
+  it("answer collection keeps only verified spans — the green part (P12 refinement)", () => {
+    const { result, view } = viewFor(partialText);
+    const statuses: Record<string, PointStatus> = {};
+    for (const a of result.assessments) statuses[a.pointId] = a.status;
+
+    const report = buildSubmitReport(view, ui, statuses, result.priorityPointId, {
+      justification: [
+        // failed attempt: whole persona paragraph typed under the wrong point
+        { questionId: "q1", text: "My client is my grandmother, long paragraph...", span: null, at: "t1" },
+        // passing attempt: full text long, span is the sentence that carried it
+        {
+          questionId: "q2",
+          text: "Persona stuff again plus: her eyes get tired sooner every evening.",
+          span: "her eyes get tired sooner every evening",
+          at: "t2",
+        },
+        // duplicate span from a re-attempt must not repeat
+        {
+          questionId: "q3",
+          text: "same again",
+          span: "her eyes get tired sooner every evening",
+          at: "t3",
+        },
+      ],
+      evidence: [
+        { questionId: "q4", text: "no source at all", span: null, at: "t4" },
+      ],
+    });
+
+    expect(report.answers).not.toBeNull();
+    expect(report.answers!.groups).toHaveLength(1);
+    expect(report.answers!.groups[0].pointId).toBe("justification");
+    expect(report.answers!.groups[0].texts).toEqual([
+      "her eyes get tired sooner every evening",
+    ]);
+    // failed-only groups (evidence) are dropped; plain text mirrors the spans
+    expect(report.answers!.plainText).toContain("her eyes get tired");
+    expect(report.answers!.plainText).not.toContain("grandmother");
+  });
+
   it("emits no score language anywhere (red line 2, structural check)", () => {
     const { result, view } = viewFor(partialText);
     const statuses: Record<string, PointStatus> = {};
