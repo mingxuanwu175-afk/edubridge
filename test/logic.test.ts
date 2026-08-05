@@ -1,0 +1,277 @@
+import { describe, expect, it } from "vitest";
+import { getContentPack, getUiCopy } from "@/content/registry";
+import { selectPriority } from "@/lib/priority";
+import { selectQuestion } from "@/lib/questions";
+import { selectRationale } from "@/lib/copy";
+import { runMockScan } from "@/lib/mock";
+import { buildScanViewModel } from "@/lib/viewmodel";
+import {
+  reducer,
+  initialState,
+  type QuickCheckState,
+} from "@/hooks/useQuickCheck";
+import type { AnalyzeResponse, PointStatus, Verdict } from "@/lib/types";
+import { FIXTURES } from "./fixtures/student-samples";
+
+const pack = getContentPack("A1")!;
+const criterion = pack.criterion;
+
+// ---------------------------------------------------------------------------
+// priority — must reproduce all ten fixture priorities from EXPECTED statuses
+// ---------------------------------------------------------------------------
+
+describe("selectPriority vs golden set", () => {
+  for (const f of FIXTURES) {
+    it(`${f.id} → ${f.expectedPriority ?? "null"}`, () => {
+      // Use the canonical single expectation; for set expectations both
+      // members must yield the same priority (that is what makes the widened
+      // expectation harmless).
+      const variants: Record<string, Verdict>[] = [{}];
+      for (const [pointId, exp] of Object.entries(f.expected)) {
+        const options = Array.isArray(exp) ? exp : [exp];
+        const next: Record<string, Verdict>[] = [];
+        for (const v of variants) {
+          for (const o of options) next.push({ ...v, [pointId]: o });
+        }
+        variants.length = 0;
+        variants.push(...next);
+      }
+      for (const statuses of variants) {
+        expect(
+          selectPriority(criterion, statuses as Record<string, PointStatus>),
+          `statuses ${JSON.stringify(statuses)}`
+        ).toBe(f.expectedPriority);
+      }
+    });
+  }
+
+  it("anti-nag steps aside when stuck, if another gap is open", () => {
+    const statuses: Record<string, PointStatus> = {
+      persona: "satisfied",
+      problem: "satisfied",
+      context: "missing",
+      justification: "missing",
+      evidence: "missing",
+    };
+    expect(selectPriority(criterion, statuses)).toBe("justification");
+    expect(selectPriority(criterion, statuses, "justification")).toBe("evidence");
+  });
+
+  it("skipped checkpoints are never auto-targeted", () => {
+    const statuses: Record<string, PointStatus> = {
+      persona: "satisfied",
+      problem: "satisfied",
+      context: "missing",
+      justification: "skipped",
+      evidence: "skipped",
+    };
+    expect(selectPriority(criterion, statuses)).toBe("context");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// questions — deterministic n-th selection, no repeats
+// ---------------------------------------------------------------------------
+
+describe("selectQuestion", () => {
+  const bank = pack.questions;
+
+  it("serves the n-th question on the n-th targeting", () => {
+    expect(selectQuestion(bank, "persona", 0, [])!.id).toBe("A1.persona.q01");
+    expect(selectQuestion(bank, "persona", 1, ["A1.persona.q01"])!.id).toBe(
+      "A1.persona.q02"
+    );
+  });
+
+  it("never repeats an asked question", () => {
+    const q = selectQuestion(bank, "persona", 0, ["A1.persona.q01"]);
+    expect(q!.id).toBe("A1.persona.q02");
+  });
+
+  it("returns null when the set is exhausted", () => {
+    const all = bank.sets.persona.map((q) => q.id);
+    expect(selectQuestion(bank, "persona", 3, all)).toBeNull();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// copy — cold start variants, reason-code overrides, anchor branches
+// ---------------------------------------------------------------------------
+
+describe("selectRationale", () => {
+  const base = {
+    anchorStatus: null as PointStatus | null,
+    reasonCode: null as string | null,
+    coldStart: false,
+    problemReasonCode: null as string | null,
+    textHasNumerals: false,
+  };
+
+  it("cold start persona uses the neutral default without build intent", () => {
+    const text = selectRationale(pack.feedback, "en", {
+      ...base,
+      pointId: "persona",
+      status: "missing",
+      coldStart: true,
+    });
+    expect(text).toContain("Nothing in the text yet names a person");
+  });
+
+  it("cold start persona switches to the build-intent variant on solution_as_problem", () => {
+    const text = selectRationale(pack.feedback, "en", {
+      ...base,
+      pointId: "persona",
+      status: "missing",
+      coldStart: true,
+      problemReasonCode: "solution_as_problem",
+    });
+    expect(text).toContain("names something to be made");
+  });
+
+  it("unsourced_claim branches on numerals (addendum §4)", () => {
+    const quantified = selectRationale(pack.feedback, "en", {
+      ...base,
+      pointId: "evidence",
+      status: "uncertain",
+      anchorStatus: "satisfied",
+      reasonCode: "unsourced_claim",
+      textHasNumerals: true,
+    });
+    expect(quantified).toContain("quantified claim");
+    const plain = selectRationale(pack.feedback, "en", {
+      ...base,
+      pointId: "evidence",
+      status: "uncertain",
+      anchorStatus: "satisfied",
+      reasonCode: "unsourced_claim",
+    });
+    expect(plain).toContain("affects many people");
+  });
+
+  it("anchor branch picks the right string", () => {
+    const sat = selectRationale(pack.feedback, "en", {
+      ...base,
+      pointId: "justification",
+      status: "missing",
+      anchorStatus: "satisfied",
+    });
+    expect(sat).toContain("You described what the problem is");
+    const unsat = selectRationale(pack.feedback, "en", {
+      ...base,
+      pointId: "justification",
+      status: "missing",
+      anchorStatus: "missing",
+    });
+    expect(unsat).toContain("no defined problem was detected");
+  });
+
+  it("satisfied and skipped rows carry no rationale", () => {
+    for (const status of ["satisfied", "skipped"] as const) {
+      expect(
+        selectRationale(pack.feedback, "en", {
+          ...base,
+          pointId: "persona",
+          status,
+        })
+      ).toBe("");
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// reducer — the two iron laws
+// ---------------------------------------------------------------------------
+
+function scanResponse(text: string): AnalyzeResponse {
+  const result = runMockScan(pack, text);
+  return { result, view: buildScanViewModel(pack, getUiCopy(), result, "en") };
+}
+
+describe("useQuickCheck reducer", () => {
+  const longDraft =
+    "Many students are experiencing struggles to find a suitable desk lamp to do tasks on their desks like studying, drawing and using screens because most lamps are designed differently.";
+
+  it("drops stale scan responses (iron law 1)", () => {
+    let s: QuickCheckState = { ...initialState, draft: longDraft };
+    s = reducer(s, { type: "SCAN_START", seq: 2 });
+    const stale = reducer(s, {
+      type: "SCAN_OK",
+      seq: 1,
+      response: scanResponse(longDraft),
+    });
+    expect(stale.phase).toBe("scanning");
+    expect(stale.view).toBeNull();
+  });
+
+  it("answer-confirmed marks survive a re-scan (iron law 2)", () => {
+    let s: QuickCheckState = { ...initialState, draft: longDraft };
+    s = reducer(s, { type: "SCAN_START", seq: 1 });
+    s = reducer(s, { type: "SCAN_OK", seq: 1, response: scanResponse(longDraft) });
+    s = {
+      ...s,
+      confirmedByAnswer: ["justification"],
+      statuses: { ...s.statuses, justification: "satisfied" },
+    };
+    s = reducer(s, { type: "SCAN_START", seq: 2 });
+    s = reducer(s, { type: "SCAN_OK", seq: 2, response: scanResponse(longDraft) });
+    expect(s.statuses.justification).toBe("satisfied");
+    expect(
+      s.view!.rows.find((r) => r.pointId === "justification")!.status
+    ).toBe("satisfied");
+  });
+
+  it("re-scan of edited text may downgrade scan-derived marks, visibly", () => {
+    let s: QuickCheckState = { ...initialState, draft: longDraft };
+    s = reducer(s, { type: "SCAN_START", seq: 1 });
+    s = reducer(s, { type: "SCAN_OK", seq: 1, response: scanResponse(longDraft) });
+    expect(s.statuses.persona).toBe("satisfied");
+    // Edited down to a vague one-liner: scan-derived persona mark may fall.
+    s = reducer(s, { type: "SCAN_START", seq: 2 });
+    s = reducer(s, {
+      type: "SCAN_OK",
+      seq: 2,
+      response: scanResponse("I want to make an eco-friendly desk lamp"),
+    });
+    expect(s.statuses.persona).toBe("missing");
+    expect(s.delta).not.toBeNull();
+    expect(s.delta!.downgraded).toContain("persona");
+  });
+
+  it("skip marks the point and moves the spotlight", () => {
+    let s: QuickCheckState = { ...initialState, draft: longDraft };
+    s = reducer(s, { type: "SCAN_START", seq: 1 });
+    s = reducer(s, { type: "SCAN_OK", seq: 1, response: scanResponse(longDraft) });
+    const target = s.active.priority!.pointId;
+    s = reducer(s, { type: "SKIP_POINT", pointId: target });
+    expect(s.statuses[target]).toBe("skipped");
+    expect(s.active.priority?.pointId).not.toBe(target);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// architecture boundary — client components never import content
+// ---------------------------------------------------------------------------
+
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+describe("criterion-blind client (architecture invariant 1)", () => {
+  it("components/ and hooks/ never import from content/", () => {
+    for (const dir of ["components", "hooks"]) {
+      for (const file of readdirSync(join(process.cwd(), dir))) {
+        const src = readFileSync(join(process.cwd(), dir, file), "utf8");
+        expect(
+          /from\s+["']@\/content\//.test(src),
+          `${dir}/${file} imports content`
+        ).toBe(false);
+      }
+    }
+  });
+
+  it("no component renders confidence (architecture invariant 6)", () => {
+    for (const file of readdirSync(join(process.cwd(), "components"))) {
+      const src = readFileSync(join(process.cwd(), "components", file), "utf8");
+      expect(/confidence/i.test(src), `${file} touches confidence`).toBe(false);
+    }
+  });
+});

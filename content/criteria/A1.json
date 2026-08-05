@@ -5,7 +5,8 @@
   "applied_addenda": [
     "A1_addendum_G9_and_fixtures v1.1 (G9 task layer)",
     "A1_addendum_G9_and_fixtures v1.2 (evidence default -> teacher)",
-    "kickoff ruling C (short input threshold 20 -> 25 words)"
+    "kickoff ruling C (short input threshold 20 -> 25 words)",
+    "P5 fixture-forced gate corrections pending ★2 ratification: context absence weakened to no-situational-trace; SOURCE_MARKER witness verbs added; plural-tolerant ASCII matching"
   ],
   "display": {
     "label_en": "A1 · Identify a Need",
@@ -55,7 +56,7 @@
     "SITUATION_PREP": ["at", "in", "on", "during", "while", "when", "after", "before", "throughout", "在", "当", "期间"],
     "SITUATION_NOUN": ["bedroom", "desk", "classroom", "home", "school", "library", "corridor", "kitchen", "office", "dorm", "night", "evening", "morning", "afternoon", "weekend", "lesson", "class", "break", "outdoors", "bus", "train", "gym", "field", "court", "stage", "clinic", "卧室", "书桌", "教室", "家里", "学校", "图书馆", "晚上", "早上", "课上"],
     "SITUATION_ACTIVITY": ["studying", "reading", "writing", "drawing", "doing homework", "revising", "working", "typing", "cooking", "eating", "walking", "playing", "practising", "practicing", "rehearsing", "waiting", "queuing", "commuting", "resting", "sleeping", "学习", "写作业", "阅读", "画画", "练习"],
-    "SOURCE_MARKER": ["survey", "surveyed", "questionnaire", "interview", "interviewed", "asked", "observed", "observation", "noticed", "watched", "according to", "study", "research shows", "report", "article", "statistic", "statistics", "data", "respondents", "participants", "feedback", "told me", "said that", "reported that", "photo", "photograph", "image shows", "measured", "counted", "问卷", "访谈", "调查", "观察", "数据", "反馈", "文章", "统计"],
+    "SOURCE_MARKER": ["survey", "surveyed", "questionnaire", "interview", "interviewed", "asked", "observed", "observation", "noticed", "watched", "according to", "study", "research shows", "report", "article", "statistic", "statistics", "data", "respondents", "participants", "feedback", "told me", "told", "said that", "say", "says", "saw", "seen", "reported that", "photo", "photograph", "image shows", "measured", "counted", "witness", "问卷", "访谈", "调查", "观察", "数据", "反馈", "文章", "统计", "亲眼", "看到"],
     "SELF_RATING_DECOY": ["importance of", "priority:", "preference:", "rating", "out of 5", "out of 10", "%\\s*(important|priority|preference)"]
   },
   "checkpoints": [
@@ -144,10 +145,10 @@
       "satisfied_test_en": "The text specifies a situation: place, activity, timing, or frequency. A demographic fact is not a context. A product category noun that happens to contain a place word does not count.",
       "layer1": {
         "absence_proof": {
-          "rule": "NOT (match_any(SITUATION_ACTIVITY) OR regex_window(SITUATION_PREP, SITUATION_NOUN, window_tokens=3))",
+          "rule": "NOT (match_any(SITUATION_ACTIVITY) OR match_any(SITUATION_NOUN) OR frequency_regex)",
           "confidence": "medium-high",
           "assigns": "missing",
-          "note": "The window requirement is what stops 'desk lamp' from registering as a context. A place noun must be governed by a locative or temporal preposition, or an activity gerund must be present."
+          "note": "Fixture-forced correction (F3/F8/F9): absence requires NO situational trace at all. The preposition-window requirement lives in the presence PRIOR only — 'desk lamp' still never counts toward presence, while a bare place noun in a persona card goes to Layer 2 as the documented boundary case instead of being locked missing."
         },
         "presence_prior": {
           "gating": false,

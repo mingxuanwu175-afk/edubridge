@@ -2,13 +2,14 @@ import type { ChecklistRowVM } from "@/lib/types";
 
 interface Props {
   heading: string;
+  hint: string;
   rows: ChecklistRowVM[];
   activePointId: string | null;
   onPick: (pointId: string) => void;
 }
 
 /** Secondary path: the user, not the system, decides which gap to work on. */
-export function GapPicker({ heading, rows, activePointId, onPick }: Props) {
+export function GapPicker({ heading, hint, rows, activePointId, onPick }: Props) {
   const open = rows.filter((r) => r.status !== "satisfied");
   if (open.length === 0) return null;
   return (
@@ -16,6 +17,7 @@ export function GapPicker({ heading, rows, activePointId, onPick }: Props) {
       <p className="px-1 text-xs font-semibold uppercase tracking-wide text-neutral-400">
         {heading}
       </p>
+      <p className="mt-1 px-1 text-sm text-neutral-500">{hint}</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {open.map((r) => (
           <button

@@ -51,8 +51,8 @@ export interface QuickCheckState {
   error: string | null;
   /** first full-scan satisfied count, kept for a later Before/After read */
   firstScanCount: number | null;
-  /** rows that visibly lost their mark in the latest explicit re-scan */
-  downgraded: string[];
+  /** visible re-scan feedback: what a fresh explicit scan changed */
+  delta: { newlyComplete: string[]; downgraded: string[] } | null;
 }
 
 export const initialState: QuickCheckState = {
@@ -71,7 +71,7 @@ export const initialState: QuickCheckState = {
   revisePrompt: null,
   error: null,
   firstScanCount: null,
-  downgraded: [],
+  delta: null,
 };
 
 export type Action =
@@ -141,8 +141,10 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       // Merge scan verdicts into authoritative statuses. An explicit re-scan
       // may downgrade scan-derived marks (visibly), but answer-confirmed and
       // skipped marks survive.
+      const isRescan = state.view !== null;
       const nextStatuses: Record<string, PointStatus> = {};
       const downgraded: string[] = [];
+      const newlyComplete: string[] = [];
       for (const row of view.rows) {
         const prev = state.statuses[row.pointId];
         let next = row.status;
@@ -152,6 +154,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           next = "skipped";
         }
         if (prev === "satisfied" && next !== "satisfied") downgraded.push(row.pointId);
+        if (prev !== "satisfied" && next === "satisfied") newlyComplete.push(row.pointId);
         nextStatuses[row.pointId] = next;
       }
 
@@ -178,7 +181,10 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           state.firstScanCount === null && result.mode === "full"
             ? satisfiedCount
             : state.firstScanCount,
-        downgraded,
+        delta:
+          isRescan && (newlyComplete.length > 0 || downgraded.length > 0)
+            ? { newlyComplete, downgraded }
+            : null,
       };
     }
 
@@ -236,7 +242,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
             question: r.next.question,
           },
           answerDraft: "",
-          downgraded: [],
+          delta: null,
         };
       }
 
@@ -245,7 +251,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         phase: "revise",
         revisePrompt: r.revisePrompt,
         questionHistory,
-        downgraded: [],
+        delta: null,
       };
     }
 

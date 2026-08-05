@@ -1,0 +1,204 @@
+import type { Criterion, Prior } from "@/lib/types";
+import { normalizeText, type NormalizedText } from "./normalize";
+import {
+  matchAny,
+  numeralNearLexicon,
+  testRegex,
+  testRegexRaw,
+  windowMatch,
+} from "./signals";
+
+/**
+ * Layer 1 — the one-sided gate (TECH_SPEC §1, A1_judgment_design §2).
+ *
+ * It can PROVE ABSENCE (assign "missing") and it can hint. It can never
+ * conclude "satisfied" — presence is a semantic judgment that belongs to
+ * Layer 2. Anti-signal reason codes are carried so degraded mode still
+ * routes to the specific preset rationale.
+ *
+ * The absence rules and prior families are implemented per checkpoint id
+ * against the lexicons in the criterion JSON. The JSON rule strings are the
+ * spec of record; this file is their executable reading. A future criterion
+ * with new rule shapes extends this switch — client code never changes.
+ */
+
+export interface PointSignals {
+  pointId: string;
+  /** absence proven — Layer 1 locks this checkpoint to "missing" */
+  absent: boolean;
+  prior: Prior;
+  reasonCode: string | null;
+}
+
+export interface RulesReport {
+  text: NormalizedText;
+  /** absence gate skipped entirely (Chinese input) */
+  gateSkipped: boolean;
+  points: PointSignals[];
+}
+
+function priorFromScore(
+  score: number,
+  map: Record<string, string>
+): Prior {
+  // map keys look like "0", "1-2", "3+"
+  for (const [key, label] of Object.entries(map)) {
+    if (key.endsWith("+")) {
+      if (score >= Number(key.slice(0, -1)))
+        return label as Prior;
+    } else if (key.includes("-")) {
+      const [lo, hi] = key.split("-").map(Number);
+      if (score >= lo && score <= hi) return label as Prior;
+    } else if (score === Number(key)) {
+      return label as Prior;
+    }
+  }
+  return "unknown";
+}
+
+export function runRules(criterion: Criterion, rawText: string): RulesReport {
+  const text = normalizeText(rawText);
+  const lex = criterion.lexicons;
+
+  // Chinese input: the ASCII lexicons would prove false absences, so the gate
+  // steps aside and everything goes to Layer 2 (costs one LLM call, never a
+  // wrong "missing").
+  const gateSkipped = text.hasChinese;
+
+  const points: PointSignals[] = criterion.checkpoints
+    .slice()
+    .sort((a, b) => a.order - b.order)
+    .map((cp) => {
+      let absent = false;
+      let score = 0;
+      let reasonCode: string | null = null;
+
+      switch (cp.id) {
+        case "persona": {
+          const hasHuman = matchAny(text, lex.HUMAN_NOUN);
+          absent = !hasHuman;
+          if (hasHuman) score += 1;
+          if (matchAny(text, lex.PERSONA_ATTRIBUTE)) score += 2;
+          if (testRegexRaw(text, "\\b(Name|Called|named)\\s*[:\\-]?\\s*[A-Z][a-z]+"))
+            score += 2;
+          break;
+        }
+        case "problem": {
+          const deficiency = matchAny(text, lex.DEFICIENCY);
+          const negation = testRegex(text, "\\b(no|not|without|never)\\s+\\w+");
+          absent = !deficiency && !negation;
+          if (deficiency) score += 2;
+          if (
+            testRegex(
+              text,
+              "\\b(not|no|isn't|aren't|doesn't|don't)\\s+(\\w+\\s+){0,2}(enough|suitable|able|possible|comfortable|work|working)"
+            )
+          )
+            score += 2;
+          if (testRegex(text, "\\b(currently|right now|at the moment|existing|today)\\b") ||
+              /目前|现在|现有/.test(text.norm))
+            score += 1;
+          if (
+            testRegex(text, "\\b(i want to make|i will design|i am making|my product will)\\b") ||
+            /我想做|我要设计/.test(text.norm)
+          ) {
+            reasonCode = "solution_as_problem";
+          } else if (
+            testRegex(text, "\\b(eco-friendly|sustainable|cheap|beautiful|modern|smart|portable)\\b") &&
+            !deficiency
+          ) {
+            reasonCode = "attribute_wish";
+          }
+          break;
+        }
+        case "context": {
+          const activity = matchAny(text, lex.SITUATION_ACTIVITY);
+          const locative = windowMatch(text, lex.SITUATION_PREP, lex.SITUATION_NOUN, 3);
+          const anyNoun = matchAny(text, lex.SITUATION_NOUN);
+          const frequency =
+            testRegex(
+              text,
+              "\\b(every|daily|each (day|night|week)|often|usually|whenever|times a)\\b"
+            ) || /每天|经常|每次/.test(text.norm);
+          // Absence needs NO situational trace at all. The preposition-window
+          // requirement lives in the PRIOR only: "desk lamp" still never
+          // counts toward presence, but a bare "bedroom" in a persona card is
+          // the documented boundary case Layer 2 must arbitrate — the gate
+          // firing there (F3/F8/F9) contradicted the fixture set.
+          absent = !activity && !anyNoun && !frequency;
+          if (locative) score += 2;
+          if (activity) score += 2;
+          if (frequency) score += 1;
+          break;
+        }
+        case "justification": {
+          const consequence = matchAny(text, lex.CONSEQUENCE);
+          absent = !consequence;
+          if (consequence) score += 2;
+          if (
+            testRegex(text, "\\bif .{0,40}\\b(will|would|could)\\b") ||
+            /如果.{0,20}(就|会)/.test(text.norm)
+          )
+            score += 2;
+          if (
+            testRegex(
+              text,
+              "\\b(health|safety|eyesight|posture|confidence|dignity|inclusion|efficiency|grades|wellbeing)\\b"
+            )
+          )
+            score += 1;
+          if (matchAny(text, lex.CONSEQUENCE_DECOYS_EXCLUDED) && !consequence) {
+            reasonCode = "restates_cause";
+          }
+          break;
+        }
+        case "evidence": {
+          const source = matchAny(text, lex.SOURCE_MARKER);
+          const numeral = /\d/.test(text.norm);
+          const url = /https?:\/\//.test(text.norm);
+          absent = !source && !numeral && !url;
+          if (source) score += 2;
+          if (
+            numeralNearLexicon(text, [...lex.DEFICIENCY, ...lex.HUMAN_NOUN], 12)
+          )
+            score += 2;
+          if (url) score += 1;
+          if (
+            testRegex(
+              text,
+              "\\b(classmates|friends|my teacher|other students)\\b.{0,40}\\b(said|told|agreed|confirmed|reported)\\b"
+            ) ||
+            /(同学|老师).{0,40}(说|表示)/.test(text.norm)
+          )
+            score += 2;
+          if (matchAny(text, lex.SELF_RATING_DECOY)) {
+            reasonCode = "self_rating";
+          } else if (
+            testRegex(text, "\\b(many|most|a lot of|everyone knows)\\b") &&
+            !source
+          ) {
+            reasonCode = "unsourced_claim";
+          } else if (/很多|大多数/.test(text.norm) && !source) {
+            reasonCode = "unsourced_claim";
+          }
+          break;
+        }
+        default:
+          // Unknown checkpoint (future pack): no absence proof, no prior.
+          absent = false;
+      }
+
+      if (gateSkipped) absent = false;
+
+      const prior: Prior = absent
+        ? "likely_absent"
+        : priorFromScore(
+            score,
+            cp.layer1.presence_prior.map as Record<string, string>
+          );
+
+      return { pointId: cp.id, absent, prior, reasonCode };
+    });
+
+  return { text, gateSkipped, points };
+}

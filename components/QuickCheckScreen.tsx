@@ -181,6 +181,7 @@ export function QuickCheckScreen({
             {gapPickerOpen && state.phase === "reviewing" && (
               <GapPicker
                 heading={ui.fixnext.gap_picker_heading}
+                hint={ui.fixnext.gap_picker_hint}
                 rows={view.rows}
                 activePointId={state.active.priority?.pointId ?? null}
                 onPick={(pointId) => {
@@ -188,6 +189,37 @@ export function QuickCheckScreen({
                   setGapPickerOpen(false);
                 }}
               />
+            )}
+
+            {state.delta && (
+              <div className="space-y-1 rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-sm dark:border-neutral-800 dark:bg-neutral-900">
+                {state.delta.newlyComplete.length > 0 && (
+                  <p className="text-green-700 dark:text-green-400">
+                    {ui.checklist.delta_newly_complete_prefix}{" "}
+                    <span className="font-medium">
+                      {state.delta.newlyComplete
+                        .map((id) => view.rows.find((r) => r.pointId === id)?.name ?? id)
+                        .join(" · ")}
+                    </span>{" "}
+                    <span className="text-neutral-400">
+                      ·{" "}
+                      {fillTemplate(ui.checklist.delta_remaining_template, {
+                        count: view.totalCount - view.satisfiedCount,
+                      })}
+                    </span>
+                  </p>
+                )}
+                {state.delta.downgraded.length > 0 && (
+                  <p className="text-amber-700 dark:text-amber-400">
+                    {ui.checklist.delta_downgraded_prefix}{" "}
+                    <span className="font-medium">
+                      {state.delta.downgraded
+                        .map((id) => view.rows.find((r) => r.pointId === id)?.name ?? id)
+                        .join(" · ")}
+                    </span>
+                  </p>
+                )}
+              </div>
             )}
 
             <ProgressChecklist

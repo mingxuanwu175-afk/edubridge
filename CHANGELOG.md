@@ -2,6 +2,11 @@
 
 All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapore.
 
+## Unreleased (P5–P7, toward ★可演示#2)
+
+- ★1 architect review rulings applied: **GapPicker retained** (an earlier removal instruction was overturned) with an explanatory line ("The recommended gap is a priority, not an order…"); re-scan now shows a visible delta strip (newly complete · remaining · no-longer-confirmed) on top of the existing monotonicity rules.
+- Long-term product vision recorded in `docs/VISION.md` (infinite canvas, annotation-shaped guide; span+copy+question is already annotation data — checklist is renderer #1). Demo scope unchanged.
+
 ## v0.1.0 — 2026-08-05 (P2–P4: ★可演示#1 — full loop on mock pipeline, deployed)
 
 - zod single source of truth (`lib/types.ts`); A1 content pack transcribed from design docs with addendum v1.1/v1.2 applied (teacher evidence tier, 25-word threshold, G9 task layer, cold-start persona variants, quantified-unsourced evidence copy).

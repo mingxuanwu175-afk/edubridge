@@ -23,6 +23,9 @@
     "satisfied_heading": "Satisfied",
     "missing_heading": "Missing",
     "progress_template": "{satisfied} of {total} checkpoints complete",
+    "delta_newly_complete_prefix": "Newly complete:",
+    "delta_remaining_template": "{count} remaining",
+    "delta_downgraded_prefix": "No longer confirmed after this re-scan:",
     "evidence_prefix": "From your text:",
     "skipped_label": "Skipped",
     "skipped_action": "Answer it now",
@@ -37,6 +40,7 @@
     "fix_button_template": "Fix {name} now (approx. {minutes} min)",
     "choose_different": "Choose a different gap",
     "gap_picker_heading": "Open gaps",
+    "gap_picker_hint": "The recommended gap is a priority, not an order. Working on a different part? Pick another gap.",
     "skip_link": "Skip this question for now",
     "all_done_title": "Nothing left to fix",
     "all_done_body": "Every checkpoint is satisfied. Run Can I Submit for the closing read, or re-scan after your next edit."
@@ -63,7 +67,7 @@
   },
   "errors": {
     "title": "Something broke on our side",
-    "body": "Your draft stays in this browser. Start over to try again.",
+    "body": "Your draft stays in this browser. Start over and run the scan again.",
     "restart_button": "Start over"
   },
   "footer": {
