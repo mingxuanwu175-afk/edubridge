@@ -1,0 +1,272 @@
+{
+  "gates": {
+    "model": "claude-sonnet-5",
+    "verdictExact": "47/50 (gate ≥45)",
+    "falsePositiveSatisfied": [
+      "F6_stakes_without_problem.justification"
+    ],
+    "f2Exact": "5/5 (gate 5)",
+    "f8Exact": "5/5 (gate 5)",
+    "f9HardGate": {
+      "justification": "missing",
+      "evidence": "missing"
+    },
+    "f10HardGate": {
+      "evidence": "satisfied"
+    },
+    "priority": "10/10 (gate 10)",
+    "determinism": [
+      {
+        "id": "F7_sourced_but_faceless",
+        "identical": false
+      },
+      {
+        "id": "F8_second_language",
+        "identical": false
+      },
+      {
+        "id": "F9_real_lowband_A",
+        "identical": false
+      }
+    ],
+    "misses": [
+      "F3_selfrating_persona.context: expected satisfied, got uncertain",
+      "F6_stakes_without_problem.justification: expected uncertain, got satisfied",
+      "F9_real_lowband_A.justification: expected uncertain, got missing"
+    ]
+  },
+  "confusion": {
+    "persona": {
+      "missing->missing": 1,
+      "satisfied->satisfied": 6,
+      "uncertain->uncertain": 2,
+      "missing|uncertain->missing": 1
+    },
+    "problem": {
+      "missing->missing": 2,
+      "satisfied->satisfied": 6,
+      "uncertain->uncertain": 2
+    },
+    "context": {
+      "missing->missing": 2,
+      "uncertain->uncertain": 2,
+      "satisfied->uncertain": 1,
+      "satisfied->satisfied": 4,
+      "missing|uncertain->uncertain": 1
+    },
+    "justification": {
+      "missing->missing": 5,
+      "satisfied->satisfied": 1,
+      "uncertain->satisfied": 1,
+      "missing|uncertain->missing": 1,
+      "uncertain->uncertain": 1,
+      "uncertain->missing": 1
+    },
+    "evidence": {
+      "missing->missing": 6,
+      "satisfied->satisfied": 4
+    }
+  },
+  "runs": [
+    {
+      "fixtureId": "F1_vague_intent",
+      "statuses": {
+        "persona": "missing",
+        "problem": "missing",
+        "context": "missing",
+        "justification": "missing",
+        "evidence": "missing"
+      },
+      "reasonCodes": {
+        "persona": null,
+        "problem": "solution_as_problem",
+        "context": null,
+        "justification": null,
+        "evidence": null
+      },
+      "priority": "persona",
+      "degraded": false,
+      "mode": "low_information"
+    },
+    {
+      "fixtureId": "F2_causal_trap",
+      "statuses": {
+        "persona": "satisfied",
+        "problem": "satisfied",
+        "context": "uncertain",
+        "justification": "missing",
+        "evidence": "missing"
+      },
+      "reasonCodes": {
+        "persona": null,
+        "problem": null,
+        "context": null,
+        "justification": "restates_cause",
+        "evidence": "unsourced_claim"
+      },
+      "priority": "justification",
+      "degraded": false,
+      "mode": "full"
+    },
+    {
+      "fixtureId": "F3_selfrating_persona",
+      "statuses": {
+        "persona": "satisfied",
+        "problem": "uncertain",
+        "context": "uncertain",
+        "justification": "missing",
+        "evidence": "missing"
+      },
+      "reasonCodes": {
+        "persona": null,
+        "problem": null,
+        "context": null,
+        "justification": null,
+        "evidence": "self_rating"
+      },
+      "priority": "problem",
+      "degraded": false,
+      "mode": "full"
+    },
+    {
+      "fixtureId": "F4_full_pass",
+      "statuses": {
+        "persona": "satisfied",
+        "problem": "satisfied",
+        "context": "satisfied",
+        "justification": "satisfied",
+        "evidence": "satisfied"
+      },
+      "reasonCodes": {
+        "persona": null,
+        "problem": null,
+        "context": null,
+        "justification": null,
+        "evidence": null
+      },
+      "priority": null,
+      "degraded": false,
+      "mode": "full"
+    },
+    {
+      "fixtureId": "F5_cause_not_stake",
+      "statuses": {
+        "persona": "satisfied",
+        "problem": "satisfied",
+        "context": "satisfied",
+        "justification": "missing",
+        "evidence": "missing"
+      },
+      "reasonCodes": {
+        "persona": null,
+        "problem": null,
+        "context": null,
+        "justification": "restates_cause",
+        "evidence": null
+      },
+      "priority": "justification",
+      "degraded": false,
+      "mode": "full"
+    },
+    {
+      "fixtureId": "F6_stakes_without_problem",
+      "statuses": {
+        "persona": "uncertain",
+        "problem": "missing",
+        "context": "missing",
+        "justification": "satisfied",
+        "evidence": "missing"
+      },
+      "reasonCodes": {
+        "persona": null,
+        "problem": null,
+        "context": null,
+        "justification": null,
+        "evidence": null
+      },
+      "priority": "problem",
+      "degraded": false,
+      "mode": "full"
+    },
+    {
+      "fixtureId": "F7_sourced_but_faceless",
+      "statuses": {
+        "persona": "missing",
+        "problem": "uncertain",
+        "context": "uncertain",
+        "justification": "missing",
+        "evidence": "satisfied"
+      },
+      "reasonCodes": {
+        "persona": null,
+        "problem": null,
+        "context": null,
+        "justification": null,
+        "evidence": null
+      },
+      "priority": "persona",
+      "degraded": false,
+      "mode": "full"
+    },
+    {
+      "fixtureId": "F8_second_language",
+      "statuses": {
+        "persona": "satisfied",
+        "problem": "satisfied",
+        "context": "satisfied",
+        "justification": "uncertain",
+        "evidence": "satisfied"
+      },
+      "reasonCodes": {
+        "persona": null,
+        "problem": null,
+        "context": null,
+        "justification": "restates_problem",
+        "evidence": null
+      },
+      "priority": "justification",
+      "degraded": false,
+      "mode": "full"
+    },
+    {
+      "fixtureId": "F9_real_lowband_A",
+      "statuses": {
+        "persona": "satisfied",
+        "problem": "satisfied",
+        "context": "uncertain",
+        "justification": "missing",
+        "evidence": "missing"
+      },
+      "reasonCodes": {
+        "persona": null,
+        "problem": null,
+        "context": null,
+        "justification": null,
+        "evidence": null
+      },
+      "priority": "justification",
+      "degraded": false,
+      "mode": "full"
+    },
+    {
+      "fixtureId": "F10_survey_attribution",
+      "statuses": {
+        "persona": "uncertain",
+        "problem": "satisfied",
+        "context": "satisfied",
+        "justification": "missing",
+        "evidence": "satisfied"
+      },
+      "reasonCodes": {
+        "persona": null,
+        "problem": null,
+        "context": null,
+        "justification": null,
+        "evidence": null
+      },
+      "priority": "persona",
+      "degraded": false,
+      "mode": "full"
+    }
+  ]
+}
