@@ -1,4 +1,5 @@
 import type { ContentPack } from "@/content/registry";
+import { isMockForced } from "./env";
 import { runRules } from "./rules/engine";
 import { callAnalysis } from "./ai/analyze";
 import type { PriorInput } from "./ai/prompt";
@@ -45,7 +46,7 @@ export async function runQuickScan(input: ScanInput): Promise<AnalysisResult> {
   const lang = input.lang ?? "en";
 
   try {
-    if (process.env.MOCK_MODE === "1" || input.mockRequested) {
+    if (isMockForced() || input.mockRequested) {
       return runMockScan(pack, text, knownStatuses, lang);
     }
 

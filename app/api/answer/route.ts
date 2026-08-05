@@ -7,6 +7,7 @@ import {
   type PointStatus,
 } from "@/lib/types";
 import { selectConfirmation } from "@/lib/copy";
+import { isMockForced } from "@/lib/env";
 import { selectPriority } from "@/lib/priority";
 import { selectQuestion } from "@/lib/questions";
 import { callAnswerJudgment } from "@/lib/ai/answer";
@@ -54,7 +55,7 @@ export async function POST(req: Request) {
   let span: string | null = null;
   let degraded = false;
 
-  const mockActive = process.env.MOCK_MODE === "1" || parsed.data.mock === true;
+  const mockActive = isMockForced() || parsed.data.mock === true;
   if (mockActive) {
     // Demo parachute: substantive answers pass; deterministic.
     const words = answer.trim().split(/\s+/).filter(Boolean).length;

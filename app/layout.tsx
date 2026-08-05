@@ -18,7 +18,10 @@ export const metadata: Metadata = {
     "Checkpoint diagnosis for IB MYP Design Criterion A1. Shows what your draft already covers and what is not there yet — with evidence from your own words.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+// Explicit props type instead of Next's generated LayoutProps global: the
+// generated .next/types don't exist on a fresh CI checkout, and typecheck
+// must not depend on a codegen step (CI fix, architect ruling).
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
