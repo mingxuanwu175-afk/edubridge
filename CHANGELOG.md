@@ -2,10 +2,14 @@
 
 All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapore.
 
-## Unreleased (P5–P7, toward ★可演示#2)
+## v0.2.0 — 2026-08-05 (P5–P7: ★可演示#2 — real judgment pipeline live)
 
 - ★1 architect review rulings applied: **GapPicker retained** (an earlier removal instruction was overturned) with an explanatory line ("The recommended gap is a priority, not an order…"); re-scan now shows a visible delta strip (newly complete · remaining · no-longer-confirmed) on top of the existing monotonicity rules.
 - Long-term product vision recorded in `docs/VISION.md` (infinite canvas, annotation-shaped guide; span+copy+question is already annotation data — checklist is renderer #1). Demo scope unchanged.
+- **Rules layer (P5)**: one-sided absence gate + priors + anti-signal reason codes; red-line linter over every user-facing content string gates the build; CI on GitHub Actions. Three fixture-forced gate corrections (context absence weakened to no-situational-trace, SOURCE_MARKER witness verbs, plural-tolerant matching) and a priority-algorithm rederivation from the ten fixtures — all flagged for ★2 ratification.
+- **AI layer (P6)**: claude-sonnet-5 via `messages.parse` + `zodOutputFormat`, effort low, cached system prompt; §7 prompt with the approved teacher-tier evidence rewrite plus four regression-driven pins. Merge enforces verbatim-substring evidence spans, distinct-span rules, and a justification⇐problem anchor gate. Regression (10 fixtures × 3 runs): 48/50 exact, FP-satisfied = 0, F2/F8 exact 5/5, F9/F10 hard gates, priority 10/10; residual sampling variance documented for ★2 (the protocol's temperature-0 premise no longer exists API-side).
+- **Answer path (P7)**: real single-point binary adjudication sharing checkpoint definitions with the scan prompt; satisfied requires a server-verified verbatim span from the answer; five per-checkpoint revise strings (detected/not-detected shape); honest degraded copy when AI is unavailable.
+- **Incident fixed**: production `ANALYSIS_MODEL` carried a U+FEFF BOM from a PowerShell pipe → model 404 → every prod scan silently degraded. All env reads now strip BOM/whitespace; `MOCK_MODE` keeps exact-"1" semantics (prod "0" can never force mock). CI red-since-P5 fixed per architect ruling (explicit layout props type; typecheck no longer depends on Next codegen).
 
 ## v0.1.0 — 2026-08-05 (P2–P4: ★可演示#1 — full loop on mock pipeline, deployed)
 
