@@ -124,6 +124,11 @@ export function buildScanViewModel(
         }
       : null,
     question,
+    submitPerception: pack.feedback.submit_perception[lang],
+    weightOrder: criterion.checkpoints
+      .slice()
+      .sort((a, b) => b.weight - a.weight || a.order - b.order)
+      .map((c) => c.id),
   };
 }
 

@@ -5,6 +5,7 @@ import type { UiCopy } from "@/lib/types";
 import { useQuickCheck } from "@/hooks/useQuickCheck";
 import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT } from "@/lib/limits";
+import { buildSubmitReport } from "@/lib/submit";
 import { IntegrityNotice } from "./IntegrityNotice";
 import { DraftInput } from "./DraftInput";
 import { ScanningStages } from "./ScanningStages";
@@ -13,6 +14,8 @@ import { FixNextCard } from "./FixNextCard";
 import { GapPicker } from "./GapPicker";
 import { ConfirmationPanel } from "./ConfirmationPanel";
 import { DegradedBanner } from "./DegradedBanner";
+import { SubmitReadiness } from "./SubmitReadiness";
+import { SkipDialog } from "./SkipDialog";
 
 interface Props {
   criterionId: string;
@@ -33,6 +36,11 @@ export function QuickCheckScreen({
 }: Props) {
   const { state, dispatch, scan, submitAnswer, reset } = useQuickCheck(criterionId);
   const [gapPickerOpen, setGapPickerOpen] = useState(false);
+  const [skipTarget, setSkipTarget] = useState<{
+    pointId: string;
+    name: string;
+    why: string;
+  } | null>(null);
 
   const view = state.view;
   const inScan = state.phase === "input" || state.phase === "scanning";
@@ -107,7 +115,20 @@ export function QuickCheckScreen({
               </div>
             )}
 
-            {state.phase === "confirmed" && state.confirmation ? (
+            {state.phase === "submitReport" ? (
+              <SubmitReadiness
+                report={buildSubmitReport(
+                  view,
+                  ui,
+                  state.statuses,
+                  state.active.priority?.pointId ?? null
+                )}
+                shownHeading={ui.submit.shown_heading}
+                openHeading={ui.submit.open_heading}
+                backLabel={ui.submit.back_button}
+                onBack={() => dispatch({ type: "CLOSE_SUBMIT" })}
+              />
+            ) : state.phase === "confirmed" && state.confirmation ? (
               <ConfirmationPanel
                 text={state.confirmation}
                 continueLabel={ui.confirmation.continue_button}
@@ -163,7 +184,11 @@ export function QuickCheckScreen({
                 onToggleGapPicker={() => setGapPickerOpen((v) => !v)}
                 onSkip={() =>
                   state.active.priority &&
-                  dispatch({ type: "SKIP_POINT", pointId: state.active.priority.pointId })
+                  setSkipTarget({
+                    pointId: state.active.priority.pointId,
+                    name: state.active.priority.name,
+                    why: state.active.priority.why,
+                  })
                 }
                 onEditDraft={() => dispatch({ type: "EDIT_DRAFT" })}
               />
@@ -222,37 +247,66 @@ export function QuickCheckScreen({
               </div>
             )}
 
-            <ProgressChecklist
-              rows={view.rows}
-              satisfiedCount={view.satisfiedCount}
-              totalCount={view.totalCount}
-              progressLabel={fillTemplate(ui.checklist.progress_template, {
-                satisfied: view.satisfiedCount,
-                total: view.totalCount,
-              })}
-              evidencePrefix={ui.checklist.evidence_prefix}
-              skippedAction={ui.checklist.skipped_action}
-              activePointId={state.active.priority?.pointId ?? null}
-              animateReveal={state.phase === "reviewing"}
-              onPick={(pointId) => dispatch({ type: "CHOOSE_GAP", pointId })}
-            />
+            {state.phase !== "submitReport" && (
+              <ProgressChecklist
+                rows={view.rows}
+                satisfiedCount={view.satisfiedCount}
+                totalCount={view.totalCount}
+                progressLabel={fillTemplate(ui.checklist.progress_template, {
+                  satisfied: view.satisfiedCount,
+                  total: view.totalCount,
+                })}
+                evidencePrefix={ui.checklist.evidence_prefix}
+                skippedAction={ui.checklist.skipped_action}
+                activePointId={state.active.priority?.pointId ?? null}
+                animateReveal={state.phase === "reviewing"}
+                onPick={(pointId) => dispatch({ type: "CHOOSE_GAP", pointId })}
+              />
+            )}
 
-            <div className="flex flex-wrap items-center gap-4 border-t border-neutral-200 pt-4 dark:border-neutral-800">
-              <button
-                type="button"
-                onClick={() => dispatch({ type: "EDIT_DRAFT" })}
-                className="text-sm text-neutral-600 underline-offset-2 hover:underline dark:text-neutral-400"
-              >
-                {ui.checklist.rescan_button}
-              </button>
-              <button
-                type="button"
-                onClick={reset}
-                className="text-sm text-neutral-400 underline-offset-2 hover:underline"
-              >
-                {ui.checklist.start_over}
-              </button>
-            </div>
+            {state.phase !== "submitReport" && (
+              <div className="flex flex-wrap items-center gap-4 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+                <button
+                  type="button"
+                  onClick={() => dispatch({ type: "OPEN_SUBMIT" })}
+                  className="text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+                >
+                  {ui.submit.entry_button}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => dispatch({ type: "EDIT_DRAFT" })}
+                  className="text-sm text-neutral-600 underline-offset-2 hover:underline dark:text-neutral-400"
+                >
+                  {ui.checklist.rescan_button}
+                </button>
+                <button
+                  type="button"
+                  onClick={reset}
+                  className="text-sm text-neutral-400 underline-offset-2 hover:underline"
+                >
+                  {ui.checklist.start_over}
+                </button>
+              </div>
+            )}
+
+            {skipTarget && (
+              <SkipDialog
+                title={fillTemplate(ui.skip_dialog.title_template, {
+                  name: skipTarget.name,
+                })}
+                why={skipTarget.why}
+                consequenceIntro={ui.skip_dialog.consequence_intro}
+                consequences={ui.skip_dialog.consequences}
+                keepLabel={ui.skip_dialog.keep_button}
+                confirmLabel={ui.skip_dialog.confirm_button}
+                onKeep={() => setSkipTarget(null)}
+                onConfirm={() => {
+                  dispatch({ type: "SKIP_POINT", pointId: skipTarget.pointId });
+                  setSkipTarget(null);
+                }}
+              />
+            )}
           </>
         )}
       </main>

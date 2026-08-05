@@ -33,17 +33,17 @@
     "start_over": "Start over"
   },
   "fixnext": {
-    "recommend_label": "Fix first",
+    "recommend_label": "Start here",
     "why_label": "Why this checkpoint matters",
     "question_label": "One question",
     "answer_placeholder": "Answer in your own words.",
-    "fix_button_template": "Fix {name} now (approx. {minutes} min)",
+    "fix_button_template": "Answer, then re-check {name} (approx. {minutes} min)",
     "choose_different": "Choose a different gap",
     "gap_picker_heading": "Open gaps",
     "gap_picker_hint": "The recommended gap is a priority, not an order. Working on a different part? Pick another gap.",
     "skip_link": "Skip this question for now",
-    "all_done_title": "Nothing left to fix",
-    "all_done_body": "Every checkpoint is satisfied. Run Can I Submit for the closing read, or re-scan after your next edit."
+    "all_done_title": "Nothing left to answer",
+    "all_done_body": "Every checkpoint is shown in your draft. Open the submit read for the closing view, or re-scan after your next edit."
   },
   "confirmation": {
     "continue_button": "Back to the checklist"
@@ -64,7 +64,25 @@
   },
   "submit": {
     "entry_button": "Can I submit?",
-    "back_button": "Back to Quick Check"
+    "back_button": "Back to Quick Check",
+    "title": "Before you submit",
+    "framing": "A structural read of your draft: what is shown, and how the assessor is likely to experience what is not. It never predicts outcomes — that judgment belongs to your assessor.",
+    "shown_heading": "Shown in your draft",
+    "open_heading": "What the assessor meets first",
+    "skipped_note": "You chose to set this one aside.",
+    "stronger_template": "If you want it stronger before submitting: {name} is the gap that matters most right now.",
+    "all_clear": "Every checkpoint is shown in your draft. Nothing this tool checks stands between you and submitting — read it once more with your own eyes, then hand it in."
+  },
+  "skip_dialog": {
+    "title_template": "Skip {name}?",
+    "consequence_intro": "Setting it aside means:",
+    "consequences": [
+      "It stays on your checklist as skipped, in orange.",
+      "Re-scans keep treating it as not shown until your draft covers it.",
+      "The submit read will show it as a gap the assessor meets."
+    ],
+    "keep_button": "Keep answering",
+    "confirm_button": "Skip it"
   },
   "errors": {
     "title": "Something broke on our side",

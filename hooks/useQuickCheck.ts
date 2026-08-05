@@ -289,10 +289,18 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
             ),
           }
         : null;
-      // Move the spotlight off the skipped point: next open, unskipped row.
-      const nextRow = view?.rows.find(
+      // Move the spotlight off the skipped point: highest-weight open row
+      // (weightOrder ships in the VM; the server recomputes authoritatively
+      // on the next round-trip).
+      const order = view?.weightOrder ?? [];
+      const openRows = view?.rows.filter(
         (r) => r.status !== "satisfied" && r.status !== "skipped"
       );
+      const nextRow =
+        openRows
+          ?.slice()
+          .sort((a, b) => order.indexOf(a.pointId) - order.indexOf(b.pointId))[0] ??
+        openRows?.[0];
       return {
         ...state,
         statuses,
@@ -327,7 +335,9 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
 // sessionStorage persistence (versioned; mismatch = start fresh)
 // ---------------------------------------------------------------------------
 
-const STORAGE_KEY = "edubridge.quickcheck.v1";
+// v2: ScanViewModel gained submitPerception — older snapshots miss it, so
+// they are dropped rather than restored into a shape the code no longer fits.
+const STORAGE_KEY = "edubridge.quickcheck.v2";
 
 function saveSession(state: QuickCheckState) {
   try {

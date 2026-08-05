@@ -1,0 +1,77 @@
+import { describe, expect, it } from "vitest";
+import { getContentPack, getUiCopy } from "@/content/registry";
+import { runMockScan } from "@/lib/mock";
+import { buildScanViewModel } from "@/lib/viewmodel";
+import { buildSubmitReport } from "@/lib/submit";
+import { selectPriority } from "@/lib/priority";
+import type { PointStatus } from "@/lib/types";
+
+const pack = getContentPack("A1")!;
+const ui = getUiCopy();
+
+function viewFor(text: string) {
+  const result = runMockScan(pack, text);
+  return { result, view: buildScanViewModel(pack, ui, result, "en") };
+}
+
+describe("buildSubmitReport (pure client, zero AI)", () => {
+  const partialText =
+    "Many students are experiencing struggles to find a suitable desk lamp to do tasks on their desks like studying, drawing and using screens because most lamps are designed differently.";
+
+  it("splits shown vs open and carries perception lines", () => {
+    const { result, view } = viewFor(partialText);
+    const statuses: Record<string, PointStatus> = {};
+    for (const a of result.assessments) statuses[a.pointId] = a.status;
+
+    const report = buildSubmitReport(view, ui, statuses, result.priorityPointId);
+    expect(report.shown.map((r) => r.pointId)).toEqual(["persona", "problem"]);
+    expect(report.open).toHaveLength(3);
+    for (const r of report.open) {
+      expect(r.perception, `${r.pointId} perception`).toBeTruthy();
+    }
+    expect(report.strongerLine).toContain("Justification");
+    expect(report.allClear).toBeNull();
+  });
+
+  it("skipped rows carry the set-aside note and never a perception-free hole", () => {
+    const { result, view } = viewFor(partialText);
+    const statuses: Record<string, PointStatus> = {};
+    for (const a of result.assessments) statuses[a.pointId] = a.status;
+    statuses.justification = "skipped";
+
+    const priority = selectPriority(pack.criterion, statuses);
+    const report = buildSubmitReport(view, ui, statuses, priority);
+    const skipped = report.open.find((r) => r.pointId === "justification")!;
+    expect(skipped.skippedNote).toBe(ui.submit.skipped_note);
+    expect(skipped.perception).toBeTruthy();
+    // skipped points are never the recommended next gap
+    expect(report.strongerLine).not.toContain("Justification");
+  });
+
+  it("all satisfied → all-clear copy, no stronger line", () => {
+    const { view } = viewFor(partialText);
+    const statuses: Record<string, PointStatus> = {
+      persona: "satisfied",
+      problem: "satisfied",
+      context: "satisfied",
+      justification: "satisfied",
+      evidence: "satisfied",
+    };
+    const report = buildSubmitReport(view, ui, statuses, null);
+    expect(report.allClear).toBe(ui.submit.all_clear);
+    expect(report.open).toHaveLength(0);
+    expect(report.strongerLine).toBeNull();
+  });
+
+  it("emits no score language anywhere (red line 2, structural check)", () => {
+    const { result, view } = viewFor(partialText);
+    const statuses: Record<string, PointStatus> = {};
+    for (const a of result.assessments) statuses[a.pointId] = a.status;
+    const report = buildSubmitReport(view, ui, statuses, result.priorityPointId);
+    const text = JSON.stringify(report).replace(/checkpoints?/gi, "");
+    expect(/\b(scores?|marks?|grades?|levels?|bands?|points?)\b/i.test(text)).toBe(
+      false
+    );
+    expect(/\b\d+\s*\/\s*\d+\b/.test(text)).toBe(false);
+  });
+});

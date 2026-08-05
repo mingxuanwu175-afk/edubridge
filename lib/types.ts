@@ -212,6 +212,11 @@ export const FeedbackPackSchema = z.object({
     en: z.record(z.string(), z.string()),
     zh: z.record(z.string(), z.string()),
   }),
+  submit_perception: z.object({
+    _shape: z.string().optional(),
+    en: z.record(z.string(), z.string()),
+    zh: z.record(z.string(), z.string()),
+  }),
   confirmation: z.object({
     en: z.record(z.string(), z.string()),
     zh: z.record(z.string(), z.string()),
@@ -279,7 +284,24 @@ export const UiCopySchema = z.object({
   }),
   low_information: z.object({ title: z.string(), body: z.string() }),
   degraded: z.object({ banner_title: z.string(), banner_body: z.string() }),
-  submit: z.object({ entry_button: z.string(), back_button: z.string() }),
+  submit: z.object({
+    entry_button: z.string(),
+    back_button: z.string(),
+    title: z.string(),
+    framing: z.string(),
+    shown_heading: z.string(),
+    open_heading: z.string(),
+    skipped_note: z.string(),
+    stronger_template: z.string(),
+    all_clear: z.string(),
+  }),
+  skip_dialog: z.object({
+    title_template: z.string(),
+    consequence_intro: z.string(),
+    consequences: z.array(z.string()),
+    keep_button: z.string(),
+    confirm_button: z.string(),
+  }),
   errors: z.object({
     title: z.string(),
     body: z.string(),
@@ -375,6 +397,14 @@ export const ScanViewModelSchema = z.object({
   question: z
     .object({ id: z.string(), pointId: z.string(), text: z.string() })
     .nullable(),
+  // Teacher-perspective lines for the client-side submit read (zero AI, zero
+  // fetch): keyed by pointId, shown for any non-satisfied status.
+  submitPerception: z.record(z.string(), z.string()),
+  // Static weight-descending order of checkpoints, so purely-local status
+  // changes (skip) can move the spotlight sensibly without the client ever
+  // seeing criterion data. The server's computed priority stays authoritative
+  // on every round-trip.
+  weightOrder: z.array(z.string()),
 });
 export type ScanViewModel = z.infer<typeof ScanViewModelSchema>;
 
