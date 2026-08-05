@@ -22,5 +22,61 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Staged checklist reveal (perceived progress instead of token streaming). */
+@keyframes row-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.row-reveal {
+  animation: row-reveal 0.35s ease-out both;
+}
+
+/* ⬜ → ✅ moment: the check mark pops in over ~300ms. */
+@keyframes check-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.row-check {
+  animation: check-pop 0.3s ease-out both;
+}
+
+/* Confirmation panel entrance. */
+@keyframes confirm-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.confirm-pop {
+  animation: confirm-pop 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-reveal,
+  .row-check,
+  .confirm-pop {
+    animation: none;
+  }
 }

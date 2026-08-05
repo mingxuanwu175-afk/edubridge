@@ -11,13 +11,16 @@
 import criterionA1 from "./criteria/A1.json";
 import questionsA1 from "./questions/A1.json";
 import feedbackA1 from "./feedback/A1.json";
+import uiCopyJson from "./ui.json";
 import {
   CriterionSchema,
   QuestionBankSchema,
   FeedbackPackSchema,
+  UiCopySchema,
   type Criterion,
   type QuestionBank,
   type FeedbackPack,
+  type UiCopy,
 } from "@/lib/types";
 
 export interface ContentPack {
@@ -36,6 +39,10 @@ const registry: Record<string, ContentPack> = {
 
 export function getContentPack(criterionId: string): ContentPack | null {
   return registry[criterionId] ?? null;
+}
+
+export function getUiCopy(): UiCopy {
+  return UiCopySchema.parse(uiCopyJson);
 }
 
 export function listCriterionIds(): string[] {

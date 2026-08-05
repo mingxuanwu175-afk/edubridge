@@ -1,0 +1,77 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+interface Props {
+  label: string;
+  placeholder: string;
+  charLimitNote: string;
+  truncationNotice: string;
+  scanLabel: string;
+  value: string;
+  truncated: boolean;
+  busy: boolean;
+  error: string | null;
+  onChange: (text: string) => void;
+  onScan: () => void;
+}
+
+export function DraftInput({
+  label,
+  placeholder,
+  charLimitNote,
+  truncationNotice,
+  scanLabel,
+  value,
+  truncated,
+  busy,
+  error,
+  onChange,
+  onScan,
+}: Props) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+
+  // Desktop gets focus for free; touch devices do not — a popped-up keyboard
+  // would bury the checklist (R7.2).
+  useEffect(() => {
+    if (window.matchMedia("(pointer: fine)").matches) ref.current?.focus();
+  }, []);
+
+  return (
+    <div>
+      <div className="flex items-baseline justify-between">
+        <label htmlFor="draft" className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+          {label}
+        </label>
+        <span className="text-xs text-neutral-400">{charLimitNote}</span>
+      </div>
+      <textarea
+        id="draft"
+        ref={ref}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        rows={10}
+        className="mt-2 w-full resize-y rounded-lg border border-neutral-300 bg-white px-4 py-3 text-[15px] leading-relaxed text-neutral-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus:ring-blue-950"
+      />
+      {truncated && (
+        <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+          {truncationNotice}
+        </p>
+      )}
+      {error && (
+        <p className="mt-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+          {error}
+        </p>
+      )}
+      <button
+        type="button"
+        onClick={onScan}
+        disabled={busy || value.trim().length === 0}
+        className="mt-4 inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        {scanLabel}
+      </button>
+    </div>
+  );
+}

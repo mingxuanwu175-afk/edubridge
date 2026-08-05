@@ -1,10 +1,47 @@
 import { NextResponse } from "next/server";
+import { getContentPack, getUiCopy } from "@/content/registry";
+import { AnalyzeRequestSchema } from "@/lib/types";
+import { runMockScan } from "@/lib/mock";
+import { buildScanViewModel } from "@/lib/viewmodel";
+import { truncateInput } from "@/lib/limits";
 
-// P1 stub — exists to verify the Vercel plan accepts maxDuration=30 before any AI code.
-// Real pipeline lands in P6 (see docs/TECH_SPEC.md §3).
 export const maxDuration = 30;
 export const runtime = "nodejs";
 
-export async function POST() {
-  return NextResponse.json({ stub: "analyze", ready: false });
+/**
+ * Quick Scan endpoint. Business failures never 500 — the pipeline degrades and
+ * still answers 200 (TECH_SPEC §3). Only malformed requests get 400.
+ *
+ * Current stage: serves the mock pipeline (canned verdicts, real copy/priority/
+ * question layers). P6 swaps in rules + LLM behind the same contract.
+ */
+export async function POST(req: Request) {
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "invalid JSON" }, { status: 400 });
+  }
+
+  const parsed = AnalyzeRequestSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "bad request" }, { status: 400 });
+  }
+
+  const pack = getContentPack(parsed.data.criterionId);
+  if (!pack) {
+    return NextResponse.json({ error: "unknown criterion" }, { status: 400 });
+  }
+
+  const { text } = truncateInput(parsed.data.text);
+  const result = runMockScan(pack, text, parsed.data.knownStatuses ?? {});
+  const view = buildScanViewModel(
+    pack,
+    getUiCopy(),
+    result,
+    "en",
+    parsed.data.questionHistory
+  );
+
+  return NextResponse.json({ result, view });
 }

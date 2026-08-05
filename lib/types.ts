@@ -84,6 +84,9 @@ export const CheckpointSchema = z.object({
   anchor: z.string().nullable(), // the ONE upstream checkpoint rationale copy depends on
   name_en: z.string(),
   name_zh: z.string(),
+  estimated_minutes: z.number().int().positive(),
+  why_it_matters_en: z.string(),
+  why_it_matters_zh: z.string(),
   student_description_en: z.string(),
   student_description_zh: z.string(),
   satisfied_test_en: z.string(),
@@ -212,6 +215,71 @@ export const FeedbackPackSchema = z.object({
 export type FeedbackPack = z.infer<typeof FeedbackPackSchema>;
 
 // ---------------------------------------------------------------------------
+// content pack: ui.json (app-level copy, criterion-independent)
+// ---------------------------------------------------------------------------
+
+export const UiCopySchema = z.object({
+  version: z.string(),
+  integrity: z.object({
+    title: z.string(),
+    body: z.string(),
+    positioning: z.string(),
+  }),
+  input: z.object({
+    heading: z.string(),
+    label: z.string(),
+    fallback_placeholder: z.string(),
+    scan_button: z.string(),
+    char_limit_note: z.string(),
+    truncation_notice: z.string(),
+  }),
+  scanning: z.object({
+    stage_reading: z.string(),
+    stage_checking: z.string(),
+    stage_preparing: z.string(),
+  }),
+  checklist: z.object({
+    heading: z.string(),
+    satisfied_heading: z.string(),
+    missing_heading: z.string(),
+    progress_template: z.string(),
+    evidence_prefix: z.string(),
+    skipped_label: z.string(),
+    skipped_action: z.string(),
+    rescan_button: z.string(),
+    start_over: z.string(),
+  }),
+  fixnext: z.object({
+    recommend_label: z.string(),
+    why_label: z.string(),
+    question_label: z.string(),
+    answer_placeholder: z.string(),
+    fix_button_template: z.string(),
+    choose_different: z.string(),
+    gap_picker_heading: z.string(),
+    skip_link: z.string(),
+    all_done_title: z.string(),
+    all_done_body: z.string(),
+  }),
+  confirmation: z.object({ continue_button: z.string() }),
+  revise: z.object({
+    heading: z.string(),
+    generic_body: z.string(),
+    action: z.string(),
+  }),
+  low_information: z.object({ title: z.string(), body: z.string() }),
+  degraded: z.object({ banner_title: z.string(), banner_body: z.string() }),
+  submit: z.object({ entry_button: z.string(), back_button: z.string() }),
+  errors: z.object({
+    title: z.string(),
+    body: z.string(),
+    restart_button: z.string(),
+  }),
+  footer: z.object({ session_note: z.string() }),
+});
+export type UiCopy = z.infer<typeof UiCopySchema>;
+
+// ---------------------------------------------------------------------------
 // runtime: analysis results (server-assembled)
 // ---------------------------------------------------------------------------
 
@@ -263,6 +331,11 @@ export const ChecklistRowVMSchema = z.object({
   statusLabel: z.string(),
   rationale: z.string(),
   evidenceQuote: z.string().nullable(),
+  why: z.string(),
+  estimatedMinutes: z.number(),
+  // Pre-resolved question so "Choose a different gap" needs no round-trip —
+  // null for satisfied rows or an exhausted bank.
+  question: z.object({ id: z.string(), text: z.string() }).nullable(),
 });
 export type ChecklistRowVM = z.infer<typeof ChecklistRowVMSchema>;
 
@@ -275,11 +348,19 @@ export const ScanViewModelSchema = z.object({
   provenance: z.string(),
   mode: z.enum(["full", "low_information"]),
   degraded: z.boolean(),
+  // Labels for every PointStatus so the client can relabel a row it mutates
+  // locally (answer confirmation, skip) without knowing criterion data.
+  statusLabels: z.record(z.string(), z.string()),
   rows: z.array(ChecklistRowVMSchema),
   satisfiedCount: z.number().int().nonnegative(),
   totalCount: z.number().int().positive(),
   priority: z
-    .object({ pointId: z.string(), name: z.string() })
+    .object({
+      pointId: z.string(),
+      name: z.string(),
+      why: z.string(),
+      estimatedMinutes: z.number(),
+    })
     .nullable(),
   question: z
     .object({ id: z.string(), pointId: z.string(), text: z.string() })
@@ -315,12 +396,22 @@ export type QuickCheckSession = z.infer<typeof QuickCheckSessionSchema>;
 // API contracts (TECH_SPEC §3)
 // ---------------------------------------------------------------------------
 
+// The client is criterion-blind, so anything requiring criterion data —
+// priority, question selection — happens server-side. The client contributes
+// only its session history so questions never repeat.
+export const QuestionHistorySchema = z.object({
+  askedIds: z.array(z.string()),
+  timesTargeted: z.record(z.string(), z.number().int().nonnegative()),
+});
+export type QuestionHistory = z.infer<typeof QuestionHistorySchema>;
+
 export const AnalyzeRequestSchema = z.object({
   criterionId: z.string(),
   text: z.string(),
   // Points already confirmed by /api/answer. A re-scan may never overturn
   // them — monotonicity continues across requests.
   knownStatuses: z.record(z.string(), PointStatusSchema).optional(),
+  questionHistory: QuestionHistorySchema.optional(),
   mock: z.boolean().optional(),
 });
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
@@ -337,6 +428,10 @@ export const AnswerRequestSchema = z.object({
   questionId: z.string(),
   answer: z.string(),
   draftText: z.string(),
+  // Current statuses so the server can recompute priority + next question
+  // after this verdict lands (client cannot: it is criterion-blind).
+  knownStatuses: z.record(z.string(), PointStatusSchema).optional(),
+  questionHistory: QuestionHistorySchema.optional(),
   mock: z.boolean().optional(),
 });
 export type AnswerRequest = z.infer<typeof AnswerRequestSchema>;
@@ -349,5 +444,21 @@ export const AnswerResponseSchema = z.object({
   confirmation: z.string().nullable(),
   revisePrompt: z.string().nullable(),
   degraded: z.boolean(),
+  // Rendering-ready replacement row when the verdict changed the checklist.
+  updatedRow: ChecklistRowVMSchema.nullable(),
+  // Server-computed continuation for the reviewing state after ACK.
+  next: z.object({
+    priority: z
+      .object({
+        pointId: z.string(),
+        name: z.string(),
+        why: z.string(),
+        estimatedMinutes: z.number(),
+      })
+      .nullable(),
+    question: z
+      .object({ id: z.string(), pointId: z.string(), text: z.string() })
+      .nullable(),
+  }),
 });
 export type AnswerResponse = z.infer<typeof AnswerResponseSchema>;

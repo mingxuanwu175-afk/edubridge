@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "integrity": {
+    "title": "Academic integrity",
+    "body": "This tool does not generate original ideas or content. It helps you identify gaps in your work and develop your own thinking through structured questions. All content in your assignment must come from your own responses.",
+    "positioning": "It only asks questions. It never writes for you. Use it, close it, submit your own work."
+  },
+  "input": {
+    "heading": "Quick Check",
+    "label": "Your draft",
+    "fallback_placeholder": "Paste your draft.",
+    "scan_button": "Scan my draft",
+    "char_limit_note": "Reads the first 1,500 characters.",
+    "truncation_notice": "Your paste went past 1,500 characters, so the scan read only the beginning. Scan one section at a time to get a read on all of it."
+  },
+  "scanning": {
+    "stage_reading": "Reading your draft…",
+    "stage_checking": "Checking 5 checkpoints…",
+    "stage_preparing": "Preparing your checklist…"
+  },
+  "checklist": {
+    "heading": "Checkpoints",
+    "satisfied_heading": "Satisfied",
+    "missing_heading": "Missing",
+    "progress_template": "{satisfied} of {total} checkpoints complete",
+    "evidence_prefix": "From your text:",
+    "skipped_label": "Skipped",
+    "skipped_action": "Answer it now",
+    "rescan_button": "Re-scan edited draft",
+    "start_over": "Start over"
+  },
+  "fixnext": {
+    "recommend_label": "Fix first",
+    "why_label": "Why this checkpoint matters",
+    "question_label": "One question",
+    "answer_placeholder": "Answer in your own words.",
+    "fix_button_template": "Fix {name} now (approx. {minutes} min)",
+    "choose_different": "Choose a different gap",
+    "gap_picker_heading": "Open gaps",
+    "skip_link": "Skip this question for now",
+    "all_done_title": "Nothing left to fix",
+    "all_done_body": "Every checkpoint is satisfied. Run Can I Submit for the closing read, or re-scan after your next edit."
+  },
+  "confirmation": {
+    "continue_button": "Back to the checklist"
+  },
+  "revise": {
+    "heading": "Not confirmed yet",
+    "generic_body": "Your answer was read, and it did not yet show what this checkpoint needs. The row stays open.",
+    "action": "Revise your draft and re-scan"
+  },
+  "low_information": {
+    "title": "Not much to read yet",
+    "body": "The scan needs a little more text than this to say anything useful. It found the first gap below — answer the question, then paste a fuller draft when you have one."
+  },
+  "degraded": {
+    "banner_title": "AI checking is unavailable right now",
+    "banner_body": "This scan used rule-based detection only. Rules can spot what is clearly absent, and cannot confirm what is present — so no checkpoint is marked satisfied in this mode, rather than guessing."
+  },
+  "submit": {
+    "entry_button": "Can I submit?",
+    "back_button": "Back to Quick Check"
+  },
+  "errors": {
+    "title": "Something broke on our side",
+    "body": "Your draft stays in this browser. Start over to try again.",
+    "restart_button": "Start over"
+  },
+  "footer": {
+    "session_note": "Nothing you paste here is stored on a server. Your session lives in this browser tab and is gone when you close it."
+  }
+}

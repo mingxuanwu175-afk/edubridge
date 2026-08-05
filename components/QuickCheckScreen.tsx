@@ -1,0 +1,234 @@
+"use client";
+
+import { useState } from "react";
+import type { UiCopy } from "@/lib/types";
+import { useQuickCheck } from "@/hooks/useQuickCheck";
+import { fillTemplate } from "@/lib/viewmodel";
+import { INPUT_CHAR_LIMIT } from "@/lib/limits";
+import { IntegrityNotice } from "./IntegrityNotice";
+import { DraftInput } from "./DraftInput";
+import { ScanningStages } from "./ScanningStages";
+import { ProgressChecklist } from "./ProgressChecklist";
+import { FixNextCard } from "./FixNextCard";
+import { GapPicker } from "./GapPicker";
+import { ConfirmationPanel } from "./ConfirmationPanel";
+import { DegradedBanner } from "./DegradedBanner";
+
+interface Props {
+  criterionId: string;
+  title: string;
+  subtitle: string;
+  provenance: string;
+  inputPlaceholder: string;
+  ui: UiCopy;
+}
+
+export function QuickCheckScreen({
+  criterionId,
+  title,
+  subtitle,
+  provenance,
+  inputPlaceholder,
+  ui,
+}: Props) {
+  const { state, dispatch, scan, submitAnswer, reset } = useQuickCheck(criterionId);
+  const [gapPickerOpen, setGapPickerOpen] = useState(false);
+
+  const view = state.view;
+  const inScan = state.phase === "input" || state.phase === "scanning";
+
+  return (
+    <div className="mx-auto w-full max-w-2xl px-6 py-10">
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
+          {title}
+        </h1>
+        <p className="mt-1 text-sm leading-relaxed text-neutral-500">{subtitle}</p>
+      </header>
+
+      <div className="mt-5">
+        <IntegrityNotice
+          title={ui.integrity.title}
+          body={ui.integrity.body}
+          positioning={ui.integrity.positioning}
+        />
+      </div>
+
+      <main className="mt-8 space-y-6">
+        {inScan && (
+          <>
+            <DraftInput
+              label={ui.input.label}
+              placeholder={inputPlaceholder}
+              charLimitNote={ui.input.char_limit_note}
+              truncationNotice={ui.input.truncation_notice}
+              scanLabel={ui.input.scan_button}
+              value={state.draft}
+              truncated={state.truncated}
+              busy={state.phase === "scanning"}
+              error={state.error}
+              onChange={(text) =>
+                dispatch({
+                  type: "SET_DRAFT",
+                  draft: text,
+                  truncated: text.length > INPUT_CHAR_LIMIT,
+                })
+              }
+              onScan={scan}
+            />
+            {state.phase === "scanning" && (
+              <ScanningStages
+                stages={[
+                  ui.scanning.stage_reading,
+                  ui.scanning.stage_checking,
+                  ui.scanning.stage_preparing,
+                ]}
+              />
+            )}
+          </>
+        )}
+
+        {!inScan && view && (
+          <>
+            {view.degraded && (
+              <DegradedBanner
+                title={ui.degraded.banner_title}
+                body={ui.degraded.banner_body}
+              />
+            )}
+            {view.mode === "low_information" && (
+              <div className="rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm dark:border-neutral-800 dark:bg-neutral-900">
+                <p className="font-medium text-neutral-900 dark:text-neutral-100">
+                  {ui.low_information.title}
+                </p>
+                <p className="mt-0.5 leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {ui.low_information.body}
+                </p>
+              </div>
+            )}
+
+            {state.phase === "confirmed" && state.confirmation ? (
+              <ConfirmationPanel
+                text={state.confirmation}
+                continueLabel={ui.confirmation.continue_button}
+                onContinue={() => dispatch({ type: "ACK_CONFIRM" })}
+              />
+            ) : state.phase === "revise" ? (
+              <section className="rounded-xl border-2 border-neutral-300 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900">
+                <p className="font-semibold text-neutral-900 dark:text-neutral-100">
+                  {ui.revise.heading}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {state.revisePrompt ?? ui.revise.generic_body}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-4">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      dispatch({ type: "ACK_REVISE" });
+                      dispatch({ type: "EDIT_DRAFT" });
+                    }}
+                    className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+                  >
+                    {ui.revise.action}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => dispatch({ type: "ACK_REVISE" })}
+                    className="text-sm text-neutral-500 underline-offset-2 hover:underline"
+                  >
+                    {ui.confirmation.continue_button}
+                  </button>
+                </div>
+              </section>
+            ) : state.active.priority ? (
+              <FixNextCard
+                priority={state.active.priority}
+                question={state.active.question}
+                recommendLabel={ui.fixnext.recommend_label}
+                whyLabel={ui.fixnext.why_label}
+                questionLabel={ui.fixnext.question_label}
+                answerPlaceholder={ui.fixnext.answer_placeholder}
+                fixButtonText={fillTemplate(ui.fixnext.fix_button_template, {
+                  name: state.active.priority.name,
+                  minutes: state.active.priority.estimatedMinutes,
+                })}
+                chooseDifferentLabel={ui.fixnext.choose_different}
+                skipLabel={ui.fixnext.skip_link}
+                reviseAction={ui.revise.action}
+                answerDraft={state.answerDraft}
+                busy={state.phase === "verifying"}
+                onAnswerChange={(text) => dispatch({ type: "SET_ANSWER_DRAFT", text })}
+                onSubmit={submitAnswer}
+                onToggleGapPicker={() => setGapPickerOpen((v) => !v)}
+                onSkip={() =>
+                  state.active.priority &&
+                  dispatch({ type: "SKIP_POINT", pointId: state.active.priority.pointId })
+                }
+                onEditDraft={() => dispatch({ type: "EDIT_DRAFT" })}
+              />
+            ) : (
+              <section className="rounded-xl border-2 border-green-200 bg-green-50/60 p-5 dark:border-green-900 dark:bg-green-950/40">
+                <p className="font-semibold text-green-900 dark:text-green-200">
+                  {ui.fixnext.all_done_title}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-green-950/80 dark:text-green-100/80">
+                  {ui.fixnext.all_done_body}
+                </p>
+              </section>
+            )}
+
+            {gapPickerOpen && state.phase === "reviewing" && (
+              <GapPicker
+                heading={ui.fixnext.gap_picker_heading}
+                rows={view.rows}
+                activePointId={state.active.priority?.pointId ?? null}
+                onPick={(pointId) => {
+                  dispatch({ type: "CHOOSE_GAP", pointId });
+                  setGapPickerOpen(false);
+                }}
+              />
+            )}
+
+            <ProgressChecklist
+              rows={view.rows}
+              satisfiedCount={view.satisfiedCount}
+              totalCount={view.totalCount}
+              progressLabel={fillTemplate(ui.checklist.progress_template, {
+                satisfied: view.satisfiedCount,
+                total: view.totalCount,
+              })}
+              evidencePrefix={ui.checklist.evidence_prefix}
+              skippedAction={ui.checklist.skipped_action}
+              activePointId={state.active.priority?.pointId ?? null}
+              animateReveal={state.phase === "reviewing"}
+              onPick={(pointId) => dispatch({ type: "CHOOSE_GAP", pointId })}
+            />
+
+            <div className="flex flex-wrap items-center gap-4 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+              <button
+                type="button"
+                onClick={() => dispatch({ type: "EDIT_DRAFT" })}
+                className="text-sm text-neutral-600 underline-offset-2 hover:underline dark:text-neutral-400"
+              >
+                {ui.checklist.rescan_button}
+              </button>
+              <button
+                type="button"
+                onClick={reset}
+                className="text-sm text-neutral-400 underline-offset-2 hover:underline"
+              >
+                {ui.checklist.start_over}
+              </button>
+            </div>
+          </>
+        )}
+      </main>
+
+      <footer className="mt-12 space-y-1 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+        <p className="text-xs leading-relaxed text-neutral-400">{provenance}</p>
+        <p className="text-xs leading-relaxed text-neutral-400">{ui.footer.session_note}</p>
+      </footer>
+    </div>
+  );
+}

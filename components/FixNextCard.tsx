@@ -1,0 +1,124 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import type { ScanViewModel } from "@/lib/types";
+
+interface Props {
+  priority: NonNullable<ScanViewModel["priority"]>;
+  question: ScanViewModel["question"];
+  recommendLabel: string;
+  whyLabel: string;
+  questionLabel: string;
+  answerPlaceholder: string;
+  fixButtonText: string; // pre-filled template
+  chooseDifferentLabel: string;
+  skipLabel: string;
+  reviseAction: string;
+  answerDraft: string;
+  busy: boolean;
+  onAnswerChange: (text: string) => void;
+  onSubmit: () => void;
+  onToggleGapPicker: () => void;
+  onSkip: () => void;
+  onEditDraft: () => void;
+}
+
+/**
+ * The single primary action area (V1.5 screen spec): priority point, why it
+ * matters, ONE question, answer box, ONE primary button. Everything else on
+ * the page is visually secondary.
+ */
+export function FixNextCard({
+  priority,
+  question,
+  recommendLabel,
+  whyLabel,
+  questionLabel,
+  answerPlaceholder,
+  fixButtonText,
+  chooseDifferentLabel,
+  skipLabel,
+  reviseAction,
+  answerDraft,
+  busy,
+  onAnswerChange,
+  onSubmit,
+  onToggleGapPicker,
+  onSkip,
+  onEditDraft,
+}: Props) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(pointer: fine)").matches) {
+      ref.current?.focus();
+    } else {
+      ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }, [priority.pointId, question?.id]);
+
+  return (
+    <section className="rounded-xl border-2 border-blue-200 bg-white p-5 shadow-sm dark:border-blue-900 dark:bg-neutral-900">
+      <p className="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-400">
+        {recommendLabel}
+      </p>
+      <h2 className="mt-1 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+        {priority.name}
+      </h2>
+      <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+        <span className="font-medium text-neutral-500 dark:text-neutral-500">{whyLabel}: </span>
+        {priority.why}
+      </p>
+
+      {question ? (
+        <>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-neutral-400">
+            {questionLabel}
+          </p>
+          <p className="mt-1 text-[17px] font-medium leading-snug text-neutral-900 dark:text-neutral-50">
+            {question.text}
+          </p>
+          <textarea
+            ref={ref}
+            value={answerDraft}
+            onChange={(e) => onAnswerChange(e.target.value)}
+            placeholder={answerPlaceholder}
+            rows={3}
+            className="mt-3 w-full resize-y rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-[15px] leading-relaxed outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100 dark:focus:ring-blue-950"
+          />
+          <div className="mt-3 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={onSubmit}
+              disabled={busy || answerDraft.trim().length === 0}
+              className="inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {busy ? "…" : fixButtonText}
+            </button>
+            <button
+              type="button"
+              onClick={onToggleGapPicker}
+              className="text-sm text-neutral-500 underline-offset-2 hover:underline"
+            >
+              {chooseDifferentLabel}
+            </button>
+            <button
+              type="button"
+              onClick={onSkip}
+              className="text-sm text-neutral-400 underline-offset-2 hover:underline"
+            >
+              {skipLabel}
+            </button>
+          </div>
+        </>
+      ) : (
+        <button
+          type="button"
+          onClick={onEditDraft}
+          className="mt-4 inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
+        >
+          {reviseAction}
+        </button>
+      )}
+    </section>
+  );
+}
