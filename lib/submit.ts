@@ -21,6 +21,13 @@ export interface SubmitRow {
   skippedNote: string | null;
 }
 
+export interface AnswerGroup {
+  pointId: string;
+  name: string;
+  /** the student's words, verbatim, in the order they were typed */
+  texts: string[];
+}
+
 export interface SubmitReport {
   title: string;
   framing: string;
@@ -30,13 +37,28 @@ export interface SubmitReport {
   strongerLine: string | null;
   /** shown instead of open rows when everything is satisfied */
   allClear: string | null;
+  /**
+   * Verbatim answer collection — nothing rewritten, merged, or added; the
+   * student weaves their own words into the draft themselves. Draft
+   * integration (restructuring their words) is Guided Build territory and
+   * deliberately out of demo scope. Null when no answers were given.
+   */
+  answers: {
+    heading: string;
+    note: string;
+    copyLabel: string;
+    groups: AnswerGroup[];
+    /** plain-text form for the copy button, checkpoint names as headings */
+    plainText: string;
+  } | null;
 }
 
 export function buildSubmitReport(
   view: ScanViewModel,
   ui: UiCopy,
   statuses: Record<string, PointStatus>,
-  priorityPointId: string | null
+  priorityPointId: string | null,
+  sessionAnswers: Record<string, { questionId: string; text: string; at: string }[]> = {}
 ): SubmitReport {
   const toRow = (row: ChecklistRowVM): SubmitRow => {
     const status = statuses[row.pointId] ?? row.status;
@@ -74,6 +96,29 @@ export function buildSubmitReport(
           (view.weightOrder ?? []).indexOf(b.pointId)
       )[0];
 
+  const groups: AnswerGroup[] = view.rows
+    .map((row) => ({
+      pointId: row.pointId,
+      name: row.name,
+      texts: (sessionAnswers[row.pointId] ?? [])
+        .map((a) => a.text)
+        .filter((t) => t.trim().length > 0),
+    }))
+    .filter((g) => g.texts.length > 0);
+
+  const answers =
+    groups.length > 0
+      ? {
+          heading: ui.submit.answers_heading,
+          note: ui.submit.answers_note,
+          copyLabel: ui.submit.copy_button,
+          groups,
+          plainText: groups
+            .map((g) => `${g.name}\n${g.texts.join("\n")}`)
+            .join("\n\n"),
+        }
+      : null;
+
   return {
     title: ui.submit.title,
     framing: ui.submit.framing,
@@ -83,5 +128,6 @@ export function buildSubmitReport(
       ? fillTemplate(ui.submit.stronger_template, { name: priorityRow.name })
       : null,
     allClear: open.length === 0 ? ui.submit.all_clear : null,
+    answers,
   };
 }

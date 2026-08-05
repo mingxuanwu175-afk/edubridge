@@ -40,6 +40,8 @@ export interface QuickCheckState {
   statuses: Record<string, PointStatus>;
   confirmedByAnswer: string[];
   skipped: string[];
+  /** every answer attempt this session, verbatim, grouped by checkpoint */
+  answers: Record<string, { questionId: string; text: string; at: string }[]>;
   questionHistory: QuestionHistory;
   active: {
     priority: ScanViewModel["priority"];
@@ -64,6 +66,7 @@ export const initialState: QuickCheckState = {
   statuses: {},
   confirmedByAnswer: [],
   skipped: [],
+  answers: {},
   questionHistory: { askedIds: [], timesTargeted: {} },
   active: { priority: null, question: null },
   answerDraft: "",
@@ -81,7 +84,7 @@ export type Action =
   | { type: "SCAN_FAIL"; seq: number; error: string }
   | { type: "SET_ANSWER_DRAFT"; text: string }
   | { type: "ANSWER_START"; seq: number }
-  | { type: "ANSWER_OK"; seq: number; response: AnswerResponse }
+  | { type: "ANSWER_OK"; seq: number; response: AnswerResponse; answerText: string }
   | { type: "ANSWER_FAIL"; seq: number; error: string }
   | { type: "ACK_CONFIRM" }
   | { type: "ACK_REVISE" }
@@ -203,6 +206,10 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       const r = action.response;
       const asked = new Set(state.questionHistory.askedIds);
       if (state.active.question) asked.add(state.active.question.id);
+      // timesTargeted counts ANSWER ATTEMPTS (failed ones included) — the
+      // question index for a point is exactly this counter, so a miss makes
+      // the next question for the same point sharper. Pure re-renders never
+      // pass through here and never advance.
       const times = { ...state.questionHistory.timesTargeted };
       times[r.pointId] = (times[r.pointId] ?? 0) + 1;
       const questionHistory = {
@@ -210,12 +217,40 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         timesTargeted: times,
       };
 
+      // Verbatim answer log for the submit read — every attempt, the
+      // student's own words, never rewritten.
+      const answers = {
+        ...state.answers,
+        [r.pointId]: [
+          ...(state.answers[r.pointId] ?? []),
+          {
+            questionId: state.active.question?.id ?? "",
+            text: action.answerText,
+            at: new Date().toISOString(),
+          },
+        ],
+      };
+
+      // Keep the per-row question fresh wherever the server just selected a
+      // newer one (gap picker + re-targeting show the sharper question).
+      const patchRowQuestion = (view: ScanViewModel): ScanViewModel => ({
+        ...view,
+        rows: view.rows.map((row) =>
+          r.next.question && row.pointId === r.next.question.pointId
+            ? {
+                ...row,
+                question: { id: r.next.question.id, text: r.next.question.text },
+              }
+            : row
+        ),
+      });
+
       if (r.status === "satisfied") {
         const statuses = {
           ...state.statuses,
           [r.pointId]: applyStatus(state.statuses[r.pointId], "satisfied"),
         };
-        const view = state.view
+        let view = state.view
           ? {
               ...state.view,
               rows: state.view.rows.map((row) =>
@@ -223,6 +258,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
               ),
             }
           : null;
+        if (view) view = patchRowQuestion(view);
         const satisfiedCount = view
           ? view.rows.filter((row) => row.status === "satisfied").length
           : 0;
@@ -233,6 +269,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           view: view ? { ...view, satisfiedCount } : null,
           confirmation: r.confirmation,
           questionHistory,
+          answers,
           confirmedByAnswer: state.confirmedByAnswer.includes(r.pointId)
             ? state.confirmedByAnswer
             : [...state.confirmedByAnswer, r.pointId],
@@ -251,6 +288,14 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         phase: "revise",
         revisePrompt: r.revisePrompt,
         questionHistory,
+        answers,
+        view: state.view ? patchRowQuestion(state.view) : null,
+        // the same point stays in focus with its next, sharper question
+        active: {
+          priority: r.next.priority ?? state.active.priority,
+          question: r.next.question ?? state.active.question,
+        },
+        answerDraft: "",
         delta: null,
       };
     }
@@ -457,7 +502,12 @@ export function useQuickCheck(criterionId: string) {
       clearTimeout(timer);
       if (!res.ok) throw new Error(`answer failed (${res.status})`);
       const response = (await res.json()) as AnswerResponse;
-      dispatch({ type: "ANSWER_OK", seq, response });
+      dispatch({
+        type: "ANSWER_OK",
+        seq,
+        response,
+        answerText: state.answerDraft,
+      });
     } catch {
       dispatch({
         type: "ANSWER_FAIL",

@@ -127,10 +127,12 @@ export function QuickCheckScreen({
                   view,
                   ui,
                   state.statuses,
-                  state.active.priority?.pointId ?? null
+                  state.active.priority?.pointId ?? null,
+                  state.answers
                 )}
                 shownHeading={ui.submit.shown_heading}
                 openHeading={ui.submit.open_heading}
+                copiedNote={ui.submit.copied_note}
                 backLabel={ui.submit.back_button}
                 onBack={() => dispatch({ type: "CLOSE_SUBMIT" })}
               />

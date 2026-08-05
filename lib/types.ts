@@ -294,6 +294,10 @@ export const UiCopySchema = z.object({
     skipped_note: z.string(),
     stronger_template: z.string(),
     all_clear: z.string(),
+    answers_heading: z.string(),
+    answers_note: z.string(),
+    copy_button: z.string(),
+    copied_note: z.string(),
   }),
   skip_dialog: z.object({
     title_template: z.string(),

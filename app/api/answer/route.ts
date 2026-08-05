@@ -94,6 +94,14 @@ export async function POST(req: Request) {
     timesTargeted: {},
   };
   const askedIds = new Set([...history.askedIds, questionId]);
+  // Question progression (product-owner ruling): the index for a checkpoint
+  // is its ANSWER-ATTEMPT count — this attempt included — capped by the set
+  // length inside selectQuestion. A failed attempt therefore sharpens the
+  // next question for the same point; pure re-renders never advance.
+  const timesAfterAttempt: Record<string, number> = {
+    ...history.timesTargeted,
+    [pointId]: (history.timesTargeted[pointId] ?? 0) + 1,
+  };
 
   const nextPriorityId = selectPriority(pack.criterion, statuses);
   const nextCp = nextPriorityId
@@ -101,13 +109,13 @@ export async function POST(req: Request) {
     : null;
 
   let nextQuestion: AnswerResponse["next"]["question"] = null;
-  // After a miss the student's move is revising the draft, not a second
-  // question on the same point (Quick Check semantics).
-  if (status === "satisfied" && nextCp) {
+  // Selected for both outcomes: on a miss the revise panel still leads, but
+  // the same point's card now waits with the next, sharper question.
+  if (nextCp) {
     const q = selectQuestion(
       pack.questions,
       nextCp.question_set,
-      history.timesTargeted[nextCp.id] ?? 0,
+      timesAfterAttempt[nextCp.id] ?? 0,
       askedIds
     );
     if (q) nextQuestion = { id: q.id, pointId: nextCp.id, text: q.en };

@@ -2,6 +2,12 @@
 
 All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapore.
 
+## Unreleased (post-★2 product-owner rulings)
+
+- **Question progression fix** (user-tested, bug-level): a checkpoint's question index now equals its answer-attempt count (failed attempts included, capped at the set's end) — a wrong answer surfaces the next, sharper question for the same point on its next targeting; pure re-renders never advance. This is what the bank's broad→narrow ordering was for.
+- **Answer collection in the submit read**: "Your answers from this session" groups every attempt verbatim by checkpoint with a copy-as-text button. Boundary held deliberately: nothing is rewritten, merged, or added — the student weaves their own words in themselves. **Backlog**: draft integration (restructuring the student's own answers into a draft) belongs to Guided Build (PRD V1.5 §4.5) and stays out of demo scope.
+- Pending approval (comparison table submitted): full question-bank tone pass, 40 questions EN+ZH rewritten to everyday mentor speech — hard constraints unchanged (open, zero content hints, broad→narrow order, red-line linter green).
+
 ## v0.2.0 — 2026-08-05 (P5–P7: ★可演示#2 — real judgment pipeline live)
 
 - ★1 architect review rulings applied: **GapPicker retained** (an earlier removal instruction was overturned) with an explanatory line ("The recommended gap is a priority, not an order…"); re-scan now shows a visible delta strip (newly complete · remaining · no-longer-confirmed) on top of the existing monotonicity rules.

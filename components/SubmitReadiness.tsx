@@ -1,9 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import type { SubmitReport } from "@/lib/submit";
 
 interface Props {
   report: SubmitReport;
   shownHeading: string;
   openHeading: string;
+  copiedNote: string;
   backLabel: string;
   onBack: () => void;
 }
@@ -13,9 +17,11 @@ export function SubmitReadiness({
   report,
   shownHeading,
   openHeading,
+  copiedNote,
   backLabel,
   onBack,
 }: Props) {
+  const [copied, setCopied] = useState(false);
   return (
     <section className="confirm-pop">
       <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-50">
@@ -87,6 +93,54 @@ export function SubmitReadiness({
               {report.strongerLine}
             </p>
           )}
+        </div>
+      )}
+
+      {report.answers && (
+        <div className="mt-8 border-t border-neutral-200 pt-5 dark:border-neutral-800">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+              {report.answers.heading}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard
+                  .writeText(report.answers!.plainText)
+                  .then(() => {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                  })
+                  .catch(() => {});
+              }}
+              className="text-sm text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+            >
+              {copied ? copiedNote : report.answers.copyLabel}
+            </button>
+          </div>
+          <p className="mt-1 text-sm leading-relaxed text-neutral-500">
+            {report.answers.note}
+          </p>
+          <ul className="mt-3 space-y-3">
+            {report.answers.groups.map((g) => (
+              <li
+                key={g.pointId}
+                className="rounded-lg border border-neutral-200 bg-white px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900"
+              >
+                <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+                  {g.name}
+                </p>
+                {g.texts.map((t, i) => (
+                  <p
+                    key={i}
+                    className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-neutral-700 dark:text-neutral-300"
+                  >
+                    {t}
+                  </p>
+                ))}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
