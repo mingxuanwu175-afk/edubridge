@@ -71,8 +71,12 @@ export async function POST(req: Request) {
       );
       status = judgment.status;
       span = judgment.span;
-    } catch {
+    } catch (err) {
       // Honest degradation: no verdict is invented for the student's answer.
+      console.error(
+        "[answer] adjudication failed, degrading:",
+        err instanceof Error ? `${err.name}: ${err.message}` : String(err)
+      );
       status = "missing";
       span = null;
       degraded = true;

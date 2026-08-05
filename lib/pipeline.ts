@@ -75,9 +75,15 @@ export async function runQuickScan(input: ScanInput): Promise<AnalysisResult> {
       knownStatuses,
       lang,
     });
-  } catch {
-    // Degrade, never throw. Recompute rules defensively in case the failure
-    // happened before/inside runRules.
+  } catch (err) {
+    // Degrade, never throw. Server-side log only — the user sees the banner,
+    // operators see why (Vercel function logs).
+    console.error(
+      "[pipeline] layer2 failed, degrading to rules-only:",
+      err instanceof Error ? `${err.name}: ${err.message}` : String(err)
+    );
+    // Recompute rules defensively in case the failure happened before/inside
+    // runRules.
     try {
       const rules = runRules(pack.criterion, text);
       return rulesOnlyResult(input, rules, "full", true, lang);
