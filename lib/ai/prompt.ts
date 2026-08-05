@@ -40,10 +40,12 @@ problem — A deficiency, failure, or unmet need in the situation AS IT EXISTS
   An intention to build something is NOT a problem.
   A desirable property of a future product is NOT a problem.
   A difficulty stated with no person attached is "uncertain".
-  A difficulty recorded as a row inside a persona card or attribute list
-  ("Common problems: ...", "Frustrations: ...") is at most "uncertain" — the
-  card notes a difficulty as a fact about the user; a problem statement has
-  not been made.
+  A difficulty recorded under a labelled card field — a line introduced by a
+  label and colon such as "Common problems:" or "Frustrations:" — is at most
+  "uncertain" NO MATTER how specific the wording inside the field is. The
+  card notes a difficulty as a fact about the user; specificity inside a card
+  row does not convert a noted difficulty into a stated problem. (A "Problem
+  Statement:" section is not a card field — judge its content normally.)
 
 context — The occasion on which the difficulty appears: place, activity,
   timing, or frequency.
@@ -66,8 +68,11 @@ justification — A consequence, cost, or stake that follows from the problem
   specific occasion of the difficulty — belongs to the problem, not to
   justification. Time spent struggling during the incident, and abandoning the
   attempt ("she gave up", "stopped trying"), are still the incident itself.
-  Narrated incidents alone leave justification "uncertain" at most;
-  "satisfied" needs what follows beyond the incidents themselves: what the
+  When narrated incidents show the user paying a cost — time lost, an attempt
+  abandoned, a use of their time forfeited — justification is exactly
+  "uncertain": a stake is glimpsed but never stated as what follows. Do not
+  drop to "missing" while such visible costs are present, and do not rise to
+  "satisfied" without what follows beyond the incidents themselves: what the
   user loses over time, or what worsens if nothing changes.
   Asserting that the problem is important, without saying what follows from it,
   is "uncertain".

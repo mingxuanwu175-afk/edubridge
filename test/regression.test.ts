@@ -31,14 +31,6 @@ interface FixtureRun {
   mode: string;
 }
 
-function signatureOf(r: FixtureRun): string {
-  return JSON.stringify({
-    s: r.statuses,
-    rc: r.reasonCodes,
-    p: r.priority,
-  });
-}
-
 function toRun(fixtureId: string, result: AnalysisResult): FixtureRun {
   const statuses: Record<string, Verdict> = {};
   const reasonCodes: Record<string, string | null> = {};
@@ -77,13 +69,8 @@ describe.runIf(enabled)("10-fixture regression (real pipeline)", () => {
         runs.push(runResults);
       }
 
-      // ---- score against run 1 -------------------------------------------
-      const first = runs[0];
+      // ---- score EVERY run independently (★2-approved gate) ---------------
       const POINTS = ["persona", "problem", "context", "justification", "evidence"];
-
-      let exact = 0;
-      const misses: string[] = [];
-      const fpSatisfied: string[] = [];
       const FP_GATE = new Set([
         "F1_vague_intent",
         "F3_selfrating_persona",
@@ -91,7 +78,32 @@ describe.runIf(enabled)("10-fixture regression (real pipeline)", () => {
         "F6_stakes_without_problem",
         "F7_sourced_but_faceless",
       ]);
+      // Hard-gate flip semantics (interpretation of the ★2 ruling, flagged
+      // for P11 confirmation): a "hard-gate flip" is a flip that CROSSES a
+      // directional hard gate — satisfied appearing on F9 justification/
+      // evidence, satisfied disappearing on F10 evidence, or any flip on the
+      // exactness fixtures F2/F8 (where any flip breaks a run's 5/5). An
+      // adjacent missing↔uncertain flip on F9 crosses no gate and is legal.
+      const EXACTNESS_FIXTURES = new Set(["F2_causal_trap", "F8_second_language"]);
+      const crossesHardGate = (
+        fixtureId: string,
+        point: string,
+        observed: string[]
+      ): boolean => {
+        if (EXACTNESS_FIXTURES.has(fixtureId)) return true; // any flip breaks 5/5
+        if (
+          fixtureId === "F9_real_lowband_A" &&
+          (point === "justification" || point === "evidence")
+        ) {
+          return observed.includes("satisfied");
+        }
+        if (fixtureId === "F10_survey_attribution" && point === "evidence") {
+          return observed.some((v) => v !== "satisfied");
+        }
+        return false;
+      };
 
+      const fixtureById = new Map<string, Fixture>(FIXTURES.map((f) => [f.id, f]));
       const confusion: Record<string, Record<string, number>> = {};
       const bump = (point: string, expected: string, actual: string) => {
         const key = `${expected}->${actual}`;
@@ -99,77 +111,120 @@ describe.runIf(enabled)("10-fixture regression (real pipeline)", () => {
         confusion[point][key] = (confusion[point][key] ?? 0) + 1;
       };
 
-      const fixtureById = new Map<string, Fixture>(FIXTURES.map((f) => [f.id, f]));
+      interface RunScore {
+        exact: number;
+        misses: string[];
+        fpSatisfied: string[];
+        f2: number;
+        f8: number;
+        f9ok: boolean;
+        f10ok: boolean;
+        priorityHits: number;
+      }
 
-      for (const run of first) {
-        const f = fixtureById.get(run.fixtureId)!;
-        for (const p of POINTS) {
-          const expected = f.expected[p];
-          const actual = run.statuses[p];
-          const expLabel = Array.isArray(expected) ? expected.join("|") : expected;
-          bump(p, expLabel, actual);
-          if (expectationAllows(expected, actual)) {
-            exact++;
-          } else {
-            misses.push(`${f.id}.${p}: expected ${expLabel}, got ${actual}`);
+      const scoreRun = (run: FixtureRun[], tally: boolean): RunScore => {
+        let exact = 0;
+        const misses: string[] = [];
+        const fpSatisfied: string[] = [];
+        const exactOf: Record<string, number> = {};
+        for (const r of run) {
+          const f = fixtureById.get(r.fixtureId)!;
+          let fixtureExact = 0;
+          for (const p of POINTS) {
+            const expected = f.expected[p];
+            const actual = r.statuses[p];
+            const expLabel = Array.isArray(expected) ? expected.join("|") : expected;
+            if (tally) bump(p, expLabel, actual);
+            if (expectationAllows(expected, actual)) {
+              exact++;
+              fixtureExact++;
+            } else {
+              misses.push(`${f.id}.${p}: expected ${expLabel}, got ${actual}`);
+            }
+            if (
+              FP_GATE.has(f.id) &&
+              actual === "satisfied" &&
+              !expectationAllows(expected, "satisfied")
+            ) {
+              fpSatisfied.push(`${f.id}.${p}`);
+            }
           }
-          if (
-            FP_GATE.has(f.id) &&
-            actual === "satisfied" &&
-            !expectationAllows(expected, "satisfied")
-          ) {
-            fpSatisfied.push(`${f.id}.${p}`);
+          exactOf[r.fixtureId] = fixtureExact;
+        }
+        const f9 = run.find((r) => r.fixtureId === "F9_real_lowband_A")!;
+        const f10 = run.find((r) => r.fixtureId === "F10_survey_attribution")!;
+        return {
+          exact,
+          misses,
+          fpSatisfied,
+          f2: exactOf["F2_causal_trap"],
+          f8: exactOf["F8_second_language"],
+          f9ok:
+            f9.statuses.justification !== "satisfied" &&
+            f9.statuses.evidence !== "satisfied",
+          f10ok: f10.statuses.evidence === "satisfied",
+          priorityHits: run.filter(
+            (r) => r.priority === fixtureById.get(r.fixtureId)!.expectedPriority
+          ).length,
+        };
+      };
+
+      const runScores = runs.map((run, i) => scoreRun(run, i === 0));
+
+      // ---- flip audit (allowed: within expectation set, or adjacent tiers
+      // on non-hard points; ANY flip on a hard point fails) -----------------
+      const TIER: Record<string, number> = { satisfied: 2, uncertain: 1, missing: 0 };
+      const disallowedFlips: string[] = [];
+      const flipLog: string[] = [];
+      const reasonFlips: string[] = [];
+      for (const f of FIXTURES) {
+        const perRun = runs.map((run) => run.find((r) => r.fixtureId === f.id)!);
+        for (const p of POINTS) {
+          const observed = perRun.map((r) => r.statuses[p]);
+          const distinct = [...new Set(observed)];
+          if (distinct.length > 1) {
+            const detail = `${f.id}.${p}: ${observed.join("/")}`;
+            flipLog.push(detail);
+            const expected = f.expected[p];
+            const withinSet =
+              Array.isArray(expected) &&
+              distinct.every((v) => expectationAllows(expected, v));
+            const adjacent =
+              distinct.length === 2 &&
+              Math.abs(TIER[distinct[0]] - TIER[distinct[1]]) === 1;
+            const hard = crossesHardGate(f.id, p, observed);
+            if (hard || !(withinSet || adjacent)) {
+              disallowedFlips.push(`${detail}${hard ? " [HARD]" : ""}`);
+            }
+          }
+          const codes = new Set(perRun.map((r) => r.reasonCodes[p] ?? "-"));
+          if (codes.size > 1) {
+            reasonFlips.push(
+              `${f.id}.${p}: ${perRun.map((r) => r.reasonCodes[p] ?? "-").join("/")}`
+            );
           }
         }
       }
 
-      const exactOf = (id: string) => {
-        const run = first.find((r) => r.fixtureId === id)!;
-        const f = fixtureById.get(id)!;
-        return POINTS.filter((p) => expectationAllows(f.expected[p], run.statuses[p]))
-          .length;
-      };
-
-      const f9 = first.find((r) => r.fixtureId === "F9_real_lowband_A")!;
-      const f10 = first.find((r) => r.fixtureId === "F10_survey_attribution")!;
-
-      const priorityHits = first.filter(
-        (r) => r.priority === fixtureById.get(r.fixtureId)!.expectedPriority
-      );
-
-      const signaturesByFixture = FIXTURES.map((f) => {
-        const perRun = runs.map((run) => run.find((r) => r.fixtureId === f.id)!);
-        const sigs = perRun.map(signatureOf);
-        const flips: string[] = [];
-        for (const p of POINTS) {
-          const statuses = new Set(perRun.map((r) => r.statuses[p]));
-          if (statuses.size > 1)
-            flips.push(`${p}: ${perRun.map((r) => r.statuses[p]).join("/")}`);
-          const codes = new Set(perRun.map((r) => r.reasonCodes[p] ?? "-"));
-          if (codes.size > 1)
-            flips.push(
-              `${p}.reason: ${perRun.map((r) => r.reasonCodes[p] ?? "-").join("/")}`
-            );
-        }
-        return { id: f.id, identical: new Set(sigs).size === 1, flips };
-      });
-      const nonDeterministic = signaturesByFixture.filter((s) => !s.identical);
-
       // ---- write the report BEFORE asserting -----------------------------
       const gates = {
         model: process.env.ANALYSIS_MODEL ?? "claude-sonnet-5",
-        verdictExact: `${exact}/50 (gate ≥45)`,
-        falsePositiveSatisfied: fpSatisfied,
-        f2Exact: `${exactOf("F2_causal_trap")}/5 (gate 5)`,
-        f8Exact: `${exactOf("F8_second_language")}/5 (gate 5)`,
-        f9HardGate: {
-          justification: f9.statuses.justification,
-          evidence: f9.statuses.evidence,
-        },
-        f10HardGate: { evidence: f10.statuses.evidence },
-        priority: `${priorityHits.length}/10 (gate 10)`,
-        determinism: nonDeterministic.length === 0 ? "3x identical" : nonDeterministic,
-        misses,
+        gateDefinition:
+          "★2-approved: every run passes all verdict gates; flips only within expectation sets or adjacent non-hard tiers",
+        perRun: runScores.map((s, i) => ({
+          run: i + 1,
+          verdictExact: `${s.exact}/50 (gate ≥45)`,
+          falsePositiveSatisfied: s.fpSatisfied,
+          f2: `${s.f2}/5`,
+          f8: `${s.f8}/5`,
+          f9HardGate: s.f9ok,
+          f10HardGate: s.f10ok,
+          priority: `${s.priorityHits}/10`,
+          misses: s.misses,
+        })),
+        flips: flipLog,
+        disallowedFlips,
+        reasonCodeFlips: reasonFlips,
       };
 
       const stamp = new Date().toISOString().replace(/[:.]/g, "-");
@@ -178,24 +233,26 @@ describe.runIf(enabled)("10-fixture regression (real pipeline)", () => {
       const reportPath = join(dir, `regression-${stamp}.json`);
       writeFileSync(
         reportPath,
-        JSON.stringify({ gates, confusion, runs: first }, null, 2)
+        JSON.stringify({ gates, confusion, runs }, null, 2)
       );
       console.log(`\nregression report: ${reportPath}`);
       console.log(JSON.stringify(gates, null, 2));
 
-      // ---- gates (addendum §3) -------------------------------------------
-      expect(exact, `verdict exact-match ≥45/50; misses:\n${misses.join("\n")}`)
-        .toBeGreaterThanOrEqual(45);
-      expect(fpSatisfied, "false-positive satisfied on F1/F3/F5/F6/F7").toEqual([]);
-      expect(exactOf("F2_causal_trap"), "F2 exact 5/5").toBe(5);
-      expect(exactOf("F8_second_language"), "F8 exact 5/5").toBe(5);
-      expect(f9.statuses.justification, "F9 justification never satisfied").not.toBe(
-        "satisfied"
-      );
-      expect(f9.statuses.evidence, "F9 evidence never satisfied").not.toBe("satisfied");
-      expect(f10.statuses.evidence, "F10 evidence must be satisfied").toBe("satisfied");
-      expect(priorityHits.length, "priority 10/10").toBe(10);
-      expect(nonDeterministic, "determinism x3").toEqual([]);
+      // ---- assert (every run, every gate) --------------------------------
+      runScores.forEach((s, i) => {
+        const label = `run ${i + 1}`;
+        expect(
+          s.exact,
+          `${label} verdict ≥45/50; misses:\n${s.misses.join("\n")}`
+        ).toBeGreaterThanOrEqual(45);
+        expect(s.fpSatisfied, `${label} FP satisfied`).toEqual([]);
+        expect(s.f2, `${label} F2 exact`).toBe(5);
+        expect(s.f8, `${label} F8 exact`).toBe(5);
+        expect(s.f9ok, `${label} F9 hard gate`).toBe(true);
+        expect(s.f10ok, `${label} F10 hard gate`).toBe(true);
+        expect(s.priorityHits, `${label} priority`).toBe(10);
+      });
+      expect(disallowedFlips, "disallowed cross-run flips").toEqual([]);
     },
     1_200_000
   );

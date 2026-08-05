@@ -16,6 +16,7 @@ import { ConfirmationPanel } from "./ConfirmationPanel";
 import { DegradedBanner } from "./DegradedBanner";
 import { SubmitReadiness } from "./SubmitReadiness";
 import { SkipDialog } from "./SkipDialog";
+import { ErrorBoundary } from "./ErrorBoundary";
 
 interface Props {
   criterionId: string;
@@ -46,6 +47,11 @@ export function QuickCheckScreen({
   const inScan = state.phase === "input" || state.phase === "scanning";
 
   return (
+    <ErrorBoundary
+      title={ui.errors.title}
+      body={ui.errors.body}
+      restartLabel={ui.errors.restart_button}
+    >
     <div className="mx-auto w-full max-w-2xl px-6 py-10">
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
@@ -316,5 +322,6 @@ export function QuickCheckScreen({
         <p className="text-xs leading-relaxed text-neutral-400">{ui.footer.session_note}</p>
       </footer>
     </div>
+    </ErrorBoundary>
   );
 }

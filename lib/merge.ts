@@ -102,14 +102,19 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       span = null;
     }
 
-    // reason_code: model's value if allowed, else L1's anti-signal.
+    // reason_code determinization (★2 ruling): when an L1 anti-signal fired,
+    // its deterministic code outranks whatever the model returned — the same
+    // input then always routes to the same rationale string. The model's code
+    // fills in only where lexical rules see nothing.
     const allowed = allowedReasonCodes(pack, cp.id);
-    let reasonCode =
-      modelVerdict?.reason_code && allowed.has(modelVerdict.reason_code)
-        ? modelVerdict.reason_code
-        : null;
-    if (!reasonCode && status !== "satisfied" && l1?.reasonCode) {
+    let reasonCode: string | null = null;
+    if (status !== "satisfied" && l1?.reasonCode) {
       reasonCode = l1.reasonCode;
+    } else if (
+      modelVerdict?.reason_code &&
+      allowed.has(modelVerdict.reason_code)
+    ) {
+      reasonCode = modelVerdict.reason_code;
     }
 
     working[cp.id] = { status, source, reasonCode, span };
@@ -134,6 +139,33 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       d.source = "ai_downgraded";
       d.span = null;
       if (code) d.reasonCode = code;
+    }
+  }
+
+  // Labelled-field gate (the F3 class): a difficulty quoted from inside a
+  // persona-card field ("Common problems:", "Frustrations:") cannot carry a
+  // satisfied problem verdict — the card notes it, a statement was not made.
+  // Deliberately narrow: "Problem Statement:" is a template heading, never a
+  // card field, and stays untouched (F4).
+  const prob = working["problem"];
+  if (prob?.status === "satisfied" && prob.span) {
+    const labelRe = /\b(?:common\s+)?problems?\s*:|frustrations?\s*:/gi;
+    const norm = normText;
+    const spanIdx = norm.indexOf(normalizeForSpan(prob.span));
+    let m: RegExpExecArray | null;
+    while ((m = labelRe.exec(norm)) !== null) {
+      if (/problem statement\s*:/.test(norm.slice(Math.max(0, m.index - 10), m.index + m[0].length))) {
+        continue;
+      }
+      const fieldStart = m.index + m[0].length;
+      const nextLabel = norm.slice(fieldStart).search(/[a-z][a-z ]{1,30}:/);
+      const fieldEnd = nextLabel === -1 ? norm.length : fieldStart + nextLabel;
+      if (spanIdx >= fieldStart && spanIdx < fieldEnd) {
+        prob.status = "uncertain";
+        prob.source = "ai_downgraded";
+        prob.span = null;
+        break;
+      }
     }
   }
 
