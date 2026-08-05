@@ -1,0 +1,176 @@
+{
+  "criterion_id": "A1",
+  "version": "1.2.0",
+  "rationale": {
+    "en": {
+      "cold_start": {
+        "_when": "all five checkpoints missing; overrides all other rationale. persona uses the if_solution_as_problem variant when the problem checkpoint carries reason_code solution_as_problem (addendum v1.2 §7).",
+        "persona": {
+          "default": "No description of a specific user was detected. Nothing in the text yet names a person or group who would use a solution.",
+          "if_solution_as_problem": "No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it."
+        },
+        "problem": "No definition of the problem was detected. The text states an intention to build, and does not state what is going wrong for anyone right now.",
+        "context": "No description of the usage scenario was detected. Nobody has been placed in a situation yet.",
+        "justification": "No explanation of the problem's importance was detected. Nothing in the text states what is at stake.",
+        "evidence": "No data or observation was detected. Nothing outside your own statement stands behind what you wrote."
+      },
+      "persona": {
+        "missing": {
+          "anchor_na": "No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it."
+        },
+        "uncertain": {
+          "anchor_na": "You named who this is for, but did not describe anything that separates this person from anyone else — an age, a role, a daily routine, or a limitation they live with."
+        }
+      },
+      "problem": {
+        "missing": {
+          "anchor_satisfied": "You described who the user is, but did not state what is going wrong for them right now. The text identifies a person, and does not identify a difficulty in their current situation.",
+          "anchor_unsatisfied": "No definition of the problem was detected, and no specific user was detected either. The text says what would be made, and does not say who is facing what failure."
+        },
+        "uncertain": {
+          "anchor_satisfied": "You described who the user is and pointed at a difficulty, but did not state what specifically fails, or at what moment it fails.",
+          "anchor_unsatisfied": "You referred to something that is not working, and the text does not make clear who experiences it. A difficulty was detected with no person attached to it."
+        },
+        "reason_codes": {
+          "solution_as_problem": "You described what you intend to build, but did not describe what is failing without it. The text names a product, and does not name a difficulty that product would answer.",
+          "attribute_wish": "You described a quality you want the solution to have, but did not describe the difficulty that quality would resolve. A desired property was detected; an unmet need was not."
+        }
+      },
+      "context": {
+        "missing": {
+          "anchor_satisfied": "You described who the user is, but did not explain the specific situation in which they encounter this problem.",
+          "anchor_unsatisfied": "No description of the usage scenario was detected, and no specific user was detected either. The text does not place anyone anywhere."
+        },
+        "uncertain": {
+          "anchor_satisfied": "You described who the user is and where this happens, but did not describe what they are doing at the moment the difficulty appears, or how often it appears.",
+          "anchor_unsatisfied": "A setting was detected, and the person inside that setting was not. The text describes a place without describing who is in it."
+        },
+        "reason_codes": {
+          "context_is_persona_attribute": "You listed the surroundings as a fact about the user, but did not describe them as the moment the difficulty happens. A place was detected; an occasion was not."
+        }
+      },
+      "justification": {
+        "missing": {
+          "anchor_satisfied": "You described what the problem is, but did not explain what impact it would have if left unsolved.",
+          "anchor_unsatisfied": "No explanation of the problem's importance was detected, and no defined problem was detected either. The text does not state what is at stake."
+        },
+        "uncertain": {
+          "anchor_satisfied": "You described what the problem is and stated that it matters, but did not state what follows from it — what the user loses, or what gets worse the longer it continues.",
+          "anchor_unsatisfied": "Language about impact was detected with no defined problem behind it. The text says something matters, and does not say what the something is."
+        },
+        "reason_codes": {
+          "restates_cause": "You explained why the problem exists, but did not explain why the problem is worth solving. The text gives the origin of the situation, and does not give its consequences.",
+          "restates_problem": "You restated the problem in different words, but did not add what comes of it. The second statement repeats the first rather than extending it."
+        }
+      },
+      "evidence": {
+        "missing": {
+          "anchor_satisfied": "You described what the problem is, and no personal observation, data, or feedback from others was detected. The problem currently rests on your own statement alone.",
+          "anchor_unsatisfied": "No data or observation was detected, and no defined problem was detected either. The text asserts a situation with nothing standing behind the assertion."
+        },
+        "uncertain": {
+          "anchor_satisfied": "You referred to your own experience of this problem, but did not refer to anyone outside yourself who has met it or confirmed it.",
+          "anchor_unsatisfied": "Something resembling a source was detected, and the problem it supports was never stated."
+        },
+        "reason_codes": {
+          "self_rating": "Numbers were detected in what you wrote, and they describe a preference rather than the problem. The figures record what the user wants, and do not record how often or how badly the difficulty occurs.",
+          "unsourced_claim": {
+            "default": "You wrote that this affects many people, but did not state how that quantity was arrived at. A scale was claimed; nothing was detected that establishes it.",
+            "quantified": "A quantified claim was detected, but no source for it was detected — no survey, measurement, or photograph the assessor could verify. Numbers without a traceable origin do not function as evidence."
+          }
+        }
+      }
+    },
+    "zh": {
+      "cold_start": {
+        "_when": "五项全部 missing 时触发，覆盖其他 rationale。当 problem 的 reason_code 为 solution_as_problem 时 persona 使用 if_solution_as_problem 变体（addendum v1.2 §7）。",
+        "persona": {
+          "default": "未检测到具体使用者的描述。文字里还没有出现会使用这个方案的具体人群。",
+          "if_solution_as_problem": "未检测到对具体使用者的描述。你写下的内容说明了要做什么东西，未说明谁会使用它。"
+        },
+        "problem": "未检测到对问题的定义。文本表达了要动手做什么，未说明此刻谁那里出了什么状况。",
+        "context": "未检测到对使用场景的描述。目前还没有任何人被放进一个具体情境中。",
+        "justification": "未检测到对问题重要性的说明。文本中没有任何内容指出什么正处在风险之中。",
+        "evidence": "未检测到数据或观察。在你自己的陈述之外，没有任何东西支撑你写下的内容。"
+      },
+      "persona": {
+        "missing": { "anchor_na": "未检测到对具体使用者的描述。你写下的内容说明了要做什么东西，未说明谁会使用它。" },
+        "uncertain": { "anchor_na": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。" }
+      },
+      "problem": {
+        "missing": {
+          "anchor_satisfied": "你描述了使用者是谁，未说明他们此刻遇到的具体困难。文本识别出了一个人，未识别出这个人当前处境中什么正在失效。",
+          "anchor_unsatisfied": "未检测到对问题的定义，也未检测到具体的使用者。文本说明了要做什么，未说明谁正面对什么样的失效。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "你描述了使用者是谁，并指向了某种困难，未说明究竟是什么失效了，以及它在哪个时刻失效。",
+          "anchor_unsatisfied": "你提到了某种不顺利的情况，文本未说清这件事发生在谁身上。检测到了困难，未检测到与之对应的人。"
+        },
+        "reason_codes": {
+          "solution_as_problem": "你描述了打算做出什么，未描述在它出现之前什么正在失效。文本给出了一件产品，未给出这件产品所要回应的困难。",
+          "attribute_wish": "你描述了希望方案具备的某种特性，未描述这种特性所要化解的困难。检测到了期望的属性，未检测到未被满足的需求。"
+        }
+      },
+      "context": {
+        "missing": {
+          "anchor_satisfied": "你描述了使用者是谁，未说明他们在什么具体情境下遇到这个问题。",
+          "anchor_unsatisfied": "未检测到对使用场景的描述，也未检测到具体的使用者。文本没有把任何人放进任何地方。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "你描述了使用者是谁以及事情发生在哪里，未描述困难出现的那一刻他们正在做什么，也未说明这种情况出现的频率。",
+          "anchor_unsatisfied": "检测到了一个场所，未检测到身处其中的人。文本描述了地点，未描述谁在那里。"
+        },
+        "reason_codes": {
+          "context_is_persona_attribute": "你把周围环境列成了关于使用者的一项事实，未把它描述成困难发生的那个时刻。检测到了地点，未检测到时机。"
+        }
+      },
+      "justification": {
+        "missing": {
+          "anchor_satisfied": "你描述了问题是什么，未说明如果放着不解决会带来什么影响。",
+          "anchor_unsatisfied": "未检测到对问题重要性的说明，也未检测到被定义清楚的问题。文本未指出什么正处在风险之中。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "你描述了问题是什么，并表示它很重要，未说明由此会引出什么——使用者会失去什么，或者拖得越久什么会越糟。",
+          "anchor_unsatisfied": "检测到了与影响有关的表述，其背后没有被定义清楚的问题。文本说某件事很重要，未说明这件事是什么。"
+        },
+        "reason_codes": {
+          "restates_cause": "你解释了这个问题为什么会存在，未解释这个问题为什么值得解决。文本给出了情况的成因，未给出它的后果。",
+          "restates_problem": "你换了一种说法重述了问题，未补上由它引出的东西。第二句在重复第一句，而不是在往前推。"
+        }
+      },
+      "evidence": {
+        "missing": {
+          "anchor_satisfied": "你描述了问题是什么，未检测到任何个人观察、数据或他人的反馈。这个问题目前只依靠你自己的陈述成立。",
+          "anchor_unsatisfied": "未检测到数据或观察，也未检测到被定义清楚的问题。文本断言了一种情况，这个断言背后空无一物。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "你提到了自己对这个问题的经历，未提到你之外任何遇到过或确认过它的人。",
+          "anchor_unsatisfied": "检测到了类似来源的内容，它所支撑的那个问题始终没有被写出来。"
+        },
+        "reason_codes": {
+          "self_rating": "在你写下的内容中检测到了数字，它们描述的是偏好，而不是问题本身。这些数值记录了使用者想要什么，未记录困难发生的频率或严重程度。",
+          "unsourced_claim": {
+            "default": "你写到这件事影响了很多人，未说明这个数量是怎么得出来的。规模被声称了，未检测到任何能确立它的东西。",
+            "quantified": "检测到量化表述，但未检测到它的来源——没有评审者可以核实的问卷、测量或照片。无法追溯来源的数字不构成证据。"
+          }
+        }
+      }
+    }
+  },
+  "confirmation": {
+    "en": {
+      "persona": "✅  User Persona satisfied\nYou have moved from naming a group to describing a particular person, with attributes that constrain what gets made.\nThis corresponds to the \"specified client or target audience\" in the A1 strand — the assessor needs a user defined tightly enough that every later design decision can be traced back to them.",
+      "problem": "✅  Problem Statement satisfied\nYou are now stating what fails in the situation as it exists, rather than stating what you intend to build.\nThis corresponds to the \"need for a solution\" in A1 — the assessor needs to see that the need exists before the solution does, and that the need belongs to the user rather than to the designer.",
+      "context": "✅  Context satisfied\nYou have placed the user inside a specific moment — where they are, what they are doing, and when the difficulty appears.\nThis corresponds to the situational half of explaining the need in A1 — the assessor needs the problem to occur under real conditions, because those conditions are what the design specification will later be tested against.",
+      "justification": "✅  Justification satisfied\nYou are now not only describing the problem, but explaining why it is worth solving.\nThis corresponds to the \"judgment of problem importance,\" which assessors care most about in A1 — the assessor needs to see that you understand not only \"there is this problem,\" but \"why this problem matters.\"",
+      "evidence": "✅  Evidence satisfied\nYou are now supporting the need with something beyond your own assertion — what was observed, counted, or reported by other people.\nThis corresponds to the \"justify\" half of the A1 strand — the assessor needs a need that is demonstrated rather than claimed, which is why primary observation and sourced figures are treated as the strongest support at this stage."
+    },
+    "zh": {
+      "persona": "✅  用户画像 已达成\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\n这对应 A1 条目中的「特定客户或目标受众」——评估者需要一个足够明确的使用者，明确到后续每一个设计决定都能追溯回他身上。",
+      "problem": "✅  问题陈述 已达成\n你现在陈述的是现有处境中什么正在失效，而不是你打算做出什么。\n这对应 A1 中的「解决问题的必要性」——评估者需要看到需求先于方案存在，并且这个需求属于使用者，而不属于设计者。",
+      "context": "✅  使用情境 已达成\n你把使用者放进了一个具体时刻——他身在何处、正在做什么、困难在何时浮现。\n这对应 A1 中说明需求的情境部分——评估者需要问题发生在真实条件之下，因为后续的设计规格正是要放回这些条件里去检验。",
+      "justification": "✅  必要性论证 已达成\n你现在不只是在描述问题，而是在说明它为什么值得被解决。\n这对应评估者在 A1 中最看重的「对问题重要性的判断」——评估者需要看到你理解的不只是「存在这个问题」，还有「这个问题为什么重要」。",
+      "evidence": "✅  支持性证据 已达成\n你现在用自己断言之外的东西支撑这个需求——被观察到的、被计数的，或者由他人转述的内容。\n这对应 A1 条目中「论证」的那一半——评估者需要一个被展示出来的需求，而不是一个被宣称的需求，这也是一手观察和有出处的数字在这个阶段被看作最有力支撑的原因。"
+    }
+  }
+}

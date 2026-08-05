@@ -35,3 +35,6 @@ yarn-error.log*
 /docs/student_work_notes/
 /docs/source_extracts/
 /materials/
+
+.vercel
+.env*

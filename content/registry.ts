@@ -1,0 +1,43 @@
+/**
+ * SERVER-ONLY content registry — the single extension surface.
+ *
+ * Adding a criterion = adding three JSON files + one entry here. Nothing else
+ * changes: client components never import criterion JSON (architecture
+ * invariant 1); the server assembles a rendering-ready view model.
+ *
+ * Content is zod-parsed at module load so a bad paste fails the build, not a
+ * student's scan.
+ */
+import criterionA1 from "./criteria/A1.json";
+import questionsA1 from "./questions/A1.json";
+import feedbackA1 from "./feedback/A1.json";
+import {
+  CriterionSchema,
+  QuestionBankSchema,
+  FeedbackPackSchema,
+  type Criterion,
+  type QuestionBank,
+  type FeedbackPack,
+} from "@/lib/types";
+
+export interface ContentPack {
+  criterion: Criterion;
+  questions: QuestionBank;
+  feedback: FeedbackPack;
+}
+
+const registry: Record<string, ContentPack> = {
+  A1: {
+    criterion: CriterionSchema.parse(criterionA1),
+    questions: QuestionBankSchema.parse(questionsA1),
+    feedback: FeedbackPackSchema.parse(feedbackA1),
+  },
+};
+
+export function getContentPack(criterionId: string): ContentPack | null {
+  return registry[criterionId] ?? null;
+}
+
+export function listCriterionIds(): string[] {
+  return Object.keys(registry);
+}
