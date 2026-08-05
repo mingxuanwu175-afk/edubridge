@@ -1,0 +1,66 @@
+# CLAUDE.md — EduBridge
+
+EduBridge: an explainable checkpoint-diagnosis tool for IB MYP Design coursework. Students paste their draft; the system shows which rubric checkpoints are satisfied/missing (with a verbatim quote from THEIR OWN text as evidence), asks one guiding question at a time, and never writes content for them.
+
+Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, supersedes conflicting parts of the original PRD) · `docs/TECH_SPEC.md` (architecture) · `docs/A1_judgment_design.md` (all A1 content data: criterion JSON, question bank, copy strings, system prompt, fixtures — paste from here, do not re-invent) · `docs/EXECUTION_PLAN.md` (build order) · `docs/source_rubrics/` (official + teacher rubric verbatim) · `docs/interviews/` (user research transcripts).
+
+## 项目红线 (HARD — never violate, never "temporarily" bypass)
+
+1. **AI 只输出问题和判断，永不输出内容。** No user-facing output may contain content suggestions. Blocklist regex (enforced by `test/redlines.test.ts` over every string in every content JSON): `you can / you could / suggest / for example / e.g. / such as / try writing / 建议 / 例如 / 比如 / 你可以 / 不妨`. The LLM's output schema has no free-text field except `evidenceQuote` (must be a verbatim substring of the student's text, verified server-side).
+2. **任何地方不出现分数或等级预测。** Forbidden in all user-facing strings: `score / marks / grade / level 1-8 / X points / 分数 / 得分 / 评分 / 等级`. "Can I Submit" is preset copy only — structurally incapable of predicting scores.
+3. **引导问题不含内容暗示。** Every question in the question bank must pass: "Does this question hint at any specific content direction?" Bad: "Does your user encounter lighting problems at night?" Good: "In what situation does your user encounter this problem?"
+4. The integrity notice must render at the Quick Scan entry point. Never remove it to "clean up the UI".
+5. The blocklist applies to SYSTEM-authored copy only — never filter the student's own quoted text (students may legitimately write "for example").
+
+## Architecture invariants (violating any of these = bug, not preference)
+
+1. Client components never import criterion JSON. Server assembles the view model. Adding a criterion = adding content JSON files + 3 registry lines, zero component changes.
+2. Rules layer (L1) may assign `missing` only — never `satisfied`. LLM (L2) assigns `satisfied`, but only with an `evidenceQuote` that passes the substring check; failure downgrades to `uncertain`.
+3. `statuses` is monotonic within a scan generation: a ✅ never silently reverts. Only an explicit re-scan of edited text may downgrade, and visibly.
+4. Stale responses are dropped via `requestSeq` in the reducer.
+5. `runQuickScan` never throws. Every failure degrades to rules-only with `degraded: true` and a banner.
+6. `confidence` is internal. It must never reach a component. No score-like number renders anywhere.
+7. Priority and question selection are computed in `lib/priority.ts` / `lib/questions.ts`. Model-returned IDs are advisory; out-of-range values are discarded and recomputed.
+
+## Code style
+
+- TypeScript strict. Zod schemas in `lib/types.ts` are the single source of truth; infer types, never hand-write parallel interfaces.
+- Naming: `checkpoint` in all UI-facing strings (never "scoring point"/"评分点"). Internal ids namespaced (`A1.persona`), stable, never renumbered.
+- User-facing strings live in `content/*.json` — never hardcoded in `.tsx`. Comments explain WHY, not what. Chinese comments fine; user-facing copy goes through content JSON + redlines test.
+- Copy tone: specific, plain, no emoji, no AI-flavored filler, no generic praise ("Great job!"). Confirmation copy = ① what the student did right ② why the rubric cares.
+- Match existing file organization (see TECH_SPEC §9). One component per file. No new top-level directories without asking.
+
+## AI autonomy （Claude 可以自主决定 vs 必须先问）
+
+**Autonomous:** implementation details, refactors that preserve behavior, test writing, styling within the existing design, bug fixes, error handling, performance tweaks.
+
+**Ask first:**
+- Any change to judgment behavior (lexicons, absence rules, merge policy, prompt, model choice)
+- Any edit to content JSON copy (rationale/confirmation/questions) — these are product voice
+- Adding dependencies
+- Changing the API contract or the zod schemas
+- Deleting files; deploy/domain/env configuration changes
+- Anything that touches the red lines above, even tangentially
+- Committing: commit at each milestone with the user's knowledge; never force-push
+
+## SDK traps (verified 2026-08)
+
+- Do NOT send `temperature`/`top_p`/`top_k` — current Anthropic models reject with 400.
+- TS SDK `timeout` is in **milliseconds**.
+- Use `client.messages.parse()` + `zodOutputFormat` for structured output; never hand-roll tool-use for this; never `!`-assert `parsed_output`.
+- No token streaming; the "streaming feel" is `ScanningStages` staged reveal.
+
+## Testing requirements
+
+- Every `lib/` function gets a vitest unit test. Components: test the reducer, not pixels.
+- **Fixture regression is mandatory before AND after any change to prompt/lexicon/model/merge** (10 fixtures, gates per `docs/A1_addendum_G9_and_fixtures.md` §3): verdict ≥45/50; zero false-positive `satisfied` on F1/F3/F5/F6/F7; F2 and F8 exact 5/5; F9 justification/evidence never `satisfied`; F10 evidence must be `satisfied`; priority 10/10; determinism 3× identical.
+- `test/redlines.test.ts` runs over every string in every content JSON — it gates the build.
+- After AI-layer changes, verify degraded mode by removing the API key locally and running the full loop.
+
+## Env
+
+`.env.local`: `ANTHROPIC_API_KEY` (never commit; `.env.example` documents), `ANALYSIS_MODEL` (default claude-sonnet-5), `MOCK_MODE`. Vercel: same vars + `maxDuration=30` in both API routes.
+
+## Commits
+
+English imperative, what+why: `add A1 absence gate (rules may only prove missing)`. Update CHANGELOG.md per milestone — it is the iteration evidence chain for future applications.

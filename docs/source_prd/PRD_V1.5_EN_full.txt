@@ -1,0 +1,795 @@
+
+
+w14:paraId="279AE4FB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="0EA01C20" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">EduBridge
+w14:paraId="7ED52354" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Product Requirements Document
+w14:paraId="2E5F4137" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">V1 — IB MYP Design Academic Improvement System
+w14:paraId="1F50EB5B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">XCL World Academy, Singapore  |  2025  |  CONFIDENTIAL
+w14:paraId="7C7A309B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="534D9B95" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3EA6966C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Document Version
+w14:paraId="7449D753" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">PRD V1.4 — Final Version
+w14:paraId="3A5B88FE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Document Status
+w14:paraId="09C5E6CD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Pending Development Start — execute after requirement validation is completed
+w14:paraId="74114773" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Product Stage
+w14:paraId="3494892E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">MVP (Minimum Viable Product)
+w14:paraId="4F1BF44C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Target Users
+w14:paraId="41C73C8C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Chinese students currently studying in the XCL World Academy IB/MYP program
+w14:paraId="0C49B2CF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Core Scope
+w14:paraId="0A9093B9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">IB MYP Design, 16 criteria from A1-D4
+w14:paraId="7661C150" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">V1 Launch Target
+w14:paraId="078EE732" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 1 Phase 1 (A1-C2): 3 months / Module 2 MVP: 5 months
+w14:paraId="744DDB10" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">V1 Success Criteria
+w14:paraId="0C09668C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">10 trial users · 5 retained users · 2 score-improvement cases · 50% willingness to substitute in user scenarios
+w14:paraId="2C4A0E05" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="7558B0C6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Core Proposition
+w14:paraId="11D9DC0B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Move students from “writing assignments by feeling” to “building high-scoring assignments according to scoring logic”
+w14:paraId="7A03E7B6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Method: gap diagnosis (with rationale) + guided thinking + visual progress + cognitive confirmation + decision support. The system never writes any content for students.
+w14:paraId="73B85205" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="6B6EBEDC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">1. Background and Problem Definition
+w14:paraId="61113EA9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">1.1 Three Layers of Pain Points
+w14:paraId="257F058E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="035C8955" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Layer
+w14:paraId="6615CD2D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Problem
+w14:paraId="62FBCE18" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Current Solution
+w14:paraId="15A473B3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Gap
+w14:paraId="0C7A6420" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">L1
+w14:paraId="69CD8847" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Does not understand rubric requirements
+w14:paraId="109F042A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Teacher PPT, classroom explanation
+w14:paraId="72CB8A30" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">English barrier; no systematic Chinese explanation
+w14:paraId="283A1C1A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">L2
+w14:paraId="2C6171BD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Understands but cannot execute
+w14:paraId="119B2A6F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">ChatGPT (general-purpose)
+w14:paraId="1B82738F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">No rubric-aligned step-by-step feedback mechanism
+w14:paraId="1D657EE5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">L3
+w14:paraId="5081CDC3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Has content, but expression cannot earn marks
+w14:paraId="3C4254D7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Grammarly
+w14:paraId="0D0CE1AF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">No structural optimization for IB scoring logic
+w14:paraId="4A095213" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="46B1E1AE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">1.2 Boundaries of the Teacher PPT (Competitor Analysis)
+w14:paraId="13E20B36" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">What the teacher PPT already solves
+w14:paraId="0BB01175" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Clearly explains the structural requirements of each criterion, provides some examples, and covers about 80% of explicit structure requirements
+w14:paraId="6AC4AD3E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="5FA9C581" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">What the teacher PPT cannot solve (EduBridge’s opportunity)
+w14:paraId="1DCEFF5C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">No feedback mechanism: it cannot tell students “whether what you wrote is correct”
+w14:paraId="2184DA89" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">No quality judgment: it tells you to write justification, but cannot judge whether it is good enough
+w14:paraId="253E9F98" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">No rationale: even if it identifies a missing point, it cannot explain “why the system thinks you are missing this”
+w14:paraId="5054CFAE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">No personalized path: each student gets stuck at different points, and the PPT cannot adapt to individuals
+w14:paraId="5450E570" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">No forced-thinking mechanism: even though the PPT says “ask yourself questions,” 90% of students will not actually ask them
+w14:paraId="06CF941B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="2171F72B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Conclusion: the teacher PPT solves “knowing what to do”; EduBridge solves “whether I did it correctly + why this judgment was made + how to think about the next step.” They complement each other; they do not replace each other.
+w14:paraId="6DFB3A05" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="0C28AE2D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">2. Overall Product Architecture
+w14:paraId="65494BB1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">2.1 V1 Module Composition
+w14:paraId="1D666B27" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="24ABF038" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 1
+w14:paraId="2A8C043C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Scoring Logic Explanation System
+w14:paraId="726728F1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Static cognitive layer — helping students understand “how to earn marks”
+w14:paraId="6E439053" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 2
+w14:paraId="21CFDAE7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">AI-Guided Assignment Construction System
+w14:paraId="77BA6598" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Dynamic execution layer — helping students “actually earn marks”
+w14:paraId="7620B80B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="67950222" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">2.2 V1 Core User Loop
+w14:paraId="6C643737" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Select Criterion (A1-D4)
+w14:paraId="6A823366" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">     ↓
+w14:paraId="27A65898" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Input content (any length)
+w14:paraId="54B394FD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">     ↓
+w14:paraId="0EB0CDF9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Scan — diagnose gaps + rationale + priority recommendation
+w14:paraId="0D794A74" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">     ↓
+w14:paraId="7ECCC28E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Fix Next (main action) — answer one guiding question
+w14:paraId="7E057936" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">     ↓
+w14:paraId="3C10E4AC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Scoring-point checklist updates in real time ⬜ -&gt; ✅ + cognitive-confirmation feedback
+w14:paraId="0D618451" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">     ↓
+w14:paraId="284056A0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Can I Submit — decision
+w14:paraId="334B50CC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="60149309" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Core design principle: each loop must stay within 3 minutes (Quick Check), with progress immediately visible. Users should not have to wait until final submission to feel improvement.
+w14:paraId="57358398" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="439DDEE7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">3. Module 1 — Scoring Logic Explanation System
+w14:paraId="5F00EA8C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">3.1 Functional Positioning
+w14:paraId="07698C79" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 1 is the cognitive entry point of the product. It helps students understand the underlying logic of the IB Design rubric before using Module 2. Its value is to build trust and reduce the entry barrier for Module 2; it is not the core retention driver.
+w14:paraId="61365839" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="08CBC66D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">3.2 Layered Launch Plan (Narrowed V1 Scope)
+w14:paraId="62D777B8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">V1 will not complete all 16 criteria at once. Priority is given to ensuring the implementation quality of Module 2:
+w14:paraId="344290BA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="46452B86" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Phase
+w14:paraId="1372F336" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Scope
+w14:paraId="067DCE77" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Launch Time
+w14:paraId="35D1231B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Phase 1 (must do in V1)
+w14:paraId="17A3AA2E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">A1, A2, B1, B2, C1, C2 — 6 criteria in total
+w14:paraId="0B01643C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Within 3 months
+w14:paraId="26765A0B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Phase 2
+w14:paraId="23B0A34A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Complete B3, B4, C3, C4, D1-D4 — 10 criteria in total
+w14:paraId="37D199E8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">V2 stage
+w14:paraId="4E8E15C1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="158E2CDE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">3.3 Content on Each Criterion Page
+w14:paraId="6D01E4AD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Scoring-standard explanation (official rubric -&gt; student-friendly translation, bilingual Chinese/English)
+w14:paraId="02BD4DED" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Scoring-point checklist (required elements listed one by one)
+w14:paraId="7AAB87D9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">High-scoring vs low-scoring example comparison (with specific reasons for gaining/losing marks)
+w14:paraId="4B6FA0DE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Summary of common lost-mark issues (high-frequency mistakes + improvement suggestions)
+w14:paraId="42F06711" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Template downloads (PPT structure / chart templates)
+w14:paraId="39960ABB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Supplementary resource links (curated videos/tools, maximum 3 per category)
+w14:paraId="14C5A2F9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="12025F69" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Fusion modeling tutorials and curated resources will be provided as a supplementary links area in V1, rather than as a separate large module, to save development resources.
+w14:paraId="5F817A28" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="00B7AA32" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">3.4 Execution Path and Constraints
+w14:paraId="7EBBEB5A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The founder organizes the scoring logic for the 6 Phase 1 criteria (estimated 3-4 weeks)
+w14:paraId="1799F05F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Collect high-scoring assignments from classmates (at least 2 per criterion; use only after written authorization)
+w14:paraId="73EC6E84" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Build the first version of the website, launch the Phase 1 section, and make it publicly accessible
+w14:paraId="00F7E497" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Collect first-round user feedback and iterate content quality
+w14:paraId="4D8BD6B3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3E2F364D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Hard Execution Constraints
+w14:paraId="69AB58CF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Assignment authorization: before collecting any classmate’s assignment, written or screenshot consent must be obtained. No authorization means no use.
+w14:paraId="51631500" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Phase 1 completion standard: all 6 criteria covered; each has at least 2 example comparisons; website publicly accessible
+w14:paraId="66BD6737" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="50D1C712" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">4. Module 2 — AI-Guided Assignment Construction System
+w14:paraId="014EDA87" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">4.1 Academic Integrity Boundary Statement
+w14:paraId="7E142C54" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="55DD8D10" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">What this system is not
+w14:paraId="3AA7F472" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Not a ghostwriting tool — provides no content
+w14:paraId="3F0954A4" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Not a polishing tool — does not rewrite students’ existing words
+w14:paraId="15FC25DD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Not an answer bank — provides no reference answers or template wording
+w14:paraId="7E411B5E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="2D8EC833" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">What this system is
+w14:paraId="6696BE1D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Rubric-aligned Thinking Engine
+w14:paraId="2068BBB9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">At every step, AI outputs “questions,” not “content”
+w14:paraId="1DBA1AF9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">100% of the content that enters the assignment comes from the student’s own answers and thinking
+w14:paraId="199020F5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Self-check standard: “If the AI is turned off, can this student still complete the assignment?” Can complete but more slowly = acceptable; cannot complete = must be redesigned.
+w14:paraId="30E927F0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="489C8E71" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">4.2 Preliminary Step: Select Criterion
+w14:paraId="1D255DEE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Before entering any content, the user must first select the criterion they are currently working on. This is the prerequisite logic for the entire system. All scoring-point checks, guiding questions, and cognitive-confirmation messages are based on this selection.
+w14:paraId="7B3C0EDB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="48BD6326" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Why V1 must require users to select the criterion first and not use automatic recognition
+w14:paraId="6BB68361" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The consequences of misrecognition are serious: A1 checks “user/problem/context/justification,” while B1 checks “design specifications/functional requirements/materials.” One wrong recognition makes the entire analysis fail, and the user will immediately lose trust.
+w14:paraId="7DF74303" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">V1 has insufficient cold-start samples: automatic recognition requires large amounts of training data, and accuracy cannot be guaranteed during cold start
+w14:paraId="2D0E652B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Selecting first has teaching value: it helps users clarify “which part I am working on now” before inputting content, directly matching the cognitive foundation built in Module 1
+w14:paraId="3DEFCAE9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">V2 can add it: after enough samples are accumulated, add “automatic recognition + user confirmation” as an optional shortcut, but V1 will not do this
+w14:paraId="06B4B5A7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="569B22F5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">UI: a dropdown menu or grid selection showing all 16 criteria from A1-D4 with brief descriptions, such as “A1 — Design Brief: describe your design problem and target user.” After selection, the user enters the input page.
+w14:paraId="139DC52C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="0D17217C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">4.3 Functional Component 1: Quick Scan
+w14:paraId="15D951FA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Functional Goal
+w14:paraId="2F9E105A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Let first-time users feel value within 30 seconds. The input box accepts content of any length, from one initial idea to a full assignment paragraph, without requiring users to organize their content first.
+w14:paraId="4D8F9CF1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3372E3D2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Input Steps
+w14:paraId="65815999" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The user selects a criterion (Step 0, required)
+w14:paraId="78CB09BE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Enter any content (one sentence / several descriptive sentences / a full paragraph)
+w14:paraId="684092D8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Click “Analyze”
+w14:paraId="0E39F566" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">See structured diagnostic results within 10 seconds (using streaming output so the result appears gradually)
+w14:paraId="5BFEC542" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The Fix Next main action area is focused by default, allowing the user to type an answer directly
+w14:paraId="4F1C2765" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="448018AE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Supported input types:
+w14:paraId="357499A8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">One initial idea: “I want to make an eco-friendly desk lamp”
+w14:paraId="700C21FE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Several sentences: “I want to design a desk lamp for high school students to solve eye fatigue when they do homework at night”
+w14:paraId="1DE5C66E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Existing assignment paragraph: paste the full content
+w14:paraId="5AC6DC87" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">File upload: PDF or image (V1 prioritizes text input; file upload depends on development resources)
+w14:paraId="32CED641" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="190B6246" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Display 1: Complete User Experience Flow (User Perspective)
+w14:paraId="2025F27F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Below is the complete interface flow that the user actually sees, from input to one full Fix Next interaction loop:
+w14:paraId="2CDAF424" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="635E603F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">0/5 completion (initial idea input):
+w14:paraId="4FFD606C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">A1 — Design Brief   Current completion: 0 / 5 scoring points
+w14:paraId="4D3C90A1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="619A92F8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Missing:
+w14:paraId="22F30E7B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Who is the user? (User Persona)
+w14:paraId="55A95558" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  What is the specific problem? (Problem Statement)
+w14:paraId="6F3ED284" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Usage context (Context)
+w14:paraId="712518DF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Why is it worth solving? (Justification)
+w14:paraId="696DA9D7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Supporting evidence (Evidence)
+w14:paraId="32C7EB84" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="2458B926" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Most important first step: Persona (you need to decide who you are designing for first)
+w14:paraId="487AD267" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Why this point matters: without a specific user, all later problem descriptions become vague
+w14:paraId="162935F7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="09324F6B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Who is your design for?
+w14:paraId="1F97D658" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">[Input box]
+w14:paraId="770FC4A1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="71000E3F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Fix Persona now (approx. 1 min)     Choose a different gap
+w14:paraId="2597B919" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  Primary button (blue)                   Secondary text link (gray)
+w14:paraId="1BDE6D7B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="4D1132D4" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">2/5 completion (partially completed assignment input):
+w14:paraId="6B11FD86" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">A1 — Design Brief   Current completion: 2 / 5 scoring points
+w14:paraId="6553ED50" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="43470F83" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Satisfied:
+w14:paraId="15E1EABE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ✅  Target user (User Persona) defined
+w14:paraId="31D56B0F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ✅  Problem Statement clear
+w14:paraId="1D9217E7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="118418D6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Missing:
+w14:paraId="2E7DAC07" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Context (context description)
+w14:paraId="1A15F348" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Justification (why this problem is worth solving)
+w14:paraId="4112CAE0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Evidence (data or observation support)
+w14:paraId="1B6E5F90" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="623ACB94" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Recommended priority: Justification
+w14:paraId="2E19176E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Why this point matters: this is the key for assessors to judge whether you truly understand the problem
+w14:paraId="7DFB742F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="0079D104" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Why is this problem worth spending time to solve?
+w14:paraId="03DFD592" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">[Input box]
+w14:paraId="648CEB34" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="50689D06" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Fix Justification now (approx. 2 min)     Choose a different gap
+w14:paraId="59F256FE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  Primary button (blue)                           Secondary text link (gray)
+w14:paraId="79A43881" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="58EAF3C5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The two outputs are essentially the same: both “show current status + explain why the priority missing point matters + ask one question to start thinking + recommend the next step through Fix Next.” The only difference is the completion level; they are not two separate logic systems.
+w14:paraId="3296581F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="17D8EA3A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Display 2: System Output Specification (with Rationale, Developer Perspective)
+w14:paraId="006691BB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Each missing item in Quick Scan must include a rationale, using language the user can understand to explain “what the system detected / did not detect.” This is the basis for building user trust: users know the system is judging their content rather than outputting randomly. When users question “Why do you say I have no justification?”, the system must provide an understandable explanation.
+w14:paraId="1846B1C0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="55EE8EA5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">0/5 completion (system output specification):
+w14:paraId="66324AE3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">A1 — Design Brief   Current completion: 0 / 5
+w14:paraId="5CBA6140" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="4FFCFC30" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Missing:
+w14:paraId="44F9859D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  User Persona (target user)
+w14:paraId="5FA28EED" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       Rationale: no description of a specific user was detected
+w14:paraId="2BC6DF0F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Problem Statement (problem description)
+w14:paraId="0916575B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       Rationale: no definition of the problem was detected
+w14:paraId="361B0068" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Context (usage context)
+w14:paraId="61467E57" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       Rationale: no description of the usage scenario was detected
+w14:paraId="7D2E70DC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Justification (why it is worth solving)
+w14:paraId="5B95413E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       Rationale: no explanation of the problem’s importance was detected
+w14:paraId="501FA715" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Evidence (supporting evidence)
+w14:paraId="2FCD2355" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       Rationale: no data or observation was detected
+w14:paraId="6E1DF586" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="1978980E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">2/5 completion (system output specification):
+w14:paraId="3A0C23D1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">A1 — Design Brief   Current completion: 2 / 5
+w14:paraId="203E7EBA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3B424015" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Satisfied:
+w14:paraId="008BFF29" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ✅  User Persona defined
+w14:paraId="451F3624" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ✅  Problem Statement clear
+w14:paraId="2EECA12A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="4B452551" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Missing:
+w14:paraId="2BAFE6B1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Context (usage context)
+w14:paraId="60C6DB62" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       Rationale: you described who the user is, but did not explain the specific situation in which they encounter this problem
+w14:paraId="6BA77890" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Justification (why it is worth solving)
+w14:paraId="3C44F587" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       Rationale: you described what the problem is, but did not explain what impact it would have if left unsolved
+w14:paraId="59F04468" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Evidence (supporting evidence)
+w14:paraId="4F789EAC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       Rationale: no personal observation, data, or feedback from others was detected
+w14:paraId="209ACA1B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="051438B4" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Writing principle for rationale: each rationale must clearly state “what the system detected / did not detect,” not only give a conclusion. Use sentence patterns such as “You described ... but did not ...” so users understand the system’s judgment logic rather than passively accepting a result.
+w14:paraId="032430E8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3B2D60D8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Fix Next: Main Operation Area on the Page (Interaction-Priority Constraint)
+w14:paraId="037BFCFF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Fix Next is the core interaction on the Quick Scan results page. It is not only a button; it is the visual focus of the page and the default action path:
+w14:paraId="2DD1F629" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="6380ED45" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">[ Main operation area — most visually prominent, cursor focused by default ]
+w14:paraId="5F85EBE1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  Name of the current highest-priority missing point
+w14:paraId="6BE5332D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  Why this point matters (one sentence)
+w14:paraId="077712A8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  Guiding question
+w14:paraId="55250380" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  Input box (cursor is here by default, so the user can start typing immediately)
+w14:paraId="1069B9BF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  Primary button: Fix [missing point name] now (approx. X min)
+w14:paraId="5B558084" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3B40C683" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">[ Secondary area — visually lower priority than the main operation area ]
+w14:paraId="6D9D9555" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  Full missing list (expandable to view all gaps)
+w14:paraId="73199F9A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  Choose a different gap (secondary text link)
+w14:paraId="465ECFF2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="774F884F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The Quick Scan results page may have only one primary button, and it must be Fix Next
+w14:paraId="5DD8AF4D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Fix Next must show the estimated time (approx. 1-2 min), so users know the cost is manageable
+w14:paraId="14CEDD62" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Fix Next points to the currently highest-priority missing point, not the list order
+w14:paraId="54D59216" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Fix Next is a recommendation, not a requirement — users can choose another missing point through a secondary entry
+w14:paraId="23A6412D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Fix Next copy must not promise results — do not write “click to improve your score”
+w14:paraId="48A44948" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="4C25C3A8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">4.4 Functional Component 2: Scoring-Point Progress System
+w14:paraId="4D52C0A1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">UI Structure
+w14:paraId="2FE0A674" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">A1 — Design Brief
+w14:paraId="47177A73" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="1BAEB8AF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ✅  User Persona defined
+w14:paraId="7384D217" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ✅  Problem Statement clear
+w14:paraId="4B90BCA5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Context — missing
+w14:paraId="77B8CD44" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⏭  Justification — skipped
+w14:paraId="23A32305" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⬜  Evidence — missing
+w14:paraId="49E22E64" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="0AA314B0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Progress: 2 / 5    ██░░░░░░░░
+w14:paraId="6323ED7B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3C2CCB2E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Three states: ⬜ (not processed) / ✅ (satisfied) / ⏭ (skipped). ⏭ is shown in orange and must be visually distinct from ⬜. A “click to add” text link appears next to ⏭.
+w14:paraId="0CC71672" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="5116BFC7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Behavior Mechanism
+w14:paraId="14893632" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Each time the user answers a guiding question -&gt; the system judges whether the corresponding scoring point is satisfied -&gt; the checklist updates in real time
+w14:paraId="44230CE7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The change from ⬜ -&gt; ✅ must be dynamic (with animation), not shown only after page refresh
+w14:paraId="73ED40B8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Do not display scores — display only the completion ratio X/5, which is an objective fact, not a prediction
+w14:paraId="1DDE1FC6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Support screenshot sharing — the visualization of the completion ratio is a natural product-sharing point
+w14:paraId="0D3F15AF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="31782787" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Cognitive Confirmation Feedback (must trigger after each scoring point is satisfied)
+w14:paraId="7B810022" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Each time a scoring point is satisfied, the system displays cognitive confirmation — “what you did correctly + why the rubric cares about this.” This helps users feel real improvement in IB thinking during each use, before they wait several weeks for actual scores to improve.
+w14:paraId="58345654" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="77166E8E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">✅  Justification satisfied
+w14:paraId="2DF1A197" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3888BC7B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">You are now not only describing the problem,
+w14:paraId="78D69541" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">but explaining why it is worth solving.
+w14:paraId="0AE8F73B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="0BDC7977" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">This corresponds to the “judgment of problem importance,” which assessors care most about in A1 —
+w14:paraId="07BCCE79" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">the assessor needs to see that you understand not only “there is this problem,”
+w14:paraId="5302A7B5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">but “why this problem matters.”
+w14:paraId="0591F526" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="77763004" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Cognitive confirmation vs gamified reward
+w14:paraId="56B54B0F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Gamified reward: +1 / animation — gives dopamine; users will eventually realize this is fake progress and leave
+w14:paraId="27954608" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Cognitive confirmation: “what you did correctly at the rubric level and why the teacher cares about it” — gives real cognitive transfer and creates a long-term moat
+w14:paraId="6B2CEB53" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="1D8A4B37" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Must include two layers: ① what you did correctly ② why the rubric of this criterion cares about it
+w14:paraId="1AAAB012" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Do not write generic encouragement such as “well done” or “keep going”
+w14:paraId="244A45EC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Do not write score predictions or statements such as “this step will move you from a 5 to a 6”
+w14:paraId="3E0A6053" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Each scoring point must have corresponding copy written in advance and must not rely on AI dynamic generation
+w14:paraId="7F32D1E8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="74D0D074" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Before / After Comparison (only for Quick Check mode)
+w14:paraId="66295A62" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Before use: 2 / 5 scoring points satisfied
+w14:paraId="02656A14" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After use: 5 / 5 scoring points satisfied
+w14:paraId="1183421F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Improved scoring points: Context / Justification / Evidence
+w14:paraId="37A26A97" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Note: Before/After is only meaningful for Quick Check (existing draft). In Guided Build (starting from zero), Before is always 0/5; the contrast is stronger and can be shown separately.
+w14:paraId="54BE25C0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="496ABFEA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">4.5 Functional Component 3: Two-Stage Mode System
+w14:paraId="6D6D1FB5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Check and Guided Build are not two parallel paths, but two stages of one path: Guided Build is responsible for “creating content from zero,” while Quick Check is responsible for “verifying whether the content meets the standard.”
+w14:paraId="355A7699" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="69428F02" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Check
+w14:paraId="4EAF6798" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Already wrote part of it
+w14:paraId="6C414BAF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Find all gaps and freely choose which one to fix first
+w14:paraId="077E89CE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Each loop &lt;= 3 minutes
+w14:paraId="0C55921F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Guided Build
+w14:paraId="362F4EDE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">No content yet
+w14:paraId="6D2052C0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">AI guides step by step to build a complete draft from zero
+w14:paraId="1780CD5B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Full flow 15-30 minutes, with at most 3 rounds of follow-up questions
+w14:paraId="7A5E143B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="634041C5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Check — Detailed Design
+w14:paraId="7212D52F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="6A76818D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Dimension
+w14:paraId="1AED6EDB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Check Design
+w14:paraId="119DF450" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User State
+w14:paraId="0225A791" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Already has content, even if it is only one sentence
+w14:paraId="66DD183C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User Psychology
+w14:paraId="4B4470A2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">I wrote something and want to know whether it is enough and what is missing
+w14:paraId="500ADDC4" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System First Step
+w14:paraId="3CB60A71" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Scan all scoring points at once and output a complete satisfied / missing list (with rationale)
+w14:paraId="389C8D2F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Question Rhythm
+w14:paraId="4DAC5842" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The user decides which missing point to handle first; the rhythm is controlled by the user
+w14:paraId="33C58E7B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Number of Questions per Missing Point
+w14:paraId="1348DEEF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Only triggers 1 round of follow-up, giving direction without deep guidance
+w14:paraId="5AC11334" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System Behavior After User Answer
+w14:paraId="5593EBED" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Satisfied -&gt; scoring point updates ✅ + cognitive confirmation / Not satisfied -&gt; no further follow-up; user revises independently and returns to rescan
+w14:paraId="79BBAE75" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Final Output
+w14:paraId="794EE10B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">No integrated draft. The user gets “what is still missing, what is missing, and why,” then returns to revise the assignment independently
+w14:paraId="2775B43A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Use Duration
+w14:paraId="79CF7EB7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Each loop within 3 minutes; high-frequency repeatable use
+w14:paraId="011D1AEF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Suitable Stage
+w14:paraId="086BB843" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Mid-writing / after first draft / before submission; any moment when the user already has content
+w14:paraId="6A6BA889" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="5C290F0E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Check Low-Information Input Handling Rules
+w14:paraId="23C027DB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">When the user input is extremely short or only a vague idea, do not run a full gap scan
+w14:paraId="221519EA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The system identifies only the most basic missing item (usually Persona) and triggers one starting question
+w14:paraId="4E0A75D9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Only give one question and do not enter multi-round follow-up; after the user answers, run the full Quick Scan again
+w14:paraId="0FEEFB69" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Purpose: prevent users from leaving at the first step because they “do not know what to input”
+w14:paraId="2CA0CBFA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="1B3D8FB3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Guided Build — Detailed Design
+w14:paraId="56C9EE5B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="39D9AC98" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Dimension
+w14:paraId="74D531A7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Guided Build Design
+w14:paraId="7565EF0C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User State
+w14:paraId="0E74FC76" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Completely blank, not even knowing where to start
+w14:paraId="0910885E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User Psychology
+w14:paraId="1B8A3C93" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">I do not know how to start and need someone to guide me step by step
+w14:paraId="3A4C71B7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System First Step
+w14:paraId="0D2E01C0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">No scanning; directly starts asking questions from the first scoring point and guides the user to generate content
+w14:paraId="37A0FF2D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Question Rhythm
+w14:paraId="11601881" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The system decides the order, from the first scoring point to the last; the rhythm is controlled by the system
+w14:paraId="186550E2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Number of Questions per Scoring Point
+w14:paraId="4AC16E99" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Can trigger multiple follow-up rounds, maximum 3; after 3 rounds, skipping is allowed
+w14:paraId="4D8EAFAE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System Behavior After User Answer
+w14:paraId="3B5954BF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Satisfied -&gt; ✅ + cognitive confirmation -&gt; automatically move to the next scoring point / Not satisfied -&gt; continue follow-up, up to 3 rounds
+w14:paraId="116E73A5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Final Output
+w14:paraId="43E0FCC5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">AI integrates all user answers into a structured draft (using the user’s original wording, only adjusting structure); after the draft is generated, it must enter Quick Check verification
+w14:paraId="0BC86366" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Use Duration
+w14:paraId="4641F155" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">One complete flow takes 15-30 minutes; low-frequency use
+w14:paraId="2CCD872A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Suitable Stage
+w14:paraId="23C58B23" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">First contact with this criterion; completely not knowing where to start
+w14:paraId="6EC49AE7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="71DFCDA7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Guided Build Three-Stage Flow (Complete)
+w14:paraId="06EED80D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The complete Guided Build flow has three stages and must finally connect to Quick Check verification:
+w14:paraId="39BF0F40" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3EE3C8A6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Stage 1: AI asks questions step by step, and the user answers step by step
+w14:paraId="1DBCA09E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Using A1 as an example, the system guides the user scoring point by scoring point according to the fixed question bank (V1 does not use AI to dynamically generate questions)
+w14:paraId="4636502D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD"> 
+w14:paraId="46111F93" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Complete dialogue example:
+w14:paraId="5FD0ACE0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System: Who is your design for?
+w14:paraId="602F115C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User: High school students
+w14:paraId="44E20E66" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System: What kind of high school students? In what situation?
+w14:paraId="7BF2A62F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User: High school students doing homework at home at night
+w14:paraId="2E4B8DAA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System: What specific problem do they encounter?
+w14:paraId="3FC50B3B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User: The desk lamp angle is fixed, and when writing, the hand blocks the light and creates shadows
+w14:paraId="2C0C17D2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System: Why is this problem worth solving?
+w14:paraId="23636D70" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User: Writing in shadows for a long time makes the eyes very tired
+w14:paraId="504674F3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System: Have you observed this situation, or heard it from someone else?
+w14:paraId="53283A89" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User: I experience this myself, and my classmates do too
+w14:paraId="51281C71" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD"> 
+w14:paraId="1EE38AF6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">One criterion requires about 10-15 dialogue turns and covers all 5 scoring points
+w14:paraId="1FFC87B1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="1EC764D7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Stage 2: AI integrates the user’s answers into a draft
+w14:paraId="3E45F6D3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After all scoring-point answers are completed, the system automatically integrates them into a structured draft
+w14:paraId="7AF56867" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD"> 
+w14:paraId="5716F058" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Draft example (based on the dialogue above):
+w14:paraId="7C2CD30D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User Persona: high school students who do homework at home at night and need to use a desk lamp for long study tasks
+w14:paraId="4CF527E0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Problem Statement: the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper, reducing the clarity of reading and writing
+w14:paraId="4B1D8BF3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Justification: writing in shadowed conditions for a long time can accelerate eye fatigue and affect study efficiency and visual health
+w14:paraId="25923F69" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Evidence: the personal experiences of the founder and classmates confirm that this problem is common
+w14:paraId="24DDE4E7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD"> 
+w14:paraId="224A3E15" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Key compliance point: every sentence in the draft comes from the user’s answers. The system only organizes structure and makes the language more written; it adds no new ideas
+w14:paraId="5A951553" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Boundary: if the user says “I don’t know what justification is,” AI must never provide content. It must continue asking questions until the user says it themselves
+w14:paraId="2577A3ED" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="7A07F16C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Stage 3: User reviews the draft + mandatory Quick Check verification
+w14:paraId="4E13C596" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After receiving the draft, the user must first review every sentence and confirm that it is their own meaning
+w14:paraId="14EB9D4E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The user copies the draft into their own assignment (PPT / document) and modifies it as needed
+w14:paraId="3D3F40D0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Optional: enter the third-layer expression optimization to turn spoken language into academic English (content unchanged; only expression changed)
+w14:paraId="5AA611E5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD"> 
+w14:paraId="1AFCFE8D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Mandatory re-check: after the draft is generated, the page shows only one button:
+w14:paraId="18D7B2C5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">“Draft generated — after copying it into your assignment, click to verify”
+w14:paraId="1A86A880" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After clicking, the user enters Quick Check. The input box is pre-filled with the draft content, and the user scans the version after their own modifications
+w14:paraId="6E455969" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Do not give users a “directly complete” option; skipping verification means giving up the product’s core guarantee
+w14:paraId="0B294A2D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD"> 
+w14:paraId="786C1B29" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Additional value of mandatory re-check: during Quick Check scanning, there will be a Before/After comparison (before use 0/5 -&gt; after use X/5), which is the most persuasive value-display moment in the product
+w14:paraId="08E598C9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="7564D825" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Complete Specification for the Skip Button
+w14:paraId="70EB1BF6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Users may choose to skip any guiding question at any time, but the system must fully explain the consequences.
+w14:paraId="6CCBC7FE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="0E6D061C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Skip entry style:
+w14:paraId="6C6F8B6E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">[ Submit answer ]        Skip this question first
+w14:paraId="1C9150E3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  Primary button (blue)    Gray small-text link (not prominent)
+w14:paraId="1F03107E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3C9EF2A3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Clicking skip triggers a confirmation pop-up:
+w14:paraId="70CBB111" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Are you sure you want to skip Justification?
+w14:paraId="03689851" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="1F1CDADA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Justification is the highest-weight scoring point in A1.
+w14:paraId="13527C1D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="73625D13" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After skipping:
+w14:paraId="08C6170D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  • Marked as “skipped” ⏭
+w14:paraId="3DE1D788" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  • This part will be left blank in the final draft
+w14:paraId="4F9B7736" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  • It will be marked as missing during Quick Check verification
+w14:paraId="63A6DA0B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  • The corresponding marks may not be earned
+w14:paraId="688AB625" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="4AB98E20" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">[ Cancel, continue answering ]      [ Confirm skip ]
+w14:paraId="7AF0E764" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  Primary button (blue)              Secondary button (gray)
+w14:paraId="5870F5B1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="7A1FDCB4" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Status marking and handling after skipping:
+w14:paraId="7E6C58F5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The progress checklist displays ⏭ (orange), with a “click to add” text link next to it
+w14:paraId="66ABBFF1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Show a short impact explanation as a warning: “Justification explains why this problem is worth solving. Without it, the assessor may not be able to judge whether you understand the value of the problem.”
+w14:paraId="172A1F9C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After all steps are completed, clicking “Generate Draft” triggers a summary reminder if any items were skipped:
+w14:paraId="22B5AF2B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="65F99D39" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">You have 2 scoring points unfinished
+w14:paraId="41BBA0FF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3DBBBD42" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">⏭  Justification (highest weight in A1)
+w14:paraId="4ECF768D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">⏭  Evidence
+w14:paraId="104CDDEC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="14CD6CCA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">[ Go back and add these two sections ]
+w14:paraId="2C6C94D8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">[ Continue generating the draft and leave these two sections blank ]
+w14:paraId="224FCC3E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="1E30AB32" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Skipped sections in the draft display a placeholder: “[ You skipped this section — you can add it in Quick Check ]”
+w14:paraId="1E1459F4" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">When entering Quick Check verification, skipped items appear in the missing list. Users can choose to add them or use Can I Submit for decision support
+w14:paraId="75FF542E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="0A18402F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Design principle: the product has already warned the user three times (pop-up / impact explanation / summary reminder). After the user makes an informed choice, the product no longer blocks them. Some users only need a passing result, and that is their right.
+w14:paraId="41F52608" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3CC06418" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Guided Build Interruption and Recovery
+w14:paraId="3D1AF386" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The Guided Build flow may last 15-30 minutes and must support interruption and recovery; otherwise, users who close the page midway will not return.
+w14:paraId="45C05CD9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="08F8CCB5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">When the user exits at any question node, the system automatically saves the current progress (answered questions and satisfied scoring points)
+w14:paraId="72534590" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">On the next entry, the page displays by default: “Continue where you left off — A1, 3/5 scoring points completed”
+w14:paraId="6E7F3B29" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The page displays the current number of completed questions / remaining questions, so the user knows how far they still have to go
+w14:paraId="11DC32CB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">For users who skip several questions consecutively, the system prompts: “You have skipped a lot of content. Would you like to switch to Quick Check mode?”
+w14:paraId="69C8A1BF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="539388FE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">4.6 Functional Component 4: Can I Submit
+w14:paraId="25157C0A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Functional Goal
+w14:paraId="225B419E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Upgrade the product from an “optimization tool” to a “decision tool.” The most real question users have before submitting an assignment is “Can I submit this now?” This feature directly answers that question and translates it into the likely perception from the teacher’s perspective.
+w14:paraId="398655D5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="7851779E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Trigger Method
+w14:paraId="4FCD86F6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">On the scoring-point progress checklist page, users can click “Can I Submit?” at any time
+w14:paraId="7F175760" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">It can be used without waiting for all scoring points to be satisfied
+w14:paraId="0BF95871" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="76D28BC6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System Output Format (including teacher-perspective translation)
+w14:paraId="17215FFF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">A1 — Design Brief Current Status
+w14:paraId="5B513F6A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="08B315B6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ✅  Basic structure is complete (3/5 key points satisfied)
+w14:paraId="11DB8DF4" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="510A92A2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⚠   Justification is currently weak
+w14:paraId="7A6A533A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       This is the highest-weight scoring point in A1
+w14:paraId="3708EEC6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       If submitted now, the assessor may see that you defined the problem,
+w14:paraId="1DCD3399" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       but may find it difficult to judge whether you truly understand why this problem matters
+w14:paraId="2CF48AD1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="2B201DB8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">  ⚠   Context is not specific enough
+w14:paraId="680B0ECA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       Specific contextual description is missing
+w14:paraId="167D4A2F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">       If submitted now, the assessor may feel that your design lacks support from a real usage scenario
+w14:paraId="610A337A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="57783FDD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">If you want to make it stronger: prioritize Justification (largest impact)
+w14:paraId="5D76C616" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="46F72EFF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Design principles for “teacher-perspective translation”:
+w14:paraId="75E171F6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Translate system judgments into “the intuitive perception of an assessor while reading,” helping users understand the real impact of what is missing
+w14:paraId="3BF72BC5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Do not predict scores; do not write “you are probably around 5-6 points”
+w14:paraId="6AEAFAE8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Use neutral language and avoid value judgments (do not write “your writing is bad”)
+w14:paraId="4DDDC6ED" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Each weakness must include two layers: “why it affects scoring + how the teacher may perceive it”
+w14:paraId="0D72B6A9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="64ECF12A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">4.7 Three-Layer Content Architecture of AI Guidance
+w14:paraId="289698EE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The guidance logic of Module 2 is divided into three content layers. Each layer has strictly separate responsibilities and must not be mixed:
+w14:paraId="13D20F0E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="2A3D8344" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Layer 1: Rubric Structure Alignment Layer (scoring skeleton)
+w14:paraId="7FCFB7CC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Responsibility: detect whether the assignment structure is complete; only judge “present / absent,” not content quality
+w14:paraId="2361E1D3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD"> 
+w14:paraId="175A4FCC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Using A1 as an example, check whether five scoring points exist (Persona / Problem / Context / Justification / Evidence)
+w14:paraId="4024B6AD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Output: satisfied list + missing list + rationale for each missing point + priority ranking
+w14:paraId="6A6AE944" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Do not output scores; only output “you currently satisfy 2/5 scoring points”
+w14:paraId="3D246AEB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="55125E51" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Layer 2: Thinking Quality Guidance Layer (scoring depth — core competitiveness)
+w14:paraId="7DC606AD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Responsibility: force “ordinary ideas” into “high-scoring logic” through step-by-step questions that push students to think deeply
+w14:paraId="5DFC991C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD"> 
+w14:paraId="6E8454C7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Socratic follow-up chain example:
+w14:paraId="087C30B6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Student writes “the lamp should be easy to use”
+w14:paraId="3C39C49D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">AI asks: “What does easy to use mean? Easy for whom? In what situation?”
+w14:paraId="30E28F6D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After the student answers: “Why is this situation worth solving specifically? Is there data or observation to support it?”
+w14:paraId="0FB303CA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After the student answers again, AI organizes and confirms: “You mean: when students do homework at night, the fixed lamp angle causes shadows to block the reading area, affecting concentration and eye health. Is this description accurate?”
+w14:paraId="69CAE862" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Key: in this organizing-confirmation step, AI only uses the student’s own words and adds no new content
+w14:paraId="4DF0CB95" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD"> 
+w14:paraId="4AE68B1C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Follow-up mechanism for insufficient answers: answer not specific enough -&gt; AI continues asking -&gt; maximum 3 rounds -&gt; after the 3rd round, trigger skip option
+w14:paraId="5AAE7D01" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="046AC75B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Layer 3: Expression Optimization Layer (scoring precision, optional)
+w14:paraId="1BCFFF51" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Responsibility: optimize the language and structural expression of the student’s existing content so assessors can more easily recognize scoring points
+w14:paraId="6E5F5D03" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Trigger timing: after the second-layer guidance is completed, the student actively chooses it; it is not required
+w14:paraId="140C3D9F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD"> 
+w14:paraId="5D94E27F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Language optimization example: “the lamp can adjust its angle” -&gt; “The adjustable arm enables the user to direct light precisely, minimising shadow interference during extended writing tasks.”
+w14:paraId="0E3E3B3C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Structural optimization: split dense paragraphs into bullet points + subheadings + logical structure to improve assessor reading efficiency
+w14:paraId="76171EE9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD"> 
+w14:paraId="54924AA5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Strictly not allowed: do not optimize content the student did not mention; do not choose examples for the student; do not provide reference answers
+w14:paraId="0A88BD69" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Visual optimization (implemented in V3, not V1): icon / color / layout suggestions
+w14:paraId="0D593B00" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3B3B2ACE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">4.8 Complete User Flow
+w14:paraId="4FA76E20" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Check Complete Path
+w14:paraId="72F92316" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User state: already has content. Core loop: Scan -&gt; Fix -&gt; Scan. Each loop stays within 3 minutes:
+w14:paraId="39C65EF8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="2409E88F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Step
+w14:paraId="1C38C6E1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Action
+w14:paraId="0D4FB250" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System Behavior
+w14:paraId="56F52BB4" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">0
+w14:paraId="0E8D35E1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Select Criterion
+w14:paraId="0785FC6D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Select A1-D4 from the dropdown menu; analysis cannot start without selection
+w14:paraId="06EB87B7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">1
+w14:paraId="6F809A7E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Input content
+w14:paraId="74CA0308" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The input box accepts content of any length; extremely short input triggers the low-information path (only one starting question)
+w14:paraId="1E853FCC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">2
+w14:paraId="33284D49" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Scan
+w14:paraId="24F470C2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System output: completion X/5 + satisfied list + missing list (with rationale) + priority recommendation
+w14:paraId="00057217" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">3
+w14:paraId="6F0D805B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Fix Next
+w14:paraId="32D608E1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The page’s visual focus lands on the main operation area: priority missing point + why it matters + guiding question + input box
+w14:paraId="496E8F31" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">4
+w14:paraId="37177DFC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Answer question
+w14:paraId="10B83AA2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The user enters an answer; the system judges whether the scoring point is satisfied; satisfied -&gt; ✅ + cognitive confirmation; not satisfied -&gt; prompt user to rewrite and rescan
+w14:paraId="0D2B3ACD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">5
+w14:paraId="282D4D3C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Loop
+w14:paraId="47EBF0A7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After revising the assignment, the user pastes it again -&gt; Quick Scan -&gt; Fix Next, looping until satisfied
+w14:paraId="7A8E8226" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">6
+w14:paraId="42EB530D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Can I Submit
+w14:paraId="4CA1DEF6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Can be triggered at any time, outputting scoring-point status + teacher-perspective perceived consequences + priority strengthening suggestion
+w14:paraId="771BDB68" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="5A58E965" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Guided Build Complete Path
+w14:paraId="3C92180D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User state: completely blank. Full flow: 15-30 minutes, finally linked to Quick Check verification:
+w14:paraId="4877A6FA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="175D38FB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Step
+w14:paraId="1281D184" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Action
+w14:paraId="1B3A47D0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System Behavior
+w14:paraId="367CD937" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">0
+w14:paraId="4030EDDB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Select Criterion
+w14:paraId="0B11229C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Same as Quick Check
+w14:paraId="6DBD3425" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">1
+w14:paraId="7A6DB4BD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Select Guided Build
+w14:paraId="76F3BC90" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Enter the from-zero guidance flow
+w14:paraId="4C2F79D6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">2
+w14:paraId="4914EEA8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Stage 1: Step-by-step guidance
+w14:paraId="50B1BAC9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The system starts from the first scoring point and asks step by step according to the fixed question bank; after each question, it waits for the user’s answer before moving forward; if unsatisfied, it asks follow-up questions (maximum 3 rounds); skipping is available at any time (triggers confirmation pop-up)
+w14:paraId="1D2EFDBD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">3
+w14:paraId="53229A78" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Interruption recovery
+w14:paraId="5B2CD592" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After exiting at any node, progress is automatically saved; the next entry displays “Continue where you left off”
+w14:paraId="2E6D45CF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">4
+w14:paraId="0B7072DB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Stage 2: Integrate draft
+w14:paraId="7778F260" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After all scoring points are completed, the system integrates all user answers into a structured draft (using the user’s original wording, only adjusting structure); the page displays “This content was generated from your X answers”
+w14:paraId="4895E88D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">5
+w14:paraId="57021B0B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Stage 3: Review draft
+w14:paraId="4FCBE384" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The user reviews the draft and confirms every sentence is their own meaning; optional language-expression optimization is available (third layer)
+w14:paraId="6B5996DA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">6
+w14:paraId="0580A8BC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Mandatory Quick Check
+w14:paraId="56C6C6CF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The page shows only one button: “Draft generated — after copying it into your assignment, click to verify”; enter Quick Check, the input box is pre-filled with the draft, and the user scans the modified version after pasting
+w14:paraId="269A7297" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">7
+w14:paraId="2819D727" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Check loop
+w14:paraId="0B408B72" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Same as Quick Check steps 2-6, until the user is satisfied
+w14:paraId="57EA6129" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">8
+w14:paraId="2A627DA6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Can I Submit
+w14:paraId="31534F5E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Submit decision
+w14:paraId="3CC2E19D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="753D61DC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Value of the linked design: when Guided Build ends and enters Quick Check, the Before/After comparison is the most direct (0/5 -&gt; X/5). This is the most persuasive value-display moment in the product.
+w14:paraId="20694DEA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="729B35E9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">5. AI System Architecture
+w14:paraId="0024F9DF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">5.1 Overall Principle: Rules First, AI Assisted
+w14:paraId="3B4A6976" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">V1 uses a “rules first + AI assisted” architecture and does not rely on AI to judge all content independently:
+w14:paraId="09D1D2B8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">If the system relies entirely on AI to judge “whether this paragraph has justification,” accuracy is about 70%, and the 30% wrong judgments will cause users to lose trust
+w14:paraId="54EF5558" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">A rules-first architecture can raise accuracy above 90%, and the judgment results are explainable (it can tell users “why”)
+w14:paraId="2D3B865F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">During cold start, there is no user data, so the quality of AI dynamically generated content cannot be guaranteed
+w14:paraId="262B3F87" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="6418B243" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">5.2 Prerequisite Logic: Criterion Selection
+w14:paraId="4241C18F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Before receiving any input, the system must confirm the current criterion. V1 uses active user selection and does not do automatic recognition (see 4.2 for reasons). Once the criterion is confirmed, all subsequent logic (scoring-point rules, question bank, cognitive-confirmation copy) runs based on that criterion. The selection is saved during the session, and the user can switch at any time.
+w14:paraId="6919E63B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="0BC52711" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">5.3 Three-Layer Judgment Logic
+w14:paraId="39A719C3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Layer 1: Rule Engine (does not rely on AI)
+w14:paraId="642FDD35" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Manually write judgment rules for each criterion, clearly defining “what kind of content counts as satisfying this scoring point.” The rule engine performs the initial judgment and outputs three states: “satisfied / uncertain / missing.” The rationale copy (shown to users as “why the system made this judgment”) is also preset in this layer and does not rely on AI generation.
+w14:paraId="3B7B6160" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3291A8B2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Layer 2: AI Judgment Layer (assists the rule engine)
+w14:paraId="6C9C93DE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After the rule engine completes the initial judgment, AI performs a second confirmation and handles boundary cases not covered by the rules, such as unusual wording that still satisfies the meaning. AI outputs structured judgment results: a list of satisfied scoring points, missing points, priority, and the ID of the next guiding question. AI must never output content suggestions.
+w14:paraId="06BD1A7B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="2A8422D0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Layer 3: Question Bank Trigger Layer (fixed question bank, no dynamic generation)
+w14:paraId="10096DD1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Based on the next question ID in the AI judgment result, the system retrieves the corresponding question from the preset question bank. The question bank is grouped by criterion; each scoring point has about 8-12 questions arranged in logical order. In V1, all questions must come from the question bank, and AI is not allowed to dynamically generate questions (cold-start quality risk).
+w14:paraId="775B5E07" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3892D56A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">5.4 Tech Stack
+w14:paraId="49C7D18E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="4A6F0A71" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Frontend
+w14:paraId="3316D39D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">React or HTML/CSS — focus on interaction logic; V1 does not pursue visual polish
+w14:paraId="2E954ECE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Backend
+w14:paraId="6F8B7989" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Node.js or Python (Flask) — handles AI API calls and state management
+w14:paraId="23990ED1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">AI
+w14:paraId="607D9AF2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">OpenAI (GPT-4o) or Anthropic (Claude) — used with a preset System Prompt to strictly restrict output type; no content suggestions, only structured judgment results and question IDs
+w14:paraId="7F81BB5A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">AI Cost
+w14:paraId="7F8F75C0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Each AI call uses about 700-1600 tokens and costs less than $0.003; during V1 (10-50 users), monthly cost is under $5 and can be ignored
+w14:paraId="7D60EB89" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Database
+w14:paraId="704B1B50" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Supabase or Airtable — stores criterion rules, question bank, user session progress, and cognitive-confirmation copy
+w14:paraId="6E4C366B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Streaming
+w14:paraId="1D6D6878" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Use Streaming API — lets users see results appear gradually, solving perceived response-time issues (target &lt; 10 seconds)
+w14:paraId="2E1F5987" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Session saving
+w14:paraId="70DA039A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">After the user exits, the current criterion, completed questions, and satisfied scoring points are automatically saved; they can be recovered next time
+w14:paraId="3907D865" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="3500918B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System Prompt note: the System Prompt is the instruction set sent to the AI before each AI call. It tells the AI “what you can do and what you cannot do.” It is the actual technical enforcement mechanism for academic-integrity constraints, not just a statement. Each call loads only the rules for the current criterion, rather than placing all criteria into one prompt (to control token cost).
+w14:paraId="343F612F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="46F217ED" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">6. Academic Integrity Red Lines (Hard Product Constraints)
+w14:paraId="094C7AF7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The following three red lines are hard constraints in product design, not soft suggestions. Every new feature design must first pass these three tests.
+w14:paraId="545AF49B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="56DA357D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Red Line 1: AI outputs no content, only questions and judgments
+w14:paraId="5AC18077" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Violation
+w14:paraId="4D5A461A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Scan output: “Missing: Justification / Suggestion: you can write that this problem affects students’ study efficiency”
+w14:paraId="11F2A3C2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Compliant behavior
+w14:paraId="10D32685" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Scan output: “Missing: Justification / Rationale: you described what the problem is, but did not explain what impact it would have if left unsolved / Question: why is this problem worth solving?”
+w14:paraId="14F99EEB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Enforcement mechanism
+w14:paraId="41079270" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">At the System Prompt layer, strictly constrain the AI output format so it can only output diagnostic results, rationale, and question IDs. Any output containing “you can,” “suggest,” or “for example” is automatically blocked
+w14:paraId="70A7DB0C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="5BCDB4A3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Red Line 2: Guided Build question bank contains no content hints
+w14:paraId="122FEA90" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Violation
+w14:paraId="2088EEE0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Leading question: “Does your user encounter lighting problems when studying at night?”
+w14:paraId="0B78ED67" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Compliant behavior
+w14:paraId="2084FA9E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Open-ended question: “In what situation does your user encounter this problem?”
+w14:paraId="50E148FF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Enforcement mechanism
+w14:paraId="2BAD0FDF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Before the question bank is launched, the founder reviews each question one by one. Every question must pass the test: “Does this question hint at any specific content direction?”
+w14:paraId="5F2E3467" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="39A9D57D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Red Line 3: Can I Submit outputs no score prediction
+w14:paraId="51F4DD3B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Violation
+w14:paraId="748699C1" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Output: “You are probably around 5-6 points now” or “expected to stay in the 5-6 range”
+w14:paraId="7C558E1E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Compliant behavior
+w14:paraId="1A469231" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Output: “Justification is currently weak. This is the highest-weight scoring point in A1. If submitted now, the assessor may find it difficult to judge whether you truly understand why this problem matters.”
+w14:paraId="5C9B41EA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Enforcement mechanism
+w14:paraId="34323F74" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">System output contains no score ranges or score-prediction fields, and expressions such as “X points,” “score,” or “marks” are not allowed
+w14:paraId="09FB1532" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="15F7E7A7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Academic-integrity statement that must be displayed inside the product (at the Quick Scan and Guided Build entry points):
+w14:paraId="472A6599" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">"This tool does not generate original ideas or content. It helps you identify gaps in your work and develop your own thinking through structured questions. All content in your assignment must come from your own responses."
+w14:paraId="53C9AF39" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="48449A84" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">7. Alignment with IB Teaching Philosophy
+w14:paraId="7C586756" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">7.1 Function-by-Function Compliance Judgment
+w14:paraId="183C9118" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="7A265339" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Function
+w14:paraId="061765BE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Judgment
+w14:paraId="2A6BACEE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Explanation
+w14:paraId="3822286C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Scan + rationale
+w14:paraId="39627873" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Safe
+w14:paraId="1BB9D136" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">An automated version of teacher feedback; adding rationale helps users understand “why” and increases trust
+w14:paraId="4846DC9E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Scoring-point progress checklist
+w14:paraId="6D4DB95D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Safe
+w14:paraId="1D3CBD49" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Visualizes rubric satisfaction; IB itself encourages students to understand scoring standards
+w14:paraId="2249FAE7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Cognitive-confirmation feedback
+w14:paraId="3C9BFA53" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Safe
+w14:paraId="2E65DD03" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Helps students build IB thinking, not a gamified reward
+w14:paraId="74575608" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Quick Check mode
+w14:paraId="4C2781BE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Safe
+w14:paraId="582A6C7D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User-led; the system only gives diagnosis and does not force the process
+w14:paraId="3B612E24" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Guided Build mode
+w14:paraId="4C7B5A19" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Conditionally safe
+w14:paraId="4F94E4E5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Questions must be open-ended, and AI must not add new content when organizing the draft (see Red Lines 1/2)
+w14:paraId="5CDF66FC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Can I Submit
+w14:paraId="27A85A91" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Conditionally safe
+w14:paraId="1A6331D6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Must not output score predictions and must include teacher-perspective translation (see Red Line 3)
+w14:paraId="7CBD2381" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Skip button
+w14:paraId="5EE2EAD3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Safe
+w14:paraId="6EC9C296" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Users have the right to choose “passing is enough”; the product’s duty is to fully explain consequences, not force them
+w14:paraId="7B6611CD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="2651BA56" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">7.2 Fundamental Difference from ChatGPT
+w14:paraId="026BE6AF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">ChatGPT (risky)
+w14:paraId="7939CD2E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">EduBridge (compliant)
+w14:paraId="6040A168" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Thinking for the student: directly provides full answers or paragraphs
+w14:paraId="72DCA0BF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">If a student asks “help me write justification,” ChatGPT directly outputs a full paragraph
+w14:paraId="65088F4D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Forcing the student to think: only gives questions, and content comes from the student
+w14:paraId="6A03FFAB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">EduBridge asks “why is this problem worth solving?”, waits for the student to answer, then organizes what the student said
+w14:paraId="4F6DB737" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="77663ECD" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">8. V1 Scope Boundaries
+w14:paraId="5BAF031D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">8.1 Must Do in V1
+w14:paraId="78DAA548" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 1 Phase 1: A1-C2, 6 criterion explanation pages in total (including high-scoring/low-scoring example comparison)
+w14:paraId="21CEBD52" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 2: Quick Scan (with rationale) + scoring-point progress checklist
+w14:paraId="310EB92C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 2: two-stage mode (Quick Check / Guided Build)
+w14:paraId="106EB1A6" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 2: Can I Submit (with teacher-perspective translation)
+w14:paraId="5EA33DCE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 2: fixed question bank (Phase 1 has 6 criteria, about 8-12 questions per criterion)
+w14:paraId="1F528B5F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 2: complete skip-button specification (pop-up / ⏭ status / summary reminder / draft placeholder)
+w14:paraId="77D3531F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 2: Guided Build interruption and recovery mechanism
+w14:paraId="3E03F4A7" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 2: cognitive-confirmation feedback copy (all scoring points for the 6 Phase 1 criteria)
+w14:paraId="19EA8E9F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Academic-integrity statement (displayed at the UI layer)
+w14:paraId="6F602ECF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="57416803" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">8.2 Not Included in V1
+w14:paraId="4B312DAF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Module 1 Phase 2 (B3-D4, 10 criteria in total) -&gt; V2
+w14:paraId="176A5514" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Visual-guidance videos / interactive videos -&gt; V3
+w14:paraId="39650893" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Multi-subject expansion (Science, Math, etc.) -&gt; V2
+w14:paraId="5A98D6F2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Student peer review and community features -&gt; V2
+w14:paraId="05DE27CE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">PPT / layout visual-optimization suggestions -&gt; V3
+w14:paraId="0784879F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Automatic criterion recognition -&gt; V2
+w14:paraId="23325E60" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">ManageBac integration -&gt; technical barrier unresolved; pending research
+w14:paraId="41535837" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="0C0998C2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">V1 Failure Judgment Criteria
+w14:paraId="6CC85066" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">If 5 retained users cannot be achieved within 3 months -&gt; stop expansion, return to user interviews, and re-understand the problem
+w14:paraId="31B72C89" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Do not continue adding features before validation failure has been addressed
+w14:paraId="46015DF2" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="209B6B83" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">9. Requirement Validation Plan (Must Be Completed Before Development)
+w14:paraId="53166936" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">All the following validation must be completed before Module 1 development begins. The current product plan is based on the founder’s personal judgment and has not yet been validated by users.
+w14:paraId="3FE27232" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="1BB656C8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Validation Goal
+w14:paraId="09FBB14D" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Method
+w14:paraId="293D6270" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">If the assumption is wrong
+w14:paraId="0F5C012F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Not understanding the rubric is the most painful problem
+w14:paraId="49891A4F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Interview 10 students and rank pain-point priorities
+w14:paraId="320CCCC4" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Reconfirm whether Module 1 is necessary
+w14:paraId="6F0F8C8F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Students are willing to use AI guidance instead of directly asking ChatGPT
+w14:paraId="4F007B64" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Have 5 students try the prototype and observe natural behavior
+w14:paraId="39F18232" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Redesign the guidance mechanism
+w14:paraId="2025858C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Step-by-step guidance is more preferred than direct answers
+w14:paraId="5AB5DEFC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">A/B test: guided version vs direct-feedback version
+w14:paraId="7EB43A11" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">The core design of Module 2 must be overturned and rebuilt
+w14:paraId="537C2958" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Teachers will not formally oppose this tool
+w14:paraId="5922219E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Interview 2 IB Design teachers
+w14:paraId="638915F8" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Strengthen the academic-integrity statement mechanism
+w14:paraId="1D8C77E5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="060F7FEF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Interview 10 XCL IB/MYP Chinese students (Grades 9-11), 15-20 minutes each
+w14:paraId="5FA75CBF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Interview 3-5 new students who have been enrolled for less than 6 months, focusing on tool use during the adaptation period
+w14:paraId="54A4F360" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Interview 2 IB Design teachers to understand their attitudes toward AI-assisted tools
+w14:paraId="4A827A39" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Create an anonymous survey with no more than 10 questions, targeting 30 valid responses
+w14:paraId="1EA5E5AE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Compare interview results with this PRD’s functional plan, and confirm / delete / modify functional modules
+w14:paraId="04CA0085" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Time target: complete all validation before development begins.
+w14:paraId="102CA91A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="2365B488" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">10. Success Metrics
+w14:paraId="39F1C5AE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="516CE33B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Metric
+w14:paraId="77CBE29B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">V1 Target
+w14:paraId="1B7F42C9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Validation Method
+w14:paraId="5C1863A4" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Explanation
+w14:paraId="31F75B09" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Trial users
+w14:paraId="52DE9AB9" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">10 users (3 months)
+w14:paraId="5726AA97" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Account registration records
+w14:paraId="4B71314E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528"/>
+w14:paraId="552A27FA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">30-second value-perception rate
+w14:paraId="7ED7D62A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">&gt; 60% of new users continue operating after Quick Scan
+w14:paraId="1F9B929B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Session records
+w14:paraId="6CB23BBE" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Core cold-start metric
+w14:paraId="1E346B42" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">3-minute retention
+w14:paraId="610ED375" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">&gt; 50% of users use it for more than 3 minutes in a single session
+w14:paraId="7A956731" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Usage-duration logs
+w14:paraId="05A7B57B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Signal of replacing ChatGPT
+w14:paraId="52E8A4C3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Continued use
+w14:paraId="38D90E23" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">5 users use it more than 3 times within 2 weeks
+w14:paraId="18C351DC" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Usage-frequency logs
+w14:paraId="1AC05F34" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Core retention metric
+w14:paraId="15342F17" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Content coverage
+w14:paraId="770D689C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">All 6 Phase 1 criteria covered
+w14:paraId="3D0A4910" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Content review
+w14:paraId="18DCDFD5" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Pre-launch acceptance standard
+w14:paraId="06076460" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Score improvement
+w14:paraId="6EA957C3" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">2 recordable cases
+w14:paraId="2F77E049" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">User interviews
+w14:paraId="5226C589" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Does not require strict causal proof
+w14:paraId="476C404C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Scenario substitution willingness
+w14:paraId="354A7809" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Among first-round users, &gt;= 50% say that in IB Design assignment scenarios, they would prefer to open EduBridge first rather than ChatGPT
+w14:paraId="64779ED0" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Short post-trial survey + interviews
+w14:paraId="3ED0D59E" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">True competitiveness validation metric
+w14:paraId="210F8D3F" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="7567B18B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Explanation of “scenario substitution willingness”: retention data only shows that users are using the product; it does not show whether users are actually replacing ChatGPT in IB Design assignment scenarios. This subjective metric directly measures whether the product’s core competitiveness is valid.
+w14:paraId="05274D5B" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="6051B712" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">11. Final Judgment
+w14:paraId="57952187" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="0F5626CB" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Is this product worth building?
+w14:paraId="66CAD14A" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">Yes. The only prerequisite:
+w14:paraId="3129C2AA" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">You must make Module 2’s guidance quality reach the level of “after using it, I genuinely think more clearly.”
+w14:paraId="2A0F0DDF" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">If the guidance quality is mediocre, the teacher PPT can already replace Module 1, and ChatGPT can already replace Module 2. The product’s survival depends entirely on the execution quality of the guidance process.
+w14:paraId="5E657F91" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00973528">
+w14:paraId="2A9B6D8C" w14:textId="77777777" w:rsidR="00973528" w:rsidRDefault="00D85AFD">EduBridge  |  PRD V1.4  |  XCL World Academy  |  Singapore  |  2025
