@@ -1,19 +1,26 @@
 import { NextResponse } from "next/server";
 import { getContentPack, getUiCopy } from "@/content/registry";
-import { AnswerRequestSchema, type PointStatus } from "@/lib/types";
+import {
+  AnswerRequestSchema,
+  type AnswerResponse,
+  type ChecklistRowVM,
+  type PointStatus,
+} from "@/lib/types";
 import { selectConfirmation } from "@/lib/copy";
 import { selectPriority } from "@/lib/priority";
 import { selectQuestion } from "@/lib/questions";
+import { callAnswerJudgment } from "@/lib/ai/answer";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
 
 /**
- * Single-point answer adjudication (the cheap path — never a full re-scan:
- * re-scans randomly flip already-satisfied points, which destroys trust).
- *
- * Current stage: mock verdict (word-count heuristic). P7 swaps in the real
- * single-point LLM adjudication behind the same contract.
+ * Single-point answer adjudication — the cheap path, never a full re-scan
+ * (re-scans randomly flip already-satisfied points, which destroys trust).
+ * Binary verdict; confirmation and revise copy are preset; the server also
+ * computes the continuation (next priority + question) because the client is
+ * criterion-blind. AI failure degrades honestly: "could not be confirmed
+ * either way", checkpoint stays open, no fake verdict.
  */
 export async function POST(req: Request) {
   let body: unknown;
@@ -27,25 +34,60 @@ export async function POST(req: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: "bad request" }, { status: 400 });
   }
-  const { criterionId, pointId, questionId, answer } = parsed.data;
+  const { criterionId, pointId, questionId, answer, draftText } = parsed.data;
 
   const pack = getContentPack(criterionId);
   const cp = pack?.criterion.checkpoints.find((c) => c.id === pointId);
   if (!pack || !cp) {
-    return NextResponse.json({ error: "unknown criterion or point" }, { status: 400 });
+    return NextResponse.json(
+      { error: "unknown criterion or point" },
+      { status: 400 }
+    );
   }
   const ui = getUiCopy();
 
-  // Mock verdict: substantive answers pass. Deterministic and demoable.
-  const words = answer.trim().split(/\s+/).filter(Boolean).length;
-  const satisfied = words >= 8;
+  const questionText =
+    pack.questions.sets[cp.question_set]?.find((q) => q.id === questionId)?.en ??
+    "";
+
+  let status: "satisfied" | "missing";
+  let span: string | null = null;
+  let degraded = false;
+
+  const mockActive = process.env.MOCK_MODE === "1" || parsed.data.mock === true;
+  if (mockActive) {
+    // Demo parachute: substantive answers pass; deterministic.
+    const words = answer.trim().split(/\s+/).filter(Boolean).length;
+    status = words >= 8 ? "satisfied" : "missing";
+    span = status === "satisfied" ? answer.trim().slice(0, 90) : null;
+  } else {
+    try {
+      const judgment = await callAnswerJudgment(
+        pack.criterion,
+        cp,
+        questionText,
+        answer,
+        draftText
+      );
+      status = judgment.status;
+      span = judgment.span;
+    } catch {
+      // Honest degradation: no verdict is invented for the student's answer.
+      status = "missing";
+      span = null;
+      degraded = true;
+    }
+  }
 
   const statuses: Record<string, PointStatus> = {
     ...(parsed.data.knownStatuses ?? {}),
-    [pointId]: satisfied ? "satisfied" : (parsed.data.knownStatuses?.[pointId] ?? "missing"),
   };
+  if (status === "satisfied") statuses[pointId] = "satisfied";
 
-  const history = parsed.data.questionHistory ?? { askedIds: [], timesTargeted: {} };
+  const history = parsed.data.questionHistory ?? {
+    askedIds: [],
+    timesTargeted: {},
+  };
   const askedIds = new Set([...history.askedIds, questionId]);
 
   const nextPriorityId = selectPriority(pack.criterion, statuses);
@@ -53,10 +95,10 @@ export async function POST(req: Request) {
     ? pack.criterion.checkpoints.find((c) => c.id === nextPriorityId) ?? null
     : null;
 
-  let nextQuestion: { id: string; pointId: string; text: string } | null = null;
+  let nextQuestion: AnswerResponse["next"]["question"] = null;
   // After a miss the student's move is revising the draft, not a second
   // question on the same point (Quick Check semantics).
-  if (satisfied && nextCp) {
+  if (status === "satisfied" && nextCp) {
     const q = selectQuestion(
       pack.questions,
       nextCp.question_set,
@@ -66,28 +108,41 @@ export async function POST(req: Request) {
     if (q) nextQuestion = { id: q.id, pointId: nextCp.id, text: q.en };
   }
 
-  return NextResponse.json({
-    pointId,
-    status: satisfied ? "satisfied" : "missing",
-    confirmation: satisfied ? selectConfirmation(pack.feedback, "en", pointId) : null,
-    revisePrompt: satisfied ? null : ui.revise.generic_body,
-    degraded: false,
-    updatedRow: satisfied
+  const updatedRow: ChecklistRowVM | null =
+    status === "satisfied"
       ? {
           pointId,
           order: cp.order,
           name: cp.name_en,
           description: cp.student_description_en,
-          status: "satisfied" as const,
+          status: "satisfied",
           statusLabel:
             pack.criterion.internal_states.display_label_en["satisfied"] ?? "",
           rationale: "",
-          evidenceQuote: answer.trim().slice(0, 90),
+          evidenceQuote: span,
           why: cp.why_it_matters_en,
           estimatedMinutes: cp.estimated_minutes,
           question: null,
         }
-      : null,
+      : null;
+
+  const revisePrompt =
+    status === "missing"
+      ? degraded
+        ? ui.revise.degraded_body
+        : pack.feedback.revise.en[pointId] ?? ui.revise.generic_body
+      : null;
+
+  const response: AnswerResponse = {
+    pointId,
+    status,
+    confirmation:
+      status === "satisfied"
+        ? selectConfirmation(pack.feedback, "en", pointId)
+        : null,
+    revisePrompt,
+    degraded,
+    updatedRow,
     next: {
       priority: nextCp
         ? {
@@ -99,5 +154,7 @@ export async function POST(req: Request) {
         : null,
       question: nextQuestion,
     },
-  });
+  };
+
+  return NextResponse.json(response);
 }

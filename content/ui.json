@@ -51,6 +51,7 @@
   "revise": {
     "heading": "Not confirmed yet",
     "generic_body": "Your answer was read, and it did not yet show what this checkpoint needs. The row stays open.",
+    "degraded_body": "AI checking is unavailable right now, so this answer could not be confirmed either way. The checkpoint stays open — run the scan again later.",
     "action": "Revise your draft and re-scan"
   },
   "low_information": {

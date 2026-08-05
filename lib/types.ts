@@ -207,6 +207,11 @@ export const FeedbackPackSchema = z.object({
   criterion_id: z.string(),
   version: z.string(),
   rationale: z.object({ en: RationaleLangSchema, zh: RationaleLangSchema }),
+  revise: z.object({
+    _shape: z.string().optional(),
+    en: z.record(z.string(), z.string()),
+    zh: z.record(z.string(), z.string()),
+  }),
   confirmation: z.object({
     en: z.record(z.string(), z.string()),
     zh: z.record(z.string(), z.string()),
@@ -269,6 +274,7 @@ export const UiCopySchema = z.object({
   revise: z.object({
     heading: z.string(),
     generic_body: z.string(),
+    degraded_body: z.string(),
     action: z.string(),
   }),
   low_information: z.object({ title: z.string(), body: z.string() }),

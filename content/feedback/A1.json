@@ -157,6 +157,23 @@
       }
     }
   },
+  "revise": {
+    "_shape": "two-part detected/not-detected shape per ★1 ruling G①; shown when an answer does not confirm the checkpoint",
+    "en": {
+      "persona": "Your answer was read, and no specific person or group with a design-constraining attribute was detected in it. The checkpoint stays open.",
+      "problem": "Your answer was read, and no deficiency in the current situation was detected in it — something that exists now and fails for someone. The checkpoint stays open.",
+      "context": "Your answer was read, and no specific occasion was detected in it — a place, an activity, a time, or a frequency. The checkpoint stays open.",
+      "justification": "Your answer was read, and no consequence of leaving the problem unsolved was detected in it. The checkpoint stays open.",
+      "evidence": "Your answer was read, and no checkable source was detected in it — nothing counted, quoted, photographed, or cited. The checkpoint stays open."
+    },
+    "zh": {
+      "persona": "已读取你的回答，其中未检测到带有可约束设计特征的具体人群。该检查点保持未完成。",
+      "problem": "已读取你的回答，其中未检测到当前处境里的缺陷——现在就存在、正在让某个人受困的东西。该检查点保持未完成。",
+      "context": "已读取你的回答，其中未检测到具体的情境——地点、活动、时间或频率。该检查点保持未完成。",
+      "justification": "已读取你的回答，其中未检测到问题不解决会带来的后果。该检查点保持未完成。",
+      "evidence": "已读取你的回答，其中未检测到可核实的来源——没有被计数、引用、拍摄或注明出处的内容。该检查点保持未完成。"
+    }
+  },
   "confirmation": {
     "en": {
       "persona": "✅  User Persona satisfied\nYou have moved from naming a group to describing a particular person, with attributes that constrain what gets made.\nThis corresponds to the \"specified client or target audience\" in the A1 strand — the assessor needs a user defined tightly enough that every later design decision can be traced back to them.",

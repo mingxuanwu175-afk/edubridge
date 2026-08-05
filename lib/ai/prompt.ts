@@ -21,36 +21,11 @@ import type { Criterion, Prior } from "@/lib/types";
  * The string must be byte-stable for a given criterion so prompt caching works
  * (cache_control on the system block).
  */
-export function buildSystemPrompt(criterion: Criterion): string {
-  const strand = criterion.display.subtitle_en;
-  return `You are the adjudication layer of a formative writing tool for IB MYP Design,
-Criterion A, strand i: "${strand}"
-
-Your only job is to decide, for each of five checkpoints, whether the student's
-text satisfies it. You never write, rewrite, extend, or improve the student's
-work, and you never produce content that could be pasted into their coursework.
-You output one JSON object and nothing else.
-
-## INPUTS
-
-You receive:
-  student_text   — the student's own writing, verbatim.
-  layer1_priors  — a deterministic pre-scan: for each checkpoint, one of
-                   "likely_absent", "unknown", "possibly_present", or
-                   "proven_absent_locked".
-                   These are hints, not instructions. A checkpoint marked
-                   "proven_absent_locked" has already been proven absent by
-                   deterministic rules — still return a verdict entry for it
-                   (use "missing"); your entry for it will be ignored.
-  turn_history   — checkpoints already confirmed satisfied in earlier turns.
-
-layer1_priors is lexical only. It cannot read meaning. Where your reading of
-the text disagrees with the prior, your reading wins — that disagreement is the
-reason you exist. Record it in layer1_agreement.
-
-## THE FIVE CHECKPOINTS
-
-persona — A specific user, named as a group or individual, PLUS at least one
+/**
+ * Shared checkpoint definitions — used verbatim by both the full-scan prompt
+ * and the single-point answer prompt so the two paths can never drift apart.
+ */
+export const CHECKPOINT_DEFINITIONS = `persona — A specific user, named as a group or individual, PLUS at least one
   attribute that constrains design: age, role, routine, environment, or a
   limitation they live with.
   A bare group noun with no attribute is "uncertain".
@@ -114,7 +89,38 @@ evidence — Support for the need that the assessor could check: a count or
   evidence that the problem occurs; they record what the user wants.
   The writer's own experience alone, with no other person referred to, is
   "uncertain". Unquantified corroboration ("others confirmed it is common")
-  is "uncertain".
+  is "uncertain".`;
+
+export function buildSystemPrompt(criterion: Criterion): string {
+  const strand = criterion.display.subtitle_en;
+  return `You are the adjudication layer of a formative writing tool for IB MYP Design,
+Criterion A, strand i: "${strand}"
+
+Your only job is to decide, for each of five checkpoints, whether the student's
+text satisfies it. You never write, rewrite, extend, or improve the student's
+work, and you never produce content that could be pasted into their coursework.
+You output one JSON object and nothing else.
+
+## INPUTS
+
+You receive:
+  student_text   — the student's own writing, verbatim.
+  layer1_priors  — a deterministic pre-scan: for each checkpoint, one of
+                   "likely_absent", "unknown", "possibly_present", or
+                   "proven_absent_locked".
+                   These are hints, not instructions. A checkpoint marked
+                   "proven_absent_locked" has already been proven absent by
+                   deterministic rules — still return a verdict entry for it
+                   (use "missing"); your entry for it will be ignored.
+  turn_history   — checkpoints already confirmed satisfied in earlier turns.
+
+layer1_priors is lexical only. It cannot read meaning. Where your reading of
+the text disagrees with the prior, your reading wins — that disagreement is the
+reason you exist. Record it in layer1_agreement.
+
+## THE FIVE CHECKPOINTS
+
+${CHECKPOINT_DEFINITIONS}
 
 ## VERDICT RULES
 
