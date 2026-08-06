@@ -91,7 +91,7 @@
           "self_rating": "Numbers were detected in what you wrote, and they describe a preference rather than the problem. The figures record what the user wants, and do not record how often or how badly the difficulty occurs.",
           "unsourced_claim": {
             "default": "You wrote that this affects many people, but did not state how that quantity was arrived at. A scale was claimed; nothing was detected that establishes it.",
-            "quantified": "A quantified claim was detected, but no source for it was detected — no survey, measurement, or photograph the assessor could verify. Numbers without a traceable origin do not function as evidence."
+            "quantified": "A quantified claim was detected, but no source for it was detected — no survey, measurement, or photograph that anyone could check. Numbers without a traceable origin do not function as evidence."
           }
         }
       }
@@ -222,18 +222,18 @@
   },
   "confirmation": {
     "en": {
-      "persona": "✅  User Persona satisfied\nYou have moved from naming a group to describing a particular person, with attributes that constrain what gets made.\nThis corresponds to the \"specified client or target audience\" in the A1 strand — the assessor needs a user defined tightly enough that every later design decision can be traced back to them.",
-      "problem": "✅  Problem Statement satisfied\nYou are now stating what fails in the situation as it exists, rather than stating what you intend to build.\nThis corresponds to the \"need for a solution\" in A1 — the assessor needs to see that the need exists before the solution does, and that the need belongs to the user rather than to the designer.",
-      "context": "✅  Context satisfied\nYou have placed the user inside a specific moment — where they are, what they are doing, and when the difficulty appears.\nThis corresponds to the situational half of explaining the need in A1 — the assessor needs the problem to occur under real conditions, because those conditions are what the design specification will later be tested against.",
-      "justification": "✅  Justification satisfied\nYou are now not only describing the problem, but explaining why it is worth solving.\nThis corresponds to the \"judgment of problem importance,\" which assessors care most about in A1 — the assessor needs to see that you understand not only \"there is this problem,\" but \"why this problem matters.\"",
-      "evidence": "✅  Evidence satisfied\nYou are now supporting the need with something beyond your own assertion — what was observed, counted, or reported by other people.\nThis corresponds to the \"justify\" half of the A1 strand — the assessor needs a need that is demonstrated rather than claimed, which is why primary observation and sourced figures are treated as the strongest support at this stage."
+      "persona": "✅  User Persona satisfied\nYou have moved from naming a group to describing a particular person, with attributes that constrain what gets made.\nThis corresponds to the \"specified client or target audience\" in the A1 strand — the criterion asks for a user defined tightly enough that every later design decision can be traced back to them.",
+      "problem": "✅  Problem Statement satisfied\nYou are now stating what fails in the situation as it exists, rather than stating what you intend to build.\nThis corresponds to the \"need for a solution\" in A1 — the criterion asks to see that the need exists before the solution does, and that the need belongs to the user rather than to the designer.",
+      "context": "✅  Context satisfied\nYou have placed the user inside a specific moment — where they are, what they are doing, and when the difficulty appears.\nThis corresponds to the situational half of explaining the need in A1 — the criterion asks for a problem that occurs under real conditions, because those conditions are what the design specification will later be tested against.",
+      "justification": "✅  Justification satisfied\nYou are now not only describing the problem, but explaining why it is worth solving.\nThis corresponds to the \"judgment of problem importance,\" the part A1 cares most about — showing that you understand not only \"there is this problem,\" but \"why this problem matters.\"",
+      "evidence": "✅  Evidence satisfied\nYou are now supporting the need with something beyond your own assertion — what was observed, counted, or reported by other people.\nThis corresponds to the \"justify\" half of the A1 strand — a need that is demonstrated rather than claimed, which is why primary observation and sourced figures are treated as the strongest support at this stage."
     },
     "zh": {
-      "persona": "✅  用户画像 已达成\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\n这对应 A1 条目中的「特定客户或目标受众」——评估者需要一个足够明确的使用者，明确到后续每一个设计决定都能追溯回他身上。",
-      "problem": "✅  问题陈述 已达成\n你现在陈述的是现有处境中什么正在失效，而不是你打算做出什么。\n这对应 A1 中的「解决问题的必要性」——评估者需要看到需求先于方案存在，并且这个需求属于使用者，而不属于设计者。",
-      "context": "✅  使用情境 已达成\n你把使用者放进了一个具体时刻——他身在何处、正在做什么、困难在何时浮现。\n这对应 A1 中说明需求的情境部分——评估者需要问题发生在真实条件之下，因为后续的设计规格正是要放回这些条件里去检验。",
-      "justification": "✅  必要性论证 已达成\n你现在不只是在描述问题，而是在说明它为什么值得被解决。\n这对应评估者在 A1 中最看重的「对问题重要性的判断」——评估者需要看到你理解的不只是「存在这个问题」，还有「这个问题为什么重要」。",
-      "evidence": "✅  支持性证据 已达成\n你现在用自己断言之外的东西支撑这个需求——被观察到的、被计数的，或者由他人转述的内容。\n这对应 A1 条目中「论证」的那一半——评估者需要一个被展示出来的需求，而不是一个被宣称的需求，这也是一手观察和有出处的数字在这个阶段被看作最有力支撑的原因。"
+      "persona": "✅  用户画像 已达成\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\n这对应 A1 条目中的「特定客户或目标受众」——这条标准要求一个足够明确的使用者，明确到后续每一个设计决定都能追溯回他身上。",
+      "problem": "✅  问题陈述 已达成\n你现在陈述的是现有处境中什么正在失效，而不是你打算做出什么。\n这对应 A1 中的「解决问题的必要性」——这条标准要求需求先于方案存在，并且这个需求属于使用者，而不属于设计者。",
+      "context": "✅  使用情境 已达成\n你把使用者放进了一个具体时刻——他身在何处、正在做什么、困难在何时浮现。\n这对应 A1 中说明需求的情境部分——这条标准要求问题发生在真实条件之下，因为后续的设计规格正是要放回这些条件里去检验。",
+      "justification": "✅  必要性论证 已达成\n你现在不只是在描述问题，而是在说明它为什么值得被解决。\n这对应 A1 中分量最重的「对问题重要性的判断」——展示出你理解的不只是「存在这个问题」，还有「这个问题为什么重要」。",
+      "evidence": "✅  支持性证据 已达成\n你现在用自己断言之外的东西支撑这个需求——被观察到的、被计数的，或者由他人转述的内容。\n这对应 A1 条目中「论证」的那一半——一个被展示出来的需求，而不是一个被宣称的需求，这也是一手观察和有出处的数字在这个阶段被看作最有力支撑的原因。"
     }
   }
 }

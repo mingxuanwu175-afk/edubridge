@@ -92,7 +92,7 @@
     "consequences": [
       "It stays on your checklist as skipped, in orange.",
       "Re-scans keep treating it as not shown until your draft covers it.",
-      "The submit read will show it as a gap the assessor meets."
+      "The Summary will show it as a gap still open."
     ],
     "keep_button": "Keep answering",
     "confirm_button": "Skip it"
@@ -105,6 +105,8 @@
     "answer_failed": "Your answer did not go through. It is still in the box — send it again."
   },
   "footer": {
+    "based_on": "Based on the official MYP Design Criterion A, plus your school's project brief where provided.",
+    "about_standards_label": "About the standards",
     "session_note": "Nothing you paste here is stored on a server. Your session lives in this browser tab and is gone when you close it."
   }
 }

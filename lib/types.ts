@@ -377,7 +377,13 @@ export const UiCopySchema = z.object({
     scan_failed: z.string(),
     answer_failed: z.string(),
   }),
-  footer: z.object({ session_note: z.string() }),
+  footer: z.object({
+    // Conditional wording ("where provided") so deployments without a school
+    // task layer are not lied to (P6).
+    based_on: z.string(),
+    about_standards_label: z.string(),
+    session_note: z.string(),
+  }),
 });
 export type UiCopy = z.infer<typeof UiCopySchema>;
 

@@ -388,8 +388,15 @@ export function QuickCheckScreen({
         )}
       </main>
 
-      <footer className="mt-12 space-y-1 border-t border-neutral-200 pt-4 dark:border-neutral-800">
-        <p className="text-xs leading-relaxed text-neutral-400">{provenance}</p>
+      <footer className="mt-12 space-y-1.5 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+        <p className="text-xs leading-relaxed text-neutral-400">{ui.footer.based_on}</p>
+        {/* P6: strand-i / task-brief detail folds away instead of leading */}
+        <details className="text-xs leading-relaxed text-neutral-400">
+          <summary className="cursor-pointer select-none underline-offset-2 hover:underline">
+            {ui.footer.about_standards_label}
+          </summary>
+          <p className="mt-1">{provenance}</p>
+        </details>
         <p className="text-xs leading-relaxed text-neutral-400">{ui.footer.session_note}</p>
       </footer>
     </div>
