@@ -61,6 +61,36 @@ describe("absence gate vs golden set", () => {
       "self_rating"
     );
   });
+
+  // J0 (V1 Sprint 1): bodily-consequence words unlock the justification gate.
+  // Before the lexicon fix, narrative texts like F11 were locked to
+  // justification=missing by L1 before the LLM ever ran — the fixture was
+  // mathematically unpassable. These texts join the fixture bank in J7; the
+  // premise is pinned here so it can never regress silently.
+  describe("J0: CONSEQUENCE covers bodily consequences", () => {
+    const F11_TEXT =
+      "Students in my class carry very heavy bags. One time I weigh Chen Hao bag on the scale in science room and it is almost 9 kg. The red mark stay on his shoulder and it hurt when he raise arm in PE class. Doctor say the shoulder have strain because the bag too heavy.";
+    const F13_TEXT =
+      "My mom's desk is covered with pens and tools she needs for paperwork, and her containers cannot hold them all. In the school library, students queue for seats at lunchtime. A survey of 20 students found 14 wait more than ten minutes for cafeteria food.";
+
+    it("F11 text: justification absence is NOT provable (L2 gets jurisdiction)", () => {
+      const report = runRules(criterion, F11_TEXT);
+      expect(report.points.find((p) => p.pointId === "justification")?.absent).toBe(false);
+    });
+
+    it("F13 text: justification absence still locks (no consequence token)", () => {
+      const report = runRules(criterion, F13_TEXT);
+      expect(report.points.find((p) => p.pointId === "justification")?.absent).toBe(true);
+    });
+
+    it("word-boundary safety: 'constraint'/'painting' never match strain/pain", () => {
+      const report = runRules(
+        criterion,
+        "My user is a student painting at her desk in the evening and the main constraint is the fixed lamp angle which makes shading difficult for her."
+      );
+      expect(report.points.find((p) => p.pointId === "justification")?.absent).toBe(true);
+    });
+  });
 });
 
 describe("normalization and thresholds", () => {

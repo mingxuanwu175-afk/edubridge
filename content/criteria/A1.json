@@ -1,7 +1,7 @@
 {
   "criterion_id": "A1",
   "schema_version": "1.0.0",
-  "content_version": "2026-08-05",
+  "content_version": "2026-08-07",
   "applied_addenda": [
     "A1_addendum_G9_and_fixtures v1.1 (G9 task layer)",
     "A1_addendum_G9_and_fixtures v1.2 (evidence default -> teacher)",
@@ -51,7 +51,7 @@
     "FIRST_PERSON_EXCLUDED": ["i", "me", "my", "myself", "我", "我的"],
     "PERSONA_ATTRIBUTE": ["age", "aged", "year old", "grade", "year ", "bio", "background", "routine", "daily", "every day", "lives", "lifestyle", "habit", "prefer", "priority", "need", "budget", "height", "left-handed", "beginner", "experienced", "岁", "年级", "习惯", "偏好", "日常"],
     "DEFICIENCY": ["problem", "issue", "difficult", "difficulty", "hard to", "struggle", "struggling", "unable", "can't", "cannot", "fail", "fails", "lack", "lacks", "lacking", "missing", "not enough", "insufficient", "only designed", "only meant", "no suitable", "unsuitable", "limited", "poor", "bad", "uncomfortable", "unsafe", "inefficient", "waste", "wastes", "annoying", "frustrating", "frustrate", "blocks", "blocking", "prevents", "interfere", "strain", "hurt", "hurts", "tired", "fatigue", "shadow", "glare", "messy", "cluttered", "too high", "too low", "too small", "too big", "too dark", "too bright", "困难", "不方便", "不够", "无法", "不能", "缺乏", "不适合", "阻挡", "浪费"],
-    "CONSEQUENCE": ["if not", "if this", "if nothing", "unless", "otherwise", "leads to", "lead to", "results in", "result in", "causes", "over time", "long term", "long-term", "in the long run", "risk", "risks", "damage", "harm", "harms", "worsen", "worse", "gets worse", "impact on", "affects their", "affecting their", "consequence", "matters because", "important because", "at stake", "health", "safety", "wellbeing", "well-being", "eyesight", "posture", "efficiency", "productivity", "concentration", "drop out", "give up", "后果", "长期", "影响到", "风险", "健康", "安全", "效率"],
+    "CONSEQUENCE": ["if not", "if this", "if nothing", "unless", "otherwise", "leads to", "lead to", "results in", "result in", "causes", "over time", "long term", "long-term", "in the long run", "risk", "risks", "damage", "harm", "harms", "worsen", "worse", "gets worse", "impact on", "affects their", "affecting their", "consequence", "matters because", "important because", "at stake", "health", "safety", "wellbeing", "well-being", "eyesight", "posture", "efficiency", "productivity", "concentration", "drop out", "give up", "strain", "sprain", "pain", "ache", "hurt", "hurts", "hurting", "injury", "injured", "后果", "长期", "影响到", "风险", "健康", "安全", "效率", "拉伤", "疼", "疼痛", "受伤"],
     "CONSEQUENCE_DECOYS_EXCLUDED": ["because", "since", "so", "therefore", "as a result of", "due to", "由于", "因为"],
     "SITUATION_PREP": ["at", "in", "on", "during", "while", "when", "after", "before", "throughout", "在", "当", "期间"],
     "SITUATION_NOUN": ["bedroom", "desk", "classroom", "home", "school", "library", "corridor", "kitchen", "office", "dorm", "night", "evening", "morning", "afternoon", "weekend", "lesson", "class", "break", "outdoors", "bus", "train", "gym", "field", "court", "stage", "clinic", "卧室", "书桌", "教室", "家里", "学校", "图书馆", "晚上", "早上", "课上"],
