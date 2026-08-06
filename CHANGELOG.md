@@ -121,6 +121,21 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   PointStatus — with the spec copy and [Skip for now][Go to Summary]. Five session-wide
   attempts float the Summary entry to a primary action.
 
+- **P6 — terminology grounding**: "assessor" retired from all user-facing copy (EN+ZH — the
+  copy now speaks as the criterion / this scan); footer leads with the conditional line
+  "Based on the official MYP Design Criterion A, plus your school's project brief where
+  provided." and folds the strand-i detail under "About the standards".
+- **P7 — full ZH + language switch (drafts pending pause ③)**: complete ZH chrome file
+  (`content/ui.zh.json`, same zod schema — a missing key fails the build), URL-driven switch
+  (?lang=zh, EN default, header toggle), lang threaded through both API routes so checklist,
+  questions, confirmations, revise and Summary all render in the page language; the J3①
+  verdict cache is deliberately language-blind (same judgment, re-rendered). Red-line scan
+  covers both languages. The old-EN→new-EN→ZH total comparison table is the pause-③
+  approval artifact; ZH strings ship to prod only after that approval.
+- **P8 — misc**: GapPicker explanation line verified in place; achievement stays lightweight
+  (P3 close + P4 lighting, no badges); CLAUDE.md testing law updated to the J7 battle numbers
+  (pre-approved).
+
 ### Batch 0 — legacy fix queue (V1 Sprint 1 preamble, 2026-08-07)
 
 - **Answer failure is now visible (P0)**: a failed `/api/answer` round-trip previously set an

@@ -528,8 +528,9 @@ export function clearSession() {
 export function useQuickCheck(
   criterionId: string,
   // Error copy comes from content/ui.json via the component — user-facing
-  // strings never live in this file (CLAUDE.md code style).
-  errorCopy: { scanFailed: string; answerFailed: string }
+  // strings never live in this file (CLAUDE.md code style). lang rides every
+  // request so the server assembles the view model in the page's language.
+  errorCopy: { scanFailed: string; answerFailed: string; lang?: "en" | "zh" }
 ) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const seqRef = useRef(0);
@@ -570,6 +571,7 @@ export function useQuickCheck(
         knownStatuses,
         previousAssessments,
         questionHistory: state.questionHistory,
+        lang: errorCopy.lang ?? "en",
         mock,
       };
 
@@ -598,7 +600,7 @@ export function useQuickCheck(
     } catch {
       dispatch({ type: "SCAN_FAIL", seq, error: errorCopy.scanFailed });
     }
-  }, [criterionId, state.draft, state.statuses, state.carryAnchors, state.skipped, state.questionHistory, errorCopy.scanFailed]);
+  }, [criterionId, state.draft, state.statuses, state.carryAnchors, state.skipped, state.questionHistory, errorCopy.scanFailed, errorCopy.lang]);
 
   const submitAnswer = useCallback(async () => {
     if (!state.active.question || !state.active.priority) return;
@@ -620,6 +622,7 @@ export function useQuickCheck(
           targetLabels: state.targetLabels,
           attemptsThisGen: state.attemptsThisGen,
           questionHistory: state.questionHistory,
+          lang: errorCopy.lang ?? "en",
           mock: new URLSearchParams(window.location.search).has("mock"),
         }),
         signal: controller.signal,
@@ -636,7 +639,7 @@ export function useQuickCheck(
     } catch {
       dispatch({ type: "ANSWER_FAIL", seq, error: errorCopy.answerFailed });
     }
-  }, [criterionId, state.active, state.answerDraft, state.draft, state.statuses, state.targetLabels, state.attemptsThisGen, state.questionHistory, errorCopy.answerFailed]);
+  }, [criterionId, state.active, state.answerDraft, state.draft, state.statuses, state.targetLabels, state.attemptsThisGen, state.questionHistory, errorCopy.answerFailed, errorCopy.lang]);
 
   const reset = useCallback(() => {
     clearSession();

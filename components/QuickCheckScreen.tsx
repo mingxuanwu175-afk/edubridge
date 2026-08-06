@@ -20,6 +20,7 @@ import { ErrorBoundary } from "./ErrorBoundary";
 
 interface Props {
   criterionId: string;
+  lang: "en" | "zh";
   title: string;
   subtitle: string;
   provenance: string;
@@ -29,6 +30,7 @@ interface Props {
 
 export function QuickCheckScreen({
   criterionId,
+  lang,
   title,
   subtitle,
   provenance,
@@ -38,6 +40,7 @@ export function QuickCheckScreen({
   const { state, dispatch, scan, submitAnswer, reset } = useQuickCheck(criterionId, {
     scanFailed: ui.errors.scan_failed,
     answerFailed: ui.errors.answer_failed,
+    lang,
   });
   const [gapPickerOpen, setGapPickerOpen] = useState(false);
   const [skipTarget, setSkipTarget] = useState<{
@@ -68,11 +71,21 @@ export function QuickCheckScreen({
       restartLabel={ui.errors.restart_button}
     >
     <div className="mx-auto w-full max-w-2xl px-6 py-10">
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
-          {title}
-        </h1>
-        <p className="mt-1 text-sm leading-relaxed text-neutral-500">{subtitle}</p>
+      <header className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
+            {title}
+          </h1>
+          <p className="mt-1 text-sm leading-relaxed text-neutral-500">{subtitle}</p>
+        </div>
+        {/* P7: language switch — a full navigation on purpose (session survives
+            in sessionStorage; the next scan re-renders in the new language) */}
+        <a
+          href={lang === "zh" ? "/" : "/?lang=zh"}
+          className="shrink-0 text-sm text-neutral-500 underline-offset-2 hover:underline"
+        >
+          {lang === "zh" ? "English" : "中文"}
+        </a>
       </header>
 
       <div className="mt-5">

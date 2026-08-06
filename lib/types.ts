@@ -562,6 +562,9 @@ export const AnalyzeRequestSchema = z.object({
   // Earlier satisfied judgments with their sentence anchors (J3②).
   previousAssessments: z.array(PreviousAssessmentSchema).optional(),
   questionHistory: QuestionHistorySchema.optional(),
+  // P7: language for the assembled view model (judgment itself is lang-blind;
+  // the J3① raw-verdict cache is shared across languages by design).
+  lang: z.enum(["en", "zh"]).optional(),
   mock: z.boolean().optional(),
 });
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
@@ -589,6 +592,7 @@ export const AnswerRequestSchema = z.object({
   // global counter stays separate so escalation depth never resets.
   attemptsThisGen: z.record(z.string(), z.number().int().nonnegative()).optional(),
   questionHistory: QuestionHistorySchema.optional(),
+  lang: z.enum(["en", "zh"]).optional(),
   mock: z.boolean().optional(),
 });
 export type AnswerRequest = z.infer<typeof AnswerRequestSchema>;

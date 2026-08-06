@@ -3,6 +3,7 @@ import criterionA1 from "@/content/criteria/A1.json";
 import questionsA1 from "@/content/questions/A1.json";
 import feedbackA1 from "@/content/feedback/A1.json";
 import uiCopy from "@/content/ui.json";
+import uiCopyZh from "@/content/ui.zh.json";
 
 /**
  * The red-line linter (CLAUDE.md red line 1+2, A1_judgment_design §4).
@@ -35,10 +36,11 @@ function collect(obj: unknown, path: string, out: Entry[]) {
 
 const entries: Entry[] = [];
 
-// feedback + questions + ui: every string is copy.
+// feedback + questions + ui (both languages): every string is copy.
 collect(feedbackA1, "feedback", entries);
 collect(questionsA1.sets, "questions.sets", entries);
 collect(uiCopy, "ui", entries);
+collect(uiCopyZh, "ui.zh", entries);
 
 // criteria: user-facing fields only (+ relations, so the J1 logic-graph data
 // stays inside the red-line perimeter as the sprint spec claims).

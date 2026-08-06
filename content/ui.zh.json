@@ -1,0 +1,112 @@
+{
+  "version": "1.0.0-zh-draft",
+  "integrity": {
+    "title": "学术诚信",
+    "body": "这个工具不生成任何原创想法或内容。它帮你找出作业里的缺口，并通过结构化的问题推进你自己的思考。作业中的全部内容都必须来自你自己的回答。",
+    "positioning": "它只提问，不代写。用完就关，交你自己的作业。"
+  },
+  "input": {
+    "heading": "快速检查",
+    "label": "你的草稿",
+    "fallback_placeholder": "把你的草稿粘贴进来。",
+    "scan_button": "扫描我的草稿",
+    "char_limit_note": "读取前 4,000 个字符。",
+    "truncation_notice": "粘贴内容超过了 4,000 字符，本次只扫描了前 4,000 个。分段扫描，才能把整篇都看一遍。",
+    "genre_note": "以上哪种都行——都算 Criterion A 的写作。",
+    "final_scan_hint": "把 Summary 里你的回答誊进上面的草稿，然后扫描新版本。"
+  },
+  "scanning": {
+    "stage_reading": "正在读你的草稿……",
+    "stage_checking": "正在检查 5 个 checkpoint……",
+    "stage_preparing": "正在准备清单……"
+  },
+  "checklist": {
+    "heading": "Checkpoint 清单",
+    "satisfied_heading": "已达成",
+    "missing_heading": "未达成",
+    "progress_template": "{satisfied} 个完成，共 {total} 个 checkpoint",
+    "delta_newly_complete_prefix": "本次新完成：",
+    "delta_remaining_template": "还剩 {count} 个",
+    "delta_downgraded_prefix": "这次重扫后不再确认：",
+    "evidence_prefix": "来自你的草稿：",
+    "evidence_prefix_answer": "来自你的回答：",
+    "skipped_label": "已跳过",
+    "skipped_action": "现在回答它",
+    "start_over": "重新开始"
+  },
+  "fixnext": {
+    "recommend_label": "从这里开始",
+    "why_label": "这个 checkpoint 为什么重要",
+    "question_label": "一个问题",
+    "answer_placeholder": "用你自己的话回答。",
+    "fix_button_template": "回答后重新检查 {name}（约 {minutes} 分钟）",
+    "choose_different": "换一个缺口",
+    "gap_picker_heading": "未完成的缺口",
+    "gap_picker_hint": "推荐只是优先级，不是命令。在改别的部分？挑另一个缺口。",
+    "skip_link": "先跳过这个问题",
+    "all_done_title": "没有要回答的了",
+    "all_done_body": "每个 checkpoint 都已经在你的草稿里成立。打开 Summary 看收尾视图，或者改完草稿后再扫一次。"
+  },
+  "confirmation": {
+    "continue_button": "回到清单"
+  },
+  "parked": {
+    "body": "这一格可能需要回到草稿里补，而不是在快问快答里解决。它会留在清单上。",
+    "skip_button": "先跳过这格",
+    "summary_button": "去 Summary"
+  },
+  "revise": {
+    "heading": "还没有确认",
+    "generic_body": "已读取你的回答，其中还没有显示出这个 checkpoint 需要的内容。这一格保持打开。",
+    "degraded_body": "AI 检查暂时不可用，这个回答无法被确认，也不会被否定。这一格保持打开——稍后再扫描一次。",
+    "action": "改草稿，然后重新扫描",
+    "try_next": "回答下一个问题",
+    "ladder_note": "这一格的问题会越问越具体。"
+  },
+  "low_information": {
+    "title": "内容还不够读",
+    "body": "扫描需要比这多一点的文字才能给出有用的判断。下面是它找到的第一个缺口——先回答问题，等草稿更完整了再粘贴进来。"
+  },
+  "degraded": {
+    "banner_title": "AI 检查暂时不可用",
+    "banner_body": "本次扫描只用了规则检测。规则能发现明显缺失的部分，但无法确认已写出的部分——所以这个模式下不会有 checkpoint 被标为已达成，而不是去猜。"
+  },
+  "submit": {
+    "entry_button": "Summary",
+    "back_button": "返回快速检查",
+    "title": "Summary",
+    "map_heading": "草稿的结构图",
+    "open_heading": "还没有着落的部分",
+    "skipped_note": "你选择先把这一格放在一边。",
+    "stronger_template": "想在提交前更扎实：{name} 是先要补的那个缺口。",
+    "all_clear": "五个 checkpoint 都有着落了。每一项背后现在都有支撑。自己再通读一遍，然后交上去。",
+    "answers_heading": "本次会话中你的回答",
+    "answers_note": "这些是你自己的原话，一字未改。高亮部分是承载 checkpoint 的句子。请你自己把它们织进草稿。",
+    "copy_button": "复制全部文本",
+    "copied_note": "已复制。",
+    "final_scan_button": "最终扫描"
+  },
+  "skip_dialog": {
+    "title_template": "跳过 {name}？",
+    "consequence_intro": "把它放在一边意味着：",
+    "consequences": [
+      "它会以橙色的已跳过状态留在清单上。",
+      "在草稿覆盖它之前，重新扫描会继续把它当作未展示。",
+      "Summary 会把它显示为一个还打开着的缺口。"
+    ],
+    "keep_button": "继续回答",
+    "confirm_button": "跳过它"
+  },
+  "errors": {
+    "title": "我们这边出了问题",
+    "body": "你的草稿还在这个浏览器里。重新开始并再次运行扫描。",
+    "restart_button": "重新开始",
+    "scan_failed": "扫描没有返回。你的草稿原样保留——再运行一次。",
+    "answer_failed": "你的回答没有发出去。它还在输入框里——再发送一次。"
+  },
+  "footer": {
+    "based_on": "基于官方 MYP Design Criterion A，以及你学校提供的项目任务书（如有配置）。",
+    "about_standards_label": "关于标准",
+    "session_note": "你粘贴的内容不会存储到任何服务器。会话只存在于这个浏览器标签页里，关闭即消失。"
+  }
+}
