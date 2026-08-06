@@ -31,7 +31,10 @@ const SPANS = {
 
 type V = AiVerdict["verdicts"][number];
 
-function ai(overrides: Partial<Record<string, Partial<V>>>): AiVerdict {
+function ai(
+  overrides: Partial<Record<string, Partial<V>>>,
+  evidenceRole: AiVerdict["evidence_role"] = "problem_exists"
+): AiVerdict {
   const ids = ["persona", "problem", "context", "justification", "evidence"];
   const verdicts = ids.map((id) => ({
     checkpoint_id: id,
@@ -47,6 +50,7 @@ function ai(overrides: Partial<Record<string, Partial<V>>>): AiVerdict {
     satisfied: [],
     uncertain: [],
     missing: [],
+    evidence_role: evidenceRole,
     priority_checkpoint_id: null,
     next_question_id: null,
     confidence: "high",
@@ -146,6 +150,66 @@ describe("merge writes the true downgrade cause", () => {
     const p = point(r, "persona");
     expect(p.cause).toBe("model_uncertain");
     expect(p.rationaleKey).toBe("persona.uncertain.anchor_na");
+  });
+
+  it("role1_required: a supports-justification source cannot hold evidence satisfied (J2)", () => {
+    const r = merge(ai({}, "supports_justification"));
+    const e = point(r, "evidence");
+    expect(e.status).toBe("uncertain");
+    expect(e.cause).toBe("benefit_source_only");
+    expect(e.rationaleKey).toBe("by_cause.evidence.benefit_source_only");
+    expect(e.evidenceQuote).toBeNull();
+  });
+
+  it("role supports_justification on a native-uncertain evidence → benefit_source_only (J2/FE-R2)", () => {
+    const r = merge(
+      ai({ evidence: { verdict: "uncertain", evidence_span: null } }, "supports_justification")
+    );
+    const e = point(r, "evidence");
+    expect(e.status).toBe("uncertain");
+    expect(e.cause).toBe("benefit_source_only");
+    expect(e.rationaleKey).toBe("by_cause.evidence.benefit_source_only");
+  });
+
+  it("role classification never overrides a span verification failure", () => {
+    const r = merge(
+      ai(
+        { evidence: { evidence_span: "sentence that does not exist in the text" } },
+        "supports_justification"
+      )
+    );
+    const e = point(r, "evidence");
+    expect(e.cause).toBe("span_verification_failed");
+  });
+
+  it("problem_exists role leaves a satisfied evidence untouched", () => {
+    const r = merge(ai({}));
+    const e = point(r, "evidence");
+    expect(e.status).toBe("satisfied");
+    expect(e.cause).toBeNull();
+  });
+
+  it("L1-locked evidence ignores the model's role claim (no source markers exist)", () => {
+    // no digits, no SOURCE_MARKER ("study" would match one!), no URL →
+    // evidence absence locks at L1
+    const text =
+      "Students in my dorm sit at their desks in the evening and the fixed lamp angle blocks their writing, which hurts their eyes over time and makes reading harder.";
+    const r = merge(
+      ai(
+        {
+          persona: { evidence_span: "Students in my dorm sit at their desks in the evening" },
+          problem: { evidence_span: "the fixed lamp angle blocks their writing" },
+          context: { verdict: "uncertain", evidence_span: null },
+          justification: { evidence_span: "hurts their eyes over time and makes reading harder" },
+          evidence: { verdict: "missing", evidence_span: null },
+        },
+        "supports_justification"
+      ),
+      text
+    );
+    const e = point(r, "evidence");
+    expect(e.status).toBe("missing");
+    expect(e.cause).toBeNull();
   });
 
   it("L1-locked missing is a primary verdict: no cause", () => {

@@ -252,6 +252,7 @@
   ],
   "task_layer": {
     "pack_id": "XCL_G9_Lighting_2025-26",
+    "evidence_role_policy": "role1_required",
     "a1_task_shape": "A1 = persona synthesis. The teacher provides an n=50 survey with aggregated results; the student's task is to synthesise the most common answers into one realistic user (majority-composite rule, avoiding extreme individuals).",
     "survey_majorities": {
       "age_13_14": 0.72,

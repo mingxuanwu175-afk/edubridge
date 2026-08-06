@@ -25,6 +25,17 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   `relations` logic graph added to the criterion pack and to the red-line scan perimeter.
   feedback pack → 1.3.0; 9 new merge/copy unit tests.
 
+- **J2 — evidence dual-role (`role2-credits-justification`)**: L2 output gains a typed
+  `evidence_role` (problem_exists | supports_justification | unclear; SCHEMA_VERSION → 2).
+  Merge enforces `role1_required` deterministically: a supports-justification source can never
+  hold evidence satisfied (→ uncertain + benefit_source_only); on non-satisfied evidence the
+  role sets the honest cause without overriding factual causes (span failure) and never touches
+  an L1-locked missing (the lock proved no source markers exist — a "source detected" claim
+  would contradict it). Prompt: evidence definition scoped to role ① with the first-person
+  measurement boundary sentence; justification definition credits named quotes/articles on why
+  solving matters (all three = protected prompt sentences, regression assets).
+  `task_layer.evidence_role_policy: "role1_required"`. 5 new unit tests.
+
 ### Batch 0 — legacy fix queue (V1 Sprint 1 preamble, 2026-08-07)
 
 - **Answer failure is now visible (P0)**: a failed `/api/answer` round-trip previously set an

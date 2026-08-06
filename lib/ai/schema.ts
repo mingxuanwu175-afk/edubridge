@@ -11,6 +11,12 @@ import type { Criterion } from "@/lib/types";
  * it against the per-checkpoint allowed list and discards anything else
  * (structured-output schemas do not support per-array-item conditional enums).
  */
+
+// Bumped whenever the structured-output shape changes — a cache-key
+// ingredient (J3①): verdicts parsed under an older shape must never replay
+// into a merge that expects the newer one. "2" = J2 evidence_role addition.
+export const SCHEMA_VERSION = "2";
+
 export function buildVerdictSchema(criterion: Criterion) {
   const ids = criterion.checkpoints
     .slice()
@@ -31,6 +37,10 @@ export function buildVerdictSchema(criterion: Criterion) {
     satisfied: z.array(z.string()),
     uncertain: z.array(z.string()),
     missing: z.array(z.string()),
+    // J2: typed role of the strongest external source found (dual-role
+    // policy `role2-credits-justification`). Never free text; the merge layer
+    // turns supports_justification into cause=benefit_source_only.
+    evidence_role: z.enum(["problem_exists", "supports_justification", "unclear"]),
     priority_checkpoint_id: z.enum(ids).nullable(),
     next_question_id: z.string().nullable(),
     confidence: z.enum(["high", "medium", "low"]),

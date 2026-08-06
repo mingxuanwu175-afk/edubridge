@@ -136,6 +136,27 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     working[cp.id] = { status, source, reasonCode, span, cause };
   }
 
+  // Evidence dual-role policy `role1_required` (J2): a source that only
+  // supports why solving matters cannot satisfy evidence — it credits
+  // justification via the prompt. The model's role classification never
+  // upgrades anything; here it can only downgrade or explain.
+  // L1-locked evidence stays untouched: the lock proved there are no source
+  // markers at all, so a model role claim of "a source was detected" would be
+  // asserting something the pipeline disproved.
+  const ev = working["evidence"];
+  if (ev && ev.source !== "rules" && ai.evidence_role === "supports_justification") {
+    if (ev.status === "satisfied") {
+      ev.status = "uncertain";
+      ev.source = "ai_downgraded";
+      ev.span = null;
+      ev.cause = "benefit_source_only";
+    } else if (ev.cause === null || ev.cause === "model_uncertain") {
+      // The honest WHY for a role-2-only source, at any non-satisfied status.
+      // Never overrides a higher-priority factual cause (span failure).
+      ev.cause = "benefit_source_only";
+    }
+  }
+
   // Distinct-span gates (verified_by_code): identical words cannot satisfy
   // two checkpoints. Cause `duplicate_span` (ruling D): justification keeps
   // its restates_problem reason copy (accurate for this gate); context has a

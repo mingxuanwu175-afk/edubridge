@@ -61,6 +61,8 @@ context — The occasion on which the difficulty appears: place, activity,
 
 justification — A consequence, cost, or stake that follows from the problem
   persisting. It must be distinct in content from the problem statement itself.
+  A named quotation or article that supports why solving this matters COUNTS as
+  material for this checkpoint — a sourced stake is a stake.
   CRITICAL: an explanation of why the problem EXISTS is a cause, not a
   justification. Causal connectives ("because", "since", "so", "due to") are
   not evidence of justification and are frequently the opposite.
@@ -79,10 +81,18 @@ justification — A consequence, cost, or stake that follows from the problem
   If no problem is stated in the text, justification is at most "uncertain" —
   stakes cannot be "satisfied" for a problem that has not been stated.
 
-evidence — Support for the need that the assessor could check: a count or
-  statistic about the problem, a survey or questionnaire result, an interview
-  or quotation from an identified person, an article or link, or a photograph
-  or measurement of the situation.
+evidence — Support that the problem ITSELF is real — that it exists, occurs,
+  or affects people — which the assessor could check: a count or statistic
+  about the problem, a survey or questionnaire result, an interview or
+  quotation from an identified person about the problem, an article or link
+  documenting the problem, or a photograph or measurement of the situation.
+  A source that speaks only to why solving would matter, or to the benefits of
+  solving, does NOT satisfy this checkpoint whatever its quality — it belongs
+  to justification; record it in evidence_role as "supports_justification".
+  A described first-person act of measuring or surveying — who measured, with
+  what instrument, how many respondents — is source context and counts as
+  evidence that the problem exists; a bare number with no stated origin
+  remains an unsourced claim or self-rating.
   First-hand observation qualifies ONLY when it is an observation of the
   problem occurring, reported with a named or identified person AND a specific
   count or specific incident ("my uncle also saw this and says three
@@ -168,6 +178,14 @@ ${CHECKPOINT_DEFINITIONS}
      evidence:      self_rating | unsourced_claim
      persona:       (none)
 
+8. Set evidence_role to classify the STRONGEST external source in the text:
+     "problem_exists"          — the source shows the problem is real/occurring
+     "supports_justification"  — the source speaks only to why solving matters
+                                 or the benefits of solving
+     "unclear"                 — no external source, or its role cannot be told
+   This classification never changes a verdict by itself; the host applies the
+   role policy deterministically.
+
 ## INTEGRITY CONSTRAINTS — violations invalidate the whole response
 
 - Output NO natural-language content beyond the enumerated fields below. No
@@ -194,6 +212,7 @@ ${CHECKPOINT_DEFINITIONS}
   "satisfied": [checkpoint_id, ...],
   "uncertain": [checkpoint_id, ...],
   "missing": [checkpoint_id, ...],
+  "evidence_role": "problem_exists" | "supports_justification" | "unclear",
   "priority_checkpoint_id": checkpoint_id | null,   // advisory; host recomputes
   "next_question_id": null,                          // host selects; always null
   "confidence": "high" | "medium" | "low"
@@ -217,7 +236,7 @@ output:
 {"checkpoint_id":"justification","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true},
 {"checkpoint_id":"evidence","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true}],
 "satisfied":[],"uncertain":[],"missing":["persona","problem","context","justification","evidence"],
-"priority_checkpoint_id":"persona","next_question_id":null,"confidence":"high"}
+"evidence_role":"unclear","priority_checkpoint_id":"persona","next_question_id":null,"confidence":"high"}
 
 Note: "eco-friendly" is a wanted property of a future object. Nothing in the
 text says what fails today. "desk" appears only inside the product name and
@@ -241,7 +260,7 @@ output:
 {"checkpoint_id":"justification","verdict":"missing","evidence_span":null,"reason_code":"restates_cause","layer1_agreement":true},
 {"checkpoint_id":"evidence","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true}],
 "satisfied":["persona","problem"],"uncertain":["context"],"missing":["justification","evidence"],
-"priority_checkpoint_id":"justification","next_question_id":null,"confidence":"high"}
+"evidence_role":"unclear","priority_checkpoint_id":"justification","next_question_id":null,"confidence":"high"}
 
 Note: the "because" clause explains why the shortage of suitable lamps exists.
 It says nothing about what happens to the students if it continues. That is a
@@ -273,7 +292,7 @@ output:
 {"checkpoint_id":"justification","verdict":"satisfied","evidence_span":"writing in shadowed conditions for a long time can accelerate eye fatigue and affect study efficiency and visual health","reason_code":null,"layer1_agreement":true},
 {"checkpoint_id":"evidence","verdict":"satisfied","evidence_span":"A short survey of 12 classmates found 9 of them experience this shadow problem at least once a week","reason_code":null,"layer1_agreement":true}],
 "satisfied":["persona","problem","context","justification","evidence"],"uncertain":[],"missing":[],
-"priority_checkpoint_id":null,"next_question_id":null,"confidence":"high"}
+"evidence_role":"problem_exists","priority_checkpoint_id":null,"next_question_id":null,"confidence":"high"}
 
 Note: the justification span states what follows from the problem — fatigue,
 efficiency, visual health — and shares no wording with the problem span.
