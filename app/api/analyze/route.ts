@@ -38,6 +38,7 @@ export async function POST(req: Request) {
     pack,
     text,
     knownStatuses: parsed.data.knownStatuses ?? {},
+    previousAssessments: parsed.data.previousAssessments,
     mockRequested: parsed.data.mock === true,
   });
   const view = buildScanViewModel(

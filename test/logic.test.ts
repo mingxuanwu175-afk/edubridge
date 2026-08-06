@@ -182,8 +182,11 @@ describe("selectRationale", () => {
 // reducer — the two iron laws
 // ---------------------------------------------------------------------------
 
-function scanResponse(text: string): AnalyzeResponse {
-  const result = runMockScan(pack, text);
+function scanResponse(
+  text: string,
+  previousAssessments?: Parameters<typeof runMockScan>[4]
+): AnalyzeResponse {
+  const result = runMockScan(pack, text, {}, "en", previousAssessments);
   return { result, view: buildScanViewModel(pack, getUiCopy(), result, "en") };
 }
 
@@ -203,21 +206,70 @@ describe("useQuickCheck reducer", () => {
     expect(stale.view).toBeNull();
   });
 
-  it("answer-confirmed marks survive a re-scan (iron law 2)", () => {
+  it("a satisfied carries through a re-scan via its sentence anchor (J3②)", () => {
+    // The anchor sentence lives in the draft → the server-side carry keeps
+    // the row satisfied, and the reducer trusts the server's statuses.
+    const anchorSentence =
+      "Many students are experiencing struggles to find a suitable desk lamp to do tasks on their desks like studying, drawing and using screens because most lamps are designed differently.";
     let s: QuickCheckState = { ...initialState, draft: longDraft };
     s = reducer(s, { type: "SCAN_START", seq: 1 });
-    s = reducer(s, { type: "SCAN_OK", seq: 1, response: scanResponse(longDraft) });
-    s = {
-      ...s,
-      confirmedByAnswer: ["justification"],
-      statuses: { ...s.statuses, justification: "satisfied" },
-    };
-    s = reducer(s, { type: "SCAN_START", seq: 2 });
-    s = reducer(s, { type: "SCAN_OK", seq: 2, response: scanResponse(longDraft) });
+    s = reducer(s, {
+      type: "SCAN_OK",
+      seq: 1,
+      response: scanResponse(longDraft, [
+        {
+          pointId: "justification",
+          status: "satisfied",
+          evidenceQuote: "struggles to find a suitable desk lamp",
+          evidenceSentence: anchorSentence,
+          contentVersion: pack.criterion.content_version,
+        },
+      ]),
+    });
     expect(s.statuses.justification).toBe("satisfied");
     expect(
       s.view!.rows.find((r) => r.pointId === "justification")!.status
     ).toBe("satisfied");
+    // and the anchor is rebuilt from the scan for the next round-trip
+    expect(s.carryAnchors.justification?.evidenceSentence).toBe(anchorSentence);
+  });
+
+  it("an answer-earned mark whose sentence is not in the draft drops VISIBLY on re-scan (J3②)", () => {
+    let s: QuickCheckState = { ...initialState, draft: longDraft };
+    s = reducer(s, { type: "SCAN_START", seq: 1 });
+    s = reducer(s, { type: "SCAN_OK", seq: 1, response: scanResponse(longDraft) });
+    // answer confirmed justification; its sentence lives in the ANSWER only
+    s = {
+      ...s,
+      confirmedByAnswer: ["justification"],
+      statuses: { ...s.statuses, justification: "satisfied" },
+      carryAnchors: {
+        ...s.carryAnchors,
+        justification: {
+          evidenceQuote: "her eyes get tired sooner every evening",
+          evidenceSentence: "Her eyes get tired sooner every evening.",
+          contentVersion: pack.criterion.content_version,
+        },
+      },
+    };
+    // the server, seeing the sentence absent from the draft, does not carry
+    s = reducer(s, { type: "SCAN_START", seq: 2 });
+    s = reducer(s, {
+      type: "SCAN_OK",
+      seq: 2,
+      response: scanResponse(longDraft, [
+        {
+          pointId: "justification",
+          status: "satisfied",
+          evidenceQuote: "her eyes get tired sooner every evening",
+          evidenceSentence: "Her eyes get tired sooner every evening.",
+          contentVersion: pack.criterion.content_version,
+        },
+      ]),
+    });
+    expect(s.statuses.justification).not.toBe("satisfied");
+    expect(s.delta).not.toBeNull();
+    expect(s.delta!.downgraded).toContain("justification");
   });
 
   it("re-scan of edited text may downgrade scan-derived marks, visibly", () => {

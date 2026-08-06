@@ -6,10 +6,12 @@ import {
   type Lang,
 } from "./copy";
 import { selectPriority } from "./priority";
+import { carriedPointIds, sentenceContaining } from "./carry";
 import type {
   AnalysisResult,
   PointAssessment,
   PointStatus,
+  PreviousAssessment,
 } from "./types";
 
 /**
@@ -39,7 +41,8 @@ export function runMockScan(
   pack: ContentPack,
   rawText: string,
   knownStatuses: Record<string, PointStatus> = {},
-  lang: Lang = "en"
+  lang: Lang = "en",
+  previousAssessments?: PreviousAssessment[]
 ): AnalysisResult {
   const { criterion } = pack;
   const text = rawText.trim();
@@ -80,11 +83,19 @@ export function runMockScan(
     quotes.justification = pickQuote(text, /\b(fatigue|health|efficiency|worse|risk)\w*\b/i);
   }
 
-  // Monotonic carryover: knownStatuses (answer-confirmed points) can never be
-  // overturned by a scan.
+  // Carryover mirrors the real pipeline (J3②): skipped survives as a user
+  // choice; satisfied survives only via a surviving sentence anchor.
+  const carried = carriedPointIds(criterion, previousAssessments, text);
+  const prevById = new Map((previousAssessments ?? []).map((p) => [p.pointId, p]));
   for (const [pointId, status] of Object.entries(knownStatuses)) {
-    if (status === "satisfied" || status === "skipped") {
-      statuses[pointId] = status;
+    if (status === "skipped" && statuses[pointId] !== "satisfied") {
+      statuses[pointId] = "skipped";
+    }
+  }
+  for (const id of carried) {
+    if (statuses[id] !== "satisfied") {
+      statuses[id] = "satisfied";
+      quotes[id] = prevById.get(id)?.evidenceQuote ?? null;
     }
   }
 
@@ -109,13 +120,20 @@ export function runMockScan(
         problemReasonCode: reasonCodes["problem"] ?? null,
         textHasNumerals: numerals,
       });
+      const quote = status === "satisfied" ? quotes[cp.id] ?? null : null;
       return {
         pointId: cp.id,
         status,
         confidence: null,
-        source: knownStatuses[cp.id] === status ? "carryover" : "fallback",
+        source:
+          carried.has(cp.id) || status === "skipped" ? "carryover" : "fallback",
         rationale: resolved.text,
-        evidenceQuote: status === "satisfied" ? quotes[cp.id] ?? null : null,
+        evidenceQuote: quote,
+        evidenceSentence: carried.has(cp.id)
+          ? prevById.get(cp.id)?.evidenceSentence ?? null
+          : quote
+            ? sentenceContaining(text, quote)
+            : null,
         reasonCode,
         cause: null,
         rationaleKey: resolved.key,
@@ -129,6 +147,7 @@ export function runMockScan(
   return {
     resultVersion: 1,
     criterionId: criterion.criterion_id,
+    contentVersion: criterion.content_version,
     mode,
     degraded: false,
     assessments,

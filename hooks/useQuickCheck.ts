@@ -16,10 +16,12 @@ import type {
  * Two iron laws, enforced in the reducer and nowhere else:
  *   1. Stale responses are dropped by sequence number — a slow scan can never
  *      overwrite a newer one (kills the ✅→⬜ flashback).
- *   2. applyStatus is monotonic — once a row is satisfied it never silently
- *      reverts. Only an explicit re-scan of edited text may downgrade
- *      scan-derived marks, and answer-confirmed marks survive even that
- *      (carried as knownStatuses).
+ *   2. Within a generation, statuses only move up (applyStatus on the answer
+ *      path). An explicit scan is the ONLY thing that may downgrade, always
+ *      visibly (delta strip). Since J3②, a scan's satisfied carry is decided
+ *      SERVER-side by sentence anchors (previousAssessments) — an
+ *      answer-earned ✅ survives a re-scan only once its sentence lives in
+ *      the draft. The client no longer force-protects it.
  */
 
 export type Phase =
@@ -49,6 +51,20 @@ export interface QuickCheckState {
     string,
     { questionId: string; text: string; span: string | null; at: string }[]
   >;
+  /**
+   * J3②: sentence anchors for satisfied checkpoints — echoed to the server as
+   * previousAssessments on every scan. Scan-derived anchors point into the
+   * draft; answer-derived anchors point into the answer (and carry only once
+   * the student weaves that sentence into the draft).
+   */
+  carryAnchors: Record<
+    string,
+    {
+      evidenceQuote: string | null;
+      evidenceSentence: string | null;
+      contentVersion: string;
+    }
+  >;
   questionHistory: QuestionHistory;
   active: {
     priority: ScanViewModel["priority"];
@@ -74,6 +90,7 @@ export const initialState: QuickCheckState = {
   confirmedByAnswer: [],
   skipped: [],
   answers: {},
+  carryAnchors: {},
   questionHistory: { askedIds: [], timesTargeted: {} },
   active: { priority: null, question: null },
   answerDraft: "",
@@ -148,55 +165,40 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       if (action.seq !== state.seq) return state; // stale response — dropped
       const { result, view } = action.response;
 
-      // Merge scan verdicts into authoritative statuses. An explicit re-scan
-      // may downgrade scan-derived marks (visibly), but answer-confirmed and
-      // skipped marks survive.
+      // The server already applied skip + sentence-anchored carry (J3②) —
+      // its statuses are authoritative. The client's job is the visible
+      // delta: what this explicit scan changed, downgrades included.
       const isRescan = state.view !== null;
       const nextStatuses: Record<string, PointStatus> = {};
       const downgraded: string[] = [];
       const newlyComplete: string[] = [];
       for (const row of view.rows) {
         const prev = state.statuses[row.pointId];
-        let next = row.status;
-        if (state.confirmedByAnswer.includes(row.pointId)) {
-          next = applyStatus(prev, next);
-        } else if (state.skipped.includes(row.pointId) && next !== "satisfied") {
-          next = "skipped";
-        }
-        if (prev === "satisfied" && next !== "satisfied") downgraded.push(row.pointId);
-        if (prev !== "satisfied" && next === "satisfied") newlyComplete.push(row.pointId);
-        nextStatuses[row.pointId] = next;
+        if (prev === "satisfied" && row.status !== "satisfied") downgraded.push(row.pointId);
+        if (prev !== "satisfied" && row.status === "satisfied") newlyComplete.push(row.pointId);
+        nextStatuses[row.pointId] = row.status;
       }
 
-      const mergedRows = view.rows.map((row) => {
-        const status = nextStatuses[row.pointId];
-        // Carryover keeps its quote: a re-scan cannot re-derive the span an
-        // answer earned, but the row should not lose its green evidence.
-        const prevRow = state.view?.rows.find((p) => p.pointId === row.pointId);
-        const keptFromPrev =
-          status === "satisfied" && !row.evidenceQuote && !!prevRow?.evidenceQuote;
-        const keepQuote = keptFromPrev ? prevRow!.evidenceQuote : row.evidenceQuote;
-        if (status === row.status && keepQuote === row.evidenceQuote) return row;
-        return {
-          ...row,
-          status,
-          statusLabel: view.statusLabels[status] ?? row.statusLabel,
-          evidenceQuote: keepQuote,
-          // A kept quote keeps its provenance too — an answer-earned span must
-          // not silently become "From your text:" on the next scan.
-          evidenceSource: keptFromPrev
-            ? prevRow!.evidenceSource ?? "answer"
-            : row.evidenceSource,
-        };
-      });
-      const satisfiedCount = mergedRows.filter((r) => r.status === "satisfied").length;
-      const mergedView = { ...view, rows: mergedRows, satisfiedCount };
+      // Rebuild the sentence anchors from this scan's assessments. Anchors
+      // that did not carry (answer sentence not yet woven in) drop with their
+      // row — that downgrade is visible above.
+      const carryAnchors: QuickCheckState["carryAnchors"] = {};
+      for (const a of result.assessments) {
+        if (a.status === "satisfied") {
+          carryAnchors[a.pointId] = {
+            evidenceQuote: a.evidenceQuote,
+            evidenceSentence: a.evidenceSentence,
+            contentVersion: result.contentVersion,
+          };
+        }
+      }
 
       return {
         ...state,
         phase: "reviewing",
-        view: mergedView,
+        view,
         statuses: nextStatuses,
+        carryAnchors,
         active: {
           priority: view.priority,
           question: view.question,
@@ -204,7 +206,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         answerDraft: "",
         firstScanCount:
           state.firstScanCount === null && result.mode === "full"
-            ? satisfiedCount
+            ? view.satisfiedCount
             : state.firstScanCount,
         delta:
           isRescan && (newlyComplete.length > 0 || downgraded.length > 0)
@@ -274,6 +276,10 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           ...state.statuses,
           [r.pointId]: applyStatus(state.statuses[r.pointId], "satisfied"),
         };
+        // J3②: remember where this ✅ was earned — the answer's sentence.
+        const carryAnchors = r.carryAnchor
+          ? { ...state.carryAnchors, [r.pointId]: r.carryAnchor }
+          : state.carryAnchors;
         let view = state.view
           ? {
               ...state.view,
@@ -290,6 +296,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           ...state,
           phase: "confirmed",
           statuses,
+          carryAnchors,
           view: view ? { ...view, satisfiedCount } : null,
           confirmation: r.confirmation,
           questionHistory,
@@ -404,9 +411,41 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
 // sessionStorage persistence (versioned; mismatch = start fresh)
 // ---------------------------------------------------------------------------
 
-// v2: ScanViewModel gained submitPerception — older snapshots miss it, so
-// they are dropped rather than restored into a shape the code no longer fits.
-const STORAGE_KEY = "edubridge.quickcheck.v2";
+// v3: J3② added carryAnchors + server-authoritative scan merge — older
+// snapshots would restore into a shape whose carry semantics no longer exist.
+const STORAGE_KEY = "edubridge.quickcheck.v3";
+
+// J3① client layer: same full request state → replay the same response
+// without a network round-trip. This is the durable half of the same-text
+// guarantee (the server's raw-verdict LRU is per-instance best-effort).
+const SCAN_CACHE_KEY = "edubridge.scancache.v1";
+const SCAN_CACHE_MAX = 6;
+
+function readScanCache(): { key: string; response: AnalyzeResponse }[] {
+  try {
+    const raw = sessionStorage.getItem(SCAN_CACHE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function cachedScan(key: string): AnalyzeResponse | null {
+  return readScanCache().find((e) => e.key === key)?.response ?? null;
+}
+
+function storeScan(key: string, response: AnalyzeResponse) {
+  try {
+    const entries = readScanCache().filter((e) => e.key !== key);
+    entries.push({ key, response });
+    while (entries.length > SCAN_CACHE_MAX) entries.shift();
+    sessionStorage.setItem(SCAN_CACHE_KEY, JSON.stringify(entries));
+  } catch {
+    // quota exceeded or unavailable — caching is best-effort
+  }
+}
 
 function saveSession(state: QuickCheckState) {
   try {
@@ -440,6 +479,7 @@ function loadSession(): QuickCheckState | null {
 export function clearSession() {
   try {
     sessionStorage.removeItem(STORAGE_KEY);
+    sessionStorage.removeItem(SCAN_CACHE_KEY);
   } catch {
     // ignore
   }
@@ -474,33 +514,55 @@ export function useQuickCheck(
     const seq = ++seqRef.current;
     dispatch({ type: "SCAN_START", seq });
     try {
+      // J3②: skipped rides knownStatuses (user choice); satisfied rides
+      // previousAssessments with sentence anchors — the server decides carry.
       const knownStatuses: Record<string, PointStatus> = {};
-      for (const id of state.confirmedByAnswer) knownStatuses[id] = "satisfied";
-      for (const id of state.skipped) {
-        if (!(id in knownStatuses)) knownStatuses[id] = "skipped";
+      for (const id of state.skipped) knownStatuses[id] = "skipped";
+      const previousAssessments = Object.entries(state.carryAnchors)
+        .filter(([id]) => state.statuses[id] === "satisfied")
+        .map(([pointId, a]) => ({
+          pointId,
+          status: "satisfied" as const,
+          evidenceQuote: a.evidenceQuote,
+          evidenceSentence: a.evidenceSentence,
+          contentVersion: a.contentVersion,
+        }));
+      const mock = new URLSearchParams(window.location.search).has("mock");
+      const body = {
+        criterionId,
+        text: state.draft,
+        knownStatuses,
+        previousAssessments,
+        questionHistory: state.questionHistory,
+        mock,
+      };
+
+      // J3① client layer: identical full request state replays the identical
+      // response — same text, same judgment, zero latency, zero tokens.
+      const cacheKey = JSON.stringify(body);
+      const hit = cachedScan(cacheKey);
+      if (hit) {
+        dispatch({ type: "SCAN_OK", seq, response: hit });
+        return;
       }
+
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 20000);
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          criterionId,
-          text: state.draft,
-          knownStatuses,
-          questionHistory: state.questionHistory,
-          mock: new URLSearchParams(window.location.search).has("mock"),
-        }),
+        body: JSON.stringify(body),
         signal: controller.signal,
       });
       clearTimeout(timer);
       if (!res.ok) throw new Error(`scan failed (${res.status})`);
       const response = (await res.json()) as AnalyzeResponse;
+      storeScan(cacheKey, response);
       dispatch({ type: "SCAN_OK", seq, response });
     } catch {
       dispatch({ type: "SCAN_FAIL", seq, error: errorCopy.scanFailed });
     }
-  }, [criterionId, state.draft, state.confirmedByAnswer, state.skipped, state.questionHistory, errorCopy.scanFailed]);
+  }, [criterionId, state.draft, state.statuses, state.carryAnchors, state.skipped, state.questionHistory, errorCopy.scanFailed]);
 
   const submitAnswer = useCallback(async () => {
     if (!state.active.question || !state.active.priority) return;

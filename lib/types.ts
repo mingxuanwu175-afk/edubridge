@@ -392,6 +392,11 @@ export const PointAssessmentSchema = z.object({
   source: AssessmentSourceSchema,
   rationale: z.string(),
   evidenceQuote: z.string().nullable(),
+  // J3②: the complete sentence containing evidenceQuote in the text this
+  // judgment was made against (draft or answer). The client echoes it back in
+  // previousAssessments; carry on a re-scan requires this sentence to survive
+  // verbatim and unique in the new text.
+  evidenceSentence: z.string().nullable(),
   reasonCode: z.string().nullable(),
   // J1: the true downgrade cause (null = primary verdict, nothing downgraded).
   cause: DowngradeCauseSchema.nullable(),
@@ -405,6 +410,9 @@ export type PointAssessment = z.infer<typeof PointAssessmentSchema>;
 export const AnalysisResultSchema = z.object({
   resultVersion: z.literal(1),
   criterionId: z.string(),
+  // J3②: version of the content pack this judgment ran under — echoed back in
+  // previousAssessments; a mismatch abandons carry.
+  contentVersion: z.string(),
   mode: z.enum(["full", "low_information"]),
   degraded: z.boolean(),
   assessments: z.array(PointAssessmentSchema),
@@ -515,12 +523,28 @@ export const QuestionHistorySchema = z.object({
 });
 export type QuestionHistory = z.infer<typeof QuestionHistorySchema>;
 
+// J3②: what the client knows about previously satisfied checkpoints. Carry on
+// a re-scan is CONDITIONAL: the anchoring sentence must survive verbatim and
+// unique in the new text (lib/carry.ts) — this replaces the old unconditional
+// knownStatuses satisfied-carry for scans (ruling E). knownStatuses still
+// transports skipped (a user choice, not a judgment).
+export const PreviousAssessmentSchema = z.object({
+  pointId: z.string(),
+  status: PointStatusSchema,
+  evidenceQuote: z.string().nullable(),
+  evidenceSentence: z.string().nullable(),
+  contentVersion: z.string(),
+});
+export type PreviousAssessment = z.infer<typeof PreviousAssessmentSchema>;
+
 export const AnalyzeRequestSchema = z.object({
   criterionId: z.string(),
   text: z.string(),
-  // Points already confirmed by /api/answer. A re-scan may never overturn
-  // them — monotonicity continues across requests.
+  // Skipped points (user choice) — and, from pre-J3 clients, possibly stale
+  // satisfied entries, which the server no longer honors for scans.
   knownStatuses: z.record(z.string(), PointStatusSchema).optional(),
+  // Earlier satisfied judgments with their sentence anchors (J3②).
+  previousAssessments: z.array(PreviousAssessmentSchema).optional(),
   questionHistory: QuestionHistorySchema.optional(),
   mock: z.boolean().optional(),
 });
@@ -556,6 +580,17 @@ export const AnswerResponseSchema = z.object({
   degraded: z.boolean(),
   // Rendering-ready replacement row when the verdict changed the checklist.
   updatedRow: ChecklistRowVMSchema.nullable(),
+  // J3②: carry anchor for an answer-earned satisfied — quote + its containing
+  // sentence IN THE ANSWER + content version. The client echoes this in
+  // previousAssessments; it survives a re-scan only once the student has
+  // woven the sentence into the draft itself.
+  carryAnchor: z
+    .object({
+      evidenceQuote: z.string().nullable(),
+      evidenceSentence: z.string().nullable(),
+      contentVersion: z.string(),
+    })
+    .nullable(),
   // Server-computed continuation for the reviewing state after ACK.
   next: z.object({
     priority: z

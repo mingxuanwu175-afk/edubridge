@@ -10,6 +10,7 @@ import { selectConfirmation } from "@/lib/copy";
 import { isMockForced } from "@/lib/env";
 import { selectPriority } from "@/lib/priority";
 import { selectQuestion } from "@/lib/questions";
+import { sentenceContaining } from "@/lib/carry";
 import { callAnswerJudgment } from "@/lib/ai/answer";
 
 export const maxDuration = 30;
@@ -159,6 +160,16 @@ export async function POST(req: Request) {
     revisePrompt,
     degraded,
     updatedRow,
+    // J3②: the sentence anchor lives in the ANSWER text. It carries across a
+    // re-scan only once the student has woven that sentence into the draft.
+    carryAnchor:
+      status === "satisfied"
+        ? {
+            evidenceQuote: span,
+            evidenceSentence: span ? sentenceContaining(answer, span) : null,
+            contentVersion: pack.criterion.content_version,
+          }
+        : null,
     next: {
       priority: nextCp
         ? {

@@ -3,8 +3,14 @@ import { isMockForced } from "./env";
 import { runRules } from "./rules/engine";
 import { callAnalysis } from "./ai/analyze";
 import type { PriorInput } from "./ai/prompt";
+import {
+  getCachedVerdict,
+  setCachedVerdict,
+  verdictCacheKey,
+} from "./ai/cache";
 import { mergeVerdicts } from "./merge";
 import { runMockScan } from "./mock";
+import { carriedPointIds } from "./carry";
 import {
   anchorStatusFor,
   hasNumerals,
@@ -16,6 +22,7 @@ import type {
   AnalysisResult,
   PointAssessment,
   PointStatus,
+  PreviousAssessment,
   Verdict,
 } from "./types";
 
@@ -36,6 +43,8 @@ export interface ScanInput {
   pack: ContentPack;
   text: string;
   knownStatuses?: Record<string, PointStatus>;
+  /** J3②: earlier satisfied judgments with sentence anchors */
+  previousAssessments?: PreviousAssessment[];
   mockRequested?: boolean;
   lang?: Lang;
 }
@@ -47,7 +56,7 @@ export async function runQuickScan(input: ScanInput): Promise<AnalysisResult> {
 
   try {
     if (isMockForced() || input.mockRequested) {
-      return runMockScan(pack, text, knownStatuses, lang);
+      return runMockScan(pack, text, knownStatuses, lang, input.previousAssessments);
     }
 
     const rules = runRules(pack.criterion, text);
@@ -63,17 +72,23 @@ export async function runQuickScan(input: ScanInput): Promise<AnalysisResult> {
       pointId: p.pointId,
       prior: p.absent ? "proven_absent_locked" : p.prior,
     }));
-    const confirmed = Object.entries(knownStatuses)
-      .filter(([, s]) => s === "satisfied")
-      .map(([id]) => id);
 
-    const ai = await callAnalysis(pack.criterion, text, priors, confirmed);
+    // J3① same-text short-circuit: the RAW verdict is cached (L2 is a pure
+    // function of the key); the merge below always runs fresh against current
+    // session state, so identity of judgment never fights carryover or lang.
+    const cacheKey = verdictCacheKey(pack.criterion, text);
+    let ai = getCachedVerdict(cacheKey);
+    if (!ai) {
+      ai = await callAnalysis(pack.criterion, text, priors);
+      setCachedVerdict(cacheKey, ai);
+    }
     return mergeVerdicts({
       pack,
       rules,
       ai,
       studentText: text,
       knownStatuses,
+      previousAssessments: input.previousAssessments,
       lang,
     });
   } catch (err) {
@@ -113,11 +128,26 @@ function rulesOnlyResult(
     .slice()
     .sort((a, b) => a.order - b.order);
 
+  // J3② carry is pure code — it works even with the AI down. A sentence that
+  // survived carries its earlier confirmed judgment; nothing else can be
+  // satisfied in rules-only mode.
+  const carried = carriedPointIds(
+    pack.criterion,
+    input.previousAssessments,
+    input.text
+  );
+  const prevById = new Map(
+    (input.previousAssessments ?? []).map((p) => [p.pointId, p])
+  );
+
   const statuses: Record<string, PointStatus> = {};
   for (const cp of ordered) {
-    const known = knownStatuses[cp.id];
-    if (known === "satisfied" || known === "skipped") {
-      statuses[cp.id] = known;
+    if (knownStatuses[cp.id] === "skipped") {
+      statuses[cp.id] = "skipped";
+      continue;
+    }
+    if (carried.has(cp.id)) {
+      statuses[cp.id] = "satisfied";
       continue;
     }
     const l1 = rules.points.find((p) => p.pointId === cp.id);
@@ -134,7 +164,7 @@ function rulesOnlyResult(
   const assessments: PointAssessment[] = ordered.map((cp) => {
     const l1 = rules.points.find((p) => p.pointId === cp.id);
     const status = statuses[cp.id];
-    const carried = knownStatuses[cp.id] === status;
+    const isCarryOrSkip = carried.has(cp.id) || status === "skipped";
     const resolved = resolveRationale(pack.feedback, lang, {
       pointId: cp.id,
       status,
@@ -145,13 +175,15 @@ function rulesOnlyResult(
       problemReasonCode: problemReason,
       textHasNumerals: numerals,
     });
+    const prev = carried.has(cp.id) ? prevById.get(cp.id) : undefined;
     return {
       pointId: cp.id,
       status,
       confidence: null,
-      source: carried ? "carryover" : l1?.absent ? "rules" : "fallback",
+      source: isCarryOrSkip ? "carryover" : l1?.absent ? "rules" : "fallback",
       rationale: resolved.text,
-      evidenceQuote: null,
+      evidenceQuote: prev?.evidenceQuote ?? null,
+      evidenceSentence: prev?.evidenceSentence ?? null,
       reasonCode: l1?.reasonCode ?? null,
       cause: null,
       rationaleKey: resolved.key,
@@ -161,6 +193,7 @@ function rulesOnlyResult(
   return {
     resultVersion: 1,
     criterionId: pack.criterion.criterion_id,
+    contentVersion: pack.criterion.content_version,
     mode,
     degraded,
     assessments,
@@ -199,6 +232,7 @@ function lastResortResult(input: ScanInput, lang: Lang): AnalysisResult {
       source: "fallback" as const,
       rationale: resolved.text,
       evidenceQuote: null,
+      evidenceSentence: null,
       reasonCode: null,
       cause: null,
       rationaleKey: resolved.key,
@@ -208,6 +242,7 @@ function lastResortResult(input: ScanInput, lang: Lang): AnalysisResult {
   return {
     resultVersion: 1,
     criterionId: pack.criterion.criterion_id,
+    contentVersion: pack.criterion.content_version,
     mode: "full",
     degraded: true,
     assessments,

@@ -127,7 +127,9 @@ You receive:
                    "proven_absent_locked" has already been proven absent by
                    deterministic rules — still return a verdict entry for it
                    (use "missing"); your entry for it will be ignored.
-  turn_history   — checkpoints already confirmed satisfied in earlier turns.
+
+Nothing else. You judge THIS text on its own, every time — earlier turns,
+confirmations, and session state are the host's business, applied after you.
 
 layer1_priors is lexical only. It cannot read meaning. Where your reading of
 the text disagrees with the prior, your reading wins — that disagreement is the
@@ -175,8 +177,16 @@ ${CHECKPOINT_DEFINITIONS}
      problem:       solution_as_problem | attribute_wish
      context:       context_is_persona_attribute
      justification: restates_cause | restates_problem
-     evidence:      self_rating | unsourced_claim
+     evidence:      self_rating | unsourced_claim | artifact_reference
      persona:       (none)
+     context also:  artifact_reference
+
+   artifact_reference: this is a TEXT-ONLY scan. A mention of a photo, image,
+   or attachment ("see the photo below", "I attached a picture of the desk")
+   cannot be verified here. Never mark context or evidence "satisfied" on the
+   basis of such a mention alone — at most "uncertain" with reason_code
+   "artifact_reference". Text DESCRIBING a photographed fact ("I photographed
+   his desk at 9pm; the shadow covers the page") is judged as text, normally.
 
 8. Set evidence_role to classify the STRONGEST external source in the text:
      "problem_exists"          — the source shows the problem is real/occurring
@@ -305,23 +315,25 @@ export interface PriorInput {
   prior: Prior | "proven_absent_locked";
 }
 
+/**
+ * J3① purity note: the user prompt is a function of (studentText, priors) and
+ * priors derive deterministically from (text, content pack) — so the L2 call
+ * is a pure function of the verdict cache key. turn_history was removed
+ * (ruling B): session state is applied by the merge layer AFTER the model,
+ * never fed into it, or same-text cache replay would be unsound.
+ */
 export function buildUserPrompt(
   studentText: string,
-  priors: PriorInput[],
-  confirmedPoints: string[]
+  priors: PriorInput[]
 ): string {
   const priorLines = priors
     .map((p) => `  ${p.pointId}: ${p.prior}`)
     .join("\n");
-  const history =
-    confirmedPoints.length > 0 ? confirmedPoints.join(", ") : "(none)";
   return `student_text:
 """
 ${studentText}
 """
 
 layer1_priors:
-${priorLines}
-
-turn_history (already confirmed satisfied): ${history}`;
+${priorLines}`;
 }

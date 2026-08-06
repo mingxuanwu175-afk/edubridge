@@ -22,8 +22,7 @@ import { buildVerdictSchema, type AiVerdict } from "./schema";
 export async function callAnalysis(
   criterion: Criterion,
   studentText: string,
-  priors: PriorInput[],
-  confirmedPoints: string[]
+  priors: PriorInput[]
 ): Promise<AiVerdict> {
   const client = getAnthropicClient();
   const schema = buildVerdictSchema(criterion);
@@ -46,7 +45,7 @@ export async function callAnalysis(
       messages: [
         {
           role: "user" as const,
-          content: buildUserPrompt(studentText, priors, confirmedPoints),
+          content: buildUserPrompt(studentText, priors),
         },
       ],
     });

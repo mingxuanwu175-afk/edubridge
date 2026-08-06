@@ -9,11 +9,13 @@ import {
   type Lang,
 } from "./copy";
 import { selectPriority } from "./priority";
+import { carriedPointIds, sentenceContaining } from "./carry";
 import type {
   AnalysisResult,
   DowngradeCause,
   PointAssessment,
   PointStatus,
+  PreviousAssessment,
   Verdict,
 } from "./types";
 
@@ -41,6 +43,11 @@ function allowedReasonCodes(pack: ContentPack, pointId: string): Set<string> {
   // restates_problem is produced by the L2b distinct-span gate and by the
   // model itself; it has copy but no L1 anti-signal on some checkpoints.
   if (pointId === "justification") fromAntiSignals.push("restates_problem");
+  // J3③: the model may flag an unverifiable external-material mention on the
+  // two checkpoints the artifact policy covers; merge converts it to a cause.
+  if (pointId === "context" || pointId === "evidence") {
+    fromAntiSignals.push("artifact_reference");
+  }
   return new Set(fromAntiSignals);
 }
 
@@ -50,6 +57,8 @@ export interface MergeInput {
   ai: AiVerdict;
   studentText: string;
   knownStatuses: Record<string, PointStatus>;
+  /** J3②: earlier satisfied judgments with sentence anchors */
+  previousAssessments?: PreviousAssessment[];
   lang?: Lang;
 }
 
@@ -60,6 +69,13 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   const normText = normalizeForSpan(studentText);
 
   const ordered = criterion.checkpoints.slice().sort((a, b) => a.order - b.order);
+
+  // J3②: which earlier satisfied judgments carry into THIS text. Conditional
+  // on sentence survival + uniqueness + version match — never unconditional.
+  const carried = carriedPointIds(criterion, input.previousAssessments, studentText);
+  const prevById = new Map<string, PreviousAssessment>(
+    (input.previousAssessments ?? []).map((p) => [p.pointId, p])
+  );
 
   interface Working {
     status: Verdict;
@@ -124,6 +140,17 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       allowed.has(modelVerdict.reason_code)
     ) {
       reasonCode = modelVerdict.reason_code;
+    }
+
+    // J3③: an unverifiable photo/attachment mention flagged by the model
+    // becomes the honest cause (never on satisfied — the prompt forbids
+    // satisfying on a mention, and a satisfied here means a real span passed).
+    if (
+      status !== "satisfied" &&
+      reasonCode === "artifact_reference" &&
+      cause === null
+    ) {
+      cause = "artifact_reference";
     }
 
     // Native model uncertainty with no sharper explanation available: record
@@ -218,10 +245,9 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   // context satisfied with persona uncertain).
   const just = working["justification"];
   if (just?.status === "satisfied") {
-    const problemEffective =
-      knownStatuses["problem"] === "satisfied"
-        ? "satisfied"
-        : working["problem"]?.status;
+    const problemEffective = carried.has("problem")
+      ? "satisfied"
+      : working["problem"]?.status;
     if (problemEffective !== "satisfied") {
       just.status = "uncertain";
       just.source = "ai_downgraded";
@@ -233,12 +259,16 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     }
   }
 
-  // Monotonic carryover: answer-confirmed and skipped points survive scans.
+  // Carryover: skipped is a user choice and always survives; a satisfied
+  // survives ONLY through its sentence anchor (J3②). A fresh satisfied from
+  // this scan naturally also stands. Downgrades this produces are the
+  // sanctioned, VISIBLE kind (delta strip) — never silent.
   const statuses: Record<string, PointStatus> = {};
   for (const cp of ordered) {
-    const known = knownStatuses[cp.id];
-    if (known === "satisfied" || known === "skipped") {
-      statuses[cp.id] = known;
+    if (knownStatuses[cp.id] === "skipped" && working[cp.id].status !== "satisfied") {
+      statuses[cp.id] = "skipped";
+    } else if (carried.has(cp.id) && working[cp.id].status !== "satisfied") {
+      statuses[cp.id] = "satisfied";
     } else {
       statuses[cp.id] = working[cp.id].status;
     }
@@ -251,26 +281,39 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   const assessments: PointAssessment[] = ordered.map((cp) => {
     const w = working[cp.id];
     const status = statuses[cp.id];
-    const carried = status !== w.status;
+    const isCarryOrSkip = status !== w.status;
+    const carriedHere = isCarryOrSkip && status === "satisfied";
     const resolved = resolveRationale(pack.feedback, lang, {
       pointId: cp.id,
       status,
       anchorStatus: anchorStatusFor(criterion, cp.id, statuses),
       reasonCode: w.reasonCode,
-      cause: carried ? null : w.cause,
+      cause: isCarryOrSkip ? null : w.cause,
       coldStart,
       problemReasonCode: problemReason,
       textHasNumerals: numerals,
     });
+    // Carried points RETAIN their earned quote and sentence anchor (J3②) —
+    // the judgment transports, not just the checkmark.
+    const prev = carriedHere ? prevById.get(cp.id) : undefined;
+    const span = carriedHere ? prev?.evidenceQuote ?? null : w.span;
     return {
       pointId: cp.id,
       status,
-      confidence: carried || w.source === "rules" ? null : ai.confidence,
-      source: carried ? "carryover" : w.source,
+      confidence: isCarryOrSkip || w.source === "rules" ? null : ai.confidence,
+      source: isCarryOrSkip ? "carryover" : w.source,
       rationale: resolved.text,
-      evidenceQuote: status === "satisfied" && !carried ? w.span : null,
+      evidenceQuote: status === "satisfied" ? span : null,
+      evidenceSentence:
+        status === "satisfied"
+          ? carriedHere
+            ? prev?.evidenceSentence ?? null
+            : w.span
+              ? sentenceContaining(studentText, w.span)
+              : null
+          : null,
       reasonCode: w.reasonCode,
-      cause: carried ? null : w.cause,
+      cause: isCarryOrSkip ? null : w.cause,
       rationaleKey: resolved.key,
     };
   });
@@ -280,6 +323,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   return {
     resultVersion: 1,
     criterionId: criterion.criterion_id,
+    contentVersion: criterion.content_version,
     mode: "full",
     degraded: false,
     assessments,

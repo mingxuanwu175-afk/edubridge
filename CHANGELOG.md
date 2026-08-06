@@ -36,6 +36,31 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   solving matters (all three = protected prompt sentences, regression assets).
   `task_layer.evidence_role_policy: "role1_required"`. 5 new unit tests.
 
+- **J3 — judgment stability three pins**:
+  ① *Same-text short-circuit*: raw AiVerdict cached (never the merged result) under
+  hash(normalizedText, criterionId, contentVersion, SCHEMA_VERSION, promptRev, model,
+  evidence_strictness, evidence_role_policy); promptRev = hash of the built system prompt
+  (self-maintaining). Merge recomputes per request against current session state. To make L2 a
+  pure function of the key, `turn_history` was REMOVED from the L2 prompt (ruling B — session
+  state is applied after the model, never fed into it). Server layer = per-instance LRU
+  (honest best-effort under serverless); client layer caches the full response per identical
+  request state in sessionStorage — the durable half of the guarantee.
+  ② *Sentence-anchored carry*: scans' satisfied-carry moved from unconditional knownStatuses
+  to `previousAssessments` sentence anchors (ruling E): carry requires the COMPLETE containing
+  sentence (not the bare quote — forgeable by context) to survive verbatim AND unique in the
+  new text, same content version; assessments now transport `evidenceSentence`, results carry
+  `contentVersion`, answer responses carry `carryAnchor` (the sentence lives in the ANSWER —
+  an answer-earned ✅ survives a re-scan only once its sentence is woven into the draft, and
+  drops VISIBLY otherwise; this is the honest Final-scan contract, works rules-only/degraded
+  too since carry is pure code). knownStatuses now transports skipped only. Client reducer
+  trusts server statuses; storage schema → v3.
+  ③ *Artifact policy*: text-only-scan rule in the prompt (photo/attachment mentions are
+  unverifiable → never satisfied on the mention alone, at most uncertain + artifact_reference
+  on context/evidence; text describing a photographed fact judged normally); merge converts
+  the model's artifact_reference reason into the honest cause.
+  16 new unit tests (carry mechanics, cache identity, merge integration, reducer contract —
+  the old unconditional "iron law 2" test rewritten to the new sentence-anchor contract).
+
 ### Batch 0 — legacy fix queue (V1 Sprint 1 preamble, 2026-08-07)
 
 - **Answer failure is now visible (P0)**: a failed `/api/answer` round-trip previously set an
