@@ -79,6 +79,8 @@ export function QuickCheckScreen({
               placeholder={inputPlaceholder}
               charLimitNote={ui.input.char_limit_note}
               truncationNotice={ui.input.truncation_notice}
+              genreNote={ui.input.genre_note}
+              finalScanHint={state.finalScanHint ? ui.input.final_scan_hint : null}
               scanLabel={ui.input.scan_button}
               value={state.draft}
               truncated={state.truncated}
@@ -147,6 +149,8 @@ export function QuickCheckScreen({
                 openHeading={ui.submit.open_heading}
                 copiedNote={ui.submit.copied_note}
                 backLabel={ui.submit.back_button}
+                finalScanLabel={ui.submit.final_scan_button}
+                onFinalScan={() => dispatch({ type: "FINAL_SCAN" })}
                 onBack={() => dispatch({ type: "CLOSE_SUBMIT" })}
               />
             ) : state.phase === "confirmed" && state.confirmation ? (
@@ -300,13 +304,6 @@ export function QuickCheckScreen({
                   className="text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
                 >
                   {ui.submit.entry_button}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => dispatch({ type: "EDIT_DRAFT" })}
-                  className="text-sm text-neutral-600 underline-offset-2 hover:underline dark:text-neutral-400"
-                >
-                  {ui.checklist.rescan_button}
                 </button>
                 <button
                   type="button"

@@ -92,6 +92,18 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   runs so determinism is measured on real judgments, report with the five mandated
   attachments (85×3 detail, hard gates itemised, J0/F7 side-effect, key samples, F15 record).
 
+### Sprint 1 · P-track (branch `sprint-1`; new EN strings drafted, all copy through pause ③)
+
+- **P1 — input ceiling 1500 → 4000** ⚠: limit + copy state the same number (truncation notice
+  per spec); genre-only reassurance line under the box ("Any of these is fine…"). The enlarged
+  judgment domain is insured by F15 in the J7 battle.
+- **P2 — Final scan closed loop**: Summary's closing primary action is now "Final scan" →
+  prefilled input with the weave-your-answers-in guidance banner; the checklist footer's
+  "Re-scan edited draft" is removed (revising via the Fix-Next card remains). The answers
+  panel now keeps confirming answers in FULL with the carrying span highlighted (supersedes
+  the span-only P12 shape); failed attempts still never collected; copy exports full text.
+  Depends on J3② (an answer's ✅ survives the Final scan once its sentence is woven in).
+
 ### Batch 0 — legacy fix queue (V1 Sprint 1 preamble, 2026-08-07)
 
 - **Answer failure is now visible (P0)**: a failed `/api/answer` round-trip previously set an

@@ -10,8 +10,10 @@
     "label": "Your draft",
     "fallback_placeholder": "Paste your draft.",
     "scan_button": "Scan my draft",
-    "char_limit_note": "Reads the first 1,500 characters.",
-    "truncation_notice": "Your paste went past 1,500 characters, so the scan read only the beginning. Scan one section at a time to get a read on all of it."
+    "char_limit_note": "Reads the first 4,000 characters.",
+    "truncation_notice": "Your paste went past 4,000 characters, so only the first 4,000 were scanned. Scan one section at a time to get a read on all of it.",
+    "genre_note": "Any of these is fine — it all counts as Criterion A writing.",
+    "final_scan_hint": "Copy your answers from the Summary into your draft above, then scan the new version."
   },
   "scanning": {
     "stage_reading": "Reading your draft…",
@@ -30,7 +32,6 @@
     "evidence_prefix_answer": "From your answer:",
     "skipped_label": "Skipped",
     "skipped_action": "Answer it now",
-    "rescan_button": "Re-scan edited draft",
     "start_over": "Start over"
   },
   "fixnext": {
@@ -76,9 +77,10 @@
     "stronger_template": "If you want it stronger before submitting: {name} is the gap to work on first.",
     "all_clear": "Every checkpoint is shown in your draft. Nothing this tool checks stands between you and submitting — read it once more with your own eyes, then hand it in.",
     "answers_heading": "Your answers from this session",
-    "answers_note": "Your own words from this session — just the part that carried each checkpoint, exactly as you typed it. Weave them into your draft yourself.",
+    "answers_note": "Your own words from this session, exactly as you typed them. The highlighted part is what carried the checkpoint. Weave them into your draft yourself.",
     "copy_button": "Copy all as text",
-    "copied_note": "Copied."
+    "copied_note": "Copied.",
+    "final_scan_button": "Final scan"
   },
   "skip_dialog": {
     "title_template": "Skip {name}?",

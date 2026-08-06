@@ -9,7 +9,29 @@ interface Props {
   openHeading: string;
   copiedNote: string;
   backLabel: string;
+  /** P2: closing action — back to the prefilled input with the weave-in hint */
+  finalScanLabel: string;
+  onFinalScan: () => void;
   onBack: () => void;
+}
+
+/** Full answer text with the carrying span highlighted (P2). */
+function HighlightedAnswer({ text, span }: { text: string; span: string | null }) {
+  if (span) {
+    const idx = text.toLowerCase().indexOf(span.toLowerCase());
+    if (idx !== -1) {
+      return (
+        <>
+          {text.slice(0, idx)}
+          <mark className="rounded bg-green-100 px-0.5 text-green-900 dark:bg-green-900/60 dark:text-green-100">
+            {text.slice(idx, idx + span.length)}
+          </mark>
+          {text.slice(idx + span.length)}
+        </>
+      );
+    }
+  }
+  return <>{text}</>;
 }
 
 /** The decision report: preset copy only, assembled client-side, zero AI. */
@@ -19,6 +41,8 @@ export function SubmitReadiness({
   openHeading,
   copiedNote,
   backLabel,
+  finalScanLabel,
+  onFinalScan,
   onBack,
 }: Props) {
   const [copied, setCopied] = useState(false);
@@ -130,12 +154,12 @@ export function SubmitReadiness({
                 <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
                   {g.name}
                 </p>
-                {g.texts.map((t, i) => (
+                {g.entries.map((e, i) => (
                   <p
                     key={i}
                     className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-neutral-700 dark:text-neutral-300"
                   >
-                    {t}
+                    <HighlightedAnswer text={e.text} span={e.span} />
                   </p>
                 ))}
               </li>
@@ -144,13 +168,22 @@ export function SubmitReadiness({
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={onBack}
-        className="mt-6 inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
-      >
-        {backLabel}
-      </button>
+      <div className="mt-6 flex flex-wrap items-center gap-4">
+        <button
+          type="button"
+          onClick={onFinalScan}
+          className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+        >
+          {finalScanLabel}
+        </button>
+        <button
+          type="button"
+          onClick={onBack}
+          className="text-sm text-neutral-600 underline-offset-2 hover:underline dark:text-neutral-400"
+        >
+          {backLabel}
+        </button>
+      </div>
     </section>
   );
 }

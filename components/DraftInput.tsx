@@ -7,6 +7,10 @@ interface Props {
   placeholder: string;
   charLimitNote: string;
   truncationNotice: string;
+  /** P1: genre-only reassurance under the box — never subject-matter content */
+  genreNote: string;
+  /** P2: shown only when the input was entered via "Final scan" */
+  finalScanHint: string | null;
   scanLabel: string;
   value: string;
   truncated: boolean;
@@ -21,6 +25,8 @@ export function DraftInput({
   placeholder,
   charLimitNote,
   truncationNotice,
+  genreNote,
+  finalScanHint,
   scanLabel,
   value,
   truncated,
@@ -39,6 +45,11 @@ export function DraftInput({
 
   return (
     <div>
+      {finalScanHint && (
+        <p className="mb-3 rounded-lg border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-sm leading-relaxed text-blue-900 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-200">
+          {finalScanHint}
+        </p>
+      )}
       <div className="flex items-baseline justify-between">
         <label htmlFor="draft" className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
           {label}
@@ -54,6 +65,7 @@ export function DraftInput({
         rows={10}
         className="mt-2 w-full resize-y rounded-lg border border-neutral-300 bg-white px-4 py-3 text-[15px] leading-relaxed text-neutral-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus:ring-blue-950"
       />
+      <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">{genreNote}</p>
       {truncated && (
         <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-300">
           {truncationNotice}

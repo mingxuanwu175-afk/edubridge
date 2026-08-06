@@ -25,11 +25,13 @@ export interface AnswerGroup {
   pointId: string;
   name: string;
   /**
-   * The server-verified excerpts that carried this checkpoint — the green
-   * spans, verbatim. Attempts that did not confirm the checkpoint have no
-   * matching part and are not collected (product-owner refinement, P12).
+   * Confirming answers, FULL text verbatim, with the server-verified span
+   * that carried the checkpoint (P2 supersedes the earlier span-only P12
+   * shape: the student copies whole answers into their draft, so the panel
+   * shows the whole answer and highlights the part that carried).
+   * Attempts that confirmed nothing are still not collected.
    */
-  texts: string[];
+  entries: { text: string; span: string | null }[];
 }
 
 export interface SubmitReport {
@@ -105,16 +107,19 @@ export function buildSubmitReport(
 
   const groups: AnswerGroup[] = view.rows
     .map((row) => {
-      const spans = (sessionAnswers[row.pointId] ?? [])
-        .map((a) => a.span ?? null)
-        .filter((s): s is string => s !== null && s.trim().length > 0);
-      return {
-        pointId: row.pointId,
-        name: row.name,
-        texts: [...new Set(spans)],
-      };
+      const seen = new Set<string>();
+      const entries: AnswerGroup["entries"] = [];
+      for (const a of sessionAnswers[row.pointId] ?? []) {
+        // only attempts that carried the checkpoint; dedupe by full text
+        if (!a.span || a.span.trim().length === 0) continue;
+        const text = a.text.trim();
+        if (text.length === 0 || seen.has(text)) continue;
+        seen.add(text);
+        entries.push({ text, span: a.span });
+      }
+      return { pointId: row.pointId, name: row.name, entries };
     })
-    .filter((g) => g.texts.length > 0);
+    .filter((g) => g.entries.length > 0);
 
   const answers =
     groups.length > 0
@@ -124,7 +129,7 @@ export function buildSubmitReport(
           copyLabel: ui.submit.copy_button,
           groups,
           plainText: groups
-            .map((g) => `${g.name}\n${g.texts.join("\n")}`)
+            .map((g) => `${g.name}\n${g.entries.map((e) => e.text).join("\n")}`)
             .join("\n\n"),
         }
       : null;

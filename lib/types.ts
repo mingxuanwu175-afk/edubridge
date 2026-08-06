@@ -297,6 +297,8 @@ export const UiCopySchema = z.object({
     scan_button: z.string(),
     char_limit_note: z.string(),
     truncation_notice: z.string(),
+    genre_note: z.string(),
+    final_scan_hint: z.string(),
   }),
   scanning: z.object({
     stage_reading: z.string(),
@@ -315,7 +317,6 @@ export const UiCopySchema = z.object({
     evidence_prefix_answer: z.string(),
     skipped_label: z.string(),
     skipped_action: z.string(),
-    rescan_button: z.string(),
     start_over: z.string(),
   }),
   fixnext: z.object({
@@ -356,6 +357,7 @@ export const UiCopySchema = z.object({
     answers_note: z.string(),
     copy_button: z.string(),
     copied_note: z.string(),
+    final_scan_button: z.string(),
   }),
   skip_dialog: z.object({
     title_template: z.string(),

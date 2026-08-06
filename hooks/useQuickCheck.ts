@@ -80,6 +80,8 @@ export interface QuickCheckState {
   confirmation: string | null;
   revisePrompt: string | null;
   error: string | null;
+  /** P2: entered the input screen via "Final scan" — show the weave-in hint */
+  finalScanHint: boolean;
   /** first full-scan satisfied count, kept for a later Before/After read */
   firstScanCount: number | null;
   /** visible re-scan feedback: what a fresh explicit scan changed */
@@ -104,6 +106,7 @@ export const initialState: QuickCheckState = {
   confirmation: null,
   revisePrompt: null,
   error: null,
+  finalScanHint: false,
   firstScanCount: null,
   delta: null,
 };
@@ -123,6 +126,7 @@ export type Action =
   | { type: "SKIP_POINT"; pointId: string }
   | { type: "OPEN_SUBMIT" }
   | { type: "CLOSE_SUBMIT" }
+  | { type: "FINAL_SCAN" }
   | { type: "EDIT_DRAFT" }
   | { type: "RESET" }
   | { type: "RESTORE"; state: QuickCheckState };
@@ -166,6 +170,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         error: null,
         confirmation: null,
         revisePrompt: null,
+        finalScanHint: false,
       };
 
     case "SCAN_OK": {
@@ -405,8 +410,13 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
     case "CLOSE_SUBMIT":
       return { ...state, phase: "reviewing" };
 
+    // P2: the Summary's closing action — back to the prefilled input with the
+    // weave-your-answers-in guidance up top.
+    case "FINAL_SCAN":
+      return { ...state, phase: "input", error: null, finalScanHint: true };
+
     case "EDIT_DRAFT":
-      return { ...state, phase: "input", error: null };
+      return { ...state, phase: "input", error: null, finalScanHint: false };
 
     case "RESET":
       return { ...initialState };
