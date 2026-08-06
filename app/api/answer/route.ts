@@ -117,7 +117,9 @@ export async function POST(req: Request) {
       pack.questions,
       nextCp.question_set,
       timesAfterAttempt[nextCp.id] ?? 0,
-      askedIds
+      askedIds,
+      // J5: the client relays the last scan's failure label for each point.
+      parsed.data.targetLabels?.[nextCp.id] ?? null
     );
     if (q) nextQuestion = { id: q.id, pointId: nextCp.id, text: q.en };
   }

@@ -92,6 +92,41 @@ describe("selectQuestion", () => {
     const all = bank.sets.persona.map((q) => q.id);
     expect(selectQuestion(bank, "persona", 3, all)).toBeNull();
   });
+
+  // J5: targeted selection — labels steer, the ladder still floors the depth.
+  describe("targeted selection (J5)", () => {
+    const tBank = {
+      criterion_id: "A1",
+      version: "test",
+      selection: "test",
+      sets: {
+        j: [
+          { id: "q1", en: "one?", zh: "一？" },
+          { id: "q2", en: "two?", zh: "二？", targets: ["restates_cause"] },
+          { id: "q3", en: "three?", zh: "三？", targets: ["no_stakes"] },
+          { id: "q4", en: "four?", zh: "四？", targets: ["restates_cause"] },
+        ],
+      },
+    };
+
+    it("takes the shallowest targeted question at depth ≥ the rung", () => {
+      expect(selectQuestion(tBank, "j", 0, [], "restates_cause")!.id).toBe("q2");
+    });
+
+    it("never descends below the current rung for a target", () => {
+      // rung 3: q3 (targets no_stakes) sits at depth 2 — too shallow; ladder wins
+      expect(selectQuestion(tBank, "j", 3, [], "no_stakes")!.id).toBe("q4");
+    });
+
+    it("skips asked targeted questions to the next targeted one", () => {
+      expect(selectQuestion(tBank, "j", 0, ["q2"], "restates_cause")!.id).toBe("q4");
+    });
+
+    it("unknown label falls back to the pure ladder", () => {
+      expect(selectQuestion(tBank, "j", 0, [], "solution_as_problem")!.id).toBe("q1");
+      expect(selectQuestion(tBank, "j", 0, [], null)!.id).toBe("q1");
+    });
+  });
 });
 
 // ---------------------------------------------------------------------------

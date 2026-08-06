@@ -72,6 +72,14 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   (desk organisation vs cafeteria queue survey), only-obvious-different strictness, and the
   frame-anchor rule. SCHEMA_VERSION → 3. 7 new unit tests.
 
+- **J5 — targeted question selection (code + schema; the 40-question mapping table is a
+  pause-③ approval item and lands in content ONLY after sign-off, per the v1.1.0 flow)**:
+  questions gain optional `targets:[labels]`; selection takes the shallowest unasked targeted
+  question at depth ≥ the current rung (broad→narrow escalation survives; depth never
+  descends), else pure ladder. The label channel: scan assessments' reasonCode ?? cause,
+  kept client-side per open point and relayed to the answer route (`targetLabels`).
+  Priority function untouched — F1-F10 expected_priority 10/10 gate unaffected. 4 unit tests.
+
 ### Batch 0 — legacy fix queue (V1 Sprint 1 preamble, 2026-08-07)
 
 - **Answer failure is now visible (P0)**: a failed `/api/answer` round-trip previously set an

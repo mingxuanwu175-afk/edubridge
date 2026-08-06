@@ -65,6 +65,12 @@ export interface QuickCheckState {
       contentVersion: string;
     }
   >;
+  /**
+   * J5: last failure label per open point (reason_code ?? cause from the
+   * latest scan) — relayed to the answer route so the next question can
+   * target the actual gap instead of just climbing the ladder.
+   */
+  targetLabels: Record<string, string>;
   questionHistory: QuestionHistory;
   active: {
     priority: ScanViewModel["priority"];
@@ -91,6 +97,7 @@ export const initialState: QuickCheckState = {
   skipped: [],
   answers: {},
   carryAnchors: {},
+  targetLabels: {},
   questionHistory: { askedIds: [], timesTargeted: {} },
   active: { priority: null, question: null },
   answerDraft: "",
@@ -183,6 +190,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       // that did not carry (answer sentence not yet woven in) drop with their
       // row — that downgrade is visible above.
       const carryAnchors: QuickCheckState["carryAnchors"] = {};
+      const targetLabels: QuickCheckState["targetLabels"] = {};
       for (const a of result.assessments) {
         if (a.status === "satisfied") {
           carryAnchors[a.pointId] = {
@@ -190,6 +198,9 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
             evidenceSentence: a.evidenceSentence,
             contentVersion: result.contentVersion,
           };
+        } else {
+          const label = a.reasonCode ?? a.cause;
+          if (label) targetLabels[a.pointId] = label;
         }
       }
 
@@ -199,6 +210,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         view,
         statuses: nextStatuses,
         carryAnchors,
+        targetLabels,
         active: {
           priority: view.priority,
           question: view.question,
@@ -581,6 +593,7 @@ export function useQuickCheck(
           answer: state.answerDraft,
           draftText: state.draft,
           knownStatuses: state.statuses,
+          targetLabels: state.targetLabels,
           questionHistory: state.questionHistory,
           mock: new URLSearchParams(window.location.search).has("mock"),
         }),

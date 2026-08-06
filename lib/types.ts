@@ -198,6 +198,10 @@ export const QuestionSchema = z.object({
   id: z.string(),
   en: z.string(),
   zh: z.string(),
+  // J5: which failure labels this question targets (reason_code / cause /
+  // sub-element vocabulary). Selection prefers an unasked targeted question
+  // at depth ≥ the current ladder rung; absent → pure ladder.
+  targets: z.array(z.string()).optional(),
 });
 export type Question = z.infer<typeof QuestionSchema>;
 
@@ -565,6 +569,9 @@ export const AnswerRequestSchema = z.object({
   // Current statuses so the server can recompute priority + next question
   // after this verdict lands (client cannot: it is criterion-blind).
   knownStatuses: z.record(z.string(), PointStatusSchema).optional(),
+  // J5: last-known failure label per point (reason_code ?? cause from the
+  // latest scan) so the next question can target the actual gap.
+  targetLabels: z.record(z.string(), z.string()).optional(),
   questionHistory: QuestionHistorySchema.optional(),
   mock: z.boolean().optional(),
 });
