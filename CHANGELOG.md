@@ -4,6 +4,27 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Sprint 1 · J-track (branch `sprint-1`, delivered as one battle at pause ①)
+
+- **J0 — CONSEQUENCE lexicon fix (pre-approved)**: bodily-consequence words added
+  (strain/sprain/pain/ache/hurt/hurts/hurting/injury/injured + 拉伤/疼/疼痛/受伤). F11-class
+  narrative texts stop being L1-locked to justification=missing before L2 runs; premise pinned
+  in rules tests (F11 unlocks, F13 still locks, constraint/painting word-boundary safety).
+  Side effect: the restates_cause anti-signal (decoys AND NOT CONSEQUENCE) no longer misfires
+  on F11's "because" — the doctor sentence now blocks it. content_version → 2026-08-07.
+- **J1 — honest explanation pipeline**: `downgrade_cause` enum + priority order per spec, with
+  one disclosed addition — `duplicate_span` for the pre-existing distinct-span gates (ruling D:
+  the context/persona duplicate downgrade previously had NO explanation path and routed to
+  anchor-keyed copy asserting undetected specifics). Every merge gate now records its true
+  cause (span fail / label_domain / anchor_missing vs anchor_unconfirmed by the anchor's real
+  status / duplicate_span / model_uncertain when natively uncertain with no sharper code).
+  Copy resolution is cause-first (`by_cause` table, spec-final EN+ZH, + builder-drafted
+  context.duplicate_span row for pause-③); every resolution returns a canonical
+  language-independent `rationaleKey` on the assessment (internal, never rendered) — the
+  observable behind the F11 forbidden-copy-key gate (`test/forbidden_copy_keys.json`).
+  `relations` logic graph added to the criterion pack and to the red-line scan perimeter.
+  feedback pack → 1.3.0; 9 new merge/copy unit tests.
+
 ### Batch 0 — legacy fix queue (V1 Sprint 1 preamble, 2026-08-07)
 
 - **Answer failure is now visible (P0)**: a failed `/api/answer` round-trip previously set an

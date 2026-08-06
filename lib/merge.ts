@@ -5,12 +5,13 @@ import type { AiVerdict } from "./ai/schema";
 import {
   anchorStatusFor,
   hasNumerals,
-  selectRationale,
+  resolveRationale,
   type Lang,
 } from "./copy";
 import { selectPriority } from "./priority";
 import type {
   AnalysisResult,
+  DowngradeCause,
   PointAssessment,
   PointStatus,
   Verdict,
@@ -65,6 +66,10 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     source: PointAssessment["source"];
     reasonCode: string | null;
     span: string | null;
+    // J1: the true cause, written exactly once by the first gate that fires
+    // (gates only act on still-satisfied verdicts, so later gates cannot
+    // overwrite an earlier, higher-priority cause).
+    cause: DowngradeCause | null;
   }
   const working: Record<string, Working> = {};
 
@@ -72,13 +77,15 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     const l1 = rules.points.find((p) => p.pointId === cp.id);
     const modelVerdict = ai.verdicts.find((v) => v.checkpoint_id === cp.id);
 
-    // L1 lock: proven absent stays missing regardless of the model.
+    // L1 lock: proven absent stays missing regardless of the model. This is a
+    // primary verdict, not a downgrade — no cause.
     if (l1?.absent) {
       working[cp.id] = {
         status: "missing",
         source: "rules",
         reasonCode: l1.reasonCode,
         span: null,
+        cause: null,
       };
       continue;
     }
@@ -86,6 +93,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     let status: Verdict = modelVerdict?.verdict ?? "missing";
     let source: PointAssessment["source"] = "ai";
     let span = modelVerdict?.evidence_span ?? null;
+    let cause: DowngradeCause | null = null;
 
     // Span-grounding gate: satisfied requires a verbatim substring.
     if (status === "satisfied") {
@@ -97,6 +105,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
         status = "uncertain";
         source = "ai_downgraded";
         span = null;
+        cause = "span_verification_failed";
       }
     } else {
       span = null;
@@ -117,11 +126,20 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       reasonCode = modelVerdict.reason_code;
     }
 
-    working[cp.id] = { status, source, reasonCode, span };
+    // Native model uncertainty with no sharper explanation available: record
+    // it as such rather than letting anchor-keyed copy assert un-detected
+    // specifics. Lowest-priority cause; never set where a reason code exists.
+    if (status === "uncertain" && cause === null && reasonCode === null) {
+      cause = "model_uncertain";
+    }
+
+    working[cp.id] = { status, source, reasonCode, span, cause };
   }
 
   // Distinct-span gates (verified_by_code): identical words cannot satisfy
-  // two checkpoints.
+  // two checkpoints. Cause `duplicate_span` (ruling D): justification keeps
+  // its restates_problem reason copy (accurate for this gate); context has a
+  // dedicated by_cause row — before J1 it downgraded with no explanation path.
   const distinctPairs: Array<[string, string, string | null]> = [
     ["justification", "problem", "restates_problem"],
     ["context", "persona", null],
@@ -138,6 +156,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       d.status = "uncertain";
       d.source = "ai_downgraded";
       d.span = null;
+      d.cause = "duplicate_span";
       if (code) d.reasonCode = code;
     }
   }
@@ -164,6 +183,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
         prob.status = "uncertain";
         prob.source = "ai_downgraded";
         prob.span = null;
+        prob.cause = "label_domain";
         break;
       }
     }
@@ -185,6 +205,10 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       just.status = "uncertain";
       just.source = "ai_downgraded";
       just.span = null;
+      // J1.3: the cause states the anchor's REAL status — the reasoning was
+      // detected; what failed is the problem beneath it.
+      just.cause =
+        problemEffective === "missing" ? "anchor_missing" : "anchor_unconfirmed";
     }
   }
 
@@ -207,22 +231,26 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     const w = working[cp.id];
     const status = statuses[cp.id];
     const carried = status !== w.status;
+    const resolved = resolveRationale(pack.feedback, lang, {
+      pointId: cp.id,
+      status,
+      anchorStatus: anchorStatusFor(criterion, cp.id, statuses),
+      reasonCode: w.reasonCode,
+      cause: carried ? null : w.cause,
+      coldStart,
+      problemReasonCode: problemReason,
+      textHasNumerals: numerals,
+    });
     return {
       pointId: cp.id,
       status,
       confidence: carried || w.source === "rules" ? null : ai.confidence,
       source: carried ? "carryover" : w.source,
-      rationale: selectRationale(pack.feedback, lang, {
-        pointId: cp.id,
-        status,
-        anchorStatus: anchorStatusFor(criterion, cp.id, statuses),
-        reasonCode: w.reasonCode,
-        coldStart,
-        problemReasonCode: problemReason,
-        textHasNumerals: numerals,
-      }),
+      rationale: resolved.text,
       evidenceQuote: status === "satisfied" && !carried ? w.span : null,
       reasonCode: w.reasonCode,
+      cause: carried ? null : w.cause,
+      rationaleKey: resolved.key,
     };
   });
 

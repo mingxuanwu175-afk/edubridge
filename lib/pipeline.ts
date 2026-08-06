@@ -8,7 +8,7 @@ import { runMockScan } from "./mock";
 import {
   anchorStatusFor,
   hasNumerals,
-  selectRationale,
+  resolveRationale,
   type Lang,
 } from "./copy";
 import { selectPriority } from "./priority";
@@ -135,22 +135,26 @@ function rulesOnlyResult(
     const l1 = rules.points.find((p) => p.pointId === cp.id);
     const status = statuses[cp.id];
     const carried = knownStatuses[cp.id] === status;
+    const resolved = resolveRationale(pack.feedback, lang, {
+      pointId: cp.id,
+      status,
+      anchorStatus: anchorStatusFor(pack.criterion, cp.id, statuses),
+      reasonCode: l1?.reasonCode ?? null,
+      cause: null,
+      coldStart,
+      problemReasonCode: problemReason,
+      textHasNumerals: numerals,
+    });
     return {
       pointId: cp.id,
       status,
       confidence: null,
       source: carried ? "carryover" : l1?.absent ? "rules" : "fallback",
-      rationale: selectRationale(pack.feedback, lang, {
-        pointId: cp.id,
-        status,
-        anchorStatus: anchorStatusFor(pack.criterion, cp.id, statuses),
-        reasonCode: l1?.reasonCode ?? null,
-        coldStart,
-        problemReasonCode: problemReason,
-        textHasNumerals: numerals,
-      }),
+      rationale: resolved.text,
       evidenceQuote: null,
       reasonCode: l1?.reasonCode ?? null,
+      cause: null,
+      rationaleKey: resolved.key,
     };
   });
 
@@ -177,23 +181,29 @@ function lastResortResult(input: ScanInput, lang: Lang): AnalysisResult {
   const statuses: Record<string, PointStatus> = {};
   for (const cp of ordered) statuses[cp.id] = "missing";
 
-  const assessments: PointAssessment[] = ordered.map((cp) => ({
-    pointId: cp.id,
-    status: "missing" as const,
-    confidence: null,
-    source: "fallback" as const,
-    rationale: selectRationale(pack.feedback, lang, {
+  const assessments: PointAssessment[] = ordered.map((cp) => {
+    const resolved = resolveRationale(pack.feedback, lang, {
       pointId: cp.id,
       status: "missing",
       anchorStatus: anchorStatusFor(pack.criterion, cp.id, statuses),
       reasonCode: null,
+      cause: null,
       coldStart: true,
       problemReasonCode: null,
       textHasNumerals: false,
-    }),
-    evidenceQuote: null,
-    reasonCode: null,
-  }));
+    });
+    return {
+      pointId: cp.id,
+      status: "missing" as const,
+      confidence: null,
+      source: "fallback" as const,
+      rationale: resolved.text,
+      evidenceQuote: null,
+      reasonCode: null,
+      cause: null,
+      rationaleKey: resolved.key,
+    };
+  });
 
   return {
     resultVersion: 1,

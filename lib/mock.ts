@@ -2,7 +2,7 @@ import type { ContentPack } from "@/content/registry";
 import {
   anchorStatusFor,
   hasNumerals,
-  selectRationale,
+  resolveRationale,
   type Lang,
 } from "./copy";
 import { selectPriority } from "./priority";
@@ -99,22 +99,26 @@ export function runMockScan(
     .map((cp) => {
       const status = statuses[cp.id];
       const reasonCode = reasonCodes[cp.id] ?? null;
+      const resolved = resolveRationale(pack.feedback, lang, {
+        pointId: cp.id,
+        status,
+        anchorStatus: anchorStatusFor(criterion, cp.id, statuses),
+        reasonCode,
+        cause: null,
+        coldStart,
+        problemReasonCode: reasonCodes["problem"] ?? null,
+        textHasNumerals: numerals,
+      });
       return {
         pointId: cp.id,
         status,
         confidence: null,
         source: knownStatuses[cp.id] === status ? "carryover" : "fallback",
-        rationale: selectRationale(pack.feedback, lang, {
-          pointId: cp.id,
-          status,
-          anchorStatus: anchorStatusFor(criterion, cp.id, statuses),
-          reasonCode,
-          coldStart,
-          problemReasonCode: reasonCodes["problem"] ?? null,
-          textHasNumerals: numerals,
-        }),
+        rationale: resolved.text,
         evidenceQuote: status === "satisfied" ? quotes[cp.id] ?? null : null,
         reasonCode,
+        cause: null,
+        rationaleKey: resolved.key,
       };
     });
 

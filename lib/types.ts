@@ -32,6 +32,41 @@ export const PriorSchema = z.enum([
 ]);
 export type Prior = z.infer<typeof PriorSchema>;
 
+// The TRUE cause of a downgraded/held verdict (CLAUDE.md invariant 8). Written
+// only by the deterministic merge gates — never free text, never model-chosen.
+// `duplicate_span` extends the sprint-spec enum for the pre-existing
+// distinct-span gates (disclosed, ruling D): without it the context/persona
+// duplicate downgrade would route to anchor-keyed copy asserting things the
+// pipeline did not detect — exactly the defect class this enum exists to kill.
+export const DowngradeCauseSchema = z.enum([
+  "span_verification_failed",
+  "artifact_reference",
+  "label_domain",
+  "duplicate_span",
+  "anchor_missing",
+  "anchor_unconfirmed",
+  "coherence_mismatch",
+  "benefit_source_only",
+  "model_uncertain",
+]);
+export type DowngradeCause = z.infer<typeof DowngradeCauseSchema>;
+
+// Priority when several could apply (factual gates > semantic classification >
+// model uncertainty; unverifiable outranks semantic). Execution order in merge
+// enforces this: each gate only fires on still-satisfied verdicts, so the
+// first applicable cause wins and later ones cannot overwrite it.
+export const DOWNGRADE_CAUSE_PRIORITY: DowngradeCause[] = [
+  "span_verification_failed",
+  "artifact_reference",
+  "label_domain",
+  "duplicate_span",
+  "anchor_missing",
+  "anchor_unconfirmed",
+  "coherence_mismatch",
+  "benefit_source_only",
+  "model_uncertain",
+];
+
 // ---------------------------------------------------------------------------
 // content pack: criteria/*.json
 // ---------------------------------------------------------------------------
@@ -136,6 +171,18 @@ export const CriterionSchema = z.object({
     note: z.string(),
   }),
   lexicons: z.record(z.string(), z.array(z.string())),
+  // J1.5: the explicit logic graph (copy pipeline / structure map / future
+  // Module 1 share this data instead of re-deriving relationships).
+  relations: z
+    .record(
+      z.string(),
+      z.object({
+        role: z.string(),
+        anchor: z.string().optional(),
+        roles: z.array(z.string()).optional(),
+      })
+    )
+    .optional(),
   checkpoints: z.array(CheckpointSchema),
   // Per-school/task calibration data (Content Pack task layer). Shape varies
   // per pack; judgment code never depends on it structurally.
@@ -196,6 +243,10 @@ const RationaleLangSchema = z.object({
     justification: z.string(),
     evidence: z.string(),
   }),
+  // J1: cause-keyed honest copy. Keys are "pointId.cause" plus the wildcard
+  // "*.span_verification_failed". A cause hit outranks reason-code and
+  // anchor-keyed copy — the truth of WHY outranks the guess of WHAT.
+  by_cause: z.record(z.string(), z.string()).optional(),
   persona: RationalePerPointSchema,
   problem: RationalePerPointSchema,
   context: RationalePerPointSchema,
@@ -342,6 +393,12 @@ export const PointAssessmentSchema = z.object({
   rationale: z.string(),
   evidenceQuote: z.string().nullable(),
   reasonCode: z.string().nullable(),
+  // J1: the true downgrade cause (null = primary verdict, nothing downgraded).
+  cause: DowngradeCauseSchema.nullable(),
+  // J1: canonical, language-independent key of the resolved rationale string —
+  // the observable for the forbidden-copy-key gate (F11) and honest-pipeline
+  // audits. Never rendered; components receive the resolved string only.
+  rationaleKey: z.string().nullable(),
 });
 export type PointAssessment = z.infer<typeof PointAssessmentSchema>;
 

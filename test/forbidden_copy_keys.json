@@ -1,0 +1,13 @@
+{
+  "_purpose": "F11 hard gate (V1_SPRINT1_SPEC J7): rationale keys whose strings assert that no consequence/stake was found. A judgment on a text that DOES state a consequence (F11's doctor sentence) must never resolve to one of these — the gate turns the un-decidable claim 'copy contains no false no-consequence assertion' into resolved-key ∉ this list.",
+  "_scope": "canonical lang-independent keys as emitted by lib/copy.ts resolveRationale",
+  "keys": [
+    "cold_start.justification",
+    "justification.missing.anchor_satisfied",
+    "justification.missing.anchor_unsatisfied",
+    "justification.uncertain.anchor_satisfied",
+    "justification.uncertain.anchor_unsatisfied",
+    "justification.reason_codes.restates_cause",
+    "justification.reason_codes.restates_problem"
+  ]
+}

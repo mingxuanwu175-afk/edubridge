@@ -1,8 +1,23 @@
 {
   "criterion_id": "A1",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "rationale": {
     "en": {
+      "by_cause": {
+        "_when": "J1 honest-explanation pipeline: selected when merge recorded a downgrade cause. Spec-final wording (V1_SPRINT1_SPEC J1.6) except context.duplicate_span, builder-drafted for the pre-existing distinct-span gate (pause-3 review).",
+        "justification.anchor_missing": "Reasoning about why solving this matters was detected, but the problem it argues for is not stated in this text.",
+        "justification.anchor_unconfirmed": "Reasoning about why solving this matters was detected, but the problem it argues for was not confirmed in this text.",
+        "justification.model_uncertain": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+        "*.span_verification_failed": "The sentence this judgment relied on was not found in your text, so this checkpoint is held as not confirmed.",
+        "problem.label_domain": "A difficulty was detected inside a list of persona details. A problem statement of its own was not detected outside that list.",
+        "evidence.benefit_source_only": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening.",
+        "evidence.artifact_reference": "A reference to a photo or attachment was detected, but the item itself is not in the scanned text, so it cannot be checked here.",
+        "context.artifact_reference": "A photo or attachment was pointed to as the setting, but the item itself is not in the scanned text, so it cannot be checked here.",
+        "context.coherence_mismatch": "A situation was detected, but it describes a different matter from the problem stated in your text.",
+        "evidence.coherence_mismatch": "A source was detected, but it concerns a different matter from the problem stated in your text.",
+        "justification.coherence_mismatch": "A consequence was detected, but it follows from a different matter from the problem stated in your text.",
+        "context.duplicate_span": "The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed."
+      },
       "cold_start": {
         "_when": "all five checkpoints missing; overrides all other rationale. persona uses the if_solution_as_problem variant when the problem checkpoint carries reason_code solution_as_problem (addendum v1.2 §7).",
         "persona": {
@@ -82,6 +97,20 @@
       }
     },
     "zh": {
+      "by_cause": {
+        "justification.anchor_missing": "检测到了「为什么值得解决」的论证，但这段文字里没有它所论证的那个问题。",
+        "justification.anchor_unconfirmed": "检测到了「为什么值得解决」的论证，但它所论证的那个问题在这段文字里还没有被确认。",
+        "justification.model_uncertain": "检测到了「为什么值得解决」的论证，但仅凭这段文字还无法确认。",
+        "*.span_verification_failed": "本次判断所依据的句子没有在你的文字里找到，此项按「未确认」处理。",
+        "problem.label_domain": "在 persona 卡的列表里检测到了一个困难；在列表之外没有检测到一条独立的问题陈述。",
+        "evidence.benefit_source_only": "检测到了一个来源，但它支撑的是「为什么值得解决」，这里没有把它读作「这个问题正在发生」的证明。",
+        "evidence.artifact_reference": "检测到了对照片或附件的引用，但它本身不在这次扫描的文字里，这里无法核实它的内容。",
+        "context.artifact_reference": "情境指向了一张照片或附件，但它本身不在这次扫描的文字里，这里无法核实它的内容。",
+        "context.coherence_mismatch": "检测到了一个情境，但它描述的与你文中陈述的问题不是同一件事。",
+        "evidence.coherence_mismatch": "检测到了一个来源，但它讲的不是你文中陈述的那个问题。",
+        "justification.coherence_mismatch": "检测到了一个后果，但它源自的并不是你文中陈述的那个问题。",
+        "context.duplicate_span": "承载情境的这段话，和描述使用者的是同一段话；一个独立的使用时刻还没有被确认。"
+      },
       "cold_start": {
         "_when": "五项全部 missing 时触发，覆盖其他 rationale。当 problem 的 reason_code 为 solution_as_problem 时 persona 使用 if_solution_as_problem 变体（addendum v1.2 §7）。",
         "persona": {

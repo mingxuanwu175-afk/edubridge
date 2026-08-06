@@ -1,0 +1,205 @@
+import { describe, expect, it } from "vitest";
+import { getContentPack } from "@/content/registry";
+import { runRules } from "@/lib/rules/engine";
+import { mergeVerdicts } from "@/lib/merge";
+import { resolveRationale } from "@/lib/copy";
+import type { AiVerdict } from "@/lib/ai/schema";
+import forbidden from "./forbidden_copy_keys.json";
+
+/**
+ * J1 — the honest-explanation pipeline (CLAUDE.md invariant 8).
+ * Every downgrade gate must record its TRUE cause, and copy resolution must
+ * route cause-first so no rationale asserts something the pipeline did not
+ * detect. A correct status with a false explanation is a defect.
+ */
+
+const pack = getContentPack("A1")!;
+const criterion = pack.criterion;
+
+// F14-shaped base text: every checkpoint carries enough signal that no L1
+// absence gate locks, so the merge gates under test get jurisdiction.
+const BASE_TEXT =
+  "Chen Hao is a Grade 9 student who walks fifteen minutes to the bus every morning. His schoolbag weighs about nine kilograms on the science-room scale. Because the bag is so heavy, his shoulder hurts in PE and the doctor found a strain. If nothing changes he will have to stop playing basketball this season. I surveyed twelve classmates and nine said their bags hurt their shoulders too.";
+
+const SPANS = {
+  persona: "Chen Hao is a Grade 9 student who walks fifteen minutes to the bus every morning",
+  problem: "his shoulder hurts in PE and the doctor found a strain",
+  context: "His schoolbag weighs about nine kilograms on the science-room scale",
+  justification: "If nothing changes he will have to stop playing basketball this season",
+  evidence: "I surveyed twelve classmates and nine said their bags hurt their shoulders too",
+};
+
+type V = AiVerdict["verdicts"][number];
+
+function ai(overrides: Partial<Record<string, Partial<V>>>): AiVerdict {
+  const ids = ["persona", "problem", "context", "justification", "evidence"];
+  const verdicts = ids.map((id) => ({
+    checkpoint_id: id,
+    verdict: "satisfied" as const,
+    evidence_span: SPANS[id as keyof typeof SPANS],
+    reason_code: null,
+    layer1_agreement: true,
+    ...(overrides[id] ?? {}),
+  }));
+  return {
+    criterion_id: "A1",
+    verdicts: verdicts as AiVerdict["verdicts"],
+    satisfied: [],
+    uncertain: [],
+    missing: [],
+    priority_checkpoint_id: null,
+    next_question_id: null,
+    confidence: "high",
+  };
+}
+
+function merge(aiVerdict: AiVerdict, text = BASE_TEXT) {
+  return mergeVerdicts({
+    pack,
+    rules: runRules(criterion, text),
+    ai: aiVerdict,
+    studentText: text,
+    knownStatuses: {},
+  });
+}
+
+function point(result: ReturnType<typeof merge>, id: string) {
+  return result.assessments.find((a) => a.pointId === id)!;
+}
+
+describe("merge writes the true downgrade cause", () => {
+  it("span verification failure → span_verification_failed + wildcard copy key", () => {
+    const r = merge(
+      ai({ justification: { evidence_span: "this sentence exists nowhere in the text" } })
+    );
+    const j = point(r, "justification");
+    expect(j.status).toBe("uncertain");
+    expect(j.cause).toBe("span_verification_failed");
+    expect(j.rationaleKey).toBe("by_cause.*.span_verification_failed");
+  });
+
+  it("anchor gate on an unconfirmed problem → anchor_unconfirmed", () => {
+    const r = merge(ai({ problem: { verdict: "uncertain", evidence_span: null } }));
+    const j = point(r, "justification");
+    expect(j.status).toBe("uncertain");
+    expect(j.cause).toBe("anchor_unconfirmed");
+    expect(j.rationaleKey).toBe("by_cause.justification.anchor_unconfirmed");
+  });
+
+  it("anchor gate on a missing problem → anchor_missing", () => {
+    const r = merge(ai({ problem: { verdict: "missing", evidence_span: null } }));
+    const j = point(r, "justification");
+    expect(j.status).toBe("uncertain");
+    expect(j.cause).toBe("anchor_missing");
+    expect(j.rationaleKey).toBe("by_cause.justification.anchor_missing");
+  });
+
+  it("context quoting the persona span → duplicate_span with its own copy row", () => {
+    const r = merge(ai({ context: { evidence_span: SPANS.persona } }));
+    const c = point(r, "context");
+    expect(c.status).toBe("uncertain");
+    expect(c.cause).toBe("duplicate_span");
+    expect(c.rationaleKey).toBe("by_cause.context.duplicate_span");
+  });
+
+  it("justification quoting the problem span → duplicate_span + restates_problem reason", () => {
+    const r = merge(ai({ justification: { evidence_span: SPANS.problem } }));
+    const j = point(r, "justification");
+    expect(j.status).toBe("uncertain");
+    expect(j.cause).toBe("duplicate_span");
+    expect(j.reasonCode).toBe("restates_problem");
+    // no by_cause row for justification.duplicate_span on purpose — the
+    // restates_problem reason copy states exactly what this gate detected
+    expect(j.rationaleKey).toBe("justification.reason_codes.restates_problem");
+  });
+
+  it("labelled-field problem span → label_domain honest copy", () => {
+    const text =
+      "Grade 9 students study at their desks every evening. Frustrations: cannot reach the shelf above the desk without standing up. If nothing changes their notes stay scattered. I asked five classmates and three said the same.";
+    const span = "cannot reach the shelf above the desk without standing up";
+    const r = merge(
+      ai({
+        persona: { evidence_span: "Grade 9 students study at their desks every evening" },
+        problem: { evidence_span: span },
+        context: { verdict: "uncertain", evidence_span: null },
+        justification: { verdict: "missing", evidence_span: null },
+        evidence: { verdict: "missing", evidence_span: null },
+      }),
+      text
+    );
+    const p = point(r, "problem");
+    expect(p.status).toBe("uncertain");
+    expect(p.cause).toBe("label_domain");
+    expect(p.rationaleKey).toBe("by_cause.problem.label_domain");
+  });
+
+  it("native model uncertainty on justification → model_uncertain row, never an anchor assertion", () => {
+    const r = merge(ai({ justification: { verdict: "uncertain", evidence_span: null } }));
+    const j = point(r, "justification");
+    expect(j.status).toBe("uncertain");
+    expect(j.cause).toBe("model_uncertain");
+    expect(j.rationaleKey).toBe("by_cause.justification.model_uncertain");
+  });
+
+  it("model_uncertain without a by_cause row falls through to anchor-keyed copy", () => {
+    const r = merge(ai({ persona: { verdict: "uncertain", evidence_span: null } }));
+    const p = point(r, "persona");
+    expect(p.cause).toBe("model_uncertain");
+    expect(p.rationaleKey).toBe("persona.uncertain.anchor_na");
+  });
+
+  it("L1-locked missing is a primary verdict: no cause", () => {
+    // F13-shaped: no CONSEQUENCE token → justification locks missing at L1.
+    const text =
+      "My mom's desk is covered with pens and tools she needs for paperwork, and her containers cannot hold them all. In the school library, students queue for seats at lunchtime. A survey of 20 students found 14 wait more than ten minutes for cafeteria food.";
+    const r = merge(
+      ai({ justification: { verdict: "satisfied", evidence_span: "her containers cannot hold them all" } }),
+      text
+    );
+    const j = point(r, "justification");
+    expect(j.status).toBe("missing");
+    expect(j.cause).toBeNull();
+  });
+});
+
+describe("cause-first copy resolution", () => {
+  it("a cause hit outranks a reason code", () => {
+    const resolved = resolveRationale(pack.feedback, "en", {
+      pointId: "justification",
+      status: "uncertain",
+      anchorStatus: "satisfied",
+      reasonCode: "restates_cause",
+      cause: "anchor_unconfirmed",
+      coldStart: false,
+      problemReasonCode: null,
+      textHasNumerals: false,
+    });
+    expect(resolved.key).toBe("by_cause.justification.anchor_unconfirmed");
+  });
+
+  it("zh resolves the same key as en for every by_cause entry", () => {
+    const en = pack.feedback.rationale.en.by_cause ?? {};
+    const zh = pack.feedback.rationale.zh.by_cause ?? {};
+    const enKeys = Object.keys(en).filter((k) => !k.startsWith("_"));
+    const zhKeys = Object.keys(zh).filter((k) => !k.startsWith("_"));
+    expect(zhKeys.sort()).toEqual(enKeys.sort());
+  });
+});
+
+describe("forbidden copy keys (F11 gate plumbing)", () => {
+  it("every forbidden key points at real copy (list cannot drift from the pack)", () => {
+    for (const key of forbidden.keys) {
+      const parts = key.split(".");
+      let node: unknown = pack.feedback.rationale.en;
+      for (const part of parts) {
+        expect(
+          node && typeof node === "object" && part in (node as Record<string, unknown>),
+          `forbidden key ${key} no longer resolves at segment "${part}"`
+        ).toBe(true);
+        node = (node as Record<string, unknown>)[part];
+      }
+      const text = typeof node === "string" ? node : (node as { default: string }).default;
+      expect(typeof text).toBe("string");
+    }
+  });
+});

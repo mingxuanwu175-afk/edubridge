@@ -40,8 +40,10 @@ collect(feedbackA1, "feedback", entries);
 collect(questionsA1.sets, "questions.sets", entries);
 collect(uiCopy, "ui", entries);
 
-// criteria: user-facing fields only.
+// criteria: user-facing fields only (+ relations, so the J1 logic-graph data
+// stays inside the red-line perimeter as the sprint spec claims).
 collect(criterionA1.display, "criteria.display", entries);
+collect(criterionA1.relations, "criteria.relations", entries);
 collect(criterionA1.internal_states.display_label_en, "criteria.labels.en", entries);
 collect(criterionA1.internal_states.display_label_zh, "criteria.labels.zh", entries);
 collect(criterionA1.task_layer, "criteria.task_layer", entries);

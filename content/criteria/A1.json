@@ -59,6 +59,13 @@
     "SOURCE_MARKER": ["survey", "surveyed", "questionnaire", "interview", "interviewed", "asked", "observed", "observation", "noticed", "watched", "according to", "study", "research shows", "report", "article", "statistic", "statistics", "data", "respondents", "participants", "feedback", "told me", "told", "said that", "say", "says", "saw", "seen", "reported that", "photo", "photograph", "image shows", "measured", "counted", "witness", "问卷", "访谈", "调查", "观察", "数据", "反馈", "文章", "统计", "亲眼", "看到"],
     "SELF_RATING_DECOY": ["importance of", "priority:", "preference:", "rating", "out of 5", "out of 10", "%\\s*(important|priority|preference)"]
   },
+  "relations": {
+    "persona": { "role": "subject" },
+    "problem": { "role": "difficulty", "anchor": "persona" },
+    "context": { "role": "setting", "anchor": "persona" },
+    "justification": { "role": "stakes", "anchor": "problem" },
+    "evidence": { "role": "support", "anchor": "problem", "roles": ["problem_exists", "supports_justification"] }
+  },
   "checkpoints": [
     {
       "id": "persona",

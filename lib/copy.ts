@@ -1,11 +1,17 @@
-import type { Criterion, FeedbackPack, PointStatus } from "./types";
+import type { DowngradeCause, Criterion, FeedbackPack, PointStatus } from "./types";
 
 /**
- * Layer 3 — the copy layer. Deterministic: (checkpoint, verdict, anchor state,
- * reason code) → one preset human-written string. Nothing here is generated.
+ * Layer 3 — the copy layer. Deterministic: (checkpoint, verdict, cause, anchor
+ * state, reason code) → one preset human-written string. Nothing here is
+ * generated.
  *
- * Selection order (A1_judgment_design §3):
- *   cold start (all five missing)  >  reason-code override  >  anchor-keyed rationale
+ * Selection order (A1_judgment_design §3 + V1_SPRINT1_SPEC J1):
+ *   cold start (all five missing)  >  cause-keyed (the truth of WHY)
+ *   >  reason-code override  >  anchor-keyed rationale
+ *
+ * Every resolution also returns its canonical, language-independent KEY — the
+ * observable that lets tests assert WHICH sentence was chosen (invariant 8:
+ * a correct status with a false explanation is a defect).
  */
 
 export type Lang = "en" | "zh";
@@ -16,6 +22,8 @@ export interface RationaleContext {
   /** status of this checkpoint's anchor, or null when the point has no anchor */
   anchorStatus: PointStatus | null;
   reasonCode: string | null;
+  /** the true downgrade cause recorded by merge, if any (J1) */
+  cause?: DowngradeCause | null;
   /** true when every checkpoint in the scan came back missing */
   coldStart: boolean;
   /** reason code carried by the problem checkpoint (cold-start persona variant) */
@@ -24,14 +32,22 @@ export interface RationaleContext {
   textHasNumerals: boolean;
 }
 
-export function selectRationale(
+export interface ResolvedRationale {
+  /** canonical lang-independent key of the chosen string; null when no copy renders */
+  key: string | null;
+  text: string;
+}
+
+export function resolveRationale(
   feedback: FeedbackPack,
   lang: Lang,
   ctx: RationaleContext
-): string {
+): ResolvedRationale {
   // satisfied and skipped rows carry no rationale — satisfied shows the
   // student's own quoted words instead; skipped is a user choice, not a verdict.
-  if (ctx.status === "satisfied" || ctx.status === "skipped") return "";
+  if (ctx.status === "satisfied" || ctx.status === "skipped") {
+    return { key: null, text: "" };
+  }
 
   const pack = feedback.rationale[lang];
 
@@ -41,34 +57,71 @@ export function selectRationale(
       string | { default: string; if_solution_as_problem: string } | undefined
     >;
     const entry = coldStart[ctx.pointId];
-    if (typeof entry === "string") return entry;
+    if (typeof entry === "string") {
+      return { key: `cold_start.${ctx.pointId}`, text: entry };
+    }
     if (entry && typeof entry === "object") {
       return ctx.problemReasonCode === "solution_as_problem"
-        ? entry.if_solution_as_problem
-        : entry.default;
+        ? {
+            key: `cold_start.${ctx.pointId}.if_solution_as_problem`,
+            text: entry.if_solution_as_problem,
+          }
+        : { key: `cold_start.${ctx.pointId}.default`, text: entry.default };
+    }
+  }
+
+  // Cause hit outranks everything below cold start: what the pipeline actually
+  // detected beats any inference about what the student wrote.
+  if (ctx.cause && pack.by_cause) {
+    const exact = `${ctx.pointId}.${ctx.cause}`;
+    if (typeof pack.by_cause[exact] === "string") {
+      return { key: `by_cause.${exact}`, text: pack.by_cause[exact] };
+    }
+    const wildcard = `*.${ctx.cause}`;
+    if (typeof pack.by_cause[wildcard] === "string") {
+      return { key: `by_cause.${wildcard}`, text: pack.by_cause[wildcard] };
     }
   }
 
   const point = pack[ctx.pointId as "persona"];
-  if (!point) return "";
+  if (!point) return { key: null, text: "" };
 
   if (ctx.reasonCode && point.reason_codes) {
     const rc = point.reason_codes[ctx.reasonCode];
-    if (typeof rc === "string") return rc;
+    const base = `${ctx.pointId}.reason_codes.${ctx.reasonCode}`;
+    if (typeof rc === "string") return { key: base, text: rc };
     if (rc && typeof rc === "object") {
-      return ctx.textHasNumerals ? rc.quantified : rc.default;
+      return ctx.textHasNumerals
+        ? { key: `${base}.quantified`, text: rc.quantified }
+        : { key: `${base}.default`, text: rc.default };
     }
   }
 
+  const statusKey = ctx.status === "missing" ? "missing" : "uncertain";
   const byStatus = ctx.status === "missing" ? point.missing : point.uncertain;
   if (ctx.anchorStatus === null) {
-    return byStatus.anchor_na ?? "";
+    return {
+      key: `${ctx.pointId}.${statusKey}.anchor_na`,
+      text: byStatus.anchor_na ?? "",
+    };
   }
-  return (
-    (ctx.anchorStatus === "satisfied"
-      ? byStatus.anchor_satisfied
-      : byStatus.anchor_unsatisfied) ?? ""
-  );
+  const anchorKey =
+    ctx.anchorStatus === "satisfied" ? "anchor_satisfied" : "anchor_unsatisfied";
+  return {
+    key: `${ctx.pointId}.${statusKey}.${anchorKey}`,
+    text:
+      (ctx.anchorStatus === "satisfied"
+        ? byStatus.anchor_satisfied
+        : byStatus.anchor_unsatisfied) ?? "",
+  };
+}
+
+export function selectRationale(
+  feedback: FeedbackPack,
+  lang: Lang,
+  ctx: RationaleContext
+): string {
+  return resolveRationale(feedback, lang, ctx).text;
 }
 
 export function selectConfirmation(
