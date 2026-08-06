@@ -63,6 +63,35 @@ describe("buildSubmitReport (pure client, zero AI)", () => {
     expect(report.strongerLine).toBeNull();
   });
 
+  it("map center comes from the persona+problem spans; nodes are status-typed (P4)", () => {
+    const { result, view } = viewFor(partialText);
+    const statuses: Record<string, PointStatus> = {};
+    for (const a of result.assessments) statuses[a.pointId] = a.status;
+    const report = buildSubmitReport(view, ui, statuses, result.priorityPointId);
+    // mock marks persona+problem satisfied with quotes from the text
+    expect(report.map.center).toContain("Many students");
+    expect(report.map.nodes).toHaveLength(5);
+    const persona = report.map.nodes.find((n) => n.pointId === "persona")!;
+    expect(persona.status).toBe("satisfied");
+    expect(persona.quote).toBeTruthy();
+    const evidence = report.map.nodes.find((n) => n.pointId === "evidence")!;
+    expect(evidence.quote).toBeNull();
+  });
+
+  it("map center falls back to checkpoint names when no spans exist (ruling M)", () => {
+    const { view } = viewFor(partialText);
+    const statuses: Record<string, PointStatus> = {
+      persona: "missing",
+      problem: "missing",
+      context: "missing",
+      justification: "missing",
+      evidence: "missing",
+    };
+    const rows = view.rows.map((r) => ({ ...r, evidenceQuote: null }));
+    const report = buildSubmitReport({ ...view, rows }, ui, statuses, "persona");
+    expect(report.map.center).toBe("User Persona · Problem Statement");
+  });
+
   it("answer collection keeps confirming answers in FULL, span marked (P2 supersedes P12 span-only)", () => {
     const { result, view } = viewFor(partialText);
     const statuses: Record<string, PointStatus> = {};

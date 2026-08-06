@@ -104,6 +104,16 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   the span-only P12 shape); failed attempts still never collected; copy exports full text.
   Depends on J3② (an answer's ✅ survives the Final scan once its sentence is woven in).
 
+- **P3 — "Summary"**: the submit read is renamed and rebuilt as four zones — ① one-line
+  headline ("…the gap to work on first" / spec-final all-clear) ② structure map ③ the
+  student's answers (full text, highlighted spans, copy button) ④ reader-perception lines on
+  open rows only. The framing paragraph and shown-rows list are gone (the map carries green
+  states); spelled-fraction ban machine-enforced in the red-line linter.
+- **P4 — structure map (zero AI)**: center = persona+problem span keywords verbatim (falls
+  back to checkpoint names — ruling M), five status-coloured branch nodes (green/amber/gray)
+  with ~8-word verbatim snippets; open nodes click back into the loop on that checkpoint;
+  vertical on narrow screens. Computed in `buildSubmitReport` — pure client, zero fetch.
+
 ### Batch 0 — legacy fix queue (V1 Sprint 1 preamble, 2026-08-07)
 
 - **Answer failure is now visible (P0)**: a failed `/api/answer` round-trip previously set an

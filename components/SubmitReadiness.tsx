@@ -2,16 +2,19 @@
 
 import { useState } from "react";
 import type { SubmitReport } from "@/lib/submit";
+import { StructureMap } from "./StructureMap";
 
 interface Props {
   report: SubmitReport;
-  shownHeading: string;
+  mapHeading: string;
   openHeading: string;
   copiedNote: string;
   backLabel: string;
   /** P2: closing action — back to the prefilled input with the weave-in hint */
   finalScanLabel: string;
   onFinalScan: () => void;
+  /** open-node jump from the map: back into the loop on that checkpoint */
+  onPickGap: (pointId: string) => void;
   onBack: () => void;
 }
 
@@ -34,15 +37,20 @@ function HighlightedAnswer({ text, span }: { text: string; span: string | null }
   return <>{text}</>;
 }
 
-/** The decision report: preset copy only, assembled client-side, zero AI. */
+/**
+ * The Summary (P3): four zones — ① one-line headline ② structure map (P4)
+ * ③ the student's answers ④ open rows only, with reader-perception lines.
+ * Preset copy only, assembled client-side, zero AI.
+ */
 export function SubmitReadiness({
   report,
-  shownHeading,
+  mapHeading,
   openHeading,
   copiedNote,
   backLabel,
   finalScanLabel,
   onFinalScan,
+  onPickGap,
   onBack,
 }: Props) {
   const [copied, setCopied] = useState(false);
@@ -51,74 +59,29 @@ export function SubmitReadiness({
       <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-50">
         {report.title}
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-neutral-500">{report.framing}</p>
 
-      {report.shown.length > 0 && (
-        <div className="mt-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400">
-            {shownHeading}
-          </p>
-          <ul className="mt-2 space-y-2">
-            {report.shown.map((r) => (
-              <li
-                key={r.pointId}
-                className="rounded-lg border border-green-200 bg-green-50/50 px-4 py-2.5 dark:border-green-900 dark:bg-green-950/30"
-              >
-                <span className="font-medium text-neutral-900 dark:text-neutral-100">
-                  {r.name}
-                </span>
-                {r.evidenceQuote && (
-                  <p className="mt-0.5 text-sm text-neutral-500">
-                    “{r.evidenceQuote}”
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
+      {/* zone ① — the headline: one line, gap or all-clear */}
       {report.allClear ? (
-        <p className="mt-6 rounded-lg border border-green-200 bg-green-50/60 px-4 py-3 text-sm leading-relaxed text-green-950/90 dark:border-green-900 dark:bg-green-950/40 dark:text-green-100">
+        <p className="mt-4 rounded-lg border border-green-200 bg-green-50/60 px-4 py-3 text-sm leading-relaxed text-green-950/90 dark:border-green-900 dark:bg-green-950/40 dark:text-green-100">
           {report.allClear}
         </p>
       ) : (
-        <div className="mt-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
-            {openHeading}
+        report.strongerLine && (
+          <p className="mt-4 text-sm font-medium leading-relaxed text-neutral-800 dark:text-neutral-200">
+            {report.strongerLine}
           </p>
-          <ul className="mt-2 space-y-2">
-            {report.open.map((r) => (
-              <li
-                key={r.pointId}
-                className="rounded-lg border border-amber-200 bg-amber-50/40 px-4 py-3 dark:border-amber-900 dark:bg-amber-950/20"
-              >
-                <div className="flex items-baseline gap-2">
-                  <span className="font-medium text-neutral-900 dark:text-neutral-100">
-                    {r.name}
-                  </span>
-                  <span className="text-xs text-amber-700 dark:text-amber-400">
-                    {r.statusLabel}
-                  </span>
-                </div>
-                {r.perception && (
-                  <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                    {r.perception}
-                  </p>
-                )}
-                {r.skippedNote && (
-                  <p className="mt-1 text-xs text-amber-600">{r.skippedNote}</p>
-                )}
-              </li>
-            ))}
-          </ul>
-          {report.strongerLine && (
-            <p className="mt-4 text-sm font-medium text-neutral-800 dark:text-neutral-200">
-              {report.strongerLine}
-            </p>
-          )}
-        </div>
+        )
       )}
+
+      {/* zone ② — the structure map */}
+      <div className="mt-6">
+        <StructureMap
+          heading={mapHeading}
+          center={report.map.center}
+          nodes={report.map.nodes}
+          onPick={onPickGap}
+        />
+      </div>
 
       {report.answers && (
         <div className="mt-8 border-t border-neutral-200 pt-5 dark:border-neutral-800">
@@ -162,6 +125,40 @@ export function SubmitReadiness({
                     <HighlightedAnswer text={e.text} span={e.span} />
                   </p>
                 ))}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* zone ④ — open rows only, reader-perception lines */}
+      {report.open.length > 0 && (
+        <div className="mt-6">
+          <p className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
+            {openHeading}
+          </p>
+          <ul className="mt-2 space-y-2">
+            {report.open.map((r) => (
+              <li
+                key={r.pointId}
+                className="rounded-lg border border-amber-200 bg-amber-50/40 px-4 py-3 dark:border-amber-900 dark:bg-amber-950/20"
+              >
+                <div className="flex items-baseline gap-2">
+                  <span className="font-medium text-neutral-900 dark:text-neutral-100">
+                    {r.name}
+                  </span>
+                  <span className="text-xs text-amber-700 dark:text-amber-400">
+                    {r.statusLabel}
+                  </span>
+                </div>
+                {r.perception && (
+                  <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                    {r.perception}
+                  </p>
+                )}
+                {r.skippedNote && (
+                  <p className="mt-1 text-xs text-amber-600">{r.skippedNote}</p>
+                )}
               </li>
             ))}
           </ul>

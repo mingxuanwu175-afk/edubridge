@@ -93,6 +93,13 @@ const BANNED_EN_PATTERNS: Array<[string, RegExp]> = [
   ["level N", /\blevel\s/i],
   ["band N", /\bband\s/i],
   ["X/N fraction", /\b\d+\s*\/\s*\d+\b/],
+  // P3: the numerator/denominator ban includes SPELLED forms ("three of the
+  // five"). Totality phrasing ("all five checkpoints") is not a fraction and
+  // stays legal.
+  [
+    "spelled X of Y",
+    /\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:out\s+)?of\s+(?:the\s+)?(one|two|three|four|five|six|seven|eight|nine|ten|checkpoints)\b/i,
+  ],
 ];
 
 // Note: bare "可以" is NOT banned — the addendum §4 evidence copy ("评审者可以

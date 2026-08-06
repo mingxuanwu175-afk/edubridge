@@ -34,11 +34,26 @@ export interface AnswerGroup {
   entries: { text: string; span: string | null }[];
 }
 
+/** P4: one node of the zero-AI structure map. */
+export interface MapNode {
+  pointId: string;
+  name: string;
+  status: PointStatus;
+  /** ~8-word verbatim snippet for satisfied nodes; null for open ones */
+  quote: string | null;
+}
+
 export interface SubmitReport {
   title: string;
-  framing: string;
   shown: SubmitRow[];
   open: SubmitRow[];
+  /**
+   * P4 structure map: center = persona + problem span keywords (verbatim
+   * only; falls back to checkpoint names when a span is unavailable —
+   * ruling M covers open/degraded/carried states), five status-coloured
+   * branches with verbatim snippets. Zero AI, zero fetch.
+   */
+  map: { center: string; nodes: MapNode[] };
   /** deterministic pointer at the highest-leverage open gap, or null */
   strongerLine: string | null;
   /** shown instead of open rows when everything is satisfied */
@@ -89,6 +104,28 @@ export function buildSubmitReport(
   const shown = rows.filter((r) => r.status === "satisfied");
   const open = rows.filter((r) => r.status !== "satisfied");
 
+  // P4 map — student's own words only, clipped to ~8 words per node.
+  const clip8 = (text: string): string => {
+    const words = text.trim().split(/\s+/);
+    return words.length <= 8 ? text.trim() : `${words.slice(0, 8).join(" ")}…`;
+  };
+  const centerPart = (pointId: string): string => {
+    const row = rows.find((r) => r.pointId === pointId);
+    if (!row) return "";
+    return row.evidenceQuote ? clip8(row.evidenceQuote) : row.name;
+  };
+  const map = {
+    center: [centerPart("persona"), centerPart("problem")]
+      .filter(Boolean)
+      .join(" · "),
+    nodes: rows.map((r) => ({
+      pointId: r.pointId,
+      name: r.name,
+      status: r.status,
+      quote: r.evidenceQuote ? clip8(r.evidenceQuote) : null,
+    })),
+  };
+
   // Prefer the server-computed priority when it is still an open, unskipped
   // gap; otherwise fall back to the highest-weight open gap (skips happen
   // client-side and must not leave the report pointing at a stale target).
@@ -136,9 +173,9 @@ export function buildSubmitReport(
 
   return {
     title: ui.submit.title,
-    framing: ui.submit.framing,
     shown,
     open,
+    map,
     strongerLine: priorityRow
       ? fillTemplate(ui.submit.stronger_template, { name: priorityRow.name })
       : null,

@@ -145,12 +145,16 @@ export function QuickCheckScreen({
                   state.active.priority?.pointId ?? null,
                   state.answers
                 )}
-                shownHeading={ui.submit.shown_heading}
+                mapHeading={ui.submit.map_heading}
                 openHeading={ui.submit.open_heading}
                 copiedNote={ui.submit.copied_note}
                 backLabel={ui.submit.back_button}
                 finalScanLabel={ui.submit.final_scan_button}
                 onFinalScan={() => dispatch({ type: "FINAL_SCAN" })}
+                onPickGap={(pointId) => {
+                  dispatch({ type: "CLOSE_SUBMIT" });
+                  dispatch({ type: "CHOOSE_GAP", pointId });
+                }}
                 onBack={() => dispatch({ type: "CLOSE_SUBMIT" })}
               />
             ) : state.phase === "confirmed" && state.confirmation ? (
