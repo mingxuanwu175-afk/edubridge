@@ -80,6 +80,18 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   kept client-side per open point and relayed to the answer route (`targetLabels`).
   Priority function untouched — F1-F10 expected_priority 10/10 gate unaffected. 4 unit tests.
 
+- **J7 prep — fixture bank + battle runner**: six spec fixtures added verbatim (F11 narrative
+  consequence, F13 three-topic platter, F14 same-project facets, FE-R1/FE-R2/FE-BOTH dual-role
+  family; F12 reserved-unused). Hard-gate vocabulary extended (neverStatus / mustCause /
+  neverAllSatisfied / zeroCoherence / identicalAcrossRuns / forbiddenKeysFor). F15 (3,568
+  chars, four sections, construction-rule compliant) sits as `F15_PENDING_SIGNOFF` OUTSIDE the
+  bank — the runner refuses to battle at ≠17 fixtures, mechanically enforcing the architect
+  sign-off gate. Runner rebuilt to the J7 yardstick: ≥77/85 per run ×3, per-fixture hard-gate
+  evaluation incl. resolved-rationaleKey checks, priority 10/10 scoped to F1-F10 (offline
+  priority suite equally scoped), cause/rationaleKey capture, verdict cache cleared between
+  runs so determinism is measured on real judgments, report with the five mandated
+  attachments (85×3 detail, hard gates itemised, J0/F7 side-effect, key samples, F15 record).
+
 ### Batch 0 — legacy fix queue (V1 Sprint 1 preamble, 2026-08-07)
 
 - **Answer failure is now visible (P0)**: a failed `/api/answer` round-trip previously set an

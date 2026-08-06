@@ -17,11 +17,20 @@ const pack = getContentPack("A1")!;
 const criterion = pack.criterion;
 
 // ---------------------------------------------------------------------------
-// priority — must reproduce all ten fixture priorities from EXPECTED statuses
+// priority — must reproduce the F1-F10 fixture priorities from EXPECTED
+// statuses. Scope is deliberate (spec J7): the priority gate holds 10/10 for
+// F1-F10 ONLY; newer fixtures record expected_priority without gating it,
+// because the weight heuristic is uncalibrated for them.
 // ---------------------------------------------------------------------------
 
-describe("selectPriority vs golden set", () => {
-  for (const f of FIXTURES) {
+const PRIORITY_GATED = FIXTURES.filter((f) => /^F(10|[1-9])_/.test(f.id));
+
+describe("selectPriority vs golden set (F1-F10 scope)", () => {
+  it("the gated scope is exactly ten fixtures", () => {
+    expect(PRIORITY_GATED).toHaveLength(10);
+  });
+
+  for (const f of PRIORITY_GATED) {
     it(`${f.id} → ${f.expectedPriority ?? "null"}`, () => {
       // Use the canonical single expectation; for set expectations both
       // members must yield the same priority (that is what makes the widened
