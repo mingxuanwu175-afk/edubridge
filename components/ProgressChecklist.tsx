@@ -7,6 +7,7 @@ interface Props {
   totalCount: number;
   progressLabel: string; // pre-filled template, no "X/5" fraction rendering
   evidencePrefix: string;
+  evidencePrefixAnswer: string;
   skippedAction: string;
   activePointId: string | null;
   animateReveal: boolean;
@@ -19,6 +20,7 @@ export function ProgressChecklist({
   totalCount,
   progressLabel,
   evidencePrefix,
+  evidencePrefixAnswer,
   skippedAction,
   activePointId,
   animateReveal,
@@ -42,6 +44,7 @@ export function ProgressChecklist({
             key={row.pointId}
             row={row}
             evidencePrefix={evidencePrefix}
+            evidencePrefixAnswer={evidencePrefixAnswer}
             skippedAction={skippedAction}
             active={row.pointId === activePointId}
             revealDelayMs={animateReveal ? i * 120 : 0}

@@ -4,6 +4,37 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Batch 0 — legacy fix queue (V1 Sprint 1 preamble, 2026-08-07)
+
+- **Answer failure is now visible (P0)**: a failed `/api/answer` round-trip previously set an
+  error no reviewing-phase element rendered — the student saw nothing. An alert banner now
+  renders above the Fix Next card; the typed answer stays in the box. Both fetch-error strings
+  moved from the hook into `content/ui.json` (red-line scope now covers them).
+- **Wrong-answer state leads with the ladder**: the revise panel's primary action is now
+  "Answer the next question" (the sharper follow-up was already queued server-side but the
+  panel only offered leaving to edit the draft), plus a line stating that questions for a
+  checkpoint get more focused. Draft revision stays as the secondary path.
+- **"From your answer:" provenance (item 4)**: answer-earned spans are no longer captioned
+  "From your text:" — `ChecklistRowVM` gained an optional `evidenceSource` (`draft|answer`),
+  set by the answer route and preserved across re-scan carryover. Disclosed: this is a small
+  additive zod change, mandated by the issued Batch-0 item.
+- **Copy first-aid (item 3)**: the four worst absolute-assertion rationale strings
+  (justification missing/uncertain anchor_satisfied, restates_cause, restates_problem — the
+  "没写后果"/"你在复述" hammer classes) rewritten EN+ZH into detection-honest form
+  ("was not detected in this scan" / "was read as") pending the full J1 honest-explanation
+  pipeline. feedback pack 1.2.0 → 1.2.1.
+- **Submit headline + de-homogenized perception (item 5)**: stronger-line template now ends
+  "…is the gap to work on first" (addendum §8 wording discipline, replacing "matters most");
+  the five submit-perception lines rewritten EN+ZH with varied openings, no
+  "If you submit now, the assessor…" boilerplate, no assessor voice. Flagged for pause-③
+  re-audit in the P7 total copy table.
+- **F11 registration (item 6)**: fixture F11 (narrative bodily-consequence text) is registered
+  as a known exam question that is mathematically unpassable until the J0 CONSEQUENCE lexicon
+  fix lands — L1's absence gate locks justification to missing before L2 runs. Enters the bank
+  via Sprint 1 J-track (17-fixture battle).
+- **P13 close-out (item 7)**: README completed (loop, pipeline, red lines, directory guide,
+  privacy); demo-phase P13 closes with this entry.
+
 - **Question progression fix** (user-tested, bug-level): a checkpoint's question index now equals its answer-attempt count (failed attempts included, capped at the set's end) — a wrong answer surfaces the next, sharper question for the same point on its next targeting; pure re-renders never advance. This is what the bank's broad→narrow ordering was for.
 - **Answer collection in the submit read**: "Your answers from this session" groups the student's words by checkpoint with a copy-as-text button. **P12 refinement (product owner, from live testing)**: the collection keeps only the server-verified span that carried each checkpoint — the green part — not the full answer; attempts that confirmed nothing are not collected, and duplicates collapse. Still verbatim, still never rewritten or merged. Carryover re-scans also stop dropping a confirmed row's quote. **Backlog**: draft integration (restructuring the student's own answers into a draft) belongs to Guided Build (PRD V1.5 §4.5) and stays out of demo scope.
 - **Question-bank tone pass (v1.1.0, approved 40/40 by architect review)**: all 40 questions EN+ZH rewritten to everyday mentor speech, extending the P8 UI sweep to the bank itself. Hard constraints verified unchanged: every question open-stemmed, zero content hints (camera/photo ruled evidence-typology, not content), broad→narrow escalation intact, red-line linter green. One optional ZH softening (justification q1) left to user preference.

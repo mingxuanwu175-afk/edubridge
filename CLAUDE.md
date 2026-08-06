@@ -21,6 +21,7 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
 5. `runQuickScan` never throws. Every failure degrades to rules-only with `degraded: true` and a banner.
 6. `confidence` is internal. It must never reach a component. No score-like number renders anywhere.
 7. Priority and question selection are computed in `lib/priority.ts` / `lib/questions.ts`. Model-returned IDs are advisory; out-of-range values are discarded and recomputed.
+8. Every downgraded verdict carries its true `downgrade_cause`; user-facing rationale may only assert what the pipeline actually detected. A correct status with a false explanation is a defect, not a pass.
 
 ## Code style
 

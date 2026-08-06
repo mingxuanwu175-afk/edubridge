@@ -27,6 +27,7 @@
     "delta_remaining_template": "{count} remaining",
     "delta_downgraded_prefix": "No longer confirmed after this re-scan:",
     "evidence_prefix": "From your text:",
+    "evidence_prefix_answer": "From your answer:",
     "skipped_label": "Skipped",
     "skipped_action": "Answer it now",
     "rescan_button": "Re-scan edited draft",
@@ -52,7 +53,9 @@
     "heading": "Not confirmed yet",
     "generic_body": "Your answer was read, and it did not yet show what this checkpoint needs. The row stays open.",
     "degraded_body": "AI checking is unavailable right now, so this answer could not be confirmed either way. The checkpoint stays open — run the scan again later.",
-    "action": "Revise your draft and re-scan"
+    "action": "Revise your draft and re-scan",
+    "try_next": "Answer the next question",
+    "ladder_note": "The questions for this checkpoint get more focused as you go."
   },
   "low_information": {
     "title": "Not much to read yet",
@@ -70,7 +73,7 @@
     "shown_heading": "Shown in your draft",
     "open_heading": "What the assessor meets first",
     "skipped_note": "You chose to set this one aside.",
-    "stronger_template": "If you want it stronger before submitting: {name} is the gap that matters most right now.",
+    "stronger_template": "If you want it stronger before submitting: {name} is the gap to work on first.",
     "all_clear": "Every checkpoint is shown in your draft. Nothing this tool checks stands between you and submitting — read it once more with your own eyes, then hand it in.",
     "answers_heading": "Your answers from this session",
     "answers_note": "Your own words from this session — just the part that carried each checkpoint, exactly as you typed it. Weave them into your draft yourself.",
@@ -91,7 +94,9 @@
   "errors": {
     "title": "Something broke on our side",
     "body": "Your draft stays in this browser. Start over and run the scan again.",
-    "restart_button": "Start over"
+    "restart_button": "Start over",
+    "scan_failed": "The scan did not come back. Your draft is untouched — run it again.",
+    "answer_failed": "Your answer did not go through. It is still in the box — send it again."
   },
   "footer": {
     "session_note": "Nothing you paste here is stored on a server. Your session lives in this browser tab and is gone when you close it."

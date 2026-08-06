@@ -35,7 +35,10 @@ export function QuickCheckScreen({
   inputPlaceholder,
   ui,
 }: Props) {
-  const { state, dispatch, scan, submitAnswer, reset } = useQuickCheck(criterionId);
+  const { state, dispatch, scan, submitAnswer, reset } = useQuickCheck(criterionId, {
+    scanFailed: ui.errors.scan_failed,
+    answerFailed: ui.errors.answer_failed,
+  });
   const [gapPickerOpen, setGapPickerOpen] = useState(false);
   const [skipTarget, setSkipTarget] = useState<{
     pointId: string;
@@ -104,6 +107,16 @@ export function QuickCheckScreen({
 
         {!inScan && view && (
           <>
+            {/* Batch 0 item 1: an answer that failed to send must be visible
+                here — before this, ANSWER_FAIL set an error nothing rendered. */}
+            {state.error && state.phase === "reviewing" && (
+              <div
+                role="alert"
+                className="rounded-lg border border-red-200 bg-red-50/70 px-4 py-3 text-sm leading-relaxed text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
+              >
+                {state.error}
+              </div>
+            )}
             {view.degraded && (
               <DegradedBanner
                 title={ui.degraded.banner_title}
@@ -150,23 +163,29 @@ export function QuickCheckScreen({
                 <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
                   {state.revisePrompt ?? ui.revise.generic_body}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-4">
+                {/* Batch 0 item 2: the question ladder is real (a miss queues a
+                    sharper question) but was invisible — say so, and lead with
+                    answering again rather than leaving the loop. */}
+                <p className="mt-2 text-xs leading-relaxed text-neutral-400">
+                  {ui.revise.ladder_note}
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => dispatch({ type: "ACK_REVISE" })}
+                    className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+                  >
+                    {ui.revise.try_next}
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
                       dispatch({ type: "ACK_REVISE" });
                       dispatch({ type: "EDIT_DRAFT" });
                     }}
-                    className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+                    className="text-sm text-neutral-600 underline-offset-2 hover:underline dark:text-neutral-400"
                   >
                     {ui.revise.action}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => dispatch({ type: "ACK_REVISE" })}
-                    className="text-sm text-neutral-500 underline-offset-2 hover:underline"
-                  >
-                    {ui.confirmation.continue_button}
                   </button>
                 </div>
               </section>
@@ -265,6 +284,7 @@ export function QuickCheckScreen({
                   total: view.totalCount,
                 })}
                 evidencePrefix={ui.checklist.evidence_prefix}
+                evidencePrefixAnswer={ui.checklist.evidence_prefix_answer}
                 skippedAction={ui.checklist.skipped_action}
                 activePointId={state.active.priority?.pointId ?? null}
                 animateReveal={state.phase === "reviewing"}

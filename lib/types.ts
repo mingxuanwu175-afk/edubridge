@@ -257,6 +257,7 @@ export const UiCopySchema = z.object({
     delta_remaining_template: z.string(),
     delta_downgraded_prefix: z.string(),
     evidence_prefix: z.string(),
+    evidence_prefix_answer: z.string(),
     skipped_label: z.string(),
     skipped_action: z.string(),
     rescan_button: z.string(),
@@ -281,6 +282,8 @@ export const UiCopySchema = z.object({
     generic_body: z.string(),
     degraded_body: z.string(),
     action: z.string(),
+    try_next: z.string(),
+    ladder_note: z.string(),
   }),
   low_information: z.object({ title: z.string(), body: z.string() }),
   degraded: z.object({ banner_title: z.string(), banner_body: z.string() }),
@@ -310,6 +313,8 @@ export const UiCopySchema = z.object({
     title: z.string(),
     body: z.string(),
     restart_button: z.string(),
+    scan_failed: z.string(),
+    answer_failed: z.string(),
   }),
   footer: z.object({ session_note: z.string() }),
 });
@@ -367,6 +372,10 @@ export const ChecklistRowVMSchema = z.object({
   statusLabel: z.string(),
   rationale: z.string(),
   evidenceQuote: z.string().nullable(),
+  // Where the green quote was earned. Answer-earned quotes must not render
+  // under a "From your text:" prefix — the sentence is not in the draft yet
+  // (Batch 0 item 4). Optional: absent means "draft" (older snapshots).
+  evidenceSource: z.enum(["draft", "answer"]).optional(),
   why: z.string(),
   estimatedMinutes: z.number(),
   // Pre-resolved question so "Choose a different gap" needs no round-trip —

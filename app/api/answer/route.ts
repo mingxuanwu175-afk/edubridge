@@ -133,6 +133,9 @@ export async function POST(req: Request) {
             pack.criterion.internal_states.display_label_en["satisfied"] ?? "",
           rationale: "",
           evidenceQuote: span,
+          // Batch 0 item 4: this span was verified against the ANSWER, not
+          // the draft — the UI must not caption it "From your text:".
+          evidenceSource: "answer",
           why: cp.why_it_matters_en,
           estimatedMinutes: cp.estimated_minutes,
           question: null,

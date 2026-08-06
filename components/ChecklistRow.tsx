@@ -3,6 +3,8 @@ import type { ChecklistRowVM } from "@/lib/types";
 interface Props {
   row: ChecklistRowVM;
   evidencePrefix: string;
+  /** caption for answer-earned spans — those sentences are not in the draft */
+  evidencePrefixAnswer: string;
   skippedAction: string;
   active: boolean;
   revealDelayMs?: number;
@@ -34,6 +36,7 @@ function StatusGlyph({ status }: { status: ChecklistRowVM["status"] }) {
 export function ChecklistRow({
   row,
   evidencePrefix,
+  evidencePrefixAnswer,
   skippedAction,
   active,
   revealDelayMs = 0,
@@ -74,7 +77,7 @@ export function ChecklistRow({
           )}
           {satisfied && row.evidenceQuote && (
             <p className="mt-1 text-sm leading-relaxed text-neutral-500">
-              {evidencePrefix}{" "}
+              {row.evidenceSource === "answer" ? evidencePrefixAnswer : evidencePrefix}{" "}
               <mark className="rounded bg-green-100 px-1 py-0.5 text-green-900 dark:bg-green-900/60 dark:text-green-100">
                 “{row.evidenceQuote}”
               </mark>

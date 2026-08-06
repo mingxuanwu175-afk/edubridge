@@ -65,6 +65,9 @@ export function buildScanViewModel(
       statusLabel: statusLabel(pack, ui, status, lang),
       rationale: a?.rationale ?? "",
       evidenceQuote: a?.evidenceQuote ?? null,
+      // Scan-derived quotes come from the draft; the client overrides this to
+      // "answer" when it carries an answer-earned quote across a re-scan.
+      evidenceSource: "draft" as const,
       why: lang === "zh" ? cp.why_it_matters_zh : cp.why_it_matters_en,
       estimatedMinutes: cp.estimated_minutes,
       question,

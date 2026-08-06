@@ -173,16 +173,20 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         // Carryover keeps its quote: a re-scan cannot re-derive the span an
         // answer earned, but the row should not lose its green evidence.
         const prevRow = state.view?.rows.find((p) => p.pointId === row.pointId);
-        const keepQuote =
-          status === "satisfied" && !row.evidenceQuote && prevRow?.evidenceQuote
-            ? prevRow.evidenceQuote
-            : row.evidenceQuote;
+        const keptFromPrev =
+          status === "satisfied" && !row.evidenceQuote && !!prevRow?.evidenceQuote;
+        const keepQuote = keptFromPrev ? prevRow!.evidenceQuote : row.evidenceQuote;
         if (status === row.status && keepQuote === row.evidenceQuote) return row;
         return {
           ...row,
           status,
           statusLabel: view.statusLabels[status] ?? row.statusLabel,
           evidenceQuote: keepQuote,
+          // A kept quote keeps its provenance too — an answer-earned span must
+          // not silently become "From your text:" on the next scan.
+          evidenceSource: keptFromPrev
+            ? prevRow!.evidenceSource ?? "answer"
+            : row.evidenceSource,
         };
       });
       const satisfiedCount = mergedRows.filter((r) => r.status === "satisfied").length;
@@ -445,7 +449,12 @@ export function clearSession() {
 // hook
 // ---------------------------------------------------------------------------
 
-export function useQuickCheck(criterionId: string) {
+export function useQuickCheck(
+  criterionId: string,
+  // Error copy comes from content/ui.json via the component — user-facing
+  // strings never live in this file (CLAUDE.md code style).
+  errorCopy: { scanFailed: string; answerFailed: string }
+) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const seqRef = useRef(0);
   const restored = useRef(false);
@@ -489,13 +498,9 @@ export function useQuickCheck(criterionId: string) {
       const response = (await res.json()) as AnalyzeResponse;
       dispatch({ type: "SCAN_OK", seq, response });
     } catch {
-      dispatch({
-        type: "SCAN_FAIL",
-        seq,
-        error: "The scan did not come back. Your draft is untouched — run it again.",
-      });
+      dispatch({ type: "SCAN_FAIL", seq, error: errorCopy.scanFailed });
     }
-  }, [criterionId, state.draft, state.confirmedByAnswer, state.skipped, state.questionHistory]);
+  }, [criterionId, state.draft, state.confirmedByAnswer, state.skipped, state.questionHistory, errorCopy.scanFailed]);
 
   const submitAnswer = useCallback(async () => {
     if (!state.active.question || !state.active.priority) return;
@@ -529,13 +534,9 @@ export function useQuickCheck(criterionId: string) {
         answerText: state.answerDraft,
       });
     } catch {
-      dispatch({
-        type: "ANSWER_FAIL",
-        seq,
-        error: "Your answer did not go through. It is still in the box — send it again.",
-      });
+      dispatch({ type: "ANSWER_FAIL", seq, error: errorCopy.answerFailed });
     }
-  }, [criterionId, state.active, state.answerDraft, state.draft, state.statuses, state.questionHistory]);
+  }, [criterionId, state.active, state.answerDraft, state.draft, state.statuses, state.questionHistory, errorCopy.answerFailed]);
 
   const reset = useCallback(() => {
     clearSession();
