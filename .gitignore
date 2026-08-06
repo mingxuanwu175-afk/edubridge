@@ -38,3 +38,6 @@ yarn-error.log*
 
 .vercel
 .env*
+
+# research memo citing a real student portfolio by name (privacy hard line)
+docs/source_rubrics/evidence_dual_role_memo.md
