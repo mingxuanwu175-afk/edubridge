@@ -316,6 +316,37 @@ describe("useQuickCheck reducer", () => {
     expect(s.delta!.downgraded).toContain("justification");
   });
 
+  it("failed attempts count per generation and reset on the next scan (P5)", () => {
+    let s: QuickCheckState = { ...initialState, draft: longDraft };
+    s = reducer(s, { type: "SCAN_START", seq: 1 });
+    s = reducer(s, { type: "SCAN_OK", seq: 1, response: scanResponse(longDraft) });
+    const failResponse = {
+      pointId: "justification",
+      status: "missing" as const,
+      confirmation: null,
+      revisePrompt: "not yet",
+      degraded: false,
+      updatedRow: null,
+      carryAnchor: null,
+      next: { priority: null, question: null },
+    };
+    for (let i = 0; i < 3; i++) {
+      s = { ...s, active: { priority: { pointId: "justification", name: "Justification", why: "", estimatedMinutes: 2 }, question: { id: `q${i}`, pointId: "justification", text: "?" } } };
+      s = reducer(s, { type: "ANSWER_START", seq: 10 + i });
+      s = reducer(s, {
+        type: "ANSWER_OK",
+        seq: 10 + i,
+        response: failResponse,
+        answerText: `attempt ${i}`,
+      });
+    }
+    expect(s.attemptsThisGen.justification).toBe(3);
+    // a fresh scan opens a new generation
+    s = reducer(s, { type: "SCAN_START", seq: 20 });
+    s = reducer(s, { type: "SCAN_OK", seq: 20, response: scanResponse(longDraft) });
+    expect(s.attemptsThisGen).toEqual({});
+  });
+
   it("re-scan of edited text may downgrade scan-derived marks, visibly", () => {
     let s: QuickCheckState = { ...initialState, draft: longDraft };
     s = reducer(s, { type: "SCAN_START", seq: 1 });

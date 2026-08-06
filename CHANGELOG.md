@@ -114,6 +114,13 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   with ~8-word verbatim snippets; open nodes click back into the loop on that checkpoint;
   vertical on narrow screens. Computed in `buildSubmitReport` — pure client, zero fetch.
 
+- **P5 — attempt fatigue**: failed answers count per point PER GENERATION (an explicit scan
+  resets the counter; the ladder's global depth counter stays separate — ruling L, so parking
+  never resets question sharpness). Two failures pull the next question to the sharpest rung
+  (targeting still applies); three failures park the point — a DERIVED client state, not a
+  PointStatus — with the spec copy and [Skip for now][Go to Summary]. Five session-wide
+  attempts float the Summary entry to a primary action.
+
 ### Batch 0 — legacy fix queue (V1 Sprint 1 preamble, 2026-08-07)
 
 - **Answer failure is now visible (P0)**: a failed `/api/answer` round-trip previously set an

@@ -49,6 +49,18 @@ export function QuickCheckScreen({
   const view = state.view;
   const inScan = state.phase === "input" || state.phase === "scanning";
 
+  // P5: three failed attempts on a point in this generation parks it — a
+  // DERIVED state, never a PointStatus. A fresh scan opens a new generation.
+  const parkedIds = new Set(
+    Object.entries(state.attemptsThisGen)
+      .filter(([id, n]) => n >= 3 && state.statuses[id] !== "satisfied")
+      .map(([id]) => id)
+  );
+  const activeParked =
+    state.active.priority !== null && parkedIds.has(state.active.priority.pointId);
+  // P5: five session-wide attempts float the Summary entry up to a primary action.
+  const totalAttempts = Object.values(state.answers).reduce((s, a) => s + a.length, 0);
+
   return (
     <ErrorBoundary
       title={ui.errors.title}
@@ -163,6 +175,38 @@ export function QuickCheckScreen({
                 continueLabel={ui.confirmation.continue_button}
                 onContinue={() => dispatch({ type: "ACK_CONFIRM" })}
               />
+            ) : activeParked && state.active.priority ? (
+              <section className="rounded-xl border-2 border-neutral-300 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900">
+                <p className="font-semibold text-neutral-900 dark:text-neutral-100">
+                  {state.active.priority.name}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {ui.parked.body}
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      state.active.priority &&
+                      setSkipTarget({
+                        pointId: state.active.priority.pointId,
+                        name: state.active.priority.name,
+                        why: state.active.priority.why,
+                      })
+                    }
+                    className="inline-flex items-center rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-50 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                  >
+                    {ui.parked.skip_button}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => dispatch({ type: "OPEN_SUBMIT" })}
+                    className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+                  >
+                    {ui.parked.summary_button}
+                  </button>
+                </div>
+              </section>
             ) : state.phase === "revise" ? (
               <section className="rounded-xl border-2 border-neutral-300 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900">
                 <p className="font-semibold text-neutral-900 dark:text-neutral-100">
@@ -305,7 +349,11 @@ export function QuickCheckScreen({
                 <button
                   type="button"
                   onClick={() => dispatch({ type: "OPEN_SUBMIT" })}
-                  className="text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+                  className={
+                    totalAttempts >= 5
+                      ? "inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+                      : "text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+                  }
                 >
                   {ui.submit.entry_button}
                 </button>

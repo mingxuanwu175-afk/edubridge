@@ -71,6 +71,13 @@ export interface QuickCheckState {
    * target the actual gap instead of just climbing the ladder.
    */
   targetLabels: Record<string, string>;
+  /**
+   * P5: FAILED attempts per point in the current generation (an explicit scan
+   * starts a new generation and resets this). Separate from the ladder's
+   * timesTargeted on purpose: parking must not reset question sharpness.
+   * 3 failures → the point is parked (derived, never a PointStatus).
+   */
+  attemptsThisGen: Record<string, number>;
   questionHistory: QuestionHistory;
   active: {
     priority: ScanViewModel["priority"];
@@ -100,6 +107,7 @@ export const initialState: QuickCheckState = {
   answers: {},
   carryAnchors: {},
   targetLabels: {},
+  attemptsThisGen: {},
   questionHistory: { askedIds: [], timesTargeted: {} },
   active: { priority: null, question: null },
   answerDraft: "",
@@ -216,6 +224,8 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         statuses: nextStatuses,
         carryAnchors,
         targetLabels,
+        // a fresh scan opens a new generation: parked points get 3 new tries
+        attemptsThisGen: {},
         active: {
           priority: view.priority,
           question: view.question,
@@ -337,6 +347,10 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         revisePrompt: r.revisePrompt,
         questionHistory,
         answers,
+        attemptsThisGen: {
+          ...state.attemptsThisGen,
+          [r.pointId]: (state.attemptsThisGen[r.pointId] ?? 0) + 1,
+        },
         view: state.view ? patchRowQuestion(state.view) : null,
         // the same point stays in focus with its next, sharper question
         active: {
@@ -604,6 +618,7 @@ export function useQuickCheck(
           draftText: state.draft,
           knownStatuses: state.statuses,
           targetLabels: state.targetLabels,
+          attemptsThisGen: state.attemptsThisGen,
           questionHistory: state.questionHistory,
           mock: new URLSearchParams(window.location.search).has("mock"),
         }),
@@ -621,7 +636,7 @@ export function useQuickCheck(
     } catch {
       dispatch({ type: "ANSWER_FAIL", seq, error: errorCopy.answerFailed });
     }
-  }, [criterionId, state.active, state.answerDraft, state.draft, state.statuses, state.questionHistory, errorCopy.answerFailed]);
+  }, [criterionId, state.active, state.answerDraft, state.draft, state.statuses, state.targetLabels, state.attemptsThisGen, state.questionHistory, errorCopy.answerFailed]);
 
   const reset = useCallback(() => {
     clearSession();

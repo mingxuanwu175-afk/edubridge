@@ -333,6 +333,11 @@ export const UiCopySchema = z.object({
     all_done_body: z.string(),
   }),
   confirmation: z.object({ continue_button: z.string() }),
+  parked: z.object({
+    body: z.string(),
+    skip_button: z.string(),
+    summary_button: z.string(),
+  }),
   revise: z.object({
     heading: z.string(),
     generic_body: z.string(),
@@ -573,6 +578,10 @@ export const AnswerRequestSchema = z.object({
   // J5: last-known failure label per point (reason_code ?? cause from the
   // latest scan) so the next question can target the actual gap.
   targetLabels: z.record(z.string(), z.string()).optional(),
+  // P5: failed attempts per point THIS GENERATION (client resets on scan).
+  // Two failures pull the next question to the sharpest rung; the ladder's
+  // global counter stays separate so escalation depth never resets.
+  attemptsThisGen: z.record(z.string(), z.number().int().nonnegative()).optional(),
   questionHistory: QuestionHistorySchema.optional(),
   mock: z.boolean().optional(),
 });

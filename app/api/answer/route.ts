@@ -113,10 +113,20 @@ export async function POST(req: Request) {
   // Selected for both outcomes: on a miss the revise panel still leads, but
   // the same point's card now waits with the next, sharper question.
   if (nextCp) {
+    // P5: after two failed attempts on this point THIS generation, pull its
+    // next question straight to the sharpest rung (selectQuestion caps depth
+    // at the set's end); targeting still applies on top.
+    const failsThisGen =
+      (parsed.data.attemptsThisGen?.[pointId] ?? 0) +
+      (status === "missing" ? 1 : 0);
+    const rung =
+      nextCp.id === pointId && failsThisGen >= 2
+        ? Number.MAX_SAFE_INTEGER
+        : timesAfterAttempt[nextCp.id] ?? 0;
     const q = selectQuestion(
       pack.questions,
       nextCp.question_set,
-      timesAfterAttempt[nextCp.id] ?? 0,
+      rung,
       askedIds,
       // J5: the client relays the last scan's failure label for each point.
       parsed.data.targetLabels?.[nextCp.id] ?? null

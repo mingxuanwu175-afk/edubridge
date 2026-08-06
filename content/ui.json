@@ -50,6 +50,11 @@
   "confirmation": {
     "continue_button": "Back to the checklist"
   },
+  "parked": {
+    "body": "This one may need to be worked out in your draft rather than in a quick answer. It stays open on your checklist.",
+    "skip_button": "Skip for now",
+    "summary_button": "Go to Summary"
+  },
   "revise": {
     "heading": "Not confirmed yet",
     "generic_body": "Your answer was read, and it did not yet show what this checkpoint needs. The row stays open.",
