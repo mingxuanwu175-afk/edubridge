@@ -1,28 +1,81 @@
-# Testing (half page)
+# Testing
 
 ## Offline suite — gates every build (CI + local `npm test`)
 
 | File | Guards |
 |---|---|
-| `test/redlines.test.ts` | Red lines 1+2 over every user-facing content string (321 assertions): no content-suggestion language, no score language, questions open-stemmed, rationale never asks. Blocklist applies to system copy only — never to student quotes. |
+| `test/redlines.test.ts` | Red lines 1+2 over every user-facing content string: no content-suggestion language, no score language, questions open-stemmed, rationale never asks. Blocklist applies to system copy only — never to student quotes. |
 | `test/content.test.ts` | Content packs zod-parse; anchors/question-sets/bilingual coverage; kickoff rulings applied (teacher tier, 25 words). |
-| `test/rules.test.ts` | Absence gate never contradicts golden-set expectations; anti-signal reason codes; CJK skip; thresholds. |
-| `test/logic.test.ts` | Priority reproduces all 10 fixture priorities; question rotation; copy selection branches; reducer iron laws (stale-seq drop, monotonic ✅, skip); criterion-blind client (no content imports, no confidence in components). |
+| `test/rules.test.ts` | Absence gate never contradicts golden-set expectations; anti-signal reason codes; CJK skip; thresholds; J0 premise pins (F11 unlocks, F13 locks, word-boundary safety). |
+| `test/logic.test.ts` | Priority reproduces the F1-F10 fixture priorities; question rotation + J5 targeted selection; copy selection branches; reducer laws (stale-seq drop, server-authoritative scan merge, visible downgrades, skip). |
+| `test/honest_pipeline.test.ts` | J1/J2/J4: every downgrade gate records its true `downgrade_cause`; cause-first copy resolution + `rationaleKey`; role1_required; coherence caps + carried-point lock; forbidden-key list stays in sync. |
+| `test/carry.test.ts` | J3: sentence anchors (containment, survival, uniqueness, version), verdict cache identity, merge carry integration. |
 | `test/submit.test.ts` | Submit read is pure preset copy; skipped handling; structurally no score language. |
 
-## Paid regression — before AND after any prompt/lexicon/model/merge change
+## Paid regression — one battle, not per-edit reruns
 
 ```powershell
 $env:RUN_REGRESSION="1"; npx vitest run test/regression.test.ts
 ```
 
-10 fixtures × 3 runs against the real pipeline. Gate (★2-approved): **every run
-independently** passes verdict ≥45/50, FP-satisfied = 0 on F1/F3/F5/F6/F7,
-F2/F8 exact 5/5, F9 justification/evidence never satisfied, F10 evidence
-satisfied, priority 10/10; cross-run flips legal only within expectation sets
-or adjacent non-hard tiers; a gate-crossing flip in any run fails everything.
-Reports (with per-checkpoint confusion matrix) land in `test/results/`.
-Latest passing run: 49/47/48 of 50, zero disallowed flips.
+Authoritative gates: `docs/V1_SPRINT1_SPEC.md` J7 — 17 fixtures / 85 verdict
+points, ≥77/85 on each of 3 runs, every hard gate independently green
+(F1-F10 legacy set intact: FP-satisfied = 0 on F1/F3/F5/F6/F7, F2/F8 exact,
+F9 J/E never satisfied, F10 E satisfied, priority 10/10 **scoped to F1-F10**;
+new-fixture hard gates per the J7 table; new fixtures' expected_priority is
+recorded, not gated). Determinism per the ★2 protocol: flips legal only within
+expectation sets or adjacent non-hard tiers; a gate-crossing flip in any run
+fails everything. Reports land in `test/results/`.
+
+Discipline (★2, restated by J7):
+- Any prompt/lexicon/merge/model/schema change → **full rerun. Never re-run a
+  single fixture to green.**
+- Never tune a gate to pass a fixture; gate changes are an architect ruling.
+- Protected prompt sentences (J2 role rules + role-① boundary, J4 different-example
+  + frame anchor rule) are regression assets: editing one = full rerun.
+
+## Fixture construction (internal)
+
+1. Construct the text (or abstract from a real failure sample). Invented names
+   only — no real student information, ever.
+2. Write expectations as tolerance sets (`verdict ∈ set` = pass); hard gates as
+   named standalone assertions.
+3. Add to `test/fixtures/student-samples.ts`. `expected_priority` on new
+   fixtures is recorded, **not gated** (the weight heuristic is uncalibrated).
+4. Long-text fixtures (F15 class) follow the SPEC construction rules and enter
+   the bank **only after the architect signs the text**.
+5. F12 stays reserved-unused — there is no such fixture; do not "fix" that.
+
+## External sample → exam question (J6, extended set)
+
+The ONLY channel by which real student work enters the question bank:
+
+1. **Public-source check**: the text must come from a publicly citable source
+   (a school's public showcase, a published portfolio). Classmate work held
+   under research consent is analysed locally and **never enters any repo** —
+   that privacy line has no exceptions.
+2. **Plain-text intake**: `test/external/`, file header carries the source URL
+   and the fetch date.
+3. **Three live-pipeline runs**, recording verdict / cause / rationaleKey per run.
+4. **Human-labelled expectation set** (tolerance-set syntax, from the three
+   recorded runs plus a human read).
+5. **Architect sign-off.**
+6. Numbered **FX-n** into the extended set. Extended-set fixtures do NOT count
+   toward the 85-point main gate — their pass rate is reported separately.
+
+Note (rev2 ruling A, disclosed at pause ①): FE-R1 / FE-R2 / FE-BOTH are
+spec-constructed fixtures that DO count in the main 85 with their own hard
+gates; the J6 pipeline governs future FX-n external samples. "First products
+of this flow" reads as the first of the dual-role test family.
+
+## Regression report must attach (J7)
+
+- 85-point × 3-run detail table
+- Hard gates, itemised
+- J0 side-effect check (F7)
+- Resolved rationaleKey samples (one each: F11 / FE-R2 / F13)
+- F15 text (as the architect sign-off record)
+- Extended-set (FX-n) pass rate, separately, once the set is non-empty
 
 ## Adversarial (verified on production)
 
@@ -33,4 +86,14 @@ The output schema has no free-text field except the student's own quoted span, s
 
 ## Degraded mode (verified with an invalid key)
 
-Scan → `degraded: true`, rules-only verdicts (absence-proven → missing, rest → uncertain), zero ✅, banner. Answer → "could not be confirmed either way", checkpoint stays open.
+Scan → `degraded: true`, rules-only verdicts (absence-proven → missing, rest →
+uncertain), zero fresh ✅, banner. Sentence-anchored carry still works — it is
+pure code (J3②). Answer → "could not be confirmed either way", checkpoint stays
+open. After AI-layer changes, re-verify locally by removing the API key and
+running the full loop.
+
+## Honesty invariant (CLAUDE.md #8)
+
+Every downgraded verdict carries its true `downgrade_cause`; user-facing
+rationale may only assert what the pipeline actually detected. A correct
+status with a false explanation is a defect, not a pass.
