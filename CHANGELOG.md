@@ -61,6 +61,17 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   16 new unit tests (carry mechanics, cache identity, merge integration, reducer contract —
   the old unconditional "iron law 2" test rewritten to the new sentence-anchor contract).
 
+- **J4 — coherence axis (project_frame)**: L2 outputs `project_frame{user_span, problem_span}`
+  (verbatim, server-verified substrings; frame anchors on the FIRST problem statement attached
+  to the user per ruling F) + per-checkpoint `frame_link` (same|different|unclear).
+  Merge caps only context/evidence/justification, only on "different", only when the frame's
+  problem_span verified — an unverifiable frame disables all coherence caps rather than punish
+  on hearsay. Runs after the factual and anchor gates (spec cause priority); persona/problem
+  are never capped (circularity). Carried points are structurally locked against coherence
+  (J3② exemption, spec-required unit test). Protected prompt sentences: the different-example
+  (desk organisation vs cafeteria queue survey), only-obvious-different strictness, and the
+  frame-anchor rule. SCHEMA_VERSION → 3. 7 new unit tests.
+
 ### Batch 0 — legacy fix queue (V1 Sprint 1 preamble, 2026-08-07)
 
 - **Answer failure is now visible (P0)**: a failed `/api/answer` round-trip previously set an

@@ -14,8 +14,9 @@ import type { Criterion } from "@/lib/types";
 
 // Bumped whenever the structured-output shape changes — a cache-key
 // ingredient (J3①): verdicts parsed under an older shape must never replay
-// into a merge that expects the newer one. "2" = J2 evidence_role addition.
-export const SCHEMA_VERSION = "2";
+// into a merge that expects the newer one.
+// "2" = J2 evidence_role; "3" = J4 project_frame + per-verdict frame_link.
+export const SCHEMA_VERSION = "3";
 
 export function buildVerdictSchema(criterion: Criterion) {
   const ids = criterion.checkpoints
@@ -32,8 +33,18 @@ export function buildVerdictSchema(criterion: Criterion) {
         evidence_span: z.string().nullable(),
         reason_code: z.string().nullable(),
         layer1_agreement: z.boolean(),
+        // J4: does this checkpoint's material belong to the same project
+        // frame as the stated problem? Caps apply server-side, and only to
+        // context/evidence/justification.
+        frame_link: z.enum(["same", "different", "unclear"]),
       })
     ),
+    // J4: the project frame — who the project is for and the FIRST problem
+    // statement attached to them, both verbatim (server-verified substrings).
+    project_frame: z.object({
+      user_span: z.string().nullable(),
+      problem_span: z.string().nullable(),
+    }),
     satisfied: z.array(z.string()),
     uncertain: z.array(z.string()),
     missing: z.array(z.string()),

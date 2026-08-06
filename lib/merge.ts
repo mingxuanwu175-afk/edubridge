@@ -259,6 +259,45 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     }
   }
 
+  // Coherence axis (J4): material that belongs to a DIFFERENT matter than the
+  // stated problem cannot hold context/evidence/justification. Caps apply to
+  // those three only (persona/problem frame_links are recorded, never capped —
+  // capping the frame's own anchors would be circular). The frame itself must
+  // be server-verified: both provided spans verbatim substrings, and a
+  // problem_span present — "different from the problem stated in your text"
+  // may only be asserted when a problem span was actually located. Runs after
+  // the factual and anchor gates so their higher-priority causes stand.
+  // Carried points are exempt STRUCTURALLY: carry overrides working status in
+  // the assembly below, so a frame shift can never pull down what a surviving
+  // sentence anchor holds (J3② explicit decision — re-scanning after weaving
+  // answers in must not punish previously earned marks).
+  const frameSpansOk =
+    (ai.project_frame.user_span === null ||
+      normText.includes(normalizeForSpan(ai.project_frame.user_span))) &&
+    ai.project_frame.problem_span !== null &&
+    normText.includes(normalizeForSpan(ai.project_frame.problem_span));
+  if (frameSpansOk) {
+    for (const id of ["context", "evidence", "justification"] as const) {
+      const w = working[id];
+      const link = ai.verdicts.find((v) => v.checkpoint_id === id)?.frame_link;
+      if (!w || link !== "different" || w.status === "missing") continue;
+      if (w.status === "satisfied") {
+        w.status = "uncertain";
+        w.source = "ai_downgraded";
+        w.span = null;
+      }
+      // coherence outranks benefit_source_only and model_uncertain, never
+      // the factual gates above it
+      if (
+        w.cause === null ||
+        w.cause === "benefit_source_only" ||
+        w.cause === "model_uncertain"
+      ) {
+        w.cause = "coherence_mismatch";
+      }
+    }
+  }
+
   // Carryover: skipped is a user choice and always survives; a satisfied
   // survives ONLY through its sentence anchor (J3②). A fresh satisfied from
   // this scan naturally also stands. Downgrades this produces are the

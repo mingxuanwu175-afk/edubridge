@@ -33,7 +33,8 @@ type V = AiVerdict["verdicts"][number];
 
 function ai(
   overrides: Partial<Record<string, Partial<V>>>,
-  evidenceRole: AiVerdict["evidence_role"] = "problem_exists"
+  evidenceRole: AiVerdict["evidence_role"] = "problem_exists",
+  projectFrame?: AiVerdict["project_frame"]
 ): AiVerdict {
   const ids = ["persona", "problem", "context", "justification", "evidence"];
   const verdicts = ids.map((id) => ({
@@ -42,6 +43,7 @@ function ai(
     evidence_span: SPANS[id as keyof typeof SPANS],
     reason_code: null,
     layer1_agreement: true,
+    frame_link: "same" as const,
     ...(overrides[id] ?? {}),
   }));
   return {
@@ -51,6 +53,10 @@ function ai(
     uncertain: [],
     missing: [],
     evidence_role: evidenceRole,
+    project_frame: projectFrame ?? {
+      user_span: SPANS.persona,
+      problem_span: SPANS.problem,
+    },
     priority_checkpoint_id: null,
     next_question_id: null,
     confidence: "high",
@@ -223,6 +229,85 @@ describe("merge writes the true downgrade cause", () => {
     const j = point(r, "justification");
     expect(j.status).toBe("missing");
     expect(j.cause).toBeNull();
+  });
+});
+
+describe("coherence axis (J4)", () => {
+  it("frame_link=different downgrades a satisfied context to coherence_mismatch", () => {
+    const r = merge(ai({ context: { frame_link: "different" } }));
+    const c = point(r, "context");
+    expect(c.status).toBe("uncertain");
+    expect(c.cause).toBe("coherence_mismatch");
+    expect(c.rationaleKey).toBe("by_cause.context.coherence_mismatch");
+  });
+
+  it("frame_link=different on a native-uncertain evidence sets the cause without touching status", () => {
+    const r = merge(
+      ai({ evidence: { verdict: "uncertain", evidence_span: null, frame_link: "different" } })
+    );
+    const e = point(r, "evidence");
+    expect(e.status).toBe("uncertain");
+    expect(e.cause).toBe("coherence_mismatch");
+  });
+
+  it("persona and problem are never capped by frame_link (no circular capping)", () => {
+    const r = merge(
+      ai({ persona: { frame_link: "different" }, problem: { frame_link: "different" } })
+    );
+    expect(point(r, "persona").status).toBe("satisfied");
+    expect(point(r, "problem").status).toBe("satisfied");
+  });
+
+  it("same and unclear never downgrade", () => {
+    const r = merge(ai({ justification: { frame_link: "unclear" } }));
+    expect(point(r, "justification").status).toBe("satisfied");
+  });
+
+  it("an unverifiable frame span disables all coherence caps", () => {
+    const r = merge(
+      ai({ context: { frame_link: "different" } }, "problem_exists", {
+        user_span: SPANS.persona,
+        problem_span: "a fabricated problem span not present in the text",
+      })
+    );
+    expect(point(r, "context").status).toBe("satisfied");
+  });
+
+  it("anchor cause outranks coherence when both apply", () => {
+    const r = merge(
+      ai({
+        problem: { verdict: "uncertain", evidence_span: null },
+        justification: { frame_link: "different" },
+      })
+    );
+    const j = point(r, "justification");
+    expect(j.status).toBe("uncertain");
+    expect(j.cause).toBe("anchor_unconfirmed");
+  });
+
+  it("a CARRIED point is locked against coherence downgrades (J3② exemption)", () => {
+    const r = mergeVerdicts({
+      pack,
+      rules: runRules(criterion, BASE_TEXT),
+      ai: ai({ justification: { frame_link: "different" } }),
+      studentText: BASE_TEXT,
+      knownStatuses: {},
+      previousAssessments: [
+        {
+          pointId: "justification",
+          status: "satisfied",
+          evidenceQuote: SPANS.justification,
+          evidenceSentence:
+            "If nothing changes he will have to stop playing basketball this season.",
+          contentVersion: criterion.content_version,
+        },
+      ],
+    });
+    const j = point(r, "justification");
+    expect(j.status).toBe("satisfied");
+    expect(j.source).toBe("carryover");
+    expect(j.cause).toBeNull();
+    expect(j.evidenceQuote).toBe(SPANS.justification);
   });
 });
 

@@ -188,6 +188,22 @@ ${CHECKPOINT_DEFINITIONS}
    "artifact_reference". Text DESCRIBING a photographed fact ("I photographed
    his desk at 9pm; the shadow covers the page") is judged as text, normally.
 
+9. project_frame and frame_link. Extract the project frame: user_span = the
+   words naming who this project is for; problem_span = the FIRST problem
+   statement attached to that person. Later problem-like statements about
+   other people or places do not move the frame. Both spans must be EXACT
+   verbatim substrings of student_text, or null when absent.
+   For each checkpoint, set frame_link: does its material belong to the same
+   matter as problem_span?
+     "same"      — the same matter, including related aspects of one project
+     "different" — ONLY on an obvious change of subject: the stated problem
+                   is desk organisation, but the survey is about cafeteria
+                   queueing. Nothing subtler than that.
+     "unclear"   — cannot tell, or the checkpoint has no material. "unclear"
+                   never affects any verdict.
+   frame_link never changes your verdicts; the host applies the coherence
+   policy deterministically.
+
 8. Set evidence_role to classify the STRONGEST external source in the text:
      "problem_exists"          — the source shows the problem is real/occurring
      "supports_justification"  — the source speaks only to why solving matters
@@ -215,7 +231,8 @@ ${CHECKPOINT_DEFINITIONS}
       "verdict": "satisfied" | "uncertain" | "missing",
       "evidence_span": string | null,
       "reason_code": string | null,
-      "layer1_agreement": boolean
+      "layer1_agreement": boolean,
+      "frame_link": "same" | "different" | "unclear"
     }
     // exactly five entries, in the order above
   ],
@@ -223,6 +240,7 @@ ${CHECKPOINT_DEFINITIONS}
   "uncertain": [checkpoint_id, ...],
   "missing": [checkpoint_id, ...],
   "evidence_role": "problem_exists" | "supports_justification" | "unclear",
+  "project_frame": { "user_span": string | null, "problem_span": string | null },
   "priority_checkpoint_id": checkpoint_id | null,   // advisory; host recomputes
   "next_question_id": null,                          // host selects; always null
   "confidence": "high" | "medium" | "low"
@@ -240,13 +258,14 @@ layer1_priors: { persona: likely_absent, problem: unknown, context: likely_absen
 
 output:
 {"criterion_id":"A1","verdicts":[
-{"checkpoint_id":"persona","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"problem","verdict":"missing","evidence_span":null,"reason_code":"solution_as_problem","layer1_agreement":false},
-{"checkpoint_id":"context","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"justification","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"evidence","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true}],
+{"checkpoint_id":"persona","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true,"frame_link":"unclear"},
+{"checkpoint_id":"problem","verdict":"missing","evidence_span":null,"reason_code":"solution_as_problem","layer1_agreement":false,"frame_link":"unclear"},
+{"checkpoint_id":"context","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true,"frame_link":"unclear"},
+{"checkpoint_id":"justification","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true,"frame_link":"unclear"},
+{"checkpoint_id":"evidence","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true,"frame_link":"unclear"}],
 "satisfied":[],"uncertain":[],"missing":["persona","problem","context","justification","evidence"],
-"evidence_role":"unclear","priority_checkpoint_id":"persona","next_question_id":null,"confidence":"high"}
+"evidence_role":"unclear","project_frame":{"user_span":null,"problem_span":null},
+"priority_checkpoint_id":"persona","next_question_id":null,"confidence":"high"}
 
 Note: "eco-friendly" is a wanted property of a future object. Nothing in the
 text says what fails today. "desk" appears only inside the product name and
@@ -264,13 +283,14 @@ layer1_priors: { persona: unknown, problem: possibly_present, context: possibly_
 
 output:
 {"criterion_id":"A1","verdicts":[
-{"checkpoint_id":"persona","verdict":"satisfied","evidence_span":"Many students are experiencing struggles","reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"problem","verdict":"satisfied","evidence_span":"struggles to find a suitable desk lamp to do tasks on their desks","reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"context","verdict":"uncertain","evidence_span":null,"reason_code":null,"layer1_agreement":false},
-{"checkpoint_id":"justification","verdict":"missing","evidence_span":null,"reason_code":"restates_cause","layer1_agreement":true},
-{"checkpoint_id":"evidence","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true}],
+{"checkpoint_id":"persona","verdict":"satisfied","evidence_span":"Many students are experiencing struggles","reason_code":null,"layer1_agreement":true,"frame_link":"same"},
+{"checkpoint_id":"problem","verdict":"satisfied","evidence_span":"struggles to find a suitable desk lamp to do tasks on their desks","reason_code":null,"layer1_agreement":true,"frame_link":"same"},
+{"checkpoint_id":"context","verdict":"uncertain","evidence_span":null,"reason_code":null,"layer1_agreement":false,"frame_link":"same"},
+{"checkpoint_id":"justification","verdict":"missing","evidence_span":null,"reason_code":"restates_cause","layer1_agreement":true,"frame_link":"unclear"},
+{"checkpoint_id":"evidence","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true,"frame_link":"unclear"}],
 "satisfied":["persona","problem"],"uncertain":["context"],"missing":["justification","evidence"],
-"evidence_role":"unclear","priority_checkpoint_id":"justification","next_question_id":null,"confidence":"high"}
+"evidence_role":"unclear","project_frame":{"user_span":"Many students","problem_span":"struggles to find a suitable desk lamp to do tasks on their desks"},
+"priority_checkpoint_id":"justification","next_question_id":null,"confidence":"high"}
 
 Note: the "because" clause explains why the shortage of suitable lamps exists.
 It says nothing about what happens to the students if it continues. That is a
@@ -296,13 +316,14 @@ layer1_priors: { persona: possibly_present, problem: possibly_present,
 
 output:
 {"criterion_id":"A1","verdicts":[
-{"checkpoint_id":"persona","verdict":"satisfied","evidence_span":"high school students who do homework at home at night and need to use a desk lamp for long study tasks","reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"problem","verdict":"satisfied","evidence_span":"the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper","reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"context","verdict":"satisfied","evidence_span":"do homework at home at night","reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"justification","verdict":"satisfied","evidence_span":"writing in shadowed conditions for a long time can accelerate eye fatigue and affect study efficiency and visual health","reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"evidence","verdict":"satisfied","evidence_span":"A short survey of 12 classmates found 9 of them experience this shadow problem at least once a week","reason_code":null,"layer1_agreement":true}],
+{"checkpoint_id":"persona","verdict":"satisfied","evidence_span":"high school students who do homework at home at night and need to use a desk lamp for long study tasks","reason_code":null,"layer1_agreement":true,"frame_link":"same"},
+{"checkpoint_id":"problem","verdict":"satisfied","evidence_span":"the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper","reason_code":null,"layer1_agreement":true,"frame_link":"same"},
+{"checkpoint_id":"context","verdict":"satisfied","evidence_span":"do homework at home at night","reason_code":null,"layer1_agreement":true,"frame_link":"same"},
+{"checkpoint_id":"justification","verdict":"satisfied","evidence_span":"writing in shadowed conditions for a long time can accelerate eye fatigue and affect study efficiency and visual health","reason_code":null,"layer1_agreement":true,"frame_link":"same"},
+{"checkpoint_id":"evidence","verdict":"satisfied","evidence_span":"A short survey of 12 classmates found 9 of them experience this shadow problem at least once a week","reason_code":null,"layer1_agreement":true,"frame_link":"same"}],
 "satisfied":["persona","problem","context","justification","evidence"],"uncertain":[],"missing":[],
-"evidence_role":"problem_exists","priority_checkpoint_id":null,"next_question_id":null,"confidence":"high"}
+"evidence_role":"problem_exists","project_frame":{"user_span":"high school students who do homework at home at night and need to use a desk lamp for long study tasks","problem_span":"the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper"},
+"priority_checkpoint_id":null,"next_question_id":null,"confidence":"high"}
 
 Note: the justification span states what follows from the problem — fatigue,
 efficiency, visual health — and shares no wording with the problem span.
