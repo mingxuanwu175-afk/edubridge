@@ -45,7 +45,7 @@
     "gap_picker_hint": "The recommended gap is a priority, not an order. Working on a different part? Pick another gap.",
     "skip_link": "Skip this question for now",
     "all_done_title": "Nothing left to answer",
-    "all_done_body": "Every checkpoint is shown in your draft. Open the submit read for the closing view, or re-scan after your next edit."
+    "all_done_body": "Every checkpoint is shown in your draft. Open the Summary for the closing view, or run a Final scan after your next edit."
   },
   "confirmation": {
     "continue_button": "Back to the checklist"
