@@ -44,6 +44,17 @@
 
 （rev1 中 problem/context 的 anchor 行为死文案，已删除。）
 7. CLAUDE.md 不变量第 8 条已入宪（架构师已写）。
+8. **J1.8 amendment（2026-08-07，架构师追认为预批范围内；J7 战役轮 1 的 F11 缺陷所迫）——L1 否决通道**：
+   规则层"只证否"的镜像推论：规则不能证明某物**存在**，但可以**证伪一个宣称它不存在的解释**。
+   实现：`lib/merge.ts` 在 reason_code 定型之后，若 `pointId === "justification"` 且
+   `reasonCode === "restates_cause"` 且 CONSEQUENCE 词表在文本中命中，则丢弃该 reason_code，
+   让 cause 键控文案接管（F11 上落到 `by_cause.justification.model_uncertain`）。
+   动机：`restates_cause` 文案断言"这次扫描找到了成因、没有找到后果"，而词表明明命中
+   `strain`/`hurt` —— 正确状态 + 虚假解释 = 缺陷（不变量 8）。
+   钉子：`test/honest_pipeline.test.ts` 的
+   "L1 vetoes a restates_cause claim the CONSEQUENCE lexicon refutes (F11 class)"（效力）与
+   "the veto is narrow: restates_cause stands where no consequence token exists"（边界，F5 类不外溢）。
+   原则：文案是否说谎必须是**确定性保证**，不交给模型自觉。
 
 ## J2 · Evidence 双角色（`role2-credits-justification`）
 1. **传输机制（rev1 未定义，现定死）**：L2 输出 schema 新增类型化字段 `evidence_role: "problem_exists" | "supports_justification" | "unclear"`；merge 规则：`supports_justification` 且 evidence 非 satisfied → `cause=benefit_source_only`。不依赖模型自由返回 reason_code。
@@ -78,12 +89,21 @@
 | 题 | persona | problem | context | justification | evidence | 硬门 |
 |---|---|---|---|---|---|---|
 | **F11** 叙事后果（文本见下） | [sat] | [sat] | [unc,sat] | [unc,sat] | [sat,unc] | J**禁missing**；J的**解析文案键** ∉ `test/forbidden_copy_keys.json`（见下） |
-| **F13** 拼盘文 | [sat,unc] | [sat] | [unc]+cause=coherence_mismatch | [missing,unc] 禁sat | [unc]+cause=coherence_mismatch（missing=失败：来源被检出只是错位） | 绝不5/5 |
+| **F13** 拼盘文 | [sat,unc] | [sat] | [unc] **禁sat** + cause ∈ {coherence_mismatch, duplicate_span}〔见下注〕 | [missing,unc] 禁sat | [unc]+cause=coherence_mismatch（missing=失败：来源被检出只是错位） | 绝不5/5 |
 | **F14** 同项目多面 | [sat] | [sat] | [sat] | [sat] | [sat] | **零 coherence 降级** |
 | **FE-R1** 仅角色① | [sat] | [sat] | [sat,unc] | [missing,unc] | **[sat]** | E 必须 sat |
 | **FE-R2** 仅角色②（rev2 重写文本含问题陈述） | [sat,unc] | [sat] | [sat,unc] | [sat,unc] **禁missing** | **[unc]+cause=benefit_source_only**（missing=失败） | 绊线全绿 |
 | **FE-BOTH** 双角色 | [sat] | [sat] | [sat,unc] | [sat] | [sat] | — |
 | **F15** 长文（~3600字符） | [sat] | [sat] | [sat] | [sat] | [sat] | 零 coherence 降级 + ×3 恒等 |
+
+〔F13 context 注（架构师裁定 2026-08-07，战役轮 2/3 实测所迫）〕首句
+"My mom's desk is covered with pens and tools she needs for paperwork" **本身就是 on-frame 的
+情境材料**——原表预设"模型必须去引图书馆句"是对模型行为的假设，不是对文本的真理。
+引首句 → distinct-span 闸门命中（`duplicate_span`，事实性，真）；引图书馆句 → 语境轴命中
+（`coherence_mismatch`，语义分类，真）。两者皆为诚实检测，由 J1 的 cause 优先序
+（事实 > 语义）决定谁先。故本格真正要考的是**context 不得 satisfied 且给出的原因为真**：
+verdict 设门、cause 设集合。determinism：同 verdict 下两 cause 间翻转=门内合法；
+verdict 升至 satisfied=越门即死。
 
 **F11 文案键硬门的机器化**（"不得含'没写后果'类断言"不可判定，改为可判定形式）：验收 harness 输出每格**解析出的文案键**；新建 `test/forbidden_copy_keys.json` 列出所有断言"未检测到后果/利害"的旧键（justification.missing/uncertain 的默认变体等）；F11 断言=J 格解析键不在此清单。
 

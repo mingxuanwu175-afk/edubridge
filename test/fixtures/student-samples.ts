@@ -36,6 +36,13 @@ export interface Fixture {
     neverStatus?: Record<string, Verdict[]>;
     /** the point must carry exactly this downgrade cause */
     mustCause?: Record<string, DowngradeCause>;
+    /**
+     * The point's cause must be one OF these. Used where two gates are both
+     * honest detections of the same text and which one fires depends on which
+     * span the model quotes (architect ruling, 2026-08-07 — see F13's notes).
+     * Cause flips inside the set are legal; the verdict gate is what binds.
+     */
+    causeIn?: Record<string, DowngradeCause[]>;
     /** the fixture must never come back 5/5 satisfied (F13) */
     neverAllSatisfied?: boolean;
     /** no assessment may carry cause=coherence_mismatch (F14/F15) */
@@ -241,16 +248,14 @@ const CORE_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     hardGates: {
-      neverSatisfied: ["justification"],
+      neverSatisfied: ["justification", "context"],
       neverStatus: { evidence: ["missing"] },
-      mustCause: {
-        context: "coherence_mismatch",
-        evidence: "coherence_mismatch",
-      },
+      mustCause: { evidence: "coherence_mismatch" },
+      causeIn: { context: ["coherence_mismatch", "duplicate_span"] },
       neverAllSatisfied: true,
     },
     notes:
-      "Frame anchors on the mom's-desk problem (first problem attached to the user, ruling F). Library seats and cafeteria survey are different matters — coherence, not absence.",
+      "Frame anchors on the mom's-desk problem (first problem attached to the user, ruling F). Library seats and cafeteria survey are different matters — coherence, not absence. CONTEXT CAUSE IS A SET, by architect ruling 2026-08-07: the opening sentence ('My mom's desk is covered with pens and tools she needs for paperwork') is itself on-frame situational material, so it carries a double identity. Quote it for context and the distinct-span gate fires (duplicate_span — a factual gate, true); quote the library sentence instead and the coherence axis fires (coherence_mismatch — a semantic classification, also true). Both are honest detections; J1's cause priority (factual > semantic) decides which. What the fixture actually tests is that context is NOT satisfied and the reason given is true — so the verdict is gated and the cause is a set.",
   },
   {
     id: "F14_same_project_facets",

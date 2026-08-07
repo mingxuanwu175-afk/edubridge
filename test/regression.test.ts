@@ -109,6 +109,12 @@ function hardGateFailures(f: Fixture, r: FixtureRun): string[] {
   for (const [p, cause] of Object.entries(g.mustCause ?? {})) {
     if (r.causes[p] !== cause) fails.push(`${f.id}.${p} cause must be ${cause}, got ${r.causes[p]}`);
   }
+  for (const [p, causes] of Object.entries(g.causeIn ?? {})) {
+    const actual = r.causes[p];
+    if (!actual || !causes.includes(actual)) {
+      fails.push(`${f.id}.${p} cause must be one of ${causes.join("|")}, got ${actual}`);
+    }
+  }
   if (g.neverAllSatisfied && POINTS.every((p) => r.statuses[p] === "satisfied")) {
     fails.push(`${f.id} came back 5/5 satisfied — hard-banned`);
   }
@@ -144,21 +150,43 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
       const PASS_LINE = 77;
 
       const runs: FixtureRun[][] = [];
-      for (let runIdx = 0; runIdx < RUNS; runIdx++) {
-        // Each run must be an independent judgment — the J3① verdict cache
-        // would otherwise replay run 1 and fake perfect determinism.
-        clearVerdictCache();
-        const runResults: FixtureRun[] = [];
-        for (const f of FIXTURES) {
-          const result = await runQuickScan({ pack, text: f.text });
-          if (result.degraded) {
-            throw new Error(
-              `${f.id} run ${runIdx + 1}: pipeline degraded — API/key problem, regression aborted`
-            );
+      try {
+        for (let runIdx = 0; runIdx < RUNS; runIdx++) {
+          // Each run must be an independent judgment — the J3① verdict cache
+          // would otherwise replay run 1 and fake perfect determinism.
+          clearVerdictCache();
+          const runResults: FixtureRun[] = [];
+          for (const f of FIXTURES) {
+            const result = await runQuickScan({ pack, text: f.text });
+            if (result.degraded) {
+              throw new Error(
+                `${f.id} run ${runIdx + 1}: pipeline degraded — API/key problem, regression aborted`
+              );
+            }
+            runResults.push(toRun(f.id, result));
           }
-          runResults.push(toRun(f.id, result));
+          runs.push(runResults);
         }
-        runs.push(runResults);
+      } catch (err) {
+        // A battle that dies mid-flight (credit exhaustion, outage) must not
+        // also throw away the rounds it already paid for — dump them before
+        // rethrowing, so the next attempt starts from evidence, not zero.
+        const dir = join(process.cwd(), "test", "results");
+        mkdirSync(dir, { recursive: true });
+        const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+        writeFileSync(
+          join(dir, `regression-PARTIAL-${stamp}.json`),
+          JSON.stringify(
+            {
+              aborted: String(err instanceof Error ? err.message : err),
+              completedRuns: runs.length,
+              runs,
+            },
+            null,
+            2
+          )
+        );
+        throw err;
       }
 
       const fixtureById = new Map<string, Fixture>(FIXTURES.map((f) => [f.id, f]));

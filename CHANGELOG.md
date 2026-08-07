@@ -4,6 +4,29 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### FINDING — `z.enum` never reaches the model (2026-08-07, SDK 0.115.0)
+
+Recorded on its own because it retroactively explains every "enum out-of-range → degraded scan"
+mystery we have seen, and because any future schema work must assume it.
+
+`zodOutputFormat` → `transformJSONSchema` rebuilds the schema from a keyword allowlist that does
+**not** include `enum`. Every `z.enum` is demoted into a `description` string; the literal key
+`enum` appears nowhere in the payload that goes on the wire. Decoding is constrained to
+`type: "string"` and `required` only — the enum is enforced client-side, after the fact, by
+`safeParse`. `const`, `default`, `minimum`/`maximum` share the same fate; `required` alone is
+preserved faithfully.
+
+Consequence measured on fixture F8 (repetitive, second-language prose), 20 identical calls:
+**10 returned well-formed JSON whose trailing enum field read**
+`"confidence":"medium old old peoples in my grandmother building"` — the model degenerating at
+end-of-generation and spilling echoed student text into the last field. Raising max_tokens
+3000 → 8000 only moved the failure later (successful calls used 560–770 of 8,000 tokens). Not
+truncation, not budget: the two error classes are distinguishable, and a zod issue list proves
+the JSON parsed cleanly.
+
+Standing rule: assume ANY enum can come back corrupt, and choose tolerance by the field's role
+(see the SDK-traps section of CLAUDE.md).
+
 ### Sprint 1 · J7 battle findings — structured-output hardening (2026-08-07)
 
 Forced by the battle, which aborted twice on a degraded scan. Root cause is an SDK/decoding
@@ -41,6 +64,23 @@ source:
   time, zero degradations.
 - CLAUDE.md SDK-traps section updated with the enum finding — it is the kind of thing that
   costs a day to rediscover.
+
+### Sprint 1 · mid-battle rulings (2026-08-07)
+
+- **F13 context gate → verdict + cause-set** (architect ruling A). The fixture's opening sentence
+  is itself on-frame situational material, so it carries a double identity: quote it for context
+  and the distinct-span gate fires (`duplicate_span`, factual, true); quote the library sentence
+  and the coherence axis fires (`coherence_mismatch`, semantic, also true). J1's cause priority
+  (factual > semantic) decides which. The gate now binds what the fixture actually tests —
+  context must not be satisfied, and the stated reason must be true — so the verdict is gated and
+  the cause is a set. Determinism: cause flips inside the set are legal at equal verdict; a
+  verdict rising to satisfied is fatal. Runner gained a `causeIn` gate kind; ruling B
+  (per-checkpoint priority exceptions) was rejected as breaking the factual > semantic principle.
+- **L1 veto ratified as pre-approved** and recorded in the spec as amendment **J1.8**, with the
+  two pinning test names. Rationale on the record: whether copy lies must be a deterministic
+  guarantee, never left to the model's own discipline.
+- **SDK-layer changes ratified**, including the CLAUDE.md constitutional edit ("a defaulted
+  verdict would be an invented verdict").
 
 ### Sprint 1 · pause-point rulings applied (2026-08-07)
 
