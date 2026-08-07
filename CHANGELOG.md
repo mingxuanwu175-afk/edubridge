@@ -4,6 +4,33 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Sprint 1 · pause-point rulings applied (2026-08-07)
+
+- **F15 architect-signed** and moved into the fixture bank verbatim (3,568 chars; construction
+  rules verified item by item). The roster is now the 17 fixtures / 85 verdict points the
+  battle runner requires — `FIXTURES = [...CORE_FIXTURES, F15_LONG_TEXT]`, text byte-identical
+  to the signed version.
+- **Five protected prompt sentences registered** as regression assets (editing any = full
+  rerun): J2 role rule, role-① measurement boundary, J4 different-example, the frame-anchor
+  rule, and — added by architect ruling — "Text DESCRIBING a photographed fact is judged as
+  text, normally."
+- **Pause ③ approved with four revisions, all landed**: ① `justification.q01` de-colloquialised
+  EN+ZH (question bank → 1.2.0; closes the deferred E3 micro-decision) ② `justification.duplicate_span`
+  by_cause row added EN+ZH (the second half of ruling D) ③ ZH `final_scan_hint` 誊进→抄进
+  ④ `coherence_mismatch` moved from context.q08 to context.q02, q08 cleared. The approved
+  40-question `targets` mapping is now IN the question bank (was withheld pending approval).
+  **Behaviour consequence, disclosed**: with a by_cause row now present, a justification
+  duplicate-span downgrade resolves to `by_cause.justification.duplicate_span` instead of
+  `justification.reason_codes.restates_problem` — cause outranks reason code, and the gate
+  detected identical spans rather than a semantic restatement, so the new row is the honest
+  one. Test assertion updated; a new test pins that the restates_problem copy stays reachable
+  when the model flags it without span duplication.
+- **CI diagnosis corrected**: the PR #1 red was `The job was not acquired by Runner of type
+  hosted` — a runner-acquisition timeout in which no step ever executed (hence empty
+  `--log-failed`). Re-running the identical commit passed. Not an environment gap, not a code
+  fault, not billing; my earlier "CI stopped / webhook problem" reading was wrong — I had only
+  listed main-branch runs and never queried the PR branch.
+
 ### Sprint 1 · J-track (branch `sprint-1`, delivered as one battle at pause ①)
 
 - **J0 — CONSEQUENCE lexicon fix (pre-approved)**: bodily-consequence words added

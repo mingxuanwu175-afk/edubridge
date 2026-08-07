@@ -13,7 +13,7 @@
     "char_limit_note": "读取前 4,000 个字符。",
     "truncation_notice": "粘贴内容超过了 4,000 字符，本次只扫描了前 4,000 个。分段扫描，才能把整篇都看一遍。",
     "genre_note": "以上哪种都行——都算 Criterion A 的写作。",
-    "final_scan_hint": "把 Summary 里你的回答誊进上面的草稿，然后扫描新版本。"
+    "final_scan_hint": "把 Summary 里你的回答抄进上面的草稿，然后扫描新版本。"
   },
   "scanning": {
     "stage_reading": "正在读你的草稿……",

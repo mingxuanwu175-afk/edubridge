@@ -1,6 +1,6 @@
 {
   "criterion_id": "A1",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "rationale": {
     "en": {
       "by_cause": {
@@ -16,7 +16,8 @@
         "context.coherence_mismatch": "A situation was detected, but it describes a different matter from the problem stated in your text.",
         "evidence.coherence_mismatch": "A source was detected, but it concerns a different matter from the problem stated in your text.",
         "justification.coherence_mismatch": "A consequence was detected, but it follows from a different matter from the problem stated in your text.",
-        "context.duplicate_span": "The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed."
+        "context.duplicate_span": "The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed.",
+        "justification.duplicate_span": "The words carrying the reason are the same words that state the problem, so why it matters was not confirmed on its own."
       },
       "cold_start": {
         "_when": "all five checkpoints missing; overrides all other rationale. persona uses the if_solution_as_problem variant when the problem checkpoint carries reason_code solution_as_problem (addendum v1.2 §7).",
@@ -109,7 +110,8 @@
         "context.coherence_mismatch": "检测到了一个情境，但它描述的与你文中陈述的问题不是同一件事。",
         "evidence.coherence_mismatch": "检测到了一个来源，但它讲的不是你文中陈述的那个问题。",
         "justification.coherence_mismatch": "检测到了一个后果，但它源自的并不是你文中陈述的那个问题。",
-        "context.duplicate_span": "承载情境的这段话，和描述使用者的是同一段话；一个独立的使用时刻还没有被确认。"
+        "context.duplicate_span": "承载情境的这段话，和描述使用者的是同一段话；一个独立的使用时刻还没有被确认。",
+        "justification.duplicate_span": "承载理由的这段话，和陈述问题的是同一段话；「为什么值得解决」还没有被单独确认。"
       },
       "cold_start": {
         "_when": "五项全部 missing 时触发，覆盖其他 rationale。当 problem 的 reason_code 为 solution_as_problem 时 persona 使用 if_solution_as_problem 变体（addendum v1.2 §7）。",

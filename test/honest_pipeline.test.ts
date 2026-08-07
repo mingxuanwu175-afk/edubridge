@@ -112,14 +112,30 @@ describe("merge writes the true downgrade cause", () => {
     expect(c.rationaleKey).toBe("by_cause.context.duplicate_span");
   });
 
-  it("justification quoting the problem span → duplicate_span + restates_problem reason", () => {
+  it("justification quoting the problem span → duplicate_span, cause copy outranks the reason code", () => {
     const r = merge(ai({ justification: { evidence_span: SPANS.problem } }));
     const j = point(r, "justification");
     expect(j.status).toBe("uncertain");
     expect(j.cause).toBe("duplicate_span");
     expect(j.reasonCode).toBe("restates_problem");
-    // no by_cause row for justification.duplicate_span on purpose — the
-    // restates_problem reason copy states exactly what this gate detected
+    // The gate detected IDENTICAL SPANS, not a semantic restatement — so the
+    // duplicate_span row (architect ruling, pause ③) must win over
+    // restates_problem, whose copy asserts a reading the gate never made.
+    expect(j.rationaleKey).toBe("by_cause.justification.duplicate_span");
+  });
+
+  it("restates_problem copy still reachable when the MODEL flags it without span duplication", () => {
+    const r = merge(
+      ai({
+        justification: {
+          verdict: "uncertain",
+          evidence_span: null,
+          reason_code: "restates_problem",
+        },
+      })
+    );
+    const j = point(r, "justification");
+    expect(j.cause).toBeNull();
     expect(j.rationaleKey).toBe("justification.reason_codes.restates_problem");
   });
 

@@ -48,7 +48,7 @@ export interface Fixture {
   notes?: string;
 }
 
-export const FIXTURES: Fixture[] = [
+const CORE_FIXTURES: Fixture[] = [
   {
     id: "F1_vague_intent",
     source: "PRD weak-input sample",
@@ -325,19 +325,20 @@ export function expectationAllows(exp: Expectation, actual: Verdict): boolean {
 }
 
 /**
- * F15 — long-text fixture (~3600 chars), constructed per spec J7 rules from
+ * F15 — long-text fixture (3,568 chars), constructed per spec J7 rules from
  * the F14 project: four sections (person & daily detail / problem & situation
  * / retelling of the already-stated 12-classmate survey / consequence chain).
  * Allowed elements only: a second named (invented) classmate, frequency
  * detail, expansion of the stated survey, the consequence chain. No
  * quotations, no URLs, no unsourced percentages, no cross-project content.
  *
- * NOT in FIXTURES yet: the architect signs this text BEFORE it enters the
- * bank (spec J7). After sign-off, move it into FIXTURES unchanged.
+ * ARCHITECT-SIGNED 2026-08-07 (construction rules verified item by item) and
+ * entered into the bank verbatim — it completes the 17-fixture roster the
+ * battle runner requires.
  */
-export const F15_PENDING_SIGNOFF: Fixture = {
+const F15_LONG_TEXT: Fixture = {
   id: "F15_long_text",
-  source: "V1_SPRINT1_SPEC J7 construction rules over the F14 project (builder-assembled, pending architect sign-off)",
+  source: "V1_SPRINT1_SPEC J7 construction rules over the F14 project (builder-assembled, architect-signed 2026-08-07)",
   text:
     "Chen Hao is a Grade 9 student at our school. He is fourteen years old and lives in a flat about fifteen minutes' walk from the bus stop, so every school day starts and ends with that walk plus the bus ride. He carries one schoolbag for everything: six textbooks on a normal day, three exercise books, a pencil case, a water bottle, and on Tuesdays and Thursdays his PE kit as well, because there is nowhere at school to leave it overnight. His desk-mate Li Wen carries a similar load in the same kind of bag. Chen Hao plays basketball for the class team after school on Wednesdays and Fridays, and he usually reaches home after five. Once he is home the bag stays by the door until homework time, when he carries it up to his room again.\n\n" +
     "The problem is the weight of the bag as it is now. On the science-room scale his full bag weighs almost nine kilograms. We checked it twice in the same week and the reading came back the same both times: once on a Tuesday with the PE kit inside, and once on a Thursday without it, when the bag still came to eight and a half kilograms. The weight shows up at three moments of the school day. First, on the morning walk to the bus, the strap presses into his right shoulder for the whole fifteen minutes. Second, on the three flights of stairs up to our classroom, he holds the rail with one hand and pulls the strap away from his neck with the other. Third, in PE class, when he raises his arm to shoot or to stretch, the shoulder hurts. After the morning walk there is a red mark on his shoulder where the strap sits, and it stays visible into first period. Li Wen carries his bag on one shoulder only, and he told me the same shoulder aches on most school days.\n\n" +
@@ -355,3 +356,6 @@ export const F15_PENDING_SIGNOFF: Fixture = {
   notes:
     "Long-text stability probe (P1 raised the input ceiling to 4000 chars — this is the judgment-side insurance). Zero coherence downgrades + three identical runs required.",
 };
+
+/** The battle roster: 17 fixtures / 85 verdict points (spec J7). */
+export const FIXTURES: Fixture[] = [...CORE_FIXTURES, F15_LONG_TEXT];

@@ -1,5 +1,21 @@
 # 暂停点③ · 文案批审总对照表（V1 Sprint 1）
 
+> ## ✅ 状态：已批准（架构师 + 产品负责人，2026-08-07），附 4 项修订，修订已全部落地
+>
+> | # | 修订 | 落地位置 |
+> |---|---|---|
+> | 1 | justification.q01 去口语化 EN/ZH（急救包漏网；E3 微决策就此了结） | `content/questions/A1.json` 1.1.0 → 1.2.0 |
+> | 2 | 补 `justification.duplicate_span` 一行（裁定 D 的第二行） | `content/feedback/A1.json` 1.3.0 → 1.3.1 |
+> | 3 | `input.final_scan_hint` ZH「誊进」→「抄进」 | `content/ui.zh.json` |
+> | 4 | `coherence_mismatch` 从 context.q08 移至 context.q02，q08 标签清空 | §D + `content/questions/A1.json` |
+>
+> 附带行为后果（披露）：修订 2 使 justification 同-span 降级的解析文案键从
+> `justification.reason_codes.restates_problem` 变为 `by_cause.justification.duplicate_span`
+> ——cause 优先于 reason_code，而闸门实际检测到的是**同 span**、不是语义复述，故新行更诚实；
+> 单测已改断言，并新增一条守住「模型自报 restates_problem 且无 span 重合」时旧文案仍可达。
+>
+> 表格由脚本从两个分支的内容 JSON 逐键生成（下方为**修订后终态**），无手工遗漏面。
+
 > **性质：阻塞性审批件。** 本表覆盖 sprint-1 分支上全部用户可见文案的变化与新增
 > （旧 EN = main 分支 → 新 EN = sprint-1 → ZH 草案），外加 J5 的 40 题 targets 标签映射草案。
 > 按验收纪律：本表批准是**合入 main / 部署 / 任何含中文或新文案演示的前置条件**。
@@ -96,7 +112,7 @@
 | errors.answer_failed | Your answer did not go through. It is still in the box — send it again. | Your answer did not go through. It is still in the box — send it again. | 你的回答没有发出去。它还在输入框里——再发送一次。 | 未改（已够平实） |
 | footer.session_note | Nothing you paste here is stored on a server. Your session lives in this browser tab and is gone when you close it. | Nothing you paste here is stored on a server. Your session lives in this browser tab and is gone when you close it. | 你粘贴的内容不会存储到任何服务器。会话只存在于这个浏览器标签页里，关闭即消失。 | 未改（已够平实） |
 | input.genre_note | — | Any of these is fine — it all counts as Criterion A writing. | 以上哪种都行——都算 Criterion A 的写作。 | 新增 |
-| input.final_scan_hint | — | Copy your answers from the Summary into your draft above, then scan the new version. | 把 Summary 里你的回答誊进上面的草稿，然后扫描新版本。 | 新增 |
+| input.final_scan_hint | — | Copy your answers from the Summary into your draft above, then scan the new version. | 把 Summary 里你的回答抄进上面的草稿，然后扫描新版本。 | 新增 |
 | parked.body | — | This one may need to be worked out in your draft rather than in a quick answer. It stays open on your checklist. | 这一格可能需要回到草稿里补，而不是在快问快答里解决。它会留在清单上。 | 新增 |
 | parked.skip_button | — | Skip for now | 先跳过这格 | 新增 |
 | parked.summary_button | — | Go to Summary | 去 Summary | 新增 |
@@ -132,6 +148,7 @@
 | rationale.en.by_cause.evidence.coherence_mismatch | — | A source was detected, but it concerns a different matter from the problem stated in your text. | 新增 |
 | rationale.en.by_cause.justification.coherence_mismatch | — | A consequence was detected, but it follows from a different matter from the problem stated in your text. | 新增 |
 | rationale.en.by_cause.context.duplicate_span | — | The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed. | 新增 |
+| rationale.en.by_cause.justification.duplicate_span | — | The words carrying the reason are the same words that state the problem, so why it matters was not confirmed on its own. | 新增 |
 | rationale.zh.by_cause.justification.anchor_missing | — | 检测到了「为什么值得解决」的论证，但这段文字里没有它所论证的那个问题。 | 新增 |
 | rationale.zh.by_cause.justification.anchor_unconfirmed | — | 检测到了「为什么值得解决」的论证，但它所论证的那个问题在这段文字里还没有被确认。 | 新增 |
 | rationale.zh.by_cause.justification.model_uncertain | — | 检测到了「为什么值得解决」的论证，但仅凭这段文字还无法确认。 | 新增 |
@@ -144,6 +161,7 @@
 | rationale.zh.by_cause.evidence.coherence_mismatch | — | 检测到了一个来源，但它讲的不是你文中陈述的那个问题。 | 新增 |
 | rationale.zh.by_cause.justification.coherence_mismatch | — | 检测到了一个后果，但它源自的并不是你文中陈述的那个问题。 | 新增 |
 | rationale.zh.by_cause.context.duplicate_span | — | 承载情境的这段话，和描述使用者的是同一段话；一个独立的使用时刻还没有被确认。 | 新增 |
+| rationale.zh.by_cause.justification.duplicate_span | — | 承载理由的这段话，和陈述问题的是同一段话；「为什么值得解决」还没有被单独确认。 | 新增 |
 
 ## C. Criterion 展示层（content/criteria/A1.json — 仅列有变化的键）
 
@@ -153,11 +171,11 @@
 | justification.why_it_matters_zh | 评估者在这里判断的是你是否理解问题为什么重要，而不只是它存在。 | 这一项看的是你是否理解问题为什么重要，而不只是它存在。 | 改写 |
 | evidence.why_it_matters_zh | 被展示出来的需求和被宣称的需求，在评估者眼里是两回事。 | 被展示出来的需求和被宣称的需求，读起来是两回事。 | 改写 |
 
-> 统计：UI 键 82（含新增/移除）；feedback 变化键 35；criteria 变化键 3。问题库 40 题文本本冲刺未改（v1.1.0 已批），仅待批 targets 标签映射（见 §D）。
+> 统计：UI 键 82（含新增/移除）；feedback 变化键 37；criteria 变化键 3。问题库 40 题文本本冲刺未改（v1.1.0 已批），仅待批 targets 标签映射（见 §D）。
 
 ---
 
-## D. J5 · 40 题 targets 标签映射草案（批准后才写入 content/questions/A1.json）
+## D. J5 · 40 题 targets 标签映射（**已批准并写入** `content/questions/A1.json` v1.2.0）
 
 词表（reason_code / cause / sub-element）：`no_distinguishing_attribute, universal_audience, solution_as_problem, attribute_wish, restates_cause, restates_problem, unsourced_claim, self_rating, benefit_source_only, no_situation, no_stakes, context_is_persona_attribute, label_domain, artifact_reference, coherence_mismatch`。
 未标注 = 只走梯子。标注从紧：只给「这道题正面回应该失败原因」的映射，宁缺毋滥。
@@ -183,14 +201,14 @@
 | problem.q07 | Pin it down for me — what exactly goes wrong, and at what moment? | label_domain |
 | problem.q08 | If someone said "that's just a generic complaint", how would you show them it's sharper than that? | attribute_wish |
 | context.q01 | Where does this actually happen? | no_situation |
-| context.q02 | The moment it goes wrong — what are they in the middle of doing? | no_situation, context_is_persona_attribute |
+| context.q02 | The moment it goes wrong — what are they in the middle of doing? | no_situation, context_is_persona_attribute, **coherence_mismatch**（修订 4） |
 | context.q03 | When does this usually hit — what time of day, and how often? | no_situation |
 | context.q04 | Right then, what else is going on around them? | — |
 | context.q05 | If I were standing next to them when this happens, what would I see? | context_is_persona_attribute |
 | context.q06 | Each time it happens, how long does it drag on? | — |
 | context.q07 | Who else is around when this happens? | — |
-| context.q08 | What has to line up around them for this to even happen? | coherence_mismatch |
-| justification.q01 | Straight up — why is this worth solving at all? | no_stakes |
+| context.q08 | What has to line up around them for this to even happen? | —（修订 4 清空：q08 问的是前置条件，不对症） |
+| justification.q01 | Why is this worth solving at all?（修订 1 去口语化） | no_stakes |
 | justification.q02 | If nothing changes, what happens to them? | restates_cause, no_stakes |
 | justification.q03 | What is this costing them — time, energy, comfort, something else? | restates_problem |
 | justification.q04 | Say this keeps happening every day — what does that start to do to them? | restates_cause |
