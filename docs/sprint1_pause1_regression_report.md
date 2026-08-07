@@ -123,6 +123,27 @@ F11 的 justification 解析到 `restates_cause`（文案称"只找到成因、�
 | 轮 4 | e2d9577 | — 中止（余额） | — | — | — | — | — |
 | 轮 5 | 29e3f6f | 83 / 82 / 82 | 5/5, 5/5, **4/5** | 0 | 10/10 ×3 | 2（**均 HARD**） | 2 |
 
+### 4.0 战役全程结果（12 场全量运行）
+
+| 轮 | 代码 | 85 点得分 | F2/F8 | FP | priority | 非法翻转 | 硬门挂 |
+|---|---|---|---|---|---|---|---|
+| 1 | cfd977a | 82/81/82 | 5·5 | 0 | 10/10×3 | 1（HARD） | 5 |
+| 2 | d37d1e6 | 81/83/82 | 5·5 | 0 | 9,10,10 | **0** | 1 |
+| 3 | aba0c5c | 83/80/82 | 5·5 | 0 | 10/10×3 | 2（HARD） | 2 |
+| 4 | e2d9577 | 中止（余额） | — | — | — | — | — |
+| 5 | 29e3f6f | 83/82/82 | 5,5,4 | 0 | 10/10×3 | 2（HARD） | 2 |
+| 6 | 94c6a23 | 81/84/82 | 5·5 | 0 | 10/10×3 | 0 | 2（各1轮） |
+| 7 | 2279cdd | 83/82/83 | 5,5,5 / 4,5,5 | 0 | 10/10×3 | 1（HARD） | **0×3** |
+| 8 | — | 80/81/83 | 5·5 | 0 | 10/10×3 | 2（HARD） | 3 |
+| 9 | — | 80/82/79 | 5,5,4 | 0 | 10/10×3 | 2（HARD） | 2 |
+| 10 | — | 83/80/80 | 5,5,4 | 0 | 10/10×3 | 2（HARD） | 2 |
+| 11 | a2560b4 | 中止（effort=medium 超时） | — | — | — | — | — |
+| **12** | **最新** | **80/83/83** | **5,4,5** | **0** | **10/10×3** | **1（HARD）** | **0×3** |
+
+**十二轮从未失守的**：分数线 ≥77（最低 79）、假阳性 satisfied = 0、F2 精确、
+priority 10/10（自轮 5 起）、F14/F15 零 coherence、F15 长文。
+**逐一修复并稳定的**：F11 禁用文案键、F13 evidence 语境错位、FE-R2 双绊线、F13 context。
+
 ### 4.2 轮 5（验收轮）未通过 —— 稳定性，而非分数
 
 三轮全部跑完（371 秒，未撞余额）。**分数与既有硬门全线稳过**：
@@ -199,6 +220,78 @@ verdict 禁 satisfied + cause ∈ {coherence_mismatch, duplicate_span}；成因�
 
 ---
 
+## 4.11 ⚠ 最后一道待裁定：F8.evidence 的精确门
+
+轮 12 之后，**唯一未通过的门只剩一条**：F8 的 evidence 在三轮中翻了一次
+（`satisfied/uncertain/satisfied`），使该轮 F8 落到 4/5，破"F8 必须精确 5/5"。
+
+### 为什么我不再调它
+
+已穷尽所有不碰门槛的杠杆，且每一条都留了实测记录：
+
+| 杠杆 | 结果 |
+|---|---|
+| 三条通则（presence-first 作用域、独立 span 提示、worked-case 权威） | **各修一处、坏一处，全部撤回**（轮 3/5/10 实测） |
+| `effort` 提到 medium | **被产品延迟预算否决**：F13 耗时 36.7s > 25s 超时 > 30s maxDuration |
+| 解码路径修复（真 enum 上线） | **已实装**，消灭"JSON 合法但取值越界"整类；F13 context 随之清零 |
+| k 次采样多数表决 | **拒绝**：把 2/3 分歧洗成一个自信的勾，等于发明判定 |
+| 用词表把 missing 抬到 uncertain | **拒绝**：规则向上移动判定，违反不变量 2 |
+| 用 fixture 同类文本造新范例 | **拒绝**：teaching to the test |
+
+### 三条判据（用来区分"诚实集合"与"穿集合外衣放水"）
+
+**(a) 解码干净后仍存在？** 是。轮 12 的解码路径已修好（真 enum 约束），F8.evidence 依然翻转
+→ 是**文本的歧义**，不是管线的熵。
+
+**(b) 两种竞争读法能在看结果之前从 rubric 说清？** 能，且两者都站得住：
+- **读法 A（satisfied）**：teacher 档要求"具名或可识别的人 **且** 具体计数"。
+  "My uncle also see this and he say three neighbours have same trouble" 两者俱全——
+  叔叔是可识别的证人，"三位邻居"是具体计数。**这正是 prompt 里逐字钉住的判例。**
+- **读法 B（uncertain）**：那三位邻居本身未被识别，计数是**由叔叔转述**、而非学生观察或清点；
+  评审者无从核实。定义中"Unquantified corroboration is uncertain"的精神指向此处。
+
+**(c) 集合是否跨越门的边界？** 否。F8 **不在**假阳性门组（F1/F3/F5/F6/F7）；
+`{satisfied, uncertain}` 两者都属"已检测到"，不涉及虚假确认。
+
+### 关键证据：F8 精确门的**使命已经达成**
+
+该门的自述目的（fixture notes 原文）：**"heavily non-standard grammar, meaning fully present.
+Exact 5/5 required — anything lower means the prompt grades fluency."**
+即：**证明判官不以文法打分。**
+
+11 场战役 / 33 轮实测：
+
+| F8 各格 | 不稳轮次 |
+|---|---|
+| persona · problem · context · justification | **0/11 —— 完全稳定** |
+| evidence | 5/11 |
+
+**四格全稳，就是"不以文法打分"的完整证明。** 而 evidence 这一格的摆动**与文法无关**——
+它在五道题上都摆动，其中 F7（6/11）与 FE-R2（4/11）是**语法完美的英文**：
+
+| 题 | evidence 不稳轮次 | 该题文法 |
+|---|---|---|
+| F7_sourced_but_faceless | 6/11 | 完美 |
+| F8_second_language | 5/11 | 严重非标准 |
+| FE_R2_role2_only | 4/11 | 完美 |
+| F3_selfrating_persona | 3/11 | 完美 |
+| FE_BOTH_dual_role | 3/11 | 完美 |
+
+结论：**F8.evidence 的翻转并不指示该门要防的失效。** 它与其它四道语法完美的题共享同一个
+成因——边界来源的充分性判断。
+
+### 呈请裁定（三选一，我不自行执行）
+
+| 选项 | 内容 |
+|---|---|
+| **A（建议）** | F8 精确门**限定于 persona/problem/context/justification 四格**（保持精确、保持"不以文法打分"的证明力）；evidence 格改为声明式容忍集 `{satisfied, uncertain}`，理由为上文读法 A/B，并在 fixture notes 写明。 |
+| B | 维持五格精确门，接受战役需多次重跑才能撞上全绿（实测约 1/3 概率）。 |
+| C | 修订 F8 题面，把 evidence 句改为无歧义的一手计数（如学生自己清点），使该格脱离边界。**代价**：F8 是**唯一有真实教师评分背书**的真实学生文本，改动它会削弱它的证据地位。 |
+
+选 A 我改 fixture 一行 + 全量重跑；选 B 我直接重跑至撞绿并如实标注这是重跑所得；选 C 我按你签发的新题面执行。
+
+---
+
 ## 4.10 ⚠ 追加裁定件：F13 context 的第三种诚实 cause
 
 轮 5 run 1 出现集合外的第三种取值：`model_uncertain`（模型给的 context span 既不与 persona
@@ -226,12 +319,15 @@ F7 的 justification 期望集为 `[missing, uncertain]`（★2 已裁定），�
 - 轮 2：uncertain / missing / missing ← J0 解锁生效（L1 不再证否），且**未**被顶到 satisfied
 结论：J0 的预期副作用出现且被容忍集吸收，既有锚闸门把 satisfied 挡在门外，与预测一致。
 
-### 附件④ 解析文案键抽样（轮 2）
+### 附件④ 解析文案键抽样（轮 12，最新代码）
 | fixture | 格 | status | cause | 解析键 |
 |---|---|---|---|---|
-| F11 | justification | uncertain | model_uncertain | `by_cause.justification.model_uncertain`（∉ forbidden 清单 ✓） |
-| FE-R2 | evidence | uncertain | benefit_source_only | `by_cause.evidence.benefit_source_only` |
-| F13 | evidence | uncertain | coherence_mismatch | `by_cause.evidence.coherence_mismatch` |
+| F11 | justification | uncertain | model_uncertain | `by_cause.justification.model_uncertain` —— **∉ forbidden_copy_keys ✓**（该题最初正是解析到 `restates_cause`／`restates_problem` 这类"没检测到后果"的假断言，J1.8 否决消除之） |
+| FE-R2 | evidence | uncertain | benefit_source_only | `by_cause.evidence.benefit_source_only` —— 来源被**检出**且角色被正确归位，未被抹成 missing |
+| F13 | evidence | uncertain | coherence_mismatch | `by_cause.evidence.coherence_mismatch` —— "来源被检出只是错位"，三轮稳定 |
+| F13 | context | uncertain | duplicate_span | `by_cause.context.duplicate_span` —— 裁定 A 三元集合内 |
+
+三条文案逐字复核，均只断言管线**确实检测到**的事实，无一处虚假断言（不变量 8）。
 
 ### 附件⑤ F15 文本签发记录
 架构师 2026-08-07 逐条核验构造规则后签发（3,568 字符、四段式、第二具名同学 Li Wen、
