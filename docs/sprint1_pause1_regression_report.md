@@ -121,10 +121,40 @@ F11 的 justification 解析到 `restates_cause`（文案称"只找到成因、�
 | 轮 2 | d37d1e6 | 81 / 83 / 82 | 5/5 ×3 | 0 | 9/10, 10/10, 10/10 | **0** | 1 |
 | 轮 3 | aba0c5c | 83 / 80 / 82 | 5/5 ×3 | 0 | 10/10 ×3 | 2（含 1 HARD） | 2 |
 | 轮 4 | e2d9577 | — 中止（余额） | — | — | — | — | — |
+| 轮 5 | 29e3f6f | 83 / 82 / 82 | 5/5, 5/5, **4/5** | 0 | 10/10 ×3 | 2（**均 HARD**） | 2 |
 
-**轮 4 预期**（= 轮 2 状态 + 规则 9 作用域收紧；两处改动的效应已分别测得）：
-分数过线、F2/F8 满分、FP=0、priority 三轮 10/10、零非法翻转，硬门仅剩 §4.9 的 F13 context 一条。
-**这是预期不是事实**，须由完整战役证实。
+### 4.2 轮 5（验收轮）未通过 —— 稳定性，而非分数
+
+三轮全部跑完（371 秒，未撞余额）。**分数与既有硬门全线稳过**：
+83/82/82（门槛 77）、FP=0 ×3、priority 10/10 ×3、F2 精确 5/5 ×3、F13 evidence 三轮
+`uncertain + coherence_mismatch`、F11 三轮不触禁用文案键、F13 context 三轮均非 satisfied。
+
+**挂在两点，且都是 run-to-run 摆动：**
+
+| 项 | 轮 5 三轮观测 | 判定 |
+|---|---|---|
+| FE-R2 evidence | uncertain / **missing** / uncertain | 越门翻转（禁 missing） |
+| F8 evidence | satisfied / satisfied / **uncertain** | 越门翻转（F8 须精确 5/5） |
+| F13 context cause（run 1） | `model_uncertain` | 不在裁定集合 {coherence_mismatch, duplicate_span} 内 |
+
+**定位到单句成因。** 对 FE-R2 evidence 的四轮轨迹：
+
+| 轮 | 代码差异 | FE-R2 evidence |
+|---|---|---|
+| 1 | 无 presence-first 通则 | missing/unc/unc（HARD） |
+| **2** | **+ 通则 9（无作用域句）** | **unc ×3（稳定，过门）** |
+| 3 | + 作用域句 + 规则 3 追加 | unc/missing/unc（HARD） |
+| 5 | + 作用域句（规则 3 已撤） | unc/missing/unc（HARD） |
+
+唯一稳定的轮 2 与其余的差量，就是我写的作用域句尾巴——
+"…and mere presence of material is not enough"。这半句本意是约束 **satisfied** 边界，
+但模型可合理读成"仅有材料不足以脱离 missing"，正好抵消通则 9 要立的规矩。
+已删该半句、保留作用域声明本体（它对 priority 10/10 的贡献在轮 3/5 各自复现）。
+提交 `c0e413b`。
+
+**F13 context run 1 的 `model_uncertain`**：模型给了一个既不与 persona 重合、也未标 different
+的 context span，于是落到"检测到但无更具体理由"。它**是诚实的**，但不在裁定集合内。
+不自行扩集，随本报告呈请裁定（见 §4.10）。
 
 原始报告 JSON 留档于 `test/results/`：
 `regression-2026-08-07T04-59-49-274Z.json`（轮 1）、
@@ -162,6 +192,29 @@ J1 的 cause 优先序把**事实性闸门置于语义分类之上**（`duplicat
 | C | 修订 F13 文本，使首句不再兼作场景（如把 persona 与 desk 场景拆成两句，其中一句归入图书馆话题） | 需重新签发 fixture 文本，且改动 SPEC 定稿题面 |
 
 选 A 我只改 fixture 的 hardGates 一行并全量重跑；选 B/C 我按你的措辞执行后全量重跑。
+
+**已按裁定 A 落地**（`29e3f6f`）：runner 新增 `causeIn` 门型；F13 context 硬门 =
+verdict 禁 satisfied + cause ∈ {coherence_mismatch, duplicate_span}；成因说明入 fixture notes
+与 SPEC J7 表注。
+
+---
+
+## 4.10 ⚠ 追加裁定件：F13 context 的第三种诚实 cause
+
+轮 5 run 1 出现集合外的第三种取值：`model_uncertain`（模型给的 context span 既不与 persona
+重合、也未标 different，于是落到"检测到但无更具体理由"）。三轮为
+`model_uncertain / duplicate_span / duplicate_span`，verdict 三轮均非 satisfied（主门通过）。
+
+`model_uncertain` 同样**不说谎**——它的文案不断言任何未检测到的事实。问题只是它比另两者**更弱**：
+它没说清为什么不确定。两个选项：
+
+| 选项 | 内容 | 含义 |
+|---|---|---|
+| **A′** | 集合扩为 {coherence_mismatch, duplicate_span, model_uncertain} | 承认"诚实但笼统"也算合格；F13 只守住"不得 satisfied + 不说谎" |
+| **B′** | 维持两元集合 | 要求管线对该文本必须给出**具体**理由；模型给不出具体理由时判失败 |
+
+我倾向 **B′**——F13 是专门考"错位而非缺失"的题，笼统的"无法确认"恰好绕过了它要考的东西；
+但这会让该题对模型措辞更敏感。**不自行决定，请裁定。**
 
 ---
 
