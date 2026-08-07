@@ -154,6 +154,12 @@ ${CHECKPOINT_DEFINITIONS}
    problem. The span for context must NOT be the same text as the span for
    persona. Two checkpoints satisfied by identical words means at most one of
    them is genuinely satisfied.
+   If the only words you could quote for the dependent checkpoint are the
+   words you already quoted for the base one, search the REST of the text for
+   material that stands on its own before settling — a sentence can describe
+   a person and a setting at once, and reusing it proves neither. If the text
+   holds no separate material, the dependent checkpoint is at most
+   "uncertain".
 
 4. Judge MEANING, NOT FLUENCY. The student may be writing in a second language.
    Grammatical errors, awkward phrasing, run-on sentences, and unconventional
@@ -198,6 +204,9 @@ ${CHECKPOINT_DEFINITIONS}
    that is about another topic is still a survey; a named article with a link
    is still a source; a situation described about another activity is still a
    situation. Erasing detected material misreports what the text contains.
+   SCOPE: this rule governs ONLY the boundary between "missing" and
+   "uncertain". It never raises anything to "satisfied" — rule 6's tie-break
+   still decides that boundary, and mere presence of material is not enough.
 
 10. project_frame and frame_link. Extract the project frame: user_span = the
    words naming who this project is for; problem_span = the FIRST problem
