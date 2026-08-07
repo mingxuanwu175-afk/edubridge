@@ -154,12 +154,6 @@ ${CHECKPOINT_DEFINITIONS}
    problem. The span for context must NOT be the same text as the span for
    persona. Two checkpoints satisfied by identical words means at most one of
    them is genuinely satisfied.
-   If the only words you could quote for the dependent checkpoint are the
-   words you already quoted for the base one, search the REST of the text for
-   material that stands on its own before settling — a sentence can describe
-   a person and a setting at once, and reusing it proves neither. If the text
-   holds no separate material, the dependent checkpoint is at most
-   "uncertain".
 
 4. Judge MEANING, NOT FLUENCY. The student may be writing in a second language.
    Grammatical errors, awkward phrasing, run-on sentences, and unconventional
