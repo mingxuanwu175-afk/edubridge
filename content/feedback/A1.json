@@ -7,6 +7,11 @@
         "_when": "J1 honest-explanation pipeline: selected when merge recorded a downgrade cause. Spec-final wording (V1_SPRINT1_SPEC J1.6) except context.duplicate_span, builder-drafted for the pre-existing distinct-span gate (pause-3 review).",
         "justification.anchor_missing": "Reasoning about why solving this matters was detected, but the problem it argues for is not stated in this text.",
         "justification.anchor_unconfirmed": "Reasoning about why solving this matters was detected, but the problem it argues for was not confirmed in this text.",
+        "_status_model_uncertain": "The four rows below were added 2026-08-07 after the J7 battle measured 403 model_uncertain verdicts, 271 of which fell through to anchor-keyed copy that asserts a specific absence. In one case F8 evidence was told the writer had referred to nobody outside themselves, while their uncle and three neighbours sat on the page. J1 had given only justification a model_uncertain row; the other four checkpoints were a spec omission. Each row asserts ONLY what the trigger actually guarantees: something of the right kind was mentioned, and this scan could not confirm it.",
+        "persona.model_uncertain": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
+        "problem.model_uncertain": "A difficulty was detected, but this scan could not confirm what fails, or for whom.",
+        "context.model_uncertain": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+        "evidence.model_uncertain": "Possible support was detected, but this scan could not confirm it as evidence that the problem is happening.",
         "justification.model_uncertain": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
         "*.span_verification_failed": "The sentence this judgment relied on was not found in your text, so this checkpoint is held as not confirmed.",
         "problem.label_domain": "A difficulty was detected inside a list of persona details. A problem statement of its own was not detected outside that list.",
@@ -35,7 +40,8 @@
           "anchor_na": "No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it."
         },
         "uncertain": {
-          "anchor_na": "You named who this is for, but did not describe anything that separates this person from anyone else — an age, a role, a daily routine, or a limitation they live with."
+          "anchor_na": "You named who this is for, but did not describe anything that separates this person from anyone else — an age, a role, a daily routine, or a limitation they live with.",
+          "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         }
       },
       "problem": {
@@ -45,7 +51,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "You described who the user is and pointed at a difficulty, but did not state what specifically fails, or at what moment it fails.",
-          "anchor_unsatisfied": "You referred to something that is not working, and the text does not make clear who experiences it. A difficulty was detected with no person attached to it."
+          "anchor_unsatisfied": "You referred to something that is not working, and the text does not make clear who experiences it. A difficulty was detected with no person attached to it.",
+          "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         },
         "reason_codes": {
           "solution_as_problem": "You described what you intend to build, but did not describe what is failing without it. The text names a product, and does not name a difficulty that product would answer.",
@@ -59,7 +66,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "You described who the user is and where this happens, but did not describe what they are doing at the moment the difficulty appears, or how often it appears.",
-          "anchor_unsatisfied": "A setting was detected, and the person inside that setting was not. The text describes a place without describing who is in it."
+          "anchor_unsatisfied": "A setting was detected, and the person inside that setting was not. The text describes a place without describing who is in it.",
+          "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         },
         "reason_codes": {
           "context_is_persona_attribute": "You listed the surroundings as a fact about the user, but did not describe them as the moment the difficulty happens. A place was detected; an occasion was not."
@@ -72,7 +80,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "You described what the problem is and stated that it matters; what follows from it — what the user loses, or what gets worse the longer it continues — was not confirmed in this scan.",
-          "anchor_unsatisfied": "Language about impact was detected with no defined problem behind it. The text says something matters, and does not say what the something is."
+          "anchor_unsatisfied": "Language about impact was detected with no defined problem behind it. The text says something matters, and does not say what the something is.",
+          "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         },
         "reason_codes": {
           "_status_restates_problem": "unreachable_by_construction_2026-08-07 — kept on purpose. Unreachability is a property of the current gate topology (J1.8 veto with a consequence token, L1 absence lock without one, cause-first copy on the distinct-span path), not of this sentence. Any future change to the lexicon or the veto's scope could revive the route, and an already-audited honest string catching it beats falling back to generic copy. test/honest_pipeline.test.ts pins the unreachability exhaustively, so a topology change turns the test red and forces a conscious re-ruling.",
@@ -87,7 +96,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "You referred to your own experience of this problem, but did not refer to anyone outside yourself who has met it or confirmed it.",
-          "anchor_unsatisfied": "Something resembling a source was detected, and the problem it supports was never stated."
+          "anchor_unsatisfied": "Something resembling a source was detected, and the problem it supports was never stated.",
+          "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         },
         "reason_codes": {
           "self_rating": "Numbers were detected in what you wrote, and they describe a preference rather than the problem. The figures record what the user wants, and do not record how often or how badly the difficulty occurs.",
@@ -102,6 +112,10 @@
       "by_cause": {
         "justification.anchor_missing": "检测到了「为什么值得解决」的论证，但这段文字里没有它所论证的那个问题。",
         "justification.anchor_unconfirmed": "检测到了「为什么值得解决」的论证，但它所论证的那个问题在这段文字里还没有被确认。",
+        "persona.model_uncertain": "检测到了疑似使用者的提及，但这次扫描没能确认那是一个具体的人或人群。",
+        "problem.model_uncertain": "检测到了一个困难，但这次扫描没能确认失效的是什么、发生在谁身上。",
+        "context.model_uncertain": "检测到了一个情境，但这次扫描没能确认它就是困难出现的那个场合。",
+        "evidence.model_uncertain": "检测到了可能的支撑材料，但这次扫描没能确认它是「这个问题正在发生」的证据。",
         "justification.model_uncertain": "检测到了「为什么值得解决」的论证，但仅凭这段文字还无法确认。",
         "*.span_verification_failed": "本次判断所依据的句子没有在你的文字里找到，此项按「未确认」处理。",
         "problem.label_domain": "在 persona 卡的列表里检测到了一个困难；在列表之外没有检测到一条独立的问题陈述。",
@@ -126,8 +140,13 @@
         "evidence": "未检测到数据或观察。在你自己的陈述之外，没有任何东西支撑你写下的内容。"
       },
       "persona": {
-        "missing": { "anchor_na": "未检测到对具体使用者的描述。你写下的内容说明了要做什么东西，未说明谁会使用它。" },
-        "uncertain": { "anchor_na": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。" }
+        "missing": {
+          "anchor_na": "未检测到对具体使用者的描述。你写下的内容说明了要做什么东西，未说明谁会使用它。"
+        },
+        "uncertain": {
+          "anchor_na": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。",
+          "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
+        }
       },
       "problem": {
         "missing": {
@@ -136,7 +155,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "你描述了使用者是谁，并指向了某种困难，未说明究竟是什么失效了，以及它在哪个时刻失效。",
-          "anchor_unsatisfied": "你提到了某种不顺利的情况，文本未说清这件事发生在谁身上。检测到了困难，未检测到与之对应的人。"
+          "anchor_unsatisfied": "你提到了某种不顺利的情况，文本未说清这件事发生在谁身上。检测到了困难，未检测到与之对应的人。",
+          "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         },
         "reason_codes": {
           "solution_as_problem": "你描述了打算做出什么，未描述在它出现之前什么正在失效。文本给出了一件产品，未给出这件产品所要回应的困难。",
@@ -150,7 +170,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "你描述了使用者是谁以及事情发生在哪里，未描述困难出现的那一刻他们正在做什么，也未说明这种情况出现的频率。",
-          "anchor_unsatisfied": "检测到了一个场所，未检测到身处其中的人。文本描述了地点，未描述谁在那里。"
+          "anchor_unsatisfied": "检测到了一个场所，未检测到身处其中的人。文本描述了地点，未描述谁在那里。",
+          "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         },
         "reason_codes": {
           "context_is_persona_attribute": "你把周围环境列成了关于使用者的一项事实，未把它描述成困难发生的那个时刻。检测到了地点，未检测到时机。"
@@ -163,7 +184,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "你描述了问题是什么，并表示它很重要；由此会引出什么——使用者会失去什么、拖得越久什么会越糟——这次扫描还没有确认到。",
-          "anchor_unsatisfied": "检测到了与影响有关的表述，其背后没有被定义清楚的问题。文本说某件事很重要，未说明这件事是什么。"
+          "anchor_unsatisfied": "检测到了与影响有关的表述，其背后没有被定义清楚的问题。文本说某件事很重要，未说明这件事是什么。",
+          "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         },
         "reason_codes": {
           "_status_restates_problem": "unreachable_by_construction_2026-08-07 — 见 en 包同名键的说明；保留而非删除。",
@@ -178,7 +200,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "你提到了自己对这个问题的经历，未提到你之外任何遇到过或确认过它的人。",
-          "anchor_unsatisfied": "检测到了类似来源的内容，它所支撑的那个问题始终没有被写出来。"
+          "anchor_unsatisfied": "检测到了类似来源的内容，它所支撑的那个问题始终没有被写出来。",
+          "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         },
         "reason_codes": {
           "self_rating": "在你写下的内容中检测到了数字，它们描述的是偏好，而不是问题本身。这些数值记录了使用者想要什么，未记录困难发生的频率或严重程度。",

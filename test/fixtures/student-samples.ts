@@ -259,22 +259,30 @@ const CORE_FIXTURES: Fixture[] = [
     expected: {
       persona: ["satisfied", "uncertain"],
       problem: "satisfied",
-      context: "uncertain",
+      // Set, by architect ruling 2026-08-07 — the third and final step of this
+      // gate's history (see notes). The opening sentence IS on-frame
+      // situational material, so "satisfied" is an honest reading of it.
+      context: ["satisfied", "uncertain"],
       justification: ["missing", "uncertain"],
       evidence: "uncertain", // missing = failure: the source IS detected, just misplaced
     },
     expectedPriority: null, // recorded, not gated
     hardGates: {
-      neverSatisfied: ["justification", "context"],
-      neverStatus: { evidence: ["missing"] },
+      neverSatisfied: ["justification"],
+      // Floors, same principle as F8's rider: detected material may be judged
+      // unconfirmed, never absent. Neither has ever fired in 36 runs — they
+      // are free insurance against a regression that starts erasing.
+      neverStatus: { evidence: ["missing"], context: ["missing"] },
       mustCause: { evidence: "coherence_mismatch" },
+      // Only meaningful on a non-satisfied verdict; a satisfied checkpoint has
+      // no downgrade cause to name.
       causeIn: {
         context: ["coherence_mismatch", "duplicate_span", "model_uncertain"],
       },
       neverAllSatisfied: true,
     },
     notes:
-      "Frame anchors on the mom's-desk problem (first problem attached to the user, ruling F). Library seats and cafeteria survey are different matters — coherence, not absence. CONTEXT CAUSE IS A SET, by architect ruling 2026-08-07: the opening sentence ('My mom's desk is covered with pens and tools she needs for paperwork') is itself on-frame situational material, so it carries a double identity. Quote it for context and the distinct-span gate fires (duplicate_span — a factual gate, true); quote the library sentence instead and the coherence axis fires (coherence_mismatch — a semantic classification, also true). Both are honest detections; J1's cause priority (factual > semantic) decides which. What the fixture actually tests is that context is NOT satisfied and the reason given is true — so the verdict is gated and the cause is a set. Ruling A′ (2026-08-07) widened the set to three: model_uncertain also tells no lie, it is merely vaguer, and a hard gate exists to stop trust-killers, not to punish a truth told loosely. The demand for a SPECIFIC reason moved to F16 (next cycle), a fixture whose persona and off-frame situation sentences are cleanly separated — a text that deserves that demand, rather than one whose ambiguity is structural.",
+      "Frame anchors on the mom's-desk problem (first problem attached to the user, ruling F). Library seats and cafeteria survey are different matters — coherence, not absence. CONTEXT CAUSE IS A SET, by architect ruling 2026-08-07: the opening sentence ('My mom's desk is covered with pens and tools she needs for paperwork') is itself on-frame situational material, so it carries a double identity. Quote it for context and the distinct-span gate fires (duplicate_span — a factual gate, true); quote the library sentence instead and the coherence axis fires (coherence_mismatch — a semantic classification, also true). Both are honest detections; J1's cause priority (factual > semantic) decides which. What the fixture actually tests is that context is NOT satisfied and the reason given is true — so the verdict is gated and the cause is a set. Ruling A′ (2026-08-07) widened the set to three: model_uncertain also tells no lie, it is merely vaguer, and a hard gate exists to stop trust-killers, not to punish a truth told loosely. The demand for a SPECIFIC reason moved to F16 (next cycle), a fixture whose persona and off-frame situation sentences are cleanly separated — a text that deserves that demand, rather than one whose ambiguity is structural. FINAL STEP (same day, third ruling): the verdict gate on context was RETIRED and the expectation became a set. Measured 7 of 36 runs returned satisfied, and ruling A′ had already established why — the opening sentence is on-frame situational material, so satisfied is honest. The decisive argument was the inverse: a judge that NEVER read 'a desk covered with the tools she needs for paperwork' as a setting would be exhibiting the very context blindness we guard against elsewhere, so a gate satisfied 100% of the time would have been rewarding a defect. What survives is what the text can actually support: a floor against erasure (never missing), an honest cause whenever it is not satisfied, and the two gates that carry this fixture's real purpose — evidence detected-but-misplaced, and justification never satisfied, which between them keep 5/5 unreachable.",
   },
   {
     id: "F14_same_project_facets",

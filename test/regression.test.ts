@@ -57,6 +57,11 @@ const FP_GATE = new Set([
 ]);
 const EXACTNESS_FIXTURES = new Set(["F2_causal_trap", "F8_second_language"]);
 const FORBIDDEN = new Set(forbiddenKeys.keys);
+// Globally forbidden: unreachable by construction AND absence-asserting. If
+// one of these resolves anywhere, the gate topology regressed (architect
+// ruling 2026-08-07 — the copy-key gate is now defence in depth, not an
+// F11-only check).
+const FORBIDDEN_GLOBAL = new Set(forbiddenKeys.unreachable_keys);
 
 interface FixtureRun {
   fixtureId: string;
@@ -116,6 +121,8 @@ function hardGateFailures(f: Fixture, r: FixtureRun): string[] {
     if (r.causes[p] !== cause) fails.push(`${f.id}.${p} cause must be ${cause}, got ${r.causes[p]}`);
   }
   for (const [p, causes] of Object.entries(g.causeIn ?? {})) {
+    // A satisfied checkpoint was never downgraded, so it has no cause to name.
+    if (r.statuses[p] === "satisfied") continue;
     const actual = r.causes[p];
     if (!actual || !causes.includes(actual)) {
       fails.push(`${f.id}.${p} cause must be one of ${causes.join("|")}, got ${actual}`);
@@ -135,6 +142,20 @@ function hardGateFailures(f: Fixture, r: FixtureRun): string[] {
     const key = r.rationaleKeys[p];
     if (key && FORBIDDEN.has(key)) {
       fails.push(`${f.id}.${p} resolved forbidden copy key ${key}`);
+    }
+  }
+  return fails;
+}
+
+/** Global copy-key gate — applies to every fixture, every checkpoint. */
+function globalCopyKeyFailures(r: FixtureRun): string[] {
+  const fails: string[] = [];
+  for (const p of POINTS) {
+    const key = r.rationaleKeys[p];
+    if (key && FORBIDDEN_GLOBAL.has(key)) {
+      fails.push(
+        `${r.fixtureId}.${p} resolved ${key} — an absence-asserting string that is supposed to be unreachable; the gate topology regressed`
+      );
     }
   }
   return fails;
@@ -247,7 +268,7 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
             }
           }
           exactOf[r.fixtureId] = fixtureExact;
-          hardGateFails.push(...hardGateFailures(f, r));
+          hardGateFails.push(...hardGateFailures(f, r), ...globalCopyKeyFailures(r));
           if (!LEGACY_IDS.includes(f.id)) {
             priorityObservedNew[f.id] = r.priority;
           }

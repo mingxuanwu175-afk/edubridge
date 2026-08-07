@@ -1,6 +1,7 @@
 {
-  "_purpose": "F11 hard gate (V1_SPRINT1_SPEC J7): rationale keys whose strings assert that no consequence/stake was found. A judgment on a text that DOES state a consequence (F11's doctor sentence) must never resolve to one of these — the gate turns the un-decidable claim 'copy contains no false no-consequence assertion' into resolved-key ∉ this list.",
-  "_scope": "canonical lang-independent keys as emitted by lib/copy.ts resolveRationale",
+  "_purpose": "Copy keys whose strings assert an absence. Two lists, because two different kinds of forbidden exist and conflating them would either miss regressions or fail honest runs.",
+
+  "_keys_note": "CONDITIONAL liars: honest on a text that really lacks the thing, dishonest on one that does not. Asserted per-fixture via hardGates.forbiddenKeysFor — F11 states a consequence, so its justification must never resolve one of these.",
   "keys": [
     "cold_start.justification",
     "justification.missing.anchor_satisfied",
@@ -10,5 +11,17 @@
     "justification.reason_codes.restates_cause",
     "justification.reason_codes.restates_problem"
   ],
-  "_defence_in_depth": "restates_problem is currently unreachable by construction (J1.8 veto + L1 absence lock + cause-first copy). It stays on this list anyway: if the veto is ever narrowed or bypassed, the F11 gate must still catch the sentence rather than rely on the veto having held."
+
+  "_unreachable_note": "UNCONDITIONAL: unreachable by construction as of 2026-08-07, and every one of them asserts a specific absence. Every uncertain verdict now carries a cause (a named gate, or model_uncertain as the floor) and cause-keyed copy resolves first, so none of these can be selected. Gated GLOBALLY — across every fixture and every checkpoint — because if one ever resolves again, the gate topology regressed and a student is being told something the pipeline did not detect. This is the defence in depth behind the J1.8 veto: even if the veto is narrowed or bypassed, the gate still catches the sentence.",
+  "unreachable_keys": [
+    "persona.uncertain.anchor_na",
+    "problem.uncertain.anchor_satisfied",
+    "problem.uncertain.anchor_unsatisfied",
+    "context.uncertain.anchor_satisfied",
+    "context.uncertain.anchor_unsatisfied",
+    "justification.uncertain.anchor_satisfied",
+    "justification.uncertain.anchor_unsatisfied",
+    "evidence.uncertain.anchor_satisfied",
+    "evidence.uncertain.anchor_unsatisfied"
+  ]
 }

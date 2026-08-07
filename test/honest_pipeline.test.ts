@@ -194,11 +194,21 @@ describe("merge writes the true downgrade cause", () => {
     expect(j.rationaleKey).toBe("by_cause.justification.model_uncertain");
   });
 
-  it("model_uncertain without a by_cause row falls through to anchor-keyed copy", () => {
+  it("every checkpoint now has its own model_uncertain row (the 2026-08-07 spec gap)", () => {
+    // Before the four rows landed, this resolved persona.uncertain.anchor_na,
+    // whose copy asserts the writer described nothing distinguishing — a
+    // specific absence the model_uncertain trigger never established.
     const r = merge(ai({ persona: { verdict: "uncertain", evidence_span: null } }));
     const p = point(r, "persona");
     expect(p.cause).toBe("model_uncertain");
-    expect(p.rationaleKey).toBe("persona.uncertain.anchor_na");
+    expect(p.rationaleKey).toBe("by_cause.persona.model_uncertain");
+
+    for (const id of ["problem", "context", "evidence"] as const) {
+      const one = merge(ai({ [id]: { verdict: "uncertain", evidence_span: null } }));
+      expect(point(one, id).rationaleKey, `${id} model_uncertain row`).toBe(
+        `by_cause.${id}.model_uncertain`
+      );
+    }
   });
 
   it("role1_required: a supports-justification source cannot hold evidence satisfied (J2)", () => {
@@ -465,6 +475,58 @@ describe("cause-first copy resolution", () => {
     const enKeys = Object.keys(en).filter((k) => !k.startsWith("_"));
     const zhKeys = Object.keys(zh).filter((k) => !k.startsWith("_"));
     expect(zhKeys.sort()).toEqual(enKeys.sort());
+  });
+});
+
+describe("uncertain-anchor copy is unreachable by construction", () => {
+  // Every uncertain verdict now carries a cause: a named gate, or
+  // model_uncertain as the floor. Cause-keyed copy resolves first and every
+  // cause has a row, so the anchor-keyed uncertain branch — the family that
+  // asserts a specific absence, including the sentence that told F8's writer
+  // they had referred to nobody outside themselves — can no longer be
+  // selected. If this test goes red, the topology changed and copy that
+  // asserts what the pipeline did not detect is live again.
+  const POINTS = ["persona", "problem", "context", "justification", "evidence"] as const;
+
+  it("no checkpoint can resolve an uncertain.anchor_* string, whatever the model says", () => {
+    const bad: string[] = [];
+    // Sweep every checkpoint x every verdict the model can return x every
+    // reason code the pack allows, over two texts: one carrying consequence
+    // and source signal, one carrying none.
+    const texts = [
+      BASE_TEXT,
+      "Grade 8 students in the art room share four sinks. At cleanup time the queue reaches the door and clay dries on the brushes.",
+    ];
+    const reasonCodes = [
+      null,
+      "solution_as_problem",
+      "attribute_wish",
+      "context_is_persona_attribute",
+      "restates_cause",
+      "restates_problem",
+      "self_rating",
+      "unsourced_claim",
+      "artifact_reference",
+    ];
+    for (const text of texts) {
+      for (const p of POINTS) {
+        for (const verdict of ["uncertain", "missing"] as const) {
+          for (const rc of reasonCodes) {
+            for (const role of ["problem_exists", "supports_justification", "unclear"] as const) {
+              const r = merge(
+                ai({ [p]: { verdict, evidence_span: null, reason_code: rc } }, role),
+                text
+              );
+              const key = point(r, p).rationaleKey;
+              if (key && /\.uncertain\.anchor_/.test(key)) {
+                bad.push(`${p}/${verdict}/${rc}/${role}: ${key}`);
+              }
+            }
+          }
+        }
+      }
+    }
+    expect(bad).toEqual([]);
   });
 });
 
