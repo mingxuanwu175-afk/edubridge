@@ -1,0 +1,41 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v4.1.10 C:/Users/明轩/edubridge
+
+stderr | test/regression.test.ts > J7 regression battle (real pipeline) > meets every V1_SPRINT1_SPEC J7 gate
+[layer2] analysis call failed, retrying once: Error: Request timed out.
+
+stderr | test/regression.test.ts > J7 regression battle (real pipeline) > meets every V1_SPRINT1_SPEC J7 gate
+[layer2] analysis call failed, retrying once: Error: Request timed out.
+
+stderr | test/regression.test.ts > J7 regression battle (real pipeline) > meets every V1_SPRINT1_SPEC J7 gate
+[layer2] analysis call failed, retrying once: Error: Request timed out.
+
+stderr | test/regression.test.ts > J7 regression battle (real pipeline) > meets every V1_SPRINT1_SPEC J7 gate
+[pipeline] layer2 failed, degrading to rules-only: Error: layer2: structured output failed twice
+
+ ❯ test/regression.test.ts (2 tests | 1 failed | 1 skipped) 301270ms
+     × meets every V1_SPRINT1_SPEC J7 gate 301269ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/regression.test.ts > J7 regression battle (real pipeline) > meets every V1_SPRINT1_SPEC J7 gate
+Error: F13_three_topic_platter run 1: pipeline degraded — API/key problem, regression aborted
+ ❯ test/regression.test.ts:162:21
+    160|             const result = await runQuickScan({ pack, text: f.text });
+    161|             if (result.degraded) {
+    162|               throw new Error(
+       |                     ^
+    163|                 `${f.id} run ${runIdx + 1}: pipeline degraded — API/ke…
+    164|               );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  14:49:58
+   Duration  301.68s (transform 138ms, setup 0ms, import 267ms, tests 301.27s, environment 0ms)
+
