@@ -23,6 +23,22 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
 7. Priority and question selection are computed in `lib/priority.ts` / `lib/questions.ts`. Model-returned IDs are advisory; out-of-range values are discarded and recomputed.
 8. Every downgraded verdict carries its true `downgrade_cause`; user-facing rationale may only assert what the pipeline actually detected. A correct status with a false explanation is a defect, not a pass.
 
+## Judgment-layer repair discipline (Sprint 1, 14-battle campaign)
+
+- Never patch one fixture's behavior with a GENERAL prompt rule — a general rule
+  fires elsewhere. All three such attempts fixed one cell, broke another, and were
+  retracted (record: pause-① report §4.0.1).
+- Repairs that actually work, in order of preference:
+  1. Root-cause the mechanism (e.g. raw JSON Schema restored true enum constraints
+     the SDK helper was stripping).
+  2. Deterministic reconciliation in merge, never model self-discipline (L1 veto of
+     refuted reason_codes; a model contradicting its own detection claim resolves
+     toward the claim, capped at uncertain).
+  3. Align the gate with the text's truth: a genuinely ambiguous cell gets a declared
+     tolerance set, written down BEFORE the run — never rerun-until-green.
+- Sampling variance on boundary text is a property of the model, not a defect of any
+  rule. Gates exist to catch trust-killers, not to deny that variance exists.
+
 ## Code style
 
 - TypeScript strict. Zod schemas in `lib/types.ts` are the single source of truth; infer types, never hand-write parallel interfaces.

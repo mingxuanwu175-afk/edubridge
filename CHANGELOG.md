@@ -4,6 +4,26 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### J7 BATTLE — accepted at round 14 (2026-08-07)
+
+Fourteen full-battle attempts, twelve of them completing all three runs. Final gate snapshot,
+every gate independently green in every run:
+
+| gate | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| verdict points (line ≥77/85) | 78 | 83 | 82 |
+| hard-gate failures | none | none | none |
+| false-positive `satisfied` | 0 | 0 | 0 |
+| F2 exact / F8 exact | 5/5 · 5/5 | 5/5 · 5/5 | 5/5 · 5/5 |
+| priority (F1-F10 scope) | 10/10 | 10/10 | 10/10 |
+| gate-crossing flips (★2 protocol) | 0 across the three runs |
+
+Also green: F15 identical ×3, F14/F15 zero coherence downgrades, FE-R1/FE-R2/F13/F11 fixture
+gates, and the global copy-key gate across 255 verdict points. Report with all six mandated
+attachments: `docs/sprint1_pause1_regression_report.md`. The three self-retracted experiments
+are kept verbatim in §4.0.1 and the lesson is now in CLAUDE.md: a general rule written to fix
+one fixture fires somewhere else.
+
 ### FINDING — `z.enum` never reaches the model (2026-08-07, SDK 0.115.0)
 
 Recorded on its own because it retroactively explains every "enum out-of-range → degraded scan"
