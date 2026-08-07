@@ -164,7 +164,15 @@ ${CHECKPOINT_DEFINITIONS}
    infer a user from a product, do not credit a checkpoint because a competent
    student would obviously have meant it.
 
-6. When genuinely torn between "satisfied" and "uncertain", choose "uncertain".
+6. WORKED CASES IN THE DEFINITIONS ARE DECISIONS, NOT ILLUSTRATIONS. Where a
+   checkpoint definition above names a case and states how it lands, and the
+   text in front of you matches that case, apply it directly — those cases
+   were adjudicated precisely because they sit on a boundary, and re-deriving
+   them from first principles is how identical inputs start producing
+   different verdicts. The tie-break below is for cases the definitions do
+   not cover.
+
+   When genuinely torn between "satisfied" and "uncertain", choose "uncertain".
    A wrong "satisfied" stops a student working on a real gap and destroys their
    trust in the tool. A wrong "uncertain" costs one extra question.
    When torn between "uncertain" and "missing": "uncertain" requires some
