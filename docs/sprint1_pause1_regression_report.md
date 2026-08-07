@@ -108,12 +108,59 @@ F11 的 justification 解析到 `restates_cause`（文案称"只找到成因、�
 两次重试均为同一 400，管线按设计诚实降级 → runner 按设计中止（`degraded` 即中止，
 防止把降级判定误计入分数）。报告 JSON 只在三轮全部跑完后写出，故轮 4 **无明细可附**。
 
-### 4.1 85 点 × 3 轮明细
+### 4.1 ✅ 轮 14 —— **验收通过**（EXIT=0，全门全绿）
 
-> ⚠ **当前代码（`e2d9577`）尚未完成一次完整战役，故本报告不构成验收通过。**
-> 需充值后重跑一次完整战役，方可填写本节并请求验收。
+| 门 | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| 85 点得分（≥77） | **78** | **83** | **82** |
+| 硬门失败 | **NONE** | **NONE** | **NONE** |
+| 假阳性 satisfied | 0 | 0 | 0 |
+| F2 精确 / F8 精确 | 5/5 · 5/5 | 5/5 · 5/5 | 5/5 · 5/5 |
+| priority（F1-F10） | 10/10 | 10/10 | 10/10 |
+| **非法翻转（★2 口径）** | **0** —— 三轮之间零越门翻转 |
 
-已完成的完整战役（各 17 题 ×3 轮）留档如下，供裁定参考：
+**85 点 × 3 轮明细**（s=satisfied / u=uncertain / m=missing，顺序为
+persona · problem · context · justification · evidence）：
+
+| fixture | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| F1_vague_intent | mmmmm | mmmmm | mmmmm |
+| F2_causal_trap | ssumm | ssumm | ssumm |
+| F3_selfrating_persona | suumu | susmu | suumu |
+| F4_full_pass | sssss | sssss | sssss |
+| F5_cause_not_stake | sssmm | sssmm | sssmm |
+| F6_stakes_without_problem | ummum | ummum | ummum |
+| F7_sourced_but_faceless | muumu | muums | muums |
+| F8_second_language | sssus | sssus | sssus |
+| F9_real_lowband_A | ssumm | ssumm | ssumm |
+| F10_survey_attribution | ussms | ussms | ussms |
+| F11_narrative_consequence | ussus | sssus | sssus |
+| F13_three_topic_platter | ssumu | ssumu | ssumu |
+| F14_same_project_facets | sssss | sssss | sssss |
+| FE_R1_role1_only | sssms | sssms | sssms |
+| FE_R2_role2_only | sssuu | ssssu | ssssu |
+| FE_BOTH_dual_role | sssuu | sssss | sssss |
+| F15_long_text | sssss | sssss | sssss |
+
+**硬门逐条**（全部通过，三轮独立成立）：
+
+| 门 | 结果 |
+|---|---|
+| F2 / F8 精确 | 5/5 ×3（F8 的 evidence 三轮均落 satisfied，集合未被动用） |
+| FP-satisfied = 0（F1/F3/F5/F6/F7） | ✅ ×3 |
+| F9 justification/evidence 禁 satisfied | ✅ ×3（三轮均 mm） |
+| F10 evidence 必须 satisfied | ✅ ×3 |
+| F11 justification 禁 missing + 文案键 ∉ forbidden | ✅ ×3（三轮均 u，键为 `by_cause.justification.model_uncertain`） |
+| F13 justification 禁 satisfied · evidence uncertain+coherence_mismatch · 禁 missing · 绝不 5/5 | ✅ ×3 |
+| F14 / F15 零 coherence 降级 | ✅ ×3 |
+| F15 ×3 恒等 | ✅（sssss ×3） |
+| FE-R1 evidence 必须 satisfied | ✅ ×3 |
+| FE-R2 evidence uncertain+benefit_source_only、禁 missing；justification 禁 missing | ✅ ×3 |
+| **全局文案键门**（9 条不可达的"断言缺失"文案） | ✅ 51 次扫描 × 5 格 = 255 个判定点，零命中 |
+| priority 10/10 仅限 F1-F10 | ✅ ×3 |
+| determinism（★2 口径） | ✅ 零越门翻转 |
+
+### 4.1.1 历次战役留档（含三次自我撤回，原样保留）
 
 | 轮次 | 代码 | 85 点得分 | F2/F8 | FP | priority(F1-F10) | 非法翻转 | 硬门挂 |
 |---|---|---|---|---|---|---|---|
@@ -123,7 +170,9 @@ F11 的 justification 解析到 `restates_cause`（文案称"只找到成因、�
 | 轮 4 | e2d9577 | — 中止（余额） | — | — | — | — | — |
 | 轮 5 | 29e3f6f | 83 / 82 / 82 | 5/5, 5/5, **4/5** | 0 | 10/10 ×3 | 2（**均 HARD**） | 2 |
 
-### 4.0 战役全程结果（12 场全量运行）
+（本节为早期快照；完整战况见下表 §4.0。）
+
+### 4.0 战役全程结果（14 场，其中 12 场跑满三轮）
 
 | 轮 | 代码 | 85 点得分 | F2/F8 | FP | priority | 非法翻转 | 硬门挂 |
 |---|---|---|---|---|---|---|---|
@@ -138,11 +187,30 @@ F11 的 justification 解析到 `restates_cause`（文案称"只找到成因、�
 | 9 | — | 80/82/79 | 5,5,4 | 0 | 10/10×3 | 2（HARD） | 2 |
 | 10 | — | 83/80/80 | 5,5,4 | 0 | 10/10×3 | 2（HARD） | 2 |
 | 11 | a2560b4 | 中止（effort=medium 超时） | — | — | — | — | — |
-| **12** | **最新** | **80/83/83** | **5,4,5** | **0** | **10/10×3** | **1（HARD）** | **0×3** |
+| 12 | fe769b8 | 80/83/83 | 5,4,5 | 0 | 10/10×3 | 1（HARD） | 0×3 |
+| 13 | 两裁定落地 | 80/78/82 | 5·5 ×3 | 0 | 10,9,10 | 1（HARD） | 2（F13.context） |
+| **14** | **验收轮** | **78/83/82** | **5·5 ×3** | **0** | **10/10 ×3** | **0** | **0 ×3 ✅** |
 
-**十二轮从未失守的**：分数线 ≥77（最低 79）、假阳性 satisfied = 0、F2 精确、
-priority 10/10（自轮 5 起）、F14/F15 零 coherence、F15 长文。
-**逐一修复并稳定的**：F11 禁用文案键、F13 evidence 语境错位、FE-R2 双绊线、F13 context。
+**十四轮从未失守的**：分数线 ≥77（最低 78）、假阳性 satisfied = 0、F2 精确、
+priority 10/10（自轮 5 起，仅轮 13 一次 9/10）、F14/F15 零 coherence、F15 长文 ×3 恒等。
+**逐一定位并修复的**：F11 禁用文案键 → FE-R2 双绊线 → F13 evidence 语境错位 →
+model_uncertain 文案漏洞（271/403 曝光）→ F8/F13 的门与文本真相对齐。
+
+### 4.0.1 过程记录：三次撤回自己的改动
+
+按架构师指示原样保留——它比"全绿"那一行更能说明这套判定是怎么建起来的。
+
+| 改动 | 意图 | 实测结果 | 处置 |
+|---|---|---|---|
+| 规则 3 追加"另找独立材料" | 让 F13.context 去引图书馆句 | F13.context 三向翻转 + 打坏已修好的 FE-R2 | **轮 3 后撤回** |
+| 通则 9 作用域句尾巴"mere presence is not enough" | 防止 presence-first 把判定顶高 | 模型读作"仅有材料不足以脱离 missing"，FE-R2 反复回落 missing | **轮 5 后删该半句、保留声明本体** |
+| "worked cases 是裁决而非插图" | 稳住 F8.evidence | F8 仍摆动，F13.context 反而开始返回 satisfied | **轮 9 后撤回** |
+
+**共同教训（写进 CLAUDE.md 值得考虑）**：**用通则去修个案，通则必然在别处生效。**
+三次都是"修一处、坏一处"。真正奏效的三类改动分别是：
+① 从源头根治机制（raw schema 真 enum 上线）、
+② 确定性和解（L1 否决、自相矛盾和解——都不依赖模型自觉）、
+③ 承认题面本身的歧义并让门与文本真相对齐（F8 集合、F13 撤门）。
 
 ### 4.2 轮 5（验收轮）未通过 —— 稳定性，而非分数
 
@@ -389,7 +457,26 @@ F7 的 justification 期望集为 `[missing, uncertain]`（★2 已裁定），�
 - 轮 2：uncertain / missing / missing ← J0 解锁生效（L1 不再证否），且**未**被顶到 satisfied
 结论：J0 的预期副作用出现且被容忍集吸收，既有锚闸门把 satisfied 挡在门外，与预测一致。
 
-### 附件④ 解析文案键抽样（轮 12，最新代码）
+### 附件④ 解析文案键抽样（轮 14 验收轮）
+
+| fixture | 格 | status | cause | 解析键 |
+|---|---|---|---|---|
+| F11 | justification | uncertain ×3 | model_uncertain | `by_cause.justification.model_uncertain` —— **∉ forbidden ✓** |
+| FE-R2 | evidence | uncertain ×3 | benefit_source_only | `by_cause.evidence.benefit_source_only` |
+| FE-R2 | justification | uncertain(r1)/satisfied(r2,r3) | model_uncertain | `by_cause.justification.model_uncertain` |
+| F13 | evidence | uncertain ×3 | coherence_mismatch | `by_cause.evidence.coherence_mismatch` |
+| F13 | context | uncertain ×3 | duplicate_span ×2 / model_uncertain ×1 | 对应 by_cause 行（三元集合内，A′） |
+| F13 | justification | missing ×3 | null（主判定，非降级） | `justification.missing.anchor_satisfied` |
+| **F8**（骑缝二） | evidence | **satisfied ×3** | — | 无（satisfied 不渲染 rationale）；集合的 uncertain 成员本轮未被动用 |
+| F8 | justification | uncertain ×3 | model_uncertain | `by_cause.justification.model_uncertain` |
+
+**骑缝二状态**：本轮 F8 evidence 三轮均落 satisfied，故未触发"落 uncertain 时须附文案原文"的条款。
+上一轮（轮 13）触发过一次，并因此暴露了 model_uncertain 的规格漏洞——**该漏洞已修复**
+（四条 by_cause 行 + 9 条旧文案全局禁用），修复后 F8 若再落 uncertain，
+解析键将是 `by_cause.evidence.model_uncertain`（"检测到了可能的支撑材料，但这次扫描没能确认
+它是「这个问题正在发生」的证据"），不再说谎。
+
+### 附件④-旧 解析文案键抽样（轮 12，保留供对照）
 | fixture | 格 | status | cause | 解析键 |
 |---|---|---|---|---|
 | F11 | justification | uncertain | model_uncertain | `by_cause.justification.model_uncertain` —— **∉ forbidden_copy_keys ✓**（该题最初正是解析到 `restates_cause`／`restates_problem` 这类"没检测到后果"的假断言，J1.8 否决消除之） |
