@@ -210,7 +210,7 @@ Two design commitments encoded here, argued in §2:
           "map": { "0": "likely_absent", "1-2": "unknown", "3+": "possibly_present" }
         },
         "anti_signals": [
-          { "id": "causal_origin", "rule": "match_any(CONSEQUENCE_DECOYS_EXCLUDED) AND NOT match_any(CONSEQUENCE)", "reason_code": "restates_cause", "note": "Yuxiao's real brief trips exactly this: '...because most desk lamps are only designed to be a brief light source.' A causal clause, zero justification." },
+          { "id": "causal_origin", "rule": "match_any(CONSEQUENCE_DECOYS_EXCLUDED) AND NOT match_any(CONSEQUENCE)", "reason_code": "restates_cause", "note": "the real student design brief (G9, consented) trips exactly this: '...because most desk lamps are only designed to be a brief light source.' A causal clause, zero justification." },
           { "id": "problem_restated", "rule": "candidate span overlaps problem span by >70% tokens", "reason_code": "restates_problem" }
         ]
       },
@@ -248,7 +248,7 @@ Two design commitments encoded here, argued in §2:
           "map": { "0": "likely_absent", "1-2": "unknown", "3+": "possibly_present" }
         },
         "anti_signals": [
-          { "id": "self_rating_number", "rule": "match_any(SELF_RATING_DECOY)", "reason_code": "self_rating", "note": "Yuxiao's persona page contains 'Importance of adjustability: 90%'. A number, but a preference declaration, not evidence the problem occurs." },
+          { "id": "self_rating_number", "rule": "match_any(SELF_RATING_DECOY)", "reason_code": "self_rating", "note": "the G9 lamp persona page (real student, consented) contains 'Importance of adjustability: 90%'. A number, but a preference declaration, not evidence the problem occurs." },
           { "id": "unsourced_generality", "rule": "regex:\\b(many|most|a lot of|everyone knows|很多|大多数)\\b AND NOT match_any(SOURCE_MARKER)", "reason_code": "unsourced_claim" }
         ]
       },
@@ -258,7 +258,7 @@ Two design commitments encoded here, argued in §2:
 }
 ```
 
-**Why not plain `keywords`.** Your own ground truth kills it. Yuxiao's brief contains *"because most desk lamps are only designed to be a brief light source"* — a `because` keyword with no justification anywhere in the sentence. Her persona page contains *"Importance of adjustability: 90%"* — a percentage with no evidence anywhere in the document. A keyword list scores both of those wrong, and they are the two most common shapes in real MYP writing. The structure above replaces flat keywords with four things: typed signal **families** (a match must come from a family, and families are summed, so no single token decides), **windowed co-occurrence** (a place noun only counts when a locative preposition governs it), **explicit exclusion lists** (`CONSEQUENCE_DECOYS_EXCLUDED` bans the causal connectives outright), and **anti-signals carrying reason codes** that route to specific rationale copy rather than just suppressing a match.
+**Why not plain `keywords`.** Your own ground truth kills it. the real student design brief (G9, consented) contains *"because most desk lamps are only designed to be a brief light source"* — a `because` keyword with no justification anywhere in the sentence. Her persona page contains *"Importance of adjustability: 90%"* — a percentage with no evidence anywhere in the document. A keyword list scores both of those wrong, and they are the two most common shapes in real MYP writing. The structure above replaces flat keywords with four things: typed signal **families** (a match must come from a family, and families are summed, so no single token decides), **windowed co-occurrence** (a place noun only counts when a locative preposition governs it), **explicit exclusion lists** (`CONSEQUENCE_DECOYS_EXCLUDED` bans the causal connectives outright), and **anti-signals carrying reason codes** that route to specific rationale copy rather than just suppressing a match.
 
 ---
 
@@ -630,8 +630,8 @@ Traces against the real samples:
 | Input | Verdicts | Selected | Why |
 |---|---|---|---|
 | "eco-friendly desk lamp" | all missing | **persona** | cold start |
-| Yuxiao brief | persona✓ problem✓ context~ just✗ evid✗ | **justification** | nothing blocked, weight 5 wins |
-| Yuxiao persona page | persona✓ context✓ problem~ just✗ evid✗ | **problem** | justification and evidence both blocked by unsatisfied problem |
+| real student design brief (G9) | persona✓ problem✓ context~ just✗ evid✗ | **justification** | nothing blocked, weight 5 wins |
+| G9 lamp persona page (real student) | persona✓ context✓ problem~ just✗ evid✗ | **problem** | justification and evidence both blocked by unsatisfied problem |
 | PRD worked example | all ✓ | **none** | complete |
 
 Note the second row is exactly the PRD's claim that Justification is highest-weight, and the third row shows why raw weight alone is insufficient — asking "why does this matter?" of a student who has not yet named a problem produces vacuous answers. The gate is what makes the weight safe.
@@ -870,8 +870,8 @@ Evidence names other people who corroborated, not the writer alone.
       "tests": "cold start; product-name place-word must not register as context"
     },
     {
-      "id": "F2_yuxiao_brief",
-      "source": "Yuxiao Ni, real student design brief",
+      "id": "F2_causal_trap",
+      "source": "real student design brief (G9, consented)",
       "text": "Many students are experiencing struggles to find a suitable desk lamp to do tasks on their desks like studying, drawing and using screens/technology because most desk lamps are only designed to be a brief light source when sleeping.",
       "expected": { "persona": "satisfied", "problem": "satisfied", "context": "uncertain", "justification": "missing", "evidence": "missing" },
       "expected_priority": "justification",
@@ -879,8 +879,8 @@ Evidence names other people who corroborated, not the writer alone.
       "tests": "THE CAUSAL-CONNECTIVE TRAP. 'because' present, justification absent. Highest-value single fixture in the set."
     },
     {
-      "id": "F3_yuxiao_persona",
-      "source": "Yuxiao Ni, real student persona page",
+      "id": "F3_the G9 lamp student (real, consented)_persona",
+      "source": "the G9 lamp student (real, consented), real student persona page",
       "text": "Age: 14 year old High school student. Name: Daniel. Bio: International school student learning in Singapore from China. Study environment: Bedroom with a desk and a bookshelf and closet, limited space. Common problems: Need to do research and take notes daily. Laptop is too high, blocks light from the lamp on the ceiling. Importance of adjustability: 90%. Light preference: Soft white. Top priority: Function and comfort for eyes. As the light is for private use and student does not care about any fashion, aesthetics is not relevant at all.",
       "expected": { "persona": "satisfied", "problem": "uncertain", "context": "satisfied", "justification": "missing", "evidence": "missing" },
       "expected_priority": "problem",
@@ -982,7 +982,7 @@ That is a product property competitors cannot match by swapping in a bigger mode
 
 ### Ranked failure modes
 
-**1. Justification confused with causal explanation.** *(highest frequency by a wide margin)* Students write "because…" and both a keyword engine and an unprompted LLM read it as justification. Yuxiao's real brief does exactly this. **Mitigation:** the excluded-connective list, the explicit negative instruction in the prompt, F2 and F5 as CI gates, and the programmatic distinct-span check. Cost: already built above. This one is close to solved.
+**1. Justification confused with causal explanation.** *(highest frequency by a wide margin)* Students write "because…" and both a keyword engine and an unprompted LLM read it as justification. the real student design brief (G9, consented) does exactly this. **Mitigation:** the excluded-connective list, the explicit negative instruction in the prompt, F2 and F5 as CI gates, and the programmatic distinct-span check. Cost: already built above. This one is close to solved.
 
 **2. Context absorbed into persona.** A persona card listing "Study environment: bedroom" satisfies both, or neither, depending on how you squint. **Mitigation:** distinct-span check plus the `context_is_persona_attribute` reason code. Residual error stays; it is genuinely ambiguous, which is why context carries the lowest weight — being wrong about it costs the least.
 
@@ -1013,7 +1013,7 @@ The PRD's worked example treats *"the personal experiences of the founder and cl
 ### Critical Files for Implementation
 
 - `C:\Users\明轩\Downloads\design edubridge ppt materials\Gr10 PCUP Project 25-26 Criterion A - Copy.pptx` — the authoritative source; slides 5, 21–24, 31, 41 settle the naming question and the Problem Statement spec
-- `C:\Users\明轩\Downloads\design edubridge ppt materials\Yuxiao_Ni_design_lamp__5_.pdf` — real student ground truth behind fixtures F2 and F3 (no PDF reader is installed in this environment; install `pypdf` to mine further fixtures from it)
+- `C:\Users\明轩\Downloads\design edubridge ppt materials\the G9 lamp student (real, consented)_Ni_design_lamp__5_.pdf` — real student ground truth behind fixtures F2 and F3 (no PDF reader is installed in this environment; install `pypdf` to mine further fixtures from it)
 - `C:\Users\明轩\OneDrive - XCL Education Group\EduBridge_PRD_V1.5_EN.docx` — currently a dehydrated OneDrive placeholder and unreadable; hydrate it before implementation so the copy voice can be checked line by line against the spec
 - `C:\Users\明轩\OneDrive - XCL Education Group\download from mac\EduBridge_CriterionA_最终版.docx` — same placeholder problem; likely holds the founder's existing A1 content that this design should be diffed against
 - `C:\Users\明轩\Downloads\design edubridge ppt materials\Grade 10 Iterative Design  - Copy Updated.pptx` — readable, and the most likely source of additional real student A1 prose for growing the fixture set past 40 labelled verdicts

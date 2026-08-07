@@ -52,7 +52,7 @@
 | XCL 教师 B2 任务评分表（8行×4band）+ 12 张范例页 OCR | ✅ 已提取 | `docs/source_rubrics/xcl_teacher_rubric_and_exemplars.md` |
 | Haorui(7-8) vs Steve(3-4) B3 对比 + R1-R7 规则 | ✅ 已完成 | `docs/student_work_notes/b3_contrast_haorui_vs_steve.md` |
 | G9 学生作业图像记录（persona模板字段/B1谱/两位A2-B2学生/Light_Project） | ✅ 已完成 | `docs/student_work_notes/g9_student_work_images.md` |
-| Ronald / Yuxiao 访谈逐字稿 | ✅ 已转写 | `docs/interviews/*.txt` |
+| Ronald / the G9 lamp student (real, consented) 访谈逐字稿 | ✅ 已转写 | `docs/interviews/*.txt` |
 | A1 全部内容数据（criterion JSON/问题库/文案/prompt/8 fixtures） | ✅ 设计完毕 | `docs/A1_judgment_design.md` |
 | A1 增补 v1.1（G9任务层 + F9/F10 + 门槛更新 + 诚信强化文案）——P2 与主文档一并粘贴 | ✅ | `docs/A1_addendum_G9_and_fixtures.md` |
 | G9 教师模板全量分析（76页brief逐criterion要求 + B/C/D 10条可编码checkpoint） | ✅ | `docs/source_extracts/ANALYSIS_teacher_templates.md` |

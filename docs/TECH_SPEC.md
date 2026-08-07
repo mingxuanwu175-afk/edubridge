@@ -19,7 +19,7 @@
 | ② 判断管线 | 规则证否 → LLM 语义证实（强制原文引用）→ 确定性验证 | 工程，非训练 |
 | ③ 信任设计 | 预写解释、原文引用高亮、无分数预测、单主按钮 | 产品设计 |
 
-**打分数据（Haorui 7-8 / Steve 3-4 / Ronald ~5 / Yuxiao ~3）的真实用途**：
+**打分数据（Haorui 7-8 / Steve 3-4 / Ronald ~5 / the G9 lamp student (real, consented) ~3）的真实用途**：
 1. **评测集（golden set）**——8 个 fixture 的来源和判断校准，每次改 prompt/规则跑回归；
 2. **对比素材**——Module 1 高分/低分对比页、LLM prompt 里的 few-shot 对比例子；
 3. **band 分离特征规则**——从 Haorui vs Steve 对比提炼的 R1-R7（迭代叙事、锚定标注、量化、spec引用……）未来直译成 B3 checkpoint。
@@ -159,10 +159,10 @@ Reducer 内置两条铁律：过期 seq 丢弃；`applyStatus` 单调（✅ 不�
 
 ## 7. 评测框架
 
-- **fixtures**（`A1_judgment_design.md` §8，8条）：F1 空洞意图 / F2 Yuxiao because陷阱 / F3 90%自评陷阱 / F4 PRD满分例 / F5 因果非利害 / F6 有利害无问题 / F7 有来源无人物 / F8 二语语法意思完整。
+- **fixtures**（`A1_judgment_design.md` §8，8条）：F1 空洞意图 / F2 the G9 lamp student (real, consented) because陷阱 / F3 90%自评陷阱 / F4 PRD满分例 / F5 因果非利害 / F6 有利害无问题 / F7 有来源无人物 / F8 二语语法意思完整。
 - **回归门槛**：verdict ≥36/40；F1/F3/F5/F6/F7 误判 satisfied=0；priority 8/8；F2、F8 满分；同 prompt 跑3次输出一致。
 - 触发时机：改 prompt / lexicon / 模型 / merge 逻辑 前后必跑。
-- 校准阶梯：Haorui 7-8、Ronald ~5、Steve 3-4、Yuxiao ~3（作用见 §0）。
+- 校准阶梯：Haorui 7-8、Ronald ~5、Steve 3-4、the G9 lamp student (real, consented) ~3（作用见 §0）。
 - Demo 后：30 份真实提交 → ○△✗ 标注（映射 satisfied/uncertain/missing）→ 扩至 ~150 判定点。
 
 ## 8. 失败模式与保险（约90分钟，全上）

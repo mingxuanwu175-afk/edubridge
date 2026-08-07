@@ -74,4 +74,12 @@ run deliberately, per the gates in `docs/A1_addendum_G9_and_fixtures.md` §3.
 
 Student drafts are never stored server-side; sessions live in the browser tab. Interview
 transcripts and student work samples used in research stay out of the repository entirely
-(`.gitignore` predates the first commit). Iteration history: see `CHANGELOG.md`.
+(`.gitignore` predates the first commit). Real samples are referred to by anonymous
+designation throughout the tracked tree; the name↔sample map lives in `docs/interviews/`,
+which is gitignored. Iteration history: see `CHANGELOG.md`.
+
+> **Before opening this repository, transferring it, or adding collaborators**: two early
+> commits still carry a real student name in their diffs. Run a full-history cleanse
+> (`git filter-repo`) first, and get one-time force-push authorisation from the product owner
+> — force-push is otherwise off the table here. Rationale for deferring it: see the privacy
+> entry in `CHANGELOG.md`.

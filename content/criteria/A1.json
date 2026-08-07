@@ -202,7 +202,7 @@
           "map": { "0": "likely_absent", "1-2": "unknown", "3+": "possibly_present" }
         },
         "anti_signals": [
-          { "id": "causal_origin", "rule": "match_any(CONSEQUENCE_DECOYS_EXCLUDED) AND NOT match_any(CONSEQUENCE)", "reason_code": "restates_cause", "note": "Yuxiao's real brief trips exactly this: '...because most desk lamps are only designed to be a brief light source.' A causal clause, zero justification." },
+          { "id": "causal_origin", "rule": "match_any(CONSEQUENCE_DECOYS_EXCLUDED) AND NOT match_any(CONSEQUENCE)", "reason_code": "restates_cause", "note": "The real student design brief (G9, consented) trips exactly this: '...because most desk lamps are only designed to be a brief light source.' A causal clause, zero justification." },
           { "id": "problem_restated", "rule": "candidate span overlaps problem span by >70% tokens", "reason_code": "restates_problem" }
         ]
       },
@@ -243,7 +243,7 @@
           "map": { "0": "likely_absent", "1-2": "unknown", "3+": "possibly_present" }
         },
         "anti_signals": [
-          { "id": "self_rating_number", "rule": "match_any(SELF_RATING_DECOY)", "reason_code": "self_rating", "note": "Yuxiao's persona page contains 'Importance of adjustability: 90%'. A number, but a preference declaration, not evidence the problem occurs." },
+          { "id": "self_rating_number", "rule": "match_any(SELF_RATING_DECOY)", "reason_code": "self_rating", "note": "The G9 lamp persona page (real student, consented) contains 'Importance of adjustability: 90%'. A number, but a preference declaration, not evidence the problem occurs." },
           { "id": "unsourced_generality", "rule": "regex:\\b(many|most|a lot of|everyone knows|很多|大多数)\\b AND NOT match_any(SOURCE_MARKER)", "reason_code": "unsourced_claim" }
         ]
       },

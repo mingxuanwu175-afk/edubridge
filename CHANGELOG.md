@@ -4,6 +4,45 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### PRIVACY — post-merge audit, finding, and two-tier remediation (2026-08-07)
+
+The routine post-merge privacy sweep (gitignored directories, the named research memo, real
+names) came back clean on the first two and found a real student author's name in 27 places
+across 6 files.
+
+**Re-qualification by the architect, on the kickoff text.** The privacy ruling was two-layered:
+real names never in code, comments or commit messages; sample texts riding into the *private*
+repo with the design documents was explicitly accepted. So:
+
+- the 25 occurrences in `docs/*.md` were **inside the exemption** — not a breach;
+- the 2 occurrences in `content/criteria/A1.json` anti-signal `note` fields were a **genuine
+  breach**: the content pack is the delivered content layer, which the documentation exemption
+  never covered.
+
+**Tier 1 — breach fixed.** Both note fields anonymised. Verified before asserting it: the only
+`.note` read anywhere in the code is `ui.submit.answers_note` (unrelated UI copy), and the
+prompt builder touches `criterion.display.subtitle_en` alone — it never serialises the
+criterion JSON. Criterion `note` fields are documentation that zod validates and nothing reads,
+so no judgment behaviour changed and no battle was required.
+
+**Tier 2 — hygiene, not breach.** The 25 documentation occurrences were anonymised in the same
+batch to a uniform designation — "the real student design brief (G9, consented)" / "the G9 lamp
+persona page (real student, consented)" — which keeps the evidential property (a real sample,
+consent held) while removing identifiability. Rationale: the documentation exemption was
+granted on the premise of a permanently private repo, and CONTRIBUTING/LICENSE are on the
+backlog. The name↔sample map lives in `docs/interviews/` (gitignored) so research traceability
+survives anonymisation.
+
+**Deferred: full-history cleanse.** Not done now, deliberately. The residual risk is low (private
+repo, consent forms held, the documentation part was exempt anyway), while `git filter-repo`
+rewrites every SHA and would invalidate the just-signed acceptance report, this changelog and
+the CI links — destroying an audit chain to remove a low residual risk is the wrong trade. Also
+force-push is a kickoff red line.
+
+> **MAINTENANCE TRIGGER — before this repository is opened, transferred, or given
+> collaborators**: run `git filter-repo` over the two commits that still carry the name, and
+> request one-time force-push authorisation from the product owner first.
+
 ### J7 BATTLE — accepted at round 14 (2026-08-07)
 
 Fourteen full-battle attempts, twelve of them completing all three runs. Final gate snapshot,
