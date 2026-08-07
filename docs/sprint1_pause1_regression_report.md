@@ -90,9 +90,78 @@ F11 的 justification 解析到 `restates_cause`（文案称"只找到成因、�
 
 ---
 
-## 4. 轮 3：最终结果
+## 4. 轮 3 与轮 4
 
-（战役完成后填入：85点×3轮明细表、硬门逐条、翻转审计。）
+**轮 3（规则 3 追加"另找独立材料"一句）测得为净负面，已撤回：**
+分数 83/80/82（仍过线），priority 三轮 10/10（规则 9 作用域收紧生效，**保留**），
+但 F13 context 出现 `uncertain/satisfied/missing` 三向翻转（跨全部三档，非相邻，判为非法翻转），
+且 FE-R2 evidence 在 run 2 退回 missing（又一条**越门**翻转）。
+撤回该句、保留作用域声明后跑轮 4。
+
+**轮 4（撤回后的最终代码 `e2d9577`）：未跑完 —— API 余额耗尽。**
+第 1 轮 17 题全部跑完，第 2 轮进行到 F4 时开始返回：
+
+```
+400 invalid_request_error: Your credit balance is too low to access the Anthropic API.
+```
+
+两次重试均为同一 400，管线按设计诚实降级 → runner 按设计中止（`degraded` 即中止，
+防止把降级判定误计入分数）。报告 JSON 只在三轮全部跑完后写出，故轮 4 **无明细可附**。
+
+### 4.1 85 点 × 3 轮明细
+
+> ⚠ **当前代码（`e2d9577`）尚未完成一次完整战役，故本报告不构成验收通过。**
+> 需充值后重跑一次完整战役，方可填写本节并请求验收。
+
+已完成的完整战役（各 17 题 ×3 轮）留档如下，供裁定参考：
+
+| 轮次 | 代码 | 85 点得分 | F2/F8 | FP | priority(F1-F10) | 非法翻转 | 硬门挂 |
+|---|---|---|---|---|---|---|---|
+| 轮 1 | cfd977a | 82 / 81 / 82 | 5/5 ×3 | 0 | 10/10 ×3 | 1（含 1 HARD） | 5 |
+| 轮 2 | d37d1e6 | 81 / 83 / 82 | 5/5 ×3 | 0 | 9/10, 10/10, 10/10 | **0** | 1 |
+| 轮 3 | aba0c5c | 83 / 80 / 82 | 5/5 ×3 | 0 | 10/10 ×3 | 2（含 1 HARD） | 2 |
+| 轮 4 | e2d9577 | — 中止（余额） | — | — | — | — | — |
+
+**轮 4 预期**（= 轮 2 状态 + 规则 9 作用域收紧；两处改动的效应已分别测得）：
+分数过线、F2/F8 满分、FP=0、priority 三轮 10/10、零非法翻转，硬门仅剩 §4.9 的 F13 context 一条。
+**这是预期不是事实**，须由完整战役证实。
+
+原始报告 JSON 留档于 `test/results/`：
+`regression-2026-08-07T04-59-49-274Z.json`（轮 1）、
+`...T05-04-02-928Z.json`（轮 1 后半段容错版）、
+`...T05-09-36-386Z.json`（轮 2）、`...T05-17-57-254Z.json`（轮 3）。
+
+---
+
+## 4.9 ⚠ 需架构师裁定：F13 context 的 cause 口径冲突（我不动门槛）
+
+**现象（轮 2，稳定复现）**：F13 的 context 落在 `uncertain + duplicate_span`，
+而 J7 表要求 `[unc] + cause=coherence_mismatch`（硬门）。
+
+**这不是模型失败，是两条都为真的确定性事实撞车。** F13 文本第一句
+"My mom's desk is covered with pens and tools she needs for paperwork, and her containers
+cannot hold them all." **同时**是人物句与场景句（一张桌子 + 一项正在做的事）。模型把它同时
+用作 persona 与 context 的 span，于是：
+
+- **distinct-span 闸门**（既有，verified_by_code）检测到 context.span == persona.span → 事实为真；
+- **coherence 轴**（J4）本可判 context 属另一话题 → 也可能为真（若模型改引图书馆那句）。
+
+J1 的 cause 优先序把**事实性闸门置于语义分类之上**（`duplicate_span` > `coherence_mismatch`），
+所以两者同时适用时，duplicate_span 必然胜出——**这是规格自己的排序在起作用**。
+题目期望则预设模型只会去引图书馆那句。
+
+**我尝试过用 prompt 把模型推向图书馆句**（轮 3），结果是三向翻转 + 连带打坏 FE-R2。
+继续调 prompt 就等于"为过题而调模型"，违背纪律，故停手上报。
+
+**三个可选裁定（请择一）：**
+
+| 选项 | 内容 | 代价 |
+|---|---|---|
+| **A（建议）** | F13 context 硬门接受 `coherence_mismatch \| duplicate_span` | 承认两条都是诚实检测；门槛表述变更需你签字 |
+| B | 调整 cause 优先序，令 coherence 在 context 格上高于 duplicate_span | 违反"事实性闸门 > 语义分类"的既定原则，影响面超出 F13 |
+| C | 修订 F13 文本，使首句不再兼作场景（如把 persona 与 desk 场景拆成两句，其中一句归入图书馆话题） | 需重新签发 fixture 文本，且改动 SPEC 定稿题面 |
+
+选 A 我只改 fixture 的 hardGates 一行并全量重跑；选 B/C 我按你的措辞执行后全量重跑。
 
 ---
 
