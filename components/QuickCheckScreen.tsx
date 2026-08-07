@@ -18,9 +18,7 @@ import { SubmitReadiness } from "./SubmitReadiness";
 import { SkipDialog } from "./SkipDialog";
 import { ErrorBoundary } from "./ErrorBoundary";
 
-interface Props {
-  criterionId: string;
-  lang: "en" | "zh";
+export interface ChromeCopy {
   title: string;
   subtitle: string;
   provenance: string;
@@ -28,20 +26,22 @@ interface Props {
   ui: UiCopy;
 }
 
-export function QuickCheckScreen({
-  criterionId,
-  lang,
-  title,
-  subtitle,
-  provenance,
-  inputPlaceholder,
-  ui,
-}: Props) {
-  const { state, dispatch, scan, submitAnswer, reset } = useQuickCheck(criterionId, {
-    scanFailed: ui.errors.scan_failed,
-    answerFailed: ui.errors.answer_failed,
+interface Props {
+  criterionId: string;
+  /** initial language; after mount the reducer owns it (W1) */
+  lang: "en" | "zh";
+  /** every server-rendered chrome string, in BOTH languages, so the toggle
+   *  is a local re-render and never a request */
+  chrome: Record<"en" | "zh", ChromeCopy>;
+}
+
+export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
+  const { state, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, reset } = useQuickCheck(criterionId, {
+    scanFailed: chrome[lang].ui.errors.scan_failed,
+    answerFailed: chrome[lang].ui.errors.answer_failed,
     lang,
   });
+  const { title, subtitle, provenance, inputPlaceholder, ui } = chrome[state.lang];
   const [gapPickerOpen, setGapPickerOpen] = useState(false);
   const [skipTarget, setSkipTarget] = useState<{
     pointId: string;
@@ -49,7 +49,6 @@ export function QuickCheckScreen({
     why: string;
   } | null>(null);
 
-  const view = state.view;
   const inScan = state.phase === "input" || state.phase === "scanning";
 
   // P5: three failed attempts on a point in this generation parks it — a
@@ -60,7 +59,7 @@ export function QuickCheckScreen({
       .map(([id]) => id)
   );
   const activeParked =
-    state.active.priority !== null && parkedIds.has(state.active.priority.pointId);
+    active.priority !== null && parkedIds.has(active.priority.pointId);
   // P5: five session-wide attempts float the Summary entry up to a primary action.
   const totalAttempts = Object.values(state.answers).reduce((s, a) => s + a.length, 0);
 
@@ -78,14 +77,22 @@ export function QuickCheckScreen({
           </h1>
           <p className="mt-1 text-sm leading-relaxed text-neutral-500">{subtitle}</p>
         </div>
-        {/* P7: language switch — a full navigation on purpose (session survives
-            in sessionStorage; the next scan re-renders in the new language) */}
-        <a
-          href={lang === "zh" ? "/" : "/?lang=zh"}
+        {/* W1: a pure client re-render — both languages are already in state,
+            so the toggle cannot reach the server and therefore cannot move a
+            verdict. The URL is kept in step for reload/share, without a
+            navigation that would discard the session. */}
+        <button
+          type="button"
+          onClick={() => {
+            const next = state.lang === "zh" ? "en" : "zh";
+            dispatch({ type: "SET_LANG", lang: next });
+            const url = next === "zh" ? "/?lang=zh" : "/";
+            window.history.replaceState(null, "", url);
+          }}
           className="shrink-0 text-sm text-neutral-500 underline-offset-2 hover:underline"
         >
-          {lang === "zh" ? "English" : "中文"}
-        </a>
+          {state.lang === "zh" ? "English" : "中文"}
+        </button>
       </header>
 
       <div className="mt-5">
@@ -167,7 +174,7 @@ export function QuickCheckScreen({
                   view,
                   ui,
                   state.statuses,
-                  state.active.priority?.pointId ?? null,
+                  active.priority?.pointId ?? null,
                   state.answers
                 )}
                 mapHeading={ui.submit.map_heading}
@@ -182,16 +189,16 @@ export function QuickCheckScreen({
                 }}
                 onBack={() => dispatch({ type: "CLOSE_SUBMIT" })}
               />
-            ) : state.phase === "confirmed" && state.confirmation ? (
+            ) : state.phase === "confirmed" && confirmation ? (
               <ConfirmationPanel
-                text={state.confirmation}
+                text={confirmation}
                 continueLabel={ui.confirmation.continue_button}
                 onContinue={() => dispatch({ type: "ACK_CONFIRM" })}
               />
-            ) : activeParked && state.active.priority ? (
+            ) : activeParked && active.priority ? (
               <section className="rounded-xl border-2 border-neutral-300 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900">
                 <p className="font-semibold text-neutral-900 dark:text-neutral-100">
-                  {state.active.priority.name}
+                  {active.priority.name}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
                   {ui.parked.body}
@@ -200,11 +207,11 @@ export function QuickCheckScreen({
                   <button
                     type="button"
                     onClick={() =>
-                      state.active.priority &&
+                      active.priority &&
                       setSkipTarget({
-                        pointId: state.active.priority.pointId,
-                        name: state.active.priority.name,
-                        why: state.active.priority.why,
+                        pointId: active.priority.pointId,
+                        name: active.priority.name,
+                        why: active.priority.why,
                       })
                     }
                     className="inline-flex items-center rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-50 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800"
@@ -226,7 +233,7 @@ export function QuickCheckScreen({
                   {ui.revise.heading}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                  {state.revisePrompt ?? ui.revise.generic_body}
+                  {revisePrompt ?? ui.revise.generic_body}
                 </p>
                 {/* Batch 0 item 2: the question ladder is real (a miss queues a
                     sharper question) but was invisible — say so, and lead with
@@ -254,17 +261,17 @@ export function QuickCheckScreen({
                   </button>
                 </div>
               </section>
-            ) : state.active.priority ? (
+            ) : active.priority ? (
               <FixNextCard
-                priority={state.active.priority}
-                question={state.active.question}
+                priority={active.priority}
+                question={active.question}
                 recommendLabel={ui.fixnext.recommend_label}
                 whyLabel={ui.fixnext.why_label}
                 questionLabel={ui.fixnext.question_label}
                 answerPlaceholder={ui.fixnext.answer_placeholder}
                 fixButtonText={fillTemplate(ui.fixnext.fix_button_template, {
-                  name: state.active.priority.name,
-                  minutes: state.active.priority.estimatedMinutes,
+                  name: active.priority.name,
+                  minutes: active.priority.estimatedMinutes,
                 })}
                 chooseDifferentLabel={ui.fixnext.choose_different}
                 skipLabel={ui.fixnext.skip_link}
@@ -275,11 +282,11 @@ export function QuickCheckScreen({
                 onSubmit={submitAnswer}
                 onToggleGapPicker={() => setGapPickerOpen((v) => !v)}
                 onSkip={() =>
-                  state.active.priority &&
+                  active.priority &&
                   setSkipTarget({
-                    pointId: state.active.priority.pointId,
-                    name: state.active.priority.name,
-                    why: state.active.priority.why,
+                    pointId: active.priority.pointId,
+                    name: active.priority.name,
+                    why: active.priority.why,
                   })
                 }
                 onEditDraft={() => dispatch({ type: "EDIT_DRAFT" })}
@@ -300,7 +307,7 @@ export function QuickCheckScreen({
                 heading={ui.fixnext.gap_picker_heading}
                 hint={ui.fixnext.gap_picker_hint}
                 rows={view.rows}
-                activePointId={state.active.priority?.pointId ?? null}
+                activePointId={active.priority?.pointId ?? null}
                 onPick={(pointId) => {
                   dispatch({ type: "CHOOSE_GAP", pointId });
                   setGapPickerOpen(false);
@@ -351,7 +358,7 @@ export function QuickCheckScreen({
                 evidencePrefix={ui.checklist.evidence_prefix}
                 evidencePrefixAnswer={ui.checklist.evidence_prefix_answer}
                 skippedAction={ui.checklist.skipped_action}
-                activePointId={state.active.priority?.pointId ?? null}
+                activePointId={active.priority?.pointId ?? null}
                 animateReveal={state.phase === "reviewing"}
                 onPick={(pointId) => dispatch({ type: "CHOOSE_GAP", pointId })}
               />

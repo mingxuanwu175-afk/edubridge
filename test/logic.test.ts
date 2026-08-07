@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import { getContentPack, getUiCopy } from "@/content/registry";
 import { selectPriority } from "@/lib/priority";
 import { selectQuestion } from "@/lib/questions";
-import { selectRationale } from "@/lib/copy";
+import {
+  rationaleTextForKey,
+  resolveRationale,
+  selectRationale,
+} from "@/lib/copy";
 import { runMockScan } from "@/lib/mock";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import {
@@ -209,6 +213,52 @@ describe("selectRationale", () => {
     expect(unsat).toContain("no defined problem was detected");
   });
 
+  it("every resolvable rationale key resolves in BOTH languages (W1)", () => {
+    // The pipeline bakes one language into PointAssessment.rationale; the view
+    // model re-resolves the SAME key for the other language. If a key ever
+    // resolved in EN but not ZH, the ZH reader would silently get English.
+    const keys = new Set<string>();
+    for (const status of ["missing", "uncertain"] as const) {
+      for (const cp of pack.criterion.checkpoints) {
+        for (const anchorStatus of [
+          null,
+          "satisfied",
+          "missing",
+        ] as (PointStatus | null)[]) {
+          for (const coldStart of [false, true]) {
+            const r = resolveRationale(pack.feedback, "en", {
+              ...base,
+              pointId: cp.id,
+              status,
+              anchorStatus,
+              coldStart,
+            });
+            // An empty text means this ctx is unreachable for this checkpoint
+            // (e.g. an anchored key for the anchorless persona row) — nothing
+            // renders in EITHER language, so it is not a translation gap.
+            if (r.key && r.text) keys.add(r.key);
+          }
+        }
+      }
+    }
+    // plus every cause-keyed string actually shipped. Keys whose segments
+    // start with "_" are in-file annotations (_when / _status), not copy.
+    for (const k of Object.keys(pack.feedback.rationale.en.by_cause ?? {})) {
+      if (!k.split(".").some((s) => s.startsWith("_"))) keys.add(`by_cause.${k}`);
+    }
+    expect(keys.size).toBeGreaterThan(20);
+
+    for (const key of keys) {
+      const en = rationaleTextForKey(pack.feedback, "en", key);
+      const zh = rationaleTextForKey(pack.feedback, "zh", key);
+      expect(en, `EN missing for ${key}`).toBeTruthy();
+      expect(zh, `ZH missing for ${key}`).toBeTruthy();
+      // A ZH string that is byte-identical to EN means the row was never
+      // translated — the exact defect this pin exists to catch.
+      expect(/[一-鿿]/.test(zh!), `${key} has no Chinese`).toBe(true);
+    }
+  });
+
   it("satisfied and skipped rows carry no rationale", () => {
     for (const status of ["satisfied", "skipped"] as const) {
       expect(
@@ -231,7 +281,13 @@ function scanResponse(
   previousAssessments?: Parameters<typeof runMockScan>[4]
 ): AnalyzeResponse {
   const result = runMockScan(pack, text, {}, "en", previousAssessments);
-  return { result, view: buildScanViewModel(pack, getUiCopy(), result, "en") };
+  return {
+    result,
+    views: {
+      en: buildScanViewModel(pack, getUiCopy("en"), result, "en"),
+      zh: buildScanViewModel(pack, getUiCopy("zh"), result, "zh"),
+    },
+  };
 }
 
 describe("useQuickCheck reducer", () => {
@@ -247,7 +303,7 @@ describe("useQuickCheck reducer", () => {
       response: scanResponse(longDraft),
     });
     expect(stale.phase).toBe("scanning");
-    expect(stale.view).toBeNull();
+    expect(stale.views).toBeNull();
   });
 
   it("a satisfied carries through a re-scan via its sentence anchor (J3②)", () => {
@@ -272,7 +328,7 @@ describe("useQuickCheck reducer", () => {
     });
     expect(s.statuses.justification).toBe("satisfied");
     expect(
-      s.view!.rows.find((r) => r.pointId === "justification")!.status
+      s.views!.en.rows.find((r) => r.pointId === "justification")!.status
     ).toBe("satisfied");
     // and the anchor is rebuilt from the scan for the next round-trip
     expect(s.carryAnchors.justification?.evidenceSentence).toBe(anchorSentence);
@@ -324,14 +380,17 @@ describe("useQuickCheck reducer", () => {
       pointId: "justification",
       status: "missing" as const,
       confirmation: null,
-      revisePrompt: "not yet",
+      revisePrompt: { en: "not yet", zh: "还没有" },
       degraded: false,
       updatedRow: null,
       carryAnchor: null,
-      next: { priority: null, question: null },
+      next: {
+        en: { priority: null, question: null },
+        zh: { priority: null, question: null },
+      },
     };
     for (let i = 0; i < 3; i++) {
-      s = { ...s, active: { priority: { pointId: "justification", name: "Justification", why: "", estimatedMinutes: 2 }, question: { id: `q${i}`, pointId: "justification", text: "?" } } };
+      s = { ...s, activePointId: "justification" };
       s = reducer(s, { type: "ANSWER_START", seq: 10 + i });
       s = reducer(s, {
         type: "ANSWER_OK",
@@ -364,14 +423,97 @@ describe("useQuickCheck reducer", () => {
     expect(s.delta!.downgraded).toContain("persona");
   });
 
+  it("answer-earned ✅ survives a language switch with statuses unchanged (W1)", () => {
+    let s: QuickCheckState = { ...initialState, draft: longDraft };
+    s = reducer(s, { type: "SCAN_START", seq: 1 });
+    s = reducer(s, { type: "SCAN_OK", seq: 1, response: scanResponse(longDraft) });
+
+    // an answer confirms justification and earns its span
+    s = { ...s, activePointId: "justification" };
+    s = reducer(s, { type: "ANSWER_START", seq: 2 });
+    s = reducer(s, {
+      type: "ANSWER_OK",
+      seq: 2,
+      answerText: "If nothing changes their shoulders keep hurting.",
+      response: {
+        pointId: "justification",
+        status: "satisfied",
+        confirmation: { en: "confirmed", zh: "已确认" },
+        revisePrompt: null,
+        degraded: false,
+        updatedRow: {
+          en: {
+            pointId: "justification",
+            order: 4,
+            name: "Justification",
+            description: "",
+            status: "satisfied",
+            statusLabel: "Complete",
+            rationale: "",
+            evidenceQuote: "their shoulders keep hurting",
+            evidenceSource: "answer",
+            why: "",
+            estimatedMinutes: 2,
+            question: null,
+          },
+          zh: {
+            pointId: "justification",
+            order: 4,
+            name: "必要性论证",
+            description: "",
+            status: "satisfied",
+            statusLabel: "已完成",
+            rationale: "",
+            evidenceQuote: "their shoulders keep hurting",
+            evidenceSource: "answer",
+            why: "",
+            estimatedMinutes: 2,
+            question: null,
+          },
+        },
+        carryAnchor: {
+          evidenceQuote: "their shoulders keep hurting",
+          evidenceSentence: "If nothing changes their shoulders keep hurting.",
+          contentVersion: pack.criterion.content_version,
+        },
+        next: {
+          en: { priority: null, question: null },
+          zh: { priority: null, question: null },
+        },
+      },
+    });
+
+    const before = { ...s.statuses };
+    const anchorsBefore = JSON.stringify(s.carryAnchors);
+    expect(s.statuses.justification).toBe("satisfied");
+    expect(s.views!.en.rows.find((r) => r.pointId === "justification")!.name).toBe(
+      "Justification"
+    );
+
+    // the toggle: a rendering changes, nothing else may
+    s = reducer(s, { type: "SET_LANG", lang: "zh" });
+
+    expect(s.statuses).toEqual(before);
+    expect(JSON.stringify(s.carryAnchors)).toBe(anchorsBefore);
+    expect(s.statuses.justification).toBe("satisfied");
+    expect(s.delta).toBeNull(); // a re-render is not a re-scan
+    expect(s.confirmedByAnswer).toContain("justification");
+    // and the same row now reads in Chinese, still satisfied, still answer-sourced
+    const zhRow = s.views!.zh.rows.find((r) => r.pointId === "justification")!;
+    expect(zhRow.name).toBe("必要性论证");
+    expect(zhRow.status).toBe("satisfied");
+    expect(zhRow.evidenceSource).toBe("answer");
+    expect(zhRow.evidenceQuote).toBe("their shoulders keep hurting");
+  });
+
   it("skip marks the point and moves the spotlight", () => {
     let s: QuickCheckState = { ...initialState, draft: longDraft };
     s = reducer(s, { type: "SCAN_START", seq: 1 });
     s = reducer(s, { type: "SCAN_OK", seq: 1, response: scanResponse(longDraft) });
-    const target = s.active.priority!.pointId;
+    const target = s.activePointId!;
     s = reducer(s, { type: "SKIP_POINT", pointId: target });
     expect(s.statuses[target]).toBe("skipped");
-    expect(s.active.priority?.pointId).not.toBe(target);
+    expect(s.activePointId).not.toBe(target);
   });
 });
 

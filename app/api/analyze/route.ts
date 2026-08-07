@@ -33,23 +33,22 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "unknown criterion" }, { status: 400 });
   }
 
-  const lang = parsed.data.lang ?? "en";
   const { text } = truncateInput(parsed.data.text);
+  // The judgment itself is language-blind; only the rendered strings differ.
+  // We run the pipeline ONCE and assemble both view models from that single
+  // result, so the two languages can never disagree about a verdict (W1).
   const result = await runQuickScan({
     pack,
     text,
     knownStatuses: parsed.data.knownStatuses ?? {},
     previousAssessments: parsed.data.previousAssessments,
     mockRequested: parsed.data.mock === true,
-    lang,
+    lang: parsed.data.lang ?? "en",
   });
-  const view = buildScanViewModel(
-    pack,
-    getUiCopy(lang),
-    result,
-    lang,
-    parsed.data.questionHistory
-  );
+  const views = {
+    en: buildScanViewModel(pack, getUiCopy("en"), result, "en", parsed.data.questionHistory),
+    zh: buildScanViewModel(pack, getUiCopy("zh"), result, "zh", parsed.data.questionHistory),
+  };
 
-  return NextResponse.json({ result, view });
+  return NextResponse.json({ result, views });
 }

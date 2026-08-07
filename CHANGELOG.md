@@ -4,6 +4,42 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### W1 — language switch is a re-render, never a re-scan (2026-08-07)
+
+Found in the pause-② walkthrough: the language toggle was an `<a href="?lang=zh">` full
+navigation, so switching language reloaded the page, lost the session state, and forced a
+fresh scan. My first proposal (re-scan and rely on the J3① verdict cache) was rejected by
+the architect on a factual error in my own premise — the cache is in-process, so on
+serverless a cold lambda misses it and the student can get a *different verdict* purely by
+changing language. Judgment must not be reachable from a display control.
+
+**Shape shipped: bilingual view model.** One pipeline run produces both languages.
+`AnalyzeResponse` now carries `views: {en, zh}`; `AnswerResponse` carries `confirmation`,
+`revisePrompt`, `updatedRow` and `next` in both. The toggle is a `SET_LANG` reducer action
+plus `history.replaceState` — no request, no new scan generation. Measured live: **17 ms,
+0 network requests**, statuses and carry anchors byte-identical across the switch, no delta
+banner (a re-render is not a re-scan).
+
+**Second defect, found by looking at the ZH view rather than trusting the diff.** Every row's
+`rationale` was still English after the switch: the pipeline bakes ONE language into
+`PointAssessment.rationale`, and both view models were reading that same baked string. Fixed
+where it belongs — `PointAssessment.rationaleKey` is language-independent by construction
+(J1 built it as the honest-explanation observable), so `buildScanViewModel` now re-resolves
+the *same chosen sentence* for its own language via `rationaleTextForKey`. No schema change,
+no copy change, no judgment change: the key selection still happens once, in the pipeline.
+
+Pins added: the architect-mandated `answer-earned ✅ survives a language switch with statuses
+unchanged`, and a copy-completeness pin asserting every reachable rationale key resolves in
+BOTH languages and the ZH string actually contains Chinese. The second pin immediately earned
+its keep — it surfaced that `resolveRationale` can mint keys for unreachable contexts (an
+anchored key for the anchorless persona row), which are now excluded explicitly rather than
+by accident.
+
+Walkthrough re-run end to end on the real pipeline after the fix: J3② form 1 (answer sentence
+woven into the draft → ✅ carried, caption correctly flips "From your answer:" → "From your
+text:"), J3② form 2 (sentence deleted → visible downgrade with the delta banner, 4/5 → 3/5),
+Summary, and the ZH state carrying an answer-earned ✅.
+
 ### PRIVACY — post-merge audit, finding, and two-tier remediation (2026-08-07)
 
 The routine post-merge privacy sweep (gitignored directories, the named research memo, real

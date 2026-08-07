@@ -1,5 +1,5 @@
 import type { ContentPack } from "@/content/registry";
-import type { Lang } from "./copy";
+import { rationaleTextForKey, type Lang } from "./copy";
 import type {
   AnalysisResult,
   ChecklistRowVM,
@@ -28,6 +28,16 @@ function statusLabel(
       ? pack.criterion.internal_states.display_label_zh
       : pack.criterion.internal_states.display_label_en;
   return labels[status] ?? "";
+}
+
+function rationaleFor(
+  pack: ContentPack,
+  lang: Lang,
+  a: AnalysisResult["assessments"][number] | undefined
+): string {
+  if (!a) return "";
+  if (!a.rationaleKey) return a.rationale;
+  return rationaleTextForKey(pack.feedback, lang, a.rationaleKey) ?? a.rationale;
 }
 
 export function buildScanViewModel(
@@ -65,7 +75,10 @@ export function buildScanViewModel(
         lang === "zh" ? cp.student_description_zh : cp.student_description_en,
       status,
       statusLabel: statusLabel(pack, ui, status, lang),
-      rationale: a?.rationale ?? "",
+      // W1: the pipeline baked ONE language into `rationale`; re-resolve the
+      // SAME chosen sentence (same key) for this view's language, so switching
+      // language re-renders the explanation instead of leaving it behind.
+      rationale: rationaleFor(pack, lang, a),
       evidenceQuote: a?.evidenceQuote ?? null,
       // Scan-derived quotes come from the draft; the client overrides this to
       // "answer" when it carries an answer-earned quote across a re-scan.

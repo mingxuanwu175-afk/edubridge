@@ -112,7 +112,8 @@ export async function POST(req: Request) {
     ? pack.criterion.checkpoints.find((c) => c.id === nextPriorityId) ?? null
     : null;
 
-  let nextQuestion: AnswerResponse["next"]["question"] = null;
+  let nextQuestion: { id: string; pointId: string; en: string; zh: string } | null =
+    null;
   // Selected for both outcomes: on a miss the revise panel still leads, but
   // the same point's card now waits with the next, sharper question.
   if (nextCp) {
@@ -135,55 +136,71 @@ export async function POST(req: Request) {
       parsed.data.targetLabels?.[nextCp.id] ?? null
     );
     if (q) {
-      nextQuestion = {
-        id: q.id,
-        pointId: nextCp.id,
-        text: parsed.data.lang === "zh" ? q.zh : q.en,
-      };
+      nextQuestion = { id: q.id, pointId: nextCp.id, en: q.en, zh: q.zh };
     }
   }
 
-  const zh = lang === "zh";
-  const updatedRow: ChecklistRowVM | null =
-    status === "satisfied"
-      ? {
-          pointId,
-          order: cp.order,
-          name: zh ? cp.name_zh : cp.name_en,
-          description: zh ? cp.student_description_zh : cp.student_description_en,
-          status: "satisfied",
-          statusLabel:
-            (zh
-              ? pack.criterion.internal_states.display_label_zh
-              : pack.criterion.internal_states.display_label_en)["satisfied"] ?? "",
-          rationale: "",
-          evidenceQuote: span,
-          // Batch 0 item 4: this span was verified against the ANSWER, not
-          // the draft — the UI must not caption it "From your text:".
-          evidenceSource: "answer",
-          why: zh ? cp.why_it_matters_zh : cp.why_it_matters_en,
-          estimatedMinutes: cp.estimated_minutes,
-          question: null,
-        }
-      : null;
+  // W1: everything user-facing below is built for BOTH languages from the one
+  // verdict above, so a language toggle is a pure client re-render.
+  const rowFor = (l: "en" | "zh"): ChecklistRowVM => ({
+    pointId,
+    order: cp.order,
+    name: l === "zh" ? cp.name_zh : cp.name_en,
+    description:
+      l === "zh" ? cp.student_description_zh : cp.student_description_en,
+    status: "satisfied",
+    statusLabel:
+      (l === "zh"
+        ? pack.criterion.internal_states.display_label_zh
+        : pack.criterion.internal_states.display_label_en)["satisfied"] ?? "",
+    rationale: "",
+    evidenceQuote: span,
+    // Batch 0 item 4: this span was verified against the ANSWER, not the
+    // draft — the UI must not caption it "From your text:".
+    evidenceSource: "answer",
+    why: l === "zh" ? cp.why_it_matters_zh : cp.why_it_matters_en,
+    estimatedMinutes: cp.estimated_minutes,
+    question: null,
+  });
 
-  const revisePrompt =
-    status === "missing"
-      ? degraded
-        ? ui.revise.degraded_body
-        : pack.feedback.revise[lang][pointId] ?? ui.revise.generic_body
-      : null;
+  const reviseFor = (l: "en" | "zh"): string =>
+    degraded
+      ? getUiCopy(l).revise.degraded_body
+      : pack.feedback.revise[l][pointId] ?? getUiCopy(l).revise.generic_body;
+
+  const nextFor = (l: "en" | "zh") => ({
+    priority: nextCp
+      ? {
+          pointId: nextCp.id,
+          name: l === "zh" ? nextCp.name_zh : nextCp.name_en,
+          why: l === "zh" ? nextCp.why_it_matters_zh : nextCp.why_it_matters_en,
+          estimatedMinutes: nextCp.estimated_minutes,
+        }
+      : null,
+    question: nextQuestion
+      ? {
+          id: nextQuestion.id,
+          pointId: nextQuestion.pointId,
+          text: l === "zh" ? nextQuestion.zh : nextQuestion.en,
+        }
+      : null,
+  });
 
   const response: AnswerResponse = {
     pointId,
     status,
     confirmation:
       status === "satisfied"
-        ? selectConfirmation(pack.feedback, lang, pointId)
+        ? {
+            en: selectConfirmation(pack.feedback, "en", pointId),
+            zh: selectConfirmation(pack.feedback, "zh", pointId),
+          }
         : null,
-    revisePrompt,
+    revisePrompt:
+      status === "missing" ? { en: reviseFor("en"), zh: reviseFor("zh") } : null,
     degraded,
-    updatedRow,
+    updatedRow:
+      status === "satisfied" ? { en: rowFor("en"), zh: rowFor("zh") } : null,
     // J3②: the sentence anchor lives in the ANSWER text. It carries across a
     // re-scan only once the student has woven that sentence into the draft.
     carryAnchor:
@@ -194,17 +211,7 @@ export async function POST(req: Request) {
             contentVersion: pack.criterion.content_version,
           }
         : null,
-    next: {
-      priority: nextCp
-        ? {
-            pointId: nextCp.id,
-            name: zh ? nextCp.name_zh : nextCp.name_en,
-            why: zh ? nextCp.why_it_matters_zh : nextCp.why_it_matters_en,
-            estimatedMinutes: nextCp.estimated_minutes,
-          }
-        : null,
-      question: nextQuestion,
-    },
+    next: { en: nextFor("en"), zh: nextFor("zh") },
   };
 
   return NextResponse.json(response);

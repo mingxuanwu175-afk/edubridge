@@ -33,12 +33,26 @@ export type Phase =
   | "revise"
   | "submitReport";
 
+export type Lang = "en" | "zh";
+
+/** Anything the server renders is held in both languages (W1). */
+export interface Bilingual<T> {
+  en: T;
+  zh: T;
+}
+
 export interface QuickCheckState {
   phase: Phase;
   seq: number;
   draft: string;
   truncated: boolean;
-  view: ScanViewModel | null;
+  /**
+   * W1: both language renderings of the same judgment, held together. The
+   * language toggle picks one — it never re-scans, so it cannot move a
+   * verdict. `useQuickCheck` exposes the selected one as `view`.
+   */
+  views: Bilingual<ScanViewModel> | null;
+  lang: Lang;
   statuses: Record<string, PointStatus>;
   confirmedByAnswer: string[];
   skipped: string[];
@@ -79,13 +93,15 @@ export interface QuickCheckState {
    */
   attemptsThisGen: Record<string, number>;
   questionHistory: QuestionHistory;
-  active: {
-    priority: ScanViewModel["priority"];
-    question: ScanViewModel["question"];
-  };
+  /**
+   * Which checkpoint the Fix Next card is on. Stored as an ID, not as
+   * rendered strings: the card's name/why/question are read out of the
+   * current language's view, so a toggle re-renders them for free.
+   */
+  activePointId: string | null;
   answerDraft: string;
-  confirmation: string | null;
-  revisePrompt: string | null;
+  confirmation: Bilingual<string> | null;
+  revisePrompt: Bilingual<string> | null;
   error: string | null;
   /** P2: entered the input screen via "Final scan" — show the weave-in hint */
   finalScanHint: boolean;
@@ -100,7 +116,8 @@ export const initialState: QuickCheckState = {
   seq: 0,
   draft: "",
   truncated: false,
-  view: null,
+  views: null,
+  lang: "en",
   statuses: {},
   confirmedByAnswer: [],
   skipped: [],
@@ -109,7 +126,7 @@ export const initialState: QuickCheckState = {
   targetLabels: {},
   attemptsThisGen: {},
   questionHistory: { askedIds: [], timesTargeted: {} },
-  active: { priority: null, question: null },
+  activePointId: null,
   answerDraft: "",
   confirmation: null,
   revisePrompt: null,
@@ -132,6 +149,7 @@ export type Action =
   | { type: "ACK_REVISE" }
   | { type: "CHOOSE_GAP"; pointId: string }
   | { type: "SKIP_POINT"; pointId: string }
+  | { type: "SET_LANG"; lang: Lang }
   | { type: "OPEN_SUBMIT" }
   | { type: "CLOSE_SUBMIT" }
   | { type: "FINAL_SCAN" }
@@ -145,12 +163,25 @@ function applyStatus(current: PointStatus | undefined, next: PointStatus): Point
   return next;
 }
 
-function rowFor(view: ScanViewModel | null, pointId: string): ChecklistRowVM | null {
-  return view?.rows.find((r) => r.pointId === pointId) ?? null;
+/** Apply one transformation to both language renderings (W1). */
+function mapViews(
+  views: Bilingual<ScanViewModel>,
+  fn: (v: ScanViewModel, lang: Lang) => ScanViewModel
+): Bilingual<ScanViewModel> {
+  return { en: fn(views.en, "en"), zh: fn(views.zh, "zh") };
 }
 
-function activeFromRow(view: ScanViewModel | null, pointId: string): QuickCheckState["active"] {
-  const row = rowFor(view, pointId);
+/**
+ * The Fix Next card, read out of a view. Derived rather than stored, so a
+ * language toggle needs no server round-trip and no state migration.
+ */
+export function activeFrom(
+  view: ScanViewModel | null,
+  activePointId: string | null
+): { priority: ScanViewModel["priority"]; question: ScanViewModel["question"] } {
+  const row = activePointId
+    ? view?.rows.find((r) => r.pointId === activePointId) ?? null
+    : null;
   if (!row) return { priority: null, question: null };
   return {
     priority: {
@@ -181,14 +212,22 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         finalScanHint: false,
       };
 
+    case "SET_LANG":
+      // W1: a pure re-render. Statuses, anchors, answers and the active
+      // checkpoint are untouched — the toggle picks a rendering, and a
+      // rendering cannot be a judgment. No delta strip either: nothing
+      // changed about the work.
+      return { ...state, lang: action.lang };
+
     case "SCAN_OK": {
       if (action.seq !== state.seq) return state; // stale response — dropped
-      const { result, view } = action.response;
+      const { result, views } = action.response;
+      const view = views[state.lang];
 
       // The server already applied skip + sentence-anchored carry (J3②) —
       // its statuses are authoritative. The client's job is the visible
       // delta: what this explicit scan changed, downgrades included.
-      const isRescan = state.view !== null;
+      const isRescan = state.views !== null;
       const nextStatuses: Record<string, PointStatus> = {};
       const downgraded: string[] = [];
       const newlyComplete: string[] = [];
@@ -220,16 +259,13 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       return {
         ...state,
         phase: "reviewing",
-        view,
+        views,
         statuses: nextStatuses,
         carryAnchors,
         targetLabels,
         // a fresh scan opens a new generation: parked points get 3 new tries
         attemptsThisGen: {},
-        active: {
-          priority: view.priority,
-          question: view.question,
-        },
+        activePointId: view.priority?.pointId ?? null,
         answerDraft: "",
         firstScanCount:
           state.firstScanCount === null && result.mode === "full"
@@ -255,8 +291,9 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
     case "ANSWER_OK": {
       if (action.seq !== state.seq) return state;
       const r = action.response;
+      const active = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);
       const asked = new Set(state.questionHistory.askedIds);
-      if (state.active.question) asked.add(state.active.question.id);
+      if (active.question) asked.add(active.question.id);
       // timesTargeted counts ANSWER ATTEMPTS (failed ones included) — the
       // question index for a point is exactly this counter, so a miss makes
       // the next question for the same point sharper. Pure re-renders never
@@ -276,27 +313,35 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         [r.pointId]: [
           ...(state.answers[r.pointId] ?? []),
           {
-            questionId: state.active.question?.id ?? "",
+            questionId: active.question?.id ?? "",
             text: action.answerText,
-            span: r.updatedRow?.evidenceQuote ?? null,
+            span: r.updatedRow?.en.evidenceQuote ?? null,
             at: new Date().toISOString(),
           },
         ],
       };
 
-      // Keep the per-row question fresh wherever the server just selected a
-      // newer one (gap picker + re-targeting show the sharper question).
-      const patchRowQuestion = (view: ScanViewModel): ScanViewModel => ({
-        ...view,
-        rows: view.rows.map((row) =>
-          r.next.question && row.pointId === r.next.question.pointId
-            ? {
-                ...row,
-                question: { id: r.next.question.id, text: r.next.question.text },
-              }
-            : row
-        ),
-      });
+      // Both languages get the same structural update — the replacement row
+      // and the newly selected question, each in its own wording (W1).
+      const applyAnswer = (v: ScanViewModel, lang: Lang): ScanViewModel => {
+        const next = r.next[lang];
+        const rows = v.rows.map((row) => {
+          let out =
+            row.pointId === r.pointId && r.updatedRow ? r.updatedRow[lang] : row;
+          if (next.question && out.pointId === next.question.pointId) {
+            out = {
+              ...out,
+              question: { id: next.question.id, text: next.question.text },
+            };
+          }
+          return out;
+        });
+        return {
+          ...v,
+          rows,
+          satisfiedCount: rows.filter((row) => row.status === "satisfied").length,
+        };
+      };
 
       if (r.status === "satisfied") {
         const statuses = {
@@ -307,24 +352,12 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         const carryAnchors = r.carryAnchor
           ? { ...state.carryAnchors, [r.pointId]: r.carryAnchor }
           : state.carryAnchors;
-        let view = state.view
-          ? {
-              ...state.view,
-              rows: state.view.rows.map((row) =>
-                row.pointId === r.pointId && r.updatedRow ? r.updatedRow : row
-              ),
-            }
-          : null;
-        if (view) view = patchRowQuestion(view);
-        const satisfiedCount = view
-          ? view.rows.filter((row) => row.status === "satisfied").length
-          : 0;
         return {
           ...state,
           phase: "confirmed",
           statuses,
           carryAnchors,
-          view: view ? { ...view, satisfiedCount } : null,
+          views: state.views ? mapViews(state.views, applyAnswer) : null,
           confirmation: r.confirmation,
           questionHistory,
           answers,
@@ -332,10 +365,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
             ? state.confirmedByAnswer
             : [...state.confirmedByAnswer, r.pointId],
           // continuation computed server-side; applied on ACK
-          active: {
-            priority: r.next.priority,
-            question: r.next.question,
-          },
+          activePointId: r.next.en.priority?.pointId ?? null,
           answerDraft: "",
           delta: null,
         };
@@ -351,12 +381,9 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           ...state.attemptsThisGen,
           [r.pointId]: (state.attemptsThisGen[r.pointId] ?? 0) + 1,
         },
-        view: state.view ? patchRowQuestion(state.view) : null,
+        views: state.views ? mapViews(state.views, applyAnswer) : null,
         // the same point stays in focus with its next, sharper question
-        active: {
-          priority: r.next.priority ?? state.active.priority,
-          question: r.next.question ?? state.active.question,
-        },
+        activePointId: r.next.en.priority?.pointId ?? state.activePointId,
         answerDraft: "",
         delta: null,
       };
@@ -373,34 +400,38 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       return { ...state, phase: "reviewing", revisePrompt: null };
 
     case "CHOOSE_GAP": {
-      const active = activeFromRow(state.view, action.pointId);
-      if (!active.priority) return state;
-      return { ...state, active, answerDraft: "" };
+      const exists = state.views?.[state.lang].rows.some(
+        (r) => r.pointId === action.pointId
+      );
+      if (!exists) return state;
+      return { ...state, activePointId: action.pointId, answerDraft: "" };
     }
 
     case "SKIP_POINT": {
       const current = state.statuses[action.pointId];
       if (current === "satisfied") return state;
       const statuses = { ...state.statuses, [action.pointId]: "skipped" as const };
-      const view = state.view
-        ? {
-            ...state.view,
-            rows: state.view.rows.map((row) =>
+      const views = state.views
+        ? mapViews(state.views, (v) => ({
+            ...v,
+            rows: v.rows.map((row) =>
               row.pointId === action.pointId
                 ? {
                     ...row,
                     status: "skipped" as const,
-                    statusLabel: state.view!.statusLabels["skipped"] ?? row.statusLabel,
+                    // each language labels it in its own words
+                    statusLabel: v.statusLabels["skipped"] ?? row.statusLabel,
                   }
                 : row
             ),
-          }
+          }))
         : null;
       // Move the spotlight off the skipped point: highest-weight open row
       // (weightOrder ships in the VM; the server recomputes authoritatively
       // on the next round-trip).
-      const order = view?.weightOrder ?? [];
-      const openRows = view?.rows.filter(
+      const currentView = views?.[state.lang];
+      const order = currentView?.weightOrder ?? [];
+      const openRows = currentView?.rows.filter(
         (r) => r.status !== "satisfied" && r.status !== "skipped"
       );
       const nextRow =
@@ -411,10 +442,8 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       return {
         ...state,
         statuses,
-        view,
-        active: nextRow
-          ? activeFromRow(view, nextRow.pointId)
-          : { priority: null, question: null },
+        views,
+        activePointId: nextRow?.pointId ?? null,
       };
     }
 
@@ -447,9 +476,9 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
 // sessionStorage persistence (versioned; mismatch = start fresh)
 // ---------------------------------------------------------------------------
 
-// v3: J3② added carryAnchors + server-authoritative scan merge — older
-// snapshots would restore into a shape whose carry semantics no longer exist.
-const STORAGE_KEY = "edubridge.quickcheck.v3";
+// v4: W1 made the view bilingual and the active checkpoint an id — a v3
+// snapshot restores into a shape this code no longer speaks, so it is dropped.
+const STORAGE_KEY = "edubridge.quickcheck.v4";
 
 // J3① client layer: same full request state → replay the same response
 // without a network round-trip. This is the durable half of the same-text
@@ -502,7 +531,7 @@ function loadSession(): QuickCheckState | null {
     // Never restore into a transient phase.
     const phase: Phase =
       parsed.phase === "scanning" || parsed.phase === "verifying"
-        ? parsed.view
+        ? parsed.views
           ? "reviewing"
           : "input"
         : parsed.phase;
@@ -528,11 +557,14 @@ export function clearSession() {
 export function useQuickCheck(
   criterionId: string,
   // Error copy comes from content/ui.json via the component — user-facing
-  // strings never live in this file (CLAUDE.md code style). lang rides every
-  // request so the server assembles the view model in the page's language.
-  errorCopy: { scanFailed: string; answerFailed: string; lang?: "en" | "zh" }
+  // strings never live in this file (CLAUDE.md code style). `lang` is the
+  // page's initial language; after mount the reducer owns it (W1).
+  errorCopy: { scanFailed: string; answerFailed: string; lang?: Lang }
 ) {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useReducer(reducer, {
+    ...initialState,
+    lang: errorCopy.lang ?? "en",
+  });
   const seqRef = useRef(0);
   const restored = useRef(false);
 
@@ -600,10 +632,11 @@ export function useQuickCheck(
     } catch {
       dispatch({ type: "SCAN_FAIL", seq, error: errorCopy.scanFailed });
     }
-  }, [criterionId, state.draft, state.statuses, state.carryAnchors, state.skipped, state.questionHistory, errorCopy.scanFailed, errorCopy.lang]);
+  }, [criterionId, state.draft, state.statuses, state.carryAnchors, state.skipped, state.questionHistory, state.lang, errorCopy.scanFailed]);
 
   const submitAnswer = useCallback(async () => {
-    if (!state.active.question || !state.active.priority) return;
+    const active = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);
+    if (!active.question || !active.priority) return;
     const seq = ++seqRef.current;
     dispatch({ type: "ANSWER_START", seq });
     try {
@@ -614,15 +647,15 @@ export function useQuickCheck(
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           criterionId,
-          pointId: state.active.priority.pointId,
-          questionId: state.active.question.id,
+          pointId: active.priority.pointId,
+          questionId: active.question.id,
           answer: state.answerDraft,
           draftText: state.draft,
           knownStatuses: state.statuses,
           targetLabels: state.targetLabels,
           attemptsThisGen: state.attemptsThisGen,
           questionHistory: state.questionHistory,
-          lang: errorCopy.lang ?? "en",
+          lang: state.lang,
           mock: new URLSearchParams(window.location.search).has("mock"),
         }),
         signal: controller.signal,
@@ -639,12 +672,19 @@ export function useQuickCheck(
     } catch {
       dispatch({ type: "ANSWER_FAIL", seq, error: errorCopy.answerFailed });
     }
-  }, [criterionId, state.active, state.answerDraft, state.draft, state.statuses, state.targetLabels, state.attemptsThisGen, state.questionHistory, errorCopy.answerFailed, errorCopy.lang]);
+  }, [criterionId, state.views, state.lang, state.activePointId, state.answerDraft, state.draft, state.statuses, state.targetLabels, state.attemptsThisGen, state.questionHistory, errorCopy.answerFailed]);
 
   const reset = useCallback(() => {
     clearSession();
     dispatch({ type: "RESET" });
   }, []);
 
-  return { state, dispatch, scan, submitAnswer, reset };
+  // W1: the rendered slice is DERIVED from (views, lang) — switching the
+  // toggle re-renders from state that is already in the browser.
+  const view = state.views?.[state.lang] ?? null;
+  const active = activeFrom(view, state.activePointId);
+  const confirmation = state.confirmation?.[state.lang] ?? null;
+  const revisePrompt = state.revisePrompt?.[state.lang] ?? null;
+
+  return { state, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, reset };
 }

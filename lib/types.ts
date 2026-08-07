@@ -569,9 +569,21 @@ export const AnalyzeRequestSchema = z.object({
 });
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
 
+/**
+ * W1 (architect ruling, 2026-08-07): every server-produced user-facing payload
+ * ships in BOTH languages, so switching language is a pure client re-render —
+ * zero requests, zero cache dependency, and therefore zero chance that a
+ * language toggle changes a verdict. Re-scanning on switch was rejected for
+ * exactly that reason: the client cache keys on lang (always a miss), and the
+ * server LRU is per-instance and short-lived, so a switch could reach L2 again
+ * and resample. A language toggle must be incapable of moving a judgment.
+ *
+ * Cost is a few KB of duplicated strings per response. Judgment data
+ * (`result`) is language-blind and is never duplicated.
+ */
 export const AnalyzeResponseSchema = z.object({
   result: AnalysisResultSchema,
-  view: ScanViewModelSchema,
+  views: z.object({ en: ScanViewModelSchema, zh: ScanViewModelSchema }),
 });
 export type AnalyzeResponse = z.infer<typeof AnalyzeResponseSchema>;
 
@@ -597,16 +609,34 @@ export const AnswerRequestSchema = z.object({
 });
 export type AnswerRequest = z.infer<typeof AnswerRequestSchema>;
 
+const NextStepSchema = z.object({
+  priority: z
+    .object({
+      pointId: z.string(),
+      name: z.string(),
+      why: z.string(),
+      estimatedMinutes: z.number(),
+    })
+    .nullable(),
+  question: z
+    .object({ id: z.string(), pointId: z.string(), text: z.string() })
+    .nullable(),
+});
+
 export const AnswerResponseSchema = z.object({
   pointId: z.string(),
   // Binary by design: the answer path never returns "uncertain" (Quick Check
   // semantics — one question, one call, no second-round probing).
   status: z.enum(["satisfied", "missing"]),
-  confirmation: z.string().nullable(),
-  revisePrompt: z.string().nullable(),
+  // Bilingual for the same reason as the scan views (W1): the panel a student
+  // is looking at must survive a language toggle without a round-trip.
+  confirmation: z.object({ en: z.string(), zh: z.string() }).nullable(),
+  revisePrompt: z.object({ en: z.string(), zh: z.string() }).nullable(),
   degraded: z.boolean(),
   // Rendering-ready replacement row when the verdict changed the checklist.
-  updatedRow: ChecklistRowVMSchema.nullable(),
+  updatedRow: z
+    .object({ en: ChecklistRowVMSchema, zh: ChecklistRowVMSchema })
+    .nullable(),
   // J3②: carry anchor for an answer-earned satisfied — quote + its containing
   // sentence IN THE ANSWER + content version. The client echoes this in
   // previousAssessments; it survives a re-scan only once the student has
@@ -619,18 +649,6 @@ export const AnswerResponseSchema = z.object({
     })
     .nullable(),
   // Server-computed continuation for the reviewing state after ACK.
-  next: z.object({
-    priority: z
-      .object({
-        pointId: z.string(),
-        name: z.string(),
-        why: z.string(),
-        estimatedMinutes: z.number(),
-      })
-      .nullable(),
-    question: z
-      .object({ id: z.string(), pointId: z.string(), text: z.string() })
-      .nullable(),
-  }),
+  next: z.object({ en: NextStepSchema, zh: NextStepSchema }),
 });
 export type AnswerResponse = z.infer<typeof AnswerResponseSchema>;

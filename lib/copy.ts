@@ -124,6 +124,39 @@ export function selectRationale(
   return resolveRationale(feedback, lang, ctx).text;
 }
 
+/**
+ * W1: re-resolve a rationale in another language from its canonical key.
+ *
+ * The pipeline bakes ONE language into `PointAssessment.rationale`, but the key
+ * beside it is language-independent — so both view models can render the same
+ * chosen sentence without re-running any judgment. Returns null when the key
+ * does not resolve; callers fall back to the baked string rather than blanking
+ * a row (a missing explanation reads as a bug; a wrong-language one is only a
+ * cosmetic miss).
+ */
+export function rationaleTextForKey(
+  feedback: FeedbackPack,
+  lang: Lang,
+  key: string
+): string | null {
+  const pack = feedback.rationale[lang] as unknown as Record<string, unknown>;
+
+  // by_cause is a FLAT map whose own keys contain dots ("persona.model_uncertain"),
+  // so it cannot be walked segment by segment.
+  if (key.startsWith("by_cause.")) {
+    const byCause = pack.by_cause as Record<string, string> | undefined;
+    const hit = byCause?.[key.slice("by_cause.".length)];
+    return typeof hit === "string" ? hit : null;
+  }
+
+  let node: unknown = pack;
+  for (const seg of key.split(".")) {
+    if (typeof node !== "object" || node === null) return null;
+    node = (node as Record<string, unknown>)[seg];
+  }
+  return typeof node === "string" ? node : null;
+}
+
 export function selectConfirmation(
   feedback: FeedbackPack,
   lang: Lang,
