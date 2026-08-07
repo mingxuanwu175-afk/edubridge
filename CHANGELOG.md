@@ -4,6 +4,263 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### J7 BATTLE — accepted at round 14 (2026-08-07)
+
+Fourteen full-battle attempts, twelve of them completing all three runs. Final gate snapshot,
+every gate independently green in every run:
+
+| gate | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| verdict points (line ≥77/85) | 78 | 83 | 82 |
+| hard-gate failures | none | none | none |
+| false-positive `satisfied` | 0 | 0 | 0 |
+| F2 exact / F8 exact | 5/5 · 5/5 | 5/5 · 5/5 | 5/5 · 5/5 |
+| priority (F1-F10 scope) | 10/10 | 10/10 | 10/10 |
+| gate-crossing flips (★2 protocol) | 0 across the three runs |
+
+Also green: F15 identical ×3, F14/F15 zero coherence downgrades, FE-R1/FE-R2/F13/F11 fixture
+gates, and the global copy-key gate across 255 verdict points. Report with all six mandated
+attachments: `docs/sprint1_pause1_regression_report.md`. The three self-retracted experiments
+are kept verbatim in §4.0.1 and the lesson is now in CLAUDE.md: a general rule written to fix
+one fixture fires somewhere else.
+
+### FINDING — `z.enum` never reaches the model (2026-08-07, SDK 0.115.0)
+
+Recorded on its own because it retroactively explains every "enum out-of-range → degraded scan"
+mystery we have seen, and because any future schema work must assume it.
+
+`zodOutputFormat` → `transformJSONSchema` rebuilds the schema from a keyword allowlist that does
+**not** include `enum`. Every `z.enum` is demoted into a `description` string; the literal key
+`enum` appears nowhere in the payload that goes on the wire. Decoding is constrained to
+`type: "string"` and `required` only — the enum is enforced client-side, after the fact, by
+`safeParse`. `const`, `default`, `minimum`/`maximum` share the same fate; `required` alone is
+preserved faithfully.
+
+Consequence measured on fixture F8 (repetitive, second-language prose), 20 identical calls:
+**10 returned well-formed JSON whose trailing enum field read**
+`"confidence":"medium old old peoples in my grandmother building"` — the model degenerating at
+end-of-generation and spilling echoed student text into the last field. Raising max_tokens
+3000 → 8000 only moved the failure later (successful calls used 560–770 of 8,000 tokens). Not
+truncation, not budget: the two error classes are distinguishable, and a zod issue list proves
+the JSON parsed cleanly.
+
+Standing rule: assume ANY enum can come back corrupt, and choose tolerance by the field's role
+(see the SDK-traps section of CLAUDE.md).
+
+### Sprint 1 · J7 battle findings — structured-output hardening (2026-08-07)
+
+Forced by the battle, which aborted twice on a degraded scan. Root cause is an SDK/decoding
+fact we did not have before, established by 40 instrumented live calls plus a read of the SDK
+source:
+
+- **`z.enum` is not enforced on the wire.** `zodOutputFormat` → `transformJSONSchema` has a
+  keyword allowlist that omits `enum`, so every enum is demoted into a `description` string;
+  the literal key `enum` never reaches the model. Decoding is constrained to `type: "string"`
+  and `required` only, and the enum is checked client-side after the fact. Observed failure:
+  on the second-language fixture F8, 10 of 20 identical calls returned well-formed JSON whose
+  last field read `"confidence":"medium old old peoples in my grandmother building"` — the
+  model degenerating at end-of-generation and spilling echoed student text into the trailing
+  field. Raising max_tokens 3000→8000 moved the failure later but never removed it; the
+  successes used ~560–770 tokens of the 8,000.
+- **`confidence` removed from the L2 schema.** It is internal (invariant 6), never rendered,
+  and never affected a verdict — an unrendered field must not be able to degrade a student's
+  scan. `PointAssessment.confidence` stays in the result shape, always null.
+- **Field order is now load-bearing**: the last schema field must be a discardable nullable
+  string (currently `next_question_id`, which invariant 7 already throws away), so
+  end-of-generation garbage lands somewhere harmless and the JSON stays valid.
+- **Enum tolerance policy** (SCHEMA_VERSION → 5): strict where the value IS the judgment
+  (`verdict`, `checkpoint_id` — corruption triggers the retry, then honest degradation, because
+  a defaulted verdict would be an invented one); neutral fallback where it merely steers
+  (`frame_link`, `evidence_role` → "unclear", which caps nothing); permissive where the host
+  discards it anyway (advisory ids, roll-up arrays, `layer1_agreement`).
+- **`messages.parse()` dropped for `messages.create()` + our own per-block parsing.** parse()
+  is create() + parseMessage, and parseMessage maps over EVERY text block, throwing if any one
+  fails — responses sometimes carry a trailing EMPTY text block, which killed otherwise perfect
+  scans. We now take the first block that validates. The same throw also made the documented
+  repair retry dead code (`if (!response.parsed_output)` could never fire); the retry is real
+  now, on both the scan and answer paths.
+- Answer path gets the same treatment (max_tokens 1500→4000, per-block parsing, live retry).
+  Verification: 12/12 consecutive `callAnalysis` calls on F8, verdict shape identical every
+  time, zero degradations.
+- CLAUDE.md SDK-traps section updated with the enum finding — it is the kind of thing that
+  costs a day to rediscover.
+
+### Sprint 1 · mid-battle rulings (2026-08-07)
+
+- **F13 context gate → verdict + cause-set** (architect ruling A). The fixture's opening sentence
+  is itself on-frame situational material, so it carries a double identity: quote it for context
+  and the distinct-span gate fires (`duplicate_span`, factual, true); quote the library sentence
+  and the coherence axis fires (`coherence_mismatch`, semantic, also true). J1's cause priority
+  (factual > semantic) decides which. The gate now binds what the fixture actually tests —
+  context must not be satisfied, and the stated reason must be true — so the verdict is gated and
+  the cause is a set. Determinism: cause flips inside the set are legal at equal verdict; a
+  verdict rising to satisfied is fatal. Runner gained a `causeIn` gate kind; ruling B
+  (per-checkpoint priority exceptions) was rejected as breaking the factual > semantic principle.
+- **L1 veto ratified as pre-approved** and recorded in the spec as amendment **J1.8**, with the
+  two pinning test names. Rationale on the record: whether copy lies must be a deterministic
+  guarantee, never left to the model's own discipline.
+- **SDK-layer changes ratified**, including the CLAUDE.md constitutional edit ("a defaulted
+  verdict would be an invented verdict").
+
+### Sprint 1 · pause-point rulings applied (2026-08-07)
+
+- **F15 architect-signed** and moved into the fixture bank verbatim (3,568 chars; construction
+  rules verified item by item). The roster is now the 17 fixtures / 85 verdict points the
+  battle runner requires — `FIXTURES = [...CORE_FIXTURES, F15_LONG_TEXT]`, text byte-identical
+  to the signed version.
+- **Five protected prompt sentences registered** as regression assets (editing any = full
+  rerun): J2 role rule, role-① measurement boundary, J4 different-example, the frame-anchor
+  rule, and — added by architect ruling — "Text DESCRIBING a photographed fact is judged as
+  text, normally."
+- **Pause ③ approved with four revisions, all landed**: ① `justification.q01` de-colloquialised
+  EN+ZH (question bank → 1.2.0; closes the deferred E3 micro-decision) ② `justification.duplicate_span`
+  by_cause row added EN+ZH (the second half of ruling D) ③ ZH `final_scan_hint` 誊进→抄进
+  ④ `coherence_mismatch` moved from context.q08 to context.q02, q08 cleared. The approved
+  40-question `targets` mapping is now IN the question bank (was withheld pending approval).
+  **Behaviour consequence, disclosed**: with a by_cause row now present, a justification
+  duplicate-span downgrade resolves to `by_cause.justification.duplicate_span` instead of
+  `justification.reason_codes.restates_problem` — cause outranks reason code, and the gate
+  detected identical spans rather than a semantic restatement, so the new row is the honest
+  one. Test assertion updated; a new test pins that the restates_problem copy stays reachable
+  when the model flags it without span duplication.
+- **CI diagnosis corrected**: the PR #1 red was `The job was not acquired by Runner of type
+  hosted` — a runner-acquisition timeout in which no step ever executed (hence empty
+  `--log-failed`). Re-running the identical commit passed. Not an environment gap, not a code
+  fault, not billing; my earlier "CI stopped / webhook problem" reading was wrong — I had only
+  listed main-branch runs and never queried the PR branch.
+
+### Sprint 1 · J-track (branch `sprint-1`, delivered as one battle at pause ①)
+
+- **J0 — CONSEQUENCE lexicon fix (pre-approved)**: bodily-consequence words added
+  (strain/sprain/pain/ache/hurt/hurts/hurting/injury/injured + 拉伤/疼/疼痛/受伤). F11-class
+  narrative texts stop being L1-locked to justification=missing before L2 runs; premise pinned
+  in rules tests (F11 unlocks, F13 still locks, constraint/painting word-boundary safety).
+  Side effect: the restates_cause anti-signal (decoys AND NOT CONSEQUENCE) no longer misfires
+  on F11's "because" — the doctor sentence now blocks it. content_version → 2026-08-07.
+- **J1 — honest explanation pipeline**: `downgrade_cause` enum + priority order per spec, with
+  one disclosed addition — `duplicate_span` for the pre-existing distinct-span gates (ruling D:
+  the context/persona duplicate downgrade previously had NO explanation path and routed to
+  anchor-keyed copy asserting undetected specifics). Every merge gate now records its true
+  cause (span fail / label_domain / anchor_missing vs anchor_unconfirmed by the anchor's real
+  status / duplicate_span / model_uncertain when natively uncertain with no sharper code).
+  Copy resolution is cause-first (`by_cause` table, spec-final EN+ZH, + builder-drafted
+  context.duplicate_span row for pause-③); every resolution returns a canonical
+  language-independent `rationaleKey` on the assessment (internal, never rendered) — the
+  observable behind the F11 forbidden-copy-key gate (`test/forbidden_copy_keys.json`).
+  `relations` logic graph added to the criterion pack and to the red-line scan perimeter.
+  feedback pack → 1.3.0; 9 new merge/copy unit tests.
+
+- **J2 — evidence dual-role (`role2-credits-justification`)**: L2 output gains a typed
+  `evidence_role` (problem_exists | supports_justification | unclear; SCHEMA_VERSION → 2).
+  Merge enforces `role1_required` deterministically: a supports-justification source can never
+  hold evidence satisfied (→ uncertain + benefit_source_only); on non-satisfied evidence the
+  role sets the honest cause without overriding factual causes (span failure) and never touches
+  an L1-locked missing (the lock proved no source markers exist — a "source detected" claim
+  would contradict it). Prompt: evidence definition scoped to role ① with the first-person
+  measurement boundary sentence; justification definition credits named quotes/articles on why
+  solving matters (all three = protected prompt sentences, regression assets).
+  `task_layer.evidence_role_policy: "role1_required"`. 5 new unit tests.
+
+- **J3 — judgment stability three pins**:
+  ① *Same-text short-circuit*: raw AiVerdict cached (never the merged result) under
+  hash(normalizedText, criterionId, contentVersion, SCHEMA_VERSION, promptRev, model,
+  evidence_strictness, evidence_role_policy); promptRev = hash of the built system prompt
+  (self-maintaining). Merge recomputes per request against current session state. To make L2 a
+  pure function of the key, `turn_history` was REMOVED from the L2 prompt (ruling B — session
+  state is applied after the model, never fed into it). Server layer = per-instance LRU
+  (honest best-effort under serverless); client layer caches the full response per identical
+  request state in sessionStorage — the durable half of the guarantee.
+  ② *Sentence-anchored carry*: scans' satisfied-carry moved from unconditional knownStatuses
+  to `previousAssessments` sentence anchors (ruling E): carry requires the COMPLETE containing
+  sentence (not the bare quote — forgeable by context) to survive verbatim AND unique in the
+  new text, same content version; assessments now transport `evidenceSentence`, results carry
+  `contentVersion`, answer responses carry `carryAnchor` (the sentence lives in the ANSWER —
+  an answer-earned ✅ survives a re-scan only once its sentence is woven into the draft, and
+  drops VISIBLY otherwise; this is the honest Final-scan contract, works rules-only/degraded
+  too since carry is pure code). knownStatuses now transports skipped only. Client reducer
+  trusts server statuses; storage schema → v3.
+  ③ *Artifact policy*: text-only-scan rule in the prompt (photo/attachment mentions are
+  unverifiable → never satisfied on the mention alone, at most uncertain + artifact_reference
+  on context/evidence; text describing a photographed fact judged normally); merge converts
+  the model's artifact_reference reason into the honest cause.
+  16 new unit tests (carry mechanics, cache identity, merge integration, reducer contract —
+  the old unconditional "iron law 2" test rewritten to the new sentence-anchor contract).
+
+- **J4 — coherence axis (project_frame)**: L2 outputs `project_frame{user_span, problem_span}`
+  (verbatim, server-verified substrings; frame anchors on the FIRST problem statement attached
+  to the user per ruling F) + per-checkpoint `frame_link` (same|different|unclear).
+  Merge caps only context/evidence/justification, only on "different", only when the frame's
+  problem_span verified — an unverifiable frame disables all coherence caps rather than punish
+  on hearsay. Runs after the factual and anchor gates (spec cause priority); persona/problem
+  are never capped (circularity). Carried points are structurally locked against coherence
+  (J3② exemption, spec-required unit test). Protected prompt sentences: the different-example
+  (desk organisation vs cafeteria queue survey), only-obvious-different strictness, and the
+  frame-anchor rule. SCHEMA_VERSION → 3. 7 new unit tests.
+
+- **J5 — targeted question selection (code + schema; the 40-question mapping table is a
+  pause-③ approval item and lands in content ONLY after sign-off, per the v1.1.0 flow)**:
+  questions gain optional `targets:[labels]`; selection takes the shallowest unasked targeted
+  question at depth ≥ the current rung (broad→narrow escalation survives; depth never
+  descends), else pure ladder. The label channel: scan assessments' reasonCode ?? cause,
+  kept client-side per open point and relayed to the answer route (`targetLabels`).
+  Priority function untouched — F1-F10 expected_priority 10/10 gate unaffected. 4 unit tests.
+
+- **J7 prep — fixture bank + battle runner**: six spec fixtures added verbatim (F11 narrative
+  consequence, F13 three-topic platter, F14 same-project facets, FE-R1/FE-R2/FE-BOTH dual-role
+  family; F12 reserved-unused). Hard-gate vocabulary extended (neverStatus / mustCause /
+  neverAllSatisfied / zeroCoherence / identicalAcrossRuns / forbiddenKeysFor). F15 (3,568
+  chars, four sections, construction-rule compliant) sits as `F15_PENDING_SIGNOFF` OUTSIDE the
+  bank — the runner refuses to battle at ≠17 fixtures, mechanically enforcing the architect
+  sign-off gate. Runner rebuilt to the J7 yardstick: ≥77/85 per run ×3, per-fixture hard-gate
+  evaluation incl. resolved-rationaleKey checks, priority 10/10 scoped to F1-F10 (offline
+  priority suite equally scoped), cause/rationaleKey capture, verdict cache cleared between
+  runs so determinism is measured on real judgments, report with the five mandated
+  attachments (85×3 detail, hard gates itemised, J0/F7 side-effect, key samples, F15 record).
+
+### Sprint 1 · P-track (branch `sprint-1`; new EN strings drafted, all copy through pause ③)
+
+- **P1 — input ceiling 1500 → 4000** ⚠: limit + copy state the same number (truncation notice
+  per spec); genre-only reassurance line under the box ("Any of these is fine…"). The enlarged
+  judgment domain is insured by F15 in the J7 battle.
+- **P2 — Final scan closed loop**: Summary's closing primary action is now "Final scan" →
+  prefilled input with the weave-your-answers-in guidance banner; the checklist footer's
+  "Re-scan edited draft" is removed (revising via the Fix-Next card remains). The answers
+  panel now keeps confirming answers in FULL with the carrying span highlighted (supersedes
+  the span-only P12 shape); failed attempts still never collected; copy exports full text.
+  Depends on J3② (an answer's ✅ survives the Final scan once its sentence is woven in).
+
+- **P3 — "Summary"**: the submit read is renamed and rebuilt as four zones — ① one-line
+  headline ("…the gap to work on first" / spec-final all-clear) ② structure map ③ the
+  student's answers (full text, highlighted spans, copy button) ④ reader-perception lines on
+  open rows only. The framing paragraph and shown-rows list are gone (the map carries green
+  states); spelled-fraction ban machine-enforced in the red-line linter.
+- **P4 — structure map (zero AI)**: center = persona+problem span keywords verbatim (falls
+  back to checkpoint names — ruling M), five status-coloured branch nodes (green/amber/gray)
+  with ~8-word verbatim snippets; open nodes click back into the loop on that checkpoint;
+  vertical on narrow screens. Computed in `buildSubmitReport` — pure client, zero fetch.
+
+- **P5 — attempt fatigue**: failed answers count per point PER GENERATION (an explicit scan
+  resets the counter; the ladder's global depth counter stays separate — ruling L, so parking
+  never resets question sharpness). Two failures pull the next question to the sharpest rung
+  (targeting still applies); three failures park the point — a DERIVED client state, not a
+  PointStatus — with the spec copy and [Skip for now][Go to Summary]. Five session-wide
+  attempts float the Summary entry to a primary action.
+
+- **P6 — terminology grounding**: "assessor" retired from all user-facing copy (EN+ZH — the
+  copy now speaks as the criterion / this scan); footer leads with the conditional line
+  "Based on the official MYP Design Criterion A, plus your school's project brief where
+  provided." and folds the strand-i detail under "About the standards".
+- **P7 — full ZH + language switch (drafts pending pause ③)**: complete ZH chrome file
+  (`content/ui.zh.json`, same zod schema — a missing key fails the build), URL-driven switch
+  (?lang=zh, EN default, header toggle), lang threaded through both API routes so checklist,
+  questions, confirmations, revise and Summary all render in the page language; the J3①
+  verdict cache is deliberately language-blind (same judgment, re-rendered). Red-line scan
+  covers both languages. The old-EN→new-EN→ZH total comparison table is the pause-③
+  approval artifact; ZH strings ship to prod only after that approval.
+- **P8 — misc**: GapPicker explanation line verified in place; achievement stays lightweight
+  (P3 close + P4 lighting, no badges); CLAUDE.md testing law updated to the J7 battle numbers
+  (pre-approved).
+
 ### Batch 0 — legacy fix queue (V1 Sprint 1 preamble, 2026-08-07)
 
 - **Answer failure is now visible (P0)**: a failed `/api/answer` round-trip previously set an

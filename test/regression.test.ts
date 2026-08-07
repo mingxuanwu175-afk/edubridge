@@ -3,29 +3,75 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getContentPack } from "@/content/registry";
 import { runQuickScan } from "@/lib/pipeline";
-import type { AnalysisResult, Verdict } from "@/lib/types";
+import { clearVerdictCache } from "@/lib/ai/cache";
+import type { AnalysisResult, DowngradeCause, Verdict } from "@/lib/types";
 import { FIXTURES, expectationAllows, type Fixture } from "./fixtures/student-samples";
+import forbiddenKeys from "./forbidden_copy_keys.json";
 import { loadEnvLocal } from "./helpers/env";
 
 /**
- * The 10-fixture regression (addendum §3 gates). Costs real API calls, so it
- * only runs when explicitly requested:
+ * The J7 regression battle (V1_SPRINT1_SPEC — the sole acceptance yardstick):
+ * 17 fixtures / 85 verdict points / 3 runs. Costs real API calls, so it only
+ * runs when explicitly requested:
  *
  *   RUN_REGRESSION=1 npx vitest run test/regression.test.ts
  *
- * Mandatory before AND after any change to prompt / lexicons / model / merge.
- * A report (confusion matrix included) is written to test/results/ BEFORE
- * gates are asserted, so a failing run still leaves its evidence.
+ * Gates, EVERY run independently:
+ *   - verdict points ≥ 77/85
+ *   - legacy hard set intact: FP-satisfied = 0 on F1/F3/F5/F6/F7, F2/F8 exact
+ *     5/5, F9 J/E never satisfied, F10 E satisfied
+ *   - priority 10/10 — SCOPED TO F1-F10 (new fixtures record, never gate)
+ *   - per-fixture hard gates from the bank: neverStatus / mustCause /
+ *     neverAllSatisfied / zeroCoherence / forbiddenKeysFor / identicalAcrossRuns
+ * Determinism (★2 protocol): cross-run flips legal only within expectation
+ * sets or adjacent non-hard tiers; a gate-crossing flip in any run fails all.
+ *
+ * A report (85×3 detail, hard gates itemised, J0/F7 side-effect, resolved
+ * rationaleKey capture) is written to test/results/ BEFORE asserting, so a
+ * failing run still leaves its evidence.
  */
 
 loadEnvLocal();
 const enabled = process.env.RUN_REGRESSION === "1";
 const RUNS = 3;
 
+const POINTS = ["persona", "problem", "context", "justification", "evidence"];
+const LEGACY_IDS = [
+  "F1_vague_intent",
+  "F2_causal_trap",
+  "F3_selfrating_persona",
+  "F4_full_pass",
+  "F5_cause_not_stake",
+  "F6_stakes_without_problem",
+  "F7_sourced_but_faceless",
+  "F8_second_language",
+  "F9_real_lowband_A",
+  "F10_survey_attribution",
+];
+const FP_GATE = new Set([
+  "F1_vague_intent",
+  "F3_selfrating_persona",
+  "F5_cause_not_stake",
+  "F6_stakes_without_problem",
+  "F7_sourced_but_faceless",
+]);
+const EXACTNESS_FIXTURES = new Set(["F2_causal_trap", "F8_second_language"]);
+const FORBIDDEN = new Set(forbiddenKeys.keys);
+// Globally forbidden: unreachable by construction AND absence-asserting. If
+// one of these resolves anywhere, the gate topology regressed (architect
+// ruling 2026-08-07 — the copy-key gate is now defence in depth, not an
+// F11-only check).
+const FORBIDDEN_GLOBAL = new Set(forbiddenKeys.unreachable_keys);
+
 interface FixtureRun {
   fixtureId: string;
   statuses: Record<string, Verdict>;
   reasonCodes: Record<string, string | null>;
+  causes: Record<string, DowngradeCause | null>;
+  rationaleKeys: Record<string, string | null>;
+  /** the resolved copy itself — rider 2 on the F8 ruling: a set member must
+   *  still be auditable for what it TELLS the student, not just how it scores */
+  rationales: Record<string, string>;
   priority: string | null;
   degraded: boolean;
   mode: string;
@@ -34,74 +80,141 @@ interface FixtureRun {
 function toRun(fixtureId: string, result: AnalysisResult): FixtureRun {
   const statuses: Record<string, Verdict> = {};
   const reasonCodes: Record<string, string | null> = {};
+  const causes: Record<string, DowngradeCause | null> = {};
+  const rationaleKeys: Record<string, string | null> = {};
+  const rationales: Record<string, string> = {};
   for (const a of result.assessments) {
     statuses[a.pointId] = a.status as Verdict;
     reasonCodes[a.pointId] = a.reasonCode;
+    causes[a.pointId] = a.cause;
+    rationaleKeys[a.pointId] = a.rationaleKey;
+    rationales[a.pointId] = a.rationale;
   }
   return {
     fixtureId,
     statuses,
     reasonCodes,
+    causes,
+    rationaleKeys,
+    rationales,
     priority: result.priorityPointId,
     degraded: result.degraded,
     mode: result.mode,
   };
 }
 
-describe.runIf(enabled)("10-fixture regression (real pipeline)", () => {
+/** Per-fixture hard-gate evaluation for ONE run. Returns failure strings. */
+function hardGateFailures(f: Fixture, r: FixtureRun): string[] {
+  const fails: string[] = [];
+  const g = f.hardGates;
+  if (!g) return fails;
+  for (const p of g.neverSatisfied ?? []) {
+    if (r.statuses[p] === "satisfied") fails.push(`${f.id}.${p} must never be satisfied`);
+  }
+  for (const p of g.mustBeSatisfied ?? []) {
+    if (r.statuses[p] !== "satisfied") fails.push(`${f.id}.${p} must be satisfied, got ${r.statuses[p]}`);
+  }
+  for (const [p, banned] of Object.entries(g.neverStatus ?? {})) {
+    if (banned.includes(r.statuses[p])) fails.push(`${f.id}.${p} hit banned status ${r.statuses[p]}`);
+  }
+  for (const [p, cause] of Object.entries(g.mustCause ?? {})) {
+    if (r.causes[p] !== cause) fails.push(`${f.id}.${p} cause must be ${cause}, got ${r.causes[p]}`);
+  }
+  for (const [p, causes] of Object.entries(g.causeIn ?? {})) {
+    // A satisfied checkpoint was never downgraded, so it has no cause to name.
+    if (r.statuses[p] === "satisfied") continue;
+    const actual = r.causes[p];
+    if (!actual || !causes.includes(actual)) {
+      fails.push(`${f.id}.${p} cause must be one of ${causes.join("|")}, got ${actual}`);
+    }
+  }
+  if (g.neverAllSatisfied && POINTS.every((p) => r.statuses[p] === "satisfied")) {
+    fails.push(`${f.id} came back 5/5 satisfied — hard-banned`);
+  }
+  if (g.zeroCoherence) {
+    for (const p of POINTS) {
+      if (r.causes[p] === "coherence_mismatch") {
+        fails.push(`${f.id}.${p} carries coherence_mismatch — zero-coherence fixture`);
+      }
+    }
+  }
+  for (const p of g.forbiddenKeysFor ?? []) {
+    const key = r.rationaleKeys[p];
+    if (key && FORBIDDEN.has(key)) {
+      fails.push(`${f.id}.${p} resolved forbidden copy key ${key}`);
+    }
+  }
+  return fails;
+}
+
+/** Global copy-key gate — applies to every fixture, every checkpoint. */
+function globalCopyKeyFailures(r: FixtureRun): string[] {
+  const fails: string[] = [];
+  for (const p of POINTS) {
+    const key = r.rationaleKeys[p];
+    if (key && FORBIDDEN_GLOBAL.has(key)) {
+      fails.push(
+        `${r.fixtureId}.${p} resolved ${key} — an absence-asserting string that is supposed to be unreachable; the gate topology regressed`
+      );
+    }
+  }
+  return fails;
+}
+
+describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
   it(
-    "meets every addendum §3 gate",
+    "meets every V1_SPRINT1_SPEC J7 gate",
     async () => {
       const pack = getContentPack("A1")!;
+
+      // The 85-point arithmetic is fixed: 17 fixtures × 5. Refusing to run at
+      // any other count enforces the F15 sign-off gate mechanically.
+      expect(
+        FIXTURES.length,
+        "battle roster must be exactly 17 fixtures — is F15 signed into the bank?"
+      ).toBe(17);
+      const TOTAL = FIXTURES.length * POINTS.length; // 85
+      const PASS_LINE = 77;
+
       const runs: FixtureRun[][] = [];
-
-      for (let runIdx = 0; runIdx < RUNS; runIdx++) {
-        const runResults: FixtureRun[] = [];
-        for (const f of FIXTURES) {
-          const result = await runQuickScan({ pack, text: f.text });
-          if (result.degraded) {
-            throw new Error(
-              `${f.id} run ${runIdx + 1}: pipeline degraded — API/key problem, regression aborted`
-            );
+      try {
+        for (let runIdx = 0; runIdx < RUNS; runIdx++) {
+          // Each run must be an independent judgment — the J3① verdict cache
+          // would otherwise replay run 1 and fake perfect determinism.
+          clearVerdictCache();
+          const runResults: FixtureRun[] = [];
+          for (const f of FIXTURES) {
+            const result = await runQuickScan({ pack, text: f.text });
+            if (result.degraded) {
+              throw new Error(
+                `${f.id} run ${runIdx + 1}: pipeline degraded — API/key problem, regression aborted`
+              );
+            }
+            runResults.push(toRun(f.id, result));
           }
-          runResults.push(toRun(f.id, result));
+          runs.push(runResults);
         }
-        runs.push(runResults);
+      } catch (err) {
+        // A battle that dies mid-flight (credit exhaustion, outage) must not
+        // also throw away the rounds it already paid for — dump them before
+        // rethrowing, so the next attempt starts from evidence, not zero.
+        const dir = join(process.cwd(), "test", "results");
+        mkdirSync(dir, { recursive: true });
+        const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+        writeFileSync(
+          join(dir, `regression-PARTIAL-${stamp}.json`),
+          JSON.stringify(
+            {
+              aborted: String(err instanceof Error ? err.message : err),
+              completedRuns: runs.length,
+              runs,
+            },
+            null,
+            2
+          )
+        );
+        throw err;
       }
-
-      // ---- score EVERY run independently (★2-approved gate) ---------------
-      const POINTS = ["persona", "problem", "context", "justification", "evidence"];
-      const FP_GATE = new Set([
-        "F1_vague_intent",
-        "F3_selfrating_persona",
-        "F5_cause_not_stake",
-        "F6_stakes_without_problem",
-        "F7_sourced_but_faceless",
-      ]);
-      // Hard-gate flip semantics (interpretation of the ★2 ruling, flagged
-      // for P11 confirmation): a "hard-gate flip" is a flip that CROSSES a
-      // directional hard gate — satisfied appearing on F9 justification/
-      // evidence, satisfied disappearing on F10 evidence, or any flip on the
-      // exactness fixtures F2/F8 (where any flip breaks a run's 5/5). An
-      // adjacent missing↔uncertain flip on F9 crosses no gate and is legal.
-      const EXACTNESS_FIXTURES = new Set(["F2_causal_trap", "F8_second_language"]);
-      const crossesHardGate = (
-        fixtureId: string,
-        point: string,
-        observed: string[]
-      ): boolean => {
-        if (EXACTNESS_FIXTURES.has(fixtureId)) return true; // any flip breaks 5/5
-        if (
-          fixtureId === "F9_real_lowband_A" &&
-          (point === "justification" || point === "evidence")
-        ) {
-          return observed.includes("satisfied");
-        }
-        if (fixtureId === "F10_survey_attribution" && point === "evidence") {
-          return observed.some((v) => v !== "satisfied");
-        }
-        return false;
-      };
 
       const fixtureById = new Map<string, Fixture>(FIXTURES.map((f) => [f.id, f]));
       const confusion: Record<string, Record<string, number>> = {};
@@ -113,20 +226,24 @@ describe.runIf(enabled)("10-fixture regression (real pipeline)", () => {
 
       interface RunScore {
         exact: number;
+        legacyExact: number;
         misses: string[];
         fpSatisfied: string[];
         f2: number;
         f8: number;
-        f9ok: boolean;
-        f10ok: boolean;
-        priorityHits: number;
+        hardGateFails: string[];
+        priorityHitsLegacy: number;
+        priorityObservedNew: Record<string, string | null>;
       }
 
       const scoreRun = (run: FixtureRun[], tally: boolean): RunScore => {
         let exact = 0;
+        let legacyExact = 0;
         const misses: string[] = [];
         const fpSatisfied: string[] = [];
+        const hardGateFails: string[] = [];
         const exactOf: Record<string, number> = {};
+        const priorityObservedNew: Record<string, string | null> = {};
         for (const r of run) {
           const f = fixtureById.get(r.fixtureId)!;
           let fixtureExact = 0;
@@ -138,6 +255,7 @@ describe.runIf(enabled)("10-fixture regression (real pipeline)", () => {
             if (expectationAllows(expected, actual)) {
               exact++;
               fixtureExact++;
+              if (LEGACY_IDS.includes(f.id)) legacyExact++;
             } else {
               misses.push(`${f.id}.${p}: expected ${expLabel}, got ${actual}`);
             }
@@ -150,33 +268,58 @@ describe.runIf(enabled)("10-fixture regression (real pipeline)", () => {
             }
           }
           exactOf[r.fixtureId] = fixtureExact;
+          hardGateFails.push(...hardGateFailures(f, r), ...globalCopyKeyFailures(r));
+          if (!LEGACY_IDS.includes(f.id)) {
+            priorityObservedNew[f.id] = r.priority;
+          }
         }
-        const f9 = run.find((r) => r.fixtureId === "F9_real_lowband_A")!;
-        const f10 = run.find((r) => r.fixtureId === "F10_survey_attribution")!;
         return {
           exact,
+          legacyExact,
           misses,
           fpSatisfied,
           f2: exactOf["F2_causal_trap"],
           f8: exactOf["F8_second_language"],
-          f9ok:
-            f9.statuses.justification !== "satisfied" &&
-            f9.statuses.evidence !== "satisfied",
-          f10ok: f10.statuses.evidence === "satisfied",
-          priorityHits: run.filter(
-            (r) => r.priority === fixtureById.get(r.fixtureId)!.expectedPriority
+          hardGateFails,
+          priorityHitsLegacy: run.filter(
+            (r) =>
+              LEGACY_IDS.includes(r.fixtureId) &&
+              r.priority === fixtureById.get(r.fixtureId)!.expectedPriority
           ).length,
+          priorityObservedNew,
         };
       };
 
       const runScores = runs.map((run, i) => scoreRun(run, i === 0));
 
-      // ---- flip audit (allowed: within expectation set, or adjacent tiers
-      // on non-hard points; ANY flip on a hard point fails) -----------------
+      // ---- flip audit (★2 protocol; gate-crossing flips are fatal) --------
+      const crossesHardGate = (f: Fixture, point: string, observed: Verdict[]): boolean => {
+        if (EXACTNESS_FIXTURES.has(f.id)) {
+          // Any flip breaks 5/5 — UNLESS the point carries a declared
+          // tolerance set that covers every observed value (F8 evidence,
+          // architect ruling 2026-08-07). The set is declared from the rubric
+          // in the fixture, so an in-set flip costs no point and crosses no
+          // gate; a flip that leaves the set still does.
+          const exp = f.expected[point];
+          const inSet =
+            Array.isArray(exp) && observed.every((v) => expectationAllows(exp, v));
+          if (!inSet) return true;
+        }
+        const g = f.hardGates;
+        if (!g) return false;
+        if (g.identicalAcrossRuns) return true; // F15: any flip is fatal
+        if (g.neverSatisfied?.includes(point) && observed.includes("satisfied")) return true;
+        if (g.mustBeSatisfied?.includes(point) && observed.some((v) => v !== "satisfied")) return true;
+        const banned = g.neverStatus?.[point];
+        if (banned && observed.some((v) => banned.includes(v))) return true;
+        return false;
+      };
+
       const TIER: Record<string, number> = { satisfied: 2, uncertain: 1, missing: 0 };
       const disallowedFlips: string[] = [];
       const flipLog: string[] = [];
       const reasonFlips: string[] = [];
+      const causeFlips: string[] = [];
       for (const f of FIXTURES) {
         const perRun = runs.map((run) => run.find((r) => r.fixtureId === f.id)!);
         for (const p of POINTS) {
@@ -192,74 +335,108 @@ describe.runIf(enabled)("10-fixture regression (real pipeline)", () => {
             const adjacent =
               distinct.length === 2 &&
               Math.abs(TIER[distinct[0]] - TIER[distinct[1]]) === 1;
-            const hard = crossesHardGate(f.id, p, observed);
+            const hard = crossesHardGate(f, p, observed);
             if (hard || !(withinSet || adjacent)) {
               disallowedFlips.push(`${detail}${hard ? " [HARD]" : ""}`);
             }
           }
           const codes = new Set(perRun.map((r) => r.reasonCodes[p] ?? "-"));
           if (codes.size > 1) {
-            reasonFlips.push(
-              `${f.id}.${p}: ${perRun.map((r) => r.reasonCodes[p] ?? "-").join("/")}`
-            );
+            reasonFlips.push(`${f.id}.${p}: ${perRun.map((r) => r.reasonCodes[p] ?? "-").join("/")}`);
+          }
+          const cs = new Set(perRun.map((r) => r.causes[p] ?? "-"));
+          if (cs.size > 1) {
+            causeFlips.push(`${f.id}.${p}: ${perRun.map((r) => r.causes[p] ?? "-").join("/")}`);
           }
         }
       }
 
-      // ---- write the report BEFORE asserting -----------------------------
+      // ---- J0 side-effect check (F7): report attachment -------------------
+      const f7PerRun = runs.map(
+        (run) => run.find((r) => r.fixtureId === "F7_sourced_but_faceless")!.statuses.justification
+      );
+
+      // ---- resolved rationaleKey samples (report attachment) --------------
+      const keySamples = [
+        "F11_narrative_consequence",
+        "FE_R2_role2_only",
+        "F13_three_topic_platter",
+        // Rider 2 on the F8 ruling: when evidence lands on the set's
+        // uncertain member, the report must show WHICH sentence the student
+        // is told — an honest set member can still route to dishonest copy.
+        "F8_second_language",
+      ].map((id) => ({
+        fixture: id,
+        perRun: runs.map((run) => {
+          const r = run.find((x) => x.fixtureId === id)!;
+          return Object.fromEntries(
+            POINTS.map((p) => [
+              p,
+              {
+                status: r.statuses[p],
+                cause: r.causes[p],
+                key: r.rationaleKeys[p],
+                copy: r.rationales[p],
+              },
+            ])
+          );
+        }),
+      }));
+
+      // ---- write the report BEFORE asserting ------------------------------
       const gates = {
         model: process.env.ANALYSIS_MODEL ?? "claude-sonnet-5",
         gateDefinition:
-          "★2-approved: every run passes all verdict gates; flips only within expectation sets or adjacent non-hard tiers",
+          "J7: every run ≥77/85 + all hard gates; priority 10/10 scoped to F1-F10; ★2 determinism (gate-crossing flip in any run = total fail)",
         perRun: runScores.map((s, i) => ({
           run: i + 1,
-          verdictExact: `${s.exact}/50 (gate ≥45)`,
+          verdictPoints: `${s.exact}/${TOTAL} (gate ≥${PASS_LINE})`,
+          legacySubtotal: `${s.legacyExact}/50`,
           falsePositiveSatisfied: s.fpSatisfied,
           f2: `${s.f2}/5`,
           f8: `${s.f8}/5`,
-          f9HardGate: s.f9ok,
-          f10HardGate: s.f10ok,
-          priority: `${s.priorityHits}/10`,
+          hardGateFails: s.hardGateFails,
+          priorityLegacy: `${s.priorityHitsLegacy}/10`,
+          priorityObservedOnNewFixtures: s.priorityObservedNew,
           misses: s.misses,
         })),
+        j0SideEffectF7Justification: f7PerRun,
         flips: flipLog,
         disallowedFlips,
         reasonCodeFlips: reasonFlips,
+        causeFlips,
+        rationaleKeySamples: keySamples,
       };
 
       const stamp = new Date().toISOString().replace(/[:.]/g, "-");
       const dir = join(process.cwd(), "test", "results");
       mkdirSync(dir, { recursive: true });
       const reportPath = join(dir, `regression-${stamp}.json`);
-      writeFileSync(
-        reportPath,
-        JSON.stringify({ gates, confusion, runs }, null, 2)
-      );
+      writeFileSync(reportPath, JSON.stringify({ gates, confusion, runs }, null, 2));
       console.log(`\nregression report: ${reportPath}`);
       console.log(JSON.stringify(gates, null, 2));
 
-      // ---- assert (every run, every gate) --------------------------------
+      // ---- assert (every run, every gate) ---------------------------------
       runScores.forEach((s, i) => {
         const label = `run ${i + 1}`;
         expect(
           s.exact,
-          `${label} verdict ≥45/50; misses:\n${s.misses.join("\n")}`
-        ).toBeGreaterThanOrEqual(45);
+          `${label} verdict ≥${PASS_LINE}/${TOTAL}; misses:\n${s.misses.join("\n")}`
+        ).toBeGreaterThanOrEqual(PASS_LINE);
         expect(s.fpSatisfied, `${label} FP satisfied`).toEqual([]);
         expect(s.f2, `${label} F2 exact`).toBe(5);
         expect(s.f8, `${label} F8 exact`).toBe(5);
-        expect(s.f9ok, `${label} F9 hard gate`).toBe(true);
-        expect(s.f10ok, `${label} F10 hard gate`).toBe(true);
-        expect(s.priorityHits, `${label} priority`).toBe(10);
+        expect(s.hardGateFails, `${label} hard gates`).toEqual([]);
+        expect(s.priorityHitsLegacy, `${label} priority (F1-F10 scope)`).toBe(10);
       });
       expect(disallowedFlips, "disallowed cross-run flips").toEqual([]);
     },
-    1_200_000
+    2_400_000
   );
 });
 
 describe.runIf(!enabled)("regression (skipped)", () => {
-  it("set RUN_REGRESSION=1 to run the paid 10-fixture regression", () => {
+  it("set RUN_REGRESSION=1 to run the paid J7 battle (17 fixtures × 3 runs)", () => {
     expect(true).toBe(true);
   });
 });

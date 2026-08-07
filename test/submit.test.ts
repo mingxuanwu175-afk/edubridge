@@ -63,26 +63,55 @@ describe("buildSubmitReport (pure client, zero AI)", () => {
     expect(report.strongerLine).toBeNull();
   });
 
-  it("answer collection keeps only verified spans — the green part (P12 refinement)", () => {
+  it("map center comes from the persona+problem spans; nodes are status-typed (P4)", () => {
+    const { result, view } = viewFor(partialText);
+    const statuses: Record<string, PointStatus> = {};
+    for (const a of result.assessments) statuses[a.pointId] = a.status;
+    const report = buildSubmitReport(view, ui, statuses, result.priorityPointId);
+    // mock marks persona+problem satisfied with quotes from the text
+    expect(report.map.center).toContain("Many students");
+    expect(report.map.nodes).toHaveLength(5);
+    const persona = report.map.nodes.find((n) => n.pointId === "persona")!;
+    expect(persona.status).toBe("satisfied");
+    expect(persona.quote).toBeTruthy();
+    const evidence = report.map.nodes.find((n) => n.pointId === "evidence")!;
+    expect(evidence.quote).toBeNull();
+  });
+
+  it("map center falls back to checkpoint names when no spans exist (ruling M)", () => {
+    const { view } = viewFor(partialText);
+    const statuses: Record<string, PointStatus> = {
+      persona: "missing",
+      problem: "missing",
+      context: "missing",
+      justification: "missing",
+      evidence: "missing",
+    };
+    const rows = view.rows.map((r) => ({ ...r, evidenceQuote: null }));
+    const report = buildSubmitReport({ ...view, rows }, ui, statuses, "persona");
+    expect(report.map.center).toBe("User Persona · Problem Statement");
+  });
+
+  it("answer collection keeps confirming answers in FULL, span marked (P2 supersedes P12 span-only)", () => {
     const { result, view } = viewFor(partialText);
     const statuses: Record<string, PointStatus> = {};
     for (const a of result.assessments) statuses[a.pointId] = a.status;
 
     const report = buildSubmitReport(view, ui, statuses, result.priorityPointId, {
       justification: [
-        // failed attempt: whole persona paragraph typed under the wrong point
+        // failed attempt: never collected
         { questionId: "q1", text: "My client is my grandmother, long paragraph...", span: null, at: "t1" },
-        // passing attempt: full text long, span is the sentence that carried it
+        // passing attempt: FULL text kept; span records what carried it
         {
           questionId: "q2",
           text: "Persona stuff again plus: her eyes get tired sooner every evening.",
           span: "her eyes get tired sooner every evening",
           at: "t2",
         },
-        // duplicate span from a re-attempt must not repeat
+        // exact duplicate text from a re-attempt must not repeat
         {
           questionId: "q3",
-          text: "same again",
+          text: "Persona stuff again plus: her eyes get tired sooner every evening.",
           span: "her eyes get tired sooner every evening",
           at: "t3",
         },
@@ -95,12 +124,18 @@ describe("buildSubmitReport (pure client, zero AI)", () => {
     expect(report.answers).not.toBeNull();
     expect(report.answers!.groups).toHaveLength(1);
     expect(report.answers!.groups[0].pointId).toBe("justification");
-    expect(report.answers!.groups[0].texts).toEqual([
-      "her eyes get tired sooner every evening",
+    expect(report.answers!.groups[0].entries).toEqual([
+      {
+        text: "Persona stuff again plus: her eyes get tired sooner every evening.",
+        span: "her eyes get tired sooner every evening",
+      },
     ]);
-    // failed-only groups (evidence) are dropped; plain text mirrors the spans
-    expect(report.answers!.plainText).toContain("her eyes get tired");
+    // failed-only groups (evidence) are dropped; plain text carries FULL answers
+    expect(report.answers!.plainText).toContain(
+      "Persona stuff again plus: her eyes get tired sooner every evening."
+    );
     expect(report.answers!.plainText).not.toContain("grandmother");
+    expect(report.answers!.plainText).not.toContain("no source at all");
   });
 
   it("emits no score language anywhere (red line 2, structural check)", () => {

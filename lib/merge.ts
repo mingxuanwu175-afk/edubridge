@@ -1,18 +1,22 @@
 import type { ContentPack } from "@/content/registry";
 import type { RulesReport } from "./rules/engine";
-import { normalizeForSpan } from "./rules/normalize";
+import { normalizeForSpan, normalizeText } from "./rules/normalize";
+import { matchAny } from "./rules/signals";
 import type { AiVerdict } from "./ai/schema";
 import {
   anchorStatusFor,
   hasNumerals,
-  selectRationale,
+  resolveRationale,
   type Lang,
 } from "./copy";
 import { selectPriority } from "./priority";
+import { carriedPointIds, sentenceContaining } from "./carry";
 import type {
   AnalysisResult,
+  DowngradeCause,
   PointAssessment,
   PointStatus,
+  PreviousAssessment,
   Verdict,
 } from "./types";
 
@@ -40,6 +44,11 @@ function allowedReasonCodes(pack: ContentPack, pointId: string): Set<string> {
   // restates_problem is produced by the L2b distinct-span gate and by the
   // model itself; it has copy but no L1 anti-signal on some checkpoints.
   if (pointId === "justification") fromAntiSignals.push("restates_problem");
+  // J3③: the model may flag an unverifiable external-material mention on the
+  // two checkpoints the artifact policy covers; merge converts it to a cause.
+  if (pointId === "context" || pointId === "evidence") {
+    fromAntiSignals.push("artifact_reference");
+  }
   return new Set(fromAntiSignals);
 }
 
@@ -49,6 +58,8 @@ export interface MergeInput {
   ai: AiVerdict;
   studentText: string;
   knownStatuses: Record<string, PointStatus>;
+  /** J3②: earlier satisfied judgments with sentence anchors */
+  previousAssessments?: PreviousAssessment[];
   lang?: Lang;
 }
 
@@ -60,11 +71,28 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
 
   const ordered = criterion.checkpoints.slice().sort((a, b) => a.order - b.order);
 
+  // J3②: which earlier satisfied judgments carry into THIS text. Conditional
+  // on sentence survival + uniqueness + version match — never unconditional.
+  const carried = carriedPointIds(criterion, input.previousAssessments, studentText);
+  const prevById = new Map<string, PreviousAssessment>(
+    (input.previousAssessments ?? []).map((p) => [p.pointId, p])
+  );
+
+  // Deterministic fact used to veto contradicted explanations below.
+  const consequencePresent = matchAny(
+    normalizeText(studentText),
+    criterion.lexicons.CONSEQUENCE ?? []
+  );
+
   interface Working {
     status: Verdict;
     source: PointAssessment["source"];
     reasonCode: string | null;
     span: string | null;
+    // J1: the true cause, written exactly once by the first gate that fires
+    // (gates only act on still-satisfied verdicts, so later gates cannot
+    // overwrite an earlier, higher-priority cause).
+    cause: DowngradeCause | null;
   }
   const working: Record<string, Working> = {};
 
@@ -72,13 +100,15 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     const l1 = rules.points.find((p) => p.pointId === cp.id);
     const modelVerdict = ai.verdicts.find((v) => v.checkpoint_id === cp.id);
 
-    // L1 lock: proven absent stays missing regardless of the model.
+    // L1 lock: proven absent stays missing regardless of the model. This is a
+    // primary verdict, not a downgrade — no cause.
     if (l1?.absent) {
       working[cp.id] = {
         status: "missing",
         source: "rules",
         reasonCode: l1.reasonCode,
         span: null,
+        cause: null,
       };
       continue;
     }
@@ -86,6 +116,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     let status: Verdict = modelVerdict?.verdict ?? "missing";
     let source: PointAssessment["source"] = "ai";
     let span = modelVerdict?.evidence_span ?? null;
+    let cause: DowngradeCause | null = null;
 
     // Span-grounding gate: satisfied requires a verbatim substring.
     if (status === "satisfied") {
@@ -97,6 +128,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
         status = "uncertain";
         source = "ai_downgraded";
         span = null;
+        cause = "span_verification_failed";
       }
     } else {
       span = null;
@@ -117,11 +149,80 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       reasonCode = modelVerdict.reason_code;
     }
 
-    working[cp.id] = { status, source, reasonCode, span };
+    // L1 VETO on contradicted explanations (spec J1.8, invariant 8).
+    // Rules may never prove presence — but they CAN refute a model claim that
+    // asserts absence. BOTH justification reason codes end by asserting that
+    // no consequence was found: restates_cause says "found the origin, did
+    // not find its consequences", restates_problem says "nothing was detected
+    // yet about what comes of it". On F11 each ran, in different rounds,
+    // while the CONSEQUENCE lexicon plainly matched ("strain", "hurt"). A
+    // correct status with a false explanation is a defect, so the
+    // contradicted code is dropped and honest cause-based copy takes over.
+    if (
+      cp.id === "justification" &&
+      (reasonCode === "restates_cause" || reasonCode === "restates_problem") &&
+      consequencePresent
+    ) {
+      reasonCode = null;
+    }
+
+    // J3③: an unverifiable photo/attachment mention flagged by the model
+    // becomes the honest cause (never on satisfied — the prompt forbids
+    // satisfying on a mention, and a satisfied here means a real span passed).
+    if (
+      status !== "satisfied" &&
+      reasonCode === "artifact_reference" &&
+      cause === null
+    ) {
+      cause = "artifact_reference";
+    }
+
+    // Native model uncertainty with no sharper explanation available: record
+    // it as such rather than letting anchor-keyed copy assert un-detected
+    // specifics. Lowest-priority cause; never set where a reason code exists.
+    if (status === "uncertain" && cause === null && reasonCode === null) {
+      cause = "model_uncertain";
+    }
+
+    working[cp.id] = { status, source, reasonCode, span, cause };
+  }
+
+  // Evidence dual-role policy `role1_required` (J2): a source that only
+  // supports why solving matters cannot satisfy evidence — it credits
+  // justification via the prompt. The model's role classification never
+  // upgrades anything; here it can only downgrade or explain.
+  // L1-locked evidence stays untouched: the lock proved there are no source
+  // markers at all, so a model role claim of "a source was detected" would be
+  // asserting something the pipeline disproved.
+  const ev = working["evidence"];
+  if (ev && ev.source !== "rules" && ai.evidence_role === "supports_justification") {
+    if (ev.status === "satisfied") {
+      ev.status = "uncertain";
+      ev.source = "ai_downgraded";
+      ev.span = null;
+      ev.cause = "benefit_source_only";
+    } else if (ev.status === "missing") {
+      // SELF-CONTRADICTION RECONCILIATION (J7 battle round 8). The model has
+      // asserted two incompatible things about the same text: evidence_role
+      // says a role-2 source is present, the verdict says nothing was found.
+      // Resolve toward its own detection claim and cap at "uncertain" — this
+      // is not a rule proving presence (the L1 lock above still wins
+      // absolutely); it is refusing to let "does not satisfy" masquerade as
+      // "does not exist". Telling a student "no source detected" while their
+      // cited article sits on the page is the exact failure FE-R2 guards.
+      ev.status = "uncertain";
+      ev.cause = "benefit_source_only";
+    } else if (ev.cause === null || ev.cause === "model_uncertain") {
+      // The honest WHY for a role-2-only source, at any non-satisfied status.
+      // Never overrides a higher-priority factual cause (span failure).
+      ev.cause = "benefit_source_only";
+    }
   }
 
   // Distinct-span gates (verified_by_code): identical words cannot satisfy
-  // two checkpoints.
+  // two checkpoints. Cause `duplicate_span` (ruling D): justification keeps
+  // its restates_problem reason copy (accurate for this gate); context has a
+  // dedicated by_cause row — before J1 it downgraded with no explanation path.
   const distinctPairs: Array<[string, string, string | null]> = [
     ["justification", "problem", "restates_problem"],
     ["context", "persona", null],
@@ -138,6 +239,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       d.status = "uncertain";
       d.source = "ai_downgraded";
       d.span = null;
+      d.cause = "duplicate_span";
       if (code) d.reasonCode = code;
     }
   }
@@ -164,6 +266,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
         prob.status = "uncertain";
         prob.source = "ai_downgraded";
         prob.span = null;
+        prob.cause = "label_domain";
         break;
       }
     }
@@ -177,23 +280,69 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   // context satisfied with persona uncertain).
   const just = working["justification"];
   if (just?.status === "satisfied") {
-    const problemEffective =
-      knownStatuses["problem"] === "satisfied"
-        ? "satisfied"
-        : working["problem"]?.status;
+    const problemEffective = carried.has("problem")
+      ? "satisfied"
+      : working["problem"]?.status;
     if (problemEffective !== "satisfied") {
       just.status = "uncertain";
       just.source = "ai_downgraded";
       just.span = null;
+      // J1.3: the cause states the anchor's REAL status — the reasoning was
+      // detected; what failed is the problem beneath it.
+      just.cause =
+        problemEffective === "missing" ? "anchor_missing" : "anchor_unconfirmed";
     }
   }
 
-  // Monotonic carryover: answer-confirmed and skipped points survive scans.
+  // Coherence axis (J4): material that belongs to a DIFFERENT matter than the
+  // stated problem cannot hold context/evidence/justification. Caps apply to
+  // those three only (persona/problem frame_links are recorded, never capped —
+  // capping the frame's own anchors would be circular). The frame itself must
+  // be server-verified: both provided spans verbatim substrings, and a
+  // problem_span present — "different from the problem stated in your text"
+  // may only be asserted when a problem span was actually located. Runs after
+  // the factual and anchor gates so their higher-priority causes stand.
+  // Carried points are exempt STRUCTURALLY: carry overrides working status in
+  // the assembly below, so a frame shift can never pull down what a surviving
+  // sentence anchor holds (J3② explicit decision — re-scanning after weaving
+  // answers in must not punish previously earned marks).
+  const frameSpansOk =
+    (ai.project_frame.user_span === null ||
+      normText.includes(normalizeForSpan(ai.project_frame.user_span))) &&
+    ai.project_frame.problem_span !== null &&
+    normText.includes(normalizeForSpan(ai.project_frame.problem_span));
+  if (frameSpansOk) {
+    for (const id of ["context", "evidence", "justification"] as const) {
+      const w = working[id];
+      const link = ai.verdicts.find((v) => v.checkpoint_id === id)?.frame_link;
+      if (!w || link !== "different" || w.status === "missing") continue;
+      if (w.status === "satisfied") {
+        w.status = "uncertain";
+        w.source = "ai_downgraded";
+        w.span = null;
+      }
+      // coherence outranks benefit_source_only and model_uncertain, never
+      // the factual gates above it
+      if (
+        w.cause === null ||
+        w.cause === "benefit_source_only" ||
+        w.cause === "model_uncertain"
+      ) {
+        w.cause = "coherence_mismatch";
+      }
+    }
+  }
+
+  // Carryover: skipped is a user choice and always survives; a satisfied
+  // survives ONLY through its sentence anchor (J3②). A fresh satisfied from
+  // this scan naturally also stands. Downgrades this produces are the
+  // sanctioned, VISIBLE kind (delta strip) — never silent.
   const statuses: Record<string, PointStatus> = {};
   for (const cp of ordered) {
-    const known = knownStatuses[cp.id];
-    if (known === "satisfied" || known === "skipped") {
-      statuses[cp.id] = known;
+    if (knownStatuses[cp.id] === "skipped" && working[cp.id].status !== "satisfied") {
+      statuses[cp.id] = "skipped";
+    } else if (carried.has(cp.id) && working[cp.id].status !== "satisfied") {
+      statuses[cp.id] = "satisfied";
     } else {
       statuses[cp.id] = working[cp.id].status;
     }
@@ -206,23 +355,43 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   const assessments: PointAssessment[] = ordered.map((cp) => {
     const w = working[cp.id];
     const status = statuses[cp.id];
-    const carried = status !== w.status;
+    const isCarryOrSkip = status !== w.status;
+    const carriedHere = isCarryOrSkip && status === "satisfied";
+    const resolved = resolveRationale(pack.feedback, lang, {
+      pointId: cp.id,
+      status,
+      anchorStatus: anchorStatusFor(criterion, cp.id, statuses),
+      reasonCode: w.reasonCode,
+      cause: isCarryOrSkip ? null : w.cause,
+      coldStart,
+      problemReasonCode: problemReason,
+      textHasNumerals: numerals,
+    });
+    // Carried points RETAIN their earned quote and sentence anchor (J3②) —
+    // the judgment transports, not just the checkmark.
+    const prev = carriedHere ? prevById.get(cp.id) : undefined;
+    const span = carriedHere ? prev?.evidenceQuote ?? null : w.span;
     return {
       pointId: cp.id,
       status,
-      confidence: carried || w.source === "rules" ? null : ai.confidence,
-      source: carried ? "carryover" : w.source,
-      rationale: selectRationale(pack.feedback, lang, {
-        pointId: cp.id,
-        status,
-        anchorStatus: anchorStatusFor(criterion, cp.id, statuses),
-        reasonCode: w.reasonCode,
-        coldStart,
-        problemReasonCode: problemReason,
-        textHasNumerals: numerals,
-      }),
-      evidenceQuote: status === "satisfied" && !carried ? w.span : null,
+      // The L2 schema no longer carries a confidence field (see schema.ts:
+      // it was the trailing-field degeneration sink). The column stays in the
+      // result shape as internal-only metadata, now always null.
+      confidence: null,
+      source: isCarryOrSkip ? "carryover" : w.source,
+      rationale: resolved.text,
+      evidenceQuote: status === "satisfied" ? span : null,
+      evidenceSentence:
+        status === "satisfied"
+          ? carriedHere
+            ? prev?.evidenceSentence ?? null
+            : w.span
+              ? sentenceContaining(studentText, w.span)
+              : null
+          : null,
       reasonCode: w.reasonCode,
+      cause: isCarryOrSkip ? null : w.cause,
+      rationaleKey: resolved.key,
     };
   });
 
@@ -231,6 +400,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   return {
     resultVersion: 1,
     criterionId: criterion.criterion_id,
+    contentVersion: criterion.content_version,
     mode: "full",
     degraded: false,
     assessments,

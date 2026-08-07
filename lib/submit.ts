@@ -25,18 +25,35 @@ export interface AnswerGroup {
   pointId: string;
   name: string;
   /**
-   * The server-verified excerpts that carried this checkpoint — the green
-   * spans, verbatim. Attempts that did not confirm the checkpoint have no
-   * matching part and are not collected (product-owner refinement, P12).
+   * Confirming answers, FULL text verbatim, with the server-verified span
+   * that carried the checkpoint (P2 supersedes the earlier span-only P12
+   * shape: the student copies whole answers into their draft, so the panel
+   * shows the whole answer and highlights the part that carried).
+   * Attempts that confirmed nothing are still not collected.
    */
-  texts: string[];
+  entries: { text: string; span: string | null }[];
+}
+
+/** P4: one node of the zero-AI structure map. */
+export interface MapNode {
+  pointId: string;
+  name: string;
+  status: PointStatus;
+  /** ~8-word verbatim snippet for satisfied nodes; null for open ones */
+  quote: string | null;
 }
 
 export interface SubmitReport {
   title: string;
-  framing: string;
   shown: SubmitRow[];
   open: SubmitRow[];
+  /**
+   * P4 structure map: center = persona + problem span keywords (verbatim
+   * only; falls back to checkpoint names when a span is unavailable —
+   * ruling M covers open/degraded/carried states), five status-coloured
+   * branches with verbatim snippets. Zero AI, zero fetch.
+   */
+  map: { center: string; nodes: MapNode[] };
   /** deterministic pointer at the highest-leverage open gap, or null */
   strongerLine: string | null;
   /** shown instead of open rows when everything is satisfied */
@@ -87,6 +104,28 @@ export function buildSubmitReport(
   const shown = rows.filter((r) => r.status === "satisfied");
   const open = rows.filter((r) => r.status !== "satisfied");
 
+  // P4 map — student's own words only, clipped to ~8 words per node.
+  const clip8 = (text: string): string => {
+    const words = text.trim().split(/\s+/);
+    return words.length <= 8 ? text.trim() : `${words.slice(0, 8).join(" ")}…`;
+  };
+  const centerPart = (pointId: string): string => {
+    const row = rows.find((r) => r.pointId === pointId);
+    if (!row) return "";
+    return row.evidenceQuote ? clip8(row.evidenceQuote) : row.name;
+  };
+  const map = {
+    center: [centerPart("persona"), centerPart("problem")]
+      .filter(Boolean)
+      .join(" · "),
+    nodes: rows.map((r) => ({
+      pointId: r.pointId,
+      name: r.name,
+      status: r.status,
+      quote: r.evidenceQuote ? clip8(r.evidenceQuote) : null,
+    })),
+  };
+
   // Prefer the server-computed priority when it is still an open, unskipped
   // gap; otherwise fall back to the highest-weight open gap (skips happen
   // client-side and must not leave the report pointing at a stale target).
@@ -105,16 +144,19 @@ export function buildSubmitReport(
 
   const groups: AnswerGroup[] = view.rows
     .map((row) => {
-      const spans = (sessionAnswers[row.pointId] ?? [])
-        .map((a) => a.span ?? null)
-        .filter((s): s is string => s !== null && s.trim().length > 0);
-      return {
-        pointId: row.pointId,
-        name: row.name,
-        texts: [...new Set(spans)],
-      };
+      const seen = new Set<string>();
+      const entries: AnswerGroup["entries"] = [];
+      for (const a of sessionAnswers[row.pointId] ?? []) {
+        // only attempts that carried the checkpoint; dedupe by full text
+        if (!a.span || a.span.trim().length === 0) continue;
+        const text = a.text.trim();
+        if (text.length === 0 || seen.has(text)) continue;
+        seen.add(text);
+        entries.push({ text, span: a.span });
+      }
+      return { pointId: row.pointId, name: row.name, entries };
     })
-    .filter((g) => g.texts.length > 0);
+    .filter((g) => g.entries.length > 0);
 
   const answers =
     groups.length > 0
@@ -124,16 +166,16 @@ export function buildSubmitReport(
           copyLabel: ui.submit.copy_button,
           groups,
           plainText: groups
-            .map((g) => `${g.name}\n${g.texts.join("\n")}`)
+            .map((g) => `${g.name}\n${g.entries.map((e) => e.text).join("\n")}`)
             .join("\n\n"),
         }
       : null;
 
   return {
     title: ui.submit.title,
-    framing: ui.submit.framing,
     shown,
     open,
+    map,
     strongerLine: priorityRow
       ? fillTemplate(ui.submit.stronger_template, { name: priorityRow.name })
       : null,

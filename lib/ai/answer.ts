@@ -2,6 +2,7 @@ import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { Checkpoint, Criterion } from "@/lib/types";
 import { getAnthropicClient, analysisModel } from "./client";
+import { analysisEffort } from "./effort";
 import { CHECKPOINT_DEFINITIONS } from "./prompt";
 import { normalizeForSpan } from "@/lib/rules/normalize";
 
@@ -109,10 +110,18 @@ draft_context (background only — spans must NOT come from here):
 ${draftText}
 """`;
 
+  // Same lessons as the scan path (see lib/ai/analyze.ts): create() + our own
+  // per-block parsing so an empty sibling text block cannot poison a good
+  // response, and headroom for adaptive thinking, which shares max_tokens and
+  // varies run to run (P1 also grew the draft context to 4,000 chars).
+  // evidence_span is deliberately the last field: it is verified verbatim
+  // against the answer below, so end-of-generation garbage lands where the
+  // span check already rejects it.
+  const format = zodOutputFormat(AnswerVerdictSchema);
   const request = () =>
-    client.messages.parse({
+    client.messages.create({
       model: analysisModel(),
-      max_tokens: 1500,
+      max_tokens: 4000,
       system: [
         {
           type: "text" as const,
@@ -120,18 +129,33 @@ ${draftText}
           cache_control: { type: "ephemeral" as const },
         },
       ],
-      output_config: {
-        effort: "low" as const,
-        format: zodOutputFormat(AnswerVerdictSchema),
-      },
+      output_config: { effort: analysisEffort(), format },
       messages: [{ role: "user" as const, content: userPrompt }],
     });
 
-  let response = await request();
-  if (!response.parsed_output) {
-    response = await request();
-  }
-  const parsed = response.parsed_output;
+  const attempt = async (): Promise<z.infer<typeof AnswerVerdictSchema> | null> => {
+    try {
+      const response = await request();
+      for (const block of response.content) {
+        if (block.type !== "text" || block.text.trim().length === 0) continue;
+        try {
+          return format.parse(block.text) as z.infer<typeof AnswerVerdictSchema>;
+        } catch {
+          // try the next block
+        }
+      }
+      console.warn("[answer] no text block validated, retrying once");
+      return null;
+    } catch (err) {
+      console.warn(
+        "[answer] adjudication call failed, retrying once:",
+        err instanceof Error ? `${err.name}: ${err.message}` : String(err)
+      );
+      return null;
+    }
+  };
+
+  const parsed = (await attempt()) ?? (await attempt());
   if (!parsed) {
     throw new Error("answer: structured output failed twice");
   }

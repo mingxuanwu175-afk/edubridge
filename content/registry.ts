@@ -12,6 +12,7 @@ import criterionA1 from "./criteria/A1.json";
 import questionsA1 from "./questions/A1.json";
 import feedbackA1 from "./feedback/A1.json";
 import uiCopyJson from "./ui.json";
+import uiCopyZhJson from "./ui.zh.json";
 import {
   CriterionSchema,
   QuestionBankSchema,
@@ -41,8 +42,15 @@ export function getContentPack(criterionId: string): ContentPack | null {
   return registry[criterionId] ?? null;
 }
 
-export function getUiCopy(): UiCopy {
-  return UiCopySchema.parse(uiCopyJson);
+// P7: EN is the default; ZH is a complete parallel chrome file sharing the
+// same schema, so a missing key fails the build in either language.
+const uiByLang: Record<"en" | "zh", UiCopy> = {
+  en: UiCopySchema.parse(uiCopyJson),
+  zh: UiCopySchema.parse(uiCopyZhJson),
+};
+
+export function getUiCopy(lang: "en" | "zh" = "en"): UiCopy {
+  return uiByLang[lang] ?? uiByLang.en;
 }
 
 export function listCriterionIds(): string[] {

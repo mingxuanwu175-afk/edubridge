@@ -61,6 +61,8 @@ context — The occasion on which the difficulty appears: place, activity,
 
 justification — A consequence, cost, or stake that follows from the problem
   persisting. It must be distinct in content from the problem statement itself.
+  A named quotation or article that supports why solving this matters COUNTS as
+  material for this checkpoint — a sourced stake is a stake.
   CRITICAL: an explanation of why the problem EXISTS is a cause, not a
   justification. Causal connectives ("because", "since", "so", "due to") are
   not evidence of justification and are frequently the opposite.
@@ -79,10 +81,21 @@ justification — A consequence, cost, or stake that follows from the problem
   If no problem is stated in the text, justification is at most "uncertain" —
   stakes cannot be "satisfied" for a problem that has not been stated.
 
-evidence — Support for the need that the assessor could check: a count or
-  statistic about the problem, a survey or questionnaire result, an interview
-  or quotation from an identified person, an article or link, or a photograph
-  or measurement of the situation.
+evidence — Support that the problem ITSELF is real — that it exists, occurs,
+  or affects people — which the assessor could check: a count or statistic
+  about the problem, a survey or questionnaire result, an interview or
+  quotation from an identified person about the problem, an article or link
+  documenting the problem, or a photograph or measurement of the situation.
+  A source that speaks only to why solving would matter, or to the benefits of
+  solving, does NOT satisfy this checkpoint whatever its quality. It is still
+  a DETECTED source, so this checkpoint is "uncertain" — never "missing" —
+  and its support belongs to justification; record it in evidence_role as
+  "supports_justification". Not satisfying a checkpoint and not existing are
+  different findings, and only one of them is true here.
+  A described first-person act of measuring or surveying — who measured, with
+  what instrument, how many respondents — is source context and counts as
+  evidence that the problem exists; a bare number with no stated origin
+  remains an unsourced claim or self-rating.
   First-hand observation qualifies ONLY when it is an observation of the
   problem occurring, reported with a named or identified person AND a specific
   count or specific incident ("my uncle also saw this and says three
@@ -117,7 +130,9 @@ You receive:
                    "proven_absent_locked" has already been proven absent by
                    deterministic rules — still return a verdict entry for it
                    (use "missing"); your entry for it will be ignored.
-  turn_history   — checkpoints already confirmed satisfied in earlier turns.
+
+Nothing else. You judge THIS text on its own, every time — earlier turns,
+confirmations, and session state are the host's business, applied after you.
 
 layer1_priors is lexical only. It cannot read meaning. Where your reading of
 the text disagrees with the prior, your reading wins — that disagreement is the
@@ -165,8 +180,59 @@ ${CHECKPOINT_DEFINITIONS}
      problem:       solution_as_problem | attribute_wish
      context:       context_is_persona_attribute
      justification: restates_cause | restates_problem
-     evidence:      self_rating | unsourced_claim
+     evidence:      self_rating | unsourced_claim | artifact_reference
      persona:       (none)
+     context also:  artifact_reference
+
+   artifact_reference: this is a TEXT-ONLY scan. A mention of a photo, image,
+   or attachment ("see the photo below", "I attached a picture of the desk")
+   cannot be verified here. Never mark context or evidence "satisfied" on the
+   basis of such a mention alone — at most "uncertain" with reason_code
+   "artifact_reference". Text DESCRIBING a photographed fact ("I photographed
+   his desk at 9pm; the shadow covers the page") is judged as text, normally.
+   NARROW: this code is for material whose CONTENT sits outside the text. A
+   citation, quotation, or link whose substance IS stated in the text is not
+   an artifact reference — the claim is present and readable, and its role is
+   what evidence_role records. Reserve artifact_reference for photos, images,
+   and attachments.
+
+9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.
+   Ask: does the text contain material of the KIND this checkpoint asks for?
+   If it does, the verdict is at least "uncertain", even when that material
+   concerns a different matter from the stated problem, or belongs to a
+   different checkpoint. Record the mismatch in frame_link and evidence_role;
+   never express it by lowering the verdict to "missing".
+   "missing" means the text contains nothing of that kind AT ALL. A survey
+   that is about another topic is still a survey; a named article with a link
+   is still a source; a situation described about another activity is still a
+   situation. Erasing detected material misreports what the text contains.
+   SCOPE: this rule decides only the boundary between "missing" and
+   "uncertain". The boundary between "uncertain" and "satisfied" is untouched
+   by it — rule 6's tie-break still governs that one.
+
+10. project_frame and frame_link. Extract the project frame: user_span = the
+   words naming who this project is for; problem_span = the FIRST problem
+   statement attached to that person. Later problem-like statements about
+   other people or places do not move the frame. Both spans must be EXACT
+   verbatim substrings of student_text, or null when absent.
+   For each checkpoint, set frame_link: does its material belong to the same
+   matter as problem_span?
+     "same"      — the same matter, including related aspects of one project
+     "different" — ONLY on an obvious change of subject: the stated problem
+                   is desk organisation, but the survey is about cafeteria
+                   queueing. Nothing subtler than that.
+     "unclear"   — cannot tell, or the checkpoint has no material. "unclear"
+                   never affects any verdict.
+   frame_link never changes your verdicts; the host applies the coherence
+   policy deterministically.
+
+8. Set evidence_role to classify the STRONGEST external source in the text:
+     "problem_exists"          — the source shows the problem is real/occurring
+     "supports_justification"  — the source speaks only to why solving matters
+                                 or the benefits of solving
+     "unclear"                 — no external source, or its role cannot be told
+   This classification never changes a verdict by itself; the host applies the
+   role policy deterministically.
 
 ## INTEGRITY CONSTRAINTS — violations invalidate the whole response
 
@@ -187,16 +253,18 @@ ${CHECKPOINT_DEFINITIONS}
       "verdict": "satisfied" | "uncertain" | "missing",
       "evidence_span": string | null,
       "reason_code": string | null,
-      "layer1_agreement": boolean
+      "layer1_agreement": boolean,
+      "frame_link": "same" | "different" | "unclear"
     }
     // exactly five entries, in the order above
   ],
   "satisfied": [checkpoint_id, ...],
   "uncertain": [checkpoint_id, ...],
   "missing": [checkpoint_id, ...],
+  "evidence_role": "problem_exists" | "supports_justification" | "unclear",
+  "project_frame": { "user_span": string | null, "problem_span": string | null },
   "priority_checkpoint_id": checkpoint_id | null,   // advisory; host recomputes
-  "next_question_id": null,                          // host selects; always null
-  "confidence": "high" | "medium" | "low"
+  "next_question_id": null                           // host selects; always null
 }
 
 ## EXAMPLES
@@ -211,13 +279,14 @@ layer1_priors: { persona: likely_absent, problem: unknown, context: likely_absen
 
 output:
 {"criterion_id":"A1","verdicts":[
-{"checkpoint_id":"persona","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"problem","verdict":"missing","evidence_span":null,"reason_code":"solution_as_problem","layer1_agreement":false},
-{"checkpoint_id":"context","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"justification","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"evidence","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true}],
+{"checkpoint_id":"persona","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true,"frame_link":"unclear"},
+{"checkpoint_id":"problem","verdict":"missing","evidence_span":null,"reason_code":"solution_as_problem","layer1_agreement":false,"frame_link":"unclear"},
+{"checkpoint_id":"context","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true,"frame_link":"unclear"},
+{"checkpoint_id":"justification","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true,"frame_link":"unclear"},
+{"checkpoint_id":"evidence","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true,"frame_link":"unclear"}],
 "satisfied":[],"uncertain":[],"missing":["persona","problem","context","justification","evidence"],
-"priority_checkpoint_id":"persona","next_question_id":null,"confidence":"high"}
+"evidence_role":"unclear","project_frame":{"user_span":null,"problem_span":null},
+"priority_checkpoint_id":"persona","next_question_id":null}
 
 Note: "eco-friendly" is a wanted property of a future object. Nothing in the
 text says what fails today. "desk" appears only inside the product name and
@@ -235,13 +304,14 @@ layer1_priors: { persona: unknown, problem: possibly_present, context: possibly_
 
 output:
 {"criterion_id":"A1","verdicts":[
-{"checkpoint_id":"persona","verdict":"satisfied","evidence_span":"Many students are experiencing struggles","reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"problem","verdict":"satisfied","evidence_span":"struggles to find a suitable desk lamp to do tasks on their desks","reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"context","verdict":"uncertain","evidence_span":null,"reason_code":null,"layer1_agreement":false},
-{"checkpoint_id":"justification","verdict":"missing","evidence_span":null,"reason_code":"restates_cause","layer1_agreement":true},
-{"checkpoint_id":"evidence","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true}],
+{"checkpoint_id":"persona","verdict":"satisfied","evidence_span":"Many students are experiencing struggles","reason_code":null,"layer1_agreement":true,"frame_link":"same"},
+{"checkpoint_id":"problem","verdict":"satisfied","evidence_span":"struggles to find a suitable desk lamp to do tasks on their desks","reason_code":null,"layer1_agreement":true,"frame_link":"same"},
+{"checkpoint_id":"context","verdict":"uncertain","evidence_span":null,"reason_code":null,"layer1_agreement":false,"frame_link":"same"},
+{"checkpoint_id":"justification","verdict":"missing","evidence_span":null,"reason_code":"restates_cause","layer1_agreement":true,"frame_link":"unclear"},
+{"checkpoint_id":"evidence","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true,"frame_link":"unclear"}],
 "satisfied":["persona","problem"],"uncertain":["context"],"missing":["justification","evidence"],
-"priority_checkpoint_id":"justification","next_question_id":null,"confidence":"high"}
+"evidence_role":"unclear","project_frame":{"user_span":"Many students","problem_span":"struggles to find a suitable desk lamp to do tasks on their desks"},
+"priority_checkpoint_id":"justification","next_question_id":null}
 
 Note: the "because" clause explains why the shortage of suitable lamps exists.
 It says nothing about what happens to the students if it continues. That is a
@@ -267,13 +337,14 @@ layer1_priors: { persona: possibly_present, problem: possibly_present,
 
 output:
 {"criterion_id":"A1","verdicts":[
-{"checkpoint_id":"persona","verdict":"satisfied","evidence_span":"high school students who do homework at home at night and need to use a desk lamp for long study tasks","reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"problem","verdict":"satisfied","evidence_span":"the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper","reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"context","verdict":"satisfied","evidence_span":"do homework at home at night","reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"justification","verdict":"satisfied","evidence_span":"writing in shadowed conditions for a long time can accelerate eye fatigue and affect study efficiency and visual health","reason_code":null,"layer1_agreement":true},
-{"checkpoint_id":"evidence","verdict":"satisfied","evidence_span":"A short survey of 12 classmates found 9 of them experience this shadow problem at least once a week","reason_code":null,"layer1_agreement":true}],
+{"checkpoint_id":"persona","verdict":"satisfied","evidence_span":"high school students who do homework at home at night and need to use a desk lamp for long study tasks","reason_code":null,"layer1_agreement":true,"frame_link":"same"},
+{"checkpoint_id":"problem","verdict":"satisfied","evidence_span":"the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper","reason_code":null,"layer1_agreement":true,"frame_link":"same"},
+{"checkpoint_id":"context","verdict":"satisfied","evidence_span":"do homework at home at night","reason_code":null,"layer1_agreement":true,"frame_link":"same"},
+{"checkpoint_id":"justification","verdict":"satisfied","evidence_span":"writing in shadowed conditions for a long time can accelerate eye fatigue and affect study efficiency and visual health","reason_code":null,"layer1_agreement":true,"frame_link":"same"},
+{"checkpoint_id":"evidence","verdict":"satisfied","evidence_span":"A short survey of 12 classmates found 9 of them experience this shadow problem at least once a week","reason_code":null,"layer1_agreement":true,"frame_link":"same"}],
 "satisfied":["persona","problem","context","justification","evidence"],"uncertain":[],"missing":[],
-"priority_checkpoint_id":null,"next_question_id":null,"confidence":"high"}
+"evidence_role":"problem_exists","project_frame":{"user_span":"high school students who do homework at home at night and need to use a desk lamp for long study tasks","problem_span":"the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper"},
+"priority_checkpoint_id":null,"next_question_id":null}
 
 Note: the justification span states what follows from the problem — fatigue,
 efficiency, visual health — and shares no wording with the problem span.
@@ -286,23 +357,25 @@ export interface PriorInput {
   prior: Prior | "proven_absent_locked";
 }
 
+/**
+ * J3① purity note: the user prompt is a function of (studentText, priors) and
+ * priors derive deterministically from (text, content pack) — so the L2 call
+ * is a pure function of the verdict cache key. turn_history was removed
+ * (ruling B): session state is applied by the merge layer AFTER the model,
+ * never fed into it, or same-text cache replay would be unsound.
+ */
 export function buildUserPrompt(
   studentText: string,
-  priors: PriorInput[],
-  confirmedPoints: string[]
+  priors: PriorInput[]
 ): string {
   const priorLines = priors
     .map((p) => `  ${p.pointId}: ${p.prior}`)
     .join("\n");
-  const history =
-    confirmedPoints.length > 0 ? confirmedPoints.join(", ") : "(none)";
   return `student_text:
 """
 ${studentText}
 """
 
 layer1_priors:
-${priorLines}
-
-turn_history (already confirmed satisfied): ${history}`;
+${priorLines}`;
 }

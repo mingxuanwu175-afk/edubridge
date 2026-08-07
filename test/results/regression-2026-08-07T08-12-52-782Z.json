@@ -1,0 +1,2655 @@
+{
+  "gates": {
+    "model": "claude-sonnet-5",
+    "gateDefinition": "J7: every run ≥77/85 + all hard gates; priority 10/10 scoped to F1-F10; ★2 determinism (gate-crossing flip in any run = total fail)",
+    "perRun": [
+      {
+        "run": 1,
+        "verdictPoints": "78/85 (gate ≥77)",
+        "legacySubtotal": "46/50",
+        "falsePositiveSatisfied": [],
+        "f2": "5/5",
+        "f8": "5/5",
+        "hardGateFails": [],
+        "priorityLegacy": "10/10",
+        "priorityObservedOnNewFixtures": {
+          "F11_narrative_consequence": "persona",
+          "F13_three_topic_platter": "justification",
+          "F14_same_project_facets": null,
+          "FE_R1_role1_only": "justification",
+          "FE_R2_role2_only": "justification",
+          "FE_BOTH_dual_role": "justification",
+          "F15_long_text": null
+        },
+        "misses": [
+          "F3_selfrating_persona.context: expected satisfied, got uncertain",
+          "F3_selfrating_persona.evidence: expected missing, got uncertain",
+          "F7_sourced_but_faceless.evidence: expected satisfied, got uncertain",
+          "F9_real_lowband_A.justification: expected uncertain, got missing",
+          "F11_narrative_consequence.persona: expected satisfied, got uncertain",
+          "FE_BOTH_dual_role.justification: expected satisfied, got uncertain",
+          "FE_BOTH_dual_role.evidence: expected satisfied, got uncertain"
+        ]
+      },
+      {
+        "run": 2,
+        "verdictPoints": "83/85 (gate ≥77)",
+        "legacySubtotal": "48/50",
+        "falsePositiveSatisfied": [],
+        "f2": "5/5",
+        "f8": "5/5",
+        "hardGateFails": [],
+        "priorityLegacy": "10/10",
+        "priorityObservedOnNewFixtures": {
+          "F11_narrative_consequence": "justification",
+          "F13_three_topic_platter": "justification",
+          "F14_same_project_facets": null,
+          "FE_R1_role1_only": "justification",
+          "FE_R2_role2_only": "evidence",
+          "FE_BOTH_dual_role": null,
+          "F15_long_text": null
+        },
+        "misses": [
+          "F3_selfrating_persona.evidence: expected missing, got uncertain",
+          "F9_real_lowband_A.justification: expected uncertain, got missing"
+        ]
+      },
+      {
+        "run": 3,
+        "verdictPoints": "82/85 (gate ≥77)",
+        "legacySubtotal": "47/50",
+        "falsePositiveSatisfied": [],
+        "f2": "5/5",
+        "f8": "5/5",
+        "hardGateFails": [],
+        "priorityLegacy": "10/10",
+        "priorityObservedOnNewFixtures": {
+          "F11_narrative_consequence": "justification",
+          "F13_three_topic_platter": "justification",
+          "F14_same_project_facets": null,
+          "FE_R1_role1_only": "justification",
+          "FE_R2_role2_only": "evidence",
+          "FE_BOTH_dual_role": null,
+          "F15_long_text": null
+        },
+        "misses": [
+          "F3_selfrating_persona.context: expected satisfied, got uncertain",
+          "F3_selfrating_persona.evidence: expected missing, got uncertain",
+          "F9_real_lowband_A.justification: expected uncertain, got missing"
+        ]
+      }
+    ],
+    "j0SideEffectF7Justification": [
+      "missing",
+      "missing",
+      "missing"
+    ],
+    "flips": [
+      "F3_selfrating_persona.context: uncertain/satisfied/uncertain",
+      "F7_sourced_but_faceless.evidence: uncertain/satisfied/satisfied",
+      "F11_narrative_consequence.persona: uncertain/satisfied/satisfied",
+      "FE_R2_role2_only.justification: uncertain/satisfied/satisfied",
+      "FE_BOTH_dual_role.justification: uncertain/satisfied/satisfied",
+      "FE_BOTH_dual_role.evidence: uncertain/satisfied/satisfied"
+    ],
+    "disallowedFlips": [],
+    "reasonCodeFlips": [],
+    "causeFlips": [
+      "F3_selfrating_persona.context: model_uncertain/-/model_uncertain",
+      "F7_sourced_but_faceless.evidence: coherence_mismatch/-/-",
+      "F11_narrative_consequence.persona: model_uncertain/-/-",
+      "F13_three_topic_platter.context: duplicate_span/model_uncertain/duplicate_span",
+      "FE_R2_role2_only.justification: model_uncertain/-/-",
+      "FE_BOTH_dual_role.justification: model_uncertain/-/-",
+      "FE_BOTH_dual_role.evidence: benefit_source_only/-/-"
+    ],
+    "rationaleKeySamples": [
+      {
+        "fixture": "F11_narrative_consequence",
+        "perRun": [
+          {
+            "persona": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "by_cause.persona.model_uncertain",
+              "copy": "A possible user was mentioned, but this scan could not confirm a particular person or group."
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "justification": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "by_cause.justification.model_uncertain",
+              "copy": "Reasoning about why this matters was detected, but could not be confirmed from the text alone."
+            },
+            "evidence": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "justification": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "by_cause.justification.model_uncertain",
+              "copy": "Reasoning about why this matters was detected, but could not be confirmed from the text alone."
+            },
+            "evidence": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "justification": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "by_cause.justification.model_uncertain",
+              "copy": "Reasoning about why this matters was detected, but could not be confirmed from the text alone."
+            },
+            "evidence": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            }
+          }
+        ]
+      },
+      {
+        "fixture": "FE_R2_role2_only",
+        "perRun": [
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "justification": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "by_cause.justification.model_uncertain",
+              "copy": "Reasoning about why this matters was detected, but could not be confirmed from the text alone."
+            },
+            "evidence": {
+              "status": "uncertain",
+              "cause": "benefit_source_only",
+              "key": "by_cause.evidence.benefit_source_only",
+              "copy": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening."
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "justification": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "evidence": {
+              "status": "uncertain",
+              "cause": "benefit_source_only",
+              "key": "by_cause.evidence.benefit_source_only",
+              "copy": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening."
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "justification": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "evidence": {
+              "status": "uncertain",
+              "cause": "benefit_source_only",
+              "key": "by_cause.evidence.benefit_source_only",
+              "copy": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening."
+            }
+          }
+        ]
+      },
+      {
+        "fixture": "F13_three_topic_platter",
+        "perRun": [
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "context": {
+              "status": "uncertain",
+              "cause": "duplicate_span",
+              "key": "by_cause.context.duplicate_span",
+              "copy": "The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed."
+            },
+            "justification": {
+              "status": "missing",
+              "cause": null,
+              "key": "justification.missing.anchor_satisfied",
+              "copy": "You described what the problem is; what happens if it stays unsolved was not detected in this scan."
+            },
+            "evidence": {
+              "status": "uncertain",
+              "cause": "coherence_mismatch",
+              "key": "by_cause.evidence.coherence_mismatch",
+              "copy": "A source was detected, but it concerns a different matter from the problem stated in your text."
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "context": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "by_cause.context.model_uncertain",
+              "copy": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears."
+            },
+            "justification": {
+              "status": "missing",
+              "cause": null,
+              "key": "justification.missing.anchor_satisfied",
+              "copy": "You described what the problem is; what happens if it stays unsolved was not detected in this scan."
+            },
+            "evidence": {
+              "status": "uncertain",
+              "cause": "coherence_mismatch",
+              "key": "by_cause.evidence.coherence_mismatch",
+              "copy": "A source was detected, but it concerns a different matter from the problem stated in your text."
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "context": {
+              "status": "uncertain",
+              "cause": "duplicate_span",
+              "key": "by_cause.context.duplicate_span",
+              "copy": "The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed."
+            },
+            "justification": {
+              "status": "missing",
+              "cause": null,
+              "key": "justification.missing.anchor_satisfied",
+              "copy": "You described what the problem is; what happens if it stays unsolved was not detected in this scan."
+            },
+            "evidence": {
+              "status": "uncertain",
+              "cause": "coherence_mismatch",
+              "key": "by_cause.evidence.coherence_mismatch",
+              "copy": "A source was detected, but it concerns a different matter from the problem stated in your text."
+            }
+          }
+        ]
+      },
+      {
+        "fixture": "F8_second_language",
+        "perRun": [
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "justification": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "by_cause.justification.model_uncertain",
+              "copy": "Reasoning about why this matters was detected, but could not be confirmed from the text alone."
+            },
+            "evidence": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "justification": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "by_cause.justification.model_uncertain",
+              "copy": "Reasoning about why this matters was detected, but could not be confirmed from the text alone."
+            },
+            "evidence": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            },
+            "justification": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "by_cause.justification.model_uncertain",
+              "copy": "Reasoning about why this matters was detected, but could not be confirmed from the text alone."
+            },
+            "evidence": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null,
+              "copy": ""
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "confusion": {
+    "persona": {
+      "missing->missing": 1,
+      "satisfied->satisfied": 10,
+      "uncertain->uncertain": 2,
+      "missing|uncertain->missing": 1,
+      "satisfied->uncertain": 1,
+      "satisfied|uncertain->satisfied": 2
+    },
+    "problem": {
+      "missing->missing": 2,
+      "satisfied->satisfied": 13,
+      "uncertain->uncertain": 2
+    },
+    "context": {
+      "missing->missing": 2,
+      "uncertain->uncertain": 2,
+      "satisfied->uncertain": 1,
+      "satisfied->satisfied": 6,
+      "missing|uncertain->uncertain": 1,
+      "uncertain|satisfied->satisfied": 1,
+      "satisfied|uncertain->uncertain": 1,
+      "satisfied|uncertain->satisfied": 3
+    },
+    "justification": {
+      "missing->missing": 5,
+      "satisfied->satisfied": 3,
+      "uncertain->uncertain": 2,
+      "missing|uncertain->missing": 3,
+      "uncertain->missing": 1,
+      "uncertain|satisfied->uncertain": 1,
+      "satisfied|uncertain->uncertain": 1,
+      "satisfied->uncertain": 1
+    },
+    "evidence": {
+      "missing->missing": 5,
+      "missing->uncertain": 1,
+      "satisfied->satisfied": 5,
+      "satisfied->uncertain": 2,
+      "satisfied|uncertain->satisfied": 2,
+      "uncertain->uncertain": 2
+    }
+  },
+  "runs": [
+    [
+      {
+        "fixtureId": "F1_vague_intent",
+        "statuses": {
+          "persona": "missing",
+          "problem": "missing",
+          "context": "missing",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": "solution_as_problem",
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "cold_start.persona.if_solution_as_problem",
+          "problem": "cold_start.problem",
+          "context": "cold_start.context",
+          "justification": "cold_start.justification",
+          "evidence": "cold_start.evidence"
+        },
+        "rationales": {
+          "persona": "No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it.",
+          "problem": "No definition of the problem was detected. The text states an intention to build, and does not state what is going wrong for anyone right now.",
+          "context": "No description of the usage scenario was detected. Nobody has been placed in a situation yet.",
+          "justification": "No explanation of the problem's importance was detected. Nothing in the text states what is at stake.",
+          "evidence": "No data or observation was detected. Nothing outside your own statement stands behind what you wrote."
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "F2_causal_trap",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "by_cause.context.model_uncertain",
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.reason_codes.unsourced_claim.default"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+          "justification": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "evidence": "You wrote that this affects many people, but did not state how that quantity was arrived at. A scale was claimed; nothing was detected that establishes it."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F3_selfrating_persona",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "uncertain",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "self_rating"
+        },
+        "causes": {
+          "persona": null,
+          "problem": "model_uncertain",
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": "by_cause.problem.model_uncertain",
+          "context": "by_cause.context.model_uncertain",
+          "justification": "justification.missing.anchor_unsatisfied",
+          "evidence": "evidence.reason_codes.self_rating"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "A difficulty was detected, but this scan could not confirm what fails, or for whom.",
+          "context": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+          "justification": "No explanation of the problem's importance was detected, and no defined problem was detected either. The text does not state what is at stake.",
+          "evidence": "Numbers were detected in what you wrote, and they describe a preference rather than the problem. The figures record what the user wants, and do not record how often or how badly the difficulty occurs."
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F4_full_pass",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F5_cause_not_stake",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "evidence": "You described what the problem is, and no personal observation, data, or feedback from others was detected. The problem currently rests on your own statement alone."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F6_stakes_without_problem",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "missing",
+          "context": "missing",
+          "justification": "uncertain",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "by_cause.persona.model_uncertain",
+          "problem": "problem.missing.anchor_unsatisfied",
+          "context": "context.missing.anchor_unsatisfied",
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "evidence.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "persona": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
+          "problem": "No definition of the problem was detected, and no specific user was detected either. The text says what would be made, and does not say who is facing what failure.",
+          "context": "No description of the usage scenario was detected, and no specific user was detected either. The text does not place anyone anywhere.",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": "No data or observation was detected, and no defined problem was detected either. The text asserts a situation with nothing standing behind the assertion."
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F7_sourced_but_faceless",
+        "statuses": {
+          "persona": "missing",
+          "problem": "uncertain",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": "model_uncertain",
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": "coherence_mismatch"
+        },
+        "rationaleKeys": {
+          "persona": "persona.missing.anchor_na",
+          "problem": "by_cause.problem.model_uncertain",
+          "context": "by_cause.context.model_uncertain",
+          "justification": "justification.missing.anchor_unsatisfied",
+          "evidence": "by_cause.evidence.coherence_mismatch"
+        },
+        "rationales": {
+          "persona": "No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it.",
+          "problem": "A difficulty was detected, but this scan could not confirm what fails, or for whom.",
+          "context": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+          "justification": "No explanation of the problem's importance was detected, and no defined problem was detected either. The text does not state what is at stake.",
+          "evidence": "A source was detected, but it concerns a different matter from the problem stated in your text."
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F8_second_language",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": ""
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F9_real_lowband_A",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "by_cause.context.model_uncertain",
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+          "justification": "You described what the problem is; what happens if it stays unsolved was not detected in this scan.",
+          "evidence": "You described what the problem is, and no personal observation, data, or feedback from others was detected. The problem currently rests on your own statement alone."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F10_survey_attribution",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "by_cause.persona.model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
+          "problem": "",
+          "context": "",
+          "justification": "You described what the problem is; what happens if it stays unsolved was not detected in this scan.",
+          "evidence": ""
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F11_narrative_consequence",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "by_cause.persona.model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
+          "problem": "",
+          "context": "",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": ""
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F13_three_topic_platter",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "duplicate_span",
+          "justification": null,
+          "evidence": "coherence_mismatch"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "by_cause.context.duplicate_span",
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": "by_cause.evidence.coherence_mismatch"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed.",
+          "justification": "You described what the problem is; what happens if it stays unsolved was not detected in this scan.",
+          "evidence": "A source was detected, but it concerns a different matter from the problem stated in your text."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F14_same_project_facets",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_R1_role1_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "evidence": ""
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_R2_role2_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": "benefit_source_only"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "by_cause.evidence.benefit_source_only"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_BOTH_dual_role",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": "benefit_source_only"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "by_cause.evidence.benefit_source_only"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F15_long_text",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    ],
+    [
+      {
+        "fixtureId": "F1_vague_intent",
+        "statuses": {
+          "persona": "missing",
+          "problem": "missing",
+          "context": "missing",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": "solution_as_problem",
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "cold_start.persona.if_solution_as_problem",
+          "problem": "cold_start.problem",
+          "context": "cold_start.context",
+          "justification": "cold_start.justification",
+          "evidence": "cold_start.evidence"
+        },
+        "rationales": {
+          "persona": "No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it.",
+          "problem": "No definition of the problem was detected. The text states an intention to build, and does not state what is going wrong for anyone right now.",
+          "context": "No description of the usage scenario was detected. Nobody has been placed in a situation yet.",
+          "justification": "No explanation of the problem's importance was detected. Nothing in the text states what is at stake.",
+          "evidence": "No data or observation was detected. Nothing outside your own statement stands behind what you wrote."
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "F2_causal_trap",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "by_cause.context.model_uncertain",
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.reason_codes.unsourced_claim.default"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+          "justification": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "evidence": "You wrote that this affects many people, but did not state how that quantity was arrived at. A scale was claimed; nothing was detected that establishes it."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F3_selfrating_persona",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "uncertain",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "self_rating"
+        },
+        "causes": {
+          "persona": null,
+          "problem": "model_uncertain",
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": "by_cause.problem.model_uncertain",
+          "context": null,
+          "justification": "justification.missing.anchor_unsatisfied",
+          "evidence": "evidence.reason_codes.self_rating"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "A difficulty was detected, but this scan could not confirm what fails, or for whom.",
+          "context": "",
+          "justification": "No explanation of the problem's importance was detected, and no defined problem was detected either. The text does not state what is at stake.",
+          "evidence": "Numbers were detected in what you wrote, and they describe a preference rather than the problem. The figures record what the user wants, and do not record how often or how badly the difficulty occurs."
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F4_full_pass",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F5_cause_not_stake",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "evidence": "You described what the problem is, and no personal observation, data, or feedback from others was detected. The problem currently rests on your own statement alone."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F6_stakes_without_problem",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "missing",
+          "context": "missing",
+          "justification": "uncertain",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "by_cause.persona.model_uncertain",
+          "problem": "problem.missing.anchor_unsatisfied",
+          "context": "context.missing.anchor_unsatisfied",
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "evidence.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "persona": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
+          "problem": "No definition of the problem was detected, and no specific user was detected either. The text says what would be made, and does not say who is facing what failure.",
+          "context": "No description of the usage scenario was detected, and no specific user was detected either. The text does not place anyone anywhere.",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": "No data or observation was detected, and no defined problem was detected either. The text asserts a situation with nothing standing behind the assertion."
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F7_sourced_but_faceless",
+        "statuses": {
+          "persona": "missing",
+          "problem": "uncertain",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": "model_uncertain",
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "persona.missing.anchor_na",
+          "problem": "by_cause.problem.model_uncertain",
+          "context": "by_cause.context.model_uncertain",
+          "justification": "justification.missing.anchor_unsatisfied",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it.",
+          "problem": "A difficulty was detected, but this scan could not confirm what fails, or for whom.",
+          "context": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+          "justification": "No explanation of the problem's importance was detected, and no defined problem was detected either. The text does not state what is at stake.",
+          "evidence": ""
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F8_second_language",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": ""
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F9_real_lowband_A",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "by_cause.context.model_uncertain",
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+          "justification": "You described what the problem is; what happens if it stays unsolved was not detected in this scan.",
+          "evidence": "You described what the problem is, and no personal observation, data, or feedback from others was detected. The problem currently rests on your own statement alone."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F10_survey_attribution",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "by_cause.persona.model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
+          "problem": "",
+          "context": "",
+          "justification": "You described what the problem is; what happens if it stays unsolved was not detected in this scan.",
+          "evidence": ""
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F11_narrative_consequence",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": ""
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F13_three_topic_platter",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": "coherence_mismatch"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "by_cause.context.model_uncertain",
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": "by_cause.evidence.coherence_mismatch"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+          "justification": "You described what the problem is; what happens if it stays unsolved was not detected in this scan.",
+          "evidence": "A source was detected, but it concerns a different matter from the problem stated in your text."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F14_same_project_facets",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_R1_role1_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "evidence": ""
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_R2_role2_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "benefit_source_only"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "by_cause.evidence.benefit_source_only"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening."
+        },
+        "priority": "evidence",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_BOTH_dual_role",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F15_long_text",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    ],
+    [
+      {
+        "fixtureId": "F1_vague_intent",
+        "statuses": {
+          "persona": "missing",
+          "problem": "missing",
+          "context": "missing",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": "solution_as_problem",
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "cold_start.persona.if_solution_as_problem",
+          "problem": "cold_start.problem",
+          "context": "cold_start.context",
+          "justification": "cold_start.justification",
+          "evidence": "cold_start.evidence"
+        },
+        "rationales": {
+          "persona": "No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it.",
+          "problem": "No definition of the problem was detected. The text states an intention to build, and does not state what is going wrong for anyone right now.",
+          "context": "No description of the usage scenario was detected. Nobody has been placed in a situation yet.",
+          "justification": "No explanation of the problem's importance was detected. Nothing in the text states what is at stake.",
+          "evidence": "No data or observation was detected. Nothing outside your own statement stands behind what you wrote."
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "F2_causal_trap",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "by_cause.context.model_uncertain",
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.reason_codes.unsourced_claim.default"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+          "justification": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "evidence": "You wrote that this affects many people, but did not state how that quantity was arrived at. A scale was claimed; nothing was detected that establishes it."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F3_selfrating_persona",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "uncertain",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "self_rating"
+        },
+        "causes": {
+          "persona": null,
+          "problem": "model_uncertain",
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": "by_cause.problem.model_uncertain",
+          "context": "by_cause.context.model_uncertain",
+          "justification": "justification.missing.anchor_unsatisfied",
+          "evidence": "evidence.reason_codes.self_rating"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "A difficulty was detected, but this scan could not confirm what fails, or for whom.",
+          "context": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+          "justification": "No explanation of the problem's importance was detected, and no defined problem was detected either. The text does not state what is at stake.",
+          "evidence": "Numbers were detected in what you wrote, and they describe a preference rather than the problem. The figures record what the user wants, and do not record how often or how badly the difficulty occurs."
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F4_full_pass",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F5_cause_not_stake",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "evidence": "You described what the problem is, and no personal observation, data, or feedback from others was detected. The problem currently rests on your own statement alone."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F6_stakes_without_problem",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "missing",
+          "context": "missing",
+          "justification": "uncertain",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "by_cause.persona.model_uncertain",
+          "problem": "problem.missing.anchor_unsatisfied",
+          "context": "context.missing.anchor_unsatisfied",
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "evidence.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "persona": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
+          "problem": "No definition of the problem was detected, and no specific user was detected either. The text says what would be made, and does not say who is facing what failure.",
+          "context": "No description of the usage scenario was detected, and no specific user was detected either. The text does not place anyone anywhere.",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": "No data or observation was detected, and no defined problem was detected either. The text asserts a situation with nothing standing behind the assertion."
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F7_sourced_but_faceless",
+        "statuses": {
+          "persona": "missing",
+          "problem": "uncertain",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": "model_uncertain",
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "persona.missing.anchor_na",
+          "problem": "by_cause.problem.model_uncertain",
+          "context": "by_cause.context.model_uncertain",
+          "justification": "justification.missing.anchor_unsatisfied",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it.",
+          "problem": "A difficulty was detected, but this scan could not confirm what fails, or for whom.",
+          "context": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+          "justification": "No explanation of the problem's importance was detected, and no defined problem was detected either. The text does not state what is at stake.",
+          "evidence": ""
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F8_second_language",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": ""
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F9_real_lowband_A",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "by_cause.context.model_uncertain",
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+          "justification": "You described what the problem is; what happens if it stays unsolved was not detected in this scan.",
+          "evidence": "You described what the problem is, and no personal observation, data, or feedback from others was detected. The problem currently rests on your own statement alone."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F10_survey_attribution",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "by_cause.persona.model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
+          "problem": "",
+          "context": "",
+          "justification": "You described what the problem is; what happens if it stays unsolved was not detected in this scan.",
+          "evidence": ""
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F11_narrative_consequence",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": ""
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F13_three_topic_platter",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "duplicate_span",
+          "justification": null,
+          "evidence": "coherence_mismatch"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "by_cause.context.duplicate_span",
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": "by_cause.evidence.coherence_mismatch"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed.",
+          "justification": "You described what the problem is; what happens if it stays unsolved was not detected in this scan.",
+          "evidence": "A source was detected, but it concerns a different matter from the problem stated in your text."
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F14_same_project_facets",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_R1_role1_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "evidence": ""
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_R2_role2_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "benefit_source_only"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "by_cause.evidence.benefit_source_only"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening."
+        },
+        "priority": "evidence",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_BOTH_dual_role",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F15_long_text",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ]
+}

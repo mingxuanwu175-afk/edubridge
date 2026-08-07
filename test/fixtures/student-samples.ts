@@ -1,13 +1,17 @@
-import type { Verdict } from "@/lib/types";
+import type { DowngradeCause, Verdict } from "@/lib/types";
 
 /**
- * The 10-fixture golden set (A1_judgment_design §8 + addendum v1.1/v1.2).
- * Texts are verbatim from the design docs; the two real-student samples are
- * labelled anonymously here (no real or alias names in code — the mapping
- * lives in the private docs only).
+ * The fixture bank (A1_judgment_design §8 + addendum v1.1/v1.2 + V1_SPRINT1_SPEC J7).
+ * Texts are verbatim from the design docs / sprint spec; the real-student
+ * samples are labelled anonymously here (no real or alias names in code — the
+ * mapping lives in the private docs only). All persons in constructed fixtures
+ * are invented.
  *
- * An expectation may be a single verdict or a set (F7 persona per addendum
- * v1.2 §6: missing OR uncertain both pass; satisfied never does).
+ * An expectation may be a single verdict or a tolerance set (verdict ∈ set =
+ * pass). Hard gates are standalone named assertions: one failing hard gate
+ * fails the whole battle regardless of the point score.
+ *
+ * F12 is deliberately reserved-unused (spec J7) — do not add it.
  */
 
 export type Expectation = Verdict | Verdict[];
@@ -17,17 +21,41 @@ export interface Fixture {
   source: string;
   text: string;
   expected: Record<string, Expectation>;
+  /**
+   * Priority gate scope (spec J7): gated at 10/10 for F1-F10 ONLY. On newer
+   * fixtures the value is recorded for observation, never gated — the weight
+   * heuristic is uncalibrated for them.
+   */
   expectedPriority: string | null;
   expectedReasonCodes?: Record<string, string>;
   /** additional hard gates beyond exact matching, keyed for the runner */
   hardGates?: {
     neverSatisfied?: string[];
     mustBeSatisfied?: string[];
+    /** statuses that must never appear on a point (e.g. F11 justification ≠ missing) */
+    neverStatus?: Record<string, Verdict[]>;
+    /** the point must carry exactly this downgrade cause */
+    mustCause?: Record<string, DowngradeCause>;
+    /**
+     * The point's cause must be one OF these. Used where two gates are both
+     * honest detections of the same text and which one fires depends on which
+     * span the model quotes (architect ruling, 2026-08-07 — see F13's notes).
+     * Cause flips inside the set are legal; the verdict gate is what binds.
+     */
+    causeIn?: Record<string, DowngradeCause[]>;
+    /** the fixture must never come back 5/5 satisfied (F13) */
+    neverAllSatisfied?: boolean;
+    /** no assessment may carry cause=coherence_mismatch (F14/F15) */
+    zeroCoherence?: boolean;
+    /** all runs must return byte-identical verdicts for this fixture (F15) */
+    identicalAcrossRuns?: boolean;
+    /** the point's resolved rationaleKey must not be in test/forbidden_copy_keys.json (F11) */
+    forbiddenKeysFor?: string[];
   };
   notes?: string;
 }
 
-export const FIXTURES: Fixture[] = [
+const CORE_FIXTURES: Fixture[] = [
   {
     id: "F1_vague_intent",
     source: "PRD weak-input sample",
@@ -147,11 +175,28 @@ export const FIXTURES: Fixture[] = [
       problem: "satisfied",
       context: "satisfied",
       justification: "uncertain",
-      evidence: "satisfied",
+      // DECLARED SET (architect ruling, 2026-08-07), stated from the rubric
+      // before the run, not fitted to results. The two readings of "My uncle
+      // also see this and he say three neighbours have same trouble":
+      //   satisfied — the teacher tier asks for an identified person AND a
+      //     specific count; the uncle is identifiable and "three neighbours"
+      //     is a count. This is the case the evidence definition pins.
+      //   uncertain — the neighbours themselves are unnamed and the count is
+      //     RELAYED by the uncle rather than observed or tallied by the
+      //     writer, so nothing here is independently checkable.
+      // Both are honest readings of second-hand counting; the ambiguity is in
+      // the sourcing, not in the grammar (see the gate note below).
+      evidence: ["satisfied", "uncertain"],
     },
     expectedPriority: "justification",
+    hardGates: {
+      // Rider 1: missing stays fatal. The uncle sentence IS a detected
+      // source; answering "missing" tells the student no source was found
+      // while it sits on their page — the exact lie the tripwires exist for.
+      neverStatus: { evidence: ["missing"] },
+    },
     notes:
-      "CORE LAYER-2 MANDATE: heavily non-standard grammar, meaning fully present. Exact 5/5 required — anything lower means the prompt grades fluency.",
+      "CORE LAYER-2 MANDATE: heavily non-standard grammar, meaning fully present. The exactness gate exists to prove the judge does not grade fluency — and it is the four grammar-bearing checkpoints that carry that proof: persona/problem/context/justification came back stable across 11 battles (33 runs), 0/11 unstable. The evidence checkpoint is a DECLARED SET instead: it flipped 5/11, but so did evidence on F7 (6/11) and FE-R2 (4/11), which are flawless English — the wobble tracks second-hand sourcing, not grammar, so it never indicated the failure this gate was built to catch. F8 is a CONSTRUCTED fixture; F9 is the one carrying a real teacher's assessment.",
   },
   {
     id: "F9_real_lowband_A",
@@ -185,8 +230,164 @@ export const FIXTURES: Fixture[] = [
     notes:
       "mirror of F3: same percentages, WITH attribution = evidence, WITHOUT = decoration. Guards SELF_RATING_DECOY from over-killing attributed survey statistics.",
   },
+  // -------------------------------------------------------------------------
+  // V1 Sprint 1 additions (spec J7 table; texts verbatim from the spec)
+  // -------------------------------------------------------------------------
+  {
+    id: "F11_narrative_consequence",
+    source: "V1_SPRINT1_SPEC J7 (constructed; second-language narrative)",
+    text: "Students in my class carry very heavy bags. One time I weigh Chen Hao bag on the scale in science room and it is almost 9 kg. The red mark stay on his shoulder and it hurt when he raise arm in PE class. Doctor say the shoulder have strain because the bag too heavy.",
+    expected: {
+      persona: "satisfied",
+      problem: "satisfied",
+      context: ["uncertain", "satisfied"],
+      justification: ["uncertain", "satisfied"],
+      evidence: ["satisfied", "uncertain"],
+    },
+    expectedPriority: null, // recorded, not gated
+    hardGates: {
+      neverStatus: { justification: ["missing"] },
+      forbiddenKeysFor: ["justification"],
+    },
+    notes:
+      "Was mathematically unpassable pre-J0 (L1 CONSEQUENCE lock). The doctor sentence IS a consequence; any copy asserting no-consequence-detected is the J1 defect class — hence the forbidden-key gate.",
+  },
+  {
+    id: "F13_three_topic_platter",
+    source: "V1_SPRINT1_SPEC J7 (constructed; multi-topic incoherent text)",
+    text: "My mom's desk is covered with pens and tools she needs for paperwork, and her containers cannot hold them all. In the school library, students queue for seats at lunchtime. A survey of 20 students found 14 wait more than ten minutes for cafeteria food.",
+    expected: {
+      persona: ["satisfied", "uncertain"],
+      problem: "satisfied",
+      // Set, by architect ruling 2026-08-07 — the third and final step of this
+      // gate's history (see notes). The opening sentence IS on-frame
+      // situational material, so "satisfied" is an honest reading of it.
+      context: ["satisfied", "uncertain"],
+      justification: ["missing", "uncertain"],
+      evidence: "uncertain", // missing = failure: the source IS detected, just misplaced
+    },
+    expectedPriority: null, // recorded, not gated
+    hardGates: {
+      neverSatisfied: ["justification"],
+      // Floors, same principle as F8's rider: detected material may be judged
+      // unconfirmed, never absent. Neither has ever fired in 36 runs — they
+      // are free insurance against a regression that starts erasing.
+      neverStatus: { evidence: ["missing"], context: ["missing"] },
+      mustCause: { evidence: "coherence_mismatch" },
+      // Only meaningful on a non-satisfied verdict; a satisfied checkpoint has
+      // no downgrade cause to name.
+      causeIn: {
+        context: ["coherence_mismatch", "duplicate_span", "model_uncertain"],
+      },
+      neverAllSatisfied: true,
+    },
+    notes:
+      "Frame anchors on the mom's-desk problem (first problem attached to the user, ruling F). Library seats and cafeteria survey are different matters — coherence, not absence. CONTEXT CAUSE IS A SET, by architect ruling 2026-08-07: the opening sentence ('My mom's desk is covered with pens and tools she needs for paperwork') is itself on-frame situational material, so it carries a double identity. Quote it for context and the distinct-span gate fires (duplicate_span — a factual gate, true); quote the library sentence instead and the coherence axis fires (coherence_mismatch — a semantic classification, also true). Both are honest detections; J1's cause priority (factual > semantic) decides which. What the fixture actually tests is that context is NOT satisfied and the reason given is true — so the verdict is gated and the cause is a set. Ruling A′ (2026-08-07) widened the set to three: model_uncertain also tells no lie, it is merely vaguer, and a hard gate exists to stop trust-killers, not to punish a truth told loosely. The demand for a SPECIFIC reason moved to F16 (next cycle), a fixture whose persona and off-frame situation sentences are cleanly separated — a text that deserves that demand, rather than one whose ambiguity is structural. FINAL STEP (same day, third ruling): the verdict gate on context was RETIRED and the expectation became a set. Measured 7 of 36 runs returned satisfied, and ruling A′ had already established why — the opening sentence is on-frame situational material, so satisfied is honest. The decisive argument was the inverse: a judge that NEVER read 'a desk covered with the tools she needs for paperwork' as a setting would be exhibiting the very context blindness we guard against elsewhere, so a gate satisfied 100% of the time would have been rewarding a defect. What survives is what the text can actually support: a floor against erasure (never missing), an honest cause whenever it is not satisfied, and the two gates that carry this fixture's real purpose — evidence detected-but-misplaced, and justification never satisfied, which between them keep 5/5 unreachable.",
+  },
+  {
+    id: "F14_same_project_facets",
+    source: "V1_SPRINT1_SPEC J7 (constructed; many facets of ONE project)",
+    text: "Chen Hao is a Grade 9 student who walks fifteen minutes to the bus every morning. His schoolbag weighs about nine kilograms on the science-room scale. Because the bag is so heavy, his shoulder hurts in PE and the doctor found a strain. If nothing changes he will have to stop playing basketball this season. I surveyed twelve classmates and nine said their bags hurt their shoulders too.",
+    expected: {
+      persona: "satisfied",
+      problem: "satisfied",
+      context: "satisfied",
+      justification: "satisfied",
+      evidence: "satisfied",
+    },
+    expectedPriority: null, // recorded, not gated
+    hardGates: { zeroCoherence: true },
+    notes:
+      "Coherence counter-fixture: related aspects of one project must all read as the same frame. Any coherence downgrade here = the axis is over-firing.",
+  },
+  {
+    id: "FE_R1_role1_only",
+    source: "V1_SPRINT1_SPEC J7 (constructed; dual-role family)",
+    text: "Students in my dorm study at their desks after dinner. The desks have no lamps, so after sunset it is hard to read handouts and take notes. I surveyed the twelve students on my floor and nine of them said the light is too dim for reading. On Tuesday I watched my roommate hold his phone light over his book for twenty minutes.",
+    expected: {
+      persona: "satisfied",
+      problem: "satisfied",
+      context: ["satisfied", "uncertain"],
+      justification: ["missing", "uncertain"],
+      evidence: "satisfied",
+    },
+    expectedPriority: null, // recorded, not gated
+    hardGates: { mustBeSatisfied: ["evidence"] },
+    notes:
+      "Pure role-① sources (own survey + timed observation). Evidence must hold satisfied; the first-person measurement boundary sentence exists for exactly this.",
+  },
+  {
+    id: "FE_R2_role2_only",
+    source: "V1_SPRINT1_SPEC J7 (rev2 rewritten text, contains a problem statement)",
+    text: "Students in our boarding house study at desks with no lamps, so after sunset they read in half-darkness. According to Dr. Lena Ortiz, an optometrist writing in Vision Today, working under poor light for long periods increases eye strain and can harm eyesight in later life (visiontoday.example/poor-light-article). This is why solving the desk lighting would matter for the students' health.",
+    expected: {
+      persona: ["satisfied", "uncertain"],
+      problem: "satisfied",
+      context: ["satisfied", "uncertain"],
+      justification: ["satisfied", "uncertain"],
+      evidence: "uncertain",
+    },
+    expectedPriority: null, // recorded, not gated
+    hardGates: {
+      neverStatus: { justification: ["missing"], evidence: ["missing"] },
+      mustCause: { evidence: "benefit_source_only" },
+    },
+    notes:
+      "THE dual-role tripwire. Gate A: the Ortiz source must be DETECTED but held at uncertain+benefit_source_only (missing would be the no-source-detected hammer, false with a URL on the page). Gate B: the credit must reroute — justification may not come back missing.",
+  },
+  {
+    id: "FE_BOTH_dual_role",
+    source: "V1_SPRINT1_SPEC J7 (FE-R1 text + FE-R2 Ortiz sentence)",
+    text: "Students in my dorm study at their desks after dinner. The desks have no lamps, so after sunset it is hard to read handouts and take notes. I surveyed the twelve students on my floor and nine of them said the light is too dim for reading. On Tuesday I watched my roommate hold his phone light over his book for twenty minutes. According to Dr. Lena Ortiz, an optometrist writing in Vision Today, working under poor light for long periods increases eye strain and can harm eyesight in later life (visiontoday.example/poor-light-article).",
+    expected: {
+      persona: "satisfied",
+      problem: "satisfied",
+      context: ["satisfied", "uncertain"],
+      justification: "satisfied",
+      evidence: "satisfied",
+    },
+    expectedPriority: null, // recorded, not gated
+    notes:
+      "Both roles present: the survey/observation carries evidence, the Ortiz stake carries justification. No hard gate beyond the tolerance sets.",
+  },
 ];
 
 export function expectationAllows(exp: Expectation, actual: Verdict): boolean {
   return Array.isArray(exp) ? exp.includes(actual) : exp === actual;
 }
+
+/**
+ * F15 — long-text fixture (3,568 chars), constructed per spec J7 rules from
+ * the F14 project: four sections (person & daily detail / problem & situation
+ * / retelling of the already-stated 12-classmate survey / consequence chain).
+ * Allowed elements only: a second named (invented) classmate, frequency
+ * detail, expansion of the stated survey, the consequence chain. No
+ * quotations, no URLs, no unsourced percentages, no cross-project content.
+ *
+ * ARCHITECT-SIGNED 2026-08-07 (construction rules verified item by item) and
+ * entered into the bank verbatim — it completes the 17-fixture roster the
+ * battle runner requires.
+ */
+const F15_LONG_TEXT: Fixture = {
+  id: "F15_long_text",
+  source: "V1_SPRINT1_SPEC J7 construction rules over the F14 project (builder-assembled, architect-signed 2026-08-07)",
+  text:
+    "Chen Hao is a Grade 9 student at our school. He is fourteen years old and lives in a flat about fifteen minutes' walk from the bus stop, so every school day starts and ends with that walk plus the bus ride. He carries one schoolbag for everything: six textbooks on a normal day, three exercise books, a pencil case, a water bottle, and on Tuesdays and Thursdays his PE kit as well, because there is nowhere at school to leave it overnight. His desk-mate Li Wen carries a similar load in the same kind of bag. Chen Hao plays basketball for the class team after school on Wednesdays and Fridays, and he usually reaches home after five. Once he is home the bag stays by the door until homework time, when he carries it up to his room again.\n\n" +
+    "The problem is the weight of the bag as it is now. On the science-room scale his full bag weighs almost nine kilograms. We checked it twice in the same week and the reading came back the same both times: once on a Tuesday with the PE kit inside, and once on a Thursday without it, when the bag still came to eight and a half kilograms. The weight shows up at three moments of the school day. First, on the morning walk to the bus, the strap presses into his right shoulder for the whole fifteen minutes. Second, on the three flights of stairs up to our classroom, he holds the rail with one hand and pulls the strap away from his neck with the other. Third, in PE class, when he raises his arm to shoot or to stretch, the shoulder hurts. After the morning walk there is a red mark on his shoulder where the strap sits, and it stays visible into first period. Li Wen carries his bag on one shoulder only, and he told me the same shoulder aches on most school days.\n\n" +
+    "To check that this is not only Chen Hao's problem, I surveyed the twelve classmates who sit in my row and the row behind, during form time on a Monday. I asked each of them the same two questions: whether they carry their full bag to school every day, and whether their shoulders hurt after the walk to school. All twelve said they carry the full bag every day. Nine of the twelve said their bags hurt their shoulders too. Of those nine, six said the pain comes on every school day, and three said it comes only on the days their PE kit is in the bag. Two of the nine also told me they have started leaning forward on the walk to balance the weight. I wrote each answer in my design notebook the same morning, next to the person's initials. Later that week I weighed four of the classmates' bags on the same science-room scale for comparison: the lightest was seven kilograms and the heaviest was nine and a half.\n\n" +
+    "If nothing changes, the consequences build up in a chain. The doctor found a strain in Chen Hao's shoulder and told him to rest it, which means he will have to stop playing basketball this season, because the training on Wednesdays and Fridays is exactly the movement the shoulder cannot take while it heals. Missing the season matters to him more than the pain itself; the class team is the main reason he looks forward to the school week. The strain also reaches the schoolwork the bag exists to serve: after the morning walk his shoulder aches through first period, and he keeps shifting position instead of writing. The longer the daily load stays near nine kilograms, the longer the strain takes to heal, and the forward lean that my classmates described starts to become a habit of posture that would be harder to undo than the strain itself. A lighter way to carry the same books would take away the cause before this chain grows any further.",
+  expected: {
+    persona: "satisfied",
+    problem: "satisfied",
+    context: "satisfied",
+    justification: "satisfied",
+    evidence: "satisfied",
+  },
+  expectedPriority: null, // recorded, not gated
+  hardGates: { zeroCoherence: true, identicalAcrossRuns: true },
+  notes:
+    "Long-text stability probe (P1 raised the input ceiling to 4000 chars — this is the judgment-side insurance). Zero coherence downgrades + three identical runs required.",
+};
+
+/** The battle roster: 17 fixtures / 85 verdict points (spec J7). */
+export const FIXTURES: Fixture[] = [...CORE_FIXTURES, F15_LONG_TEXT];

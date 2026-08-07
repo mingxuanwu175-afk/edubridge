@@ -1,7 +1,7 @@
 {
   "criterion_id": "A1",
   "schema_version": "1.0.0",
-  "content_version": "2026-08-05",
+  "content_version": "2026-08-07",
   "applied_addenda": [
     "A1_addendum_G9_and_fixtures v1.1 (G9 task layer)",
     "A1_addendum_G9_and_fixtures v1.2 (evidence default -> teacher)",
@@ -51,13 +51,20 @@
     "FIRST_PERSON_EXCLUDED": ["i", "me", "my", "myself", "我", "我的"],
     "PERSONA_ATTRIBUTE": ["age", "aged", "year old", "grade", "year ", "bio", "background", "routine", "daily", "every day", "lives", "lifestyle", "habit", "prefer", "priority", "need", "budget", "height", "left-handed", "beginner", "experienced", "岁", "年级", "习惯", "偏好", "日常"],
     "DEFICIENCY": ["problem", "issue", "difficult", "difficulty", "hard to", "struggle", "struggling", "unable", "can't", "cannot", "fail", "fails", "lack", "lacks", "lacking", "missing", "not enough", "insufficient", "only designed", "only meant", "no suitable", "unsuitable", "limited", "poor", "bad", "uncomfortable", "unsafe", "inefficient", "waste", "wastes", "annoying", "frustrating", "frustrate", "blocks", "blocking", "prevents", "interfere", "strain", "hurt", "hurts", "tired", "fatigue", "shadow", "glare", "messy", "cluttered", "too high", "too low", "too small", "too big", "too dark", "too bright", "困难", "不方便", "不够", "无法", "不能", "缺乏", "不适合", "阻挡", "浪费"],
-    "CONSEQUENCE": ["if not", "if this", "if nothing", "unless", "otherwise", "leads to", "lead to", "results in", "result in", "causes", "over time", "long term", "long-term", "in the long run", "risk", "risks", "damage", "harm", "harms", "worsen", "worse", "gets worse", "impact on", "affects their", "affecting their", "consequence", "matters because", "important because", "at stake", "health", "safety", "wellbeing", "well-being", "eyesight", "posture", "efficiency", "productivity", "concentration", "drop out", "give up", "后果", "长期", "影响到", "风险", "健康", "安全", "效率"],
+    "CONSEQUENCE": ["if not", "if this", "if nothing", "unless", "otherwise", "leads to", "lead to", "results in", "result in", "causes", "over time", "long term", "long-term", "in the long run", "risk", "risks", "damage", "harm", "harms", "worsen", "worse", "gets worse", "impact on", "affects their", "affecting their", "consequence", "matters because", "important because", "at stake", "health", "safety", "wellbeing", "well-being", "eyesight", "posture", "efficiency", "productivity", "concentration", "drop out", "give up", "strain", "sprain", "pain", "ache", "hurt", "hurts", "hurting", "injury", "injured", "后果", "长期", "影响到", "风险", "健康", "安全", "效率", "拉伤", "疼", "疼痛", "受伤"],
     "CONSEQUENCE_DECOYS_EXCLUDED": ["because", "since", "so", "therefore", "as a result of", "due to", "由于", "因为"],
     "SITUATION_PREP": ["at", "in", "on", "during", "while", "when", "after", "before", "throughout", "在", "当", "期间"],
     "SITUATION_NOUN": ["bedroom", "desk", "classroom", "home", "school", "library", "corridor", "kitchen", "office", "dorm", "night", "evening", "morning", "afternoon", "weekend", "lesson", "class", "break", "outdoors", "bus", "train", "gym", "field", "court", "stage", "clinic", "卧室", "书桌", "教室", "家里", "学校", "图书馆", "晚上", "早上", "课上"],
     "SITUATION_ACTIVITY": ["studying", "reading", "writing", "drawing", "doing homework", "revising", "working", "typing", "cooking", "eating", "walking", "playing", "practising", "practicing", "rehearsing", "waiting", "queuing", "commuting", "resting", "sleeping", "学习", "写作业", "阅读", "画画", "练习"],
     "SOURCE_MARKER": ["survey", "surveyed", "questionnaire", "interview", "interviewed", "asked", "observed", "observation", "noticed", "watched", "according to", "study", "research shows", "report", "article", "statistic", "statistics", "data", "respondents", "participants", "feedback", "told me", "told", "said that", "say", "says", "saw", "seen", "reported that", "photo", "photograph", "image shows", "measured", "counted", "witness", "问卷", "访谈", "调查", "观察", "数据", "反馈", "文章", "统计", "亲眼", "看到"],
     "SELF_RATING_DECOY": ["importance of", "priority:", "preference:", "rating", "out of 5", "out of 10", "%\\s*(important|priority|preference)"]
+  },
+  "relations": {
+    "persona": { "role": "subject" },
+    "problem": { "role": "difficulty", "anchor": "persona" },
+    "context": { "role": "setting", "anchor": "persona" },
+    "justification": { "role": "stakes", "anchor": "problem" },
+    "evidence": { "role": "support", "anchor": "problem", "roles": ["problem_exists", "supports_justification"] }
   },
   "checkpoints": [
     {
@@ -173,8 +180,8 @@
       "name_en": "Justification",
       "name_zh": "必要性论证",
       "estimated_minutes": 2,
-      "why_it_matters_en": "This is where the assessor judges whether you understand why the problem matters, not only that it exists.",
-      "why_it_matters_zh": "评估者在这里判断的是你是否理解问题为什么重要，而不只是它存在。",
+      "why_it_matters_en": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+      "why_it_matters_zh": "这一项看的是你是否理解问题为什么重要，而不只是它存在。",
       "student_description_en": "Why the problem is worth solving — what follows from it, and what gets worse if it stays.",
       "student_description_zh": "这个问题为什么值得解决——由它引出什么后果，以及如果放着不管什么会变糟。",
       "satisfied_test_en": "The text states a consequence, cost, or stake that follows from the problem persisting, distinct from the statement of the problem itself. An explanation of why the problem EXISTS is a cause, not a justification, and does not satisfy this checkpoint.",
@@ -210,7 +217,7 @@
       "name_zh": "支持性证据",
       "estimated_minutes": 2,
       "why_it_matters_en": "A need that is demonstrated reads differently from a need that is claimed.",
-      "why_it_matters_zh": "被展示出来的需求和被宣称的需求，在评估者眼里是两回事。",
+      "why_it_matters_zh": "被展示出来的需求和被宣称的需求，读起来是两回事。",
       "student_description_en": "Something outside your own assertion that shows the need is real — what was observed, counted, quoted, or sourced.",
       "student_description_zh": "在你自己的断言之外，能证明这个需求真实存在的东西——观察到的、计数的、引用的或有出处的内容。",
       "satisfied_test_en": "The text refers to a source beyond the writer's bare claim: named others who confirmed it, a count or statistic about the problem, a quotation, an interview, an article, or an image of the situation. Self-reported preference ratings are not evidence that the problem exists.",
@@ -245,6 +252,7 @@
   ],
   "task_layer": {
     "pack_id": "XCL_G9_Lighting_2025-26",
+    "evidence_role_policy": "role1_required",
     "a1_task_shape": "A1 = persona synthesis. The teacher provides an n=50 survey with aggregated results; the student's task is to synthesise the most common answers into one realistic user (majority-composite rule, avoiding extreme individuals).",
     "survey_majorities": {
       "age_13_14": 0.72,

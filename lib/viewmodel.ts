@@ -51,7 +51,9 @@ export function buildScanViewModel(
         questions,
         cp.question_set,
         history.timesTargeted[cp.id] ?? 0,
-        history.askedIds
+        history.askedIds,
+        // J5: target the question at what the judgment actually flagged.
+        a?.reasonCode ?? a?.cause ?? null
       );
       if (q) question = { id: q.id, text: lang === "zh" ? q.zh : q.en };
     }

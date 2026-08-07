@@ -1,0 +1,415 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v4.1.10 C:/Users/明轩/edubridge
+
+stdout | test/regression.test.ts > J7 regression battle (real pipeline) > meets every V1_SPRINT1_SPEC J7 gate
+
+regression report: C:\Users\明轩\edubridge\test\results\regression-2026-08-07T06-12-00-530Z.json
+{
+  "model": "claude-sonnet-5",
+  "gateDefinition": "J7: every run ≥77/85 + all hard gates; priority 10/10 scoped to F1-F10; ★2 determinism (gate-crossing flip in any run = total fail)",
+  "perRun": [
+    {
+      "run": 1,
+      "verdictPoints": "81/85 (gate ≥77)",
+      "legacySubtotal": "48/50",
+      "falsePositiveSatisfied": [],
+      "f2": "5/5",
+      "f8": "5/5",
+      "hardGateFails": [],
+      "priorityLegacy": "10/10",
+      "priorityObservedOnNewFixtures": {
+        "F11_narrative_consequence": "justification",
+        "F13_three_topic_platter": "justification",
+        "F14_same_project_facets": null,
+        "FE_R1_role1_only": "justification",
+        "FE_R2_role2_only": "justification",
+        "FE_BOTH_dual_role": "justification",
+        "F15_long_text": null
+      },
+      "misses": [
+        "F7_sourced_but_faceless.evidence: expected satisfied, got uncertain",
+        "F9_real_lowband_A.justification: expected uncertain, got missing",
+        "FE_BOTH_dual_role.justification: expected satisfied, got uncertain",
+        "FE_BOTH_dual_role.evidence: expected satisfied, got uncertain"
+      ]
+    },
+    {
+      "run": 2,
+      "verdictPoints": "84/85 (gate ≥77)",
+      "legacySubtotal": "49/50",
+      "falsePositiveSatisfied": [],
+      "f2": "5/5",
+      "f8": "5/5",
+      "hardGateFails": [
+        "FE_R2_role2_only.evidence cause must be benefit_source_only, got artifact_reference"
+      ],
+      "priorityLegacy": "10/10",
+      "priorityObservedOnNewFixtures": {
+        "F11_narrative_consequence": "justification",
+        "F13_three_topic_platter": "justification",
+        "F14_same_project_facets": null,
+        "FE_R1_role1_only": "justification",
+        "FE_R2_role2_only": "justification",
+        "FE_BOTH_dual_role": null,
+        "F15_long_text": null
+      },
+      "misses": [
+        "F9_real_lowband_A.justification: expected uncertain, got missing"
+      ]
+    },
+    {
+      "run": 3,
+      "verdictPoints": "82/85 (gate ≥77)",
+      "legacySubtotal": "47/50",
+      "falsePositiveSatisfied": [],
+      "f2": "5/5",
+      "f8": "5/5",
+      "hardGateFails": [
+        "F11_narrative_consequence.justification resolved forbidden copy key justification.reason_codes.restates_problem"
+      ],
+      "priorityLegacy": "10/10",
+      "priorityObservedOnNewFixtures": {
+        "F11_narrative_consequence": "justification",
+        "F13_three_topic_platter": "justification",
+        "F14_same_project_facets": null,
+        "FE_R1_role1_only": "justification",
+        "FE_R2_role2_only": "justification",
+        "FE_BOTH_dual_role": null,
+        "F15_long_text": null
+      },
+      "misses": [
+        "F3_selfrating_persona.context: expected satisfied, got uncertain",
+        "F7_sourced_but_faceless.evidence: expected satisfied, got uncertain",
+        "F9_real_lowband_A.justification: expected uncertain, got missing"
+      ]
+    }
+  ],
+  "j0SideEffectF7Justification": [
+    "missing",
+    "missing",
+    "missing"
+  ],
+  "flips": [
+    "F3_selfrating_persona.context: satisfied/satisfied/uncertain",
+    "F7_sourced_but_faceless.context: uncertain/missing/uncertain",
+    "F7_sourced_but_faceless.evidence: uncertain/satisfied/uncertain",
+    "FE_BOTH_dual_role.justification: uncertain/satisfied/satisfied",
+    "FE_BOTH_dual_role.evidence: uncertain/satisfied/satisfied"
+  ],
+  "disallowedFlips": [],
+  "reasonCodeFlips": [
+    "F7_sourced_but_faceless.justification: restates_problem/-/-",
+    "F9_real_lowband_A.justification: -/-/restates_problem",
+    "F11_narrative_consequence.justification: -/-/restates_problem",
+    "FE_R2_role2_only.justification: -/restates_problem/restates_problem",
+    "FE_R2_role2_only.evidence: -/artifact_reference/-"
+  ],
+  "causeFlips": [
+    "F3_selfrating_persona.context: -/-/model_uncertain",
+    "F7_sourced_but_faceless.context: model_uncertain/-/model_uncertain",
+    "F7_sourced_but_faceless.evidence: coherence_mismatch/-/coherence_mismatch",
+    "F11_narrative_consequence.justification: model_uncertain/model_uncertain/-",
+    "F13_three_topic_platter.context: model_uncertain/duplicate_span/model_uncertain",
+    "FE_R2_role2_only.justification: model_uncertain/-/-",
+    "FE_R2_role2_only.evidence: benefit_source_only/artifact_reference/benefit_source_only",
+    "FE_BOTH_dual_role.justification: model_uncertain/-/-",
+    "FE_BOTH_dual_role.evidence: benefit_source_only/-/-"
+  ],
+  "rationaleKeySamples": [
+    {
+      "fixture": "F11_narrative_consequence",
+      "perRun": [
+        {
+          "persona": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "problem": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "context": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "justification": {
+            "status": "uncertain",
+            "cause": "model_uncertain",
+            "key": "by_cause.justification.model_uncertain"
+          },
+          "evidence": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          }
+        },
+        {
+          "persona": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "problem": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "context": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "justification": {
+            "status": "uncertain",
+            "cause": "model_uncertain",
+            "key": "by_cause.justification.model_uncertain"
+          },
+          "evidence": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          }
+        },
+        {
+          "persona": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "problem": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "context": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "justification": {
+            "status": "uncertain",
+            "cause": null,
+            "key": "justification.reason_codes.restates_problem"
+          },
+          "evidence": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "FE_R2_role2_only",
+      "perRun": [
+        {
+          "persona": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "problem": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "context": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "justification": {
+            "status": "uncertain",
+            "cause": "model_uncertain",
+            "key": "by_cause.justification.model_uncertain"
+          },
+          "evidence": {
+            "status": "uncertain",
+            "cause": "benefit_source_only",
+            "key": "by_cause.evidence.benefit_source_only"
+          }
+        },
+        {
+          "persona": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "problem": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "context": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "justification": {
+            "status": "uncertain",
+            "cause": null,
+            "key": "justification.reason_codes.restates_problem"
+          },
+          "evidence": {
+            "status": "uncertain",
+            "cause": "artifact_reference",
+            "key": "by_cause.evidence.artifact_reference"
+          }
+        },
+        {
+          "persona": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "problem": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "context": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "justification": {
+            "status": "uncertain",
+            "cause": null,
+            "key": "justification.reason_codes.restates_problem"
+          },
+          "evidence": {
+            "status": "uncertain",
+            "cause": "benefit_source_only",
+            "key": "by_cause.evidence.benefit_source_only"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "F13_three_topic_platter",
+      "perRun": [
+        {
+          "persona": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "problem": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "context": {
+            "status": "uncertain",
+            "cause": "model_uncertain",
+            "key": "context.uncertain.anchor_satisfied"
+          },
+          "justification": {
+            "status": "missing",
+            "cause": null,
+            "key": "justification.missing.anchor_satisfied"
+          },
+          "evidence": {
+            "status": "uncertain",
+            "cause": "coherence_mismatch",
+            "key": "by_cause.evidence.coherence_mismatch"
+          }
+        },
+        {
+          "persona": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "problem": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "context": {
+            "status": "uncertain",
+            "cause": "duplicate_span",
+            "key": "by_cause.context.duplicate_span"
+          },
+          "justification": {
+            "status": "missing",
+            "cause": null,
+            "key": "justification.missing.anchor_satisfied"
+          },
+          "evidence": {
+            "status": "uncertain",
+            "cause": "coherence_mismatch",
+            "key": "by_cause.evidence.coherence_mismatch"
+          }
+        },
+        {
+          "persona": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "problem": {
+            "status": "satisfied",
+            "cause": null,
+            "key": null
+          },
+          "context": {
+            "status": "uncertain",
+            "cause": "model_uncertain",
+            "key": "context.uncertain.anchor_satisfied"
+          },
+          "justification": {
+            "status": "missing",
+            "cause": null,
+            "key": "justification.missing.anchor_satisfied"
+          },
+          "evidence": {
+            "status": "uncertain",
+            "cause": "coherence_mismatch",
+            "key": "by_cause.evidence.coherence_mismatch"
+          }
+        }
+      ]
+    }
+  ]
+}
+
+ ❯ test/regression.test.ts (2 tests | 1 failed | 1 skipped) 380000ms
+     × meets every V1_SPRINT1_SPEC J7 gate 380000ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/regression.test.ts > J7 regression battle (real pipeline) > meets every V1_SPRINT1_SPEC J7 gate
+AssertionError: run 2 hard gates: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "FE_R2_role2_only.evidence cause must be benefit_source_only, got artifact_reference",
++ ]
+
+ ❯ test/regression.test.ts:378:56
+    376|         expect(s.f2, `${label} F2 exact`).toBe(5);
+    377|         expect(s.f8, `${label} F8 exact`).toBe(5);
+    378|         expect(s.hardGateFails, `${label} hard gates`).toEqual([]);
+       |                                                        ^
+    379|         expect(s.priorityHitsLegacy, `${label} priority (F1-F10 scope)…
+    380|       });
+ ❯ test/regression.test.ts:369:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  14:05:40
+   Duration  380.41s (transform 138ms, setup 0ms, import 268ms, tests 380.00s, environment 0ms)
+

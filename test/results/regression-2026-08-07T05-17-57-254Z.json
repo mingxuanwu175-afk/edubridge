@@ -1,0 +1,2154 @@
+{
+  "gates": {
+    "model": "claude-sonnet-5",
+    "gateDefinition": "J7: every run ≥77/85 + all hard gates; priority 10/10 scoped to F1-F10; ★2 determinism (gate-crossing flip in any run = total fail)",
+    "perRun": [
+      {
+        "run": 1,
+        "verdictPoints": "83/85 (gate ≥77)",
+        "legacySubtotal": "48/50",
+        "falsePositiveSatisfied": [],
+        "f2": "5/5",
+        "f8": "5/5",
+        "hardGateFails": [
+          "F13_three_topic_platter.context cause must be coherence_mismatch, got model_uncertain"
+        ],
+        "priorityLegacy": "10/10",
+        "priorityObservedOnNewFixtures": {
+          "F11_narrative_consequence": "justification",
+          "F13_three_topic_platter": "justification",
+          "F14_same_project_facets": null,
+          "FE_R1_role1_only": "justification",
+          "FE_R2_role2_only": "evidence",
+          "FE_BOTH_dual_role": null,
+          "F15_long_text": null
+        },
+        "misses": [
+          "F7_sourced_but_faceless.evidence: expected satisfied, got uncertain",
+          "F9_real_lowband_A.justification: expected uncertain, got missing"
+        ]
+      },
+      {
+        "run": 2,
+        "verdictPoints": "80/85 (gate ≥77)",
+        "legacySubtotal": "47/50",
+        "falsePositiveSatisfied": [],
+        "f2": "5/5",
+        "f8": "5/5",
+        "hardGateFails": [
+          "F13_three_topic_platter.context cause must be coherence_mismatch, got null",
+          "FE_R2_role2_only.evidence hit banned status missing"
+        ],
+        "priorityLegacy": "10/10",
+        "priorityObservedOnNewFixtures": {
+          "F11_narrative_consequence": "justification",
+          "F13_three_topic_platter": "justification",
+          "F14_same_project_facets": null,
+          "FE_R1_role1_only": "justification",
+          "FE_R2_role2_only": "evidence",
+          "FE_BOTH_dual_role": null,
+          "F15_long_text": null
+        },
+        "misses": [
+          "F3_selfrating_persona.context: expected satisfied, got uncertain",
+          "F7_sourced_but_faceless.evidence: expected satisfied, got uncertain",
+          "F9_real_lowband_A.justification: expected uncertain, got missing",
+          "F13_three_topic_platter.context: expected uncertain, got satisfied",
+          "FE_R2_role2_only.evidence: expected uncertain, got missing"
+        ]
+      },
+      {
+        "run": 3,
+        "verdictPoints": "82/85 (gate ≥77)",
+        "legacySubtotal": "48/50",
+        "falsePositiveSatisfied": [],
+        "f2": "5/5",
+        "f8": "5/5",
+        "hardGateFails": [
+          "F13_three_topic_platter.context cause must be coherence_mismatch, got null"
+        ],
+        "priorityLegacy": "10/10",
+        "priorityObservedOnNewFixtures": {
+          "F11_narrative_consequence": "justification",
+          "F13_three_topic_platter": "justification",
+          "F14_same_project_facets": null,
+          "FE_R1_role1_only": "justification",
+          "FE_R2_role2_only": "justification",
+          "FE_BOTH_dual_role": null,
+          "F15_long_text": null
+        },
+        "misses": [
+          "F3_selfrating_persona.context: expected satisfied, got uncertain",
+          "F9_real_lowband_A.justification: expected uncertain, got missing",
+          "F13_three_topic_platter.context: expected uncertain, got missing"
+        ]
+      }
+    ],
+    "j0SideEffectF7Justification": [
+      "missing",
+      "missing",
+      "missing"
+    ],
+    "flips": [
+      "F3_selfrating_persona.context: satisfied/uncertain/uncertain",
+      "F7_sourced_but_faceless.evidence: uncertain/uncertain/satisfied",
+      "F13_three_topic_platter.context: uncertain/satisfied/missing",
+      "FE_R2_role2_only.justification: satisfied/satisfied/uncertain",
+      "FE_R2_role2_only.evidence: uncertain/missing/uncertain"
+    ],
+    "disallowedFlips": [
+      "F13_three_topic_platter.context: uncertain/satisfied/missing",
+      "FE_R2_role2_only.evidence: uncertain/missing/uncertain [HARD]"
+    ],
+    "reasonCodeFlips": [
+      "F8_second_language.justification: restates_problem/restates_problem/-",
+      "FE_R2_role2_only.justification: -/-/restates_problem"
+    ],
+    "causeFlips": [
+      "F3_selfrating_persona.context: -/model_uncertain/model_uncertain",
+      "F7_sourced_but_faceless.evidence: model_uncertain/coherence_mismatch/-",
+      "F8_second_language.justification: -/-/model_uncertain",
+      "F13_three_topic_platter.context: model_uncertain/-/-"
+    ],
+    "rationaleKeySamples": [
+      {
+        "fixture": "F11_narrative_consequence",
+        "perRun": [
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "justification": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "by_cause.justification.model_uncertain"
+            },
+            "evidence": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "justification": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "by_cause.justification.model_uncertain"
+            },
+            "evidence": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "justification": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "by_cause.justification.model_uncertain"
+            },
+            "evidence": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            }
+          }
+        ]
+      },
+      {
+        "fixture": "FE_R2_role2_only",
+        "perRun": [
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "justification": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "evidence": {
+              "status": "uncertain",
+              "cause": "benefit_source_only",
+              "key": "by_cause.evidence.benefit_source_only"
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "justification": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "evidence": {
+              "status": "missing",
+              "cause": "benefit_source_only",
+              "key": "by_cause.evidence.benefit_source_only"
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "justification": {
+              "status": "uncertain",
+              "cause": null,
+              "key": "justification.reason_codes.restates_problem"
+            },
+            "evidence": {
+              "status": "uncertain",
+              "cause": "benefit_source_only",
+              "key": "by_cause.evidence.benefit_source_only"
+            }
+          }
+        ]
+      },
+      {
+        "fixture": "F13_three_topic_platter",
+        "perRun": [
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "context": {
+              "status": "uncertain",
+              "cause": "model_uncertain",
+              "key": "context.uncertain.anchor_satisfied"
+            },
+            "justification": {
+              "status": "missing",
+              "cause": null,
+              "key": "justification.missing.anchor_satisfied"
+            },
+            "evidence": {
+              "status": "uncertain",
+              "cause": "coherence_mismatch",
+              "key": "by_cause.evidence.coherence_mismatch"
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "context": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "justification": {
+              "status": "missing",
+              "cause": null,
+              "key": "justification.missing.anchor_satisfied"
+            },
+            "evidence": {
+              "status": "uncertain",
+              "cause": "coherence_mismatch",
+              "key": "by_cause.evidence.coherence_mismatch"
+            }
+          },
+          {
+            "persona": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "problem": {
+              "status": "satisfied",
+              "cause": null,
+              "key": null
+            },
+            "context": {
+              "status": "missing",
+              "cause": null,
+              "key": "context.missing.anchor_satisfied"
+            },
+            "justification": {
+              "status": "missing",
+              "cause": null,
+              "key": "justification.missing.anchor_satisfied"
+            },
+            "evidence": {
+              "status": "uncertain",
+              "cause": "coherence_mismatch",
+              "key": "by_cause.evidence.coherence_mismatch"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "confusion": {
+    "persona": {
+      "missing->missing": 1,
+      "satisfied->satisfied": 11,
+      "uncertain->uncertain": 2,
+      "missing|uncertain->missing": 1,
+      "satisfied|uncertain->satisfied": 2
+    },
+    "problem": {
+      "missing->missing": 2,
+      "satisfied->satisfied": 13,
+      "uncertain->uncertain": 2
+    },
+    "context": {
+      "missing->missing": 2,
+      "uncertain->uncertain": 3,
+      "satisfied->satisfied": 7,
+      "missing|uncertain->uncertain": 1,
+      "uncertain|satisfied->satisfied": 1,
+      "satisfied|uncertain->satisfied": 3
+    },
+    "justification": {
+      "missing->missing": 5,
+      "satisfied->satisfied": 4,
+      "uncertain->uncertain": 2,
+      "missing|uncertain->missing": 3,
+      "uncertain->missing": 1,
+      "uncertain|satisfied->uncertain": 1,
+      "satisfied|uncertain->satisfied": 1
+    },
+    "evidence": {
+      "missing->missing": 6,
+      "satisfied->satisfied": 7,
+      "satisfied->uncertain": 1,
+      "satisfied|uncertain->satisfied": 1,
+      "uncertain->uncertain": 2
+    }
+  },
+  "runs": [
+    [
+      {
+        "fixtureId": "F1_vague_intent",
+        "statuses": {
+          "persona": "missing",
+          "problem": "missing",
+          "context": "missing",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": "solution_as_problem",
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "cold_start.persona.if_solution_as_problem",
+          "problem": "cold_start.problem",
+          "context": "cold_start.context",
+          "justification": "cold_start.justification",
+          "evidence": "cold_start.evidence"
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "F2_causal_trap",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "context.uncertain.anchor_satisfied",
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.reason_codes.unsourced_claim.default"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F3_selfrating_persona",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "uncertain",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "self_rating"
+        },
+        "causes": {
+          "persona": null,
+          "problem": "model_uncertain",
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": "problem.uncertain.anchor_satisfied",
+          "context": null,
+          "justification": "justification.missing.anchor_unsatisfied",
+          "evidence": "evidence.reason_codes.self_rating"
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F4_full_pass",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F5_cause_not_stake",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F6_stakes_without_problem",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "missing",
+          "context": "missing",
+          "justification": "uncertain",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "persona.uncertain.anchor_na",
+          "problem": "problem.missing.anchor_unsatisfied",
+          "context": "context.missing.anchor_unsatisfied",
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "evidence.missing.anchor_unsatisfied"
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F7_sourced_but_faceless",
+        "statuses": {
+          "persona": "missing",
+          "problem": "uncertain",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": "model_uncertain",
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "persona": "persona.missing.anchor_na",
+          "problem": "problem.uncertain.anchor_unsatisfied",
+          "context": "context.uncertain.anchor_unsatisfied",
+          "justification": "justification.missing.anchor_unsatisfied",
+          "evidence": "evidence.uncertain.anchor_unsatisfied"
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F8_second_language",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_problem",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_problem",
+          "evidence": null
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F9_real_lowband_A",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "context.uncertain.anchor_satisfied",
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F10_survey_attribution",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "persona.uncertain.anchor_na",
+          "problem": null,
+          "context": null,
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": null
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F11_narrative_consequence",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": null
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F13_three_topic_platter",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": "coherence_mismatch"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "context.uncertain.anchor_satisfied",
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": "by_cause.evidence.coherence_mismatch"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F14_same_project_facets",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_R1_role1_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": null
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_R2_role2_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "benefit_source_only"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "by_cause.evidence.benefit_source_only"
+        },
+        "priority": "evidence",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_BOTH_dual_role",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F15_long_text",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    ],
+    [
+      {
+        "fixtureId": "F1_vague_intent",
+        "statuses": {
+          "persona": "missing",
+          "problem": "missing",
+          "context": "missing",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": "solution_as_problem",
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "cold_start.persona.if_solution_as_problem",
+          "problem": "cold_start.problem",
+          "context": "cold_start.context",
+          "justification": "cold_start.justification",
+          "evidence": "cold_start.evidence"
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "F2_causal_trap",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "context.uncertain.anchor_satisfied",
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.reason_codes.unsourced_claim.default"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F3_selfrating_persona",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "uncertain",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "self_rating"
+        },
+        "causes": {
+          "persona": null,
+          "problem": "model_uncertain",
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": "problem.uncertain.anchor_satisfied",
+          "context": "context.uncertain.anchor_satisfied",
+          "justification": "justification.missing.anchor_unsatisfied",
+          "evidence": "evidence.reason_codes.self_rating"
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F4_full_pass",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F5_cause_not_stake",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F6_stakes_without_problem",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "missing",
+          "context": "missing",
+          "justification": "uncertain",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "persona.uncertain.anchor_na",
+          "problem": "problem.missing.anchor_unsatisfied",
+          "context": "context.missing.anchor_unsatisfied",
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "evidence.missing.anchor_unsatisfied"
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F7_sourced_but_faceless",
+        "statuses": {
+          "persona": "missing",
+          "problem": "uncertain",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": "model_uncertain",
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": "coherence_mismatch"
+        },
+        "rationaleKeys": {
+          "persona": "persona.missing.anchor_na",
+          "problem": "problem.uncertain.anchor_unsatisfied",
+          "context": "context.uncertain.anchor_unsatisfied",
+          "justification": "justification.missing.anchor_unsatisfied",
+          "evidence": "by_cause.evidence.coherence_mismatch"
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F8_second_language",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_problem",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_problem",
+          "evidence": null
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F9_real_lowband_A",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "context.uncertain.anchor_satisfied",
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F10_survey_attribution",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "persona.uncertain.anchor_na",
+          "problem": null,
+          "context": null,
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": null
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F11_narrative_consequence",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": null
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F13_three_topic_platter",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "coherence_mismatch"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": "by_cause.evidence.coherence_mismatch"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F14_same_project_facets",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_R1_role1_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": null
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_R2_role2_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "benefit_source_only"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "by_cause.evidence.benefit_source_only"
+        },
+        "priority": "evidence",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_BOTH_dual_role",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F15_long_text",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    ],
+    [
+      {
+        "fixtureId": "F1_vague_intent",
+        "statuses": {
+          "persona": "missing",
+          "problem": "missing",
+          "context": "missing",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": "solution_as_problem",
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "cold_start.persona.if_solution_as_problem",
+          "problem": "cold_start.problem",
+          "context": "cold_start.context",
+          "justification": "cold_start.justification",
+          "evidence": "cold_start.evidence"
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "F2_causal_trap",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "context.uncertain.anchor_satisfied",
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.reason_codes.unsourced_claim.default"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F3_selfrating_persona",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "uncertain",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "self_rating"
+        },
+        "causes": {
+          "persona": null,
+          "problem": "model_uncertain",
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": "problem.uncertain.anchor_satisfied",
+          "context": "context.uncertain.anchor_satisfied",
+          "justification": "justification.missing.anchor_unsatisfied",
+          "evidence": "evidence.reason_codes.self_rating"
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F4_full_pass",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F5_cause_not_stake",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F6_stakes_without_problem",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "missing",
+          "context": "missing",
+          "justification": "uncertain",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "persona.uncertain.anchor_na",
+          "problem": "problem.missing.anchor_unsatisfied",
+          "context": "context.missing.anchor_unsatisfied",
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "evidence.missing.anchor_unsatisfied"
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F7_sourced_but_faceless",
+        "statuses": {
+          "persona": "missing",
+          "problem": "uncertain",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": "model_uncertain",
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "persona.missing.anchor_na",
+          "problem": "problem.uncertain.anchor_unsatisfied",
+          "context": "context.uncertain.anchor_unsatisfied",
+          "justification": "justification.missing.anchor_unsatisfied",
+          "evidence": null
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F8_second_language",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": null
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F9_real_lowband_A",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "model_uncertain",
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "context.uncertain.anchor_satisfied",
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F10_survey_attribution",
+        "statuses": {
+          "persona": "uncertain",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": "model_uncertain",
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": "persona.uncertain.anchor_na",
+          "problem": null,
+          "context": null,
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": null
+        },
+        "priority": "persona",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F11_narrative_consequence",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": null
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F13_three_topic_platter",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "missing",
+          "justification": "missing",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "coherence_mismatch"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "context.missing.anchor_satisfied",
+          "justification": "justification.missing.anchor_satisfied",
+          "evidence": "by_cause.evidence.coherence_mismatch"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F14_same_project_facets",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_R1_role1_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": null
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_R2_role2_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_problem",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "benefit_source_only"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_problem",
+          "evidence": "by_cause.evidence.benefit_source_only"
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "FE_BOTH_dual_role",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "F15_long_text",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ]
+}

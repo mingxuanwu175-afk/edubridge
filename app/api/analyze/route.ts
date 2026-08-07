@@ -33,18 +33,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "unknown criterion" }, { status: 400 });
   }
 
+  const lang = parsed.data.lang ?? "en";
   const { text } = truncateInput(parsed.data.text);
   const result = await runQuickScan({
     pack,
     text,
     knownStatuses: parsed.data.knownStatuses ?? {},
+    previousAssessments: parsed.data.previousAssessments,
     mockRequested: parsed.data.mock === true,
+    lang,
   });
   const view = buildScanViewModel(
     pack,
-    getUiCopy(),
+    getUiCopy(lang),
     result,
-    "en",
+    lang,
     parsed.data.questionHistory
   );
 

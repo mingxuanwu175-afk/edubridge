@@ -3,6 +3,7 @@ import criterionA1 from "@/content/criteria/A1.json";
 import questionsA1 from "@/content/questions/A1.json";
 import feedbackA1 from "@/content/feedback/A1.json";
 import uiCopy from "@/content/ui.json";
+import uiCopyZh from "@/content/ui.zh.json";
 
 /**
  * The red-line linter (CLAUDE.md red line 1+2, A1_judgment_design §4).
@@ -35,13 +36,16 @@ function collect(obj: unknown, path: string, out: Entry[]) {
 
 const entries: Entry[] = [];
 
-// feedback + questions + ui: every string is copy.
+// feedback + questions + ui (both languages): every string is copy.
 collect(feedbackA1, "feedback", entries);
 collect(questionsA1.sets, "questions.sets", entries);
 collect(uiCopy, "ui", entries);
+collect(uiCopyZh, "ui.zh", entries);
 
-// criteria: user-facing fields only.
+// criteria: user-facing fields only (+ relations, so the J1 logic-graph data
+// stays inside the red-line perimeter as the sprint spec claims).
 collect(criterionA1.display, "criteria.display", entries);
+collect(criterionA1.relations, "criteria.relations", entries);
 collect(criterionA1.internal_states.display_label_en, "criteria.labels.en", entries);
 collect(criterionA1.internal_states.display_label_zh, "criteria.labels.zh", entries);
 collect(criterionA1.task_layer, "criteria.task_layer", entries);
@@ -91,6 +95,13 @@ const BANNED_EN_PATTERNS: Array<[string, RegExp]> = [
   ["level N", /\blevel\s/i],
   ["band N", /\bband\s/i],
   ["X/N fraction", /\b\d+\s*\/\s*\d+\b/],
+  // P3: the numerator/denominator ban includes SPELLED forms ("three of the
+  // five"). Totality phrasing ("all five checkpoints") is not a fraction and
+  // stays legal.
+  [
+    "spelled X of Y",
+    /\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:out\s+)?of\s+(?:the\s+)?(one|two|three|four|five|six|seven|eight|nine|ten|checkpoints)\b/i,
+  ],
 ];
 
 // Note: bare "可以" is NOT banned — the addendum §4 evidence copy ("评审者可以

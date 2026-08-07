@@ -1,8 +1,29 @@
 {
   "criterion_id": "A1",
-  "version": "1.2.1",
+  "version": "1.3.1",
   "rationale": {
     "en": {
+      "by_cause": {
+        "_when": "J1 honest-explanation pipeline: selected when merge recorded a downgrade cause. Spec-final wording (V1_SPRINT1_SPEC J1.6) except context.duplicate_span, builder-drafted for the pre-existing distinct-span gate (pause-3 review).",
+        "justification.anchor_missing": "Reasoning about why solving this matters was detected, but the problem it argues for is not stated in this text.",
+        "justification.anchor_unconfirmed": "Reasoning about why solving this matters was detected, but the problem it argues for was not confirmed in this text.",
+        "_status_model_uncertain": "The four rows below were added 2026-08-07 after the J7 battle measured 403 model_uncertain verdicts, 271 of which fell through to anchor-keyed copy that asserts a specific absence. In one case F8 evidence was told the writer had referred to nobody outside themselves, while their uncle and three neighbours sat on the page. J1 had given only justification a model_uncertain row; the other four checkpoints were a spec omission. Each row asserts ONLY what the trigger actually guarantees: something of the right kind was mentioned, and this scan could not confirm it.",
+        "persona.model_uncertain": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
+        "problem.model_uncertain": "A difficulty was detected, but this scan could not confirm what fails, or for whom.",
+        "context.model_uncertain": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+        "evidence.model_uncertain": "Possible support was detected, but this scan could not confirm it as evidence that the problem is happening.",
+        "justification.model_uncertain": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+        "*.span_verification_failed": "The sentence this judgment relied on was not found in your text, so this checkpoint is held as not confirmed.",
+        "problem.label_domain": "A difficulty was detected inside a list of persona details. A problem statement of its own was not detected outside that list.",
+        "evidence.benefit_source_only": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening.",
+        "evidence.artifact_reference": "A reference to a photo or attachment was detected, but the item itself is not in the scanned text, so it cannot be checked here.",
+        "context.artifact_reference": "A photo or attachment was pointed to as the setting, but the item itself is not in the scanned text, so it cannot be checked here.",
+        "context.coherence_mismatch": "A situation was detected, but it describes a different matter from the problem stated in your text.",
+        "evidence.coherence_mismatch": "A source was detected, but it concerns a different matter from the problem stated in your text.",
+        "justification.coherence_mismatch": "A consequence was detected, but it follows from a different matter from the problem stated in your text.",
+        "context.duplicate_span": "The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed.",
+        "justification.duplicate_span": "The words carrying the reason are the same words that state the problem, so why it matters was not confirmed on its own."
+      },
       "cold_start": {
         "_when": "all five checkpoints missing; overrides all other rationale. persona uses the if_solution_as_problem variant when the problem checkpoint carries reason_code solution_as_problem (addendum v1.2 §7).",
         "persona": {
@@ -19,7 +40,8 @@
           "anchor_na": "No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it."
         },
         "uncertain": {
-          "anchor_na": "You named who this is for, but did not describe anything that separates this person from anyone else — an age, a role, a daily routine, or a limitation they live with."
+          "anchor_na": "You named who this is for, but did not describe anything that separates this person from anyone else — an age, a role, a daily routine, or a limitation they live with.",
+          "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         }
       },
       "problem": {
@@ -29,7 +51,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "You described who the user is and pointed at a difficulty, but did not state what specifically fails, or at what moment it fails.",
-          "anchor_unsatisfied": "You referred to something that is not working, and the text does not make clear who experiences it. A difficulty was detected with no person attached to it."
+          "anchor_unsatisfied": "You referred to something that is not working, and the text does not make clear who experiences it. A difficulty was detected with no person attached to it.",
+          "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         },
         "reason_codes": {
           "solution_as_problem": "You described what you intend to build, but did not describe what is failing without it. The text names a product, and does not name a difficulty that product would answer.",
@@ -43,7 +66,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "You described who the user is and where this happens, but did not describe what they are doing at the moment the difficulty appears, or how often it appears.",
-          "anchor_unsatisfied": "A setting was detected, and the person inside that setting was not. The text describes a place without describing who is in it."
+          "anchor_unsatisfied": "A setting was detected, and the person inside that setting was not. The text describes a place without describing who is in it.",
+          "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         },
         "reason_codes": {
           "context_is_persona_attribute": "You listed the surroundings as a fact about the user, but did not describe them as the moment the difficulty happens. A place was detected; an occasion was not."
@@ -56,9 +80,11 @@
         },
         "uncertain": {
           "anchor_satisfied": "You described what the problem is and stated that it matters; what follows from it — what the user loses, or what gets worse the longer it continues — was not confirmed in this scan.",
-          "anchor_unsatisfied": "Language about impact was detected with no defined problem behind it. The text says something matters, and does not say what the something is."
+          "anchor_unsatisfied": "Language about impact was detected with no defined problem behind it. The text says something matters, and does not say what the something is.",
+          "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         },
         "reason_codes": {
+          "_status_restates_problem": "unreachable_by_construction_2026-08-07 — kept on purpose. Unreachability is a property of the current gate topology (J1.8 veto with a consequence token, L1 absence lock without one, cause-first copy on the distinct-span path), not of this sentence. Any future change to the lexicon or the veto's scope could revive the route, and an already-audited honest string catching it beats falling back to generic copy. test/honest_pipeline.test.ts pins the unreachability exhaustively, so a topology change turns the test red and forces a conscious re-ruling.",
           "restates_cause": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
           "restates_problem": "The second statement here was read as the problem in different words — nothing was detected yet about what comes of it."
         }
@@ -70,18 +96,38 @@
         },
         "uncertain": {
           "anchor_satisfied": "You referred to your own experience of this problem, but did not refer to anyone outside yourself who has met it or confirmed it.",
-          "anchor_unsatisfied": "Something resembling a source was detected, and the problem it supports was never stated."
+          "anchor_unsatisfied": "Something resembling a source was detected, and the problem it supports was never stated.",
+          "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         },
         "reason_codes": {
           "self_rating": "Numbers were detected in what you wrote, and they describe a preference rather than the problem. The figures record what the user wants, and do not record how often or how badly the difficulty occurs.",
           "unsourced_claim": {
             "default": "You wrote that this affects many people, but did not state how that quantity was arrived at. A scale was claimed; nothing was detected that establishes it.",
-            "quantified": "A quantified claim was detected, but no source for it was detected — no survey, measurement, or photograph the assessor could verify. Numbers without a traceable origin do not function as evidence."
+            "quantified": "A quantified claim was detected, but no source for it was detected — no survey, measurement, or photograph that anyone could check. Numbers without a traceable origin do not function as evidence."
           }
         }
       }
     },
     "zh": {
+      "by_cause": {
+        "justification.anchor_missing": "检测到了「为什么值得解决」的论证，但这段文字里没有它所论证的那个问题。",
+        "justification.anchor_unconfirmed": "检测到了「为什么值得解决」的论证，但它所论证的那个问题在这段文字里还没有被确认。",
+        "persona.model_uncertain": "检测到了疑似使用者的提及，但这次扫描没能确认那是一个具体的人或人群。",
+        "problem.model_uncertain": "检测到了一个困难，但这次扫描没能确认失效的是什么、发生在谁身上。",
+        "context.model_uncertain": "检测到了一个情境，但这次扫描没能确认它就是困难出现的那个场合。",
+        "evidence.model_uncertain": "检测到了可能的支撑材料，但这次扫描没能确认它是「这个问题正在发生」的证据。",
+        "justification.model_uncertain": "检测到了「为什么值得解决」的论证，但仅凭这段文字还无法确认。",
+        "*.span_verification_failed": "本次判断所依据的句子没有在你的文字里找到，此项按「未确认」处理。",
+        "problem.label_domain": "在 persona 卡的列表里检测到了一个困难；在列表之外没有检测到一条独立的问题陈述。",
+        "evidence.benefit_source_only": "检测到了一个来源，但它支撑的是「为什么值得解决」，这里没有把它读作「这个问题正在发生」的证明。",
+        "evidence.artifact_reference": "检测到了对照片或附件的引用，但它本身不在这次扫描的文字里，这里无法核实它的内容。",
+        "context.artifact_reference": "情境指向了一张照片或附件，但它本身不在这次扫描的文字里，这里无法核实它的内容。",
+        "context.coherence_mismatch": "检测到了一个情境，但它描述的与你文中陈述的问题不是同一件事。",
+        "evidence.coherence_mismatch": "检测到了一个来源，但它讲的不是你文中陈述的那个问题。",
+        "justification.coherence_mismatch": "检测到了一个后果，但它源自的并不是你文中陈述的那个问题。",
+        "context.duplicate_span": "承载情境的这段话，和描述使用者的是同一段话；一个独立的使用时刻还没有被确认。",
+        "justification.duplicate_span": "承载理由的这段话，和陈述问题的是同一段话；「为什么值得解决」还没有被单独确认。"
+      },
       "cold_start": {
         "_when": "五项全部 missing 时触发，覆盖其他 rationale。当 problem 的 reason_code 为 solution_as_problem 时 persona 使用 if_solution_as_problem 变体（addendum v1.2 §7）。",
         "persona": {
@@ -94,8 +140,13 @@
         "evidence": "未检测到数据或观察。在你自己的陈述之外，没有任何东西支撑你写下的内容。"
       },
       "persona": {
-        "missing": { "anchor_na": "未检测到对具体使用者的描述。你写下的内容说明了要做什么东西，未说明谁会使用它。" },
-        "uncertain": { "anchor_na": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。" }
+        "missing": {
+          "anchor_na": "未检测到对具体使用者的描述。你写下的内容说明了要做什么东西，未说明谁会使用它。"
+        },
+        "uncertain": {
+          "anchor_na": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。",
+          "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
+        }
       },
       "problem": {
         "missing": {
@@ -104,7 +155,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "你描述了使用者是谁，并指向了某种困难，未说明究竟是什么失效了，以及它在哪个时刻失效。",
-          "anchor_unsatisfied": "你提到了某种不顺利的情况，文本未说清这件事发生在谁身上。检测到了困难，未检测到与之对应的人。"
+          "anchor_unsatisfied": "你提到了某种不顺利的情况，文本未说清这件事发生在谁身上。检测到了困难，未检测到与之对应的人。",
+          "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         },
         "reason_codes": {
           "solution_as_problem": "你描述了打算做出什么，未描述在它出现之前什么正在失效。文本给出了一件产品，未给出这件产品所要回应的困难。",
@@ -118,7 +170,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "你描述了使用者是谁以及事情发生在哪里，未描述困难出现的那一刻他们正在做什么，也未说明这种情况出现的频率。",
-          "anchor_unsatisfied": "检测到了一个场所，未检测到身处其中的人。文本描述了地点，未描述谁在那里。"
+          "anchor_unsatisfied": "检测到了一个场所，未检测到身处其中的人。文本描述了地点，未描述谁在那里。",
+          "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         },
         "reason_codes": {
           "context_is_persona_attribute": "你把周围环境列成了关于使用者的一项事实，未把它描述成困难发生的那个时刻。检测到了地点，未检测到时机。"
@@ -131,9 +184,11 @@
         },
         "uncertain": {
           "anchor_satisfied": "你描述了问题是什么，并表示它很重要；由此会引出什么——使用者会失去什么、拖得越久什么会越糟——这次扫描还没有确认到。",
-          "anchor_unsatisfied": "检测到了与影响有关的表述，其背后没有被定义清楚的问题。文本说某件事很重要，未说明这件事是什么。"
+          "anchor_unsatisfied": "检测到了与影响有关的表述，其背后没有被定义清楚的问题。文本说某件事很重要，未说明这件事是什么。",
+          "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         },
         "reason_codes": {
+          "_status_restates_problem": "unreachable_by_construction_2026-08-07 — 见 en 包同名键的说明；保留而非删除。",
           "restates_cause": "这段文字被读作在解释问题为什么会存在，而不是它为什么值得解决。这次扫描找到了情况的成因，没有找到它的后果。",
           "restates_problem": "这里的第二句被读作问题的另一种说法——由它引出什么，这次扫描还没有检测到。"
         }
@@ -145,7 +200,8 @@
         },
         "uncertain": {
           "anchor_satisfied": "你提到了自己对这个问题的经历，未提到你之外任何遇到过或确认过它的人。",
-          "anchor_unsatisfied": "检测到了类似来源的内容，它所支撑的那个问题始终没有被写出来。"
+          "anchor_unsatisfied": "检测到了类似来源的内容，它所支撑的那个问题始终没有被写出来。",
+          "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         },
         "reason_codes": {
           "self_rating": "在你写下的内容中检测到了数字，它们描述的是偏好，而不是问题本身。这些数值记录了使用者想要什么，未记录困难发生的频率或严重程度。",
@@ -193,18 +249,18 @@
   },
   "confirmation": {
     "en": {
-      "persona": "✅  User Persona satisfied\nYou have moved from naming a group to describing a particular person, with attributes that constrain what gets made.\nThis corresponds to the \"specified client or target audience\" in the A1 strand — the assessor needs a user defined tightly enough that every later design decision can be traced back to them.",
-      "problem": "✅  Problem Statement satisfied\nYou are now stating what fails in the situation as it exists, rather than stating what you intend to build.\nThis corresponds to the \"need for a solution\" in A1 — the assessor needs to see that the need exists before the solution does, and that the need belongs to the user rather than to the designer.",
-      "context": "✅  Context satisfied\nYou have placed the user inside a specific moment — where they are, what they are doing, and when the difficulty appears.\nThis corresponds to the situational half of explaining the need in A1 — the assessor needs the problem to occur under real conditions, because those conditions are what the design specification will later be tested against.",
-      "justification": "✅  Justification satisfied\nYou are now not only describing the problem, but explaining why it is worth solving.\nThis corresponds to the \"judgment of problem importance,\" which assessors care most about in A1 — the assessor needs to see that you understand not only \"there is this problem,\" but \"why this problem matters.\"",
-      "evidence": "✅  Evidence satisfied\nYou are now supporting the need with something beyond your own assertion — what was observed, counted, or reported by other people.\nThis corresponds to the \"justify\" half of the A1 strand — the assessor needs a need that is demonstrated rather than claimed, which is why primary observation and sourced figures are treated as the strongest support at this stage."
+      "persona": "✅  User Persona satisfied\nYou have moved from naming a group to describing a particular person, with attributes that constrain what gets made.\nThis corresponds to the \"specified client or target audience\" in the A1 strand — the criterion asks for a user defined tightly enough that every later design decision can be traced back to them.",
+      "problem": "✅  Problem Statement satisfied\nYou are now stating what fails in the situation as it exists, rather than stating what you intend to build.\nThis corresponds to the \"need for a solution\" in A1 — the criterion asks to see that the need exists before the solution does, and that the need belongs to the user rather than to the designer.",
+      "context": "✅  Context satisfied\nYou have placed the user inside a specific moment — where they are, what they are doing, and when the difficulty appears.\nThis corresponds to the situational half of explaining the need in A1 — the criterion asks for a problem that occurs under real conditions, because those conditions are what the design specification will later be tested against.",
+      "justification": "✅  Justification satisfied\nYou are now not only describing the problem, but explaining why it is worth solving.\nThis corresponds to the \"judgment of problem importance,\" the part A1 cares most about — showing that you understand not only \"there is this problem,\" but \"why this problem matters.\"",
+      "evidence": "✅  Evidence satisfied\nYou are now supporting the need with something beyond your own assertion — what was observed, counted, or reported by other people.\nThis corresponds to the \"justify\" half of the A1 strand — a need that is demonstrated rather than claimed, which is why primary observation and sourced figures are treated as the strongest support at this stage."
     },
     "zh": {
-      "persona": "✅  用户画像 已达成\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\n这对应 A1 条目中的「特定客户或目标受众」——评估者需要一个足够明确的使用者，明确到后续每一个设计决定都能追溯回他身上。",
-      "problem": "✅  问题陈述 已达成\n你现在陈述的是现有处境中什么正在失效，而不是你打算做出什么。\n这对应 A1 中的「解决问题的必要性」——评估者需要看到需求先于方案存在，并且这个需求属于使用者，而不属于设计者。",
-      "context": "✅  使用情境 已达成\n你把使用者放进了一个具体时刻——他身在何处、正在做什么、困难在何时浮现。\n这对应 A1 中说明需求的情境部分——评估者需要问题发生在真实条件之下，因为后续的设计规格正是要放回这些条件里去检验。",
-      "justification": "✅  必要性论证 已达成\n你现在不只是在描述问题，而是在说明它为什么值得被解决。\n这对应评估者在 A1 中最看重的「对问题重要性的判断」——评估者需要看到你理解的不只是「存在这个问题」，还有「这个问题为什么重要」。",
-      "evidence": "✅  支持性证据 已达成\n你现在用自己断言之外的东西支撑这个需求——被观察到的、被计数的，或者由他人转述的内容。\n这对应 A1 条目中「论证」的那一半——评估者需要一个被展示出来的需求，而不是一个被宣称的需求，这也是一手观察和有出处的数字在这个阶段被看作最有力支撑的原因。"
+      "persona": "✅  用户画像 已达成\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\n这对应 A1 条目中的「特定客户或目标受众」——这条标准要求一个足够明确的使用者，明确到后续每一个设计决定都能追溯回他身上。",
+      "problem": "✅  问题陈述 已达成\n你现在陈述的是现有处境中什么正在失效，而不是你打算做出什么。\n这对应 A1 中的「解决问题的必要性」——这条标准要求需求先于方案存在，并且这个需求属于使用者，而不属于设计者。",
+      "context": "✅  使用情境 已达成\n你把使用者放进了一个具体时刻——他身在何处、正在做什么、困难在何时浮现。\n这对应 A1 中说明需求的情境部分——这条标准要求问题发生在真实条件之下，因为后续的设计规格正是要放回这些条件里去检验。",
+      "justification": "✅  必要性论证 已达成\n你现在不只是在描述问题，而是在说明它为什么值得被解决。\n这对应 A1 中分量最重的「对问题重要性的判断」——展示出你理解的不只是「存在这个问题」，还有「这个问题为什么重要」。",
+      "evidence": "✅  支持性证据 已达成\n你现在用自己断言之外的东西支撑这个需求——被观察到的、被计数的，或者由他人转述的内容。\n这对应 A1 条目中「论证」的那一半——一个被展示出来的需求，而不是一个被宣称的需求，这也是一手观察和有出处的数字在这个阶段被看作最有力支撑的原因。"
     }
   }
 }

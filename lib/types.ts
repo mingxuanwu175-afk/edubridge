@@ -32,6 +32,41 @@ export const PriorSchema = z.enum([
 ]);
 export type Prior = z.infer<typeof PriorSchema>;
 
+// The TRUE cause of a downgraded/held verdict (CLAUDE.md invariant 8). Written
+// only by the deterministic merge gates — never free text, never model-chosen.
+// `duplicate_span` extends the sprint-spec enum for the pre-existing
+// distinct-span gates (disclosed, ruling D): without it the context/persona
+// duplicate downgrade would route to anchor-keyed copy asserting things the
+// pipeline did not detect — exactly the defect class this enum exists to kill.
+export const DowngradeCauseSchema = z.enum([
+  "span_verification_failed",
+  "artifact_reference",
+  "label_domain",
+  "duplicate_span",
+  "anchor_missing",
+  "anchor_unconfirmed",
+  "coherence_mismatch",
+  "benefit_source_only",
+  "model_uncertain",
+]);
+export type DowngradeCause = z.infer<typeof DowngradeCauseSchema>;
+
+// Priority when several could apply (factual gates > semantic classification >
+// model uncertainty; unverifiable outranks semantic). Execution order in merge
+// enforces this: each gate only fires on still-satisfied verdicts, so the
+// first applicable cause wins and later ones cannot overwrite it.
+export const DOWNGRADE_CAUSE_PRIORITY: DowngradeCause[] = [
+  "span_verification_failed",
+  "artifact_reference",
+  "label_domain",
+  "duplicate_span",
+  "anchor_missing",
+  "anchor_unconfirmed",
+  "coherence_mismatch",
+  "benefit_source_only",
+  "model_uncertain",
+];
+
 // ---------------------------------------------------------------------------
 // content pack: criteria/*.json
 // ---------------------------------------------------------------------------
@@ -136,6 +171,18 @@ export const CriterionSchema = z.object({
     note: z.string(),
   }),
   lexicons: z.record(z.string(), z.array(z.string())),
+  // J1.5: the explicit logic graph (copy pipeline / structure map / future
+  // Module 1 share this data instead of re-deriving relationships).
+  relations: z
+    .record(
+      z.string(),
+      z.object({
+        role: z.string(),
+        anchor: z.string().optional(),
+        roles: z.array(z.string()).optional(),
+      })
+    )
+    .optional(),
   checkpoints: z.array(CheckpointSchema),
   // Per-school/task calibration data (Content Pack task layer). Shape varies
   // per pack; judgment code never depends on it structurally.
@@ -151,6 +198,10 @@ export const QuestionSchema = z.object({
   id: z.string(),
   en: z.string(),
   zh: z.string(),
+  // J5: which failure labels this question targets (reason_code / cause /
+  // sub-element vocabulary). Selection prefers an unasked targeted question
+  // at depth ≥ the current ladder rung; absent → pure ladder.
+  targets: z.array(z.string()).optional(),
 });
 export type Question = z.infer<typeof QuestionSchema>;
 
@@ -196,6 +247,10 @@ const RationaleLangSchema = z.object({
     justification: z.string(),
     evidence: z.string(),
   }),
+  // J1: cause-keyed honest copy. Keys are "pointId.cause" plus the wildcard
+  // "*.span_verification_failed". A cause hit outranks reason-code and
+  // anchor-keyed copy — the truth of WHY outranks the guess of WHAT.
+  by_cause: z.record(z.string(), z.string()).optional(),
   persona: RationalePerPointSchema,
   problem: RationalePerPointSchema,
   context: RationalePerPointSchema,
@@ -242,6 +297,8 @@ export const UiCopySchema = z.object({
     scan_button: z.string(),
     char_limit_note: z.string(),
     truncation_notice: z.string(),
+    genre_note: z.string(),
+    final_scan_hint: z.string(),
   }),
   scanning: z.object({
     stage_reading: z.string(),
@@ -260,7 +317,6 @@ export const UiCopySchema = z.object({
     evidence_prefix_answer: z.string(),
     skipped_label: z.string(),
     skipped_action: z.string(),
-    rescan_button: z.string(),
     start_over: z.string(),
   }),
   fixnext: z.object({
@@ -277,6 +333,11 @@ export const UiCopySchema = z.object({
     all_done_body: z.string(),
   }),
   confirmation: z.object({ continue_button: z.string() }),
+  parked: z.object({
+    body: z.string(),
+    skip_button: z.string(),
+    summary_button: z.string(),
+  }),
   revise: z.object({
     heading: z.string(),
     generic_body: z.string(),
@@ -291,8 +352,7 @@ export const UiCopySchema = z.object({
     entry_button: z.string(),
     back_button: z.string(),
     title: z.string(),
-    framing: z.string(),
-    shown_heading: z.string(),
+    map_heading: z.string(),
     open_heading: z.string(),
     skipped_note: z.string(),
     stronger_template: z.string(),
@@ -301,6 +361,7 @@ export const UiCopySchema = z.object({
     answers_note: z.string(),
     copy_button: z.string(),
     copied_note: z.string(),
+    final_scan_button: z.string(),
   }),
   skip_dialog: z.object({
     title_template: z.string(),
@@ -316,7 +377,13 @@ export const UiCopySchema = z.object({
     scan_failed: z.string(),
     answer_failed: z.string(),
   }),
-  footer: z.object({ session_note: z.string() }),
+  footer: z.object({
+    // Conditional wording ("where provided") so deployments without a school
+    // task layer are not lied to (P6).
+    based_on: z.string(),
+    about_standards_label: z.string(),
+    session_note: z.string(),
+  }),
 });
 export type UiCopy = z.infer<typeof UiCopySchema>;
 
@@ -341,13 +408,27 @@ export const PointAssessmentSchema = z.object({
   source: AssessmentSourceSchema,
   rationale: z.string(),
   evidenceQuote: z.string().nullable(),
+  // J3②: the complete sentence containing evidenceQuote in the text this
+  // judgment was made against (draft or answer). The client echoes it back in
+  // previousAssessments; carry on a re-scan requires this sentence to survive
+  // verbatim and unique in the new text.
+  evidenceSentence: z.string().nullable(),
   reasonCode: z.string().nullable(),
+  // J1: the true downgrade cause (null = primary verdict, nothing downgraded).
+  cause: DowngradeCauseSchema.nullable(),
+  // J1: canonical, language-independent key of the resolved rationale string —
+  // the observable for the forbidden-copy-key gate (F11) and honest-pipeline
+  // audits. Never rendered; components receive the resolved string only.
+  rationaleKey: z.string().nullable(),
 });
 export type PointAssessment = z.infer<typeof PointAssessmentSchema>;
 
 export const AnalysisResultSchema = z.object({
   resultVersion: z.literal(1),
   criterionId: z.string(),
+  // J3②: version of the content pack this judgment ran under — echoed back in
+  // previousAssessments; a mismatch abandons carry.
+  contentVersion: z.string(),
   mode: z.enum(["full", "low_information"]),
   degraded: z.boolean(),
   assessments: z.array(PointAssessmentSchema),
@@ -458,13 +539,32 @@ export const QuestionHistorySchema = z.object({
 });
 export type QuestionHistory = z.infer<typeof QuestionHistorySchema>;
 
+// J3②: what the client knows about previously satisfied checkpoints. Carry on
+// a re-scan is CONDITIONAL: the anchoring sentence must survive verbatim and
+// unique in the new text (lib/carry.ts) — this replaces the old unconditional
+// knownStatuses satisfied-carry for scans (ruling E). knownStatuses still
+// transports skipped (a user choice, not a judgment).
+export const PreviousAssessmentSchema = z.object({
+  pointId: z.string(),
+  status: PointStatusSchema,
+  evidenceQuote: z.string().nullable(),
+  evidenceSentence: z.string().nullable(),
+  contentVersion: z.string(),
+});
+export type PreviousAssessment = z.infer<typeof PreviousAssessmentSchema>;
+
 export const AnalyzeRequestSchema = z.object({
   criterionId: z.string(),
   text: z.string(),
-  // Points already confirmed by /api/answer. A re-scan may never overturn
-  // them — monotonicity continues across requests.
+  // Skipped points (user choice) — and, from pre-J3 clients, possibly stale
+  // satisfied entries, which the server no longer honors for scans.
   knownStatuses: z.record(z.string(), PointStatusSchema).optional(),
+  // Earlier satisfied judgments with their sentence anchors (J3②).
+  previousAssessments: z.array(PreviousAssessmentSchema).optional(),
   questionHistory: QuestionHistorySchema.optional(),
+  // P7: language for the assembled view model (judgment itself is lang-blind;
+  // the J3① raw-verdict cache is shared across languages by design).
+  lang: z.enum(["en", "zh"]).optional(),
   mock: z.boolean().optional(),
 });
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
@@ -484,7 +584,15 @@ export const AnswerRequestSchema = z.object({
   // Current statuses so the server can recompute priority + next question
   // after this verdict lands (client cannot: it is criterion-blind).
   knownStatuses: z.record(z.string(), PointStatusSchema).optional(),
+  // J5: last-known failure label per point (reason_code ?? cause from the
+  // latest scan) so the next question can target the actual gap.
+  targetLabels: z.record(z.string(), z.string()).optional(),
+  // P5: failed attempts per point THIS GENERATION (client resets on scan).
+  // Two failures pull the next question to the sharpest rung; the ladder's
+  // global counter stays separate so escalation depth never resets.
+  attemptsThisGen: z.record(z.string(), z.number().int().nonnegative()).optional(),
   questionHistory: QuestionHistorySchema.optional(),
+  lang: z.enum(["en", "zh"]).optional(),
   mock: z.boolean().optional(),
 });
 export type AnswerRequest = z.infer<typeof AnswerRequestSchema>;
@@ -499,6 +607,17 @@ export const AnswerResponseSchema = z.object({
   degraded: z.boolean(),
   // Rendering-ready replacement row when the verdict changed the checklist.
   updatedRow: ChecklistRowVMSchema.nullable(),
+  // J3②: carry anchor for an answer-earned satisfied — quote + its containing
+  // sentence IN THE ANSWER + content version. The client echoes this in
+  // previousAssessments; it survives a re-scan only once the student has
+  // woven the sentence into the draft itself.
+  carryAnchor: z
+    .object({
+      evidenceQuote: z.string().nullable(),
+      evidenceSentence: z.string().nullable(),
+      contentVersion: z.string(),
+    })
+    .nullable(),
   // Server-computed continuation for the reviewing state after ACK.
   next: z.object({
     priority: z

@@ -17,11 +17,20 @@ const pack = getContentPack("A1")!;
 const criterion = pack.criterion;
 
 // ---------------------------------------------------------------------------
-// priority — must reproduce all ten fixture priorities from EXPECTED statuses
+// priority — must reproduce the F1-F10 fixture priorities from EXPECTED
+// statuses. Scope is deliberate (spec J7): the priority gate holds 10/10 for
+// F1-F10 ONLY; newer fixtures record expected_priority without gating it,
+// because the weight heuristic is uncalibrated for them.
 // ---------------------------------------------------------------------------
 
-describe("selectPriority vs golden set", () => {
-  for (const f of FIXTURES) {
+const PRIORITY_GATED = FIXTURES.filter((f) => /^F(10|[1-9])_/.test(f.id));
+
+describe("selectPriority vs golden set (F1-F10 scope)", () => {
+  it("the gated scope is exactly ten fixtures", () => {
+    expect(PRIORITY_GATED).toHaveLength(10);
+  });
+
+  for (const f of PRIORITY_GATED) {
     it(`${f.id} → ${f.expectedPriority ?? "null"}`, () => {
       // Use the canonical single expectation; for set expectations both
       // members must yield the same priority (that is what makes the widened
@@ -91,6 +100,41 @@ describe("selectQuestion", () => {
   it("returns null when the set is exhausted", () => {
     const all = bank.sets.persona.map((q) => q.id);
     expect(selectQuestion(bank, "persona", 3, all)).toBeNull();
+  });
+
+  // J5: targeted selection — labels steer, the ladder still floors the depth.
+  describe("targeted selection (J5)", () => {
+    const tBank = {
+      criterion_id: "A1",
+      version: "test",
+      selection: "test",
+      sets: {
+        j: [
+          { id: "q1", en: "one?", zh: "一？" },
+          { id: "q2", en: "two?", zh: "二？", targets: ["restates_cause"] },
+          { id: "q3", en: "three?", zh: "三？", targets: ["no_stakes"] },
+          { id: "q4", en: "four?", zh: "四？", targets: ["restates_cause"] },
+        ],
+      },
+    };
+
+    it("takes the shallowest targeted question at depth ≥ the rung", () => {
+      expect(selectQuestion(tBank, "j", 0, [], "restates_cause")!.id).toBe("q2");
+    });
+
+    it("never descends below the current rung for a target", () => {
+      // rung 3: q3 (targets no_stakes) sits at depth 2 — too shallow; ladder wins
+      expect(selectQuestion(tBank, "j", 3, [], "no_stakes")!.id).toBe("q4");
+    });
+
+    it("skips asked targeted questions to the next targeted one", () => {
+      expect(selectQuestion(tBank, "j", 0, ["q2"], "restates_cause")!.id).toBe("q4");
+    });
+
+    it("unknown label falls back to the pure ladder", () => {
+      expect(selectQuestion(tBank, "j", 0, [], "solution_as_problem")!.id).toBe("q1");
+      expect(selectQuestion(tBank, "j", 0, [], null)!.id).toBe("q1");
+    });
   });
 });
 
@@ -182,8 +226,11 @@ describe("selectRationale", () => {
 // reducer — the two iron laws
 // ---------------------------------------------------------------------------
 
-function scanResponse(text: string): AnalyzeResponse {
-  const result = runMockScan(pack, text);
+function scanResponse(
+  text: string,
+  previousAssessments?: Parameters<typeof runMockScan>[4]
+): AnalyzeResponse {
+  const result = runMockScan(pack, text, {}, "en", previousAssessments);
   return { result, view: buildScanViewModel(pack, getUiCopy(), result, "en") };
 }
 
@@ -203,21 +250,101 @@ describe("useQuickCheck reducer", () => {
     expect(stale.view).toBeNull();
   });
 
-  it("answer-confirmed marks survive a re-scan (iron law 2)", () => {
+  it("a satisfied carries through a re-scan via its sentence anchor (J3②)", () => {
+    // The anchor sentence lives in the draft → the server-side carry keeps
+    // the row satisfied, and the reducer trusts the server's statuses.
+    const anchorSentence =
+      "Many students are experiencing struggles to find a suitable desk lamp to do tasks on their desks like studying, drawing and using screens because most lamps are designed differently.";
     let s: QuickCheckState = { ...initialState, draft: longDraft };
     s = reducer(s, { type: "SCAN_START", seq: 1 });
-    s = reducer(s, { type: "SCAN_OK", seq: 1, response: scanResponse(longDraft) });
-    s = {
-      ...s,
-      confirmedByAnswer: ["justification"],
-      statuses: { ...s.statuses, justification: "satisfied" },
-    };
-    s = reducer(s, { type: "SCAN_START", seq: 2 });
-    s = reducer(s, { type: "SCAN_OK", seq: 2, response: scanResponse(longDraft) });
+    s = reducer(s, {
+      type: "SCAN_OK",
+      seq: 1,
+      response: scanResponse(longDraft, [
+        {
+          pointId: "justification",
+          status: "satisfied",
+          evidenceQuote: "struggles to find a suitable desk lamp",
+          evidenceSentence: anchorSentence,
+          contentVersion: pack.criterion.content_version,
+        },
+      ]),
+    });
     expect(s.statuses.justification).toBe("satisfied");
     expect(
       s.view!.rows.find((r) => r.pointId === "justification")!.status
     ).toBe("satisfied");
+    // and the anchor is rebuilt from the scan for the next round-trip
+    expect(s.carryAnchors.justification?.evidenceSentence).toBe(anchorSentence);
+  });
+
+  it("an answer-earned mark whose sentence is not in the draft drops VISIBLY on re-scan (J3②)", () => {
+    let s: QuickCheckState = { ...initialState, draft: longDraft };
+    s = reducer(s, { type: "SCAN_START", seq: 1 });
+    s = reducer(s, { type: "SCAN_OK", seq: 1, response: scanResponse(longDraft) });
+    // answer confirmed justification; its sentence lives in the ANSWER only
+    s = {
+      ...s,
+      confirmedByAnswer: ["justification"],
+      statuses: { ...s.statuses, justification: "satisfied" },
+      carryAnchors: {
+        ...s.carryAnchors,
+        justification: {
+          evidenceQuote: "her eyes get tired sooner every evening",
+          evidenceSentence: "Her eyes get tired sooner every evening.",
+          contentVersion: pack.criterion.content_version,
+        },
+      },
+    };
+    // the server, seeing the sentence absent from the draft, does not carry
+    s = reducer(s, { type: "SCAN_START", seq: 2 });
+    s = reducer(s, {
+      type: "SCAN_OK",
+      seq: 2,
+      response: scanResponse(longDraft, [
+        {
+          pointId: "justification",
+          status: "satisfied",
+          evidenceQuote: "her eyes get tired sooner every evening",
+          evidenceSentence: "Her eyes get tired sooner every evening.",
+          contentVersion: pack.criterion.content_version,
+        },
+      ]),
+    });
+    expect(s.statuses.justification).not.toBe("satisfied");
+    expect(s.delta).not.toBeNull();
+    expect(s.delta!.downgraded).toContain("justification");
+  });
+
+  it("failed attempts count per generation and reset on the next scan (P5)", () => {
+    let s: QuickCheckState = { ...initialState, draft: longDraft };
+    s = reducer(s, { type: "SCAN_START", seq: 1 });
+    s = reducer(s, { type: "SCAN_OK", seq: 1, response: scanResponse(longDraft) });
+    const failResponse = {
+      pointId: "justification",
+      status: "missing" as const,
+      confirmation: null,
+      revisePrompt: "not yet",
+      degraded: false,
+      updatedRow: null,
+      carryAnchor: null,
+      next: { priority: null, question: null },
+    };
+    for (let i = 0; i < 3; i++) {
+      s = { ...s, active: { priority: { pointId: "justification", name: "Justification", why: "", estimatedMinutes: 2 }, question: { id: `q${i}`, pointId: "justification", text: "?" } } };
+      s = reducer(s, { type: "ANSWER_START", seq: 10 + i });
+      s = reducer(s, {
+        type: "ANSWER_OK",
+        seq: 10 + i,
+        response: failResponse,
+        answerText: `attempt ${i}`,
+      });
+    }
+    expect(s.attemptsThisGen.justification).toBe(3);
+    // a fresh scan opens a new generation
+    s = reducer(s, { type: "SCAN_START", seq: 20 });
+    s = reducer(s, { type: "SCAN_OK", seq: 20, response: scanResponse(longDraft) });
+    expect(s.attemptsThisGen).toEqual({});
   });
 
   it("re-scan of edited text may downgrade scan-derived marks, visibly", () => {

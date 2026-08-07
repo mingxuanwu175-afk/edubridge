@@ -10,8 +10,10 @@
     "label": "Your draft",
     "fallback_placeholder": "Paste your draft.",
     "scan_button": "Scan my draft",
-    "char_limit_note": "Reads the first 1,500 characters.",
-    "truncation_notice": "Your paste went past 1,500 characters, so the scan read only the beginning. Scan one section at a time to get a read on all of it."
+    "char_limit_note": "Reads the first 4,000 characters.",
+    "truncation_notice": "Your paste went past 4,000 characters, so only the first 4,000 were scanned. Scan one section at a time to get a read on all of it.",
+    "genre_note": "Any of these is fine — it all counts as Criterion A writing.",
+    "final_scan_hint": "Copy your answers from the Summary into your draft above, then scan the new version."
   },
   "scanning": {
     "stage_reading": "Reading your draft…",
@@ -30,7 +32,6 @@
     "evidence_prefix_answer": "From your answer:",
     "skipped_label": "Skipped",
     "skipped_action": "Answer it now",
-    "rescan_button": "Re-scan edited draft",
     "start_over": "Start over"
   },
   "fixnext": {
@@ -44,10 +45,15 @@
     "gap_picker_hint": "The recommended gap is a priority, not an order. Working on a different part? Pick another gap.",
     "skip_link": "Skip this question for now",
     "all_done_title": "Nothing left to answer",
-    "all_done_body": "Every checkpoint is shown in your draft. Open the submit read for the closing view, or re-scan after your next edit."
+    "all_done_body": "Every checkpoint is shown in your draft. Open the Summary for the closing view, or run a Final scan after your next edit."
   },
   "confirmation": {
     "continue_button": "Back to the checklist"
+  },
+  "parked": {
+    "body": "This one may need to be worked out in your draft rather than in a quick answer. It stays open on your checklist.",
+    "skip_button": "Skip for now",
+    "summary_button": "Go to Summary"
   },
   "revise": {
     "heading": "Not confirmed yet",
@@ -66,19 +72,19 @@
     "banner_body": "This scan used rule-based detection only. Rules can spot what is clearly absent, and cannot confirm what is present — so no checkpoint is marked satisfied in this mode, rather than guessing."
   },
   "submit": {
-    "entry_button": "Can I submit?",
+    "entry_button": "Summary",
     "back_button": "Back to Quick Check",
-    "title": "Before you submit",
-    "framing": "A structural read of your draft: what is shown, and how the assessor is likely to experience what is not. It never predicts outcomes — that judgment belongs to your assessor.",
-    "shown_heading": "Shown in your draft",
-    "open_heading": "What the assessor meets first",
+    "title": "Summary",
+    "map_heading": "Your draft as a map",
+    "open_heading": "What is still open",
     "skipped_note": "You chose to set this one aside.",
     "stronger_template": "If you want it stronger before submitting: {name} is the gap to work on first.",
-    "all_clear": "Every checkpoint is shown in your draft. Nothing this tool checks stands between you and submitting — read it once more with your own eyes, then hand it in.",
+    "all_clear": "All five checkpoints are covered. Each of them now has something standing behind it. Read your draft once more, then hand it in.",
     "answers_heading": "Your answers from this session",
-    "answers_note": "Your own words from this session — just the part that carried each checkpoint, exactly as you typed it. Weave them into your draft yourself.",
+    "answers_note": "Your own words from this session, exactly as you typed them. The highlighted part is what carried the checkpoint. Weave them into your draft yourself.",
     "copy_button": "Copy all as text",
-    "copied_note": "Copied."
+    "copied_note": "Copied.",
+    "final_scan_button": "Final scan"
   },
   "skip_dialog": {
     "title_template": "Skip {name}?",
@@ -86,7 +92,7 @@
     "consequences": [
       "It stays on your checklist as skipped, in orange.",
       "Re-scans keep treating it as not shown until your draft covers it.",
-      "The submit read will show it as a gap the assessor meets."
+      "The Summary will show it as a gap still open."
     ],
     "keep_button": "Keep answering",
     "confirm_button": "Skip it"
@@ -99,6 +105,8 @@
     "answer_failed": "Your answer did not go through. It is still in the box — send it again."
   },
   "footer": {
+    "based_on": "Based on the official MYP Design Criterion A, plus your school's project brief where provided.",
+    "about_standards_label": "About the standards",
     "session_note": "Nothing you paste here is stored on a server. Your session lives in this browser tab and is gone when you close it."
   }
 }

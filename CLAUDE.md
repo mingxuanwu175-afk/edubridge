@@ -23,6 +23,22 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
 7. Priority and question selection are computed in `lib/priority.ts` / `lib/questions.ts`. Model-returned IDs are advisory; out-of-range values are discarded and recomputed.
 8. Every downgraded verdict carries its true `downgrade_cause`; user-facing rationale may only assert what the pipeline actually detected. A correct status with a false explanation is a defect, not a pass.
 
+## Judgment-layer repair discipline (Sprint 1, 14-battle campaign)
+
+- Never patch one fixture's behavior with a GENERAL prompt rule — a general rule
+  fires elsewhere. All three such attempts fixed one cell, broke another, and were
+  retracted (record: pause-① report §4.0.1).
+- Repairs that actually work, in order of preference:
+  1. Root-cause the mechanism (e.g. raw JSON Schema restored true enum constraints
+     the SDK helper was stripping).
+  2. Deterministic reconciliation in merge, never model self-discipline (L1 veto of
+     refuted reason_codes; a model contradicting its own detection claim resolves
+     toward the claim, capped at uncertain).
+  3. Align the gate with the text's truth: a genuinely ambiguous cell gets a declared
+     tolerance set, written down BEFORE the run — never rerun-until-green.
+- Sampling variance on boundary text is a property of the model, not a defect of any
+  rule. Gates exist to catch trust-killers, not to deny that variance exists.
+
 ## Code style
 
 - TypeScript strict. Zod schemas in `lib/types.ts` are the single source of truth; infer types, never hand-write parallel interfaces.
@@ -48,13 +64,14 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
 
 - Do NOT send `temperature`/`top_p`/`top_k` — current Anthropic models reject with 400.
 - TS SDK `timeout` is in **milliseconds**.
-- Use `client.messages.parse()` + `zodOutputFormat` for structured output; never hand-roll tool-use for this; never `!`-assert `parsed_output`.
+- Structured output: `zodOutputFormat` for the schema, but call `messages.create()` and parse the text blocks yourself — `messages.parse()` maps over EVERY text block and throws if any one fails, so a trailing empty block kills an otherwise perfect response. Never hand-roll tool-use for this; never `!`-assert `parsed_output`.
+- **`z.enum` is NOT enforced on the wire** (verified 2026-08-07, SDK 0.115.0): `transformJSONSchema`'s keyword allowlist has no `enum`, so enums are demoted to a `description` string and validated only client-side. Assume any enum can come back corrupt. Tolerance policy in `lib/ai/schema.ts`: strict where the value IS the judgment (`verdict`, `checkpoint_id`), neutral fallback where it merely steers (`frame_link`, `evidence_role` → "unclear"), permissive where the host discards it anyway (advisory ids). **A defaulted verdict would be an invented verdict** — never `.catch()` a judgment field; corruption there must retry, then degrade honestly. Conversely, an internal field that never renders must never be able to degrade a scan (this is why `confidence` was deleted outright, not defaulted).
 - No token streaming; the "streaming feel" is `ScanningStages` staged reveal.
 
 ## Testing requirements
 
 - Every `lib/` function gets a vitest unit test. Components: test the reducer, not pixels.
-- **Fixture regression is mandatory before AND after any change to prompt/lexicon/model/merge** (10 fixtures, gates per `docs/A1_addendum_G9_and_fixtures.md` §3): verdict ≥45/50; zero false-positive `satisfied` on F1/F3/F5/F6/F7; F2 and F8 exact 5/5; F9 justification/evidence never `satisfied`; F10 evidence must be `satisfied`; priority 10/10; determinism 3× identical.
+- **Fixture regression is mandatory after any change to prompt/lexicon/model/merge/schema — as ONE full battle, never single-fixture reruns** (17 fixtures / 85 verdict points, gates per `docs/V1_SPRINT1_SPEC.md` J7 + `docs/TESTING.md`): every run ≥77/85 ×3; zero false-positive `satisfied` on F1/F3/F5/F6/F7; F2/F8 exact 5/5; F9 justification/evidence never `satisfied`; F10 evidence `satisfied`; priority 10/10 scoped to F1-F10; per-fixture hard gates incl. F11's `forbidden_copy_keys` assertion, F13 coherence causes, F14/F15 zero-coherence, FE-R2 tripwires; determinism per the ★2 protocol (set/adjacent flips legal, gate-crossing flips fatal; F15 must be ×3 identical).
 - `test/redlines.test.ts` runs over every string in every content JSON — it gates the build.
 - After AI-layer changes, verify degraded mode by removing the API key locally and running the full loop.
 

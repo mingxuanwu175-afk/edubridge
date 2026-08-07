@@ -10,6 +10,7 @@ import { selectConfirmation } from "@/lib/copy";
 import { isMockForced } from "@/lib/env";
 import { selectPriority } from "@/lib/priority";
 import { selectQuestion } from "@/lib/questions";
+import { sentenceContaining } from "@/lib/carry";
 import { callAnswerJudgment } from "@/lib/ai/answer";
 
 export const maxDuration = 30;
@@ -45,8 +46,11 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   }
-  const ui = getUiCopy();
+  const lang = parsed.data.lang ?? "en";
+  const ui = getUiCopy(lang);
 
+  // The judgment prompt always receives the EN question text (judgment is
+  // language-stable); the strings sent back to the student follow lang.
   const questionText =
     pack.questions.sets[cp.question_set]?.find((q) => q.id === questionId)?.en ??
     "";
@@ -112,31 +116,52 @@ export async function POST(req: Request) {
   // Selected for both outcomes: on a miss the revise panel still leads, but
   // the same point's card now waits with the next, sharper question.
   if (nextCp) {
+    // P5: after two failed attempts on this point THIS generation, pull its
+    // next question straight to the sharpest rung (selectQuestion caps depth
+    // at the set's end); targeting still applies on top.
+    const failsThisGen =
+      (parsed.data.attemptsThisGen?.[pointId] ?? 0) +
+      (status === "missing" ? 1 : 0);
+    const rung =
+      nextCp.id === pointId && failsThisGen >= 2
+        ? Number.MAX_SAFE_INTEGER
+        : timesAfterAttempt[nextCp.id] ?? 0;
     const q = selectQuestion(
       pack.questions,
       nextCp.question_set,
-      timesAfterAttempt[nextCp.id] ?? 0,
-      askedIds
+      rung,
+      askedIds,
+      // J5: the client relays the last scan's failure label for each point.
+      parsed.data.targetLabels?.[nextCp.id] ?? null
     );
-    if (q) nextQuestion = { id: q.id, pointId: nextCp.id, text: q.en };
+    if (q) {
+      nextQuestion = {
+        id: q.id,
+        pointId: nextCp.id,
+        text: parsed.data.lang === "zh" ? q.zh : q.en,
+      };
+    }
   }
 
+  const zh = lang === "zh";
   const updatedRow: ChecklistRowVM | null =
     status === "satisfied"
       ? {
           pointId,
           order: cp.order,
-          name: cp.name_en,
-          description: cp.student_description_en,
+          name: zh ? cp.name_zh : cp.name_en,
+          description: zh ? cp.student_description_zh : cp.student_description_en,
           status: "satisfied",
           statusLabel:
-            pack.criterion.internal_states.display_label_en["satisfied"] ?? "",
+            (zh
+              ? pack.criterion.internal_states.display_label_zh
+              : pack.criterion.internal_states.display_label_en)["satisfied"] ?? "",
           rationale: "",
           evidenceQuote: span,
           // Batch 0 item 4: this span was verified against the ANSWER, not
           // the draft — the UI must not caption it "From your text:".
           evidenceSource: "answer",
-          why: cp.why_it_matters_en,
+          why: zh ? cp.why_it_matters_zh : cp.why_it_matters_en,
           estimatedMinutes: cp.estimated_minutes,
           question: null,
         }
@@ -146,7 +171,7 @@ export async function POST(req: Request) {
     status === "missing"
       ? degraded
         ? ui.revise.degraded_body
-        : pack.feedback.revise.en[pointId] ?? ui.revise.generic_body
+        : pack.feedback.revise[lang][pointId] ?? ui.revise.generic_body
       : null;
 
   const response: AnswerResponse = {
@@ -154,17 +179,27 @@ export async function POST(req: Request) {
     status,
     confirmation:
       status === "satisfied"
-        ? selectConfirmation(pack.feedback, "en", pointId)
+        ? selectConfirmation(pack.feedback, lang, pointId)
         : null,
     revisePrompt,
     degraded,
     updatedRow,
+    // J3②: the sentence anchor lives in the ANSWER text. It carries across a
+    // re-scan only once the student has woven that sentence into the draft.
+    carryAnchor:
+      status === "satisfied"
+        ? {
+            evidenceQuote: span,
+            evidenceSentence: span ? sentenceContaining(answer, span) : null,
+            contentVersion: pack.criterion.content_version,
+          }
+        : null,
     next: {
       priority: nextCp
         ? {
             pointId: nextCp.id,
-            name: nextCp.name_en,
-            why: nextCp.why_it_matters_en,
+            name: zh ? nextCp.name_zh : nextCp.name_en,
+            why: zh ? nextCp.why_it_matters_zh : nextCp.why_it_matters_en,
             estimatedMinutes: nextCp.estimated_minutes,
           }
         : null,

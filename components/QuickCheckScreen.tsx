@@ -20,6 +20,7 @@ import { ErrorBoundary } from "./ErrorBoundary";
 
 interface Props {
   criterionId: string;
+  lang: "en" | "zh";
   title: string;
   subtitle: string;
   provenance: string;
@@ -29,6 +30,7 @@ interface Props {
 
 export function QuickCheckScreen({
   criterionId,
+  lang,
   title,
   subtitle,
   provenance,
@@ -38,6 +40,7 @@ export function QuickCheckScreen({
   const { state, dispatch, scan, submitAnswer, reset } = useQuickCheck(criterionId, {
     scanFailed: ui.errors.scan_failed,
     answerFailed: ui.errors.answer_failed,
+    lang,
   });
   const [gapPickerOpen, setGapPickerOpen] = useState(false);
   const [skipTarget, setSkipTarget] = useState<{
@@ -49,6 +52,18 @@ export function QuickCheckScreen({
   const view = state.view;
   const inScan = state.phase === "input" || state.phase === "scanning";
 
+  // P5: three failed attempts on a point in this generation parks it — a
+  // DERIVED state, never a PointStatus. A fresh scan opens a new generation.
+  const parkedIds = new Set(
+    Object.entries(state.attemptsThisGen)
+      .filter(([id, n]) => n >= 3 && state.statuses[id] !== "satisfied")
+      .map(([id]) => id)
+  );
+  const activeParked =
+    state.active.priority !== null && parkedIds.has(state.active.priority.pointId);
+  // P5: five session-wide attempts float the Summary entry up to a primary action.
+  const totalAttempts = Object.values(state.answers).reduce((s, a) => s + a.length, 0);
+
   return (
     <ErrorBoundary
       title={ui.errors.title}
@@ -56,11 +71,21 @@ export function QuickCheckScreen({
       restartLabel={ui.errors.restart_button}
     >
     <div className="mx-auto w-full max-w-2xl px-6 py-10">
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
-          {title}
-        </h1>
-        <p className="mt-1 text-sm leading-relaxed text-neutral-500">{subtitle}</p>
+      <header className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
+            {title}
+          </h1>
+          <p className="mt-1 text-sm leading-relaxed text-neutral-500">{subtitle}</p>
+        </div>
+        {/* P7: language switch — a full navigation on purpose (session survives
+            in sessionStorage; the next scan re-renders in the new language) */}
+        <a
+          href={lang === "zh" ? "/" : "/?lang=zh"}
+          className="shrink-0 text-sm text-neutral-500 underline-offset-2 hover:underline"
+        >
+          {lang === "zh" ? "English" : "中文"}
+        </a>
       </header>
 
       <div className="mt-5">
@@ -79,6 +104,8 @@ export function QuickCheckScreen({
               placeholder={inputPlaceholder}
               charLimitNote={ui.input.char_limit_note}
               truncationNotice={ui.input.truncation_notice}
+              genreNote={ui.input.genre_note}
+              finalScanHint={state.finalScanHint ? ui.input.final_scan_hint : null}
               scanLabel={ui.input.scan_button}
               value={state.draft}
               truncated={state.truncated}
@@ -143,10 +170,16 @@ export function QuickCheckScreen({
                   state.active.priority?.pointId ?? null,
                   state.answers
                 )}
-                shownHeading={ui.submit.shown_heading}
+                mapHeading={ui.submit.map_heading}
                 openHeading={ui.submit.open_heading}
                 copiedNote={ui.submit.copied_note}
                 backLabel={ui.submit.back_button}
+                finalScanLabel={ui.submit.final_scan_button}
+                onFinalScan={() => dispatch({ type: "FINAL_SCAN" })}
+                onPickGap={(pointId) => {
+                  dispatch({ type: "CLOSE_SUBMIT" });
+                  dispatch({ type: "CHOOSE_GAP", pointId });
+                }}
                 onBack={() => dispatch({ type: "CLOSE_SUBMIT" })}
               />
             ) : state.phase === "confirmed" && state.confirmation ? (
@@ -155,6 +188,38 @@ export function QuickCheckScreen({
                 continueLabel={ui.confirmation.continue_button}
                 onContinue={() => dispatch({ type: "ACK_CONFIRM" })}
               />
+            ) : activeParked && state.active.priority ? (
+              <section className="rounded-xl border-2 border-neutral-300 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900">
+                <p className="font-semibold text-neutral-900 dark:text-neutral-100">
+                  {state.active.priority.name}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {ui.parked.body}
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      state.active.priority &&
+                      setSkipTarget({
+                        pointId: state.active.priority.pointId,
+                        name: state.active.priority.name,
+                        why: state.active.priority.why,
+                      })
+                    }
+                    className="inline-flex items-center rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-50 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                  >
+                    {ui.parked.skip_button}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => dispatch({ type: "OPEN_SUBMIT" })}
+                    className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+                  >
+                    {ui.parked.summary_button}
+                  </button>
+                </div>
+              </section>
             ) : state.phase === "revise" ? (
               <section className="rounded-xl border-2 border-neutral-300 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900">
                 <p className="font-semibold text-neutral-900 dark:text-neutral-100">
@@ -297,16 +362,13 @@ export function QuickCheckScreen({
                 <button
                   type="button"
                   onClick={() => dispatch({ type: "OPEN_SUBMIT" })}
-                  className="text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+                  className={
+                    totalAttempts >= 5
+                      ? "inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+                      : "text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+                  }
                 >
                   {ui.submit.entry_button}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => dispatch({ type: "EDIT_DRAFT" })}
-                  className="text-sm text-neutral-600 underline-offset-2 hover:underline dark:text-neutral-400"
-                >
-                  {ui.checklist.rescan_button}
                 </button>
                 <button
                   type="button"
@@ -339,8 +401,15 @@ export function QuickCheckScreen({
         )}
       </main>
 
-      <footer className="mt-12 space-y-1 border-t border-neutral-200 pt-4 dark:border-neutral-800">
-        <p className="text-xs leading-relaxed text-neutral-400">{provenance}</p>
+      <footer className="mt-12 space-y-1.5 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+        <p className="text-xs leading-relaxed text-neutral-400">{ui.footer.based_on}</p>
+        {/* P6: strand-i / task-brief detail folds away instead of leading */}
+        <details className="text-xs leading-relaxed text-neutral-400">
+          <summary className="cursor-pointer select-none underline-offset-2 hover:underline">
+            {ui.footer.about_standards_label}
+          </summary>
+          <p className="mt-1">{provenance}</p>
+        </details>
         <p className="text-xs leading-relaxed text-neutral-400">{ui.footer.session_note}</p>
       </footer>
     </div>
