@@ -233,6 +233,46 @@ describe("merge writes the true downgrade cause", () => {
     expect(e.cause).toBeNull();
   });
 
+  it("L1 vetoes a restates_cause claim the CONSEQUENCE lexicon refutes (F11 class)", () => {
+    // BASE_TEXT states a consequence ("his shoulder hurts", "found a strain").
+    // The model claiming "you only gave the cause" would render copy asserting
+    // no consequence was found — false, and exactly the invariant-8 defect.
+    const r = merge(
+      ai({
+        justification: {
+          verdict: "uncertain",
+          evidence_span: null,
+          reason_code: "restates_cause",
+        },
+      })
+    );
+    const j = point(r, "justification");
+    expect(j.reasonCode).toBeNull();
+    expect(j.cause).toBe("model_uncertain");
+    expect(j.rationaleKey).toBe("by_cause.justification.model_uncertain");
+  });
+
+  it("the veto is narrow: restates_cause stands where no consequence token exists", () => {
+    const text =
+      "Year 7 students at our school cannot reach the top shelf of the library returns trolley, so books pile up on the floor beside it. This is because the trolley was bought for the staff room and was never sized for children.";
+    const r = merge(
+      ai({
+        persona: { evidence_span: "Year 7 students at our school" },
+        problem: { evidence_span: "cannot reach the top shelf of the library returns trolley" },
+        context: { verdict: "uncertain", evidence_span: null },
+        justification: {
+          verdict: "uncertain",
+          evidence_span: null,
+          reason_code: "restates_cause",
+        },
+        evidence: { verdict: "missing", evidence_span: null },
+      }),
+      text
+    );
+    const j = point(r, "justification");
+    expect(j.reasonCode).toBe("restates_cause");
+  });
+
   it("L1-locked missing is a primary verdict: no cause", () => {
     // F13-shaped: no CONSEQUENCE token → justification locks missing at L1.
     const text =

@@ -1,6 +1,7 @@
 import type { ContentPack } from "@/content/registry";
 import type { RulesReport } from "./rules/engine";
-import { normalizeForSpan } from "./rules/normalize";
+import { normalizeForSpan, normalizeText } from "./rules/normalize";
+import { matchAny } from "./rules/signals";
 import type { AiVerdict } from "./ai/schema";
 import {
   anchorStatusFor,
@@ -77,6 +78,12 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     (input.previousAssessments ?? []).map((p) => [p.pointId, p])
   );
 
+  // Deterministic fact used to veto contradicted explanations below.
+  const consequencePresent = matchAny(
+    normalizeText(studentText),
+    criterion.lexicons.CONSEQUENCE ?? []
+  );
+
   interface Working {
     status: Verdict;
     source: PointAssessment["source"];
@@ -140,6 +147,21 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       allowed.has(modelVerdict.reason_code)
     ) {
       reasonCode = modelVerdict.reason_code;
+    }
+
+    // L1 VETO on contradicted explanations (invariant 8, J7-battle finding).
+    // Rules may never prove presence — but they CAN refute a model claim that
+    // asserts absence. restates_cause copy says "this scan found the origin
+    // and did not find its consequences"; on F11 that ran while the
+    // CONSEQUENCE lexicon plainly matched ("strain", "hurt"). A correct
+    // status with a false explanation is a defect, so the contradicted code
+    // is dropped and the honest cause-based copy takes over.
+    if (
+      cp.id === "justification" &&
+      reasonCode === "restates_cause" &&
+      consequencePresent
+    ) {
+      reasonCode = null;
     }
 
     // J3③: an unverifiable photo/attachment mention flagged by the model

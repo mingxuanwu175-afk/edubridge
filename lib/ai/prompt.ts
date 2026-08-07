@@ -188,7 +188,18 @@ ${CHECKPOINT_DEFINITIONS}
    "artifact_reference". Text DESCRIBING a photographed fact ("I photographed
    his desk at 9pm; the shadow covers the page") is judged as text, normally.
 
-9. project_frame and frame_link. Extract the project frame: user_span = the
+9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.
+   Ask: does the text contain material of the KIND this checkpoint asks for?
+   If it does, the verdict is at least "uncertain", even when that material
+   concerns a different matter from the stated problem, or belongs to a
+   different checkpoint. Record the mismatch in frame_link and evidence_role;
+   never express it by lowering the verdict to "missing".
+   "missing" means the text contains nothing of that kind AT ALL. A survey
+   that is about another topic is still a survey; a named article with a link
+   is still a source; a situation described about another activity is still a
+   situation. Erasing detected material misreports what the text contains.
+
+10. project_frame and frame_link. Extract the project frame: user_span = the
    words naming who this project is for; problem_span = the FIRST problem
    statement attached to that person. Later problem-like statements about
    other people or places do not move the frame. Both spans must be EXACT
