@@ -218,5 +218,15 @@ reach the bus stop."
 
 **CI**：[run 31173752327](https://github.com/mingxuanwu175-afk/edubridge/actions/runs/31173752327) 绿灯（47s）。657 通过 / 1 跳过，typecheck 与 build 均干净。
 
-**待补**：README 用的四张截图（J3② 两形态、Summary、中文态）尚未落盘——浏览器面板
-当前处于隐藏状态，不合成画面，无法截图。面板显示后即可补齐，走查结论不依赖它们。
+**截图**：四张已落盘于 `docs/screenshots/`，并挂进 README「What it looks like」一节。
+
+- `j3-carry-kept.png` — J3② 形态一：织入后 ✅ 保留，前缀翻成 "From your text:"
+- `j3-visible-downgrade.png` — J3② 形态二：删句后 delta 条 + 4/5 → 3/5
+- `summary.png` — Summary（结构图 / 本次会话回答 / 仍开着的缺口）
+- `zh-state.png` — 中文态，带答题挣来的 ✅（引文保持英文，因为那是学生自己的原话）
+
+生成方式不是手动截屏：把四个时刻的 reducer 状态从会话里取出，用无头 Chrome 经 CDP
+注入 sessionStorage 后按真实渲染路径整页捕获（1280 CSS px，2× 像素密度，隐藏 Next
+开发徽标）。因此不重跑判定、不产生 API 调用，同一批状态可随时重新出图。驱动脚本与
+状态快照留在会话 scratchpad，未入库——若要长期可复现，需要新建 `scripts/` 顶层目录，
+按 CLAUDE.md 得先问。

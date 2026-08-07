@@ -22,6 +22,34 @@ student, and it never predicts scores or grades.
 5. **Submit read** — a structural read of what is shown and what a reader meets first.
    Preset copy only; structurally incapable of predicting outcomes.
 
+## What it looks like
+
+**A checkpoint carried across a re-scan.** The student answered the Problem Statement
+question, then wove that sentence into the draft and re-scanned. The ✅ survives, and the
+caption flips from "From your answer:" to "From your text:" — the sentence really is in the
+draft now. Justification stays open, and the copy says which reading it got, not merely that
+it failed.
+
+![Checklist after a re-scan: four of five checkpoints complete, each green row quoting the student's own words](docs/screenshots/j3-carry-kept.png)
+
+**The same checkpoint after the sentence is deleted.** A ✅ never silently reverts — but an
+explicit re-scan of edited text may downgrade it, and must do so visibly. Four of five drops
+to three of five and the banner names what changed.
+
+![The same checklist after deleting the sentence: a banner reads "No longer confirmed after this re-scan: Problem Statement", and the count drops to three of five](docs/screenshots/j3-visible-downgrade.png)
+
+**Summary.** The draft as a map, the student's own answers from this session (highlight =
+the span that carried the checkpoint), and what is still open. No score, no grade, no
+suggested wording — the student weaves their own sentences in themselves.
+
+![Summary screen showing the draft as a five-checkpoint map, the session's answers, and the one remaining open gap](docs/screenshots/summary.png)
+
+**Chinese.** The toggle is a pure client re-render of the same scan generation: no request,
+no re-judgment, and nothing already earned is lost. The quoted spans stay in English because
+they are *the student's own words* — system copy is translated, student text is never touched.
+
+![The same checklist rendered in Chinese, with the student's English quotes left verbatim](docs/screenshots/zh-state.png)
+
 ## Judgment pipeline (why a ✅ can be trusted)
 
 ```
