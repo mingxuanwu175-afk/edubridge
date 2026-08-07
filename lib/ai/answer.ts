@@ -2,6 +2,7 @@ import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { Checkpoint, Criterion } from "@/lib/types";
 import { getAnthropicClient, analysisModel } from "./client";
+import { analysisEffort } from "./effort";
 import { CHECKPOINT_DEFINITIONS } from "./prompt";
 import { normalizeForSpan } from "@/lib/rules/normalize";
 
@@ -128,7 +129,7 @@ ${draftText}
           cache_control: { type: "ephemeral" as const },
         },
       ],
-      output_config: { effort: "low" as const, format },
+      output_config: { effort: analysisEffort(), format },
       messages: [{ role: "user" as const, content: userPrompt }],
     });
 

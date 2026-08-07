@@ -1,6 +1,7 @@
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { Criterion } from "@/lib/types";
 import { getAnthropicClient, analysisModel } from "./client";
+import { analysisEffort } from "./effort";
 import { buildSystemPrompt, buildUserPrompt, type PriorInput } from "./prompt";
 import { buildVerdictSchema, type AiVerdict } from "./schema";
 
@@ -51,7 +52,7 @@ export async function callAnalysis(
           cache_control: { type: "ephemeral" as const },
         },
       ],
-      output_config: { effort: "low" as const, format },
+      output_config: { effort: analysisEffort(), format },
       messages: [
         {
           role: "user" as const,
