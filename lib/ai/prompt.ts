@@ -242,8 +242,7 @@ ${CHECKPOINT_DEFINITIONS}
   "evidence_role": "problem_exists" | "supports_justification" | "unclear",
   "project_frame": { "user_span": string | null, "problem_span": string | null },
   "priority_checkpoint_id": checkpoint_id | null,   // advisory; host recomputes
-  "next_question_id": null,                          // host selects; always null
-  "confidence": "high" | "medium" | "low"
+  "next_question_id": null                           // host selects; always null
 }
 
 ## EXAMPLES
@@ -265,7 +264,7 @@ output:
 {"checkpoint_id":"evidence","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true,"frame_link":"unclear"}],
 "satisfied":[],"uncertain":[],"missing":["persona","problem","context","justification","evidence"],
 "evidence_role":"unclear","project_frame":{"user_span":null,"problem_span":null},
-"priority_checkpoint_id":"persona","next_question_id":null,"confidence":"high"}
+"priority_checkpoint_id":"persona","next_question_id":null}
 
 Note: "eco-friendly" is a wanted property of a future object. Nothing in the
 text says what fails today. "desk" appears only inside the product name and
@@ -290,7 +289,7 @@ output:
 {"checkpoint_id":"evidence","verdict":"missing","evidence_span":null,"reason_code":null,"layer1_agreement":true,"frame_link":"unclear"}],
 "satisfied":["persona","problem"],"uncertain":["context"],"missing":["justification","evidence"],
 "evidence_role":"unclear","project_frame":{"user_span":"Many students","problem_span":"struggles to find a suitable desk lamp to do tasks on their desks"},
-"priority_checkpoint_id":"justification","next_question_id":null,"confidence":"high"}
+"priority_checkpoint_id":"justification","next_question_id":null}
 
 Note: the "because" clause explains why the shortage of suitable lamps exists.
 It says nothing about what happens to the students if it continues. That is a
@@ -323,7 +322,7 @@ output:
 {"checkpoint_id":"evidence","verdict":"satisfied","evidence_span":"A short survey of 12 classmates found 9 of them experience this shadow problem at least once a week","reason_code":null,"layer1_agreement":true,"frame_link":"same"}],
 "satisfied":["persona","problem","context","justification","evidence"],"uncertain":[],"missing":[],
 "evidence_role":"problem_exists","project_frame":{"user_span":"high school students who do homework at home at night and need to use a desk lamp for long study tasks","problem_span":"the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper"},
-"priority_checkpoint_id":null,"next_question_id":null,"confidence":"high"}
+"priority_checkpoint_id":null,"next_question_id":null}
 
 Note: the justification span states what follows from the problem — fatigue,
 efficiency, visual health — and shares no wording with the problem span.

@@ -59,7 +59,6 @@ function ai(
     },
     priority_checkpoint_id: null,
     next_question_id: null,
-    confidence: "high",
   };
 }
 

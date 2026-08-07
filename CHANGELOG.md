@@ -4,6 +4,44 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Sprint 1 · J7 battle findings — structured-output hardening (2026-08-07)
+
+Forced by the battle, which aborted twice on a degraded scan. Root cause is an SDK/decoding
+fact we did not have before, established by 40 instrumented live calls plus a read of the SDK
+source:
+
+- **`z.enum` is not enforced on the wire.** `zodOutputFormat` → `transformJSONSchema` has a
+  keyword allowlist that omits `enum`, so every enum is demoted into a `description` string;
+  the literal key `enum` never reaches the model. Decoding is constrained to `type: "string"`
+  and `required` only, and the enum is checked client-side after the fact. Observed failure:
+  on the second-language fixture F8, 10 of 20 identical calls returned well-formed JSON whose
+  last field read `"confidence":"medium old old peoples in my grandmother building"` — the
+  model degenerating at end-of-generation and spilling echoed student text into the trailing
+  field. Raising max_tokens 3000→8000 moved the failure later but never removed it; the
+  successes used ~560–770 tokens of the 8,000.
+- **`confidence` removed from the L2 schema.** It is internal (invariant 6), never rendered,
+  and never affected a verdict — an unrendered field must not be able to degrade a student's
+  scan. `PointAssessment.confidence` stays in the result shape, always null.
+- **Field order is now load-bearing**: the last schema field must be a discardable nullable
+  string (currently `next_question_id`, which invariant 7 already throws away), so
+  end-of-generation garbage lands somewhere harmless and the JSON stays valid.
+- **Enum tolerance policy** (SCHEMA_VERSION → 5): strict where the value IS the judgment
+  (`verdict`, `checkpoint_id` — corruption triggers the retry, then honest degradation, because
+  a defaulted verdict would be an invented one); neutral fallback where it merely steers
+  (`frame_link`, `evidence_role` → "unclear", which caps nothing); permissive where the host
+  discards it anyway (advisory ids, roll-up arrays, `layer1_agreement`).
+- **`messages.parse()` dropped for `messages.create()` + our own per-block parsing.** parse()
+  is create() + parseMessage, and parseMessage maps over EVERY text block, throwing if any one
+  fails — responses sometimes carry a trailing EMPTY text block, which killed otherwise perfect
+  scans. We now take the first block that validates. The same throw also made the documented
+  repair retry dead code (`if (!response.parsed_output)` could never fire); the retry is real
+  now, on both the scan and answer paths.
+- Answer path gets the same treatment (max_tokens 1500→4000, per-block parsing, live retry).
+  Verification: 12/12 consecutive `callAnalysis` calls on F8, verdict shape identical every
+  time, zero degradations.
+- CLAUDE.md SDK-traps section updated with the enum finding — it is the kind of thing that
+  costs a day to rediscover.
+
 ### Sprint 1 · pause-point rulings applied (2026-08-07)
 
 - **F15 architect-signed** and moved into the fixture bank verbatim (3,568 chars; construction

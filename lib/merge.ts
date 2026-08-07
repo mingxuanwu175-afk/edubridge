@@ -339,7 +339,10 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     return {
       pointId: cp.id,
       status,
-      confidence: isCarryOrSkip || w.source === "rules" ? null : ai.confidence,
+      // The L2 schema no longer carries a confidence field (see schema.ts:
+      // it was the trailing-field degeneration sink). The column stays in the
+      // result shape as internal-only metadata, now always null.
+      confidence: null,
       source: isCarryOrSkip ? "carryover" : w.source,
       rationale: resolved.text,
       evidenceQuote: status === "satisfied" ? span : null,

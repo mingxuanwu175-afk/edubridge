@@ -48,7 +48,8 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
 
 - Do NOT send `temperature`/`top_p`/`top_k` — current Anthropic models reject with 400.
 - TS SDK `timeout` is in **milliseconds**.
-- Use `client.messages.parse()` + `zodOutputFormat` for structured output; never hand-roll tool-use for this; never `!`-assert `parsed_output`.
+- Structured output: `zodOutputFormat` for the schema, but call `messages.create()` and parse the text blocks yourself — `messages.parse()` maps over EVERY text block and throws if any one fails, so a trailing empty block kills an otherwise perfect response. Never hand-roll tool-use for this; never `!`-assert `parsed_output`.
+- **`z.enum` is NOT enforced on the wire** (verified 2026-08-07, SDK 0.115.0): `transformJSONSchema`'s keyword allowlist has no `enum`, so enums are demoted to a `description` string and validated only client-side. Assume any enum can come back corrupt. Tolerance policy in `lib/ai/schema.ts`: strict where the value IS the judgment (`verdict`, `checkpoint_id`), neutral fallback where it merely steers (`frame_link`, `evidence_role` → "unclear"), permissive where the host discards it anyway (advisory ids).
 - No token streaming; the "streaming feel" is `ScanningStages` staged reveal.
 
 ## Testing requirements
