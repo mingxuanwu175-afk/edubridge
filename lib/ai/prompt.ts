@@ -198,9 +198,9 @@ ${CHECKPOINT_DEFINITIONS}
    that is about another topic is still a survey; a named article with a link
    is still a source; a situation described about another activity is still a
    situation. Erasing detected material misreports what the text contains.
-   SCOPE: this rule governs ONLY the boundary between "missing" and
-   "uncertain". It never raises anything to "satisfied" — rule 6's tie-break
-   still decides that boundary, and mere presence of material is not enough.
+   SCOPE: this rule decides only the boundary between "missing" and
+   "uncertain". The boundary between "uncertain" and "satisfied" is untouched
+   by it — rule 6's tie-break still governs that one.
 
 10. project_frame and frame_link. Extract the project frame: user_span = the
    words naming who this project is for; problem_span = the FIRST problem
