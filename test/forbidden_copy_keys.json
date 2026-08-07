@@ -9,5 +9,6 @@
     "justification.uncertain.anchor_unsatisfied",
     "justification.reason_codes.restates_cause",
     "justification.reason_codes.restates_problem"
-  ]
+  ],
+  "_defence_in_depth": "restates_problem is currently unreachable by construction (J1.8 veto + L1 absence lock + cause-first copy). It stays on this list anyway: if the veto is ever narrowed or bypassed, the F11 gate must still catch the sentence rather than rely on the veto having held."
 }

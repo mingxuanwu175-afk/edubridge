@@ -75,6 +75,7 @@
           "anchor_unsatisfied": "Language about impact was detected with no defined problem behind it. The text says something matters, and does not say what the something is."
         },
         "reason_codes": {
+          "_status_restates_problem": "unreachable_by_construction_2026-08-07 — kept on purpose. Unreachability is a property of the current gate topology (J1.8 veto with a consequence token, L1 absence lock without one, cause-first copy on the distinct-span path), not of this sentence. Any future change to the lexicon or the veto's scope could revive the route, and an already-audited honest string catching it beats falling back to generic copy. test/honest_pipeline.test.ts pins the unreachability exhaustively, so a topology change turns the test red and forces a conscious re-ruling.",
           "restates_cause": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
           "restates_problem": "The second statement here was read as the problem in different words — nothing was detected yet about what comes of it."
         }
@@ -165,6 +166,7 @@
           "anchor_unsatisfied": "检测到了与影响有关的表述，其背后没有被定义清楚的问题。文本说某件事很重要，未说明这件事是什么。"
         },
         "reason_codes": {
+          "_status_restates_problem": "unreachable_by_construction_2026-08-07 — 见 en 包同名键的说明；保留而非删除。",
           "restates_cause": "这段文字被读作在解释问题为什么会存在，而不是它为什么值得解决。这次扫描找到了情况的成因，没有找到它的后果。",
           "restates_problem": "这里的第二句被读作问题的另一种说法——由它引出什么，这次扫描还没有检测到。"
         }

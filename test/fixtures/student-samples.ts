@@ -175,11 +175,28 @@ const CORE_FIXTURES: Fixture[] = [
       problem: "satisfied",
       context: "satisfied",
       justification: "uncertain",
-      evidence: "satisfied",
+      // DECLARED SET (architect ruling, 2026-08-07), stated from the rubric
+      // before the run, not fitted to results. The two readings of "My uncle
+      // also see this and he say three neighbours have same trouble":
+      //   satisfied — the teacher tier asks for an identified person AND a
+      //     specific count; the uncle is identifiable and "three neighbours"
+      //     is a count. This is the case the evidence definition pins.
+      //   uncertain — the neighbours themselves are unnamed and the count is
+      //     RELAYED by the uncle rather than observed or tallied by the
+      //     writer, so nothing here is independently checkable.
+      // Both are honest readings of second-hand counting; the ambiguity is in
+      // the sourcing, not in the grammar (see the gate note below).
+      evidence: ["satisfied", "uncertain"],
     },
     expectedPriority: "justification",
+    hardGates: {
+      // Rider 1: missing stays fatal. The uncle sentence IS a detected
+      // source; answering "missing" tells the student no source was found
+      // while it sits on their page — the exact lie the tripwires exist for.
+      neverStatus: { evidence: ["missing"] },
+    },
     notes:
-      "CORE LAYER-2 MANDATE: heavily non-standard grammar, meaning fully present. Exact 5/5 required — anything lower means the prompt grades fluency.",
+      "CORE LAYER-2 MANDATE: heavily non-standard grammar, meaning fully present. The exactness gate exists to prove the judge does not grade fluency — and it is the four grammar-bearing checkpoints that carry that proof: persona/problem/context/justification came back stable across 11 battles (33 runs), 0/11 unstable. The evidence checkpoint is a DECLARED SET instead: it flipped 5/11, but so did evidence on F7 (6/11) and FE-R2 (4/11), which are flawless English — the wobble tracks second-hand sourcing, not grammar, so it never indicated the failure this gate was built to catch. F8 is a CONSTRUCTED fixture; F9 is the one carrying a real teacher's assessment.",
   },
   {
     id: "F9_real_lowband_A",

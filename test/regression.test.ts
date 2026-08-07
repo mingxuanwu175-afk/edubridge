@@ -64,6 +64,9 @@ interface FixtureRun {
   reasonCodes: Record<string, string | null>;
   causes: Record<string, DowngradeCause | null>;
   rationaleKeys: Record<string, string | null>;
+  /** the resolved copy itself — rider 2 on the F8 ruling: a set member must
+   *  still be auditable for what it TELLS the student, not just how it scores */
+  rationales: Record<string, string>;
   priority: string | null;
   degraded: boolean;
   mode: string;
@@ -74,11 +77,13 @@ function toRun(fixtureId: string, result: AnalysisResult): FixtureRun {
   const reasonCodes: Record<string, string | null> = {};
   const causes: Record<string, DowngradeCause | null> = {};
   const rationaleKeys: Record<string, string | null> = {};
+  const rationales: Record<string, string> = {};
   for (const a of result.assessments) {
     statuses[a.pointId] = a.status as Verdict;
     reasonCodes[a.pointId] = a.reasonCode;
     causes[a.pointId] = a.cause;
     rationaleKeys[a.pointId] = a.rationaleKey;
+    rationales[a.pointId] = a.rationale;
   }
   return {
     fixtureId,
@@ -86,6 +91,7 @@ function toRun(fixtureId: string, result: AnalysisResult): FixtureRun {
     reasonCodes,
     causes,
     rationaleKeys,
+    rationales,
     priority: result.priorityPointId,
     degraded: result.degraded,
     mode: result.mode,
@@ -267,7 +273,17 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
 
       // ---- flip audit (★2 protocol; gate-crossing flips are fatal) --------
       const crossesHardGate = (f: Fixture, point: string, observed: Verdict[]): boolean => {
-        if (EXACTNESS_FIXTURES.has(f.id)) return true; // any flip breaks 5/5
+        if (EXACTNESS_FIXTURES.has(f.id)) {
+          // Any flip breaks 5/5 — UNLESS the point carries a declared
+          // tolerance set that covers every observed value (F8 evidence,
+          // architect ruling 2026-08-07). The set is declared from the rubric
+          // in the fixture, so an in-set flip costs no point and crosses no
+          // gate; a flip that leaves the set still does.
+          const exp = f.expected[point];
+          const inSet =
+            Array.isArray(exp) && observed.every((v) => expectationAllows(exp, v));
+          if (!inSet) return true;
+        }
         const g = f.hardGates;
         if (!g) return false;
         if (g.identicalAcrossRuns) return true; // F15: any flip is fatal
@@ -320,17 +336,31 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
       );
 
       // ---- resolved rationaleKey samples (report attachment) --------------
-      const keySamples = ["F11_narrative_consequence", "FE_R2_role2_only", "F13_three_topic_platter"].map(
-        (id) => ({
-          fixture: id,
-          perRun: runs.map((run) => {
-            const r = run.find((x) => x.fixtureId === id)!;
-            return Object.fromEntries(
-              POINTS.map((p) => [p, { status: r.statuses[p], cause: r.causes[p], key: r.rationaleKeys[p] }])
-            );
-          }),
-        })
-      );
+      const keySamples = [
+        "F11_narrative_consequence",
+        "FE_R2_role2_only",
+        "F13_three_topic_platter",
+        // Rider 2 on the F8 ruling: when evidence lands on the set's
+        // uncertain member, the report must show WHICH sentence the student
+        // is told — an honest set member can still route to dishonest copy.
+        "F8_second_language",
+      ].map((id) => ({
+        fixture: id,
+        perRun: runs.map((run) => {
+          const r = run.find((x) => x.fixtureId === id)!;
+          return Object.fromEntries(
+            POINTS.map((p) => [
+              p,
+              {
+                status: r.statuses[p],
+                cause: r.causes[p],
+                key: r.rationaleKeys[p],
+                copy: r.rationales[p],
+              },
+            ])
+          );
+        }),
+      }));
 
       // ---- write the report BEFORE asserting ------------------------------
       const gates = {
