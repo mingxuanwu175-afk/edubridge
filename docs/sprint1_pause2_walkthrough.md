@@ -154,3 +154,69 @@ Forget what you're planning to make for a second — what happens today, as thin
 
 **W2 · 无观察项**：本轮未发现其它异常。降级模式、错误横幅、疲劳/parked 未在本轮触发
 （各有独立单测覆盖），如需现场演示可另跑一轮。
+
+---
+
+## 5. W1 处置与验收（2026-08-07，裁定后追加）
+
+**裁定**：A 方案被驳回，理由是我的前提本身错了——J3① 判定缓存是进程内的，serverless
+冷启动就会 miss，重扫可能给出**不同判定**。「按了个语言按钮，判定就变了」是最违反
+"无意外"原则的一类事故。改为**双语视图模型**：一次 pipeline 运行同时产出两种语言，
+语言切换 = 同世代纯客户端重渲染。
+
+**实测（本机真实 pipeline，非 mock）**
+
+| 观测项 | 结果 |
+|---|---|
+| 切换耗时 | 17 ms（两帧内完成） |
+| 新增网络请求 | 0 |
+| statuses | 切换前后逐键相等 |
+| carryAnchors | 切换前后序列化后字节相同 |
+| delta 条 | 未出现（重渲染不是重扫世代） |
+| 答题挣来的 ✅ | 保留，前缀正确本地化为「来自你的回答：」 |
+
+**走查中第二个缺陷（看中文页面才看得见，看 diff 看不见）**
+
+首版双语改造落地后，中文视图里每行的 rationale 仍是英文。原因：pipeline 只把**一种**
+语言烤进 `PointAssessment.rationale`，两个视图模型读的是同一个字符串。修在了正确的层：
+`rationaleKey` 按构造就是语言无关的（J1 当初把它建成诚实解释的可观测量），所以
+`buildScanViewModel` 现在用这个 key 为自己的语言**重解出同一句**。不改 schema、不改文案、
+不改判定——选哪一句仍然只在 pipeline 里发生一次。
+
+修复后中文态复验：
+
+```
+必要性论证  尚未出现
+未检测到对问题重要性的说明，也未检测到被定义清楚的问题。文本未指出什么正处在风险之中。
+
+问题陈述  已完成
+来自你的回答："The bag is so heavy that my classmates have to switch shoulders
+every few minutes on the walk, and two of them stop to put it down before they
+reach the bus stop."
+```
+
+**钉死的两条单测**
+1. 裁定指定的 `answer-earned ✅ survives a language switch with statuses unchanged`
+2. 文案完整性钉：每一个**可达**的 rationale key 必须在中英两侧都解得出，且中文串必须
+   真的含中文字符。这条钉子当场就还本了——它揪出 `resolveRationale` 会为不可达上下文
+   造出 key（给无 anchor 的 persona 行造了一个带 anchor 的 key），现在显式排除而非碰巧不踩。
+
+**W1 修复后重跑的完整闭环**（真实 pipeline，同一条草稿）
+
+| 环节 | 结果 |
+|---|---|
+| 首扫 | 3/5（persona ✅ / context ✅ / evidence ✅；problem、justification 未达成） |
+| 回答 problem 的问题 | ✅ 达成，行内前缀 "From your answer:" |
+| Summary | 结构图五格 + 本次会话回答（高亮承载句）+ 仍开着的缺口 |
+| **J3② 形态一**：把该句织进草稿后 Final scan | ✅ **保留**，前缀正确翻成 "From your text:"，4/5 |
+| **J3② 形态二**：删掉该句再扫 | **可见降级**：delta 条「No longer confirmed after this re-scan: Problem Statement」，4/5 → 3/5 |
+| 切中文 | 4/5 不变、无 delta 条、全中文（含 rationale） |
+
+问题递进（J5）也在闭环里被观察到：同一 checkpoint 第二次被指向时，问题从
+"So for this person, what's not working right now?" 前进到
+"Forget what you're planning to make for a second — what happens today, as things are?"。
+
+**CI**：[run 31173752327](https://github.com/mingxuanwu175-afk/edubridge/actions/runs/31173752327) 绿灯（47s）。657 通过 / 1 跳过，typecheck 与 build 均干净。
+
+**待补**：README 用的四张截图（J3② 两形态、Summary、中文态）尚未落盘——浏览器面板
+当前处于隐藏状态，不合成画面，无法截图。面板显示后即可补齐，走查结论不依赖它们。
