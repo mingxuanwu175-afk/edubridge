@@ -47,10 +47,13 @@
 8. **J1.8 amendment（2026-08-07，架构师追认为预批范围内；J7 战役轮 1 的 F11 缺陷所迫）——L1 否决通道**：
    规则层"只证否"的镜像推论：规则不能证明某物**存在**，但可以**证伪一个宣称它不存在的解释**。
    实现：`lib/merge.ts` 在 reason_code 定型之后，若 `pointId === "justification"` 且
-   `reasonCode === "restates_cause"` 且 CONSEQUENCE 词表在文本中命中，则丢弃该 reason_code，
-   让 cause 键控文案接管（F11 上落到 `by_cause.justification.model_uncertain`）。
-   动机：`restates_cause` 文案断言"这次扫描找到了成因、没有找到后果"，而词表明明命中
-   `strain`/`hurt` —— 正确状态 + 虚假解释 = 缺陷（不变量 8）。
+   `reasonCode ∈ {restates_cause, restates_problem}` 且 CONSEQUENCE 词表在文本中命中，
+   则丢弃该 reason_code，让 cause 键控文案接管（F11 上落到
+   `by_cause.justification.model_uncertain`）。
+   动机：**两条 reason_code 的文案都以"没检测到后果"收尾**——`restates_cause` 说
+   "找到了成因、没有找到后果"，`restates_problem` 说"由它引出什么还没有检测到"——
+   而词表明明命中 `strain`/`hurt`。战役轮 1 触发前者、轮 6 触发后者，同一缺陷两副面孔。
+   正确状态 + 虚假解释 = 缺陷（不变量 8）。
    钉子：`test/honest_pipeline.test.ts` 的
    "L1 vetoes a restates_cause claim the CONSEQUENCE lexicon refutes (F11 class)"（效力）与
    "the veto is narrow: restates_cause stands where no consequence token exists"（边界，F5 类不外溢）。

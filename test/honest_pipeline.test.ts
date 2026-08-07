@@ -123,8 +123,17 @@ describe("merge writes the true downgrade cause", () => {
     expect(j.rationaleKey).toBe("by_cause.justification.duplicate_span");
   });
 
-  it("restates_problem copy still reachable when the MODEL flags it without span duplication", () => {
-    const r = merge(
+  it("a model-returned restates_problem can NEVER render its false no-consequence claim", () => {
+    // Two exhaustive branches, both verified here:
+    //  (a) the text HAS a consequence token → the J1.8 veto drops the code;
+    //  (b) it has none → L1's absence gate already locked the point missing,
+    //      so the model's code is never consulted at all.
+    // The distinct-span path is the only remaining producer of the code, and
+    // there cause-first copy renders duplicate_span instead. The string
+    // justification.reason_codes.restates_problem is therefore unreachable
+    // by construction — recorded for a content ruling, not deleted here
+    // (content copy is product voice, ask-first).
+    const withConsequence = merge(
       ai({
         justification: {
           verdict: "uncertain",
@@ -133,9 +142,28 @@ describe("merge writes the true downgrade cause", () => {
         },
       })
     );
-    const j = point(r, "justification");
-    expect(j.cause).toBeNull();
-    expect(j.rationaleKey).toBe("justification.reason_codes.restates_problem");
+    const a = point(withConsequence, "justification");
+    expect(a.rationaleKey).not.toBe("justification.reason_codes.restates_problem");
+
+    const noConsequence =
+      "Grade 8 students in the art room share four sinks. At cleanup time the queue reaches the door and clay dries on the brushes.";
+    const withoutConsequence = merge(
+      ai({
+        persona: { evidence_span: "Grade 8 students in the art room" },
+        problem: { evidence_span: "the queue reaches the door and clay dries on the brushes" },
+        context: { verdict: "uncertain", evidence_span: null },
+        justification: {
+          verdict: "uncertain",
+          evidence_span: null,
+          reason_code: "restates_problem",
+        },
+        evidence: { verdict: "missing", evidence_span: null },
+      }),
+      noConsequence
+    );
+    const b = point(withoutConsequence, "justification");
+    expect(b.status).toBe("missing"); // L1 absence lock, model never consulted
+    expect(b.rationaleKey).not.toBe("justification.reason_codes.restates_problem");
   });
 
   it("labelled-field problem span → label_domain honest copy", () => {
@@ -249,6 +277,21 @@ describe("merge writes the true downgrade cause", () => {
     const j = point(r, "justification");
     expect(j.reasonCode).toBeNull();
     expect(j.cause).toBe("model_uncertain");
+    expect(j.rationaleKey).toBe("by_cause.justification.model_uncertain");
+  });
+
+  it("the veto covers restates_problem too — its copy also claims no consequence was found", () => {
+    const r = merge(
+      ai({
+        justification: {
+          verdict: "uncertain",
+          evidence_span: null,
+          reason_code: "restates_problem",
+        },
+      })
+    );
+    const j = point(r, "justification");
+    expect(j.reasonCode).toBeNull();
     expect(j.rationaleKey).toBe("by_cause.justification.model_uncertain");
   });
 

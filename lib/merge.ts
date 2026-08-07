@@ -149,16 +149,18 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       reasonCode = modelVerdict.reason_code;
     }
 
-    // L1 VETO on contradicted explanations (invariant 8, J7-battle finding).
+    // L1 VETO on contradicted explanations (spec J1.8, invariant 8).
     // Rules may never prove presence — but they CAN refute a model claim that
-    // asserts absence. restates_cause copy says "this scan found the origin
-    // and did not find its consequences"; on F11 that ran while the
-    // CONSEQUENCE lexicon plainly matched ("strain", "hurt"). A correct
-    // status with a false explanation is a defect, so the contradicted code
-    // is dropped and the honest cause-based copy takes over.
+    // asserts absence. BOTH justification reason codes end by asserting that
+    // no consequence was found: restates_cause says "found the origin, did
+    // not find its consequences", restates_problem says "nothing was detected
+    // yet about what comes of it". On F11 each ran, in different rounds,
+    // while the CONSEQUENCE lexicon plainly matched ("strain", "hurt"). A
+    // correct status with a false explanation is a defect, so the
+    // contradicted code is dropped and honest cause-based copy takes over.
     if (
       cp.id === "justification" &&
-      reasonCode === "restates_cause" &&
+      (reasonCode === "restates_cause" || reasonCode === "restates_problem") &&
       consequencePresent
     ) {
       reasonCode = null;

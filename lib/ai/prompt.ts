@@ -187,6 +187,11 @@ ${CHECKPOINT_DEFINITIONS}
    basis of such a mention alone — at most "uncertain" with reason_code
    "artifact_reference". Text DESCRIBING a photographed fact ("I photographed
    his desk at 9pm; the shadow covers the page") is judged as text, normally.
+   NARROW: this code is for material whose CONTENT sits outside the text. A
+   citation, quotation, or link whose substance IS stated in the text is not
+   an artifact reference — the claim is present and readable, and its role is
+   what evidence_role records. Reserve artifact_reference for photos, images,
+   and attachments.
 
 9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.
    Ask: does the text contain material of the KIND this checkpoint asks for?
