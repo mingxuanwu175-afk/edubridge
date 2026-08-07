@@ -201,6 +201,17 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       ev.source = "ai_downgraded";
       ev.span = null;
       ev.cause = "benefit_source_only";
+    } else if (ev.status === "missing") {
+      // SELF-CONTRADICTION RECONCILIATION (J7 battle round 8). The model has
+      // asserted two incompatible things about the same text: evidence_role
+      // says a role-2 source is present, the verdict says nothing was found.
+      // Resolve toward its own detection claim and cap at "uncertain" — this
+      // is not a rule proving presence (the L1 lock above still wins
+      // absolutely); it is refusing to let "does not satisfy" masquerade as
+      // "does not exist". Telling a student "no source detected" while their
+      // cited article sits on the page is the exact failure FE-R2 guards.
+      ev.status = "uncertain";
+      ev.cause = "benefit_source_only";
     } else if (ev.cause === null || ev.cause === "model_uncertain") {
       // The honest WHY for a role-2-only source, at any non-satisfied status.
       // Never overrides a higher-priority factual cause (span failure).

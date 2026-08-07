@@ -220,6 +220,41 @@ describe("merge writes the true downgrade cause", () => {
     expect(e.rationaleKey).toBe("by_cause.evidence.benefit_source_only");
   });
 
+  it("a role-2 claim plus a missing verdict is a self-contradiction, reconciled to uncertain", () => {
+    const r = merge(
+      ai(
+        { evidence: { verdict: "missing", evidence_span: null } },
+        "supports_justification"
+      )
+    );
+    const e = point(r, "evidence");
+    // "does not satisfy" must never masquerade as "does not exist"
+    expect(e.status).toBe("uncertain");
+    expect(e.cause).toBe("benefit_source_only");
+    expect(e.rationaleKey).toBe("by_cause.evidence.benefit_source_only");
+  });
+
+  it("reconciliation never overrides the L1 absence lock", () => {
+    // no digits, no SOURCE_MARKER, no URL → L1 proved no source exists, and a
+    // model role claim cannot conjure one into being
+    const text =
+      "Students in my dorm sit at their desks in the evening and the fixed lamp angle blocks their writing, which hurts their eyes over time and makes reading harder.";
+    const r = merge(
+      ai(
+        {
+          persona: { evidence_span: "Students in my dorm sit at their desks in the evening" },
+          problem: { evidence_span: "the fixed lamp angle blocks their writing" },
+          context: { verdict: "uncertain", evidence_span: null },
+          justification: { evidence_span: "hurts their eyes over time and makes reading harder" },
+          evidence: { verdict: "missing", evidence_span: null },
+        },
+        "supports_justification"
+      ),
+      text
+    );
+    expect(point(r, "evidence").status).toBe("missing");
+  });
+
   it("role classification never overrides a span verification failure", () => {
     const r = merge(
       ai(

@@ -87,8 +87,11 @@ evidence — Support that the problem ITSELF is real — that it exists, occurs,
   quotation from an identified person about the problem, an article or link
   documenting the problem, or a photograph or measurement of the situation.
   A source that speaks only to why solving would matter, or to the benefits of
-  solving, does NOT satisfy this checkpoint whatever its quality — it belongs
-  to justification; record it in evidence_role as "supports_justification".
+  solving, does NOT satisfy this checkpoint whatever its quality. It is still
+  a DETECTED source, so this checkpoint is "uncertain" — never "missing" —
+  and its support belongs to justification; record it in evidence_role as
+  "supports_justification". Not satisfying a checkpoint and not existing are
+  different findings, and only one of them is true here.
   A described first-person act of measuring or surveying — who measured, with
   what instrument, how many respondents — is source context and counts as
   evidence that the problem exists; a bare number with no stated origin
