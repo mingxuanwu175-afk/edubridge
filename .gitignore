@@ -44,3 +44,6 @@ docs/source_rubrics/evidence_dual_role_memo.md
 battle.log
 battle-r3.log
 battle-r4.log
+
+# screenshot tool scratch (left behind only if scripts/screenshots.mjs crashes)
+/scripts/.chrome-profile/

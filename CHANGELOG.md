@@ -4,6 +4,68 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### V1 SPRINT 1 — CLOSED (2026-08-07)
+
+Signed off by the architect on an **independent production re-test**, not on this repo's own
+test output. What that re-test checked and found:
+
+- **A known-band sample** (the skateboard-rack draft, independently placed at band 3–4) scanned
+  to 3/5 — cell for cell what the test pack had predicted three days earlier. The prediction
+  was made before the run, so this is a forecast that held, not a result read backwards.
+- **The open row's copy was detection-shaped, not verdict-shaped**: "this scan found the origin
+  of the situation, and did not find its consequences." That is invariant 8 working in
+  production — the sentence asserts what the pipeline actually detected.
+- **J5 targeting alive in production**: a `restates_cause` failure routed straight to the
+  "If nothing changes…" question rather than restarting at the broad rung.
+- **W1 measured on the deployed app**: pressing 中文 issued **zero** network requests, held the
+  progress count at 3/5, raised no delta bar, and rendered Chinese throughout *including the
+  rationale* — confirming the second W1 defect's fix shipped. "Summary" staying English is the
+  intended ZH term, not a translation miss.
+
+What closed with it:
+
+| | |
+|---|---|
+| J7 fixture battle | accepted at round 14 — see the J7 entry below for the gate snapshot |
+| Pause ② walkthrough | accepted, including the W1 fix — `docs/sprint1_pause2_walkthrough.md` |
+| W1 | shipped and verified twice (locally, then in production by the architect) |
+| Screenshots | four, in `docs/screenshots/`, reproducible via `scripts/screenshots.mjs` |
+
+**Now in standby.** All changes are frozen for the duration of the P12 real-student test.
+During P12 the job is to collect observations, not to act on them: findings get recorded
+first and reported before anything is touched. This is the same discipline the 14-round
+battle taught — a repair aimed at one observation is how you break a different one.
+
+### TOOLING — reproducible README screenshots (2026-08-07)
+
+`scripts/` enters the tree, approved with three conditions, all met:
+
+1. **Privacy checked before commit.** The four state snapshots embed whatever draft the
+   session ran on, so they were audited rather than assumed clean: 10 distinct
+   student-authored strings, all from the constructed schoolbag sample, zero hits on the
+   identifying tokens held in the gitignored research directory, zero unexplained proper
+   nouns. A second pass ran the red-line blocklist over the *system* copy embedded in the
+   snapshots — those files are not content JSON, so `test/redlines.test.ts` never sees them
+   — and found nothing. Student-authored fields were excluded from that scan by key, never
+   by guesswork (red line 5).
+2. **`scripts/README.md`** documents purpose, the regeneration command, the privacy checklist
+   for any future snapshot, and the storage-key coupling that will make old snapshots fail
+   loudly rather than silently shoot an empty screen.
+3. **Not wired to CI.** Verified rather than asserted: `vitest` includes only `test/**`,
+   `tsconfig` includes `**/*.ts`/`**/*.mts` but not `.mjs` (so the tools are `.mjs` on
+   purpose, and the README says why), and `next build` does not reach a root-level directory.
+   All three CI commands were run with `scripts/` present; `scripts` appears nowhere in
+   `tsc --listFiles`.
+
+The pipeline replays archived reducer states through headless Chrome over raw CDP — no npm
+dependency, no API call, no re-rolled judgment. Determinism was checked, not assumed: a second
+run reproduced all four PNGs **byte for byte** (identical md5, empty `git status`). Two bugs
+were found and fixed on the way: injecting state into the live document races the navigation
+(only the first shot came out right, the rest silently fell back to the empty input screen),
+and `--force-device-scale-factor` fights the CDP viewport override and inflates the layout to
+2560 CSS px. The readiness check now waits for checklist text specifically — a length
+threshold is exactly what let the three bad shots through.
+
 ### W1 — language switch is a re-render, never a re-scan (2026-08-07)
 
 Found in the pause-② walkthrough: the language toggle was an `<a href="?lang=zh">` full
