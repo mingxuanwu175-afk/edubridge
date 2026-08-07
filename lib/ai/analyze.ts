@@ -1,16 +1,16 @@
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { Criterion } from "@/lib/types";
 import { getAnthropicClient, analysisModel } from "./client";
 import { analysisEffort } from "./effort";
 import { buildSystemPrompt, buildUserPrompt, type PriorInput } from "./prompt";
-import { buildVerdictSchema, type AiVerdict } from "./schema";
+import { buildVerdictSchema, buildVerdictJsonSchema, type AiVerdict } from "./schema";
 
 /**
  * Layer 2 — LLM adjudication via structured output.
  *
  * SDK traps honored (CLAUDE.md, verified against the current API docs):
  *  - no temperature/top_p/top_k (current models reject them with 400)
- *  - zodOutputFormat drives structured output; nothing is `!`-asserted
+ *  - a hand-written raw JSON Schema drives structured output, so the enums
+ *    are actually enforced on the wire; nothing is `!`-asserted
  *  - retry ladder: SDK maxRetries=1 for transient HTTP, one app-level repair
  *    retry for schema failures, then throw — the pipeline catches and
  *    degrades to rules-only.
@@ -32,6 +32,15 @@ import { buildVerdictSchema, type AiVerdict } from "./schema";
  * JSON is ~1.5 KB. Unused headroom costs nothing — you pay for tokens
  * produced, not for the cap.
  */
+/** JSON.parse that yields undefined instead of throwing, for the block loop. */
+function safeJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+}
+
 export async function callAnalysis(
   criterion: Criterion,
   studentText: string,
@@ -39,7 +48,12 @@ export async function callAnalysis(
 ): Promise<AiVerdict> {
   const client = getAnthropicClient();
   const schema = buildVerdictSchema(criterion);
-  const format = zodOutputFormat(schema);
+  // Raw JSON Schema on the wire (real enums, actually enforced); the zod
+  // schema validates what comes back. See schema.ts for why both exist.
+  const format = {
+    type: "json_schema" as const,
+    schema: buildVerdictJsonSchema(criterion),
+  };
 
   const request = () =>
     client.messages.create({
@@ -68,14 +82,18 @@ export async function callAnalysis(
       // siblings rather than letting one poison the whole response.
       for (const block of response.content) {
         if (block.type !== "text" || block.text.trim().length === 0) continue;
-        try {
-          return format.parse(block.text) as AiVerdict;
-        } catch {
-          // try the next block
-        }
+        const parsed = schema.safeParse(safeJson(block.text));
+        if (parsed.success) return parsed.data as AiVerdict;
       }
+      // Instrumentation: without these fields a truncation, a refusal and a
+      // genuine schema miss are indistinguishable in the logs, and each one
+      // degrades the scan the same way.
       console.warn(
-        "[layer2] no text block validated against the schema, retrying once"
+        "[layer2] no text block validated:",
+        `stop_reason=${response.stop_reason}`,
+        `out=${response.usage?.output_tokens}`,
+        `thinking=${response.usage?.output_tokens_details?.thinking_tokens}`,
+        `blocks=${response.content.map((b) => b.type).join("+")}`
       );
       return null;
     } catch (err) {

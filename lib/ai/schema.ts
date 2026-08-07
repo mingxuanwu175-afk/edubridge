@@ -44,8 +44,9 @@ import type { Criterion } from "@/lib/types";
 // into a merge that expects the newer one.
 // "2" = J2 evidence_role; "3" = J4 project_frame + per-verdict frame_link;
 // "4" = confidence removed (see the FIELD ORDER note below);
-// "5" = enum tolerance policy above.
-export const SCHEMA_VERSION = "5";
+// "5" = enum tolerance policy above;
+// "6" = raw JSON Schema on the wire, so the enums are actually enforced.
+export const SCHEMA_VERSION = "6";
 
 export function buildVerdictSchema(criterion: Criterion) {
   const ids = criterion.checkpoints
@@ -107,3 +108,86 @@ export function buildVerdictSchema(criterion: Criterion) {
 }
 
 export type AiVerdict = z.infer<ReturnType<typeof buildVerdictSchema>>;
+
+/**
+ * The schema we actually put on the wire — hand-written so the `enum` arrays
+ * survive.
+ *
+ * The API enforces `output_config.format` by constrained decoding and DOES
+ * support `enum`; the SDK's zodOutputFormat helper is what loses it (see the
+ * trap note above). Passing a raw JSON Schema renormalises the sampler over
+ * exactly the legal members, which kills the whole "well-formed JSON, illegal
+ * value" class at its source instead of catching it afterwards. The zod
+ * schema above stays as the client-side validator — belt and braces, since a
+ * grammar we did not write is not something to trust blindly.
+ *
+ * evidence_span and the frame spans deliberately stay FREE TEXT: they are the
+ * student's own words, and the server's verbatim substring check is the real
+ * backstop. Never put a grammar on them — a constrained span would be a span
+ * the model was forced to produce rather than one it found.
+ */
+export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unknown> {
+  const ids = criterion.checkpoints
+    .slice()
+    .sort((a, b) => a.order - b.order)
+    .map((c) => c.id);
+
+  const nullableString = { type: ["string", "null"] };
+
+  return {
+    type: "object",
+    additionalProperties: false,
+    required: [
+      "criterion_id",
+      "verdicts",
+      "project_frame",
+      "satisfied",
+      "uncertain",
+      "missing",
+      "evidence_role",
+      "priority_checkpoint_id",
+      "next_question_id",
+    ],
+    properties: {
+      criterion_id: { type: "string" },
+      verdicts: {
+        type: "array",
+        items: {
+          type: "object",
+          additionalProperties: false,
+          required: [
+            "checkpoint_id",
+            "verdict",
+            "evidence_span",
+            "reason_code",
+            "layer1_agreement",
+            "frame_link",
+          ],
+          properties: {
+            checkpoint_id: { type: "string", enum: ids },
+            verdict: { type: "string", enum: ["satisfied", "uncertain", "missing"] },
+            evidence_span: nullableString,
+            reason_code: nullableString,
+            layer1_agreement: { type: "boolean" },
+            frame_link: { type: "string", enum: ["same", "different", "unclear"] },
+          },
+        },
+      },
+      project_frame: {
+        type: "object",
+        additionalProperties: false,
+        required: ["user_span", "problem_span"],
+        properties: { user_span: nullableString, problem_span: nullableString },
+      },
+      satisfied: { type: "array", items: { type: "string" } },
+      uncertain: { type: "array", items: { type: "string" } },
+      missing: { type: "array", items: { type: "string" } },
+      evidence_role: {
+        type: "string",
+        enum: ["problem_exists", "supports_justification", "unclear"],
+      },
+      priority_checkpoint_id: nullableString,
+      next_question_id: nullableString,
+    },
+  };
+}
