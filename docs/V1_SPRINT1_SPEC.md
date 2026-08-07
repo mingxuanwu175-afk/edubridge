@@ -96,14 +96,24 @@
 | **FE-BOTH** 双角色 | [sat] | [sat] | [sat,unc] | [sat] | [sat] | — |
 | **F15** 长文（~3600字符） | [sat] | [sat] | [sat] | [sat] | [sat] | 零 coherence 降级 + ×3 恒等 |
 
+**F16 reserved（下个战役周期加入，不进本次验收）**：构造一道 persona 句与 off-frame 情境句
+**彻底分离**的文本，context 格硬性要求 `coherence_mismatch` **单 cause** 命中。
+动机：F13 的 context 因题面首句的双重身份而结构性模糊（见下注），
+把"必须给出具体理由"的要求压在它身上，等于逼着用 prompt 操控模型去引哪一句——
+战役轮 3 已实证该路线为净负面（三向翻转 + 连带打坏 FE-R2）。
+F16 把这个要求放到一道配得上它的题上。题面文本届时由架构师签发。
+
 〔F13 context 注（架构师裁定 2026-08-07，战役轮 2/3 实测所迫）〕首句
 "My mom's desk is covered with pens and tools she needs for paperwork" **本身就是 on-frame 的
 情境材料**——原表预设"模型必须去引图书馆句"是对模型行为的假设，不是对文本的真理。
 引首句 → distinct-span 闸门命中（`duplicate_span`，事实性，真）；引图书馆句 → 语境轴命中
 （`coherence_mismatch`，语义分类，真）。两者皆为诚实检测，由 J1 的 cause 优先序
 （事实 > 语义）决定谁先。故本格真正要考的是**context 不得 satisfied 且给出的原因为真**：
-verdict 设门、cause 设集合。determinism：同 verdict 下两 cause 间翻转=门内合法；
-verdict 升至 satisfied=越门即死。
+verdict 设门、cause 设集合。**裁定 A′（同日）将集合扩为三元**，加入 `model_uncertain`：
+它同样不说谎，只是更笼统；硬门的使命是防信任杀手，不是罚"真话说得笼统"。
+"专考错位的题被笼统话绕过"这一担忧由**同题的 evidence 格**看守——该格硬性要求
+`coherence_mismatch` 且战役轮 2/3/5 三轮稳定命中，语境轴并未失守。
+determinism：非 satisfied verdict 下三 cause 间互换=门内合法；verdict 升至 satisfied=越门即死。
 
 **F11 文案键硬门的机器化**（"不得含'没写后果'类断言"不可判定，改为可判定形式）：验收 harness 输出每格**解析出的文案键**；新建 `test/forbidden_copy_keys.json` 列出所有断言"未检测到后果/利害"的旧键（justification.missing/uncertain 的默认变体等）；F11 断言=J 格解析键不在此清单。
 

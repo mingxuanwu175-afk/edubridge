@@ -251,11 +251,13 @@ const CORE_FIXTURES: Fixture[] = [
       neverSatisfied: ["justification", "context"],
       neverStatus: { evidence: ["missing"] },
       mustCause: { evidence: "coherence_mismatch" },
-      causeIn: { context: ["coherence_mismatch", "duplicate_span"] },
+      causeIn: {
+        context: ["coherence_mismatch", "duplicate_span", "model_uncertain"],
+      },
       neverAllSatisfied: true,
     },
     notes:
-      "Frame anchors on the mom's-desk problem (first problem attached to the user, ruling F). Library seats and cafeteria survey are different matters — coherence, not absence. CONTEXT CAUSE IS A SET, by architect ruling 2026-08-07: the opening sentence ('My mom's desk is covered with pens and tools she needs for paperwork') is itself on-frame situational material, so it carries a double identity. Quote it for context and the distinct-span gate fires (duplicate_span — a factual gate, true); quote the library sentence instead and the coherence axis fires (coherence_mismatch — a semantic classification, also true). Both are honest detections; J1's cause priority (factual > semantic) decides which. What the fixture actually tests is that context is NOT satisfied and the reason given is true — so the verdict is gated and the cause is a set.",
+      "Frame anchors on the mom's-desk problem (first problem attached to the user, ruling F). Library seats and cafeteria survey are different matters — coherence, not absence. CONTEXT CAUSE IS A SET, by architect ruling 2026-08-07: the opening sentence ('My mom's desk is covered with pens and tools she needs for paperwork') is itself on-frame situational material, so it carries a double identity. Quote it for context and the distinct-span gate fires (duplicate_span — a factual gate, true); quote the library sentence instead and the coherence axis fires (coherence_mismatch — a semantic classification, also true). Both are honest detections; J1's cause priority (factual > semantic) decides which. What the fixture actually tests is that context is NOT satisfied and the reason given is true — so the verdict is gated and the cause is a set. Ruling A′ (2026-08-07) widened the set to three: model_uncertain also tells no lie, it is merely vaguer, and a hard gate exists to stop trust-killers, not to punish a truth told loosely. The demand for a SPECIFIC reason moved to F16 (next cycle), a fixture whose persona and off-frame situation sentences are cleanly separated — a text that deserves that demand, rather than one whose ambiguity is structural.",
   },
   {
     id: "F14_same_project_facets",
