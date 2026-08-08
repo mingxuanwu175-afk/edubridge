@@ -52,7 +52,6 @@ function ai(
     satisfied: [],
     uncertain: [],
     missing: [],
-    sub_elements: {},
     evidence_role: evidenceRole,
     project_frame: projectFrame ?? {
       user_span: SPANS.persona,

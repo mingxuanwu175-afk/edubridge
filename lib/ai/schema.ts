@@ -46,11 +46,8 @@ import type { Criterion } from "@/lib/types";
 // "4" = confidence removed (see the FIELD ORDER note below);
 // "5" = enum tolerance policy above;
 // "6" = raw JSON Schema on the wire, so the enums are actually enforced;
-// "7" = S2-J1 sub_elements (presentation + question targeting only);
-// "8" = sub_elements hoisted to the top level and REQUIRED, so a "missing"
-//       verdict can no longer silently omit the halves (measured: 42 of 55
-//       missing verdicts returned none).
-export const SCHEMA_VERSION = "8";
+// "7" = S2-J1 sub_elements (presentation + question targeting only).
+export const SCHEMA_VERSION = "7";
 
 export function buildVerdictSchema(criterion: Criterion) {
   const ids = criterion.checkpoints
@@ -73,6 +70,23 @@ export function buildVerdictSchema(criterion: Criterion) {
         // frame as the stated problem? Caps apply server-side, and only to
         // context/evidence/justification; "unclear" caps nothing.
         frame_link: z.enum(["same", "different", "unclear"]).catch("unclear"),
+        // S2-J1 — DISCARDABLE BY CONSTRUCTION. Which halves of this compound
+        // checkpoint are present. STRICTLY NON-GATING: merge never reads these
+        // when deciding a verdict, only when describing one and when aiming
+        // the next question.
+        //
+        // That is a risk decision, not a convenience. These are ten new
+        // model-emitted enums per scan, and z.enum is not enforced on the wire
+        // by the SDK helper (see the trap above) — if any of them could move a
+        // verdict, we would have opened ten new corruption channels into the
+        // one layer whose stability is the product. Non-gating also keeps the
+        // battle interpretable: the old 85-point gates stay a valid control,
+        // so drift is attributable to the prompt growing rather than to this
+        // feature. `.catch({})` because a wrong dot is a cosmetic miss and a
+        // rejected response costs the student all five checkpoints.
+        sub_elements: z
+          .record(z.string(), z.enum(["present", "absent", "unclear"]))
+          .catch({}),
       })
     ),
     // J4: the project frame — who the project is for and the FIRST problem
@@ -85,26 +99,6 @@ export function buildVerdictSchema(criterion: Criterion) {
     satisfied: z.array(z.string()).catch([]),
     uncertain: z.array(z.string()).catch([]),
     missing: z.array(z.string()).catch([]),
-    // S2-J1 — DISCARDABLE BY CONSTRUCTION. Which halves of each compound
-    // checkpoint are present, keyed by namespaced id across all five.
-    //
-    // TOP LEVEL, not inside each verdict (schema v8). Inside the verdict array
-    // the item schema is shared by all five checkpoints, so `required` could
-    // only have meant "every checkpoint reports every other checkpoint's
-    // halves" — i.e. it could not be used at all. Hoisted, `required` says
-    // exactly what it should: report all ten. That matters because the
-    // measured failure was omission, not corruption — 42 of 55 "missing"
-    // verdicts returned no halves, and "missing" is precisely where knowing
-    // which half is absent has the most value.
-    //
-    // STRICTLY NON-GATING remains: merge reads these to describe a verdict and
-    // to aim the next question, never to decide one. That is a risk decision —
-    // ten model-emitted enums whose values, per the SDK trap above, are only
-    // client-side validated. `.catch({})` because a wrong mark is a cosmetic
-    // miss while a rejected response costs the student all five checkpoints.
-    sub_elements: z
-      .record(z.string(), z.enum(["present", "absent", "unclear"]))
-      .catch({}),
     // NEUTRAL: typed role of the strongest external source found (dual-role
     // policy `role2-credits-justification`). Never free text; the merge layer
     // turns supports_justification into cause=benefit_source_only, and
@@ -177,7 +171,6 @@ export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unk
       "uncertain",
       "missing",
       "evidence_role",
-      "sub_elements",
       "priority_checkpoint_id",
       "next_question_id",
     ],
@@ -195,6 +188,7 @@ export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unk
             "reason_code",
             "layer1_agreement",
             "frame_link",
+            "sub_elements",
           ],
           properties: {
             checkpoint_id: { type: "string", enum: ids },
@@ -203,6 +197,13 @@ export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unk
             reason_code: nullableString,
             layer1_agreement: { type: "boolean" },
             frame_link: { type: "string", enum: ["same", "different", "unclear"] },
+            // S2-J1. Only the ids belonging to this checkpoint are read; the
+            // rest are ignored rather than rejected.
+            sub_elements: {
+              type: "object",
+              additionalProperties: false,
+              properties: subElementProps,
+            },
           },
         },
       },
@@ -218,14 +219,6 @@ export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unk
       evidence_role: {
         type: "string",
         enum: ["problem_exists", "supports_justification", "unclear"],
-      },
-      // Every id REQUIRED: omission was the measured failure mode, and
-      // constrained decoding is the only thing that actually prevents it.
-      sub_elements: {
-        type: "object",
-        additionalProperties: false,
-        required: Object.keys(subElementProps),
-        properties: subElementProps,
       },
       priority_checkpoint_id: nullableString,
       next_question_id: nullableString,

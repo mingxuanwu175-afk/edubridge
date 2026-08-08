@@ -141,3 +141,56 @@ FA-6 按裁定重校准为容忍集 + 硬底 + 三条行为钉；封路上钉（
 **一处声明**：本轮扫描 prompt 相对「上一次全绿轮」并非逐字相同——规则 11 保留了②带来的
 「report all ten」一句（它属②，不属①）。故若扫描分数与那轮有差，**不得**直接归因于模型漂移；
 ②的这半句也在候选里。
+
+---
+
+# ② 回退轮 · 波及面预测（写于**重跑之前**）
+
+**回退目标定死为绿态提交 `4699555`**（83/84/82 那场战役实跑的树），不做手工推理的混合态。
+
+## 回退了什么
+
+| 文件 | 动作 |
+|---|---|
+| `lib/ai/schema.ts` | `git checkout 4699555 --`，**逐字**。`SCHEMA_VERSION` 因此自动回到 `"7"` |
+| `lib/ai/prompt.ts` | 同上，含删除规则 11 的「report all ten」句 |
+| `lib/merge.ts` | 子点读取源随 schema 回到 `modelVerdict?.sub_elements`（一行）。提取块保持上移——`elements_unlinked` 要用它 |
+
+## 逐字验证（仪器纪律，非手工推理）
+
+新常驻仪器 `test/prompt-dump.test.ts` dump **真实 builder** 的输出；在 `4699555` 的
+worktree 里跑同一组 builder，两份产物逐段比对：
+
+```
+IDENTICAL   SCAN SYSTEM PROMPT
+IDENTICAL   SCAN JSON SCHEMA
+IDENTICAL   ANSWER SYSTEM PROMPT
+```
+
+**零差异 → `SCHEMA_VERSION` 回用 `7`**（缓存语义正确；缓存本身是进程内 `Map`，不跨轮命中）。
+
+## 宿主侧保留（三项，均不触模型）
+
+「无数据 → 不渲染圆点」· ③ 的 `unclear` 分支 · 编排全套（含 `elements_unlinked`）。
+
+## 本轮**新增**的两处，一并声明
+
+1. **`buildAnswerSubBlock` 提取**（`lib/ai/answer.ts`）：把内联的 5 行移进具名导出函数，
+   模板字面量逐字未动，**为的是让仪器调真实 builder 而不是重建字符串**。产物同一性已由
+   dump 证明。这是本轮唯一触及答题路径的代码改动。
+2. **FA-6 `supports_problem` 容忍集** `{absent, unclear}`，硬底 **永不 `present`**。
+
+## 预测
+
+| 项 | 预测 | 越界即停 |
+|---|---|---|
+| 扫描 17×3 | **回到 83/84/82 量级，每轮 ≥77，硬门全清，`disallowedFlips: []`** | 仍破门 → ②之外还有第三个东西，停手；候选只剩模型漂移，且那需要另一场同码基线才能说 |
+| F2 / F8 精确 | 5/5 ×3 | 破即停 |
+| **子点报告率** | **回落至 v7 水平**（`missing` 判决约 13/55 带键） | **这是预期，不是回归**——②的收益随②一起退掉，缺陷已裁定为「已知限制」 |
+| FA 9×3 | **9/9**：FA-6 两格各落其容忍集，两条硬底不破，渲染句来自 compose 分支 ×3 | 任一破 → 停手 |
+| FA-1/3/5 | 维持 missing + 各自 cause | 出现 satisfied 即停 |
+| FA-2 / FA-7 / FA-9 | 维持 satisfied | 变动即停 |
+| 观察格 F9.context / F10.problem | 续录 | 威胁到门才升级 |
+
+**一处诚实声明**：本轮扫描输入与 `4699555` **逐字相同**（已证），故若分数仍不回包络，
+prompt 与 schema 都不再是候选，剩下的只有模型漂移——而那**不能**由本轮单独断言。

@@ -38,6 +38,21 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
      tolerance set, written down BEFORE the run — never rerun-until-green.
 - Sampling variance on boundary text is a property of the model, not a defect of any
   rule. Gates exist to catch trust-killers, not to deny that variance exists.
+- **What we oblige the model to OUTPUT is itself a judgment surface** — the schema's
+  shape, its `required` set, where a field sits. A host-side non-gating guarantee says
+  "we never read this when deciding a verdict"; it does not say "producing it does not
+  change the verdict the model decides". Measured 2026-08-08: hoisting `sub_elements`
+  to the top level and requiring all ten — merge untouched, six non-gating pins still
+  green — cost the scan battle 83/84/82 → 77/70/64 with 23 illegal flips, and `problem`
+  and `context` collapsed toward `missing`. Making the model commit to ten halves before
+  it rules apparently lets its own decomposition pull its verdicts.
+  A prompt sentence disclaiming the effect is not a defence. Three have now been written
+  and all three were measured as worthless: rule 5's "NOT generosity", the definitions
+  block's disclaimer, rule 11's "These do NOT decide anything". Prompt-layer hedges buy
+  nothing; only host-side gates and the battle do.
+  **Therefore: changing the model's output obligation = a judgment change = a full
+  battle.** The discipline already implied this and the battle caught all three attempts;
+  this bullet is why, written down so the next one is predicted instead of discovered.
 
 ## Code style
 

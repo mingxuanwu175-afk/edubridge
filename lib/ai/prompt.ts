@@ -231,9 +231,8 @@ ${CHECKPOINT_DEFINITIONS}
    policy deterministically.
 
 11. sub_elements. Each checkpoint is a compound: report which halves the text
-   contains. Mark EVERY id below "present", "absent", or "unclear" — report all
-   ten, including for checkpoints you judged "missing", where knowing which
-   half is absent is the whole point.
+   contains, using ONLY the ids listed for that checkpoint below. Mark each
+   "present", "absent", or "unclear".
 
      persona:       sub:persona.named_user
                     sub:persona.distinguishing_attribute

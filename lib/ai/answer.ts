@@ -160,6 +160,23 @@ rules 1-4.
  * count in one reply and the people in the next are one account, not two
  * failures.
  */
+/**
+ * The sub-element block of the answer-path user prompt. Extracted from
+ * callAnswerJudgment unchanged so a test can dump what the model actually
+ * receives instead of rebuilding the string and proving nothing about the
+ * code (CLAUDE.md: verification instruments must run the REAL code path).
+ *
+ * IDS ONLY. Their definitions stay out — see test/prompt-dump.test.ts.
+ */
+export function buildAnswerSubBlock(checkpoint: Checkpoint): string {
+  const subIds = (checkpoint.sub_elements ?? []).map((se) => se.id);
+  return subIds.length
+    ? `sub_element ids for this checkpoint:\n${subIds
+        .map((id) => `  ${id}`)
+        .join("\n")}\n`
+    : "";
+}
+
 export interface AnswerExchange {
   /** stable id of the answer, so a verified span can name where it came from */
   id: string;
@@ -207,11 +224,7 @@ ${e.text}
     .join("\n\n");
 
   const subIds = (checkpoint.sub_elements ?? []).map((se) => se.id);
-  const subBlock = subIds.length
-    ? `sub_element ids for this checkpoint:\n${subIds
-        .map((id) => `  ${id}`)
-        .join("\n")}\n`
-    : "";
+  const subBlock = buildAnswerSubBlock(checkpoint);
 
   const userPrompt = `target_checkpoint: ${checkpoint.id}
 

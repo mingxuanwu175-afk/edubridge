@@ -185,13 +185,27 @@ const S2J3_FIXTURES: AnswerFixture[] = [
     // it settle on `present`, `present` is already inside it.
     expectSubElements: {
       "sub:evidence.checkable_source": ["present", "unclear"],
-      "sub:evidence.supports_problem": "absent",
+      // Same treatment, same reasoning (architect ruling 2026-08-08). "3"
+      // supplies no link to the problem at all, so `absent` is the design
+      // reading; but a model that has just inherited the question's context
+      // can also read the link as merely unestablished. Both members produce
+      // the same next question by coverage, so the behaviour is identical
+      // either way — which is the test of whether a set costs anything.
+      "sub:evidence.supports_problem": ["absent", "unclear"],
     },
-    // THE HARD FLOOR. `absent` would mean the fragment was read as a bare
-    // string with its question thrown away — which is the only thing FA-6
-    // exists to catch. The tolerance set widens what counts as success; it
-    // does not soften what counts as failure.
-    neverSubElements: { "sub:evidence.checkable_source": ["absent"] },
+    // THE HARD FLOORS. A tolerance set widens what counts as SUCCESS; it never
+    // softens what counts as FAILURE.
+    //   checkable_source: `absent` would mean the fragment was read as a bare
+    //   string with its question thrown away — the one thing FA-6 exists to
+    //   catch.
+    //   supports_problem: `present` would mean the model read support for the
+    //   problem out of a bare numeral. That is the generosity the answer path
+    //   is built to refuse, and it is the direction that costs a student a
+    //   false green tick.
+    neverSubElements: {
+      "sub:evidence.checkable_source": ["absent"],
+      "sub:evidence.supports_problem": ["present"],
+    },
     note:
       "The fragment read INSIDE its question. What the design actually " +
       "guarantees is three behaviours, not which mark lights up: (a) context " +

@@ -44,13 +44,15 @@ function ai(subs: Record<string, Record<string, SubState>>): AiVerdict {
         reason_code: null,
         layer1_agreement: true,
         frame_link: "same" as const,
+        // schema v7: reported inside each verdict. The item schema is shared by
+        // all five checkpoints, so any of the ten ids can arrive on any row —
+        // which is what merge's filter exists to handle.
+        sub_elements: subs[id] ?? {},
       })
     ) as AiVerdict["verdicts"],
     satisfied: [],
     uncertain: [],
     missing: [],
-    // schema v8: one flat top-level map across all five checkpoints
-    sub_elements: Object.assign({}, ...Object.values(subs)),
     evidence_role: "problem_exists",
     project_frame: { user_span: SPANS.persona, problem_span: SPANS.problem },
     priority_checkpoint_id: null,
@@ -178,10 +180,10 @@ describe("S2-J1 presentation constraints (增补 I / red line 2)", () => {
   });
 
   it("the DEFINITION never reaches the view model, only the label", () => {
-    // `note` is now a judgment input — it ships verbatim into both prompts.
-    // It must still never be RENDERED: "age, role, routine, environment, or a
-    // limitation they live with" on screen is a menu of content directions,
-    // which is red line 3. Asserted over every definition rather than one
+    // `note` reaches neither the model (closed road, pinned below) nor the
+    // screen. The screen half is red line 3: "age, role, routine, environment,
+    // or a limitation they live with" rendered to a student is a menu of
+    // content directions. Asserted over every definition rather than one
     // literal, so rewording a definition cannot quietly retire this check.
     const rendered = JSON.stringify(
       buildScanViewModel(pack, ui, merge(ai(everySub("present"))), "en")
@@ -199,42 +201,51 @@ describe("S2-J1 presentation constraints (增补 I / red line 2)", () => {
   });
 });
 
-describe("S2-J1 wire schema (v8)", () => {
-  it("sub_elements sits at the TOP LEVEL and requires every id", () => {
-    // Inside the verdict array the item schema is shared by all five
-    // checkpoints, so `required` there could only have meant "every checkpoint
-    // reports every other checkpoint's halves". Hoisted, it says the thing
-    // that was actually needed: report all ten.
+describe("S2-J1 wire schema (v7) — and why v8 was withdrawn", () => {
+  it("sub_elements is reported INSIDE each verdict, and is not required", () => {
+    // v8 hoisted this to the top level and required all ten, to stop "missing"
+    // verdicts silently omitting the halves (42 of 55 did). It worked — and it
+    // cost the scan battle 83/84/82 → 77/70/64 with 23 illegal flips, with
+    // `problem` and `context` collapsing toward `missing`. Merge never read the
+    // marks either way; obliging the MODEL to produce them was enough. Withdrawn
+    // by ruling, back to the last configuration measured green.
+    //
+    // The omission defect is therefore open and accepted for now, mitigated at
+    // the display layer: no data → no marks (below), so an unreported half
+    // renders as nothing rather than as a hollow mark claiming absence.
     const schema = buildVerdictJsonSchema(pack.criterion) as {
       required: string[];
       properties: {
-        sub_elements: {
-          required: string[];
-          properties: Record<string, { enum?: string[] }>;
+        verdicts: {
+          items: {
+            required: string[];
+            properties: {
+              sub_elements: {
+                required?: string[];
+                properties?: Record<string, { enum?: string[] }>;
+              };
+            };
+          };
         };
-        verdicts: { items: { required: string[]; properties: Record<string, unknown> } };
       };
     };
     const ids = pack.criterion.checkpoints.flatMap((c) =>
       (c.sub_elements ?? []).map((s) => s.id)
     );
 
-    expect(schema.required).toContain("sub_elements");
-    expect(schema.properties.sub_elements.required).toEqual(ids);
-    expect(Object.keys(schema.properties.sub_elements.properties)).toEqual(ids);
+    expect(schema.required).not.toContain("sub_elements");
+    const item = schema.properties.verdicts.items;
+    // The KEY is required on each verdict...
+    expect(item.required).toContain("sub_elements");
+    const sub = item.properties.sub_elements;
+    // ...but none of the ten ids inside it is. That gap is the omission defect
+    // in one line: `sub_elements: {}` satisfies this schema completely, and on
+    // "missing" verdicts that is what the model returned.
+    expect(sub.required).toBeUndefined();
+    expect(Object.keys(sub.properties!)).toEqual(ids);
     for (const id of ids) {
-      expect(schema.properties.sub_elements.properties[id].enum).toEqual([
-        "present",
-        "absent",
-        "unclear",
-      ]);
+      expect(sub.properties![id].enum).toEqual(["present", "absent", "unclear"]);
     }
-
-    // ...and it is no longer inside each verdict.
-    expect(schema.properties.verdicts.items.required).not.toContain("sub_elements");
-    expect(schema.properties.verdicts.items.properties).not.toHaveProperty(
-      "sub_elements"
-    );
   });
 
   it("sub-element DEFINITIONS never enter either prompt — this road is closed", () => {
