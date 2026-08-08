@@ -98,9 +98,19 @@ export function selectQuestion(
   // Nothing unasked is left anywhere in the set. ONLY NOW is reuse allowed,
   // and it takes the DEEPEST question for the target: if a student must see a
   // question twice, it should be the sharpest one, not the broad opener they
-  // already answered. An unasked question — even an untargeted one — always
-  // beats a repeat, which is why this sits below the ladder rather than beside
-  // the targeted pass.
+  // already answered.
+  //
+  // ANY unasked question — even an untargeted one — beats ANY repeat, which is
+  // why this sits below the ladder rather than beside the targeted pass.
+  // Three reasons (architect ratification, 2026-08-08):
+  //   (a) repetition is the experience defect the product owner named in their
+  //       own test — "after re-scanning it still asks the same question";
+  //       freshness serves trust directly;
+  //   (b) judgment reads the WHOLE accumulated run, so a neighbouring fresh
+  //       question's answer can fill the target sub-element just as well —
+  //       targeting is the means, freshness is the floor;
+  //   (c) the reuse fallback still exists below, so there is no dead end where
+  //       the student is left with no question at all.
   for (const signal of signals) {
     for (let i = set.length - 1; i >= 0; i--) {
       if (set[i].targets?.includes(signal.label)) {
