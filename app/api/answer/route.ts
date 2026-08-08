@@ -165,6 +165,10 @@ export async function POST(req: Request) {
     description:
       l === "zh" ? cp.student_description_zh : cp.student_description_en,
     status: "satisfied",
+    // S2-J1/J3: filled once the answer path reports sub-elements of its own.
+    // Left empty rather than guessed — a green tick beside invented dots would
+    // be the product claiming to know which half the answer supplied.
+    subElements: [],
     statusLabel:
       (l === "zh"
         ? pack.criterion.internal_states.display_label_zh

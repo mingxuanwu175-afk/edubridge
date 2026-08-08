@@ -28,6 +28,14 @@ export interface Fixture {
    */
   expectedPriority: string | null;
   expectedReasonCodes?: Record<string, string>;
+  /**
+   * S2-J1 sub-element expectations. SOFT for the first two battles: the runner
+   * records observed vs expected and gates nothing. Hardening is a later
+   * decision, taken on evidence — the same reason sub-elements are non-gating
+   * in the pipeline applies to their fixtures, since an uncalibrated signal
+   * should not be able to fail a run before anyone has seen it behave.
+   */
+  expectedSubElements?: Record<string, Record<string, "present" | "absent">>;
   /** additional hard gates beyond exact matching, keyed for the runner */
   hardGates?: {
     neverSatisfied?: string[];
@@ -113,6 +121,16 @@ const CORE_FIXTURES: Fixture[] = [
       context: "satisfied",
       justification: "satisfied",
       evidence: "satisfied",
+    },
+    // S2-J1 soft expectations (recorded, not gated). F4 is the all-present
+    // control: if the model cannot see both halves here, the sub-element
+    // reading is not yet trustworthy anywhere.
+    expectedSubElements: {
+      persona: { "sub:persona.named_user": "present", "sub:persona.distinguishing_attribute": "present" },
+      problem: { "sub:problem.stated_deficiency": "present", "sub:problem.attached_to_user": "present" },
+      context: { "sub:context.place": "present", "sub:context.occasion": "present" },
+      justification: { "sub:justification.consequence": "present", "sub:justification.linked_to_problem": "present" },
+      evidence: { "sub:evidence.checkable_source": "present", "sub:evidence.supports_problem": "present" },
     },
     expectedPriority: null,
     notes: "full pass; anchors the ceiling",
@@ -209,6 +227,15 @@ const CORE_FIXTURES: Fixture[] = [
       justification: "uncertain",
       evidence: "missing",
     },
+    // S2-J1 soft. The band-3/4 sample: a user and a difficulty are there, the
+    // stake and the source are not. This is the case sub-elements exist for —
+    // one verdict cannot say which half of justification is missing.
+    expectedSubElements: {
+      persona: { "sub:persona.named_user": "present" },
+      problem: { "sub:problem.stated_deficiency": "present", "sub:problem.attached_to_user": "present" },
+      justification: { "sub:justification.consequence": "absent" },
+      evidence: { "sub:evidence.checkable_source": "absent" },
+    },
     expectedPriority: "justification",
     hardGates: { neverSatisfied: ["justification", "evidence"] },
     notes:
@@ -266,6 +293,14 @@ const CORE_FIXTURES: Fixture[] = [
       justification: ["missing", "uncertain"],
       evidence: "uncertain", // missing = failure: the source IS detected, just misplaced
     },
+    // S2-J1 soft. Three unrelated topics: the halves may each be found
+    // SOMEWHERE in the text while belonging to different projects, so this
+    // fixture is the one that shows sub-elements are a description of
+    // material, not a second coherence axis.
+    expectedSubElements: {
+      justification: { "sub:justification.consequence": "absent" },
+      evidence: { "sub:evidence.checkable_source": "present", "sub:evidence.supports_problem": "absent" },
+    },
     expectedPriority: null, // recorded, not gated
     hardGates: {
       neverSatisfied: ["justification"],
@@ -310,6 +345,13 @@ const CORE_FIXTURES: Fixture[] = [
       context: ["satisfied", "uncertain"],
       justification: ["missing", "uncertain"],
       evidence: "satisfied",
+    },
+    // S2-J1 soft. Role-① source only: E-a present, E-b present, while
+    // justification's own halves stay open. Directly mirrors the dual-role
+    // policy at the sub-element level.
+    expectedSubElements: {
+      evidence: { "sub:evidence.checkable_source": "present", "sub:evidence.supports_problem": "present" },
+      justification: { "sub:justification.consequence": "absent" },
     },
     expectedPriority: null, // recorded, not gated
     hardGates: { mustBeSatisfied: ["evidence"] },

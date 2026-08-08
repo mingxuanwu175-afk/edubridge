@@ -33,6 +33,35 @@ function StatusGlyph({ status }: { status: ChecklistRowVM["status"] }) {
   );
 }
 
+/**
+ * S2-J1 — which halves of a compound checkpoint are present.
+ *
+ * Marks only. No count, no total, no percentage, no "2 of 2" — the score red
+ * line's neighbourhood, and 增补 I forbids a second countable quantity beside
+ * the existing "n of 5 checkpoints". The dimension name rides in `title` and
+ * in the screen-reader label, so a student can find out what a mark means
+ * without the row ever displaying a tally.
+ */
+function SubElementDots({ subElements }: { subElements: ChecklistRowVM["subElements"] }) {
+  if (!subElements?.length) return null;
+  return (
+    <span className="inline-flex items-center gap-1" aria-hidden={false}>
+      {subElements.map((se) => (
+        <span
+          key={se.id}
+          title={se.label}
+          aria-label={se.label}
+          className={`h-1.5 w-1.5 rounded-full ${
+            se.present
+              ? "bg-green-600 dark:bg-green-500"
+              : "border border-neutral-300 dark:border-neutral-600"
+          }`}
+        />
+      ))}
+    </span>
+  );
+}
+
 export function ChecklistRow({
   row,
   evidencePrefix,
@@ -69,6 +98,7 @@ export function ChecklistRow({
             >
               {row.statusLabel}
             </span>
+            <SubElementDots subElements={row.subElements} />
           </div>
           {!satisfied && !skipped && row.rationale && (
             <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">

@@ -21,15 +21,33 @@
     "provenance_zh": "条目表述来自 MYP Design 评估标准 A（探究与分析）第一条。交付物结构依据 Grade 10 PCUP Criterion A 任务说明。"
   },
   "naming_policy": {
-    "forbidden_display_strings": ["Design Brief", "设计任务书", "scoring point", "评分点", "rubric level", "5/5", "0/5"],
+    "forbidden_display_strings": [
+      "Design Brief",
+      "设计任务书",
+      "scoring point",
+      "评分点",
+      "rubric level",
+      "5/5",
+      "0/5"
+    ],
     "note": "Design Brief is strand iv (A4) and is a separate module. Never render internal state names."
   },
   "detection_policy": {
-    "layer1_may_assign": ["missing"],
-    "layer1_may_not_assign": ["satisfied", "uncertain"],
+    "layer1_may_assign": [
+      "missing"
+    ],
+    "layer1_may_not_assign": [
+      "satisfied",
+      "uncertain"
+    ],
     "layer1_default_when_absence_unproven": "unknown",
-    "layer2_required_for": ["satisfied", "uncertain"],
-    "span_grounding_required_for": ["satisfied"],
+    "layer2_required_for": [
+      "satisfied",
+      "uncertain"
+    ],
+    "span_grounding_required_for": [
+      "satisfied"
+    ],
     "verified_by_code": [
       "evidence_span must appear as a normalized substring of student_text, else downgrade satisfied -> uncertain",
       "justification.evidence_span must not be identical to problem.evidence_span",
@@ -41,30 +59,411 @@
     }
   },
   "internal_states": {
-    "enum": ["satisfied", "uncertain", "missing"],
-    "display_label_en": { "satisfied": "Complete", "uncertain": "Partly there", "missing": "Not yet" },
-    "display_label_zh": { "satisfied": "已完成", "uncertain": "部分达成", "missing": "尚未出现" },
+    "enum": [
+      "satisfied",
+      "uncertain",
+      "missing"
+    ],
+    "display_label_en": {
+      "satisfied": "Complete",
+      "uncertain": "Partly there",
+      "missing": "Not yet"
+    },
+    "display_label_zh": {
+      "satisfied": "已完成",
+      "uncertain": "部分达成",
+      "missing": "尚未出现"
+    },
     "note": "The word 'uncertain' describes the system's confidence, not the student's work. Never show it."
   },
   "lexicons": {
-    "HUMAN_NOUN": ["student", "students", "pupil", "child", "children", "kid", "kids", "teacher", "teachers", "user", "users", "people", "person", "adult", "elderly", "senior", "parent", "classmate", "classmates", "friend", "friends", "member", "members", "club", "community", "team", "teammate", "player", "patient", "boy", "girl", "man", "woman", "men", "women", "someone", "somebody", "they", "he", "she", "staff", "worker", "beginner", "peer", "peers", "学生", "同学", "老师", "孩子", "用户", "使用者", "家长", "队友", "社区", "成员"],
-    "FIRST_PERSON_EXCLUDED": ["i", "me", "my", "myself", "我", "我的"],
-    "PERSONA_ATTRIBUTE": ["age", "aged", "year old", "grade", "year ", "bio", "background", "routine", "daily", "every day", "lives", "lifestyle", "habit", "prefer", "priority", "need", "budget", "height", "left-handed", "beginner", "experienced", "岁", "年级", "习惯", "偏好", "日常"],
-    "DEFICIENCY": ["problem", "issue", "difficult", "difficulty", "hard to", "struggle", "struggling", "unable", "can't", "cannot", "fail", "fails", "lack", "lacks", "lacking", "missing", "not enough", "insufficient", "only designed", "only meant", "no suitable", "unsuitable", "limited", "poor", "bad", "uncomfortable", "unsafe", "inefficient", "waste", "wastes", "annoying", "frustrating", "frustrate", "blocks", "blocking", "prevents", "interfere", "strain", "hurt", "hurts", "tired", "fatigue", "shadow", "glare", "messy", "cluttered", "too high", "too low", "too small", "too big", "too dark", "too bright", "困难", "不方便", "不够", "无法", "不能", "缺乏", "不适合", "阻挡", "浪费"],
-    "CONSEQUENCE": ["if not", "if this", "if nothing", "unless", "otherwise", "leads to", "lead to", "results in", "result in", "causes", "over time", "long term", "long-term", "in the long run", "risk", "risks", "damage", "harm", "harms", "worsen", "worse", "gets worse", "impact on", "affects their", "affecting their", "consequence", "matters because", "important because", "at stake", "health", "safety", "wellbeing", "well-being", "eyesight", "posture", "efficiency", "productivity", "concentration", "drop out", "give up", "strain", "sprain", "pain", "ache", "hurt", "hurts", "hurting", "injury", "injured", "后果", "长期", "影响到", "风险", "健康", "安全", "效率", "拉伤", "疼", "疼痛", "受伤"],
-    "CONSEQUENCE_DECOYS_EXCLUDED": ["because", "since", "so", "therefore", "as a result of", "due to", "由于", "因为"],
-    "SITUATION_PREP": ["at", "in", "on", "during", "while", "when", "after", "before", "throughout", "在", "当", "期间"],
-    "SITUATION_NOUN": ["bedroom", "desk", "classroom", "home", "school", "library", "corridor", "kitchen", "office", "dorm", "night", "evening", "morning", "afternoon", "weekend", "lesson", "class", "break", "outdoors", "bus", "train", "gym", "field", "court", "stage", "clinic", "卧室", "书桌", "教室", "家里", "学校", "图书馆", "晚上", "早上", "课上"],
-    "SITUATION_ACTIVITY": ["studying", "reading", "writing", "drawing", "doing homework", "revising", "working", "typing", "cooking", "eating", "walking", "playing", "practising", "practicing", "rehearsing", "waiting", "queuing", "commuting", "resting", "sleeping", "学习", "写作业", "阅读", "画画", "练习"],
-    "SOURCE_MARKER": ["survey", "surveyed", "questionnaire", "interview", "interviewed", "asked", "observed", "observation", "noticed", "watched", "according to", "study", "research shows", "report", "article", "statistic", "statistics", "data", "respondents", "participants", "feedback", "told me", "told", "said that", "say", "says", "saw", "seen", "reported that", "photo", "photograph", "image shows", "measured", "counted", "witness", "问卷", "访谈", "调查", "观察", "数据", "反馈", "文章", "统计", "亲眼", "看到"],
-    "SELF_RATING_DECOY": ["importance of", "priority:", "preference:", "rating", "out of 5", "out of 10", "%\\s*(important|priority|preference)"]
+    "HUMAN_NOUN": [
+      "student",
+      "students",
+      "pupil",
+      "child",
+      "children",
+      "kid",
+      "kids",
+      "teacher",
+      "teachers",
+      "user",
+      "users",
+      "people",
+      "person",
+      "adult",
+      "elderly",
+      "senior",
+      "parent",
+      "classmate",
+      "classmates",
+      "friend",
+      "friends",
+      "member",
+      "members",
+      "club",
+      "community",
+      "team",
+      "teammate",
+      "player",
+      "patient",
+      "boy",
+      "girl",
+      "man",
+      "woman",
+      "men",
+      "women",
+      "someone",
+      "somebody",
+      "they",
+      "he",
+      "she",
+      "staff",
+      "worker",
+      "beginner",
+      "peer",
+      "peers",
+      "学生",
+      "同学",
+      "老师",
+      "孩子",
+      "用户",
+      "使用者",
+      "家长",
+      "队友",
+      "社区",
+      "成员"
+    ],
+    "FIRST_PERSON_EXCLUDED": [
+      "i",
+      "me",
+      "my",
+      "myself",
+      "我",
+      "我的"
+    ],
+    "PERSONA_ATTRIBUTE": [
+      "age",
+      "aged",
+      "year old",
+      "grade",
+      "year ",
+      "bio",
+      "background",
+      "routine",
+      "daily",
+      "every day",
+      "lives",
+      "lifestyle",
+      "habit",
+      "prefer",
+      "priority",
+      "need",
+      "budget",
+      "height",
+      "left-handed",
+      "beginner",
+      "experienced",
+      "岁",
+      "年级",
+      "习惯",
+      "偏好",
+      "日常"
+    ],
+    "DEFICIENCY": [
+      "problem",
+      "issue",
+      "difficult",
+      "difficulty",
+      "hard to",
+      "struggle",
+      "struggling",
+      "unable",
+      "can't",
+      "cannot",
+      "fail",
+      "fails",
+      "lack",
+      "lacks",
+      "lacking",
+      "missing",
+      "not enough",
+      "insufficient",
+      "only designed",
+      "only meant",
+      "no suitable",
+      "unsuitable",
+      "limited",
+      "poor",
+      "bad",
+      "uncomfortable",
+      "unsafe",
+      "inefficient",
+      "waste",
+      "wastes",
+      "annoying",
+      "frustrating",
+      "frustrate",
+      "blocks",
+      "blocking",
+      "prevents",
+      "interfere",
+      "strain",
+      "hurt",
+      "hurts",
+      "tired",
+      "fatigue",
+      "shadow",
+      "glare",
+      "messy",
+      "cluttered",
+      "too high",
+      "too low",
+      "too small",
+      "too big",
+      "too dark",
+      "too bright",
+      "困难",
+      "不方便",
+      "不够",
+      "无法",
+      "不能",
+      "缺乏",
+      "不适合",
+      "阻挡",
+      "浪费"
+    ],
+    "CONSEQUENCE": [
+      "if not",
+      "if this",
+      "if nothing",
+      "unless",
+      "otherwise",
+      "leads to",
+      "lead to",
+      "results in",
+      "result in",
+      "causes",
+      "over time",
+      "long term",
+      "long-term",
+      "in the long run",
+      "risk",
+      "risks",
+      "damage",
+      "harm",
+      "harms",
+      "worsen",
+      "worse",
+      "gets worse",
+      "impact on",
+      "affects their",
+      "affecting their",
+      "consequence",
+      "matters because",
+      "important because",
+      "at stake",
+      "health",
+      "safety",
+      "wellbeing",
+      "well-being",
+      "eyesight",
+      "posture",
+      "efficiency",
+      "productivity",
+      "concentration",
+      "drop out",
+      "give up",
+      "strain",
+      "sprain",
+      "pain",
+      "ache",
+      "hurt",
+      "hurts",
+      "hurting",
+      "injury",
+      "injured",
+      "后果",
+      "长期",
+      "影响到",
+      "风险",
+      "健康",
+      "安全",
+      "效率",
+      "拉伤",
+      "疼",
+      "疼痛",
+      "受伤"
+    ],
+    "CONSEQUENCE_DECOYS_EXCLUDED": [
+      "because",
+      "since",
+      "so",
+      "therefore",
+      "as a result of",
+      "due to",
+      "由于",
+      "因为"
+    ],
+    "SITUATION_PREP": [
+      "at",
+      "in",
+      "on",
+      "during",
+      "while",
+      "when",
+      "after",
+      "before",
+      "throughout",
+      "在",
+      "当",
+      "期间"
+    ],
+    "SITUATION_NOUN": [
+      "bedroom",
+      "desk",
+      "classroom",
+      "home",
+      "school",
+      "library",
+      "corridor",
+      "kitchen",
+      "office",
+      "dorm",
+      "night",
+      "evening",
+      "morning",
+      "afternoon",
+      "weekend",
+      "lesson",
+      "class",
+      "break",
+      "outdoors",
+      "bus",
+      "train",
+      "gym",
+      "field",
+      "court",
+      "stage",
+      "clinic",
+      "卧室",
+      "书桌",
+      "教室",
+      "家里",
+      "学校",
+      "图书馆",
+      "晚上",
+      "早上",
+      "课上"
+    ],
+    "SITUATION_ACTIVITY": [
+      "studying",
+      "reading",
+      "writing",
+      "drawing",
+      "doing homework",
+      "revising",
+      "working",
+      "typing",
+      "cooking",
+      "eating",
+      "walking",
+      "playing",
+      "practising",
+      "practicing",
+      "rehearsing",
+      "waiting",
+      "queuing",
+      "commuting",
+      "resting",
+      "sleeping",
+      "学习",
+      "写作业",
+      "阅读",
+      "画画",
+      "练习"
+    ],
+    "SOURCE_MARKER": [
+      "survey",
+      "surveyed",
+      "questionnaire",
+      "interview",
+      "interviewed",
+      "asked",
+      "observed",
+      "observation",
+      "noticed",
+      "watched",
+      "according to",
+      "study",
+      "research shows",
+      "report",
+      "article",
+      "statistic",
+      "statistics",
+      "data",
+      "respondents",
+      "participants",
+      "feedback",
+      "told me",
+      "told",
+      "said that",
+      "say",
+      "says",
+      "saw",
+      "seen",
+      "reported that",
+      "photo",
+      "photograph",
+      "image shows",
+      "measured",
+      "counted",
+      "witness",
+      "问卷",
+      "访谈",
+      "调查",
+      "观察",
+      "数据",
+      "反馈",
+      "文章",
+      "统计",
+      "亲眼",
+      "看到"
+    ],
+    "SELF_RATING_DECOY": [
+      "importance of",
+      "priority:",
+      "preference:",
+      "rating",
+      "out of 5",
+      "out of 10",
+      "%\\s*(important|priority|preference)"
+    ]
   },
   "relations": {
-    "persona": { "role": "subject" },
-    "problem": { "role": "difficulty", "anchor": "persona" },
-    "context": { "role": "setting", "anchor": "persona" },
-    "justification": { "role": "stakes", "anchor": "problem" },
-    "evidence": { "role": "support", "anchor": "problem", "roles": ["problem_exists", "supports_justification"] }
+    "persona": {
+      "role": "subject"
+    },
+    "problem": {
+      "role": "difficulty",
+      "anchor": "persona"
+    },
+    "context": {
+      "role": "setting",
+      "anchor": "persona"
+    },
+    "justification": {
+      "role": "stakes",
+      "anchor": "problem"
+    },
+    "evidence": {
+      "role": "support",
+      "anchor": "problem",
+      "roles": [
+        "problem_exists",
+        "supports_justification"
+      ]
+    }
   },
   "checkpoints": [
     {
@@ -89,18 +488,56 @@
         "presence_prior": {
           "gating": false,
           "families": [
-            { "id": "has_human_noun", "rule": "match_any(HUMAN_NOUN)", "weight": 1 },
-            { "id": "has_attribute", "rule": "match_any(PERSONA_ATTRIBUTE)", "weight": 2 },
-            { "id": "has_named_individual", "rule": "regex:\\b(Name|Called|named)\\s*[:\\-]?\\s*[A-Z][a-z]+", "weight": 2 }
+            {
+              "id": "has_human_noun",
+              "rule": "match_any(HUMAN_NOUN)",
+              "weight": 1
+            },
+            {
+              "id": "has_attribute",
+              "rule": "match_any(PERSONA_ATTRIBUTE)",
+              "weight": 2
+            },
+            {
+              "id": "has_named_individual",
+              "rule": "regex:\\b(Name|Called|named)\\s*[:\\-]?\\s*[A-Z][a-z]+",
+              "weight": 2
+            }
           ],
-          "map": { "0": "likely_absent", "1-2": "unknown", "3+": "possibly_present" }
+          "map": {
+            "0": "likely_absent",
+            "1-2": "unknown",
+            "3+": "possibly_present"
+          }
         },
         "anti_signals": [
-          { "id": "designer_as_user", "rule": "only FIRST_PERSON_EXCLUDED present", "note": "The writer is not the user unless stated as such." },
-          { "id": "everyone", "rule": "regex:\\b(everyone|anyone|all people|people in general|大家|所有人)\\b", "note": "A universal audience is the absence of a persona." }
+          {
+            "id": "designer_as_user",
+            "rule": "only FIRST_PERSON_EXCLUDED present",
+            "note": "The writer is not the user unless stated as such."
+          },
+          {
+            "id": "everyone",
+            "rule": "regex:\\b(everyone|anyone|all people|people in general|大家|所有人)\\b",
+            "note": "A universal audience is the absence of a persona."
+          }
         ]
       },
-      "question_set": "persona"
+      "question_set": "persona",
+      "sub_elements": [
+        {
+          "id": "sub:persona.named_user",
+          "label_en": "A specific person or group",
+          "label_zh": "指名了具体的人或人群",
+          "note": "P-a. Internal gloss only: an individual or a bounded group, not 'people'/'users'."
+        },
+        {
+          "id": "sub:persona.distinguishing_attribute",
+          "label_en": "A distinguishing attribute",
+          "label_zh": "一个区分性特征",
+          "note": "P-b. Internal gloss only, NEVER rendered: age / role / routine / limitation. Rendering the gloss would hand the student a menu of content directions (red line 3)."
+        }
+      ]
     },
     {
       "id": "problem",
@@ -124,18 +561,56 @@
         "presence_prior": {
           "gating": false,
           "families": [
-            { "id": "deficiency_lexicon", "rule": "match_any(DEFICIENCY)", "weight": 2 },
-            { "id": "negated_adequacy", "rule": "regex:\\b(not|no|isn't|aren't|doesn't|don't)\\s+(\\w+\\s+){0,2}(enough|suitable|able|possible|comfortable|work|working)", "weight": 2 },
-            { "id": "current_state_verb", "rule": "regex:\\b(currently|right now|at the moment|existing|today|目前|现在|现有)\\b", "weight": 1 }
+            {
+              "id": "deficiency_lexicon",
+              "rule": "match_any(DEFICIENCY)",
+              "weight": 2
+            },
+            {
+              "id": "negated_adequacy",
+              "rule": "regex:\\b(not|no|isn't|aren't|doesn't|don't)\\s+(\\w+\\s+){0,2}(enough|suitable|able|possible|comfortable|work|working)",
+              "weight": 2
+            },
+            {
+              "id": "current_state_verb",
+              "rule": "regex:\\b(currently|right now|at the moment|existing|today|目前|现在|现有)\\b",
+              "weight": 1
+            }
           ],
-          "map": { "0": "likely_absent", "1-2": "unknown", "3+": "possibly_present" }
+          "map": {
+            "0": "likely_absent",
+            "1-2": "unknown",
+            "3+": "possibly_present"
+          }
         },
         "anti_signals": [
-          { "id": "solution_as_problem", "rule": "regex:\\b(i want to make|i will design|i am making|my product will|我想做|我要设计)\\b", "note": "An intention to build is the single most common false positive here." },
-          { "id": "attribute_wish", "rule": "regex:\\b(eco-friendly|sustainable|cheap|beautiful|modern|smart|portable)\\b AND NOT match_any(DEFICIENCY)", "note": "A desired attribute names a solution property, not a failure." }
+          {
+            "id": "solution_as_problem",
+            "rule": "regex:\\b(i want to make|i will design|i am making|my product will|我想做|我要设计)\\b",
+            "note": "An intention to build is the single most common false positive here."
+          },
+          {
+            "id": "attribute_wish",
+            "rule": "regex:\\b(eco-friendly|sustainable|cheap|beautiful|modern|smart|portable)\\b AND NOT match_any(DEFICIENCY)",
+            "note": "A desired attribute names a solution property, not a failure."
+          }
         ]
       },
-      "question_set": "problem"
+      "question_set": "problem",
+      "sub_elements": [
+        {
+          "id": "sub:problem.stated_deficiency",
+          "label_en": "A deficiency in the current situation",
+          "label_zh": "现状中的缺陷或失效",
+          "note": "R-a. Something failing today, not an intention to build."
+        },
+        {
+          "id": "sub:problem.attached_to_user",
+          "label_en": "The deficiency belongs to that user",
+          "label_zh": "缺陷归属于该用户",
+          "note": "R-b. The difficulty is theirs, not stated in the abstract."
+        }
+      ]
     },
     {
       "id": "context",
@@ -160,17 +635,51 @@
         "presence_prior": {
           "gating": false,
           "families": [
-            { "id": "locative", "rule": "regex_window(SITUATION_PREP, SITUATION_NOUN, 3)", "weight": 2 },
-            { "id": "activity", "rule": "match_any(SITUATION_ACTIVITY)", "weight": 2 },
-            { "id": "frequency", "rule": "regex:\\b(every|daily|each (day|night|week)|often|usually|whenever|times a|每天|经常|每次)\\b", "weight": 1 }
+            {
+              "id": "locative",
+              "rule": "regex_window(SITUATION_PREP, SITUATION_NOUN, 3)",
+              "weight": 2
+            },
+            {
+              "id": "activity",
+              "rule": "match_any(SITUATION_ACTIVITY)",
+              "weight": 2
+            },
+            {
+              "id": "frequency",
+              "rule": "regex:\\b(every|daily|each (day|night|week)|often|usually|whenever|times a|每天|经常|每次)\\b",
+              "weight": 1
+            }
           ],
-          "map": { "0": "likely_absent", "1-2": "unknown", "3+": "possibly_present" }
+          "map": {
+            "0": "likely_absent",
+            "1-2": "unknown",
+            "3+": "possibly_present"
+          }
         },
         "anti_signals": [
-          { "id": "context_is_persona_attribute", "rule": "situation tokens appear only inside a persona attribute list", "note": "A persona card that lists 'Study environment: bedroom' is a boundary case Layer 2 must arbitrate, not Layer 1." }
+          {
+            "id": "context_is_persona_attribute",
+            "rule": "situation tokens appear only inside a persona attribute list",
+            "note": "A persona card that lists 'Study environment: bedroom' is a boundary case Layer 2 must arbitrate, not Layer 1."
+          }
         ]
       },
-      "question_set": "context"
+      "question_set": "context",
+      "sub_elements": [
+        {
+          "id": "sub:context.place",
+          "label_en": "A place or setting",
+          "label_zh": "地点或场合",
+          "note": "C-a."
+        },
+        {
+          "id": "sub:context.occasion",
+          "label_en": "A time, activity or frequency",
+          "label_zh": "时机、活动或频率",
+          "note": "C-b."
+        }
+      ]
     },
     {
       "id": "justification",
@@ -195,18 +704,57 @@
         "presence_prior": {
           "gating": false,
           "families": [
-            { "id": "consequence_lexicon", "rule": "match_any(CONSEQUENCE)", "weight": 2 },
-            { "id": "conditional_future", "rule": "regex:\\b(if .{0,40}\\b(will|would|could)\\b|如果.{0,20}(就|会))", "weight": 2 },
-            { "id": "stake_noun", "rule": "regex:\\b(health|safety|eyesight|posture|confidence|dignity|inclusion|efficiency|grades|wellbeing)\\b", "weight": 1 }
+            {
+              "id": "consequence_lexicon",
+              "rule": "match_any(CONSEQUENCE)",
+              "weight": 2
+            },
+            {
+              "id": "conditional_future",
+              "rule": "regex:\\b(if .{0,40}\\b(will|would|could)\\b|如果.{0,20}(就|会))",
+              "weight": 2
+            },
+            {
+              "id": "stake_noun",
+              "rule": "regex:\\b(health|safety|eyesight|posture|confidence|dignity|inclusion|efficiency|grades|wellbeing)\\b",
+              "weight": 1
+            }
           ],
-          "map": { "0": "likely_absent", "1-2": "unknown", "3+": "possibly_present" }
+          "map": {
+            "0": "likely_absent",
+            "1-2": "unknown",
+            "3+": "possibly_present"
+          }
         },
         "anti_signals": [
-          { "id": "causal_origin", "rule": "match_any(CONSEQUENCE_DECOYS_EXCLUDED) AND NOT match_any(CONSEQUENCE)", "reason_code": "restates_cause", "note": "The real student design brief (G9, consented) trips exactly this: '...because most desk lamps are only designed to be a brief light source.' A causal clause, zero justification." },
-          { "id": "problem_restated", "rule": "candidate span overlaps problem span by >70% tokens", "reason_code": "restates_problem" }
+          {
+            "id": "causal_origin",
+            "rule": "match_any(CONSEQUENCE_DECOYS_EXCLUDED) AND NOT match_any(CONSEQUENCE)",
+            "reason_code": "restates_cause",
+            "note": "The real student design brief (G9, consented) trips exactly this: '...because most desk lamps are only designed to be a brief light source.' A causal clause, zero justification."
+          },
+          {
+            "id": "problem_restated",
+            "rule": "candidate span overlaps problem span by >70% tokens",
+            "reason_code": "restates_problem"
+          }
         ]
       },
-      "question_set": "justification"
+      "question_set": "justification",
+      "sub_elements": [
+        {
+          "id": "sub:justification.consequence",
+          "label_en": "A consequence or what is at stake",
+          "label_zh": "后果或利害",
+          "note": "J-a."
+        },
+        {
+          "id": "sub:justification.linked_to_problem",
+          "label_en": "The consequence follows from this problem",
+          "label_zh": "后果与该问题相连",
+          "note": "J-b. Not a generic appeal to importance."
+        }
+      ]
     },
     {
       "id": "evidence",
@@ -235,19 +783,62 @@
         "presence_prior": {
           "gating": false,
           "families": [
-            { "id": "source_marker", "rule": "match_any(SOURCE_MARKER)", "weight": 2 },
-            { "id": "quantity_about_problem", "rule": "regex_window('\\\\d+%?', DEFICIENCY + HUMAN_NOUN, 12)", "weight": 2 },
-            { "id": "external_link", "rule": "regex:https?://", "weight": 1 },
-            { "id": "named_others", "rule": "regex:\\b(classmates|friends|my teacher|other students|同学|老师)\\b.{0,40}\\b(said|told|agreed|confirmed|reported|说|表示)\\b", "weight": 2 }
+            {
+              "id": "source_marker",
+              "rule": "match_any(SOURCE_MARKER)",
+              "weight": 2
+            },
+            {
+              "id": "quantity_about_problem",
+              "rule": "regex_window('\\\\d+%?', DEFICIENCY + HUMAN_NOUN, 12)",
+              "weight": 2
+            },
+            {
+              "id": "external_link",
+              "rule": "regex:https?://",
+              "weight": 1
+            },
+            {
+              "id": "named_others",
+              "rule": "regex:\\b(classmates|friends|my teacher|other students|同学|老师)\\b.{0,40}\\b(said|told|agreed|confirmed|reported|说|表示)\\b",
+              "weight": 2
+            }
           ],
-          "map": { "0": "likely_absent", "1-2": "unknown", "3+": "possibly_present" }
+          "map": {
+            "0": "likely_absent",
+            "1-2": "unknown",
+            "3+": "possibly_present"
+          }
         },
         "anti_signals": [
-          { "id": "self_rating_number", "rule": "match_any(SELF_RATING_DECOY)", "reason_code": "self_rating", "note": "The G9 lamp persona page (real student, consented) contains 'Importance of adjustability: 90%'. A number, but a preference declaration, not evidence the problem occurs." },
-          { "id": "unsourced_generality", "rule": "regex:\\b(many|most|a lot of|everyone knows|很多|大多数)\\b AND NOT match_any(SOURCE_MARKER)", "reason_code": "unsourced_claim" }
+          {
+            "id": "self_rating_number",
+            "rule": "match_any(SELF_RATING_DECOY)",
+            "reason_code": "self_rating",
+            "note": "The G9 lamp persona page (real student, consented) contains 'Importance of adjustability: 90%'. A number, but a preference declaration, not evidence the problem occurs."
+          },
+          {
+            "id": "unsourced_generality",
+            "rule": "regex:\\b(many|most|a lot of|everyone knows|很多|大多数)\\b AND NOT match_any(SOURCE_MARKER)",
+            "reason_code": "unsourced_claim"
+          }
         ]
       },
-      "question_set": "evidence"
+      "question_set": "evidence",
+      "sub_elements": [
+        {
+          "id": "sub:evidence.checkable_source",
+          "label_en": "A source in checkable form",
+          "label_zh": "可核实形式的来源",
+          "note": "E-a. Observation, count, quotation or link."
+        },
+        {
+          "id": "sub:evidence.supports_problem",
+          "label_en": "The source shows the problem occurring",
+          "label_zh": "来源支撑问题正在发生",
+          "note": "E-b. Role 1; a source that only argues why solving matters is role 2."
+        }
+      ]
     }
   ],
   "task_layer": {

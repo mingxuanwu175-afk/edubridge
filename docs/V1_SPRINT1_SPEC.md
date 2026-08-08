@@ -95,7 +95,7 @@
 1. L2 输出：`project_frame{user_span?, problem_span?}`（原文逐字，服务端子串校验）+ 每格 `frame_link: same|different|unclear`。
 2. **封顶范围（rev2 明确）**：coherence 降级仅适用于 context / evidence / justification；persona/problem 的 frame_link 记录不封顶（避免循环论证）。
 3. 宽严：仅明显换题标 different（示例对受回归保护，见 J7）；unclear 无影响。
-4. **受保护 prompt 句**（列为回归资产，改动即全量重跑）：J4 的 different 判例句（"桌面收纳的问题 vs 食堂排队的调查"）与 J2 的角色规则句、角色①边界句。
+4. **受保护 prompt 句**（列为回归资产，改动即全量重跑）：J4 的 different 判例句（"桌面收纳的问题 vs 食堂排队的调查"）与 J2 的角色规则句、角色①边界句；**S2-J4 的 persona 调查样本边界句**（"A group described only as survey respondents or aggregated data… Treat survey-aggregate framing as uncertain at best."，2026-08-08 追加；它写在 `CHECKPOINT_DEFINITIONS` 里，故**扫描与答题两条路径共享**，改动波及两侧，考题对为 F10.persona / FA-8 / FA-9）。
 
 ## J5 · 对症选题（C6 移入本冲刺）
 **问题**：选题只按次数爬梯子，不感知缺哪个子要素；判官的 reason_code 信息被浪费。

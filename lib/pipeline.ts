@@ -187,6 +187,8 @@ function rulesOnlyResult(
       reasonCode: l1?.reasonCode ?? null,
       cause: null,
       rationaleKey: resolved.key,
+      // No L2 verdict here, so no sub-element description.
+      subElements: {},
     };
   });
 
@@ -238,6 +240,8 @@ function lastResortResult(input: ScanInput, lang: Lang): AnalysisResult {
       reasonCode: null,
       cause: null,
       rationaleKey: resolved.key,
+      // No L2 verdict here, so no sub-element description.
+      subElements: {},
     };
   });
 

@@ -75,6 +75,16 @@ export function buildScanViewModel(
         lang === "zh" ? cp.student_description_zh : cp.student_description_en,
       status,
       statusLabel: statusLabel(pack, ui, status, lang),
+      // S2-J1. `present` is a boolean on purpose: "absent" and "unclear" both
+      // render as a hollow mark, because the difference between them is an
+      // internal distinction the student has no use for — and collapsing it
+      // here means no component can accidentally surface a third state.
+      // Only the DIMENSION label travels; the internal gloss never does.
+      subElements: (cp.sub_elements ?? []).map((se) => ({
+        id: se.id,
+        label: lang === "zh" ? se.label_zh : se.label_en,
+        present: a?.subElements?.[se.id] === "present",
+      })),
       // W1: the pipeline baked ONE language into `rationale`; re-resolve the
       // SAME chosen sentence (same key) for this view's language, so switching
       // language re-renders the explanation instead of leaving it behind.

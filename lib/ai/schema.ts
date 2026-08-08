@@ -45,8 +45,9 @@ import type { Criterion } from "@/lib/types";
 // "2" = J2 evidence_role; "3" = J4 project_frame + per-verdict frame_link;
 // "4" = confidence removed (see the FIELD ORDER note below);
 // "5" = enum tolerance policy above;
-// "6" = raw JSON Schema on the wire, so the enums are actually enforced.
-export const SCHEMA_VERSION = "6";
+// "6" = raw JSON Schema on the wire, so the enums are actually enforced;
+// "7" = S2-J1 sub_elements (presentation + question targeting only).
+export const SCHEMA_VERSION = "7";
 
 export function buildVerdictSchema(criterion: Criterion) {
   const ids = criterion.checkpoints
@@ -69,6 +70,23 @@ export function buildVerdictSchema(criterion: Criterion) {
         // frame as the stated problem? Caps apply server-side, and only to
         // context/evidence/justification; "unclear" caps nothing.
         frame_link: z.enum(["same", "different", "unclear"]).catch("unclear"),
+        // S2-J1 — DISCARDABLE BY CONSTRUCTION. Which halves of this compound
+        // checkpoint are present. STRICTLY NON-GATING: merge never reads these
+        // when deciding a verdict, only when describing one and when aiming
+        // the next question.
+        //
+        // That is a risk decision, not a convenience. These are ten new
+        // model-emitted enums per scan, and z.enum is not enforced on the wire
+        // by the SDK helper (see the trap above) — if any of them could move a
+        // verdict, we would have opened ten new corruption channels into the
+        // one layer whose stability is the product. Non-gating also keeps the
+        // battle interpretable: the old 85-point gates stay a valid control,
+        // so drift is attributable to the prompt growing rather than to this
+        // feature. `.catch({})` because a wrong dot is a cosmetic miss and a
+        // rejected response costs the student all five checkpoints.
+        sub_elements: z
+          .record(z.string(), z.enum(["present", "absent", "unclear"]))
+          .catch({}),
       })
     ),
     // J4: the project frame — who the project is for and the FIRST problem
@@ -127,12 +145,20 @@ export type AiVerdict = z.infer<ReturnType<typeof buildVerdictSchema>>;
  * the model was forced to produce rather than one it found.
  */
 export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unknown> {
-  const ids = criterion.checkpoints
-    .slice()
-    .sort((a, b) => a.order - b.order)
-    .map((c) => c.id);
+  const ordered = criterion.checkpoints.slice().sort((a, b) => a.order - b.order);
+  const ids = ordered.map((c) => c.id);
 
   const nullableString = { type: ["string", "null"] };
+
+  // Every sub-element id across the criterion, as one flat property map. Kept
+  // flat rather than per-checkpoint because structured output cannot express
+  // "these keys when checkpoint_id is X"; the host reads only the ids that
+  // belong to the checkpoint it is looking at and ignores the rest.
+  const subElementProps = Object.fromEntries(
+    ordered
+      .flatMap((c) => c.sub_elements ?? [])
+      .map((s) => [s.id, { type: "string", enum: ["present", "absent", "unclear"] }])
+  );
 
   return {
     type: "object",
@@ -162,6 +188,7 @@ export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unk
             "reason_code",
             "layer1_agreement",
             "frame_link",
+            "sub_elements",
           ],
           properties: {
             checkpoint_id: { type: "string", enum: ids },
@@ -170,6 +197,13 @@ export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unk
             reason_code: nullableString,
             layer1_agreement: { type: "boolean" },
             frame_link: { type: "string", enum: ["same", "different", "unclear"] },
+            // S2-J1. Only the ids belonging to this checkpoint are read; the
+            // rest are ignored rather than rejected.
+            sub_elements: {
+              type: "object",
+              additionalProperties: false,
+              properties: subElementProps,
+            },
           },
         },
       },

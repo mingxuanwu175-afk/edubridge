@@ -90,6 +90,8 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     source: PointAssessment["source"];
     reasonCode: string | null;
     span: string | null;
+    /** S2-J1: descriptive only — no gate below reads this */
+    subElements: Record<string, "present" | "absent" | "unclear">;
     // J1: the true cause, written exactly once by the first gate that fires
     // (gates only act on still-satisfied verdicts, so later gates cannot
     // overwrite an earlier, higher-priority cause).
@@ -109,6 +111,9 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
         source: "rules",
         reasonCode: l1.reasonCode,
         span: null,
+        // An L1 lock is a proof of absence; the model's description of a
+        // checkpoint it never got to judge is not worth carrying.
+        subElements: {},
         cause: null,
       };
       continue;
@@ -218,7 +223,17 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       cause = "model_uncertain";
     }
 
-    working[cp.id] = { status, source, reasonCode, span, cause };
+    // S2-J1: keep only the ids that belong to THIS checkpoint. The schema is
+    // one flat map for all five (structured output cannot key properties on a
+    // sibling field), so filtering here is what stops one checkpoint's row
+    // from rendering another's dots.
+    const ownSubIds = new Set((cp.sub_elements ?? []).map((s) => s.id));
+    const subElements: Record<string, "present" | "absent" | "unclear"> = {};
+    for (const [k, v] of Object.entries(modelVerdict?.sub_elements ?? {})) {
+      if (ownSubIds.has(k)) subElements[k] = v;
+    }
+
+    working[cp.id] = { status, source, reasonCode, span, subElements, cause };
   }
 
   // Evidence dual-role policy `role1_required` (J2): a source that only
@@ -426,6 +441,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       reasonCode: w.reasonCode,
       cause: isCarryOrSkip ? null : w.cause,
       rationaleKey: resolved.key,
+      subElements: w.subElements,
     };
   });
 

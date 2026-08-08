@@ -123,5 +123,55 @@ export const ANSWER_FIXTURES: AnswerFixture[] = [
   },
 ];
 
+/**
+ * S2-J4 — the persona survey-aggregate boundary sentence lives in
+ * CHECKPOINT_DEFINITIONS, which lib/ai/answer.ts imports, so the answer path
+ * inherits it whether or not anyone intended that. A shared sentence needs
+ * pins on BOTH sides: one that it fires, one that it does not overfire.
+ */
+const S2J4_FIXTURES: AnswerFixture[] = [
+  {
+    id: "FA-8_survey_aggregate_persona",
+    pointId: "persona",
+    question: "Who's this for — who actually ends up using it?",
+    answer: "most of the students I surveyed study in the evening",
+    expect: { status: "missing" },
+    note:
+      "EFFICACY. A survey sample is the thing the data describes, not the " +
+      "person the solution is for. The scan path learned this from F10; the " +
+      "answer path shares the sentence, so it is guilty of the same error " +
+      "until pinned. Gated on status only — the boundary is about what may " +
+      "be granted, and this path has no reason code for it.",
+  },
+  {
+    id: "FA-9_named_person_with_attribute",
+    pointId: "persona",
+    question: "Who's this for — who actually ends up using it?",
+    answer: "my mom, she's 45 and works from home",
+    expect: { status: "satisfied" },
+    note:
+      "BOUNDARY, at F8's protection level: if the survey-aggregate sentence " +
+      "ever refuses THIS, it has overfired and must be withdrawn and " +
+      "rewritten, not tuned around. A named person plus a design-constraining " +
+      "attribute is the textbook persona; nothing here is survey framing. " +
+      "Note this fixture also exercises 增补 B limit 1: the answer names " +
+      "someone outside the draft's frame, and persona is deliberately OUT of " +
+      "coherence scope precisely because a persona answer may redefine the " +
+      "frame. Were that limit wrong, FA-9 would fail on coherence instead.",
+  },
+];
+
+export const ANSWER_FIXTURES_ALL: AnswerFixture[] = [
+  ...ANSWER_FIXTURES,
+  ...S2J4_FIXTURES,
+];
+
+/**
+ * FA-9 is the "withdraw and rewrite" tripwire, the answer-path counterpart of
+ * F8 for the scan path. Named so a failure report cannot describe it as an
+ * ordinary miss.
+ */
+export const FA_WITHDRAW_TRIPWIRES = new Set(["FA-9_named_person_with_attribute"]);
+
 /** Fixtures whose expectations gate this cycle (FA-4 records only). */
-export const FA_GATED = ANSWER_FIXTURES.filter((f) => f.expect !== null);
+export const FA_GATED = ANSWER_FIXTURES_ALL.filter((f) => f.expect !== null);

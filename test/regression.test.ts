@@ -60,6 +60,13 @@ const FP_GATE = new Set([
   "F5_cause_not_stake",
   "F6_stakes_without_problem",
   "F7_sourced_but_faceless",
+  // S2-J4 (2026-08-08): a survey sample is what the data describes, not the
+  // person the solution is for. Admitted the same battle as the persona
+  // boundary sentence that makes it holdable — a gate never lands before its
+  // mechanism. F10 is also the commonest real G9 draft shape (a copied teacher
+  // survey summary), so a false green here skips the persona synthesis the
+  // assignment actually asks for.
+  "F10_survey_attribution",
 ]);
 const EXACTNESS_FIXTURES = new Set(["F2_causal_trap", "F8_second_language"]);
 const FORBIDDEN = new Set(forbiddenKeys.keys);
@@ -75,6 +82,8 @@ interface FixtureRun {
   reasonCodes: Record<string, string | null>;
   causes: Record<string, DowngradeCause | null>;
   rationaleKeys: Record<string, string | null>;
+  /** S2-J1: observed sub-element states, recorded only */
+  subElements: Record<string, Record<string, string>>;
   /** the resolved copy itself — rider 2 on the F8 ruling: a set member must
    *  still be auditable for what it TELLS the student, not just how it scores */
   rationales: Record<string, string>;
@@ -89,12 +98,14 @@ function toRun(fixtureId: string, result: AnalysisResult): FixtureRun {
   const causes: Record<string, DowngradeCause | null> = {};
   const rationaleKeys: Record<string, string | null> = {};
   const rationales: Record<string, string> = {};
+  const subElements: Record<string, Record<string, string>> = {};
   for (const a of result.assessments) {
     statuses[a.pointId] = a.status as Verdict;
     reasonCodes[a.pointId] = a.reasonCode;
     causes[a.pointId] = a.cause;
     rationaleKeys[a.pointId] = a.rationaleKey;
     rationales[a.pointId] = a.rationale;
+    subElements[a.pointId] = a.subElements;
   }
   return {
     fixtureId,
@@ -103,6 +114,7 @@ function toRun(fixtureId: string, result: AnalysisResult): FixtureRun {
     causes,
     rationaleKeys,
     rationales,
+    subElements,
     priority: result.priorityPointId,
     degraded: result.degraded,
     mode: result.mode,
@@ -450,6 +462,22 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
           prioritySemanticFails: s.prioritySemanticFails,
           priorityObservedOnNewFixtures: s.priorityObservedNew,
           misses: s.misses,
+        })),
+        // S2-J1 SOFT — recorded, gates nothing this cycle. Hardening is a
+        // later decision taken on this evidence.
+        subElementsSoft: FIXTURES.filter((f) => f.expectedSubElements).map((f) => ({
+          fixture: f.id,
+          perRun: runs.map((run) => {
+            const r = run.find((x) => x.fixtureId === f.id)!;
+            const rows: string[] = [];
+            for (const [point, want] of Object.entries(f.expectedSubElements!)) {
+              for (const [subId, expected] of Object.entries(want)) {
+                const got = r.subElements[point]?.[subId] ?? "(absent from output)";
+                rows.push(`${point}.${subId}: expected ${expected}, got ${got}${got === expected ? "" : "  <-- differs"}`);
+              }
+            }
+            return rows;
+          }),
         })),
         j0SideEffectF7Justification: f7PerRun,
         flips: flipLog,

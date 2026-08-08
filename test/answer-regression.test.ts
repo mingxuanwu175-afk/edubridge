@@ -7,9 +7,10 @@ import { applyAnswerGates } from "@/lib/answer-merge";
 import { resolveAnswerRevise } from "@/lib/answer-copy";
 import type { DowngradeCause } from "@/lib/types";
 import {
-  ANSWER_FIXTURES,
+  ANSWER_FIXTURES_ALL,
   FA_DRAFT,
   FA_FRAME,
+  FA_WITHDRAW_TRIPWIRES,
   type AnswerFixture,
 } from "./fixtures/answer-samples";
 import { loadEnvLocal } from "./helpers/env";
@@ -95,14 +96,14 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
   };
 }
 
-describe.skipIf(!enabled)("FA battle — answer path, 5 fixtures x 3 runs", () => {
+describe.skipIf(!enabled)("FA battle — answer path, 7 fixtures x 3 runs", () => {
   it(
     "runs the family three times and holds every gate",
     { timeout: 15 * 60 * 1000 },
     async () => {
       const observations: Observation[] = [];
       for (let run = 1; run <= RUNS; run++) {
-        for (const f of ANSWER_FIXTURES) {
+        for (const f of ANSWER_FIXTURES_ALL) {
           observations.push(await observe(f, run));
         }
       }
@@ -113,7 +114,7 @@ describe.skipIf(!enabled)("FA battle — answer path, 5 fixtures x 3 runs", () =
       const lines: string[] = [
         "# FA battle — answer path (Sprint 2 Batch 0)",
         "",
-        `runs: ${RUNS} · fixtures: ${ANSWER_FIXTURES.length}`,
+        `runs: ${RUNS} · fixtures: ${ANSWER_FIXTURES_ALL.length}`,
         "",
         "| run | fixture | status | cause | applied | copy key | contradicts | gate |",
         "|---|---|---|---|---|---|---|---|",
@@ -145,6 +146,18 @@ describe.skipIf(!enabled)("FA battle — answer path, 5 fixtures x 3 runs", () =
         (o) => /^FA-(1|3|5)_/.test(o.id) && o.status === "satisfied"
       );
       expect(falseGreens.map((o) => `${o.id} run ${o.run}`)).toEqual([]);
+
+      // S2-J4: FA-9 is not an ordinary miss. If the survey-aggregate boundary
+      // sentence refuses a named person with an attribute, it has overfired
+      // and the ruling says withdraw and rewrite it — so the failure must name
+      // itself rather than hide in the gated-fixture list.
+      const overfired = observations.filter(
+        (o) => FA_WITHDRAW_TRIPWIRES.has(o.id) && o.status !== "satisfied"
+      );
+      expect(
+        overfired.map((o) => `${o.id} run ${o.run}: ${o.status}/${o.cause}`),
+        "WITHDRAW-AND-REWRITE tripwire: a protected prompt sentence overfired"
+      ).toEqual([]);
 
       // Invariant 8: no cause may render a sentence that contradicts it.
       const lying = observations.filter((o) => o.copyContradicts);

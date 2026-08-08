@@ -32,6 +32,10 @@ export const CHECKPOINT_DEFINITIONS = `persona — A specific user, named as a g
   An unmodified plural group noun ("people", "users", "students" with no
   distinguishing attribute, situation, or qualifier) does not constitute a
   specified target audience — treat as "uncertain" at best.
+  A group described only as survey respondents or aggregated data ("the 50
+  students surveyed", "most respondents") is not by itself a specified user.
+  A persona requires the text to present a person or group as who the solution
+  is for. Treat survey-aggregate framing as uncertain at best.
   "Everyone", "anyone", "people in general" is "missing".
   The writer is not the user unless the text says so.
 
@@ -226,6 +230,26 @@ ${CHECKPOINT_DEFINITIONS}
    frame_link never changes your verdicts; the host applies the coherence
    policy deterministically.
 
+11. sub_elements. Each checkpoint is a compound: report which halves the text
+   contains, using ONLY the ids listed for that checkpoint below. Mark each
+   "present", "absent", or "unclear".
+
+     persona:       sub:persona.named_user
+                    sub:persona.distinguishing_attribute
+     problem:       sub:problem.stated_deficiency
+                    sub:problem.attached_to_user
+     context:       sub:context.place
+                    sub:context.occasion
+     justification: sub:justification.consequence
+                    sub:justification.linked_to_problem
+     evidence:      sub:evidence.checkable_source
+                    sub:evidence.supports_problem
+
+   These do NOT decide anything. Report them as you find them and do not let
+   them pull your verdict in either direction — a checkpoint with both halves
+   present is not thereby satisfied, and one with a half absent is not thereby
+   missing. Rules 1-6 alone decide the verdict; these describe it.
+
 8. Set evidence_role to classify the STRONGEST external source in the text:
      "problem_exists"          — the source shows the problem is real/occurring
      "supports_justification"  — the source speaks only to why solving matters
@@ -254,7 +278,8 @@ ${CHECKPOINT_DEFINITIONS}
       "evidence_span": string | null,
       "reason_code": string | null,
       "layer1_agreement": boolean,
-      "frame_link": "same" | "different" | "unclear"
+      "frame_link": "same" | "different" | "unclear",
+      "sub_elements": { "<sub id for THIS checkpoint>": "present" | "absent" | "unclear", ... }
     }
     // exactly five entries, in the order above
   ],
@@ -268,6 +293,11 @@ ${CHECKPOINT_DEFINITIONS}
 }
 
 ## EXAMPLES
+
+The verdict objects below omit "sub_elements" for readability. It is still
+required in your output — include it in every verdict, per rule 11. These
+examples were written to demonstrate verdict reasoning, and nothing about that
+reasoning changes now that sub_elements exists.
 
 ### Example 1
 

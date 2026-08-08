@@ -137,6 +137,8 @@ export function runMockScan(
         reasonCode,
         cause: null,
         rationaleKey: resolved.key,
+        // No L2 verdict here, so no sub-element description.
+        subElements: {},
       };
     });
 

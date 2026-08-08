@@ -112,6 +112,27 @@ const EvidenceStrictnessSchema = z.object({
   teacher: z.string(),
 });
 
+/**
+ * S2-J1 — a checkpoint is a compound thing (persona = a person AND a
+ * distinguishing attribute), and one verdict cannot say which half is missing.
+ *
+ * `id` is namespaced `sub:<checkpoint>.<slug>` (增补 E) so it can share the
+ * question bank's `targets` vocabulary with reason codes and causes without
+ * collision. `label_*` is what the UI may render: a bare DIMENSION name and
+ * nothing else. The gloss that documents a dimension for us ("age / role /
+ * routine / limitation") lives in `note`, which is internal — rendered, it
+ * would be a menu of content directions, which is red line 3 (see the
+ * structural-reference boundary in the Sprint 2 spec).
+ */
+export const SubElementSchema = z.object({
+  id: z.string(),
+  label_en: z.string(),
+  label_zh: z.string(),
+  /** internal documentation ONLY — never rendered; see the note above */
+  note: z.string().optional(),
+});
+export type SubElement = z.infer<typeof SubElementSchema>;
+
 export const CheckpointSchema = z.object({
   id: z.string(), // stable, namespaced at runtime as `${criterionId}.${id}`, never renumbered
   order: z.number().int().positive(),
@@ -126,6 +147,8 @@ export const CheckpointSchema = z.object({
   student_description_zh: z.string(),
   satisfied_test_en: z.string(),
   evidence_strictness: EvidenceStrictnessSchema.optional(),
+  // S2-J1. Optional so a criterion pack without them still validates.
+  sub_elements: z.array(SubElementSchema).optional(),
   layer1: Layer1Schema,
   question_set: z.string(),
 });
@@ -420,6 +443,12 @@ export const PointAssessmentSchema = z.object({
   // the observable for the forbidden-copy-key gate (F11) and honest-pipeline
   // audits. Never rendered; components receive the resolved string only.
   rationaleKey: z.string().nullable(),
+  // S2-J1: which halves of this compound checkpoint were seen. Presentation
+  // and question-targeting only — nothing downstream of a verdict reads these
+  // to decide one. Defaulted so older persisted results still parse.
+  subElements: z
+    .record(z.string(), z.enum(["present", "absent", "unclear"]))
+    .default({}),
 });
 export type PointAssessment = z.infer<typeof PointAssessmentSchema>;
 
@@ -466,6 +495,19 @@ export const ChecklistRowVMSchema = z.object({
   description: z.string(),
   status: PointStatusSchema,
   statusLabel: z.string(),
+  // S2-J1: rendering-ready dots. The client is criterion-blind, so the server
+  // pairs each sub-element with its already-localised DIMENSION label. Never a
+  // count, never a total, never a percentage (红线 / 增补 I) — the row shows
+  // filled and hollow marks and nothing that can be added up.
+  subElements: z
+    .array(
+      z.object({
+        id: z.string(),
+        label: z.string(),
+        present: z.boolean(),
+      })
+    )
+    .default([]),
   rationale: z.string(),
   evidenceQuote: z.string().nullable(),
   // Where the green quote was earned. Answer-earned quotes must not render
