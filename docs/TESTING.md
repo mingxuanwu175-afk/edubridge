@@ -21,11 +21,37 @@ $env:RUN_REGRESSION="1"; npx vitest run test/regression.test.ts
 Authoritative gates: `docs/V1_SPRINT1_SPEC.md` J7 — 17 fixtures / 85 verdict
 points, ≥77/85 on each of 3 runs, every hard gate independently green
 (F1-F10 legacy set intact: FP-satisfied = 0 on F1/F3/F5/F6/F7, F2/F8 exact,
-F9 J/E never satisfied, F10 E satisfied, priority 10/10 **scoped to F1-F10**;
-new-fixture hard gates per the J7 table; new fixtures' expected_priority is
-recorded, not gated). Determinism per the ★2 protocol: flips legal only within
-expectation sets or adjacent non-hard tiers; a gate-crossing flip in any run
-fails everything. Reports land in `test/results/`.
+F9 J/E never satisfied, F10 E satisfied; new-fixture hard gates per the J7
+table; new fixtures' expected_priority is recorded, not gated). Determinism per
+the ★2 protocol: flips legal only within expectation sets or adjacent non-hard
+tiers; a gate-crossing flip in any run fails everything. Reports land in
+`test/results/`.
+
+### The priority gate (reformed 2026-08-08, architect ruling)
+
+Hard equality between the observed priority and the one derived from a
+fixture's **expected** status vector is abolished. It charged status drift a
+second time — drift is already governed by the score axis, the FP gate, the
+per-fixture hard gates and ★2 — and it contradicted ★2 outright: the same
+adjacent, non-gate-crossing flip was legal under one axis and fatal under the
+other. A self-contradicting constitution is not a stricter one; it is an
+unenforceable one. Two assertions replace it:
+
+- **(A) Function consistency** — every fixture, every run: the reported
+  priority must equal `priorityOf(observed statuses)`. This watches the wiring
+  and `selectPriority` itself, on all 17 fixtures. It is **stricter** than what
+  it replaces, which only looked at F1-F10. A break here is a bug, never a
+  sample.
+- **(B) Semantic check, conditional** — only where *every* cell of an F1-F10
+  fixture landed inside its declared expectation/tolerance set must the
+  priority equal the expected value. Outside that, the priority is recorded and
+  observable but not judged: the drift that moved it is another axis's
+  jurisdiction.
+
+Note the reform loosens nothing on the hard gates, the FP gate or ★2, and adds
+a per-run check across all 17 fixtures that did not exist before. It was
+adopted on that reasoning, which does not depend on the run that exposed it —
+see `docs/sprint2_s2j_baseline_report.md` appendix C.
 
 Discipline (★2, restated by J7):
 - Any prompt/lexicon/merge/model/schema change → **full rerun. Never re-run a

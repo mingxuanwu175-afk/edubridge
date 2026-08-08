@@ -4,6 +4,73 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### V1 SPRINT 2 · S2-J step 0 — baseline battles, J1.8-b, and a gate reform (2026-08-08)
+
+The architect required a baseline battle on unchanged code before any S2-J judgment change,
+so that a later regression would have one candidate cause instead of three. It earned that on
+the first run.
+
+**Baseline 1 failed, and found a real defect.** F11's justification came back a bare `missing`
+in run 2 — no reason code — so J1.8's L1 veto had nothing to veto, and the `model_uncertain`
+fallback did not apply because it is gated on `uncertain`. The cause stayed null and copy fell
+through to `justification.missing.anchor_satisfied`: a sentence asserting no consequence was
+detected, on the one fixture whose CONSEQUENCE lexicon plainly matches. The pipeline
+confirming a consequence while the copy layer denies it is invariant 8 exactly. J1.8 had
+closed the contradicted-*code* form and left the contradicted-*verdict* form open.
+
+Not fixed and re-run: that would be rerun-until-green, and a merge policy change is judgment
+behaviour. Reported, ruled on, then implemented.
+
+**J1.8-b.** Runs *after* the code veto — the ordering is load-bearing, since placing it before
+would let a `missing + restates_cause` verdict lose its code and walk past as a bare missing
+into the same lying path. One rule, both doors. Narrow like its parent: justification only,
+CONSEQUENCE only, capped at `uncertain` so rules still prove nothing present. It cannot weaken
+an L1 absence proof, because for justification that gate *is* `absent = !consequence`, making
+a lock and a lexicon hit mutually exclusive by construction.
+
+Four pins, plus a survey pin that converts the boundary's premise from assumed to checked:
+every fixture whose only legal justification verdict is `missing` carries no CONSEQUENCE token
+(F5 and F10 included), asserted so a future lexicon widening fails there instead of surfacing
+as an unexplained battle regression.
+
+**The blast radius was declared before the run** (`1251de0`) and landed exactly: F11 and F9
+lifted `missing`→`uncertain` (F9 turning two scored misses into hits), F7 lifted inside its
+declared tolerance set, nothing else moved. F11's two hard gates are closed; run 3 came back
+**85/85**, which had never happened.
+
+**Baseline 2 still failed — on the gate, not the product.** Run 1 scored priority 9/10 because
+F10's persona drifted `uncertain`→`satisfied`, and F10's expected priority *is* persona.
+Provably not J1.8-b: the rule fires only on justification, F10 carries no CONSEQUENCE token so
+it cannot fire there at all, and F10's justification was unchanged.
+
+**Priority gate reform (architect ruling).** Hard equality against the expected status vector
+is abolished: it charged status drift a second time — drift is already governed by the score
+axis, the FP gate, the per-fixture hard gates and ★2 — and it contradicted ★2 outright, since
+the very same adjacent, non-gate-crossing flip was legal under one axis and fatal under the
+other. A self-contradicting constitution is not a stricter one. Replaced by **(A)** function
+consistency on all 17 fixtures every run (reported priority must equal
+`priorityOf(observed)` — *stricter* than the F1-F10-only gate it replaces, and a break there
+is a wiring bug, never a sample) and **(B)** a semantic check that applies only where every
+cell of an F1-F10 fixture landed in-expectation.
+
+The reform loosens nothing on the hard gates, the FP gate or ★2, and its reasoning does not
+depend on the run that exposed it. Recorded in `docs/TESTING.md` ahead of the S2-J acceptance
+battle, so it is a prior declaration rather than a post-hoc adjustment.
+
+**Baseline 2 re-graded GREEN on the recorded samples, without resampling** — re-grading one
+batch of already-drawn samples under a self-consistent rule is not rerun-until-green;
+redrawing them would be. Assertion (A) was verified first across all 51 records (51/51, zero
+mismatches), which is what rules out a `priority.ts` wiring bug and leaves sampling drift as
+the only explanation. 81/82/85, hard gates clear ×3, `disallowedFlips` empty.
+
+**Two follow-ups registered rather than patched.** F10's persona-satisfied on a
+survey-aggregate text is a genuine false-positive class (a survey sample is not a specified
+user) — it becomes a persona *definition boundary sentence*, not a per-fixture patch, and its
+FP gate lands in the same battle as the mechanism (spec §S2-J4, with its blast radius declared
+in advance). And "detected / not detected" is now a verb rule: only a path that actually ran a
+detector may say it. The answer path's `missing` guarantees "not confirmed", not "checked and
+absent", so its fallback copy goes through a full sweep into the pause-② table.
+
 ### V1 SPRINT 2 · BATCH 0 — the answer path gets the scan path's three defences (2026-08-08)
 
 Found by the product owner's own P12 self-test, in production: `here is a photo of her

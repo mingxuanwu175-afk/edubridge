@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getContentPack } from "@/content/registry";
 import { runQuickScan } from "@/lib/pipeline";
+import { selectPriority } from "@/lib/priority";
 import { clearVerdictCache } from "@/lib/ai/cache";
 import type { AnalysisResult, DowngradeCause, Verdict } from "@/lib/types";
 import { FIXTURES, expectationAllows, type Fixture } from "./fixtures/student-samples";
@@ -20,7 +21,12 @@ import { loadEnvLocal } from "./helpers/env";
  *   - verdict points ≥ 77/85
  *   - legacy hard set intact: FP-satisfied = 0 on F1/F3/F5/F6/F7, F2/F8 exact
  *     5/5, F9 J/E never satisfied, F10 E satisfied
- *   - priority 10/10 — SCOPED TO F1-F10 (new fixtures record, never gate)
+ *   - priority, reformed (Sprint 2): (A) reported === priorityOf(observed) on
+ *     all 17 — a wiring check, stricter than the old F1-F10-only gate; and
+ *     (B) === the expected value ONLY for F1-F10 fixtures whose every cell
+ *     landed in-expectation. Hard equality against the expected status vector
+ *     is abolished: it charged status drift twice and contradicted ★2, which
+ *     rules the very same adjacent flip legal.
  *   - per-fixture hard gates from the bank: neverStatus / mustCause /
  *     neverAllSatisfied / zeroCoherence / forbiddenKeysFor / identicalAcrossRuns
  * Determinism (★2 protocol): cross-run flips legal only within expectation
@@ -232,7 +238,12 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
         f2: number;
         f8: number;
         hardGateFails: string[];
-        priorityHitsLegacy: number;
+        /** (A) reported priority ≠ priorityOf(observed statuses) — a wiring bug */
+        priorityInconsistent: string[];
+        /** (B) fixtures whose cells were all in-expectation but whose priority was not */
+        prioritySemanticFails: string[];
+        /** (B) how many F1-F10 fixtures qualified for the semantic check this run */
+        prioritySemanticScope: number;
         priorityObservedNew: Record<string, string | null>;
       }
 
@@ -244,9 +255,13 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
         const hardGateFails: string[] = [];
         const exactOf: Record<string, number> = {};
         const priorityObservedNew: Record<string, string | null> = {};
+        const priorityInconsistent: string[] = [];
+        const prioritySemanticFails: string[] = [];
+        let prioritySemanticScope = 0;
         for (const r of run) {
           const f = fixtureById.get(r.fixtureId)!;
           let fixtureExact = 0;
+          let allCellsInExpectation = true;
           for (const p of POINTS) {
             const expected = f.expected[p];
             const actual = r.statuses[p];
@@ -258,6 +273,7 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
               if (LEGACY_IDS.includes(f.id)) legacyExact++;
             } else {
               misses.push(`${f.id}.${p}: expected ${expLabel}, got ${actual}`);
+              allCellsInExpectation = false;
             }
             if (
               FP_GATE.has(f.id) &&
@@ -272,6 +288,39 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
           if (!LEGACY_IDS.includes(f.id)) {
             priorityObservedNew[f.id] = r.priority;
           }
+
+          // ---- priority gate, reformed (architect ruling 2026-08-08) ------
+          // Hard equality against the EXPECTED status vector is abolished. It
+          // charged status drift a second time — drift is already governed by
+          // the score axis, the FP gate, the per-fixture hard gates and ★2 —
+          // and it contradicted ★2 outright: the same adjacent, non-gate-
+          // crossing flip was legal under one axis and fatal under the other.
+          // A self-contradicting constitution is not a stricter one.
+          //
+          // (A) FUNCTION CONSISTENCY, every fixture every run. Stricter than
+          // the old gate, which only looked at F1-F10: this watches the wiring
+          // and selectPriority itself on all 17. A break here is a bug, not a
+          // sample.
+          const recomputed = selectPriority(pack.criterion, r.statuses);
+          if (recomputed !== r.priority) {
+            priorityInconsistent.push(
+              `${f.id}: reported ${r.priority}, priorityOf(observed) ${recomputed}`
+            );
+          }
+
+          // (B) SEMANTIC CHECK, conditional. Only when every cell of an
+          // F1-F10 fixture landed inside its declared expectation does the
+          // priority have to equal the expected one. Outside that, the drift
+          // is someone else's jurisdiction and the priority is recorded, not
+          // judged.
+          if (LEGACY_IDS.includes(f.id) && allCellsInExpectation) {
+            prioritySemanticScope++;
+            if (r.priority !== f.expectedPriority) {
+              prioritySemanticFails.push(
+                `${f.id}: expected ${f.expectedPriority}, got ${r.priority}`
+              );
+            }
+          }
         }
         return {
           exact,
@@ -281,11 +330,9 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
           f2: exactOf["F2_causal_trap"],
           f8: exactOf["F8_second_language"],
           hardGateFails,
-          priorityHitsLegacy: run.filter(
-            (r) =>
-              LEGACY_IDS.includes(r.fixtureId) &&
-              r.priority === fixtureById.get(r.fixtureId)!.expectedPriority
-          ).length,
+          priorityInconsistent,
+          prioritySemanticFails,
+          prioritySemanticScope,
           priorityObservedNew,
         };
       };
@@ -387,7 +434,7 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
       const gates = {
         model: process.env.ANALYSIS_MODEL ?? "claude-sonnet-5",
         gateDefinition:
-          "J7: every run ≥77/85 + all hard gates; priority 10/10 scoped to F1-F10; ★2 determinism (gate-crossing flip in any run = total fail)",
+          "J7 + Sprint 2 priority reform: every run ≥77/85 + all hard gates; priority (A) reported === priorityOf(observed) on all 17, (B) === expected only where every cell of an F1-F10 fixture landed in-expectation; ★2 determinism (gate-crossing flip in any run = total fail)",
         perRun: runScores.map((s, i) => ({
           run: i + 1,
           verdictPoints: `${s.exact}/${TOTAL} (gate ≥${PASS_LINE})`,
@@ -396,7 +443,11 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
           f2: `${s.f2}/5`,
           f8: `${s.f8}/5`,
           hardGateFails: s.hardGateFails,
-          priorityLegacy: `${s.priorityHitsLegacy}/10`,
+          priorityConsistencyA: s.priorityInconsistent.length === 0
+            ? `clean (17/17)`
+            : s.priorityInconsistent,
+          prioritySemanticB: `${s.prioritySemanticScope - s.prioritySemanticFails.length}/${s.prioritySemanticScope} in scope`,
+          prioritySemanticFails: s.prioritySemanticFails,
           priorityObservedOnNewFixtures: s.priorityObservedNew,
           misses: s.misses,
         })),
@@ -427,7 +478,16 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
         expect(s.f2, `${label} F2 exact`).toBe(5);
         expect(s.f8, `${label} F8 exact`).toBe(5);
         expect(s.hardGateFails, `${label} hard gates`).toEqual([]);
-        expect(s.priorityHitsLegacy, `${label} priority (F1-F10 scope)`).toBe(10);
+        // (A) a break is a wiring bug in selectPriority or its call site.
+        expect(
+          s.priorityInconsistent,
+          `${label} priority (A) reported !== priorityOf(observed)`
+        ).toEqual([]);
+        // (B) only fixtures whose every cell landed in-expectation are judged.
+        expect(
+          s.prioritySemanticFails,
+          `${label} priority (B) semantic, ${s.prioritySemanticScope} fixtures in scope`
+        ).toEqual([]);
       });
       expect(disallowedFlips, "disallowed cross-run flips").toEqual([]);
     },

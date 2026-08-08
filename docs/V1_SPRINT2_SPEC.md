@@ -163,9 +163,45 @@ checklist 现有的「4 / 5 checkpoint」与进度条属既有形态，予以保
 - `/api/answer` 判定输入改为三元组：**问题原文 + 回答 + 项目框架**（上次扫描的 project_frame）。prompt 指令：把回答**当作对该问题的应答**解读——片段继承问题语境（"3" 在"你观察/聊过几个人"语境下 = n=3 的调查计数；"my mom's bed" 在"你会拍什么"语境下 = 拍摄对象=bed → 过 frame 检查）。
 - **回答累积**：同格同世代的历次 (问题, 回答) 对拼接后联合判定——"3" + "my classmates in my row, during form time" 合起来构成完整调查描述。
 - 拒绝文案升级：承认片段已提供的子点、指出仍缺的子点（结构性指称）："检测到了人数，还没有检测到是谁、以什么方式。"（陈述句、无内容词，逐条过红线。）
+
+> **动词规则（2026-08-08 裁定，与「文案的每句断言必须被触发条件保证」同节）**：
+> 「检测到 / 未检测到」**只许在真跑过检测器的路径上说**。答题路径的 L2 判 missing 只保证
+> 「未能确认」，不保证「检测过且没有」。全量清扫答题路径 fallback 文案：凡无条件断言
+> 「未检测到 X」者，改写为「这条回答里还没有能确认 X」语义。改写稿全部进 S2-P1 ②对照表
+> 批审，不单独走批。（起因：基线二附录 A.3 报出的第二实例，`revise.justification` 等。）
 - 新考题：FA-6 片段在语境下应被正确解读（"3"→计数已 present，不再以"no source detected"拒绝）；FA-7 两轮片段累积后合格 → satisfied。
 
 > span 校验按**增补 A**（逐条校验，禁拼接串）；frame 的持久化与时效绑定按**增补 C**。
+
+## S2-J4 · persona 边界句 + F10 假阳性门（2026-08-08 裁定新增）
+
+**起因**：基线二 run 1 上 F10 的 persona 落 `satisfied`。F10 文本是「In the survey of
+50 students… Most respondents…」——**调查样本 ≠ 指定用户**。这是数据的描述对象，不是被
+指定为「方案为谁而做」的人，与 F1/F3 同族（把装饰性材料错认成实质）。且 F10 正是 G9
+最高频的草稿形态（照抄教师问卷汇总），这一格的假 ✅ 会让学生跳过老师明确要求的
+persona 合成步骤。
+
+**机制不是逐题补丁，是 persona 的定义边界句**——与 J2 角色①边界句同一工具类（定义
+checkpoint 本身，不特判任何 fixture）。加入 `CHECKPOINT_DEFINITIONS`：
+
+> A group described only as survey respondents or aggregated data ("the 50 students
+> surveyed", "most respondents") is not by itself a specified user. A persona requires
+> the text to present a person or group as who the solution is for. Treat survey-aggregate
+> framing as uncertain at best.
+
+**三条配套**：
+
+1. 入**受保护 prompt 句清单**。因写在 `CHECKPOINT_DEFINITIONS`，**答题路径自动共享**
+   （`lib/ai/answer.ts` 引用同一常量）——persona 格的答题判定同步获得该边界，需记进报告。
+2. `F10.persona` 加入 FP 门（never satisfied），**与边界句同一场战役生效**（S2-J 验收），
+   此前不生效——门与机制永远同批落地。
+3. **波及面预测（现在声明，供 S2-J 验收战役对照）**：
+   - `F10.persona` 的 `satisfied` 不可达；期望值维持 `uncertain` 不变；
+   - **F8 必须仍 5/5** —— 其各格锚定的是亲缘群体而非调查框架。**此句若伤到 F8 即为越界，
+     撤回重写**；
+   - `F7.persona` 仍在 `{missing, uncertain}`；
+   - `F3` / `F9` 的 persona 不动。
+   - 出现预测外变化 → 停手出报告，不叠加修复。
 
 # S2-P 产品轨（红线+CI；文案项走批审）
 
@@ -210,6 +246,9 @@ checklist 现有的「4 / 5 checkpoint」与进度条属既有形态，予以保
      对照读：哪些格在声明容忍集内漂移、有无跨门。
    - **验收战役**：扫描 17×3 全量门槛照旧全绿（子点期望 soft 记录）+ FA 族（1-7）×3 全绿。
      改 prompt/merge/schema 任何一处 → 全量重跑。
+   - **priority 门已改制**（2026-08-08 裁定，条文见 `docs/TESTING.md`）：硬相等废除，
+     换 (A) 函数一致性（全 17 题每轮，比旧门更严）+ (B) 条件语义检查（仅当该题 F1-F10
+     全部格子在声明集内）。**先于本冲刺验收战役生效**——对未来战役这是事前声明。
 3. S2-P 轨并行；暂停点②（对照表）为提交前置；暂停点③走查覆盖：工作台插入→Final scan 闭环、导图渲染（含 keyword_span 校验失败回退）、三轮编排实测（片段回答→累积→对症追问）。
 4. 红线三测覆盖全部新增字符串（含结构性说明与微文案——"还没着落的：XX"类结构指称逐条人审）。
 5. CHANGELOG 逐批；预算：每场战役约 $1-1.5，开火前确认余额。

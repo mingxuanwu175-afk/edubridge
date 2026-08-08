@@ -59,6 +59,27 @@
    "the veto is narrow: restates_cause stands where no consequence token exists"（边界，F5 类不外溢）。
    原则：文案是否说谎必须是**确定性保证**，不交给模型自觉。
 
+9. **J1.8-b（2026-08-08，架构师批准；Sprint 2 step-0 基线战役 run 2 的 F11 缺陷所迫）
+   ——否决扩展到裸判决**：J1.8 证伪的是被反驳的 reason **code**；同一缺陷还有第二副
+   面孔——被反驳的 **判决本身**。基线 run 2 上 L2 直接返回 justification `missing`
+   且**不带任何 reason_code**：上面那条否决无 code 可否决，而 `model_uncertain` 兜底
+   的条件是 `status === "uncertain"`，于是 cause 保持 null，文案落回 anchor 分支输出
+   `justification.missing.anchor_satisfied`——一句断言"没检测到后果"的话，出现在唯一
+   一道 CONSEQUENCE 词表明确命中的题上。
+   实现：`lib/merge.ts`，**在 code-veto 之后**运行（顺序是承重的：放在之前，
+   `missing + restates_cause` 会被剥掉 code、残留的裸判决从旁边漏过去落回同一条说谎
+   路径）。条件 = `pointId === "justification"` 且存活状态为 `missing` 且 CONSEQUENCE
+   命中 → 调和为 `uncertain + model_uncertain + span=null`。一条规则关两扇门。
+   范围与 J1.8 同样刻意窄：仅 justification、仅 CONSEQUENCE，封顶 uncertain
+   （不变量 2 成立：规则仍未证明任何存在）。不可能削弱 L1 缺席证明——justification 的
+   L1 门就是 `absent = !consequence`，锁与命中结构上互斥。
+   钉子四颗：效力、**否决残留形态**、边界（无命中 → missing 原样，F1/F10 类不外溢）、
+   范围（同一文本下其他格不被调和）。另有词表普查钉
+   （`test/lexicon-survey.test.ts`）：所有"唯一合法判决就是 missing"的题必须无
+   CONSEQUENCE 命中——把边界钉的前提从默认成立变成被检验。
+   验证：修后新基线三轮 F11 全部 `uncertain`，两条硬门关闭；F9 同步抬升并止损两处扣分；
+   F7 抬升落在声明集内；无第四处变化（预测于开火前提交，`1251de0`）。
+
 ## J2 · Evidence 双角色（`role2-credits-justification`）
 1. **传输机制（rev1 未定义，现定死）**：L2 输出 schema 新增类型化字段 `evidence_role: "problem_exists" | "supports_justification" | "unclear"`；merge 规则：`supports_justification` 且 evidence 非 satisfied → `cause=benefit_source_only`。不依赖模型自由返回 reason_code。
 2. prompt：Evidence 定义=仅角色①（问题存在的证明）可满足本格；Justification 定义补一句：支撑"为什么值得解决"的具名引言/文章计入本格判定素材。
