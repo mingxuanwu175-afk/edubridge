@@ -47,6 +47,13 @@ export const DowngradeCauseSchema = z.enum([
   "anchor_unconfirmed",
   "coherence_mismatch",
   "benefit_source_only",
+  // S2-J2 (增补 F): every sub-element detected separately, none of them
+  // confirmed as joined into one statement. A NEW cause rather than a reuse of
+  // model_uncertain: those four rows say "the model could not be sure", which
+  // is a different fact, and reusing them would be a false explanation in the
+  // invariant-8 sense. Strictly all-present only — one `unclear` and this does
+  // not fire, because "detected" is exactly what unclear is not.
+  "elements_unlinked",
   "model_uncertain",
 ]);
 export type DowngradeCause = z.infer<typeof DowngradeCauseSchema>;
@@ -64,6 +71,8 @@ export const DOWNGRADE_CAUSE_PRIORITY: DowngradeCause[] = [
   "anchor_unconfirmed",
   "coherence_mismatch",
   "benefit_source_only",
+  // More specific than plain model uncertainty, so it outranks it.
+  "elements_unlinked",
   "model_uncertain",
 ];
 
@@ -126,6 +135,15 @@ const EvidenceStrictnessSchema = z.object({
  */
 export const SubElementSchema = z.object({
   id: z.string(),
+  /**
+   * Question-targeting order within a checkpoint (higher first). Foundational
+   * halves outrank refining ones — asking about a distinguishing attribute
+   * before a user has been named puts the second question first. Ties are real
+   * and deliberate: context's place and occasion are co-equal, which is what
+   * makes the absent-before-unclear tiebreak load-bearing rather than
+   * theoretical.
+   */
+  weight: z.number().int().positive().default(1),
   label_en: z.string(),
   label_zh: z.string(),
   /** internal documentation ONLY — never rendered; see the note above */

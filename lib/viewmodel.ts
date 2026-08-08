@@ -7,7 +7,8 @@ import type {
   ScanViewModel,
   UiCopy,
 } from "./types";
-import { selectQuestion } from "./questions";
+import { selectQuestion, type TargetSignal } from "./questions";
+import { selectSubElementTarget } from "./subelements";
 import type { QuestionHistory } from "./types";
 
 /**
@@ -52,18 +53,45 @@ export function buildScanViewModel(
 
   const history = questionHistory ?? { askedIds: [], timesTargeted: {} };
 
+  // S2-J2: "its target has not been asked this generation". Derived from the
+  // asked question ids rather than tracked as separate state — one source of
+  // truth, and it cannot drift out of sync with what was actually served.
+  const consumedTargets = new Set<string>();
+  for (const set of Object.values(questions.sets)) {
+    for (const q of set) {
+      if (history.askedIds.includes(q.id)) {
+        for (const t of q.targets ?? []) consumedTargets.add(t);
+      }
+    }
+  }
+
   const rows: ChecklistRowVM[] = ordered.map((cp) => {
     const a = result.assessments.find((x) => x.pointId === cp.id);
     const status = a?.status ?? "missing";
     let question: ChecklistRowVM["question"] = null;
     if (status !== "satisfied") {
+      // S2-J2: two target signals, ordered by freshness inside selectQuestion.
+      // Both come from THIS scan here, so the sub-element leads by the
+      // within-event tiebreak; on the answer path the sub-element is genuinely
+      // newer and leads for the real reason.
+      const signals: TargetSignal[] = [];
+      const subTarget = selectSubElementTarget(
+        cp,
+        a?.subElements ?? {},
+        consumedTargets
+      );
+      if (subTarget) {
+        signals.push({ label: subTarget.id, from: "scan", kind: "sub_element" });
+      }
+      const code = a?.reasonCode ?? a?.cause ?? null;
+      if (code) signals.push({ label: code, from: "scan", kind: "reason_code" });
+
       const q = selectQuestion(
         questions,
         cp.question_set,
         history.timesTargeted[cp.id] ?? 0,
         history.askedIds,
-        // J5: target the question at what the judgment actually flagged.
-        a?.reasonCode ?? a?.cause ?? null
+        signals
       );
       if (q) question = { id: q.id, text: lang === "zh" ? q.zh : q.en };
     }

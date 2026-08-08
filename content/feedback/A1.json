@@ -26,7 +26,13 @@
         "_status_answer_path": "The three rows below are ANSWER-PATH variants (Sprint 2 Batch 0). The scan-path rows they replace contain path-specific deixis ('the scanned text') that is untrue after a student answers a question. Referenced explicitly from ANSWER_COPY_TABLE in lib/answer-copy.ts; nothing inherits them.",
         "answer.evidence.artifact_reference": "A reference to a photo or attachment was detected, but only text can be read here, so the item itself cannot be checked.",
         "answer.context.artifact_reference": "A photo or attachment was pointed to as the setting, but only text can be read here, so the item itself cannot be checked.",
-        "answer.shared.span_verification_failed": "The sentence this judgment relied on was not found in this answer, so the checkpoint is held as not confirmed."
+        "answer.shared.span_verification_failed": "The sentence this judgment relied on was not found in this answer, so the checkpoint is held as not confirmed.",
+        "_status_elements_unlinked": "PROVISIONAL (S2-J2, 2026-08-08). Wording is a working draft pending the pause-2 total copy table; the mechanism ships with it so no elements_unlinked verdict can fall through to a sentence that contradicts it. Trigger is strictly all-present, so every row may assert that each element was detected.",
+        "persona.elements_unlinked": "A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.",
+        "problem.elements_unlinked": "A difficulty and a user were each detected, but this scan could not confirm the difficulty is stated as theirs.",
+        "context.elements_unlinked": "A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use.",
+        "justification.elements_unlinked": "A consequence and the problem were each detected, but this scan could not confirm the consequence follows from that problem.",
+        "evidence.elements_unlinked": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring."
       },
       "cold_start": {
         "_when": "all five checkpoints missing; overrides all other rationale. persona uses the if_solution_as_problem variant when the problem checkpoint carries reason_code solution_as_problem (addendum v1.2 §7).",
@@ -134,7 +140,13 @@
         "_status_answer_path": "以下三行是答题路径专用变体（Sprint 2 Batch 0）。它们替代的扫描路径行含有路径专属指称（「这次扫描的文字」），在学生答完题之后并不为真。由 lib/answer-copy.ts 的 ANSWER_COPY_TABLE 显式引用，无任何继承。",
         "answer.evidence.artifact_reference": "检测到了对照片或附件的引用，但这里只能读取文字，因此无法核实该物本身。",
         "answer.context.artifact_reference": "情境指向了一张照片或附件，但这里只能读取文字，因此无法核实该物本身。",
-        "answer.shared.span_verification_failed": "本次判断所依据的句子没有在你这条回答里找到，此项按「未确认」处理。"
+        "answer.shared.span_verification_failed": "本次判断所依据的句子没有在你这条回答里找到，此项按「未确认」处理。",
+        "_status_elements_unlinked": "临时稿（S2-J2，2026-08-08）。措辞待暂停点②总对照表批审；机制随之上线，以免 elements_unlinked 判决落到与之矛盾的句子上。触发条件为严格全 present，故每行都有资格断言各要素均已被检测到。",
+        "persona.elements_unlinked": "分别检测到了一个人和一个区分性细节，但这次扫描无法确认它们描述的是同一个使用者。",
+        "problem.elements_unlinked": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
+        "context.elements_unlinked": "分别检测到了地点和时机，但这次扫描无法确认它们描述的是同一个使用时刻。",
+        "justification.elements_unlinked": "分别检测到了一项后果和那个问题，但这次扫描无法确认该后果由那个问题引出。",
+        "evidence.elements_unlinked": "分别检测到了一个来源和那个问题，但这次扫描无法确认该来源显示了那个问题正在发生。"
       },
       "cold_start": {
         "_when": "五项全部 missing 时触发，覆盖其他 rationale。当 problem 的 reason_code 为 solution_as_problem 时 persona 使用 if_solution_as_problem 变体（addendum v1.2 §7）。",

@@ -12,6 +12,7 @@ import {
 import { selectPriority } from "./priority";
 import { carriedPointIds, sentenceContaining } from "./carry";
 import { draftHash } from "./frame";
+import { allSubElementsPresent } from "./subelements";
 import type {
   AnalysisResult,
   DowngradeCause,
@@ -140,6 +141,16 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       span = null;
     }
 
+    // S2-J1: keep only the ids that belong to THIS checkpoint. The schema is
+    // one flat map for all five (structured output cannot key properties on a
+    // sibling field), so filtering here is what stops one checkpoint's row
+    // from rendering another's dots.
+    const ownSubIds = new Set((cp.sub_elements ?? []).map((s) => s.id));
+    const subElements: Record<string, "present" | "absent" | "unclear"> = {};
+    for (const [k, v] of Object.entries(modelVerdict?.sub_elements ?? {})) {
+      if (ownSubIds.has(k)) subElements[k] = v;
+    }
+
     // reason_code determinization (★2 ruling): when an L1 anti-signal fired,
     // its deterministic code outranks whatever the model returned — the same
     // input then always routes to the same rationale string. The model's code
@@ -216,21 +227,26 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       cause = "artifact_reference";
     }
 
+    // S2-J2 (增补 F): every half detected, none of them confirmed as joined
+    // into one statement. Sharper than plain model uncertainty, so it is
+    // checked first — but ONLY on strictly-all-present. One `unclear` and this
+    // does not fire: the sentence says the elements were DETECTED, and unclear
+    // is precisely what "detected" is not, so firing there would assert
+    // something the trigger condition does not guarantee.
+    if (
+      status === "uncertain" &&
+      cause === null &&
+      reasonCode === null &&
+      allSubElementsPresent(cp, subElements)
+    ) {
+      cause = "elements_unlinked";
+    }
+
     // Native model uncertainty with no sharper explanation available: record
     // it as such rather than letting anchor-keyed copy assert un-detected
     // specifics. Lowest-priority cause; never set where a reason code exists.
     if (status === "uncertain" && cause === null && reasonCode === null) {
       cause = "model_uncertain";
-    }
-
-    // S2-J1: keep only the ids that belong to THIS checkpoint. The schema is
-    // one flat map for all five (structured output cannot key properties on a
-    // sibling field), so filtering here is what stops one checkpoint's row
-    // from rendering another's dots.
-    const ownSubIds = new Set((cp.sub_elements ?? []).map((s) => s.id));
-    const subElements: Record<string, "present" | "absent" | "unclear"> = {};
-    for (const [k, v] of Object.entries(modelVerdict?.sub_elements ?? {})) {
-      if (ownSubIds.has(k)) subElements[k] = v;
     }
 
     working[cp.id] = { status, source, reasonCode, span, subElements, cause };
