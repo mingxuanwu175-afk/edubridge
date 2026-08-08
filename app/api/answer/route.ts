@@ -4,6 +4,7 @@ import {
   AnswerRequestSchema,
   type AnswerResponse,
   type ChecklistRowVM,
+  type DowngradeCause,
   type PointStatus,
 } from "@/lib/types";
 import { selectConfirmation } from "@/lib/copy";
@@ -12,6 +13,8 @@ import { selectPriority } from "@/lib/priority";
 import { selectQuestion } from "@/lib/questions";
 import { sentenceContaining } from "@/lib/carry";
 import { callAnswerJudgment } from "@/lib/ai/answer";
+import { applyAnswerGates } from "@/lib/answer-merge";
+import { resolveAnswerRevise } from "@/lib/answer-copy";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
@@ -57,6 +60,7 @@ export async function POST(req: Request) {
 
   let status: "satisfied" | "missing";
   let span: string | null = null;
+  let cause: DowngradeCause | null = null;
   let degraded = false;
 
   const mockActive = isMockForced() || parsed.data.mock === true;
@@ -67,15 +71,27 @@ export async function POST(req: Request) {
     span = status === "satisfied" ? answer.trim().slice(0, 90) : null;
   } else {
     try {
-      const judgment = await callAnswerJudgment(
+      // Batch 0: the model reports, the host adjudicates. Every veto and the
+      // answer-path cause priority live in lib/answer-merge.ts — nothing here
+      // trusts the model to have disciplined itself.
+      const verdict = await callAnswerJudgment(
         pack.criterion,
         cp,
         questionText,
         answer,
-        draftText
+        draftText,
+        parsed.data.projectFrame ?? null
       );
-      status = judgment.status;
-      span = judgment.span;
+      const assessed = applyAnswerGates({
+        checkpointId: pointId,
+        ai: verdict,
+        answer,
+        draftText,
+        frame: parsed.data.projectFrame ?? null,
+      });
+      status = assessed.status;
+      span = assessed.span;
+      cause = assessed.cause;
     } catch (err) {
       // Honest degradation: no verdict is invented for the student's answer.
       console.error(
@@ -163,10 +179,14 @@ export async function POST(req: Request) {
     question: null,
   });
 
+  // Invariant 8 on the answer path: a recorded cause routes to copy that says
+  // what was actually detected, instead of the per-checkpoint absence claim
+  // (which a fired gate makes false). Resolution lives in lib/answer-copy.ts.
   const reviseFor = (l: "en" | "zh"): string =>
     degraded
       ? getUiCopy(l).revise.degraded_body
-      : pack.feedback.revise[l][pointId] ?? getUiCopy(l).revise.generic_body;
+      : resolveAnswerRevise(pack.feedback, l, pointId, cause).text ||
+        getUiCopy(l).revise.generic_body;
 
   const nextFor = (l: "en" | "zh") => ({
     priority: nextCp
@@ -189,6 +209,7 @@ export async function POST(req: Request) {
   const response: AnswerResponse = {
     pointId,
     status,
+    cause,
     confirmation:
       status === "satisfied"
         ? {

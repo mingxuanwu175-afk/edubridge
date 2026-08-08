@@ -11,6 +11,7 @@ import {
 } from "./copy";
 import { selectPriority } from "./priority";
 import { carriedPointIds, sentenceContaining } from "./carry";
+import { draftHash } from "./frame";
 import type {
   AnalysisResult,
   DowngradeCause,
@@ -409,6 +410,19 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     // Model priority/question ids are advisory only — recomputed here.
     priorityPointId: selectPriority(criterion, statuses),
     nextQuestionId: null,
+    // 增补 C: the frame outlives this scan so the answer path can read the
+    // same context. Published ONLY when it passed the verification above —
+    // an unverified frame must not become a coherence claim one hop later.
+    // The draft hash binds it to this exact text (staleness check in
+    // lib/frame.ts): a later answer judged against an edited draft's old
+    // frame is the same class of error as a stale response.
+    projectFrame: frameSpansOk
+      ? {
+          userSpan: ai.project_frame.user_span,
+          problemSpan: ai.project_frame.problem_span,
+          draftHash: draftHash(studentText),
+        }
+      : null,
     analyzedAt: new Date().toISOString(),
   };
 }

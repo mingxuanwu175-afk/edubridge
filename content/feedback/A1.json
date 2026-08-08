@@ -22,7 +22,11 @@
         "evidence.coherence_mismatch": "A source was detected, but it concerns a different matter from the problem stated in your text.",
         "justification.coherence_mismatch": "A consequence was detected, but it follows from a different matter from the problem stated in your text.",
         "context.duplicate_span": "The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed.",
-        "justification.duplicate_span": "The words carrying the reason are the same words that state the problem, so why it matters was not confirmed on its own."
+        "justification.duplicate_span": "The words carrying the reason are the same words that state the problem, so why it matters was not confirmed on its own.",
+        "_status_answer_path": "The three rows below are ANSWER-PATH variants (Sprint 2 Batch 0). The scan-path rows they replace contain path-specific deixis ('the scanned text') that is untrue after a student answers a question. Referenced explicitly from ANSWER_COPY_TABLE in lib/answer-copy.ts; nothing inherits them.",
+        "answer.evidence.artifact_reference": "A reference to a photo or attachment was detected, but only text can be read here, so the item itself cannot be checked.",
+        "answer.context.artifact_reference": "A photo or attachment was pointed to as the setting, but only text can be read here, so the item itself cannot be checked.",
+        "answer.shared.span_verification_failed": "The sentence this judgment relied on was not found in this answer, so the checkpoint is held as not confirmed."
       },
       "cold_start": {
         "_when": "all five checkpoints missing; overrides all other rationale. persona uses the if_solution_as_problem variant when the problem checkpoint carries reason_code solution_as_problem (addendum v1.2 §7).",
@@ -126,7 +130,11 @@
         "evidence.coherence_mismatch": "检测到了一个来源，但它讲的不是你文中陈述的那个问题。",
         "justification.coherence_mismatch": "检测到了一个后果，但它源自的并不是你文中陈述的那个问题。",
         "context.duplicate_span": "承载情境的这段话，和描述使用者的是同一段话；一个独立的使用时刻还没有被确认。",
-        "justification.duplicate_span": "承载理由的这段话，和陈述问题的是同一段话；「为什么值得解决」还没有被单独确认。"
+        "justification.duplicate_span": "承载理由的这段话，和陈述问题的是同一段话；「为什么值得解决」还没有被单独确认。",
+        "_status_answer_path": "以下三行是答题路径专用变体（Sprint 2 Batch 0）。它们替代的扫描路径行含有路径专属指称（「这次扫描的文字」），在学生答完题之后并不为真。由 lib/answer-copy.ts 的 ANSWER_COPY_TABLE 显式引用，无任何继承。",
+        "answer.evidence.artifact_reference": "检测到了对照片或附件的引用，但这里只能读取文字，因此无法核实该物本身。",
+        "answer.context.artifact_reference": "情境指向了一张照片或附件，但这里只能读取文字，因此无法核实该物本身。",
+        "answer.shared.span_verification_failed": "本次判断所依据的句子没有在你这条回答里找到，此项按「未确认」处理。"
       },
       "cold_start": {
         "_when": "五项全部 missing 时触发，覆盖其他 rationale。当 problem 的 reason_code 为 solution_as_problem 时 persona 使用 if_solution_as_problem 变体（addendum v1.2 §7）。",

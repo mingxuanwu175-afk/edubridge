@@ -379,6 +379,7 @@ describe("useQuickCheck reducer", () => {
     const failResponse = {
       pointId: "justification",
       status: "missing" as const,
+    cause: null,
       confirmation: null,
       revisePrompt: { en: "not yet", zh: "还没有" },
       degraded: false,
@@ -438,6 +439,7 @@ describe("useQuickCheck reducer", () => {
       response: {
         pointId: "justification",
         status: "satisfied",
+        cause: null,
         confirmation: { en: "confirmed", zh: "已确认" },
         revisePrompt: null,
         degraded: false,

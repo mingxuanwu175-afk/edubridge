@@ -1,0 +1,157 @@
+import { describe, expect, it } from "vitest";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { getContentPack } from "@/content/registry";
+import { callAnswerJudgment } from "@/lib/ai/answer";
+import { applyAnswerGates } from "@/lib/answer-merge";
+import { resolveAnswerRevise } from "@/lib/answer-copy";
+import type { DowngradeCause } from "@/lib/types";
+import {
+  ANSWER_FIXTURES,
+  FA_DRAFT,
+  FA_FRAME,
+  type AnswerFixture,
+} from "./fixtures/answer-samples";
+import { loadEnvLocal } from "./helpers/env";
+
+/**
+ * The FA battle — the answer path's acceptance run (Sprint 2 Batch 0).
+ *
+ * Costs real API calls, so it only runs when asked:
+ *
+ *   RUN_ANSWER_BATTLE=1 npx vitest run test/answer-regression.test.ts
+ *
+ * Same discipline as the J7 scan battle: ONE full run of the family ×3, never
+ * a single fixture rerun to green. Changing the prompt, the gates or the
+ * schema means re-running all of it.
+ *
+ * Gates, every run independently:
+ *   - each gated fixture's status AND cause match its expectation
+ *   - FA-1 / FA-5 never satisfied (the production trust-killer)
+ *   - FA-3's cause is coherence_mismatch, not artifact_reference — the whole
+ *     point of the answer-path priority ruling
+ *   - no rendered revise copy contradicts the cause it was chosen for
+ * FA-4 records behaviour only; S2-J3 takes it over.
+ *
+ * The report is written BEFORE asserting, so a failing run still leaves its
+ * evidence on disk.
+ */
+
+loadEnvLocal();
+const enabled = process.env.RUN_ANSWER_BATTLE === "1";
+const RUNS = 3;
+
+const pack = getContentPack("A1")!;
+
+interface Observation {
+  run: number;
+  id: string;
+  status: "satisfied" | "missing";
+  cause: DowngradeCause | null;
+  applied: DowngradeCause[];
+  spanOk: boolean;
+  copyKey: string | null;
+  copyContradicts: boolean;
+  copyText: string;
+  pass: boolean | null; // null = record-only fixture
+}
+
+async function observe(f: AnswerFixture, run: number): Promise<Observation> {
+  const cp = pack.criterion.checkpoints.find((c) => c.id === f.pointId)!;
+  const verdict = await callAnswerJudgment(
+    pack.criterion,
+    cp,
+    f.question,
+    f.answer,
+    FA_DRAFT,
+    FA_FRAME
+  );
+  const assessed = applyAnswerGates({
+    checkpointId: f.pointId,
+    ai: verdict,
+    answer: f.answer,
+    draftText: FA_DRAFT,
+    frame: FA_FRAME,
+  });
+  const copy = resolveAnswerRevise(pack.feedback, "en", f.pointId, assessed.cause);
+
+  const pass =
+    f.expect === null
+      ? null
+      : (f.expect.status === undefined || assessed.status === f.expect.status) &&
+        (f.expect.cause === undefined || assessed.cause === f.expect.cause);
+
+  return {
+    run,
+    id: f.id,
+    status: assessed.status,
+    cause: assessed.cause,
+    applied: assessed.applied,
+    spanOk: assessed.span !== null,
+    copyKey: copy.key,
+    copyContradicts: copy.contradicts,
+    copyText: copy.text,
+    pass,
+  };
+}
+
+describe.skipIf(!enabled)("FA battle — answer path, 5 fixtures x 3 runs", () => {
+  it(
+    "runs the family three times and holds every gate",
+    { timeout: 15 * 60 * 1000 },
+    async () => {
+      const observations: Observation[] = [];
+      for (let run = 1; run <= RUNS; run++) {
+        for (const f of ANSWER_FIXTURES) {
+          observations.push(await observe(f, run));
+        }
+      }
+
+      // Evidence first, assertions second.
+      const dir = join(process.cwd(), "test", "results");
+      mkdirSync(dir, { recursive: true });
+      const lines: string[] = [
+        "# FA battle — answer path (Sprint 2 Batch 0)",
+        "",
+        `runs: ${RUNS} · fixtures: ${ANSWER_FIXTURES.length}`,
+        "",
+        "| run | fixture | status | cause | applied | copy key | contradicts | gate |",
+        "|---|---|---|---|---|---|---|---|",
+        ...observations.map(
+          (o) =>
+            `| ${o.run} | ${o.id} | ${o.status} | ${o.cause ?? "—"} | ${
+              o.applied.join(", ") || "—"
+            } | ${o.copyKey ?? "(per-checkpoint)"} | ${
+              o.copyContradicts ? "**YES**" : "no"
+            } | ${o.pass === null ? "record-only" : o.pass ? "pass" : "**FAIL**"} |`
+        ),
+        "",
+        "## Rendered copy",
+        "",
+        ...observations
+          .filter((o) => o.status === "missing")
+          .map((o) => `- \`${o.id}\` run ${o.run} → ${o.copyText}`),
+      ];
+      writeFileSync(join(dir, "fa-battle.md"), lines.join("\n"), "utf8");
+
+      const failures = observations.filter((o) => o.pass === false);
+      expect(
+        failures.map((f) => `${f.id} run ${f.run}: ${f.status}/${f.cause}`),
+        "gated fixtures must match status AND cause on every run"
+      ).toEqual([]);
+
+      // The trust-killer, stated on its own so a regression names itself.
+      const falseGreens = observations.filter(
+        (o) => /^FA-(1|3|5)_/.test(o.id) && o.status === "satisfied"
+      );
+      expect(falseGreens.map((o) => `${o.id} run ${o.run}`)).toEqual([]);
+
+      // Invariant 8: no cause may render a sentence that contradicts it.
+      const lying = observations.filter((o) => o.copyContradicts);
+      expect(
+        [...new Set(lying.map((o) => `${o.id}:${o.cause}`))],
+        "a cause with no true sentence renders the generic absence claim, which is false"
+      ).toEqual([]);
+    }
+  );
+});

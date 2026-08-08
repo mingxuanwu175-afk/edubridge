@@ -201,6 +201,8 @@ function rulesOnlyResult(
     totalCount: ordered.length,
     priorityPointId: selectPriority(pack.criterion, statuses),
     nextQuestionId: null,
+    // No L2 verdict here, so no frame — the answer path skips coherence.
+    projectFrame: null,
     analyzedAt: new Date().toISOString(),
   };
 }
@@ -250,6 +252,8 @@ function lastResortResult(input: ScanInput, lang: Lang): AnalysisResult {
     totalCount: ordered.length,
     priorityPointId: selectPriority(pack.criterion, statuses),
     nextQuestionId: null,
+    // No L2 verdict here, so no frame — the answer path skips coherence.
+    projectFrame: null,
     analyzedAt: new Date().toISOString(),
   };
 }

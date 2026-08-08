@@ -1,34 +1,34 @@
-import { z } from "zod";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import type { Checkpoint, Criterion } from "@/lib/types";
+import type { Checkpoint, Criterion, ProjectFrame } from "@/lib/types";
 import { getAnthropicClient, analysisModel } from "./client";
 import { analysisEffort } from "./effort";
 import { CHECKPOINT_DEFINITIONS } from "./prompt";
-import { normalizeForSpan } from "@/lib/rules/normalize";
+import {
+  AnswerVerdictSchema,
+  buildAnswerJsonSchema,
+  type AnswerVerdict,
+} from "./answer-schema";
 
 /**
  * Single-point answer adjudication (TECH_SPEC §3 /api/answer, ★1 ruling G②).
  *
  * Binary by design: "satisfied" or "missing" — never a second-round probe
  * (Quick Check semantics). A "satisfied" needs an evidence span quoted
- * verbatim FROM THE ANSWER TEXT, verified server-side with the same
- * substring check as the scan path; verification failure lands on "missing"
- * (an unverified ✅ is never granted).
+ * verbatim FROM THE ANSWER TEXT; the verification, and every other veto, live
+ * in lib/answer-merge.ts. This module's job ends at "what did the model
+ * report" — it never decides what that means.
  *
  * No anchor gate here, deliberately: the user may have picked this gap
  * explicitly via the gap picker, and their answer is judged on its own
  * merits. The next full re-scan arbitrates cross-checkpoint consistency.
  */
 
-const AnswerVerdictSchema = z.object({
-  verdict: z.enum(["satisfied", "missing"]),
-  evidence_span: z.string().nullable(),
-});
-
-export interface AnswerJudgment {
-  status: "satisfied" | "missing";
-  /** verified verbatim span from the answer text, when satisfied */
-  span: string | null;
+/** JSON.parse that yields undefined instead of throwing, for the block loop. */
+function safeJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
 }
 
 export function buildAnswerSystemPrompt(criterion: Criterion): string {
@@ -67,6 +67,45 @@ ${CHECKPOINT_DEFINITIONS}
    Do not credit the checkpoint because a competent student would obviously
    have meant it.
 
+## SIGNALS YOU REPORT BUT DO NOT ACT ON
+
+The three fields below are classifications, not verdicts. The host applies
+each policy deterministically. Report what you see and leave your verdict to
+rules 1-4.
+
+5. reason_code — the named way this answer falls short, or null. Use only a
+   code from THIS checkpoint's list; anything else is discarded:
+     persona:       universal_audience | no_distinguishing_attribute
+     problem:       solution_as_problem | attribute_wish | label_domain
+     context:       no_situation | artifact_reference
+     justification: restates_problem | restates_cause
+     evidence:      self_rating | unsourced_claim | artifact_reference
+
+   artifact_reference: this is a TEXT-ONLY tool. A mention of a photo, image,
+   or attachment ("here is a photo of her desk", "see the picture") cannot be
+   verified here. Text DESCRIBING a photographed fact ("I photographed his
+   desk at 9pm; the shadow covers the page") is judged as text, normally.
+   NARROW: this code is for material whose CONTENT sits outside the answer. A
+   citation or quotation whose substance IS stated is not an artifact
+   reference — the claim is present and readable, and its role is what
+   evidence_role records. Reserve it for photos, images, and attachments.
+
+6. frame_link — does this answer's material belong to the same matter as the
+   project frame given below?
+     "same"      — the same matter, including related aspects of one project
+     "different" — ONLY on an obvious change of subject: the project's problem
+                   is desk organisation, but the answer is about a bed.
+                   Nothing subtler than that.
+     "unclear"   — cannot tell, or no frame was given. Affects nothing.
+   Judge the SUBJECT the answer is about, not the words it borrows. An answer
+   naming a different person, object, or place from the one the project is
+   about is "different" even when it answers the question's form correctly.
+
+7. evidence_role — the role of the strongest external source in the answer:
+     "problem_exists"         — the source shows the problem is real/occurring
+     "supports_justification" — it speaks only to why solving matters
+     "unclear"                — no external source, or its role cannot be told
+
 ## INTEGRITY CONSTRAINTS — violations invalidate the whole response
 
 - Output NO natural-language content beyond the enumerated fields. No advice,
@@ -80,6 +119,9 @@ ${CHECKPOINT_DEFINITIONS}
 
 {
   "verdict": "satisfied" | "missing",
+  "reason_code": string | null,
+  "frame_link": "same" | "different" | "unclear",
+  "evidence_role": "problem_exists" | "supports_justification" | "unclear",
   "evidence_span": string | null
 }`;
 }
@@ -89,9 +131,22 @@ export async function callAnswerJudgment(
   checkpoint: Checkpoint,
   question: string,
   answer: string,
-  draftText: string
-): Promise<AnswerJudgment> {
+  draftText: string,
+  frame: ProjectFrame | null
+): Promise<AnswerVerdict> {
   const client = getAnthropicClient();
+
+  // The frame block is omitted entirely when there is none to give, rather
+  // than sent as nulls: a prompt that shows empty frame slots invites the
+  // model to guess one, and a guessed frame is exactly what the host refuses
+  // to assert coherence from.
+  const frameBlock = frame
+    ? `project_frame (what this project is about — for frame_link only):
+  user: ${frame.userSpan ?? "(not stated)"}
+  problem: ${frame.problemSpan ?? "(not stated)"}
+`
+    : `project_frame: none available. Set frame_link to "unclear".
+`;
 
   const userPrompt = `target_checkpoint: ${checkpoint.id}
 
@@ -105,6 +160,7 @@ student_answer (judge THIS text; spans must come from it):
 ${answer}
 """
 
+${frameBlock}
 draft_context (background only — spans must NOT come from here):
 """
 ${draftText}
@@ -117,7 +173,13 @@ ${draftText}
   // evidence_span is deliberately the last field: it is verified verbatim
   // against the answer below, so end-of-generation garbage lands where the
   // span check already rejects it.
-  const format = zodOutputFormat(AnswerVerdictSchema);
+  // Raw JSON Schema on the wire, like the scan path: zodOutputFormat drops
+  // `enum`, so until now even `verdict` was decoded as an unconstrained string
+  // on this path (see answer-schema.ts).
+  const format = {
+    type: "json_schema" as const,
+    schema: buildAnswerJsonSchema(),
+  };
   const request = () =>
     client.messages.create({
       model: analysisModel(),
@@ -133,18 +195,22 @@ ${draftText}
       messages: [{ role: "user" as const, content: userPrompt }],
     });
 
-  const attempt = async (): Promise<z.infer<typeof AnswerVerdictSchema> | null> => {
+  const attempt = async (): Promise<AnswerVerdict | null> => {
     try {
       const response = await request();
+      // Take the FIRST text block that validates; a trailing empty sibling
+      // must not poison a good response (same measured lesson as analyze.ts).
       for (const block of response.content) {
         if (block.type !== "text" || block.text.trim().length === 0) continue;
-        try {
-          return format.parse(block.text) as z.infer<typeof AnswerVerdictSchema>;
-        } catch {
-          // try the next block
-        }
+        const parsed = AnswerVerdictSchema.safeParse(safeJson(block.text));
+        if (parsed.success) return parsed.data;
       }
-      console.warn("[answer] no text block validated, retrying once");
+      console.warn(
+        "[answer] no text block validated:",
+        `stop_reason=${response.stop_reason}`,
+        `out=${response.usage?.output_tokens}`,
+        `blocks=${response.content.map((b) => b.type).join("+")}`
+      );
       return null;
     } catch (err) {
       console.warn(
@@ -159,16 +225,5 @@ ${draftText}
   if (!parsed) {
     throw new Error("answer: structured output failed twice");
   }
-
-  // Layer 2b for the answer path: span must live in the ANSWER, verbatim.
-  if (parsed.verdict === "satisfied") {
-    const span = parsed.evidence_span;
-    const ok =
-      span !== null &&
-      span.trim().length > 0 &&
-      normalizeForSpan(answer).includes(normalizeForSpan(span));
-    if (!ok) return { status: "missing", span: null };
-    return { status: "satisfied", span };
-  }
-  return { status: "missing", span: null };
+  return parsed;
 }

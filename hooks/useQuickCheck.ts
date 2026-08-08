@@ -6,6 +6,7 @@ import type {
   AnswerResponse,
   ChecklistRowVM,
   PointStatus,
+  ProjectFrame,
   QuestionHistory,
   ScanViewModel,
 } from "@/lib/types";
@@ -85,6 +86,11 @@ export interface QuickCheckState {
    * target the actual gap instead of just climbing the ladder.
    */
   targetLabels: Record<string, string>;
+  // Batch 0 / 增补 C: the frame from the CURRENT scan generation, relayed
+  // back on /api/answer so an answer is judged against the same project
+  // context the scan established. null on a degraded scan; the server
+  // re-verifies it against the draft hash before asserting anything.
+  projectFrame: ProjectFrame | null;
   /**
    * P5: FAILED attempts per point in the current generation (an explicit scan
    * starts a new generation and resets this). Separate from the ladder's
@@ -124,6 +130,7 @@ export const initialState: QuickCheckState = {
   answers: {},
   carryAnchors: {},
   targetLabels: {},
+  projectFrame: null,
   attemptsThisGen: {},
   questionHistory: { askedIds: [], timesTargeted: {} },
   activePointId: null,
@@ -263,6 +270,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         statuses: nextStatuses,
         carryAnchors,
         targetLabels,
+        projectFrame: result.projectFrame ?? null,
         // a fresh scan opens a new generation: parked points get 3 new tries
         attemptsThisGen: {},
         activePointId: view.priority?.pointId ?? null,
@@ -653,6 +661,7 @@ export function useQuickCheck(
           draftText: state.draft,
           knownStatuses: state.statuses,
           targetLabels: state.targetLabels,
+          projectFrame: state.projectFrame,
           attemptsThisGen: state.attemptsThisGen,
           questionHistory: state.questionHistory,
           lang: state.lang,
@@ -672,7 +681,7 @@ export function useQuickCheck(
     } catch {
       dispatch({ type: "ANSWER_FAIL", seq, error: errorCopy.answerFailed });
     }
-  }, [criterionId, state.views, state.lang, state.activePointId, state.answerDraft, state.draft, state.statuses, state.targetLabels, state.attemptsThisGen, state.questionHistory, errorCopy.answerFailed]);
+  }, [criterionId, state.views, state.lang, state.activePointId, state.answerDraft, state.draft, state.statuses, state.targetLabels, state.projectFrame, state.attemptsThisGen, state.questionHistory, errorCopy.answerFailed]);
 
   const reset = useCallback(() => {
     clearSession();

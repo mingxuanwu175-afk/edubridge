@@ -423,6 +423,18 @@ export const PointAssessmentSchema = z.object({
 });
 export type PointAssessment = z.infer<typeof PointAssessmentSchema>;
 
+// Sprint 2 增补 C: the project frame outlives the scan that produced it,
+// because the answer path needs the same context the scan had. It carries the
+// hash of the draft it was extracted from — a frame is only usable against
+// that exact draft (see lib/frame.ts for the three ways it can go stale).
+// `.default(null)` keeps older persisted snapshots parseable.
+export const ProjectFrameSchema = z.object({
+  userSpan: z.string().nullable(),
+  problemSpan: z.string().nullable(),
+  draftHash: z.string(),
+});
+export type ProjectFrame = z.infer<typeof ProjectFrameSchema>;
+
 export const AnalysisResultSchema = z.object({
   resultVersion: z.literal(1),
   criterionId: z.string(),
@@ -436,6 +448,9 @@ export const AnalysisResultSchema = z.object({
   totalCount: z.number().int().positive(),
   priorityPointId: z.string().nullable(),
   nextQuestionId: z.string().nullable(),
+  // 增补 C: null on a degraded scan (rules-only produces no frame) and on any
+  // scan whose frame failed server verification.
+  projectFrame: ProjectFrameSchema.nullable().default(null),
   analyzedAt: z.string(),
 });
 export type AnalysisResult = z.infer<typeof AnalysisResultSchema>;
@@ -604,6 +619,10 @@ export const AnswerRequestSchema = z.object({
   // global counter stays separate so escalation depth never resets.
   attemptsThisGen: z.record(z.string(), z.number().int().nonnegative()).optional(),
   questionHistory: QuestionHistorySchema.optional(),
+  // 增补 C: the frame from the scan this answer continues. Optional because a
+  // degraded scan produces none, and because older clients will not send it;
+  // absent frame = no coherence claim, which is the correct degrade.
+  projectFrame: ProjectFrameSchema.nullable().optional(),
   lang: z.enum(["en", "zh"]).optional(),
   mock: z.boolean().optional(),
 });
@@ -628,6 +647,11 @@ export const AnswerResponseSchema = z.object({
   // Binary by design: the answer path never returns "uncertain" (Quick Check
   // semantics — one question, one call, no second-round probing).
   status: z.enum(["satisfied", "missing"]),
+  // Batch 0 (invariant 8 on the answer path): the true reason this answer did
+  // not carry the checkpoint, so the revise panel can say what was actually
+  // detected instead of a fixed per-checkpoint absence claim. null = a plain
+  // miss with no sharper signal, which the per-checkpoint copy states honestly.
+  cause: DowngradeCauseSchema.nullable().default(null),
   // Bilingual for the same reason as the scan views (W1): the panel a student
   // is looking at must survive a language toggle without a round-trip.
   confirmation: z.object({ en: z.string(), zh: z.string() }).nullable(),

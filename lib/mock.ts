@@ -155,6 +155,8 @@ export function runMockScan(
     totalCount: criterion.checkpoints.length,
     priorityPointId: selectPriority(criterion, statuses),
     nextQuestionId: null, // resolved by the view-model layer against history
+    // No L2 verdict in mock, so no frame — the answer path skips coherence.
+    projectFrame: null,
     analyzedAt: new Date().toISOString(),
   };
 }
