@@ -1,0 +1,155 @@
+# S2-J 验收战役报告（2026-08-08）
+
+> 预测（开火前提交，`4699555`）：`docs/sprint2_s2j_blast_radius.md`。
+> 原始数据：`test/results/regression-2026-08-08T09-58-37-340Z.json`、`test/results/fa-battle.md`。
+> 扫描 17×3 用时 7 分 48 秒；FA 9×3 用时 82 秒。
+
+## 0. 结论
+
+| 战役 | 结果 |
+|---|---|
+| 扫描 17×3 | **全门全绿** |
+| FA 9×3 | **8/9 通过 ×3；FA-6 三轮一致失败** |
+
+**未部署，已停手。** 三项待裁，全部是我的实现缺口，均在机制层。
+
+---
+
+## 1. 扫描战役：全绿
+
+| 门 | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| 85 点（≥77） | **83** | **84** | **82** |
+| 硬门失败 | NONE | NONE | NONE |
+| 假阳性 satisfied | 0 | 0 | 0 |
+| F2 / F8 精确 | 5/5 · 5/5 | 5/5 · 5/5 | 5/5 · 5/5 |
+| priority **(A)** 函数一致性 | clean 17/17 | clean 17/17 | clean 17/17 |
+| priority **(B)** 语义（作用域内） | 8/8 | 9/9 | 8/8 |
+| 非法翻转（★2） | `disallowedFlips: []` |
+
+改制后的 priority 门首次在真实战役里跑满：**(A) 全 17 题每轮零不符**，(B) 作用域内零失败。
+
+## 2. S2-J4 预测：逐条命中，且子点说明了**为什么**
+
+| 预测 | 实测 |
+|---|---|
+| `F10.persona` 的 satisfied 不可达 | **`uncertain` ×3**，从未 satisfied ✔ |
+| **F8 必须仍 5/5**（伤到即撤回重写） | **5/5 ×3** ✔ |
+| `F7.persona` ∈ {missing, uncertain} | `missing` ×3 ✔ |
+| `F3` / `F9` persona 不动 | 均 `satisfied` ×3，与基线同 ✔ |
+
+F10 的子点数据把这条边界句的作用讲得比 verdict 更清楚，三轮完全一致：
+
+```
+sub:persona.named_user            = present
+sub:persona.distinguishing_attribute = absent
+```
+
+即：调查样本**确实被读成指名了一个群体**，但**没有任何区分性特征**，所以落 `uncertain`
+而非 `satisfied`。这正是边界句该产生的读法——它不是把调查框架一律打成「没有人」，而是
+把它限制在「有群体、无特征」这一档。
+
+## 3. S2-J1 的间接风险：门面上未兑现，但**我声明的越界判据被触发了两处**
+
+预测里写过：非门控保证「子点取值不影响 verdict」，**不保证**「让模型多做一件事不影响它做
+另一件事」；越界判据是「某格在此前 9 轮（round 14 + 基线一 + 基线二）从未翻转，本次却翻转」。
+
+**两处触发**：
+
+| 格 | 此前 9 轮 | 本轮 | 是否破门 |
+|---|---|---|---|
+| `F9.context` | `uncertain` ×9 | `satisfied` / u / u | 否（F9 硬门只管 J/E 永不 satisfied） |
+| `F10.problem` | `satisfied` ×9 | s / s / `uncertain` | 否 |
+
+两处均为相邻、未越门的翻转，★2 判合法，分数轴各扣一分。但按我自己写下的判据，它们**在预测
+之外**，所以照实报，不因为「全绿」就略过。
+
+**我的读法**（供参考，不代表裁定）：证据偏弱。3 轮对 9 轮是小样本，两格语义上本就在边界
+（F9 的 context、F10 的 problem 都属于「有材料但归属含糊」那一类）。但方向与我点名的通道
+一致——prompt 变长、每响应多产 10 个字段。若要排除，唯一干净的办法是**再跑一场同代码基线**，
+把 9 轮扩到 12 轮；是否值得这个代价请裁。
+
+## 4. FA 战役：8/9，FA-6 三轮一致失败
+
+| 题 | 三轮 | 判定 |
+|---|---|---|
+| FA-1 / FA-5 | missing + `artifact_reference` | 通过 |
+| FA-2 | satisfied | 通过 |
+| FA-3 | missing + **`coherence_mismatch`**（`applied` 两门齐发） | 通过 |
+| FA-4 | missing（记录） | — |
+| **FA-6** | missing，`checkable_source` = **`unclear`**（期望 `present`） | **失败 ×3** |
+| FA-7 | **satisfied**，span 落在第二条回答内 | 通过 |
+| FA-8 | missing | 通过 |
+| FA-9 | **satisfied** | 通过（撤回重写钉未触发） |
+
+**预测里点名的两个风险都没兑现**：规则 5 未把慷慨带进来（FA-1/3/5 稳稳被拒）；边界句未误伤
+FA-9。**累积机制成立**——FA-7 两条片段合起来达成 satisfied，决定性 span 完整落在第二条内。
+
+---
+
+## 5. 三项待裁（均为我的实现缺口，机制层）
+
+### ① 模型从未拿到子点的定义 —— FA-6 的根因
+
+两条 prompt 都只把子点 **id** 交给模型：
+
+```
+sub_element ids for this checkpoint:
+  sub:evidence.checkable_source
+  sub:evidence.supports_problem
+```
+
+而内容包里定义得清清楚楚：`checkable_source` = 「A source in checkable form」，
+注解「Observation, **count**, quotation or link」。**这句话模型从没见过。**
+
+于是它只能从 slug 猜。就着 `checkable_source` 这个词判断「3」算不算——答 `unclear` 是合理的
+读法。**我把「按定义判子点」实现成了「按 slug 猜子点」。**
+
+修复方向（属修复优先序第 1 档，根因）：把 `label_*` 与 `note` 送进 prompt。
+**注意**：`note` 含内部注解（如 persona 的「age / role / routine / limitation」），
+**发给模型完全正确**——那是评分标准的定义；红线管的是**渲染给学生**。两者不冲突，但这是
+prompt 改动，需授权。
+
+### ② 76% 的 `missing` 判决根本没报子点 —— schema 缺 `required`
+
+全 255 格统计：
+
+| verdict | 返回的子点键数 | 次数 |
+|---|---|---|
+| `missing` | **0** | **42** |
+| `missing` | 2 | 13 |
+| `satisfied` | 2 | 151 |
+| `uncertain` | 2 | 49 |
+
+`buildVerdictJsonSchema` 里 `sub_elements` 有 `properties` 但**没有 `required`**，所以省略
+合法，而模型在判 `missing` 时系统性地省略。
+
+后果：**`missing` 恰恰是学生最需要知道「缺哪一半」的状态**，而那一格的两个圆点此刻表示的
+是「没报告」，不是「缺席」——视觉上无从分辨。S2-J2 的选题把缺键当未着落，结论碰巧正确，
+但那是运气不是设计。
+
+扫描战役的 soft 记录同一现象：F13 与 FE-R1 的 `justification.consequence` 三轮都是
+「absent from output」，而 F4（全 present）10/10、F9 5/5 全中——**模型报得出来，只是判
+missing 时不报**。
+
+### ③ `unclear` 被渲染成「没检测到」 —— invariant 8，与①②独立
+
+FA-6 渲染出的是：
+
+> Your answer was read, and **no checkable source was detected in it**
+
+而流水线报的是 `unclear`。**unclear ≠ absent**。机制：`composeSubElementRevise` 在「没有
+任何子点 present」时返回 null，于是落回那句断言缺席的兜底文案。
+
+**即使裁定「3 → unclear 是对的」，这句话仍然是错的。**
+
+---
+
+## 6. 处置建议（不自决）
+
+三项互相独立，但 ① 与 ② 是同一次 prompt/schema 改动可以一起修的，③ 是文案层。
+按「一场战役只验证一批已声明的改动」，我倾向 ①②③ 作为**一批**修复、一次重跑，而不是
+拆三次——它们同属「子点判定的输入与输出没做完整」这一个缺陷面，分开跑三场会各带一次
+模型漂移，反而更难归因。请裁。
+
+修复后需重跑的范围：FA 9×3 必跑；扫描 17×3 因 ①② 触 prompt/schema，按纪律也必跑。
