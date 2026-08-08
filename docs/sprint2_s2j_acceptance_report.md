@@ -153,3 +153,86 @@ FA-6 渲染出的是：
 模型漂移，反而更难归因。请裁。
 
 修复后需重跑的范围：FA 9×3 必跑；扫描 17×3 因 ①② 触 prompt/schema，按纪律也必跑。
+
+---
+
+# 批修轮结果（2026-08-08）：② ③ 成立，**① 造成扫描路径塌方**
+
+原始数据：`test/results/regression-2026-08-08T11-09-50-578Z.json`、`test/results/fa-battle.md`。
+
+## 结论速览
+
+| 修复 | 预测 | 实测 | 判定 |
+|---|---|---|---|
+| ② schema `required` | missing 判决报告率 100% | **成立**（见下） | 通过 |
+| ③ `unclear` 分支 | 不再渲染缺席断言 | **成立**（上轮被我的仪器掩盖） | 通过 |
+| ① 定义入 prompt | FA-6 → present | **未改变 FA-6，且扫描战役塌方** | **回退候选** |
+
+## ② 成立
+
+`missing` 判决携带子点键的数量：**13 → 71**。仍为零键的 42 处，**全部是 L1 锁死格**
+（merge 刻意不携带——「锁是缺席的证明，模型没判过的格，它的描述不值得带」）。已排除
+`.catch({})` 触发：全五格零键的 fixture-run 恰好 3 次，全部是 F1（五格皆锁）。
+
+配合「无数据 → 不渲染圆点」，L1 锁死格现在渲染**零个**圆点，而不是两个会被误读为「缺席」
+的空心点。②达成了它要达成的事。
+
+## ① 塌方：58 / 73 / 57（门槛 77），硬门 8 / 6 / 4 条破
+
+**塌方有单一指向：`evidence` 坍向 `missing`。** 17 题中 evidence 落 missing 的数量：
+run 1 **12**、run 2 **9**、run 3 **13**。硬门破的几乎全是这一格：
+
+```
+F8.evidence hit banned status missing
+F13.evidence hit banned status missing        (cause 也随之丢失 → null)
+FE_R1.evidence must be satisfied, got missing
+FE_R2.evidence hit banned status missing      (benefit_source_only 丢失)
+F10.evidence must be satisfied, got missing
+```
+
+**机制**：我加进 prompt 的两条 evidence 子点定义——
+
+```
+sub:evidence.checkable_source — A source in checkable form
+    A source in checkable form: an observation, a count, a quotation, or a link.
+sub:evidence.supports_problem — The source shows the problem occurring
+    The source shows the problem occurring (role 1). A source that only argues
+    why solving matters is role 2.
+```
+
+——被模型当作**判定门槛**读了。来源不满足这两条时，它把 evidence 降到 `missing`，
+而不是 `uncertain`。
+
+这正好推翻了判定层里最费力气调出来的那条边界，它同时写在两处：
+
+- 扫描 prompt 规则 9：**「PRESENCE AND FIT ARE SEPARATE QUESTIONS」**——
+  「A survey that is about another topic is still a survey… Erasing detected
+  material misreports what the text contains.」
+- J2 角色政策：**「Not satisfying a checkpoint and not existing are different
+  findings, and only one of them is true here.」**
+
+规则 11 里那句「These do NOT decide anything」挡不住它——**免责句是提示词层的，
+不是保证**。这与我在 S2-J3 预测里对规则 5 写下的同一句话是同一个道理，只是这次
+应验在了我没预料到的另一条规则上。
+
+## 这属于 CLAUDE.md 修复纪律里点名的第一种失败
+
+> 「Never patch one fixture's behavior with a GENERAL prompt rule — a general
+> rule fires elsewhere.」
+
+我为修一格（FA-6）往 prompt 里加了约 20 行定义性内容，结果是：**那一格没修好，
+而判定层最敏感的一条边界被推翻了。** 两头落空。
+
+## 建议：①两条路径一并回退
+
+- 答题路径上①同样**没有买到任何东西**——FA-6 仍 `unclear`，其余八题与加定义前一致。
+- 扫描路径上①的代价是整场战役。
+- 只在答题路径保留会制造两条路径子点输入不一致——正是 Batch 0 那类缺陷的温床。
+
+一次改动，两条路径都测过，零收益、有实害 → 回退。
+
+**回退后 FA-6 仍是开放问题**，回到你预留的那个议题：**定义本身要不要磨**。但从这次
+数据看，答案多半不在「把定义塞进 prompt」这条路上——因为定义送达了，FA-6 没动，
+而别处塌了。
+
+②③ 建议保留（各自达成目的，且未见副作用）。回退①后需重跑两场以确认回到基线。

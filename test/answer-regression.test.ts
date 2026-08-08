@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { getContentPack } from "@/content/registry";
+import { getContentPack, getUiCopy } from "@/content/registry";
 import { callAnswerJudgment } from "@/lib/ai/answer";
 import { applyAnswerGates } from "@/lib/answer-merge";
-import { resolveAnswerRevise } from "@/lib/answer-copy";
+import { composeSubElementRevise, resolveAnswerRevise } from "@/lib/answer-copy";
 import type { DowngradeCause } from "@/lib/types";
 import {
   ANSWER_FIXTURES_ALL,
@@ -56,6 +56,7 @@ interface Observation {
   copyKey: string | null;
   copyContradicts: boolean;
   copyText: string;
+  copyFrom: string;
   pass: boolean | null; // null = record-only fixture
 }
 
@@ -84,7 +85,18 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
     draftText: FA_DRAFT,
     frame: FA_FRAME,
   });
+  // Report what the ROUTE would render, not just the cause-keyed row. The
+  // partial-credit sentence is composed ahead of the cause copy, so a report
+  // that only shows resolveAnswerRevise() shows a sentence the student would
+  // never see — which is exactly how the last run made a fixed copy defect
+  // look unfixed.
   const copy = resolveAnswerRevise(pack.feedback, "en", f.pointId, assessed.cause);
+  const composed = composeSubElementRevise(
+    getUiCopy("en").revise,
+    (cp.sub_elements ?? []).map((se) => ({ id: se.id, label: se.label_en })),
+    assessed.subElements
+  );
+  const rendered = composed ?? copy.text;
 
   const subOk = Object.entries(f.expectSubElements ?? {}).every(
     ([id, want]) => assessed.subElements[id] === want
@@ -107,7 +119,8 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
     subElements: assessed.subElements,
     copyKey: copy.key,
     copyContradicts: copy.contradicts,
-    copyText: copy.text,
+    copyText: rendered,
+    copyFrom: composed ? "sub-element partial" : copy.key ?? "per-checkpoint",
     pass,
   };
 }
@@ -142,7 +155,7 @@ describe.skipIf(!enabled)("FA battle — answer path, 9 fixtures x 3 runs", () =
               Object.entries(o.subElements)
                 .map(([k, v]) => `${k.split(".").pop()}=${v}`)
                 .join(", ") || "—"
-            } | ${o.sourceAnswerId ?? "—"} | ${o.copyKey ?? "(per-checkpoint)"} | ${
+            } | ${o.sourceAnswerId ?? "—"} | ${o.copyFrom} | ${
               o.copyContradicts ? "**YES**" : "no"
             } | ${o.pass === null ? "record-only" : o.pass ? "pass" : "**FAIL**"} |`
         ),
