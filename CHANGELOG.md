@@ -3,6 +3,34 @@
 All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapore.
 
 ## Unreleased (post-★2 product-owner rulings)
+### V1 SPRINT 2 · S2-J — sub-elements, three-round orchestration, and one measured retreat (2026-08-08, deployed)
+
+- **Shipped**: the sub-element model (each checkpoint judged as two halves, strictly
+  non-gating), three-round orchestration (per-sub-element failure budget with a
+  per-checkpoint fuse, coverage-before-retry, cross-generation question freshness),
+  triple input with answer accumulation, the persona survey-aggregate boundary, and the
+  `elements_unlinked` cause. Answer path armed with the scan path's three defences.
+- **The retreat, recorded because it is the finding**: hoisting `sub_elements` to the
+  top level and requiring all ten — merge untouched, six non-gating pins still green —
+  cost the scan battle 83/84/82 → 77/70/64 with 23 illegal flips. Shipping the pack's
+  sub-element definitions into the prompt cost 58/73/57, by being read as criteria.
+  Both reverted to the last configuration measured green; scan returned to 80-83/85 with
+  all gates clean. **What we oblige the model to OUTPUT is itself a judgment surface**,
+  and three prompt-layer disclaimers written to deny that were each measured as worthless.
+  Now a constitutional rule (CLAUDE.md).
+- **Known limitation, accepted**: `missing` verdicts under-report which half is absent
+  (the defect the withdrawn schema fixed). Mitigated at the display layer — no data →
+  no marks, so an unreported half renders as nothing rather than as a mark claiming
+  absence. Registered for review after the P12 student test.
+- **Discipline landed**: verification instruments must run the REAL code path (two
+  confident-and-wrong reports this sprint came from reconstructed strings); after a
+  multi-file batch edit, check the commit diff contains every target file; an inertness
+  argument may defer a battle but never bundle it into the next feature's acceptance run;
+  reverts are now verified by dumping both trees' real builder output and diffing.
+- **Method**: a pre-declared confirmation battle (decision rule and sample size written
+  down and committed before firing, with a blocking branch) resolved a single hard-gate
+  break as sampling variance without becoming rerun-until-green.
+
 
 ### V1 SPRINT 2 · S2-J step 0 — baseline battles, J1.8-b, and a gate reform (2026-08-08)
 

@@ -494,3 +494,33 @@ FA-6 的 `supports_problem` 容忍集 `{absent, unclear}` + 硬底「永不 pres
 在 8 月 8 日写下，**次日同一场战役内就吸收了一次真实摆动**（三轮 absent / absent /
 unclear），两条硬底三轮全守。修复优先序第 3 档从此不只是一条规矩，而是一条被测量过的规矩：
 容忍集放宽「什么算成功」，不放宽「什么算失败」——而它放宽的那一半，确实是模型真的会摆的那一半。
+
+---
+
+# 部署与生产环境实测（2026-08-08）
+
+部署：`edubridge-j2c4830oy`，已挂到学生链接 **https://edubridge-weld.vercel.app**。
+提交 `32ca035`；部署前 `tsc --noEmit` 与 `next build` 均通过。
+
+实测走**真实路径**（浏览器，非 curl、非重建）：
+
+## 强稿（背包样本）
+
+5/5 全 complete，每格带学生自己文本的逐字引证；**无降级横幅**（真实流水线，非 rules-only）。
+
+## 弱稿（模糊人物 + 无证据）
+
+- 一次只出一道题，题干无内容暗示：*If I've never met this person, how would you describe them to me?*
+- 五格状态与诚实检测式解释各就各位（Partly there / Not yet）
+- 「Choose a different gap」「Skip this question for now」在线 —— S2-J2 编排面活着
+- **子点圆点带标签渲染，且只渲染流水线报告过的那些**：persona 两个半边都在，
+  context 只出现「A place or setting」一个 —— 「无数据 → 不渲染圆点」在生产环境肉眼可见
+
+## 红线自动核对（对生产页面正文）
+
+| 项 | 结果 |
+|---|---|
+| `score / marks / grade / level N / points` | **0 命中** |
+| `分数 / 得分 / 评分 / 等级` | **0 命中** |
+| `you can / you could / suggest / for example / e.g. / such as / try writing` | **0 命中** |
+| 降级横幅 | 未出现 |
