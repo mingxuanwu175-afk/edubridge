@@ -165,6 +165,44 @@ describe("equal-weight sub-elements (context) still order deterministically", ()
   });
 });
 
+describe("FA-6 behaviour (b): the follow-up pivots to the uncovered half", () => {
+  const evidence = pack.criterion.checkpoints.find((c) => c.id === "evidence")!;
+  const SOURCE = "sub:evidence.checkable_source";
+  const SUPPORTS = "sub:evidence.supports_problem";
+
+  it("pivots to supports_problem even while checkable_source is still unclear", () => {
+    // The recalibration's real guarantee. checkable_source outweighs
+    // supports_problem (2 vs 1) and is NOT landed when unclear — so weight
+    // alone would ask about it again, which is the loop the product owner hit.
+    // Coverage outranks weight: it has already been asked, the other half has
+    // not, so the question moves on.
+    const afterFa6 = [
+      { checkpointId: "evidence", targetSubId: SOURCE, satisfied: false, litUp: false },
+    ];
+    const c = selectTarget(
+      evidence,
+      { [SOURCE]: "unclear", [SUPPORTS]: "absent" },
+      afterFa6
+    )!;
+    expect(c.subElement.id).toBe(SUPPORTS);
+    expect(c.phase).toBe("coverage");
+  });
+
+  it("and pivots the same way when it lands as present", () => {
+    // Both members of the tolerance set produce the same next question, which
+    // is why widening the set costs the design nothing.
+    const afterFa6 = [
+      { checkpointId: "evidence", targetSubId: SOURCE, satisfied: false, litUp: true },
+    ];
+    const c = selectTarget(
+      evidence,
+      { [SOURCE]: "present", [SUPPORTS]: "absent" },
+      afterFa6
+    )!;
+    expect(c.subElement.id).toBe(SUPPORTS);
+  });
+});
+
 describe("stop semantics", () => {
   it("stopping is never 'no gap' — an all-landed checkpoint stops for a different reason", () => {
     const landed = { [NAMED]: "present", [ATTR]: "present" } as const;

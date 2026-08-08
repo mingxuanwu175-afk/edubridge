@@ -81,12 +81,21 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
   the deferred edit, and model drift as candidate causes, with no way to separate them.
   The claim itself must be written into the report, as Batch 0 §6 did, so a later baseline
   turns it from an argument into a checked declaration.
-- **Sub-element `label_*` and `note` are JUDGMENT INPUTS** (S2-J1, 2026-08-08): both prompts
-  assemble them verbatim from `criteria/*.json`, so editing one is a prompt change and
-  triggers the full battle. They were previously documentation; the model was handed bare
-  ids and had to guess a sub-element's meaning from its slug, which is how a bare count
-  failed to register as a checkable source. `note` still never RENDERS — a definition on
-  screen is a menu of content directions (red line 3).
+- **Verification instruments must run the REAL code path.** To check what reaches the
+  model, dump the actual prompt builder's output; to check what a student sees, go through
+  the actual route. A string reconstructed in a test proves nothing about the code — this
+  was learned twice in one session, both times producing a confident and wrong report:
+  a hand-built "prompt" that the builder never emitted, and a battle report showing the
+  cause-keyed sentence when the route renders a composed one first.
+- **After a multi-file batch edit, check the commit diff actually contains every target
+  file.** A patch that silently fails to match is more dangerous than one that errors,
+  because the run afterwards looks like evidence about a change that was never made.
+- **Sub-element definitions are NOT a judgment input, and reintroducing them is a judgment
+  change** (2026-08-08, measured): shipping the pack's definitions into the scan prompt
+  did not move the cell it was aimed at and collapsed evidence toward "missing" — the model
+  read them as criteria and overturned the presence-vs-fit boundary (prompt rule 9 / J2).
+  The scan path is closed on evidence; the answer path is closed precautionarily, untested.
+  Rule first, then attempt.
 - `test/redlines.test.ts` runs over every string in every content JSON — it gates the build.
 - After AI-layer changes, verify degraded mode by removing the API key locally and running the full loop.
 

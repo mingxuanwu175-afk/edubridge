@@ -4,7 +4,8 @@ import { runRules } from "@/lib/rules/engine";
 import { mergeVerdicts } from "@/lib/merge";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { buildVerdictJsonSchema, type AiVerdict } from "@/lib/ai/schema";
-import { subElementBlock } from "@/lib/ai/prompt";
+import { buildSystemPrompt } from "@/lib/ai/prompt";
+import { buildAnswerSystemPrompt } from "@/lib/ai/answer";
 import { getUiCopy } from "@/content/registry";
 import type { Verdict } from "@/lib/types";
 
@@ -236,19 +237,26 @@ describe("S2-J1 wire schema (v8)", () => {
     );
   });
 
-  it("the prompt ships each sub-element's DEFINITION, verbatim from the pack", () => {
-    // The FA-6 root cause: the model was handed bare ids and had to guess a
-    // sub-element's meaning from its slug.
-    const block = subElementBlock(pack.criterion);
-    for (const cp of pack.criterion.checkpoints) {
-      for (const se of cp.sub_elements ?? []) {
-        expect(block).toContain(se.id);
-        expect(block).toContain(se.label_en);
-        if (se.note) expect(block).toContain(se.note);
-      }
+  it("sub-element DEFINITIONS never enter either prompt — this road is closed", () => {
+    // Shipping the pack's definitions to the model was tried on the scan path
+    // and reverted: it did not move the cell it was aimed at, and it collapsed
+    // evidence toward "missing" by being read as a criterion, overturning the
+    // presence-vs-fit boundary (rule 9 / J2). Architect ruling: reintroducing
+    // sub-element definitions as a judgment input is a judgment change, to be
+    // ruled on before attempted. This pin is that ruling, enforced.
+    const scan = buildSystemPrompt(pack.criterion);
+    const answer = buildAnswerSystemPrompt(pack.criterion);
+    const notes = pack.criterion.checkpoints
+      .flatMap((c) => c.sub_elements ?? [])
+      .map((se) => se.note)
+      .filter((n): n is string => Boolean(n));
+    expect(notes.length).toBe(10);
+    for (const note of notes) {
+      expect(scan, `definition entered the scan prompt: ${note}`).not.toContain(note);
+      expect(answer, `definition entered the answer prompt: ${note}`).not.toContain(note);
     }
-    // The one that failed: "count" must reach the model as an accepted form.
-    expect(block).toContain("a count");
+    // The ids still go, so this is not passing by shipping nothing.
+    expect(scan).toContain("sub:evidence.checkable_source");
   });
 });
 

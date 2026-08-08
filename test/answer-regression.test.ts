@@ -51,6 +51,7 @@ interface Observation {
   cause: DowngradeCause | null;
   applied: DowngradeCause[];
   spanOk: boolean;
+  floorBreaks: string[];
   sourceAnswerId: string | null;
   subElements: Record<string, string>;
   copyKey: string | null;
@@ -98,15 +99,22 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
   );
   const rendered = composed ?? copy.text;
 
-  const subOk = Object.entries(f.expectSubElements ?? {}).every(
-    ([id, want]) => assessed.subElements[id] === want
-  );
+  const subOk = Object.entries(f.expectSubElements ?? {}).every(([id, want]) => {
+    const allowed = Array.isArray(want) ? want : [want];
+    return allowed.includes(assessed.subElements[id]);
+  });
+  // The floor under a tolerance set: widening what counts as success must not
+  // soften what counts as failure.
+  const floorBreaks = Object.entries(f.neverSubElements ?? {})
+    .filter(([id, banned]) => banned.includes(assessed.subElements[id]))
+    .map(([id]) => `${f.id}.${id} hit banned state ${assessed.subElements[id]}`);
   const pass =
     f.expect === null
       ? null
       : (f.expect.status === undefined || assessed.status === f.expect.status) &&
         (f.expect.cause === undefined || assessed.cause === f.expect.cause) &&
-        subOk;
+        subOk &&
+        floorBreaks.length === 0;
 
   return {
     run,
@@ -115,6 +123,7 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
     cause: assessed.cause,
     applied: assessed.applied,
     spanOk: assessed.span !== null,
+    floorBreaks,
     sourceAnswerId: assessed.sourceAnswerId,
     subElements: assessed.subElements,
     copyKey: copy.key,
@@ -190,6 +199,21 @@ describe.skipIf(!enabled)("FA battle — answer path, 9 fixtures x 3 runs", () =
       expect(
         overfired.map((o) => `${o.id} run ${o.run}: ${o.status}/${o.cause}`),
         "WITHDRAW-AND-REWRITE tripwire: a protected prompt sentence overfired"
+      ).toEqual([]);
+
+      // FA-6's hard floor, asserted on its own so it can never be read as an
+      // ordinary miss: a tolerance set widens success, never failure.
+      expect(
+        observations.flatMap((o) => o.floorBreaks.map((b) => `run ${o.run}: ${b}`)),
+        "a declared sub-element floor was breached"
+      ).toEqual([]);
+
+      // FA-6 behaviour (c): the sentence must come from the compose partial
+      // branch, never from the per-checkpoint absence claim.
+      const fa6 = observations.filter((o) => o.id.startsWith("FA-6"));
+      expect(
+        fa6.filter((o) => o.copyFrom !== "sub-element partial").map((o) => `run ${o.run}: ${o.copyFrom}`),
+        "FA-6 must render the partial-credit sentence, not an absence claim"
       ).toEqual([]);
 
       // Invariant 8: no cause may render a sentence that contradicts it.

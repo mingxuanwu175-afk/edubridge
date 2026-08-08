@@ -2,6 +2,8 @@ import { getContentPack } from "@/content/registry";
 import { draftHash } from "@/lib/frame";
 import type { DowngradeCause, ProjectFrame } from "@/lib/types";
 
+type SubState = "present" | "absent" | "unclear";
+
 /**
  * Question text is READ FROM THE BANK BY ID, never copied here (architect
  * ruling). S2-P1 rewrites these 40 questions; a copy would silently go stale
@@ -76,9 +78,15 @@ export interface AnswerFixture {
   /**
    * S2-J3: sub-element states the answers must supply. GATED here, unlike the
    * scan bank's soft expectations — on FA-6 the sub-element IS the behaviour
-   * under test, since the verdict is unchanged either way.
+   * under test, since the verdict is unchanged either way. A tolerance SET is
+   * allowed, same discipline as the scan bank's.
    */
-  expectSubElements?: Record<string, "present" | "absent" | "unclear">;
+  expectSubElements?: Record<
+    string,
+    SubState | SubState[]
+  >;
+  /** states this sub-element may NEVER take — the hard floor under a set */
+  neverSubElements?: Record<string, SubState[]>;
   note: string;
 }
 
@@ -164,17 +172,35 @@ const S2J3_FIXTURES: AnswerFixture[] = [
     question: COUNT_QUESTION,
     answer: "3",
     // Still refused — a bare count cannot carry the checkpoint, and the
-    // verdict thresholds are untouched by sub-elements. What must change is
-    // WHY: not "no checkable source was detected", which is false once the
-    // question's context is read, but an acknowledgement that the count landed
-    // and the people and method have not.
+    // verdict thresholds are untouched by sub-elements.
     expect: { status: "missing" },
-    expectSubElements: { "sub:evidence.checkable_source": "present" },
+    // RECALIBRATED 2026-08-08 (architect ruling, repair tier 3: align the gate
+    // with the text's truth). `present` came from a design ruling made before
+    // any contact with the model; the model then returned `unclear` six times
+    // running, and its reading is literally defensible — "3" is a number, and
+    // a count OF WHAT is exactly what the answer does not say. Two readings
+    // both stand, so this is a genuine boundary cell and gets a declared set.
+    //
+    // The set is also forward-compatible: if some future approved change makes
+    // it settle on `present`, `present` is already inside it.
+    expectSubElements: {
+      "sub:evidence.checkable_source": ["present", "unclear"],
+      "sub:evidence.supports_problem": "absent",
+    },
+    // THE HARD FLOOR. `absent` would mean the fragment was read as a bare
+    // string with its question thrown away — which is the only thing FA-6
+    // exists to catch. The tolerance set widens what counts as success; it
+    // does not soften what counts as failure.
+    neverSubElements: { "sub:evidence.checkable_source": ["absent"] },
     note:
-      "The fragment read INSIDE its question. Before S2-J3 the answer path " +
-      "judged '3' as a standalone string and told the student nothing had " +
-      "been detected — while they had just supplied a count. The gate here is " +
-      "the sub-element, not the verdict: E-a present is the whole difference.",
+      "The fragment read INSIDE its question. What the design actually " +
+      "guarantees is three behaviours, not which mark lights up: (a) context " +
+      "inheritance holds — never absent; (b) the follow-up pivots to " +
+      "supports_problem (pinned in test/targeting.test.ts, and it pivots " +
+      "because COVERAGE outranks weight: checkable_source has already been " +
+      "asked, so the uncovered half wins); (c) the rendered sentence comes " +
+      "from the compose partial branch, never the absence claim. The mark " +
+      "itself is the surface of those.",
   },
   {
     id: "FA-7_accumulated_fragments",
