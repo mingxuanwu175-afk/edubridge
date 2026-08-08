@@ -2,57 +2,376 @@
   "criterion_id": "A1",
   "version": "1.2.0",
   "selection": "deterministic by (checkpoint_id, answer attempts); a failure label pulls the shallowest unasked question tagged for it at depth >= the current rung (J5). No dynamic generation in V1.",
-  "_targets_note": "Label vocabulary = reason_code | downgrade_cause | future sub-element. Mapping approved at pause point 3 (architect + product owner, 2026-08-07). Untagged questions ride the ladder only.",
+  "_targets_note": "Label vocabulary = reason_code | downgrade_cause | future sub-element. Mapping approved at pause point 3 (architect + product owner, 2026-08-07). Untagged questions ride the ladder only. S2-J5 (2026-08-08, approved): sub-element ids added alongside the reason_code labels; both vocabularies coexist. Tags hang on a question's INTENT (which gap it probes), which survives the S2-P1 wording rewrite — that is why tagging goes first and the rewrite only touches text fields.",
   "sets": {
     "persona": [
-      { "id": "A1.persona.q01", "en": "Who's this for — who actually ends up using it?", "zh": "这东西做出来，到底是谁在用？", "targets": ["universal_audience"] },
-      { "id": "A1.persona.q02", "en": "If I've never met this person, how would you describe them to me?", "zh": "如果我完全没见过这个人，你会怎么跟我介绍他？", "targets": ["no_distinguishing_attribute"] },
-      { "id": "A1.persona.q03", "en": "How old are they, what do they do all day — what's their life like?", "zh": "这个人多大、平时做什么、一天是怎么过的？", "targets": ["no_distinguishing_attribute"] },
-      { "id": "A1.persona.q04", "en": "Picture the hours they'd actually be using it — where are they spending that time?", "zh": "在会用到它的那些时间里，这个人一般待在哪儿？" },
-      { "id": "A1.persona.q05", "en": "How do they get by right now — what do they already use or do?", "zh": "现在没有你这个东西，他是怎么对付过去的——已经在用什么、做什么？" },
-      { "id": "A1.persona.q06", "en": "When they're choosing one of these, what matters most to them?", "zh": "挑这类东西的时候，这个人最在乎什么？" },
-      { "id": "A1.persona.q07", "en": "Plenty of people might use the same thing — what makes your person different from them?", "zh": "很多人都可能用同一样东西——你的这个人跟他们不一样在哪？", "targets": ["no_distinguishing_attribute", "universal_audience"] },
-      { "id": "A1.persona.q08", "en": "Be honest — when you wrote this, whose face was in your head, and how do you know them?", "zh": "说实话，写的时候你脑子里浮现的是谁？你是怎么认识他的？", "targets": ["universal_audience"] }
+      {
+        "id": "A1.persona.q01",
+        "en": "Who's this for — who actually ends up using it?",
+        "zh": "这东西做出来，到底是谁在用？",
+        "targets": [
+          "universal_audience",
+          "sub:persona.named_user"
+        ]
+      },
+      {
+        "id": "A1.persona.q02",
+        "en": "If I've never met this person, how would you describe them to me?",
+        "zh": "如果我完全没见过这个人，你会怎么跟我介绍他？",
+        "targets": [
+          "no_distinguishing_attribute",
+          "sub:persona.distinguishing_attribute"
+        ]
+      },
+      {
+        "id": "A1.persona.q03",
+        "en": "How old are they, what do they do all day — what's their life like?",
+        "zh": "这个人多大、平时做什么、一天是怎么过的？",
+        "targets": [
+          "no_distinguishing_attribute",
+          "sub:persona.distinguishing_attribute"
+        ]
+      },
+      {
+        "id": "A1.persona.q04",
+        "en": "Picture the hours they'd actually be using it — where are they spending that time?",
+        "zh": "在会用到它的那些时间里，这个人一般待在哪儿？",
+        "targets": [
+          "sub:persona.distinguishing_attribute"
+        ]
+      },
+      {
+        "id": "A1.persona.q05",
+        "en": "How do they get by right now — what do they already use or do?",
+        "zh": "现在没有你这个东西，他是怎么对付过去的——已经在用什么、做什么？",
+        "targets": [
+          "sub:persona.distinguishing_attribute"
+        ]
+      },
+      {
+        "id": "A1.persona.q06",
+        "en": "When they're choosing one of these, what matters most to them?",
+        "zh": "挑这类东西的时候，这个人最在乎什么？",
+        "targets": [
+          "sub:persona.distinguishing_attribute"
+        ]
+      },
+      {
+        "id": "A1.persona.q07",
+        "en": "Plenty of people might use the same thing — what makes your person different from them?",
+        "zh": "很多人都可能用同一样东西——你的这个人跟他们不一样在哪？",
+        "targets": [
+          "no_distinguishing_attribute",
+          "universal_audience",
+          "sub:persona.distinguishing_attribute"
+        ]
+      },
+      {
+        "id": "A1.persona.q08",
+        "en": "Be honest — when you wrote this, whose face was in your head, and how do you know them?",
+        "zh": "说实话，写的时候你脑子里浮现的是谁？你是怎么认识他的？",
+        "targets": [
+          "universal_audience",
+          "sub:persona.named_user"
+        ]
+      }
     ],
     "problem": [
-      { "id": "A1.problem.q01", "en": "So for this person, what's not working right now?", "zh": "对这个人来说，现在到底哪里不对劲？", "targets": ["solution_as_problem"] },
-      { "id": "A1.problem.q02", "en": "Forget what you're planning to make for a second — what happens today, as things are?", "zh": "先不管你要做什么——今天、现在，事情是什么样的？", "targets": ["solution_as_problem", "attribute_wish"] },
-      { "id": "A1.problem.q03", "en": "Out of all of it, which part is hardest for them?", "zh": "这一整件事里，最让他头疼的是哪一部分？" },
-      { "id": "A1.problem.q04", "en": "When it gets in their way, what do they end up doing to get around it?", "zh": "被卡住的时候，他都是怎么绕过去的？" },
-      { "id": "A1.problem.q05", "en": "Think back — when did you first notice this, and what were you looking at right then?", "zh": "回想一下——你第一次注意到这个问题是什么时候？当时你正看着什么？" },
-      { "id": "A1.problem.q06", "en": "Finish this out loud: \"The problem is that…\" — how does it end?", "zh": "把这句话说完：「问题就在于……」——后半句是什么？", "targets": ["solution_as_problem", "label_domain"] },
-      { "id": "A1.problem.q07", "en": "Pin it down for me — what exactly goes wrong, and at what moment?", "zh": "帮我钉死它——到底是什么出了问题？是在哪一刻出的？", "targets": ["label_domain"] },
-      { "id": "A1.problem.q08", "en": "If someone said \"that's just a generic complaint\", how would you show them it's sharper than that?", "zh": "如果有人说「这不就是句普通抱怨吗」，你怎么让他看出这比抱怨具体？", "targets": ["attribute_wish"] }
+      {
+        "id": "A1.problem.q01",
+        "en": "So for this person, what's not working right now?",
+        "zh": "对这个人来说，现在到底哪里不对劲？",
+        "targets": [
+          "solution_as_problem",
+          "sub:problem.stated_deficiency",
+          "sub:problem.attached_to_user"
+        ]
+      },
+      {
+        "id": "A1.problem.q02",
+        "en": "Forget what you're planning to make for a second — what happens today, as things are?",
+        "zh": "先不管你要做什么——今天、现在，事情是什么样的？",
+        "targets": [
+          "solution_as_problem",
+          "attribute_wish",
+          "sub:problem.stated_deficiency"
+        ]
+      },
+      {
+        "id": "A1.problem.q03",
+        "en": "Out of all of it, which part is hardest for them?",
+        "zh": "这一整件事里，最让他头疼的是哪一部分？",
+        "targets": [
+          "sub:problem.stated_deficiency",
+          "sub:problem.attached_to_user"
+        ]
+      },
+      {
+        "id": "A1.problem.q04",
+        "en": "When it gets in their way, what do they end up doing to get around it?",
+        "zh": "被卡住的时候，他都是怎么绕过去的？",
+        "targets": [
+          "sub:problem.attached_to_user"
+        ]
+      },
+      {
+        "id": "A1.problem.q05",
+        "en": "Think back — when did you first notice this, and what were you looking at right then?",
+        "zh": "回想一下——你第一次注意到这个问题是什么时候？当时你正看着什么？",
+        "targets": [
+          "sub:problem.stated_deficiency"
+        ]
+      },
+      {
+        "id": "A1.problem.q06",
+        "en": "Finish this out loud: \"The problem is that…\" — how does it end?",
+        "zh": "把这句话说完：「问题就在于……」——后半句是什么？",
+        "targets": [
+          "solution_as_problem",
+          "label_domain",
+          "sub:problem.stated_deficiency"
+        ]
+      },
+      {
+        "id": "A1.problem.q07",
+        "en": "Pin it down for me — what exactly goes wrong, and at what moment?",
+        "zh": "帮我钉死它——到底是什么出了问题？是在哪一刻出的？",
+        "targets": [
+          "label_domain",
+          "sub:problem.stated_deficiency"
+        ]
+      },
+      {
+        "id": "A1.problem.q08",
+        "en": "If someone said \"that's just a generic complaint\", how would you show them it's sharper than that?",
+        "zh": "如果有人说「这不就是句普通抱怨吗」，你怎么让他看出这比抱怨具体？",
+        "targets": [
+          "attribute_wish",
+          "sub:problem.stated_deficiency"
+        ]
+      }
     ],
     "context": [
-      { "id": "A1.context.q01", "en": "Where does this actually happen?", "zh": "这件事实际上发生在哪儿？", "targets": ["no_situation"] },
-      { "id": "A1.context.q02", "en": "The moment it goes wrong — what are they in the middle of doing?", "zh": "出问题的那一刻，他手上正在干什么？", "targets": ["no_situation", "context_is_persona_attribute", "coherence_mismatch"] },
-      { "id": "A1.context.q03", "en": "When does this usually hit — what time of day, and how often?", "zh": "这事一般什么时候冒出来？一天里的哪个时段，多久一次？", "targets": ["no_situation"] },
-      { "id": "A1.context.q04", "en": "Right then, what else is going on around them?", "zh": "就在那个时候，他周围还发生着什么？" },
-      { "id": "A1.context.q05", "en": "If I were standing next to them when this happens, what would I see?", "zh": "如果这事发生时我就站在他旁边，我会看到什么？", "targets": ["context_is_persona_attribute"] },
-      { "id": "A1.context.q06", "en": "Each time it happens, how long does it drag on?", "zh": "每次发生，这情况要拖多久？" },
-      { "id": "A1.context.q07", "en": "Who else is around when this happens?", "zh": "这事发生的时候，旁边还有谁在？" },
-      { "id": "A1.context.q08", "en": "What has to line up around them for this to even happen?", "zh": "周围得凑齐什么条件，这个问题才会冒出来？" }
+      {
+        "id": "A1.context.q01",
+        "en": "Where does this actually happen?",
+        "zh": "这件事实际上发生在哪儿？",
+        "targets": [
+          "no_situation",
+          "sub:context.place"
+        ]
+      },
+      {
+        "id": "A1.context.q02",
+        "en": "The moment it goes wrong — what are they in the middle of doing?",
+        "zh": "出问题的那一刻，他手上正在干什么？",
+        "targets": [
+          "no_situation",
+          "context_is_persona_attribute",
+          "coherence_mismatch",
+          "sub:context.occasion"
+        ]
+      },
+      {
+        "id": "A1.context.q03",
+        "en": "When does this usually hit — what time of day, and how often?",
+        "zh": "这事一般什么时候冒出来？一天里的哪个时段，多久一次？",
+        "targets": [
+          "no_situation",
+          "sub:context.occasion"
+        ]
+      },
+      {
+        "id": "A1.context.q04",
+        "en": "Right then, what else is going on around them?",
+        "zh": "就在那个时候，他周围还发生着什么？",
+        "targets": [
+          "sub:context.place"
+        ]
+      },
+      {
+        "id": "A1.context.q05",
+        "en": "If I were standing next to them when this happens, what would I see?",
+        "zh": "如果这事发生时我就站在他旁边，我会看到什么？",
+        "targets": [
+          "context_is_persona_attribute",
+          "sub:context.place"
+        ]
+      },
+      {
+        "id": "A1.context.q06",
+        "en": "Each time it happens, how long does it drag on?",
+        "zh": "每次发生，这情况要拖多久？",
+        "targets": [
+          "sub:context.occasion"
+        ]
+      },
+      {
+        "id": "A1.context.q07",
+        "en": "Who else is around when this happens?",
+        "zh": "这事发生的时候，旁边还有谁在？",
+        "targets": [
+          "sub:context.place"
+        ]
+      },
+      {
+        "id": "A1.context.q08",
+        "en": "What has to line up around them for this to even happen?",
+        "zh": "周围得凑齐什么条件，这个问题才会冒出来？",
+        "targets": [
+          "sub:context.occasion"
+        ]
+      }
     ],
     "justification": [
-      { "id": "A1.justification.q01", "en": "Why is this worth solving at all?", "zh": "这件事究竟为什么值得去解决？", "targets": ["no_stakes"] },
-      { "id": "A1.justification.q02", "en": "If nothing changes, what happens to them?", "zh": "如果一切照旧，这个人会怎么样？", "targets": ["restates_cause", "no_stakes"] },
-      { "id": "A1.justification.q03", "en": "What is this costing them — time, energy, comfort, something else?", "zh": "这件事让他搭进去了什么——时间、精力、舒服，还是别的？", "targets": ["restates_problem"] },
-      { "id": "A1.justification.q04", "en": "Say this keeps happening every day — what does that start to do to them?", "zh": "假如这事天天都来一遍——时间一长，会对他造成什么？", "targets": ["restates_cause"] },
-      { "id": "A1.justification.q05", "en": "When they're stuck with this, who else feels it?", "zh": "他被这事困住的时候，还有谁跟着受影响？" },
-      { "id": "A1.justification.q06", "en": "Imagine it's just gone tomorrow — what changes in their day?", "zh": "想象这问题明天突然消失了——他的一天会有什么不一样？", "targets": ["restates_problem"] },
-      { "id": "A1.justification.q07", "en": "They've got other problems too — why does this one jump the queue?", "zh": "他手上麻烦事不止这一件——凭什么这件排最前面？" },
-      { "id": "A1.justification.q08", "en": "Someone says \"that's too small to bother with\" — what do you say back?", "zh": "有人说「这点小事犯不着」——你怎么回他？", "targets": ["no_stakes"] }
+      {
+        "id": "A1.justification.q01",
+        "en": "Why is this worth solving at all?",
+        "zh": "这件事究竟为什么值得去解决？",
+        "targets": [
+          "no_stakes",
+          "sub:justification.consequence"
+        ]
+      },
+      {
+        "id": "A1.justification.q02",
+        "en": "If nothing changes, what happens to them?",
+        "zh": "如果一切照旧，这个人会怎么样？",
+        "targets": [
+          "restates_cause",
+          "no_stakes",
+          "sub:justification.consequence"
+        ]
+      },
+      {
+        "id": "A1.justification.q03",
+        "en": "What is this costing them — time, energy, comfort, something else?",
+        "zh": "这件事让他搭进去了什么——时间、精力、舒服，还是别的？",
+        "targets": [
+          "restates_problem",
+          "sub:justification.consequence"
+        ]
+      },
+      {
+        "id": "A1.justification.q04",
+        "en": "Say this keeps happening every day — what does that start to do to them?",
+        "zh": "假如这事天天都来一遍——时间一长，会对他造成什么？",
+        "targets": [
+          "restates_cause",
+          "sub:justification.consequence"
+        ]
+      },
+      {
+        "id": "A1.justification.q05",
+        "en": "When they're stuck with this, who else feels it?",
+        "zh": "他被这事困住的时候，还有谁跟着受影响？",
+        "targets": [
+          "sub:justification.consequence"
+        ]
+      },
+      {
+        "id": "A1.justification.q06",
+        "en": "Imagine it's just gone tomorrow — what changes in their day?",
+        "zh": "想象这问题明天突然消失了——他的一天会有什么不一样？",
+        "targets": [
+          "restates_problem",
+          "sub:justification.linked_to_problem"
+        ]
+      },
+      {
+        "id": "A1.justification.q07",
+        "en": "They've got other problems too — why does this one jump the queue?",
+        "zh": "他手上麻烦事不止这一件——凭什么这件排最前面？",
+        "targets": [
+          "sub:justification.linked_to_problem"
+        ]
+      },
+      {
+        "id": "A1.justification.q08",
+        "en": "Someone says \"that's too small to bother with\" — what do you say back?",
+        "zh": "有人说「这点小事犯不着」——你怎么回他？",
+        "targets": [
+          "no_stakes",
+          "sub:justification.consequence"
+        ]
+      }
     ],
     "evidence": [
-      { "id": "A1.evidence.q01", "en": "How do you know this is real, and not just a feeling?", "zh": "你怎么知道这是真事，而不只是一种感觉？", "targets": ["unsourced_claim"] },
-      { "id": "A1.evidence.q02", "en": "Who's told you about this — and what exactly did they say?", "zh": "谁跟你说起过这事？他原话是怎么说的？", "targets": ["unsourced_claim"] },
-      { "id": "A1.evidence.q03", "en": "What have you seen with your own eyes, and when was that?", "zh": "你亲眼见过什么？是在什么时候？", "targets": ["benefit_source_only"] },
-      { "id": "A1.evidence.q04", "en": "How many people have you actually watched or talked to about this?", "zh": "为这事你真正观察过、聊过的有几个人？", "targets": ["unsourced_claim", "benefit_source_only"] },
-      { "id": "A1.evidence.q05", "en": "When you looked beyond your own experience, what did you find?", "zh": "跳出你自己的经历去查过之后，你找到了什么？" },
-      { "id": "A1.evidence.q06", "en": "If you had to photograph this to show someone, what would you aim the camera at?", "zh": "如果要拍张照让别人看懂这个情况，你会把镜头对准什么？", "targets": ["artifact_reference"] },
-      { "id": "A1.evidence.q07", "en": "What numbers could you put on it — how often, how bad?", "zh": "这事能用什么数字说清楚——多常发生、有多严重？", "targets": ["self_rating", "unsourced_claim"] },
-      { "id": "A1.evidence.q08", "en": "Picture the biggest doubter you know — what would they need to see before they believed you?", "zh": "想一个最不信你的人——他得看到什么才肯信？", "targets": ["self_rating"] }
+      {
+        "id": "A1.evidence.q01",
+        "en": "How do you know this is real, and not just a feeling?",
+        "zh": "你怎么知道这是真事，而不只是一种感觉？",
+        "targets": [
+          "unsourced_claim",
+          "sub:evidence.checkable_source"
+        ]
+      },
+      {
+        "id": "A1.evidence.q02",
+        "en": "Who's told you about this — and what exactly did they say?",
+        "zh": "谁跟你说起过这事？他原话是怎么说的？",
+        "targets": [
+          "unsourced_claim",
+          "sub:evidence.checkable_source",
+          "sub:evidence.supports_problem"
+        ]
+      },
+      {
+        "id": "A1.evidence.q03",
+        "en": "What have you seen with your own eyes, and when was that?",
+        "zh": "你亲眼见过什么？是在什么时候？",
+        "targets": [
+          "benefit_source_only",
+          "sub:evidence.checkable_source",
+          "sub:evidence.supports_problem"
+        ]
+      },
+      {
+        "id": "A1.evidence.q04",
+        "en": "How many people have you actually watched or talked to about this?",
+        "zh": "为这事你真正观察过、聊过的有几个人？",
+        "targets": [
+          "unsourced_claim",
+          "benefit_source_only",
+          "sub:evidence.checkable_source"
+        ]
+      },
+      {
+        "id": "A1.evidence.q05",
+        "en": "When you looked beyond your own experience, what did you find?",
+        "zh": "跳出你自己的经历去查过之后，你找到了什么？",
+        "targets": [
+          "sub:evidence.checkable_source"
+        ]
+      },
+      {
+        "id": "A1.evidence.q06",
+        "en": "If you had to photograph this to show someone, what would you aim the camera at?",
+        "zh": "如果要拍张照让别人看懂这个情况，你会把镜头对准什么？",
+        "targets": [
+          "artifact_reference",
+          "sub:evidence.supports_problem"
+        ]
+      },
+      {
+        "id": "A1.evidence.q07",
+        "en": "What numbers could you put on it — how often, how bad?",
+        "zh": "这事能用什么数字说清楚——多常发生、有多严重？",
+        "targets": [
+          "self_rating",
+          "unsourced_claim",
+          "sub:evidence.checkable_source"
+        ]
+      },
+      {
+        "id": "A1.evidence.q08",
+        "en": "Picture the biggest doubter you know — what would they need to see before they believed you?",
+        "zh": "想一个最不信你的人——他得看到什么才肯信？",
+        "targets": [
+          "self_rating",
+          "sub:evidence.supports_problem"
+        ]
+      }
     ]
   }
 }

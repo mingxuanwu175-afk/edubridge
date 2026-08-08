@@ -65,7 +65,9 @@
     "_status_sub_element_partial": "PROVISIONAL (S2-J3, 2026-08-08) — wording pending the pause-2 table. Verb rule: this path ran no detector over the draft, so it says CONFIRMED / STILL OPEN, not detected / not detected. {landed} and {open} are joined DIMENSION labels only, never content words.",
     "sub_element_partial": "This answer confirms: {landed}. Still open: {open}.",
     "sub_element_open_only": "Still open: {open}.",
-    "sub_element_join": ", "
+    "sub_element_join": ", ",
+    "_status_stopped": "PROVISIONAL (S2-J2, 2026-08-08) — pending the pause-2 table. ONE sentence true of BOTH stop states (sub-element budget spent / checkpoint fuse): invariant 8 asks copy to be true, not to expose the state machine. No failure or giving-up tone, nothing that steers content, and no 'detected' — this path ran no detector over the draft.",
+    "stopped": "That is as far as the questions go for this checkpoint this round. It stays open — edit your draft and scan again to pick it up from the new text."
   },
   "low_information": {
     "title": "Not much to read yet",

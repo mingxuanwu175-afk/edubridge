@@ -184,51 +184,93 @@ describe("selectQuestion freshness ordering (增补 D)", () => {
   });
 
   it("both labels present, sub-element fresher → sub-element wins", () => {
-    expect(selectQuestion(bank, "j", 0, [], [code("scan"), sub("answer")])!.id).toBe("q3");
+    expect(selectQuestion(bank, "j", 0, [], [code("scan"), sub("answer")])!.question.id).toBe("q3");
   });
 
   it("the rule is freshness, not type: a fresher reason code beats a stale sub-element", () => {
     // This is the case that proves the ordering is not "sub-elements always
     // win" wearing a freshness costume.
-    expect(selectQuestion(bank, "j", 0, [], [sub("scan"), code("answer")])!.id).toBe("q2");
+    expect(selectQuestion(bank, "j", 0, [], [sub("scan"), code("answer")])!.question.id).toBe("q2");
   });
 
   it("same event → sub-element first, as the tiebreak within one event", () => {
-    expect(selectQuestion(bank, "j", 0, [], [code("scan"), sub("scan")])!.id).toBe("q3");
+    expect(selectQuestion(bank, "j", 0, [], [code("scan"), sub("scan")])!.question.id).toBe("q3");
   });
 
   it("only a sub-element label", () => {
-    expect(selectQuestion(bank, "j", 0, [], [sub("answer")])!.id).toBe("q3");
+    expect(selectQuestion(bank, "j", 0, [], [sub("answer")])!.question.id).toBe("q3");
   });
 
   it("only a reason code", () => {
-    expect(selectQuestion(bank, "j", 0, [], [code("scan")])!.id).toBe("q2");
+    expect(selectQuestion(bank, "j", 0, [], [code("scan")])!.question.id).toBe("q2");
   });
 
   it("neither → the pure ladder", () => {
-    expect(selectQuestion(bank, "j", 0, [], [])!.id).toBe("q1");
-    expect(selectQuestion(bank, "j", 0, [])!.id).toBe("q1");
+    expect(selectQuestion(bank, "j", 0, [], [])!.question.id).toBe("q1");
+    expect(selectQuestion(bank, "j", 0, [])!.question.id).toBe("q1");
   });
 
   it("no targeted question at or below the rung → the next label, then the ladder", () => {
     // q3 sits at depth 2, so from rung 3 the sub-element has nothing to offer;
     // the reason code's q4 does. A label with no question must not consume the
     // turn and leave the student unasked.
-    expect(selectQuestion(bank, "j", 3, [], [sub("answer"), code("scan")])!.id).toBe("q4");
+    expect(selectQuestion(bank, "j", 3, [], [sub("answer"), code("scan")])!.question.id).toBe("q4");
   });
 
   it("a consumed target falls through to the next label", () => {
     expect(
-      selectQuestion(bank, "j", 0, ["q3"], [sub("answer"), code("scan")])!.id
+      selectQuestion(bank, "j", 0, ["q3"], [sub("answer"), code("scan")])!.question.id
     ).toBe("q2");
   });
 
-  it("every label exhausted → the ladder, never a repeat", () => {
+  it("every targeted question asked → the unasked ladder question", () => {
     const q = selectQuestion(bank, "j", 0, ["q2", "q3", "q4"], [sub("answer"), code("scan")]);
-    expect(q!.id).toBe("q1");
+    expect(q!.question.id).toBe("q1");
+  });
+
+  // S2-J2 cross-generation freshness.
+  it("prefers a session-unasked question for the target over any reuse", () => {
+    // q3 already asked, but q3 is the ONLY sub-element question; the reason
+    // code still has unasked q2, and freshness across the session outranks the
+    // stale sub-element label.
+    expect(
+      selectQuestion(bank, "j", 0, ["q3"], [sub("answer"), code("scan")])!.question.id
+    ).toBe("q2");
+  });
+
+  it("reuses only after the pool is exhausted, and takes the DEEPEST rung", () => {
+    // Everything asked. Reuse is allowed now — and must serve the sharpest
+    // question for the label, not the broad opener the student already answered.
+    const q = selectQuestion(bank, "j", 0, ["q1", "q2", "q3", "q4"], [code("scan")]);
+    expect(q!.question.id).toBe("q4");
+    expect(q!.matched).toBe("restates_cause");
+  });
+
+  it("reports WHICH label it was selected for", () => {
+    // The consumption rule rides on this: a question with two tags consumes
+    // only the one it was chosen for.
+    const twoTags: QuestionBank = {
+      ...bank,
+      sets: {
+        j: [
+          {
+            id: "q1",
+            en: "one?",
+            zh: "一？",
+            targets: ["sub:evidence.checkable_source", "sub:evidence.supports_problem"],
+          },
+        ],
+      },
+    };
+    const q = selectQuestion(twoTags, "j", 0, [], [
+      { label: "sub:evidence.supports_problem", from: "answer", kind: "sub_element" },
+    ]);
+    expect(q!.matched).toBe("sub:evidence.supports_problem");
+    // the co-tag is NOT what it was chosen for, so it is not consumed
+    expect(q!.matched).not.toBe("sub:evidence.checkable_source");
   });
 
   it("the legacy string form still behaves as a scan-derived reason code", () => {
-    expect(selectQuestion(bank, "j", 0, [], "restates_cause")!.id).toBe("q2");
+    expect(selectQuestion(bank, "j", 0, [], "restates_cause")!.question.id).toBe("q2");
   });
 });

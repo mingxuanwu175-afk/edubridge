@@ -10,7 +10,8 @@ import {
 import { selectConfirmation } from "@/lib/copy";
 import { isMockForced } from "@/lib/env";
 import { selectPriority } from "@/lib/priority";
-import { selectQuestion } from "@/lib/questions";
+import { selectQuestion, type TargetSignal } from "@/lib/questions";
+import { selectTarget, stopReason, type GenerationAttempt } from "@/lib/orchestration";
 import { sentenceContaining } from "@/lib/carry";
 import { callAnswerJudgment, type AnswerExchange } from "@/lib/ai/answer";
 import { applyAnswerGates } from "@/lib/answer-merge";
@@ -148,29 +149,67 @@ export async function POST(req: Request) {
 
   let nextQuestion: { id: string; pointId: string; en: string; zh: string } | null =
     null;
+  let nextTargetSubId: string | null = null;
+  let stopped = false;
+
+  // S2-J2: this attempt joins the generation's log, and everything the budget
+  // and the fuse need is derived from that log. `litUp` is what buys more road
+  // — a failed answer that still turned a half present resets the checkpoint's
+  // dead streak, because fatigue is meant to come from misfiring in a row, not
+  // from answering.
+  const priorAttempts = (parsed.data.generationAttempts ?? []) as GenerationAttempt[];
+  const litUp = Object.values(subElements).some((v) => v === "present");
+  const attempts: GenerationAttempt[] = [
+    ...priorAttempts,
+    {
+      checkpointId: pointId,
+      targetSubId: parsed.data.targetSubId ?? null,
+      satisfied: status === "satisfied",
+      litUp,
+    },
+  ];
+
   // Selected for both outcomes: on a miss the revise panel still leads, but
   // the same point's card now waits with the next, sharper question.
   if (nextCp) {
-    // P5: after two failed attempts on this point THIS generation, pull its
-    // next question straight to the sharpest rung (selectQuestion caps depth
-    // at the set's end); targeting still applies on top.
-    const failsThisGen =
-      (parsed.data.attemptsThisGen?.[pointId] ?? 0) +
-      (status === "missing" ? 1 : 0);
-    const rung =
-      nextCp.id === pointId && failsThisGen >= 2
-        ? Number.MAX_SAFE_INTEGER
-        : timesAfterAttempt[nextCp.id] ?? 0;
-    const q = selectQuestion(
-      pack.questions,
-      nextCp.question_set,
-      rung,
-      askedIds,
-      // J5: the client relays the last scan's failure label for each point.
-      parsed.data.targetLabels?.[nextCp.id] ?? null
-    );
-    if (q) {
-      nextQuestion = { id: q.id, pointId: nextCp.id, en: q.en, zh: q.zh };
+    const known: Record<string, "present" | "absent" | "unclear"> =
+      nextCp.id === pointId ? subElements : {};
+    const choice = selectTarget(nextCp, known, attempts);
+    if (choice === null && nextCp.id === pointId) {
+      // Stopped for THIS generation only. The gap stays open and visible; a
+      // re-scan resets the budget and re-judges from the new text.
+      stopped = stopReason(nextCp, known, attempts) !== null;
+    }
+    if (choice) {
+      nextTargetSubId = choice.subElement.id;
+      const signals: TargetSignal[] = [
+        { label: choice.subElement.id, from: "answer", kind: "sub_element" },
+      ];
+      const relayed = parsed.data.targetLabels?.[nextCp.id];
+      if (relayed) {
+        signals.push({ label: relayed, from: "scan", kind: "reason_code" });
+      }
+      const q = selectQuestion(
+        pack.questions,
+        nextCp.question_set,
+        choice.rung,
+        askedIds,
+        signals
+      );
+      if (q) {
+        nextQuestion = {
+          id: q.question.id,
+          pointId: nextCp.id,
+          en: q.question.en,
+          zh: q.question.zh,
+        };
+        // Consumption follows the SELECTED label, not the incidental co-tags a
+        // question happens to carry (architect clarification): a question is
+        // only evidence about the gap it was chosen for.
+        if (q.matched && q.matched !== choice.subElement.id) {
+          nextTargetSubId = q.matched.startsWith("sub:") ? q.matched : null;
+        }
+      }
     }
   }
 
@@ -209,6 +248,10 @@ export async function POST(req: Request) {
   // (which a fired gate makes false). Resolution lives in lib/answer-copy.ts.
   const reviseFor = (l: "en" | "zh"): string => {
     if (degraded) return getUiCopy(l).revise.degraded_body;
+    // S2-J2: questioning stopped for this checkpoint this round. One sentence
+    // covers both stop reasons — the student has no use for which internal
+    // budget ran out, and both readings of it are true.
+    if (stopped) return getUiCopy(l).revise.stopped;
     // S2-J3: when the answers landed one half and left another open, say so.
     // That is strictly more informative than any cause sentence and it is the
     // fix for the loop the product owner hit — being told nothing was found
@@ -250,6 +293,9 @@ export async function POST(req: Request) {
     pointId,
     status,
     cause,
+    subElements,
+    nextTargetSubId,
+    stopped,
     confirmation:
       status === "satisfied"
         ? {

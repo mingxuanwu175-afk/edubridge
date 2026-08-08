@@ -1,5 +1,19 @@
+import { getContentPack } from "@/content/registry";
 import { draftHash } from "@/lib/frame";
 import type { DowngradeCause, ProjectFrame } from "@/lib/types";
+
+/**
+ * Question text is READ FROM THE BANK BY ID, never copied here (architect
+ * ruling). S2-P1 rewrites these 40 questions; a copy would silently go stale
+ * while the fixture kept passing against wording the product no longer uses.
+ * By reference, the FA re-run that is already a deployment precondition for
+ * that rewrite re-verifies the fixtures against the NEW text automatically.
+ */
+function bankQuestion(set: string, id: string): string {
+  const q = getContentPack("A1")!.questions.sets[set]?.find((x) => x.id === id);
+  if (!q) throw new Error(`FA fixture references a question not in the bank: ${id}`);
+  return q.en;
+}
 
 /**
  * The FA family — the answer path's fixture bank (V1_SPRINT2_SPEC Batch 0).
@@ -134,7 +148,9 @@ export const ANSWER_FIXTURES: AnswerFixture[] = [
   },
 ];
 
-const COUNT_QUESTION = "How many people have you watched or talked to about this?";
+const COUNT_QUESTION = bankQuestion("evidence", "A1.evidence.q04");
+/** The real follow-up the orchestrator serves once E-a lands and E-b is open. */
+const WHO_SAID_QUESTION = bankQuestion("evidence", "A1.evidence.q02");
 
 /**
  * S2-J3 — the interaction law the product owner found in their own test:
@@ -163,16 +179,24 @@ const S2J3_FIXTURES: AnswerFixture[] = [
   {
     id: "FA-7_accumulated_fragments",
     pointId: "evidence",
-    question: "Who were they, and how did you reach them?",
-    answer: "my classmates in my row, during form time",
+    // Read from the bank: this is the question the orchestrator ACTUALLY
+    // serves after "3" lands E-a and leaves E-b open. A fixture that invents
+    // its own follow-up tests the accumulation mechanism against a question
+    // the product would never ask — and S2-J3's claim is about a real
+    // interaction law, so it has to be verified on the real interaction.
+    question: WHO_SAID_QUESTION,
+    answer: "my classmates in my row — they said they lose worksheets in the pile",
     priorAnswers: [{ question: COUNT_QUESTION, text: "3" }],
     expect: { status: "satisfied" },
     note:
-      "The two replies are one account: n=3 from the first, who and how from " +
-      "the second. Also the load-bearing case for 增补 A — the decisive " +
-      "material sits inside the SECOND answer, so a per-answer span check " +
-      "finds it whole. If a future fixture needs a span straddling both, that " +
-      "is the moment to reopen evidence_spans[], not before.",
+      "The two replies are one account: n=3 from the first, who they were and " +
+      "what they said from the second. Deliberately still fragmentary — no " +
+      "capital, an em dash, no full sentence — because the interaction law " +
+      "under test is that students answer the object, not the essay. The " +
+      "load-bearing case for 增补 A too: the decisive material sits whole " +
+      "inside the SECOND answer, so a per-answer span check finds it. If a " +
+      "future fixture ever needs a span straddling both, that is the moment " +
+      "to reopen evidence_spans[], not before.",
   },
 ];
 

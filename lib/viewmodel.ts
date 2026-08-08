@@ -8,7 +8,7 @@ import type {
   UiCopy,
 } from "./types";
 import { selectQuestion, type TargetSignal } from "./questions";
-import { selectSubElementTarget } from "./subelements";
+import { selectTarget, type GenerationAttempt } from "./orchestration";
 import type { QuestionHistory } from "./types";
 
 /**
@@ -53,17 +53,9 @@ export function buildScanViewModel(
 
   const history = questionHistory ?? { askedIds: [], timesTargeted: {} };
 
-  // S2-J2: "its target has not been asked this generation". Derived from the
-  // asked question ids rather than tracked as separate state — one source of
-  // truth, and it cannot drift out of sync with what was actually served.
-  const consumedTargets = new Set<string>();
-  for (const set of Object.values(questions.sets)) {
-    for (const q of set) {
-      if (history.askedIds.includes(q.id)) {
-        for (const t of q.targets ?? []) consumedTargets.add(t);
-      }
-    }
-  }
+  // S2-J2: a fresh scan starts a new generation, so the budget and the fuse
+  // both reset here. Stopping is always "for this round" — never a closed gap.
+  const attempts: GenerationAttempt[] = [];
 
   const rows: ChecklistRowVM[] = ordered.map((cp) => {
     const a = result.assessments.find((x) => x.pointId === cp.id);
@@ -75,13 +67,13 @@ export function buildScanViewModel(
       // within-event tiebreak; on the answer path the sub-element is genuinely
       // newer and leads for the real reason.
       const signals: TargetSignal[] = [];
-      const subTarget = selectSubElementTarget(
-        cp,
-        a?.subElements ?? {},
-        consumedTargets
-      );
-      if (subTarget) {
-        signals.push({ label: subTarget.id, from: "scan", kind: "sub_element" });
+      const choice = selectTarget(cp, a?.subElements ?? {}, attempts);
+      if (choice) {
+        signals.push({
+          label: choice.subElement.id,
+          from: "scan",
+          kind: "sub_element",
+        });
       }
       const code = a?.reasonCode ?? a?.cause ?? null;
       if (code) signals.push({ label: code, from: "scan", kind: "reason_code" });
@@ -89,11 +81,16 @@ export function buildScanViewModel(
       const q = selectQuestion(
         questions,
         cp.question_set,
-        history.timesTargeted[cp.id] ?? 0,
+        choice?.rung ?? history.timesTargeted[cp.id] ?? 0,
         history.askedIds,
         signals
       );
-      if (q) question = { id: q.id, text: lang === "zh" ? q.zh : q.en };
+      if (q) {
+        question = {
+          id: q.question.id,
+          text: lang === "zh" ? q.question.zh : q.question.en,
+        };
+      }
     }
     return {
       pointId: cp.id,

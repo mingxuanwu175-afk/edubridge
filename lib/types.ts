@@ -393,6 +393,9 @@ export const UiCopySchema = z.object({
     sub_element_partial: z.string(),
     sub_element_open_only: z.string(),
     sub_element_join: z.string(),
+    // S2-J2, provisional. ONE sentence true of both stop states.
+    _status_stopped: z.string().optional(),
+    stopped: z.string(),
   }),
   low_information: z.object({ title: z.string(), body: z.string() }),
   degraded: z.object({ banner_title: z.string(), banner_body: z.string() }),
@@ -697,6 +700,20 @@ export const AnswerRequestSchema = z.object({
   priorAnswers: z
     .array(z.object({ questionId: z.string(), text: z.string() }))
     .optional(),
+  // S2-J2 orchestration: this generation's attempt log. Everything the budget
+  // and fuse need is derived from it, so there are no counters to drift.
+  generationAttempts: z
+    .array(
+      z.object({
+        checkpointId: z.string(),
+        targetSubId: z.string().nullable(),
+        satisfied: z.boolean(),
+        litUp: z.boolean(),
+      })
+    )
+    .optional(),
+  /** which sub-element the question being answered was aimed at */
+  targetSubId: z.string().nullable().optional(),
   lang: z.enum(["en", "zh"]).optional(),
   mock: z.boolean().optional(),
 });
@@ -726,6 +743,16 @@ export const AnswerResponseSchema = z.object({
   // detected instead of a fixed per-checkpoint absence claim. null = a plain
   // miss with no sharper signal, which the per-checkpoint copy states honestly.
   cause: DowngradeCauseSchema.nullable().default(null),
+  // S2-J3: language-neutral sub-element states from this answer, so the client
+  // can tell whether anything lit up (the fuse's reset condition) without
+  // re-deriving it from rendered rows.
+  subElements: z
+    .record(z.string(), z.enum(["present", "absent", "unclear"]))
+    .default({}),
+  /** S2-J2: which sub-element the NEXT question is aimed at, null if none */
+  nextTargetSubId: z.string().nullable().default(null),
+  /** S2-J2: questioning stopped for this checkpoint this generation */
+  stopped: z.boolean().default(false),
   // Bilingual for the same reason as the scan views (W1): the panel a student
   // is looking at must survive a language toggle without a round-trip.
   confirmation: z.object({ en: z.string(), zh: z.string() }).nullable(),

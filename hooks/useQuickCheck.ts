@@ -106,6 +106,22 @@ export interface QuickCheckState {
    * edited away.
    */
   answersThisGen: Record<string, { questionId: string; text: string }[]>;
+  /**
+   * S2-J2: this generation's attempt log. The budget (per sub-element) and the
+   * fuse (per checkpoint) are DERIVED from it server-side, so there are no
+   * counters here to fall out of step. Cleared on every scan — stopping is
+   * always "for this round", never a closed gap.
+   */
+  generationAttempts: {
+    checkpointId: string;
+    targetSubId: string | null;
+    satisfied: boolean;
+    litUp: boolean;
+  }[];
+  /** which sub-element the question now on screen is aimed at */
+  activeTargetSubId: string | null;
+  /** checkpoints whose questioning stopped for this generation */
+  stoppedThisGen: string[];
   questionHistory: QuestionHistory;
   /**
    * Which checkpoint the Fix Next card is on. Stored as an ID, not as
@@ -141,6 +157,9 @@ export const initialState: QuickCheckState = {
   projectFrame: null,
   attemptsThisGen: {},
   answersThisGen: {},
+  generationAttempts: [],
+  activeTargetSubId: null,
+  stoppedThisGen: [],
   questionHistory: { askedIds: [], timesTargeted: {} },
   activePointId: null,
   answerDraft: "",
@@ -283,6 +302,9 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         // a fresh scan opens a new generation: parked points get 3 new tries
         attemptsThisGen: {},
         answersThisGen: {},
+        generationAttempts: [],
+        activeTargetSubId: null,
+        stoppedThisGen: [],
         activePointId: view.priority?.pointId ?? null,
         answerDraft: "",
         firstScanCount:
@@ -361,6 +383,27 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         };
       };
 
+      // S2-J2: every attempt joins the log, satisfied or not. A satisfied one
+      // charges no budget, but it still ends the checkpoint's dead streak and
+      // still counts as having asked about its sub-element — coverage is about
+      // what was asked, the budget about what misfired.
+      const generationAttempts = [
+        ...state.generationAttempts,
+        {
+          checkpointId: r.pointId,
+          targetSubId: state.activeTargetSubId,
+          satisfied: r.status === "satisfied",
+          // "Lit up" = a half turned present on this attempt, which resets the
+          // dead streak: fatigue comes from misfiring in a row, not from
+          // answering.
+          litUp: Object.values(r.subElements ?? {}).some((v) => v === "present"),
+        },
+      ];
+      const activeTargetSubId = r.nextTargetSubId ?? null;
+      const stoppedThisGen = r.stopped
+        ? [...new Set([...state.stoppedThisGen, r.pointId])]
+        : state.stoppedThisGen;
+
       if (r.status === "satisfied") {
         const statuses = {
           ...state.statuses,
@@ -379,6 +422,9 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           confirmation: r.confirmation,
           questionHistory,
           answers,
+          generationAttempts,
+          activeTargetSubId,
+          stoppedThisGen,
           confirmedByAnswer: state.confirmedByAnswer.includes(r.pointId)
             ? state.confirmedByAnswer
             : [...state.confirmedByAnswer, r.pointId],
@@ -395,6 +441,9 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         revisePrompt: r.revisePrompt,
         questionHistory,
         answers,
+        generationAttempts,
+        activeTargetSubId,
+        stoppedThisGen,
         attemptsThisGen: {
           ...state.attemptsThisGen,
           [r.pointId]: (state.attemptsThisGen[r.pointId] ?? 0) + 1,
@@ -684,6 +733,8 @@ export function useQuickCheck(
           projectFrame: state.projectFrame,
           attemptsThisGen: state.attemptsThisGen,
           priorAnswers: state.answersThisGen[active.priority.pointId] ?? [],
+          generationAttempts: state.generationAttempts,
+          targetSubId: state.activeTargetSubId,
           questionHistory: state.questionHistory,
           lang: state.lang,
           mock: new URLSearchParams(window.location.search).has("mock"),
@@ -702,7 +753,7 @@ export function useQuickCheck(
     } catch {
       dispatch({ type: "ANSWER_FAIL", seq, error: errorCopy.answerFailed });
     }
-  }, [criterionId, state.views, state.lang, state.activePointId, state.answerDraft, state.draft, state.statuses, state.targetLabels, state.projectFrame, state.attemptsThisGen, state.answersThisGen, state.questionHistory, errorCopy.answerFailed]);
+  }, [criterionId, state.views, state.lang, state.activePointId, state.answerDraft, state.draft, state.statuses, state.targetLabels, state.projectFrame, state.attemptsThisGen, state.answersThisGen, state.generationAttempts, state.activeTargetSubId, state.questionHistory, errorCopy.answerFailed]);
 
   const reset = useCallback(() => {
     clearSession();

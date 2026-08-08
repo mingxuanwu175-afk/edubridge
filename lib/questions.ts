@@ -36,13 +36,28 @@ function byFreshness(a: TargetSignal, b: TargetSignal): number {
   return kindRank(a) - kindRank(b);
 }
 
+/**
+ * The chosen question AND the label it was chosen FOR.
+ *
+ * `matched` matters because of the consumption rule (architect clarification):
+ * a question carrying two target tags consumes only the one it was SELECTED
+ * for. Counting an incidental co-tag as covered would treat a possibility as a
+ * fact — the student answers q02 aimed at "what did they say", and the system
+ * then refuses to ever ask about the source itself because that tag rode along.
+ */
+export interface QuestionChoice {
+  question: Question;
+  /** the target label this question was selected for, or null for the ladder */
+  matched: string | null;
+}
+
 export function selectQuestion(
   bank: QuestionBank,
   questionSet: string,
   timesTargeted: number,
   askedIds: ReadonlySet<string> | string[],
   target?: string | null | TargetSignal[]
-): Question | null {
+): QuestionChoice | null {
   const set = bank.sets[questionSet];
   if (!set || set.length === 0) return null;
 
@@ -59,22 +74,39 @@ export function selectQuestion(
   // Each label in turn: the freshest that has an unasked question at or below
   // the current rung wins. A label with no question available is simply passed
   // over — it must not consume the turn and leave the student unasked.
+  //
+  // `asked` is SESSION-wide, not per generation, so a re-scan never serves the
+  // same question again while the bank still has an unasked one for that
+  // target — the "why is it asking me this again" complaint.
   for (const signal of signals) {
     for (let i = startIndex; i < set.length; i++) {
       if (!asked.has(set[i].id) && set[i].targets?.includes(signal.label)) {
-        return set[i];
+        return { question: set[i], matched: signal.label };
       }
     }
   }
 
   // Walk forward from the scheduled question past anything already asked.
   for (let i = startIndex; i < set.length; i++) {
-    if (!asked.has(set[i].id)) return set[i];
+    if (!asked.has(set[i].id)) return { question: set[i], matched: null };
   }
   // Everything from the scheduled point on is used up; take the earliest
   // unasked one instead of repeating.
   for (let i = 0; i < startIndex; i++) {
-    if (!asked.has(set[i].id)) return set[i];
+    if (!asked.has(set[i].id)) return { question: set[i], matched: null };
   }
-  return null; // bank exhausted for this checkpoint in this session
+  // Nothing unasked is left anywhere in the set. ONLY NOW is reuse allowed,
+  // and it takes the DEEPEST question for the target: if a student must see a
+  // question twice, it should be the sharpest one, not the broad opener they
+  // already answered. An unasked question — even an untargeted one — always
+  // beats a repeat, which is why this sits below the ladder rather than beside
+  // the targeted pass.
+  for (const signal of signals) {
+    for (let i = set.length - 1; i >= 0; i--) {
+      if (set[i].targets?.includes(signal.label)) {
+        return { question: set[i], matched: signal.label };
+      }
+    }
+  }
+  return set.length ? { question: set[set.length - 1], matched: null } : null;
 }

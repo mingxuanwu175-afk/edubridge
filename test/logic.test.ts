@@ -90,20 +90,25 @@ describe("selectQuestion", () => {
   const bank = pack.questions;
 
   it("serves the n-th question on the n-th targeting", () => {
-    expect(selectQuestion(bank, "persona", 0, [])!.id).toBe("A1.persona.q01");
-    expect(selectQuestion(bank, "persona", 1, ["A1.persona.q01"])!.id).toBe(
+    expect(selectQuestion(bank, "persona", 0, [])!.question.id).toBe("A1.persona.q01");
+    expect(selectQuestion(bank, "persona", 1, ["A1.persona.q01"])!.question.id).toBe(
       "A1.persona.q02"
     );
   });
 
   it("never repeats an asked question", () => {
     const q = selectQuestion(bank, "persona", 0, ["A1.persona.q01"]);
-    expect(q!.id).toBe("A1.persona.q02");
+    expect(q!.question.id).toBe("A1.persona.q02");
   });
 
-  it("returns null when the set is exhausted", () => {
+  it("reuses the deepest question rather than leaving the student unasked", () => {
+    // S2-J2 cross-generation freshness: exhaustion is no longer null. Every
+    // question having been asked ONCE, across the whole session, is not a
+    // reason to show nothing — it is a reason to show the sharpest one again.
     const all = bank.sets.persona.map((q) => q.id);
-    expect(selectQuestion(bank, "persona", 3, all)).toBeNull();
+    expect(selectQuestion(bank, "persona", 3, all)!.question.id).toBe(
+      bank.sets.persona[bank.sets.persona.length - 1].id
+    );
   });
 
   // J5: targeted selection — labels steer, the ladder still floors the depth.
@@ -123,21 +128,21 @@ describe("selectQuestion", () => {
     };
 
     it("takes the shallowest targeted question at depth ≥ the rung", () => {
-      expect(selectQuestion(tBank, "j", 0, [], "restates_cause")!.id).toBe("q2");
+      expect(selectQuestion(tBank, "j", 0, [], "restates_cause")!.question.id).toBe("q2");
     });
 
     it("never descends below the current rung for a target", () => {
       // rung 3: q3 (targets no_stakes) sits at depth 2 — too shallow; ladder wins
-      expect(selectQuestion(tBank, "j", 3, [], "no_stakes")!.id).toBe("q4");
+      expect(selectQuestion(tBank, "j", 3, [], "no_stakes")!.question.id).toBe("q4");
     });
 
     it("skips asked targeted questions to the next targeted one", () => {
-      expect(selectQuestion(tBank, "j", 0, ["q2"], "restates_cause")!.id).toBe("q4");
+      expect(selectQuestion(tBank, "j", 0, ["q2"], "restates_cause")!.question.id).toBe("q4");
     });
 
     it("unknown label falls back to the pure ladder", () => {
-      expect(selectQuestion(tBank, "j", 0, [], "solution_as_problem")!.id).toBe("q1");
-      expect(selectQuestion(tBank, "j", 0, [], null)!.id).toBe("q1");
+      expect(selectQuestion(tBank, "j", 0, [], "solution_as_problem")!.question.id).toBe("q1");
+      expect(selectQuestion(tBank, "j", 0, [], null)!.question.id).toBe("q1");
     });
   });
 });
@@ -379,7 +384,10 @@ describe("useQuickCheck reducer", () => {
     const failResponse = {
       pointId: "justification",
       status: "missing" as const,
-    cause: null,
+      cause: null,
+      subElements: {},
+      nextTargetSubId: null,
+      stopped: false,
       confirmation: null,
       revisePrompt: { en: "not yet", zh: "还没有" },
       degraded: false,
@@ -440,6 +448,9 @@ describe("useQuickCheck reducer", () => {
         pointId: "justification",
         status: "satisfied",
         cause: null,
+        subElements: {},
+        nextTargetSubId: null,
+        stopped: false,
         confirmation: { en: "confirmed", zh: "已确认" },
         revisePrompt: null,
         degraded: false,
