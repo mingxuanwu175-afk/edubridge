@@ -72,6 +72,15 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
 
 - Every `lib/` function gets a vitest unit test. Components: test the reducer, not pixels.
 - **Fixture regression is mandatory after any change to prompt/lexicon/model/merge/schema — as ONE full battle, never single-fixture reruns** (17 fixtures / 85 verdict points, gates per `docs/V1_SPRINT1_SPEC.md` J7 + `docs/TESTING.md`): every run ≥77/85 ×3; zero false-positive `satisfied` on F1/F3/F5/F6/F7; F2/F8 exact 5/5; F9 justification/evidence never `satisfied`; F10 evidence `satisfied`; priority 10/10 scoped to F1-F10; per-fixture hard gates incl. F11's `forbidden_copy_keys` assertion, F13 coherence causes, F14/F15 zero-coherence, FE-R2 tripwires; determinism per the ★2 protocol (set/adjacent flips legal, gate-crossing flips fatal; F15 must be ×3 identical).
+- **An inertness argument does not exempt a change from the battle — it may only defer it.**
+  When a merge/prompt/schema edit is claimed not to affect judgment (e.g. an added output
+  field computed from an already-derived value, cache key and prompt untouched), the battle
+  may be postponed, but no further than *immediately before the next judgment change lands* —
+  and it must run on the unchanged code, as a baseline, never bundled into the next feature's
+  acceptance run. Bundling destroys attribution: a regression would then have the new design,
+  the deferred edit, and model drift as candidate causes, with no way to separate them.
+  The claim itself must be written into the report, as Batch 0 §6 did, so a later baseline
+  turns it from an argument into a checked declaration.
 - `test/redlines.test.ts` runs over every string in every content JSON — it gates the build.
 - After AI-layer changes, verify degraded mode by removing the API key locally and running the full loop.
 
