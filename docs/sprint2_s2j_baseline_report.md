@@ -145,3 +145,70 @@ CONSEQUENCE 词表 60 条，对 17 题逐条跑（`test/results/lexicon-survey.t
 
 即：同一缺陷类的第二实例，性质为**潜在**而非**已显形**。J1.8-b 不覆盖它（答题路径不走
 `lib/merge.ts`）。按裁定只报不修，单独裁。
+
+---
+
+# 附录 B · 修后新基线（2026-08-08，`1251de0`）
+
+原始数据：`test/results/regression-2026-08-08T06-25-38-974Z.json`。6 分 50 秒，51 次调用。
+
+## B.1 J1.8-b 生效，三条预测逐条命中，无第四处变化
+
+| 预测（附录 A.2，开火前已提交） | 实测 | |
+|---|---|---|
+| F11.justification `m`→`u` | 三轮均 `uncertain` + `model_uncertain` + 诚实串 | ✔ |
+| F9.justification `m`→`u` | 三轮均 `uncertain`；F9 从此不再出现在任何扣分清单 | ✔ |
+| F7.justification `m`→`u` | 三轮均 `uncertain`，落在声明集内 | ✔ |
+| 其余 14 题不受影响 | 未出现任何第四处由本规则引起的变化 | ✔ |
+
+F10 的 justification 三轮仍为 `missing`（无 CONSEQUENCE 命中，规则够不到）——边界钉的
+预测在真实采样里成立。
+
+## B.2 门槛：硬门全清，分数上升，确定性干净
+
+| 门 | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| 85 点 | 81 | 82 | **85** |
+| **硬门失败** | **NONE** | **NONE** | **NONE** |
+| 假阳性 satisfied | 0 | 0 | 0 |
+| F2 / F8 精确 | 5/5 · 5/5 | 5/5 · 5/5 | 5/5 · 5/5 |
+| priority（F1-F10） | **9/10** | 10/10 | 10/10 |
+| 非法翻转（★2） | `disallowedFlips: []` —— 三轮之间零越门翻转 |
+
+**F11 关闭**：`neverStatus` 与 forbidden-key 两条门在三轮均不再触发。
+run 3 拿到 **85/85 满分**——此前从未出现过（round 14 最好 83）。
+
+## B.3 唯一失败：run 1 的 priority 9/10 —— 与 J1.8-b 无关
+
+失败点：`F10_survey_attribution` run 1 的 **persona 由 `uncertain` 漂到 `satisfied`**
+（同轮 context 由 `satisfied` 漂到 `uncertain`）。F10 的 `expectedPriority` 是 `persona`；
+persona 一旦 satisfied 就不可能再是优先项，于是计算出的 priority 与期望不符，10 → 9。
+
+**归因：不是 J1.8-b。** 三条独立证据：
+
+1. **范围**：规则只在 `justification` 上开火，range 由范围钉锁死。漂的是 persona 与 context。
+2. **触发条件**：F10 **无 CONSEQUENCE 命中**（附录 A.1 的普查，开火前已提交）——规则对 F10
+   结构上不可能触发。
+3. **观测**：F10 的 justification 修前修后都是 `missing`，一格未动。
+
+结论：**模型在 F10.persona 上的采样漂移**。该格在此前 6 轮（round 14 ×3 + 修前基线 ×3）
+均稳定为 `ussms`，本次 1/3 漂移，累计观测 1/9。
+
+## B.4 停手，不叠加修复 —— 并附两点供裁定
+
+按裁定「F11 之外其他格破门 → 停手出报告」，已停手。不动 F10、不重跑。两点观察：
+
+**① F10.persona 的 satisfied 在语义上属于假阳性人群类。**
+F10 文本是「In the survey of 50 students… Most respondents…」——典型的泛化受众，没有具体
+的人。判 satisfied 与 F1/F3 被 FP 门盯住的那类错误同型。但 **F10 不在 FP 门集合内**
+（FP_GATE = F1/F3/F5/F6/F7）。这次采样提示 F10.persona 可能也该进那个集合；是否补，请裁。
+
+**② priority 门没有与 ★2 对应的容忍机制，这是结构性的。**
+priority 在战役里由**实测状态**算出，却与**由期望状态向量推出的单一值**做硬相等比较。
+于是任何一次 F1-F10 范围内的状态漂移都会机械地把 priority 打破——即便 ★2 判定该次翻转
+合法（本轮 `disallowedFlips` 为空，F10.persona 的 u→s 属相邻、未越门）。
+
+也就是说：同一次翻转，★2 判它合法，priority 门判它致命。两套口径在同一份数据上给出相反
+结论。这是门的设计问题，不是产品缺陷——但按纪律我不自行调门。请裁：是给 priority 门配
+容忍（例如期望状态存在集合时，priority 期望随之成为集合），还是维持硬相等并接受它对采样
+更敏感。
