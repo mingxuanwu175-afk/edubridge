@@ -4,6 +4,68 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### V1 SPRINT 2 · BATCH 0 — the answer path gets the scan path's three defences (2026-08-08)
+
+Found by the product owner's own P12 self-test, in production: `here is a photo of her
+messy desk` was granted a green tick in the answer box, while the identical sentence
+correctly landed `uncertain + artifact_reference` on a scan. Sprint 1 built the artifact
+policy, the evidence-role policy and the coherence axis for one path and left the other on a
+two-field verdict. A second case (`here is a photo of my mom's bed`, in a project about a
+desk) passed the frame unchallenged AND explained itself with copy that did not match the
+real fault.
+
+**What shipped.** The model now reports `reason_code` / `frame_link` / `evidence_role` on the
+answer path too; `lib/answer-merge.ts` adjudicates them. Every veto is the host's — none is
+requested in the prompt, per the Sprint 1 repair discipline (deterministic reconciliation,
+never model self-discipline).
+
+**The one deliberate asymmetry: coherence outranks artifact here.** Architect ruling, and the
+reasoning is in the code because it *is* the ruling: on a scan, "this cannot be verified" is
+actionable — write the source into the text. On the answer path the question has already
+established the context, so an off-frame answer does not belong to this project at all, and
+naming the photo sends the student to a repair that fixes nothing. Invariant 8 asks the
+explanation to match the real fault, not merely to avoid stating a falsehood. This was not a
+sampling question: with the scan path's order ported verbatim, `artifact_reference` is a
+factual-gate cause and coherence only overwrites `null | benefit_source_only |
+model_uncertain`, so the coherence reading was **unreachable by construction**. Verified
+independently by the architect against `lib/merge.ts:326-330` before the ruling.
+
+**Two latent defects found on the way.**
+- The answer path used `zodOutputFormat`, which drops `enum` on the wire — so even `verdict`
+  was decoded unconstrained on the one path with no "uncertain" tier to fall back to. It now
+  ships a hand-written JSON Schema like the scan path.
+- The project frame was discarded after every merge. It now persists on `AnalysisResult`,
+  bound to a hash of the draft it was extracted from: an answer is never judged against the
+  context of a draft the student has since edited. Same class of error as a stale response.
+
+**Copy resolution is an explicit table, not a fallback chain.** Inheritance was built first
+and rejected on architect ruling: it would let any future scan-path row silently supply an
+unreviewed sentence to the answer path, and scan rows carry path-specific deixis ("the
+scanned text" — nothing was scanned here). That is the Batch 0 defect one level up, one path
+quietly inheriting another's material with nobody checking whether it holds on this side.
+Reuse is allowed but must be written down. The reachable `(checkpoint, cause)` set is
+**derived from the gate layer**, so adding a gate without adding copy is a red build rather
+than a quiet lie; every `unreachable` declaration is checked against that set rather than
+asserted (`label_domain` is additionally removed from the answer path's accepted reason
+codes, which is what makes its declaration true).
+
+**Copy.** Three answer-path rows, approved at pause ②. The architect corrected the first
+draft: "only the words in this answer are read here" is *false* — the judgment input includes
+the question, the draft context and the project frame — and the real reason a photo cannot be
+checked is the modality boundary (text only), not a scope boundary. Final wording states the
+modality.
+
+**FA battle (`docs/sprint2_batch0_fa_report.md`).** 5 fixtures × 3 runs, all gates held,
+every cell identical across runs, zero false greens, zero contradicting copy. FA-3 shows both
+gates firing with the priority resolving to coherence; FA-5 shows the same photo form
+on-frame resolving to artifact — the two refusals still tell their own truths. Reported
+honestly: `span_verification_failed` never fired in the battle (it needs a satisfied verdict
+with a fabricated span, which did not occur), so its coverage comes from three deterministic
+unit tests, not from sampling.
+
+Production re-verified after deploy: the original sentence is now refused, with the approved
+copy, and the checkpoint stays open.
+
 ### V1 SPRINT 1 — CLOSED (2026-08-07)
 
 Signed off by the architect on an **independent production re-test**, not on this repo's own
