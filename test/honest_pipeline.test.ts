@@ -340,6 +340,88 @@ describe("merge writes the true downgrade cause", () => {
     expect(j.rationaleKey).toBe("by_cause.justification.model_uncertain");
   });
 
+  // J1.8-b — the same defect through the bare-verdict form. Found by the S2-J
+  // step-0 baseline (run 2), where F11's justification came back "missing"
+  // with no reason code: nothing for the code-veto to veto, and the
+  // model_uncertain fallback is gated on "uncertain", so copy fell through to
+  // justification.missing.anchor_satisfied — a sentence denying the very
+  // consequence the lexicon had matched.
+
+  it("J1.8-b: a bare missing the CONSEQUENCE lexicon refutes resolves to uncertain", () => {
+    const r = merge(
+      ai({
+        justification: {
+          verdict: "missing",
+          evidence_span: null,
+          reason_code: null,
+        },
+      })
+    );
+    const j = point(r, "justification");
+    expect(j.status).toBe("uncertain"); // capped — never upgraded to satisfied
+    expect(j.cause).toBe("model_uncertain");
+    expect(j.evidenceQuote).toBeNull();
+    expect(j.rationaleKey).toBe("by_cause.justification.model_uncertain");
+  });
+
+  it("J1.8-b also catches the verdict the CODE veto leaves behind", () => {
+    // The ordering hazard the architect flagged: run J1.8-b before the code
+    // veto and "missing + restates_cause" has its code dropped, then the
+    // residual bare missing walks past into the same lying path.
+    const r = merge(
+      ai({
+        justification: {
+          verdict: "missing",
+          evidence_span: null,
+          reason_code: "restates_cause",
+        },
+      })
+    );
+    const j = point(r, "justification");
+    expect(j.reasonCode).toBeNull();
+    expect(j.status).toBe("uncertain");
+    expect(j.rationaleKey).toBe("by_cause.justification.model_uncertain");
+  });
+
+  it("J1.8-b is narrow: a bare missing with NO consequence token stays missing", () => {
+    // The boundary pin. F1/F10-class texts must not be lifted off missing —
+    // rules refute a contradicted absence claim, they never prove presence.
+    const text =
+      "Year 7 students at our school cannot reach the top shelf of the library returns trolley, so books pile up on the floor beside it. This is because the trolley was bought for the staff room and was never sized for children.";
+    const r = merge(
+      ai({
+        persona: { evidence_span: "Year 7 students at our school" },
+        problem: {
+          evidence_span: "cannot reach the top shelf of the library returns trolley",
+        },
+        context: { verdict: "uncertain", evidence_span: null },
+        justification: {
+          verdict: "missing",
+          evidence_span: null,
+          reason_code: null,
+        },
+        evidence: { verdict: "missing", evidence_span: null },
+      }),
+      text
+    );
+    const j = point(r, "justification");
+    expect(j.status).toBe("missing");
+    expect(j.cause).toBeNull();
+  });
+
+  it("J1.8-b is scoped to justification — no other checkpoint is reconciled", () => {
+    // BASE_TEXT has a consequence token, so a rule keyed on the text rather
+    // than the checkpoint would lift these too.
+    const r = merge(
+      ai({
+        context: { verdict: "missing", evidence_span: null },
+        evidence: { verdict: "missing", evidence_span: null },
+      })
+    );
+    expect(point(r, "context").status).toBe("missing");
+    expect(point(r, "evidence").status).toBe("missing");
+  });
+
   it("the veto is narrow: restates_cause stands where no consequence token exists", () => {
     const text =
       "Year 7 students at our school cannot reach the top shelf of the library returns trolley, so books pile up on the floor beside it. This is because the trolley was bought for the staff room and was never sized for children.";

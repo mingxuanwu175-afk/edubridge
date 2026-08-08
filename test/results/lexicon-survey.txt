@@ -1,0 +1,18 @@
+lexicon terms: 60
+ .   F1_vague_intent              expected=missing
+ .   F2_causal_trap               expected=missing
+ .   F3_selfrating_persona        expected=missing
+HIT  F4_full_pass                 expected=satisfied
+ .   F5_cause_not_stake           expected=missing
+HIT  F6_stakes_without_problem    expected=uncertain
+HIT  F7_sourced_but_faceless      expected=missing|uncertain
+HIT  F8_second_language           expected=uncertain
+HIT  F9_real_lowband_A            expected=uncertain
+ .   F10_survey_attribution       expected=missing
+HIT  F11_narrative_consequence    expected=uncertain|satisfied
+ .   F13_three_topic_platter      expected=missing|uncertain
+HIT  F14_same_project_facets      expected=satisfied
+ .   FE_R1_role1_only             expected=missing|uncertain
+HIT  FE_R2_role2_only             expected=satisfied|uncertain
+HIT  FE_BOTH_dual_role            expected=satisfied
+HIT  F15_long_text                expected=satisfied

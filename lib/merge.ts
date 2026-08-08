@@ -167,6 +167,39 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       reasonCode = null;
     }
 
+    // J1.8-b — the SAME defect through the bare-verdict form (S2-J step-0
+    // baseline, run 2). L2 returned justification "missing" with no reason
+    // code at all: the veto above had nothing to veto, and the
+    // model_uncertain fallback below is gated on "uncertain", so the cause
+    // stayed null and copy fell through to justification.missing.
+    // anchor_satisfied — a sentence asserting no consequence was detected, on
+    // the one fixture whose CONSEQUENCE lexicon plainly matches. The pipeline
+    // confirming a consequence while the copy layer denies it is invariant 8
+    // exactly; J1.8 closed the contradicted-code form and left this one open.
+    //
+    // Runs AFTER the veto on purpose. Placed before it, a
+    // "missing + restates_cause" verdict would have its code dropped and the
+    // residual bare missing would walk past this rule into the same lying
+    // path. One rule, both doors.
+    //
+    // Scope is deliberately narrow, as J1.8's was: justification only, the
+    // CONSEQUENCE lexicon only. Rules still prove nothing present — they
+    // refute a claim of absence, and the reconciliation is CAPPED at
+    // uncertain, so invariant 2 holds (uncertain is not satisfied).
+    //
+    // Cannot weaken an L1 absence proof: the lock branch above `continue`s,
+    // and for justification the gate IS `absent = !consequence`
+    // (rules/engine.ts), so a lock and a lexicon hit are mutually exclusive
+    // by construction. Downstream, the anchor gate only fires on satisfied,
+    // and coherence overwriting model_uncertain is the established, correct
+    // precedence — a sharper truth wins.
+    if (cp.id === "justification" && status === "missing" && consequencePresent) {
+      status = "uncertain";
+      source = "ai_downgraded";
+      span = null;
+      cause = "model_uncertain";
+    }
+
     // J3③: an unverifiable photo/attachment mention flagged by the model
     // becomes the honest cause (never on satisfied — the prompt forbids
     // satisfying on a mention, and a satisfied here means a real span passed).

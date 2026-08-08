@@ -88,3 +88,60 @@ F11_narrative_consequence.justification resolved forbidden copy key
 **若采纳，需要一场修复后的重新基线**（同为 8 月内，约 $0.6–1.2）；S2-J 实现在那之后开始。
 
 **不建议**放宽 F11 的 `neverStatus` —— 那是调门就绿，规格明令禁止；也不建议带病进 S2-J，否则验收战役会继承一条已知的说谎路径，且再次污染归因。
+
+---
+
+# 附录 A · J1.8-b 边界普查与波及面预测（写于新基线开火**之前**）
+
+裁定已批准 J1.8-b，并要求触发条件扩到「否决后残留的裸判决」。实现见 `lib/merge.ts`
+（code-veto 之后），条件 = `justification` 且存活状态 missing 且 CONSEQUENCE 命中 →
+`uncertain + model_uncertain + span=null`。
+
+## A.1 边界普查（前提不许默认成立）
+
+CONSEQUENCE 词表 60 条，对 17 题逐条跑（`test/results/lexicon-survey.txt`，
+由 `test/lexicon-survey.test.ts` 生成）：
+
+| 命中 | fixture | justification 期望 |
+|---|---|---|
+| — | F1 / F2 / F3 / **F5** / **F10** | missing |
+| — | F13 / FE_R1 | missing\|uncertain |
+| ✓ | F4 / F14 / F15 / FE_BOTH | satisfied |
+| ✓ | F6 / F8 / F9 | uncertain |
+| ✓ | FE_R2 | satisfied\|uncertain |
+| ✓ | **F7** | missing\|uncertain |
+| ✓ | **F11** | uncertain\|satisfied |
+
+**裁定点名的 F5 与 F10：均无命中**，边界钉的前提成立，不是默认成立。更强的结论是：
+**所有「唯一合法判决就是 missing」的题（F1/F2/F3/F5/F10）全部无命中**——J1.8-b 结构上
+够不到它们。这条已固化为单测（词表日后被加宽而破坏此性质，会在该处报红，而不是变成一次
+无法解释的战役回退）。
+
+## A.2 波及面预测（三处，其余不动）
+
+由普查推出，非事后拟合：
+
+1. **F11.justification**：`missing` → `uncertain`。目标格，两条硬门一起关。
+2. **F9.justification**：`missing` → `uncertain`。上一场基线 run 1 与 run 3 该格均为
+   `missing`、记为扣分（期望 uncertain）。**预测分数上升。**
+3. **F7.justification**：`missing` → `uncertain`。落在其声明容忍集 `{missing, uncertain}`
+   **之内**，分数与门槛均不受影响；但 `missing` 对该格从此不可达，需登记。
+4. 其余 14 题不受影响（规则只在 justification × missing × 词表命中三条同时成立时开火）。
+
+若实测出现第 4 处变化，即为预测之外，按裁定停手出报告，不叠加修复。
+
+## A.3 同类缺陷第二实例（只报不修，待单独裁定）
+
+答题路径的 justification 兜底文案：
+
+> EN: Your answer was read, and **no consequence of leaving the problem unsolved was
+> detected in it**. The checkpoint stays open.
+> ZH: 已读取你的回答，**其中未检测到问题不解决会带来的后果**。该检查点保持未完成。
+
+这是一句**无条件的缺席断言**，与扫描路径 `justification.missing.anchor_satisfied` 同形。
+差别在于：扫描路径上 L1 会对草稿跑 CONSEQUENCE 词表，所以矛盾是**可证的**（本次基线就证了）；
+答题路径**根本没跑过任何词表**，所以矛盾目前不可证——但也无从被证伪。学生若在回答里写下
+一句明白的后果而 L2 判 missing，系统仍会说「未检测到后果」。
+
+即：同一缺陷类的第二实例，性质为**潜在**而非**已显形**。J1.8-b 不覆盖它（答题路径不走
+`lib/merge.ts`）。按裁定只报不修，单独裁。
