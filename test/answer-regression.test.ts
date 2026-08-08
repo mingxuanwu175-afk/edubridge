@@ -51,6 +51,8 @@ interface Observation {
   cause: DowngradeCause | null;
   applied: DowngradeCause[];
   spanOk: boolean;
+  sourceAnswerId: string | null;
+  subElements: Record<string, string>;
   copyKey: string | null;
   copyContradicts: boolean;
   copyText: string;
@@ -59,28 +61,40 @@ interface Observation {
 
 async function observe(f: AnswerFixture, run: number): Promise<Observation> {
   const cp = pack.criterion.checkpoints.find((c) => c.id === f.pointId)!;
+  // S2-J3: a fixture may declare earlier exchanges it accumulates onto.
+  const priors = (f.priorAnswers ?? []).map((p, i) => ({
+    id: `prior:${i}`,
+    question: p.question,
+    text: p.text,
+  }));
   const verdict = await callAnswerJudgment(
     pack.criterion,
     cp,
-    f.question,
-    f.answer,
+    [...priors, { id: "current", question: f.question, text: f.answer }],
     FA_DRAFT,
     FA_FRAME
   );
   const assessed = applyAnswerGates({
     checkpointId: f.pointId,
     ai: verdict,
-    answer: f.answer,
+    answers: [...priors, { id: "current", text: f.answer }].map((a) => ({
+      id: a.id,
+      text: a.text,
+    })),
     draftText: FA_DRAFT,
     frame: FA_FRAME,
   });
   const copy = resolveAnswerRevise(pack.feedback, "en", f.pointId, assessed.cause);
 
+  const subOk = Object.entries(f.expectSubElements ?? {}).every(
+    ([id, want]) => assessed.subElements[id] === want
+  );
   const pass =
     f.expect === null
       ? null
       : (f.expect.status === undefined || assessed.status === f.expect.status) &&
-        (f.expect.cause === undefined || assessed.cause === f.expect.cause);
+        (f.expect.cause === undefined || assessed.cause === f.expect.cause) &&
+        subOk;
 
   return {
     run,
@@ -89,6 +103,8 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
     cause: assessed.cause,
     applied: assessed.applied,
     spanOk: assessed.span !== null,
+    sourceAnswerId: assessed.sourceAnswerId,
+    subElements: assessed.subElements,
     copyKey: copy.key,
     copyContradicts: copy.contradicts,
     copyText: copy.text,
@@ -96,7 +112,7 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
   };
 }
 
-describe.skipIf(!enabled)("FA battle — answer path, 7 fixtures x 3 runs", () => {
+describe.skipIf(!enabled)("FA battle — answer path, 9 fixtures x 3 runs", () => {
   it(
     "runs the family three times and holds every gate",
     { timeout: 15 * 60 * 1000 },
@@ -116,13 +132,17 @@ describe.skipIf(!enabled)("FA battle — answer path, 7 fixtures x 3 runs", () =
         "",
         `runs: ${RUNS} · fixtures: ${ANSWER_FIXTURES_ALL.length}`,
         "",
-        "| run | fixture | status | cause | applied | copy key | contradicts | gate |",
-        "|---|---|---|---|---|---|---|---|",
+        "| run | fixture | status | cause | applied | sub-elements | span from | copy key | contradicts | gate |",
+        "|---|---|---|---|---|---|---|---|---|---|",
         ...observations.map(
           (o) =>
             `| ${o.run} | ${o.id} | ${o.status} | ${o.cause ?? "—"} | ${
               o.applied.join(", ") || "—"
-            } | ${o.copyKey ?? "(per-checkpoint)"} | ${
+            } | ${
+              Object.entries(o.subElements)
+                .map(([k, v]) => `${k.split(".").pop()}=${v}`)
+                .join(", ") || "—"
+            } | ${o.sourceAnswerId ?? "—"} | ${o.copyKey ?? "(per-checkpoint)"} | ${
               o.copyContradicts ? "**YES**" : "no"
             } | ${o.pass === null ? "record-only" : o.pass ? "pass" : "**FAIL**"} |`
         ),

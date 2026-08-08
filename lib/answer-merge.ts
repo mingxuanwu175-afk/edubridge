@@ -103,11 +103,23 @@ export function reachableAnswerCauses(
   return out;
 }
 
+/** One answer a span may legitimately have come from. */
+export interface AnswerSource {
+  id: string;
+  text: string;
+}
+
 export interface AnswerGateInput {
   checkpointId: string;
   ai: AnswerVerdict;
-  /** the text this answer's span must come from, verbatim */
-  answer: string;
+  /**
+   * S2-J3 增补 A: every answer accumulated for this checkpoint this
+   * generation, oldest first. The span is checked against each ONE AT A TIME
+   * and never against their concatenation — a span that only exists across the
+   * join is a fabricated adjacency, which is the exact thing span verification
+   * exists to prevent.
+   */
+  answers: AnswerSource[];
   /** the draft the frame must still match */
   draftText: string;
   /** frame from the scan this answer continues; null when degraded or absent */
@@ -118,6 +130,14 @@ export interface AnswerAssessment {
   status: "satisfied" | "missing";
   /** verified verbatim span from the answer, when satisfied */
   span: string | null;
+  /**
+   * Which answer the verified span came from. Everything downstream that needs
+   * the surrounding text — the carry anchor's sentence, the Summary's
+   * per-answer highlight — is scoped to THIS answer, never to the joined run.
+   */
+  sourceAnswerId: string | null;
+  /** sub-element states the answers now supply; never gates anything */
+  subElements: Record<string, "present" | "absent" | "unclear">;
   /** the true reason it did not carry, or null for a plain miss */
   cause: DowngradeCause | null;
   /** every cause that applied, before priority resolution — for battle reports */
@@ -136,7 +156,7 @@ export interface AnswerAssessment {
  * ruling. Collect-then-rank makes the priority explicit and testable.
  */
 export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
-  const { checkpointId, ai, answer, draftText, frame } = input;
+  const { checkpointId, ai, answers, draftText, frame } = input;
 
   const applied: DowngradeCause[] = [];
   // A gate that "vetoes" forbids satisfied outright. A gate that only explains
@@ -144,11 +164,17 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   let veto = false;
 
   // ── Gate 1 · span verification (Layer 2b proper) ────────────────────────
-  // A satisfied without a verbatim span from THE ANSWER is never granted.
-  const spanOk =
-    ai.evidence_span !== null &&
-    ai.evidence_span.trim().length > 0 &&
-    normalizeForSpan(answer).includes(normalizeForSpan(ai.evidence_span));
+  // A satisfied without a verbatim span from ONE answer is never granted.
+  // Newest first so an equally-valid span is attributed to the reply the
+  // student just wrote, which is the one the confirmation panel is about.
+  const needle = ai.evidence_span?.trim() ? normalizeForSpan(ai.evidence_span) : null;
+  const source =
+    needle === null
+      ? null
+      : [...answers]
+          .reverse()
+          .find((a) => normalizeForSpan(a.text).includes(needle)) ?? null;
+  const spanOk = source !== null;
   if (ai.verdict === "satisfied" && !spanOk) {
     applied.push("span_verification_failed");
     veto = true;
@@ -221,6 +247,10 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   return {
     status,
     span: status === "satisfied" ? ai.evidence_span : null,
+    sourceAnswerId: status === "satisfied" ? source?.id ?? null : null,
+    // Reported whatever the verdict: a refused answer that supplied one half
+    // is exactly the case the rejection copy and the next question need.
+    subElements: ai.sub_elements ?? {},
     cause,
     applied,
   };

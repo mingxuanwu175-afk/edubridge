@@ -61,7 +61,11 @@
     "degraded_body": "AI checking is unavailable right now, so this answer could not be confirmed either way. The checkpoint stays open — run the scan again later.",
     "action": "Revise your draft and re-scan",
     "try_next": "Answer the next question",
-    "ladder_note": "The questions for this checkpoint get more focused as you go."
+    "ladder_note": "The questions for this checkpoint get more focused as you go.",
+    "_status_sub_element_partial": "PROVISIONAL (S2-J3, 2026-08-08) — wording pending the pause-2 table. Verb rule: this path ran no detector over the draft, so it says CONFIRMED / STILL OPEN, not detected / not detected. {landed} and {open} are joined DIMENSION labels only, never content words.",
+    "sub_element_partial": "This answer confirms: {landed}. Still open: {open}.",
+    "sub_element_open_only": "Still open: {open}.",
+    "sub_element_join": ", "
   },
   "low_information": {
     "title": "Not much to read yet",

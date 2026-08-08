@@ -12,9 +12,9 @@ import { isMockForced } from "@/lib/env";
 import { selectPriority } from "@/lib/priority";
 import { selectQuestion } from "@/lib/questions";
 import { sentenceContaining } from "@/lib/carry";
-import { callAnswerJudgment } from "@/lib/ai/answer";
+import { callAnswerJudgment, type AnswerExchange } from "@/lib/ai/answer";
 import { applyAnswerGates } from "@/lib/answer-merge";
-import { resolveAnswerRevise } from "@/lib/answer-copy";
+import { composeSubElementRevise, resolveAnswerRevise } from "@/lib/answer-copy";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
@@ -58,9 +58,25 @@ export async function POST(req: Request) {
     pack.questions.sets[cp.question_set]?.find((q) => q.id === questionId)?.en ??
     "";
 
+  // S2-J3: the accumulated run for this checkpoint this generation, oldest
+  // first, with the one being submitted last. The question text comes from the
+  // bank rather than the client so it is authoritative and always EN.
+  const questionTextFor = (qid: string) =>
+    pack.questions.sets[cp.question_set]?.find((q) => q.id === qid)?.en ?? "";
+  const exchanges: AnswerExchange[] = [
+    ...(parsed.data.priorAnswers ?? []).map((a, i) => ({
+      id: `prior:${i}:${a.questionId}`,
+      question: questionTextFor(a.questionId),
+      text: a.text,
+    })),
+    { id: "current", question: questionText, text: answer },
+  ];
+
   let status: "satisfied" | "missing";
   let span: string | null = null;
   let cause: DowngradeCause | null = null;
+  let sourceAnswerId: string | null = null;
+  let subElements: Record<string, "present" | "absent" | "unclear"> = {};
   let degraded = false;
 
   const mockActive = isMockForced() || parsed.data.mock === true;
@@ -69,6 +85,7 @@ export async function POST(req: Request) {
     const words = answer.trim().split(/\s+/).filter(Boolean).length;
     status = words >= 8 ? "satisfied" : "missing";
     span = status === "satisfied" ? answer.trim().slice(0, 90) : null;
+    sourceAnswerId = status === "satisfied" ? "current" : null;
   } else {
     try {
       // Batch 0: the model reports, the host adjudicates. Every veto and the
@@ -77,21 +94,22 @@ export async function POST(req: Request) {
       const verdict = await callAnswerJudgment(
         pack.criterion,
         cp,
-        questionText,
-        answer,
+        exchanges,
         draftText,
         parsed.data.projectFrame ?? null
       );
       const assessed = applyAnswerGates({
         checkpointId: pointId,
         ai: verdict,
-        answer,
+        answers: exchanges.map((e) => ({ id: e.id, text: e.text })),
         draftText,
         frame: parsed.data.projectFrame ?? null,
       });
       status = assessed.status;
       span = assessed.span;
       cause = assessed.cause;
+      sourceAnswerId = assessed.sourceAnswerId;
+      subElements = assessed.subElements;
     } catch (err) {
       // Honest degradation: no verdict is invented for the student's answer.
       console.error(
@@ -165,10 +183,13 @@ export async function POST(req: Request) {
     description:
       l === "zh" ? cp.student_description_zh : cp.student_description_en,
     status: "satisfied",
-    // S2-J1/J3: filled once the answer path reports sub-elements of its own.
-    // Left empty rather than guessed — a green tick beside invented dots would
-    // be the product claiming to know which half the answer supplied.
-    subElements: [],
+    // S2-J3: the answer path reports its own sub-elements now, so the row's
+    // marks describe what the ANSWERS supplied rather than the last scan.
+    subElements: (cp.sub_elements ?? []).map((se) => ({
+      id: se.id,
+      label: l === "zh" ? se.label_zh : se.label_en,
+      present: subElements[se.id] === "present",
+    })),
     statusLabel:
       (l === "zh"
         ? pack.criterion.internal_states.display_label_zh
@@ -186,11 +207,26 @@ export async function POST(req: Request) {
   // Invariant 8 on the answer path: a recorded cause routes to copy that says
   // what was actually detected, instead of the per-checkpoint absence claim
   // (which a fired gate makes false). Resolution lives in lib/answer-copy.ts.
-  const reviseFor = (l: "en" | "zh"): string =>
-    degraded
-      ? getUiCopy(l).revise.degraded_body
-      : resolveAnswerRevise(pack.feedback, l, pointId, cause).text ||
-        getUiCopy(l).revise.generic_body;
+  const reviseFor = (l: "en" | "zh"): string => {
+    if (degraded) return getUiCopy(l).revise.degraded_body;
+    // S2-J3: when the answers landed one half and left another open, say so.
+    // That is strictly more informative than any cause sentence and it is the
+    // fix for the loop the product owner hit — being told nothing was found
+    // right after supplying a count.
+    const partial = composeSubElementRevise(
+      getUiCopy(l).revise,
+      (cp.sub_elements ?? []).map((se) => ({
+        id: se.id,
+        label: l === "zh" ? se.label_zh : se.label_en,
+      })),
+      subElements
+    );
+    if (partial) return partial;
+    return (
+      resolveAnswerRevise(pack.feedback, l, pointId, cause).text ||
+      getUiCopy(l).revise.generic_body
+    );
+  };
 
   const nextFor = (l: "en" | "zh") => ({
     priority: nextCp
@@ -228,11 +264,21 @@ export async function POST(req: Request) {
       status === "satisfied" ? { en: rowFor("en"), zh: rowFor("zh") } : null,
     // J3②: the sentence anchor lives in the ANSWER text. It carries across a
     // re-scan only once the student has woven that sentence into the draft.
+    // J3② + 增补 A: the anchor's sentence is scoped to the answer the span was
+    // actually verified against, never to the joined run. Reading it out of a
+    // concatenation could hand back a "sentence" that spans two replies —
+    // adjacency the student never wrote.
     carryAnchor:
       status === "satisfied"
         ? {
             evidenceQuote: span,
-            evidenceSentence: span ? sentenceContaining(answer, span) : null,
+            evidenceSentence:
+              span && sourceAnswerId
+                ? sentenceContaining(
+                    exchanges.find((e) => e.id === sourceAnswerId)?.text ?? answer,
+                    span
+                  )
+                : null,
             contentVersion: pack.criterion.content_version,
           }
         : null,

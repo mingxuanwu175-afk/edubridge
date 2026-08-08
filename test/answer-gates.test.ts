@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { getContentPack } from "@/content/registry";
+import { getContentPack, getUiCopy } from "@/content/registry";
 import {
   applyAnswerGates,
   ANSWER_CAUSE_PRIORITY,
   reachableAnswerCauses,
 } from "@/lib/answer-merge";
-import { ANSWER_COPY_TABLE, resolveAnswerRevise } from "@/lib/answer-copy";
+import {
+  ANSWER_COPY_TABLE,
+  composeSubElementRevise,
+  resolveAnswerRevise,
+} from "@/lib/answer-copy";
 import { draftHash, frameIsUsable } from "@/lib/frame";
 import type { AnswerVerdict } from "@/lib/ai/answer-schema";
 import { FA_DRAFT, FA_FRAME } from "./fixtures/answer-samples";
@@ -26,6 +30,7 @@ function ai(over: Partial<AnswerVerdict> = {}): AnswerVerdict {
     reason_code: null,
     frame_link: "unclear",
     evidence_role: "unclear",
+    sub_elements: {},
     evidence_span: null,
     ...over,
   };
@@ -35,7 +40,7 @@ function gate(over: Partial<AnswerVerdict>, opts: Partial<{ pointId: string; ans
   return applyAnswerGates({
     checkpointId: opts.pointId ?? "evidence",
     ai: ai(over),
-    answer: opts.answer ?? ANSWER,
+    answers: [{ id: "current", text: opts.answer ?? ANSWER }],
     draftText: opts.draft ?? FA_DRAFT,
     frame: opts.frame === undefined ? FA_FRAME : opts.frame,
   });
@@ -331,5 +336,125 @@ describe("resolveAnswerRevise (invariant 8 on the answer path)", () => {
     expect(r.key).toBe("by_cause.answer.evidence.artifact_reference");
     // The scan row exists and says "the scanned text" — nothing was scanned.
     expect(r.text).not.toContain("scanned text");
+  });
+});
+
+describe("S2-J3 per-answer span verification (增补 A)", () => {
+  const A1 = { id: "a1", text: "3" };
+  const A2 = { id: "a2", text: "my classmates in my row, during form time" };
+
+  const run = (span: string | null, answers = [A1, A2]) =>
+    applyAnswerGates({
+      checkpointId: "evidence",
+      ai: ai({ verdict: "satisfied", evidence_span: span }),
+      answers,
+      draftText: FA_DRAFT,
+      frame: FA_FRAME,
+    });
+
+  it("accepts a span found whole inside one answer, and names which", () => {
+    const r = run("my classmates in my row");
+    expect(r.status).toBe("satisfied");
+    expect(r.sourceAnswerId).toBe("a2");
+  });
+
+  it("accepts a span from an EARLIER answer too", () => {
+    const r = run("3");
+    expect(r.status).toBe("satisfied");
+    expect(r.sourceAnswerId).toBe("a1");
+  });
+
+  it("REJECTS a span that only exists across the join", () => {
+    // "3 my classmates" is a sentence the student never wrote; it exists only
+    // in a concatenation. Verifying against the joined run would manufacture
+    // adjacency, which is the exact thing span verification prevents.
+    const r = run("3 my classmates");
+    expect(r.status).toBe("missing");
+    expect(r.cause).toBe("span_verification_failed");
+    expect(r.sourceAnswerId).toBeNull();
+  });
+
+  it("attributes to the NEWEST answer when several contain the span", () => {
+    const dup = [
+      { id: "a1", text: "during form time" },
+      { id: "a2", text: "during form time" },
+    ];
+    expect(run("during form time", dup).sourceAnswerId).toBe("a2");
+  });
+
+  it("reports sub-elements whatever the verdict — a refused answer still credits its half", () => {
+    const r = applyAnswerGates({
+      checkpointId: "evidence",
+      ai: ai({
+        verdict: "missing",
+        sub_elements: { "sub:evidence.checkable_source": "present" },
+      }),
+      answers: [A1],
+      draftText: FA_DRAFT,
+      frame: FA_FRAME,
+    });
+    expect(r.status).toBe("missing");
+    expect(r.subElements["sub:evidence.checkable_source"]).toBe("present");
+  });
+});
+
+describe("S2-J3 partial-credit copy", () => {
+  const ui = getUiCopy("en").revise;
+  const subs = [
+    { id: "sub:evidence.checkable_source", label: "A source in checkable form" },
+    { id: "sub:evidence.supports_problem", label: "The source shows the problem occurring" },
+  ];
+
+  it("credits what landed and names what is still open", () => {
+    const text = composeSubElementRevise(ui, subs, {
+      "sub:evidence.checkable_source": "present",
+      "sub:evidence.supports_problem": "absent",
+    })!;
+    expect(text).toContain("A source in checkable form");
+    expect(text).toContain("The source shows the problem occurring");
+    // Verb rule: this path ran no detector over the draft.
+    expect(text).not.toMatch(/detect/i);
+  });
+
+  it("says nothing when nothing landed — the cause sentence is truer there", () => {
+    expect(
+      composeSubElementRevise(ui, subs, {
+        "sub:evidence.checkable_source": "absent",
+        "sub:evidence.supports_problem": "absent",
+      })
+    ).toBeNull();
+  });
+
+  it("says nothing when everything landed", () => {
+    expect(
+      composeSubElementRevise(ui, subs, {
+        "sub:evidence.checkable_source": "present",
+        "sub:evidence.supports_problem": "present",
+      })
+    ).toBeNull();
+  });
+
+  it("treats unclear as still open, not as landed", () => {
+    const text = composeSubElementRevise(ui, subs, {
+      "sub:evidence.checkable_source": "present",
+      "sub:evidence.supports_problem": "unclear",
+    })!;
+    expect(text).toContain("Still open: The source shows the problem occurring");
+  });
+
+  it("carries no content words — only rubric dimension labels", () => {
+    const text = composeSubElementRevise(ui, subs, {
+      "sub:evidence.checkable_source": "present",
+      "sub:evidence.supports_problem": "absent",
+    })!;
+    const template = ui.sub_element_partial
+      .replace("{landed}", "")
+      .replace("{open}", "");
+    for (const word of text.replace(template.trim(), "").split(/[\s,.:]+/)) {
+      if (!word) continue;
+      const inLabels = subs.some((s) => s.label.includes(word));
+      const inTemplate = ui.sub_element_partial.includes(word);
+      expect(inLabels || inTemplate, `unexpected word: ${word}`).toBe(true);
+    }
   });
 });

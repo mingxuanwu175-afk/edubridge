@@ -58,6 +58,8 @@ ${CHECKPOINT_DEFINITIONS}
    containing the words that satisfy the checkpoint. Do not paraphrase, do
    not correct spelling, do not join fragments. A span not found verbatim in
    the answer will be rejected automatically and the verdict downgraded.
+   When several answers are shown below, the span must come from ONE of them,
+   whole — never stitched across two. Quote the single most decisive one.
 
 3. Judge MEANING, NOT FLUENCY. The student may be writing in a second
    language. Grammatical errors and unusual wording that still carry the
@@ -67,13 +69,30 @@ ${CHECKPOINT_DEFINITIONS}
    Do not credit the checkpoint because a competent student would obviously
    have meant it.
 
+5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the
+   object, not the sentence. A fragment inherits the question's context and
+   must be read inside it:
+     asked how many people they observed, "3" means three people observed;
+     asked what they would photograph, "my mom's bed" means the subject of the
+     photograph is a bed — which is then a frame question, not a new problem
+     statement.
+   This is interpretation of what the student said, NOT generosity about what
+   they meant. A fragment supplies exactly what the question asked for and
+   nothing more: "3" gives a count and says nothing about who or how.
+
+6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive
+   replies about the same checkpoint in one sitting, so read them as one
+   account: a count from the first and the people and method from the second
+   together make a complete description. Earlier answers are not superseded by
+   later ones.
+
 ## SIGNALS YOU REPORT BUT DO NOT ACT ON
 
-The three fields below are classifications, not verdicts. The host applies
+The four fields below are classifications, not verdicts. The host applies
 each policy deterministically. Report what you see and leave your verdict to
 rules 1-4.
 
-5. reason_code — the named way this answer falls short, or null. Use only a
+7. reason_code — the named way this answer falls short, or null. Use only a
    code from THIS checkpoint's list; anything else is discarded:
      persona:       universal_audience | no_distinguishing_attribute
      problem:       solution_as_problem | attribute_wish | label_domain
@@ -90,7 +109,7 @@ rules 1-4.
    reference — the claim is present and readable, and its role is what
    evidence_role records. Reserve it for photos, images, and attachments.
 
-6. frame_link — does this answer's material belong to the same matter as the
+8. frame_link — does this answer's material belong to the same matter as the
    project frame given below?
      "same"      — the same matter, including related aspects of one project
      "different" — ONLY on an obvious change of subject: the project's problem
@@ -101,10 +120,18 @@ rules 1-4.
    naming a different person, object, or place from the one the project is
    about is "different" even when it answers the question's form correctly.
 
-7. evidence_role — the role of the strongest external source in the answer:
+9. evidence_role — the role of the strongest external source in the answer:
      "problem_exists"         — the source shows the problem is real/occurring
      "supports_justification" — it speaks only to why solving matters
      "unclear"                — no external source, or its role cannot be told
+
+10. sub_elements — which halves of THIS checkpoint the answers now supply.
+   Use only the ids listed in the request. Mark each "present", "absent", or
+   "unclear". Judge them ACROSS ALL the answers shown, per rule 6. These never
+   decide the verdict; rules 1-6 do. A fragment that supplies one half marks
+   that half present and leaves the other absent — that is the point of the
+   field, and understating it makes the student re-answer something they have
+   already given.
 
 ## INTEGRITY CONSTRAINTS — violations invalidate the whole response
 
@@ -122,15 +149,28 @@ rules 1-4.
   "reason_code": string | null,
   "frame_link": "same" | "different" | "unclear",
   "evidence_role": "problem_exists" | "supports_justification" | "unclear",
+  "sub_elements": { "<sub id for this checkpoint>": "present" | "absent" | "unclear", ... },
   "evidence_span": string | null
 }`;
+}
+
+/**
+ * One (question, answer) exchange about a checkpoint. S2-J3 judges the whole
+ * run of them together — students answer the object, not the sentence, so a
+ * count in one reply and the people in the next are one account, not two
+ * failures.
+ */
+export interface AnswerExchange {
+  /** stable id of the answer, so a verified span can name where it came from */
+  id: string;
+  question: string;
+  text: string;
 }
 
 export async function callAnswerJudgment(
   criterion: Criterion,
   checkpoint: Checkpoint,
-  question: string,
-  answer: string,
+  exchanges: AnswerExchange[],
   draftText: string,
   frame: ProjectFrame | null
 ): Promise<AnswerVerdict> {
@@ -148,18 +188,36 @@ export async function callAnswerJudgment(
     : `project_frame: none available. Set frame_link to "unclear".
 `;
 
+  // Oldest first: the student built the account in this order, and rule 6 asks
+  // the model to read it as one. The newest is labelled so "what was just
+  // said" stays locatable.
+  const exchangeBlock = exchanges
+    .map((e, i) => {
+      const tag = i === exchanges.length - 1 ? " (the newest)" : "";
+      return `answer ${i + 1} of ${exchanges.length}${tag}
+question asked:
+"""
+${e.question}
+"""
+student_answer (spans must come from ONE answer, whole):
+"""
+${e.text}
+"""`;
+    })
+    .join("\n\n");
+
+  const subIds = (checkpoint.sub_elements ?? []).map((se) => se.id);
+  const subBlock = subIds.length
+    ? `sub_element ids for this checkpoint:\n${subIds
+        .map((id) => `  ${id}`)
+        .join("\n")}\n`
+    : "";
+
   const userPrompt = `target_checkpoint: ${checkpoint.id}
 
-guiding_question:
-"""
-${question}
-"""
+${exchangeBlock}
 
-student_answer (judge THIS text; spans must come from it):
-"""
-${answer}
-"""
-
+${subBlock}
 ${frameBlock}
 draft_context (background only — spans must NOT come from here):
 """
@@ -178,7 +236,7 @@ ${draftText}
   // on this path (see answer-schema.ts).
   const format = {
     type: "json_schema" as const,
-    schema: buildAnswerJsonSchema(),
+    schema: buildAnswerJsonSchema(subIds),
   };
   const request = () =>
     client.messages.create({

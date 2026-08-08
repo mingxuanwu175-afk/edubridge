@@ -98,6 +98,14 @@ export interface QuickCheckState {
    * 3 failures → the point is parked (derived, never a PointStatus).
    */
   attemptsThisGen: Record<string, number>;
+  /**
+   * S2-J3: the (question, answer) run per checkpoint for THIS generation,
+   * relayed so the server judges the replies together. Reset on every scan for
+   * the same reason attemptsThisGen is — a new generation is a new account,
+   * and carrying old fragments into it would credit work the student has since
+   * edited away.
+   */
+  answersThisGen: Record<string, { questionId: string; text: string }[]>;
   questionHistory: QuestionHistory;
   /**
    * Which checkpoint the Fix Next card is on. Stored as an ID, not as
@@ -132,6 +140,7 @@ export const initialState: QuickCheckState = {
   targetLabels: {},
   projectFrame: null,
   attemptsThisGen: {},
+  answersThisGen: {},
   questionHistory: { askedIds: [], timesTargeted: {} },
   activePointId: null,
   answerDraft: "",
@@ -273,6 +282,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         projectFrame: result.projectFrame ?? null,
         // a fresh scan opens a new generation: parked points get 3 new tries
         attemptsThisGen: {},
+        answersThisGen: {},
         activePointId: view.priority?.pointId ?? null,
         answerDraft: "",
         firstScanCount:
@@ -388,6 +398,16 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         attemptsThisGen: {
           ...state.attemptsThisGen,
           [r.pointId]: (state.attemptsThisGen[r.pointId] ?? 0) + 1,
+        },
+        answersThisGen: {
+          ...state.answersThisGen,
+          [r.pointId]: [
+            ...(state.answersThisGen[r.pointId] ?? []),
+            {
+              questionId: active.question?.id ?? "",
+              text: action.answerText,
+            },
+          ],
         },
         views: state.views ? mapViews(state.views, applyAnswer) : null,
         // the same point stays in focus with its next, sharper question
@@ -663,6 +683,7 @@ export function useQuickCheck(
           targetLabels: state.targetLabels,
           projectFrame: state.projectFrame,
           attemptsThisGen: state.attemptsThisGen,
+          priorAnswers: state.answersThisGen[active.priority.pointId] ?? [],
           questionHistory: state.questionHistory,
           lang: state.lang,
           mock: new URLSearchParams(window.location.search).has("mock"),
@@ -681,7 +702,7 @@ export function useQuickCheck(
     } catch {
       dispatch({ type: "ANSWER_FAIL", seq, error: errorCopy.answerFailed });
     }
-  }, [criterionId, state.views, state.lang, state.activePointId, state.answerDraft, state.draft, state.statuses, state.targetLabels, state.projectFrame, state.attemptsThisGen, state.questionHistory, errorCopy.answerFailed]);
+  }, [criterionId, state.views, state.lang, state.activePointId, state.answerDraft, state.draft, state.statuses, state.targetLabels, state.projectFrame, state.attemptsThisGen, state.answersThisGen, state.questionHistory, errorCopy.answerFailed]);
 
   const reset = useCallback(() => {
     clearSession();

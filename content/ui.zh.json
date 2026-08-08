@@ -61,7 +61,11 @@
     "degraded_body": "AI 检查暂时不可用，这个回答无法被确认，也不会被否定。这一格保持打开——稍后再扫描一次。",
     "action": "改草稿，然后重新扫描",
     "try_next": "回答下一个问题",
-    "ladder_note": "这一格的问题会越问越具体。"
+    "ladder_note": "这一格的问题会越问越具体。",
+    "_status_sub_element_partial": "临时稿（S2-J3，2026-08-08），措辞待暂停点②对照表。动词规则：本路径未对草稿跑过任何检测器，故说「确认了 / 还没着落」，不说「检测到 / 未检测到」。{landed} 与 {open} 只拼接维度名，绝不含内容词。",
+    "sub_element_partial": "这条回答确认了：{landed}。还没着落的：{open}。",
+    "sub_element_open_only": "还没着落的：{open}。",
+    "sub_element_join": "、"
   },
   "low_information": {
     "title": "内容还不够读",

@@ -386,6 +386,13 @@ export const UiCopySchema = z.object({
     action: z.string(),
     try_next: z.string(),
     ladder_note: z.string(),
+    // S2-J3, provisional pending pause ②. Templates over DIMENSION labels
+    // only; the verb is "confirms / still open", not "detected", because this
+    // path ran no detector over the draft.
+    _status_sub_element_partial: z.string().optional(),
+    sub_element_partial: z.string(),
+    sub_element_open_only: z.string(),
+    sub_element_join: z.string(),
   }),
   low_information: z.object({ title: z.string(), body: z.string() }),
   degraded: z.object({ banner_title: z.string(), banner_body: z.string() }),
@@ -683,6 +690,13 @@ export const AnswerRequestSchema = z.object({
   // degraded scan produces none, and because older clients will not send it;
   // absent frame = no coherence claim, which is the correct degrade.
   projectFrame: ProjectFrameSchema.nullable().optional(),
+  // S2-J3: earlier (question, answer) exchanges for THIS checkpoint in THIS
+  // generation, oldest first, excluding the one being submitted. Judged
+  // together with it — a count in one reply and the people in the next are one
+  // account, not two failures.
+  priorAnswers: z
+    .array(z.object({ questionId: z.string(), text: z.string() }))
+    .optional(),
   lang: z.enum(["en", "zh"]).optional(),
   mock: z.boolean().optional(),
 });

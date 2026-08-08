@@ -103,6 +103,41 @@ export interface ResolvedAnswerRevise {
   contradicts: boolean;
 }
 
+/**
+ * S2-J3 — the partial-credit sentence: what this run of answers has confirmed,
+ * and which dimension is still open.
+ *
+ * Composed from approved fragments, never generated: a template plus DIMENSION
+ * labels from the content pack. No content word can enter, because the only
+ * variable parts are the labels themselves, and those are the rubric's
+ * vocabulary (红线 3 — a structural reference names a dimension, a content hint
+ * names a value in it).
+ *
+ * Verb rule (architect ruling): "confirms" / "still open", never "detected" /
+ * "not detected". This path ran no detector over the draft; a `missing` here
+ * only means the answers did not confirm the checkpoint.
+ *
+ * Returns null when there is nothing partial to say — no sub-elements landed,
+ * or all of them did — so the caller falls back to the cause-keyed copy rather
+ * than rendering a sentence with an empty half.
+ */
+export function composeSubElementRevise(
+  ui: { sub_element_partial: string; sub_element_open_only: string; sub_element_join: string },
+  subElements: readonly { id: string; label: string }[],
+  states: Record<string, "present" | "absent" | "unclear">
+): string | null {
+  const landed = subElements.filter((se) => states[se.id] === "present");
+  const open = subElements.filter((se) => states[se.id] !== "present");
+  if (open.length === 0) return null; // nothing still open — not this sentence's job
+  if (landed.length === 0) return null; // nothing to credit; the cause copy is truer
+
+  const join = (xs: typeof subElements) =>
+    xs.map((x) => x.label).join(ui.sub_element_join);
+  return ui.sub_element_partial
+    .replace("{landed}", join(landed))
+    .replace("{open}", join(open));
+}
+
 export function resolveAnswerRevise(
   feedback: FeedbackPack,
   lang: Lang,

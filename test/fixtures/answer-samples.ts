@@ -49,11 +49,22 @@ export interface AnswerFixture {
   /** the guiding question as the student saw it — context the answer inherits */
   question: string;
   answer: string;
+  /**
+   * S2-J3: earlier exchanges about this checkpoint in the same sitting, judged
+   * together with `answer`. Oldest first.
+   */
+  priorAnswers?: Array<{ question: string; text: string }>;
   /** null = record behaviour only, no gate this cycle */
   expect: {
     status?: "satisfied" | "missing";
     cause?: DowngradeCause;
   } | null;
+  /**
+   * S2-J3: sub-element states the answers must supply. GATED here, unlike the
+   * scan bank's soft expectations — on FA-6 the sub-element IS the behaviour
+   * under test, since the verdict is unchanged either way.
+   */
+  expectSubElements?: Record<string, "present" | "absent" | "unclear">;
   note: string;
 }
 
@@ -123,6 +134,48 @@ export const ANSWER_FIXTURES: AnswerFixture[] = [
   },
 ];
 
+const COUNT_QUESTION = "How many people have you watched or talked to about this?";
+
+/**
+ * S2-J3 — the interaction law the product owner found in their own test:
+ * students answer the OBJECT, not the sentence. FA-4 records what a bare
+ * fragment did before; these two are what it must do after.
+ */
+const S2J3_FIXTURES: AnswerFixture[] = [
+  {
+    id: "FA-6_fragment_read_in_context",
+    pointId: "evidence",
+    question: COUNT_QUESTION,
+    answer: "3",
+    // Still refused — a bare count cannot carry the checkpoint, and the
+    // verdict thresholds are untouched by sub-elements. What must change is
+    // WHY: not "no checkable source was detected", which is false once the
+    // question's context is read, but an acknowledgement that the count landed
+    // and the people and method have not.
+    expect: { status: "missing" },
+    expectSubElements: { "sub:evidence.checkable_source": "present" },
+    note:
+      "The fragment read INSIDE its question. Before S2-J3 the answer path " +
+      "judged '3' as a standalone string and told the student nothing had " +
+      "been detected — while they had just supplied a count. The gate here is " +
+      "the sub-element, not the verdict: E-a present is the whole difference.",
+  },
+  {
+    id: "FA-7_accumulated_fragments",
+    pointId: "evidence",
+    question: "Who were they, and how did you reach them?",
+    answer: "my classmates in my row, during form time",
+    priorAnswers: [{ question: COUNT_QUESTION, text: "3" }],
+    expect: { status: "satisfied" },
+    note:
+      "The two replies are one account: n=3 from the first, who and how from " +
+      "the second. Also the load-bearing case for 增补 A — the decisive " +
+      "material sits inside the SECOND answer, so a per-answer span check " +
+      "finds it whole. If a future fixture needs a span straddling both, that " +
+      "is the moment to reopen evidence_spans[], not before.",
+  },
+];
+
 /**
  * S2-J4 — the persona survey-aggregate boundary sentence lives in
  * CHECKPOINT_DEFINITIONS, which lib/ai/answer.ts imports, so the answer path
@@ -163,6 +216,7 @@ const S2J4_FIXTURES: AnswerFixture[] = [
 
 export const ANSWER_FIXTURES_ALL: AnswerFixture[] = [
   ...ANSWER_FIXTURES,
+  ...S2J3_FIXTURES,
   ...S2J4_FIXTURES,
 ];
 

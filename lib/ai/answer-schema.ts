@@ -27,7 +27,8 @@ import { z } from "zod";
 // Cache/version marker for the answer path's structured shape.
 // "1" = Sprint 1 binary verdict + span, enums lost on the wire (zodOutputFormat)
 // "2" = Batch 0: reason_code / frame_link / evidence_role + raw JSON Schema
-export const ANSWER_SCHEMA_VERSION = "2";
+// "3" = S2-J3: sub_elements on the answer path too
+export const ANSWER_SCHEMA_VERSION = "3";
 
 export const AnswerVerdictSchema = z.object({
   // STRICT — never .catch() this one.
@@ -39,6 +40,13 @@ export const AnswerVerdictSchema = z.object({
   evidence_role: z
     .enum(["problem_exists", "supports_justification", "unclear"])
     .catch("unclear"),
+  // S2-J3 — which halves of the target checkpoint the answers now supply.
+  // Non-gating here exactly as on the scan path; it drives the rejection copy
+  // (which half landed, which is still open) and the next question's aim.
+  // 增补 D leans on this being FRESHER than the last scan's reason code.
+  sub_elements: z
+    .record(z.string(), z.enum(["present", "absent", "unclear"]))
+    .catch({}),
   // FIELD ORDER IS LOAD-BEARING, same lesson as the scan schema: keep the
   // free-text nullable string LAST so end-of-generation degeneration spills
   // into the one field that is verified verbatim anyway, instead of corrupting
@@ -54,7 +62,9 @@ export type AnswerVerdict = z.infer<typeof AnswerVerdictSchema>;
  * substring check is the real backstop. A constrained span would be a span the
  * model was forced to produce rather than one it found.
  */
-export function buildAnswerJsonSchema(): Record<string, unknown> {
+export function buildAnswerJsonSchema(
+  subElementIds: readonly string[] = []
+): Record<string, unknown> {
   const nullableString = { type: ["string", "null"] };
   return {
     type: "object",
@@ -64,6 +74,7 @@ export function buildAnswerJsonSchema(): Record<string, unknown> {
       "reason_code",
       "frame_link",
       "evidence_role",
+      "sub_elements",
       "evidence_span",
     ],
     properties: {
@@ -73,6 +84,18 @@ export function buildAnswerJsonSchema(): Record<string, unknown> {
       evidence_role: {
         type: "string",
         enum: ["problem_exists", "supports_justification", "unclear"],
+      },
+      // Only the target checkpoint's ids — this path judges one checkpoint, so
+      // unlike the scan schema there is nothing to filter afterwards.
+      sub_elements: {
+        type: "object",
+        additionalProperties: false,
+        properties: Object.fromEntries(
+          subElementIds.map((id) => [
+            id,
+            { type: "string", enum: ["present", "absent", "unclear"] },
+          ])
+        ),
       },
       evidence_span: nullableString,
     },
