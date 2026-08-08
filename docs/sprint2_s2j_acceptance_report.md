@@ -315,3 +315,106 @@ run 3 misses: F2.problem, F3.problem, F5.problem, F9.problem,
 这是③第一次在报告里现形（上一轮被我的仪器掩盖）。
 
 `supports_problem` 的容忍集问题另见上一条报告的建议，待裁。
+
+---
+
+# ② 回退轮结果（2026-08-08）：**扫描恢复绿态包络，FA 9/9；一处硬门单轮破，未部署**
+
+原始数据：`test/results/regression-2026-08-08T13-56-31-775Z.json`、`test/results/fa-battle.md`、
+`test/results/model-inputs.txt`。预测：`docs/sprint2_s2j_blast_radius.md`「② 回退轮」。
+
+## 0. 结论：**② 被确认为塌方原因**
+
+| 战役 | 结果 |
+|---|---|
+| 扫描 17×3 | **82 / 81 / 83**，`disallowedFlips: []`，假阳性 0，F2 5/5 ×3，F8 5/5 ×3，priority (A) clean 17/17 ×3 · (B) 7/7 · 7/7 · 8/8 |
+| FA 9×3 | **9/9 ×3 全绿** |
+| 例外 | run 2 一处硬门：`F13.evidence cause must be coherence_mismatch, got model_uncertain` |
+
+三点配置的完整分离，现在闭合：
+
+| 配置 | 扫描战役 |
+|---|---|
+| v7（verdict 内、十个 id 无 required） | **83/84/82 绿** → 本轮 **82/81/83 绿** |
+| v8（顶层 + 全部 required） | 77/70/64，23 条非法翻转 |
+| v8 + 定义入 prompt | 58/73/57 |
+
+**merge 从未读过这些标记，两种配置下都没读过。仅仅是逼模型把十个半边产出来，就够了。**
+这就是刚入宪的第三堵墙，现在有了它自己的对照实验。
+
+## 1. 回退是逐字的，不是按记忆的
+
+裁定要求的仪器验证已做，新常驻仪器 `test/prompt-dump.test.ts` dump **真实 builder**，
+与绿态提交 `4699555` 的 worktree 逐段比对：
+
+```
+IDENTICAL   SCAN SYSTEM PROMPT
+IDENTICAL   SCAN JSON SCHEMA
+IDENTICAL   ANSWER SYSTEM PROMPT
+```
+
+`git diff 4699555 -- lib/merge.ts` → **空**。故 `SCHEMA_VERSION` 回用 **`7`**。
+
+该仪器同时是封路的常驻钉子：ids 必须送达、`label_en` 与 `note` 一个字都不许进任一路径的
+prompt（含答题路径 user prompt 里的按格块——为此把内联的 `subBlock` 提取为
+`buildAnswerSubBlock`，模板字面量逐字未动，同一性由上面的 dump 证明）。
+
+## 2. 唯一破门：F13.evidence 的**解释**在 run 2 退化（状态未动）
+
+| | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| `F13.evidence` 状态 | uncertain | uncertain | uncertain |
+| cause | `coherence_mismatch` | **`model_uncertain`** | `coherence_mismatch` |
+
+**这是一种此前从未出现过的失败形状。** 翻遍全部 24 份留档战役：F13.evidence 要么 cause
+稳定为 `coherence_mismatch`（J7 修复后约 13 轮 ×3），要么在两次塌方轮里整格坍成 `missing`。
+「状态稳住、解释退化」是第一次。
+
+run 2 是 F13 整体读得最差的一轮——同一轮里 `problem` 拿到 `span_verification_failed`
+（模型给了一段不在原文里的 span）。coherence 门是确定性的，它读模型的 `frame_link`；
+那一轮模型没发出 `different` 信号，门就无从触发。
+
+**invariant 8 未被违反**：落回的文案是
+「Possible support was detected, but this scan could not confirm it as evidence that the
+problem is happening.」——它只断言「未能确认」，这对那一轮**真实检测到的东西**是成立的。
+
+## 3. 归因：候选只剩一个，且本轮不能单独断言它
+
+扫描 prompt 与 schema 逐字等于绿态；`lib/merge.ts` 与绿态零差异；`elements_unlinked`、
+J1.8-b、priority 改制全部在绿态轮里就已存在。**故 prompt / schema / merge 都不是候选。**
+剩下的只有模型在边界文本上的采样方差——而按纪律，那**不能**由出问题的这一轮自己宣布。
+
+## 4. 未部署。三条路请裁
+
+预测写的是「硬门全清」，破了一处 → 按纪律停手，**不重跑到绿、不调门**。
+
+- **(a) 事后放宽 F13 的 cause 门为容忍集** —— 我**不**建议。修复优先序第 3 档要求容忍集
+  **在开火前**写下；此刻写就是 rerun-until-green 换了个说法。
+- **(b) 阻断部署，先查 F13** —— 但查什么已经没有对象了（见 §3）。
+- **(c) 一场声明了判定规则的确认战役** —— 规则**开火前**定死：F13.evidence 的 cause
+  三轮全为 `coherence_mismatch` → 本次单破登记为已知方差，放行部署；再破一次 → 它是真回归，
+  部署继续阻断。这条路允许失败，所以不是 rerun-until-green。
+
+我倾向 (c)。
+
+## 5. FA 9/9：重校准在本轮就被兑现了
+
+| run | `checkable_source` | `supports_problem` |
+|---|---|---|
+| 1 | unclear | absent |
+| 2 | unclear | **absent** |
+| 3 | unclear | **unclear** |
+
+`supports_problem` **正好在本轮摇了一次**——容忍集是昨天写下的，摆动是今天发生的。
+两条硬底（`checkable_source` 永不 absent、`supports_problem` 永不 present）三轮全守住。
+
+渲染句三轮一致，来自 compose 分支：
+
+> This answer has not confirmed: A source in checkable form, The source shows the problem occurring.
+
+## 6. 按预期回退的东西（不是回归）
+
+`missing` 判决的子点报告率随 ② 一起退回 v7 水平——F13 与 FE-R1 的
+`justification.consequence` 三轮又是「absent from output」。这在预测里声明过。
+显示层以「无数据 → 不渲染圆点」兜底：那一格现在渲染**零个**圆点，而不是两个会被读成
+「缺席」的空心点。缺陷本身已裁定为**已知限制**，登记为 P12 后复审项。
