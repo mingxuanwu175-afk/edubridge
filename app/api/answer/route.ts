@@ -224,11 +224,14 @@ export async function POST(req: Request) {
     status: "satisfied",
     // S2-J3: the answer path reports its own sub-elements now, so the row's
     // marks describe what the ANSWERS supplied rather than the last scan.
-    subElements: (cp.sub_elements ?? []).map((se) => ({
-      id: se.id,
-      label: l === "zh" ? se.label_zh : se.label_en,
-      present: subElements[se.id] === "present",
-    })),
+    // No data → no marks: only what the answer path actually reported.
+    subElements: (cp.sub_elements ?? [])
+      .filter((se) => subElements[se.id] !== undefined)
+      .map((se) => ({
+        id: se.id,
+        label: l === "zh" ? se.label_zh : se.label_en,
+        present: subElements[se.id] === "present",
+      })),
     statusLabel:
       (l === "zh"
         ? pack.criterion.internal_states.display_label_zh

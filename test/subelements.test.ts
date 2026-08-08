@@ -4,6 +4,7 @@ import { runRules } from "@/lib/rules/engine";
 import { mergeVerdicts } from "@/lib/merge";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { buildVerdictJsonSchema, type AiVerdict } from "@/lib/ai/schema";
+import { subElementBlock } from "@/lib/ai/prompt";
 import { getUiCopy } from "@/content/registry";
 import type { Verdict } from "@/lib/types";
 
@@ -42,12 +43,13 @@ function ai(subs: Record<string, Record<string, SubState>>): AiVerdict {
         reason_code: null,
         layer1_agreement: true,
         frame_link: "same" as const,
-        sub_elements: subs[id] ?? {},
       })
     ) as AiVerdict["verdicts"],
     satisfied: [],
     uncertain: [],
     missing: [],
+    // schema v8: one flat top-level map across all five checkpoints
+    sub_elements: Object.assign({}, ...Object.values(subs)),
     evidence_role: "problem_exists",
     project_frame: { user_span: SPANS.persona, problem_span: SPANS.problem },
     priority_checkpoint_id: null,
@@ -167,51 +169,108 @@ describe("S2-J1 presentation constraints (增补 I / red line 2)", () => {
   });
 
   it("labels are localised", () => {
-    const zh = buildScanViewModel(pack, ui, merge(ai({})), "zh").rows.find(
-      (r) => r.pointId === "persona"
+    const r = merge(ai({ persona: { "sub:persona.named_user": "present" } }));
+    const zh = buildScanViewModel(pack, ui, r, "zh").rows.find(
+      (x) => x.pointId === "persona"
     )!;
     expect(zh.subElements[0].label).toBe("指名了具体的人或人群");
   });
 
-  it("the internal gloss never reaches the view model", () => {
-    // criteria/A1.json documents P-b as "age / role / routine / limitation".
-    // Rendered, that is a menu of content directions — red line 3.
-    const gloss = pack.criterion.checkpoints
+  it("the DEFINITION never reaches the view model, only the label", () => {
+    // `note` is now a judgment input — it ships verbatim into both prompts.
+    // It must still never be RENDERED: "age, role, routine, environment, or a
+    // limitation they live with" on screen is a menu of content directions,
+    // which is red line 3. Asserted over every definition rather than one
+    // literal, so rewording a definition cannot quietly retire this check.
+    const rendered = JSON.stringify(
+      buildScanViewModel(pack, ui, merge(ai(everySub("present"))), "en")
+    );
+    const notes = pack.criterion.checkpoints
       .flatMap((c) => c.sub_elements ?? [])
-      .map((s) => s.note ?? "")
-      .join(" ");
-    expect(gloss).toContain("age / role / routine / limitation");
-    const rendered = JSON.stringify(buildScanViewModel(pack, ui, merge(ai({})), "en"));
-    expect(rendered).not.toContain("age / role / routine / limitation");
+      .map((se) => se.note)
+      .filter((n): n is string => Boolean(n));
+    expect(notes.length).toBe(10);
+    for (const note of notes) {
+      expect(rendered, `definition leaked: ${note}`).not.toContain(note);
+    }
+    // ...while the labels DO render, so this is not passing by rendering nothing
+    expect(rendered).toContain("A specific person or group");
   });
 });
 
-describe("S2-J1 wire schema", () => {
-  it("declares a real enum for every sub-element id", () => {
+describe("S2-J1 wire schema (v8)", () => {
+  it("sub_elements sits at the TOP LEVEL and requires every id", () => {
+    // Inside the verdict array the item schema is shared by all five
+    // checkpoints, so `required` there could only have meant "every checkpoint
+    // reports every other checkpoint's halves". Hoisted, it says the thing
+    // that was actually needed: report all ten.
     const schema = buildVerdictJsonSchema(pack.criterion) as {
+      required: string[];
       properties: {
-        verdicts: {
-          items: {
-            required: string[];
-            properties: {
-              sub_elements: { properties: Record<string, { enum?: string[] }> };
-            };
-          };
+        sub_elements: {
+          required: string[];
+          properties: Record<string, { enum?: string[] }>;
         };
+        verdicts: { items: { required: string[]; properties: Record<string, unknown> } };
       };
     };
-    const item = schema.properties.verdicts.items;
-    expect(item.required).toContain("sub_elements");
     const ids = pack.criterion.checkpoints.flatMap((c) =>
       (c.sub_elements ?? []).map((s) => s.id)
     );
-    expect(Object.keys(item.properties.sub_elements.properties)).toEqual(ids);
+
+    expect(schema.required).toContain("sub_elements");
+    expect(schema.properties.sub_elements.required).toEqual(ids);
+    expect(Object.keys(schema.properties.sub_elements.properties)).toEqual(ids);
     for (const id of ids) {
-      expect(item.properties.sub_elements.properties[id].enum).toEqual([
+      expect(schema.properties.sub_elements.properties[id].enum).toEqual([
         "present",
         "absent",
         "unclear",
       ]);
     }
+
+    // ...and it is no longer inside each verdict.
+    expect(schema.properties.verdicts.items.required).not.toContain("sub_elements");
+    expect(schema.properties.verdicts.items.properties).not.toHaveProperty(
+      "sub_elements"
+    );
+  });
+
+  it("the prompt ships each sub-element's DEFINITION, verbatim from the pack", () => {
+    // The FA-6 root cause: the model was handed bare ids and had to guess a
+    // sub-element's meaning from its slug.
+    const block = subElementBlock(pack.criterion);
+    for (const cp of pack.criterion.checkpoints) {
+      for (const se of cp.sub_elements ?? []) {
+        expect(block).toContain(se.id);
+        expect(block).toContain(se.label_en);
+        if (se.note) expect(block).toContain(se.note);
+      }
+    }
+    // The one that failed: "count" must reach the model as an accepted form.
+    expect(block).toContain("a count");
+  });
+});
+
+describe("no data → no marks (architect ruling)", () => {
+  it("an L1-locked checkpoint renders no marks at all", () => {
+    // Two hollow marks would be the display layer asserting an absence the
+    // pipeline never claimed.
+    const bare = "I want to make something.";
+    const r = merge(ai({ persona: { "sub:persona.named_user": "present" } }), bare);
+    const row = buildScanViewModel(pack, ui, r, "en").rows.find(
+      (x) => x.pointId === "persona"
+    )!;
+    expect(row.status).toBe("missing");
+    expect(row.subElements).toEqual([]);
+  });
+
+  it("a partially reported checkpoint renders only what was reported", () => {
+    const r = merge(ai({ persona: { "sub:persona.named_user": "absent" } }));
+    const row = buildScanViewModel(pack, ui, r, "en").rows.find(
+      (x) => x.pointId === "persona"
+    )!;
+    expect(row.subElements).toHaveLength(1);
+    expect(row.subElements[0].id).toBe("sub:persona.named_user");
   });
 });

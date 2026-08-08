@@ -530,14 +530,14 @@
           "weight": 2,
           "label_en": "A specific person or group",
           "label_zh": "指名了具体的人或人群",
-          "note": "P-a. Internal gloss only: an individual or a bounded group, not 'people'/'users'."
+          "note": "An individual or a bounded group, not an unmodified plural noun."
         },
         {
           "id": "sub:persona.distinguishing_attribute",
           "weight": 1,
           "label_en": "A distinguishing attribute",
           "label_zh": "一个区分性特征",
-          "note": "P-b. Internal gloss only, NEVER rendered: age / role / routine / limitation. Rendering the gloss would hand the student a menu of content directions (red line 3)."
+          "note": "At least one attribute that constrains design: age, role, routine, environment, or a limitation they live with."
         }
       ]
     },
@@ -605,14 +605,14 @@
           "weight": 2,
           "label_en": "A deficiency in the current situation",
           "label_zh": "现状中的缺陷或失效",
-          "note": "R-a. Something failing today, not an intention to build."
+          "note": "Something failing or unmet in the situation as it exists today, not an intention to build."
         },
         {
           "id": "sub:problem.attached_to_user",
           "weight": 1,
           "label_en": "The deficiency belongs to that user",
           "label_zh": "缺陷归属于该用户",
-          "note": "R-b. The difficulty is theirs, not stated in the abstract."
+          "note": "The difficulty is stated as this user's, not in the abstract."
         }
       ]
     },
@@ -676,14 +676,14 @@
           "weight": 1,
           "label_en": "A place or setting",
           "label_zh": "地点或场合",
-          "note": "C-a."
+          "note": "A place or setting where it happens."
         },
         {
           "id": "sub:context.occasion",
           "weight": 1,
           "label_en": "A time, activity or frequency",
           "label_zh": "时机、活动或频率",
-          "note": "C-b."
+          "note": "A time, an activity, or a frequency — the moment of use."
         }
       ]
     },
@@ -753,14 +753,14 @@
           "weight": 2,
           "label_en": "A consequence or what is at stake",
           "label_zh": "后果或利害",
-          "note": "J-a."
+          "note": "What is at stake, or what follows if the problem stays unsolved."
         },
         {
           "id": "sub:justification.linked_to_problem",
           "weight": 1,
           "label_en": "The consequence follows from this problem",
           "label_zh": "后果与该问题相连",
-          "note": "J-b. Not a generic appeal to importance."
+          "note": "The consequence follows from THIS problem, not a general appeal to importance."
         }
       ]
     },
@@ -839,14 +839,14 @@
           "weight": 2,
           "label_en": "A source in checkable form",
           "label_zh": "可核实形式的来源",
-          "note": "E-a. Observation, count, quotation or link."
+          "note": "A source in checkable form: an observation, a count, a quotation, or a link."
         },
         {
           "id": "sub:evidence.supports_problem",
           "weight": 1,
           "label_en": "The source shows the problem occurring",
           "label_zh": "来源支撑问题正在发生",
-          "note": "E-b. Role 1; a source that only argues why solving matters is role 2."
+          "note": "The source shows the problem occurring (role 1). A source that only argues why solving matters is role 2."
         }
       ]
     }

@@ -81,6 +81,12 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
   the deferred edit, and model drift as candidate causes, with no way to separate them.
   The claim itself must be written into the report, as Batch 0 §6 did, so a later baseline
   turns it from an argument into a checked declaration.
+- **Sub-element `label_*` and `note` are JUDGMENT INPUTS** (S2-J1, 2026-08-08): both prompts
+  assemble them verbatim from `criteria/*.json`, so editing one is a prompt change and
+  triggers the full battle. They were previously documentation; the model was handed bare
+  ids and had to guess a sub-element's meaning from its slug, which is how a bare count
+  failed to register as a checkable source. `note` still never RENDERS — a definition on
+  screen is a menu of content directions (red line 3).
 - `test/redlines.test.ts` runs over every string in every content JSON — it gates the build.
 - After AI-layer changes, verify degraded mode by removing the API key locally and running the full loop.
 

@@ -126,13 +126,26 @@ export function composeSubElementRevise(
   subElements: readonly { id: string; label: string }[],
   states: Record<string, "present" | "absent" | "unclear">
 ): string | null {
-  const landed = subElements.filter((se) => states[se.id] === "present");
-  const open = subElements.filter((se) => states[se.id] !== "present");
+  const reported = subElements.filter((se) => states[se.id] !== undefined);
+  if (reported.length === 0) return null; // nothing reported — nothing to say
+  const landed = reported.filter((se) => states[se.id] === "present");
+  const open = reported.filter((se) => states[se.id] !== "present");
   if (open.length === 0) return null; // nothing still open — not this sentence's job
-  if (landed.length === 0) return null; // nothing to credit; the cause copy is truer
 
   const join = (xs: typeof subElements) =>
     xs.map((x) => x.label).join(ui.sub_element_join);
+
+  if (landed.length === 0) {
+    // Nothing landed, but something came back UNCLEAR. The per-checkpoint
+    // fallback asserts a flat absence ("no checkable source was detected"),
+    // and unclear is precisely not absence — rendering it there contradicts
+    // what the pipeline said. Measured on FA-6: the pipeline reported unclear
+    // and the student was told nothing had been found.
+    const anyUnclear = reported.some((se) => states[se.id] === "unclear");
+    if (!anyUnclear) return null; // all absent — the cause copy is truer
+    return ui.sub_element_open_only.replace("{open}", join(open));
+  }
+
   return ui.sub_element_partial
     .replace("{landed}", join(landed))
     .replace("{open}", join(open));

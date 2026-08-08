@@ -147,7 +147,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     // from rendering another's dots.
     const ownSubIds = new Set((cp.sub_elements ?? []).map((s) => s.id));
     const subElements: Record<string, "present" | "absent" | "unclear"> = {};
-    for (const [k, v] of Object.entries(modelVerdict?.sub_elements ?? {})) {
+    for (const [k, v] of Object.entries(ai.sub_elements ?? {})) {
       if (ownSubIds.has(k)) subElements[k] = v;
     }
 

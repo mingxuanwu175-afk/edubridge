@@ -458,3 +458,45 @@ describe("S2-J3 partial-credit copy", () => {
     }
   });
 });
+
+describe("S2-J3 unclear is not absence (defect ③)", () => {
+  const ui = getUiCopy("en").revise;
+  const subs = [
+    { id: "sub:evidence.checkable_source", label: "A source in checkable form" },
+    { id: "sub:evidence.supports_problem", label: "The source shows the problem occurring" },
+  ];
+
+  it("nothing landed but something unclear → 'has not confirmed', not 'not detected'", () => {
+    // The FA-6 shape as it actually came back: the pipeline said unclear and
+    // the student was told nothing had been found. unclear is not absence.
+    const text = composeSubElementRevise(ui, subs, {
+      "sub:evidence.checkable_source": "unclear",
+      "sub:evidence.supports_problem": "absent",
+    })!;
+    expect(text).toContain("has not confirmed");
+    expect(text).not.toMatch(/detect/i);
+    expect(text).toContain("A source in checkable form");
+  });
+
+  it("everything flatly absent still defers to the cause copy", () => {
+    expect(
+      composeSubElementRevise(ui, subs, {
+        "sub:evidence.checkable_source": "absent",
+        "sub:evidence.supports_problem": "absent",
+      })
+    ).toBeNull();
+  });
+
+  it("nothing reported at all says nothing", () => {
+    expect(composeSubElementRevise(ui, subs, {})).toBeNull();
+  });
+
+  it("unreported halves are excluded from the sentence, not called open", () => {
+    // Only what the pipeline actually reported may appear.
+    const text = composeSubElementRevise(ui, subs, {
+      "sub:evidence.checkable_source": "present",
+      // supports_problem unreported
+    });
+    expect(text).toBeNull(); // the only reported half landed — nothing open
+  });
+});

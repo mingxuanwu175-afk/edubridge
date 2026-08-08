@@ -87,3 +87,38 @@ generosity about what they meant"），但对冲是 prompt 层的，**不是保�
 
 扫描 17×3 = 51 次调用（约 $0.6–1.2）；FA 9×3 = 27 次调用（约 $0.2–0.4，答题路径提示词
 已增长，按上限估）。合计约 **$0.8–1.6**，与规格的「每场 $1–1.5」同量级。
+
+---
+
+# 批修轮 · 波及面预测（写于**重跑之前**）
+
+修复内容（架构师批准的一批三项，同属「子点判定的输入与输出未做完整」）：
+
+1. **定义入 prompt**（两条路径）。`label_en` + `note` 由 `subElementBlock()` 从内容包
+   **逐字**组装；builder 只装配、不复述。附带把 `note` 由开发者注解改写为**模型可用的
+   定义**——「NEVER rendered … red line 3」这类元评论发给模型是噪音，而「不得渲染」本就是
+   给开发者的指令，已移进 `types.ts` 的文档注释。
+2. **`sub_elements` 提到顶层并全部 `required`**，`SCHEMA_VERSION` 7 → 8。放在 verdict
+   数组内时 `required` 无法表达（item schema 五格共用，写了就等于要求每格汇报别格的半边）；
+   提到顶层后它正好表达需要的那句：十个都报。
+   连带 **无数据 → 不渲染圆点**：只渲染流水线**真报告过**的子点。
+3. **`unclear` 分支**：无 present 但有 unclear 时，输出「这条回答还没能确认：X」，
+   不再落到那句断言缺席的按格文案。全 absent 时仍让位给 cause 文案。
+
+## 预测
+
+| 项 | 预测 | 越界即停 |
+|---|---|---|
+| **FA-6** | `checkable_source` = **present** ×3（定义里明列 count） | ×3 仍 unclear → 出报告；届时议的是**定义本身**要不要磨，不许调题 |
+| **missing 判决的子点报告率** | **100%**（上轮 42/55 返回零键） | 仍有零键 → `required` 未生效，查 wire |
+| **F13 / FE-R1 的 missing 格** | 由「absent from output」转为**实报** | 仍缺报 → 同上 |
+| FA-1 / FA-3 / FA-5 | 维持 missing + 各自 cause | 出现 satisfied → 定义入 prompt 把慷慨带进来了 |
+| FA-2 / FA-7 / FA-9 | 维持 satisfied | 变 missing → 定义收得过紧 |
+| FA-8 | 维持 missing | — |
+| 扫描 17×3 | 全门全绿，分数在基线包络内 | 破门即停 |
+| **观察格 F9.context / F10.problem** | 续录（裁定：不构成归因证据，prompt 又变了） | 威胁到门才升级 |
+
+## 一处需登记的连带
+
+`note` 自此是**判定输入**：编辑子点的 label 或定义 = prompt 改动 = 触发全量战役。
+已写进 `lib/types.ts` 的字段注释，并需补进 spec 与 CLAUDE.md 测试节。

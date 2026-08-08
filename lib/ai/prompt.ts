@@ -113,6 +113,30 @@ evidence — Support that the problem ITSELF is real — that it exists, occurs,
   "uncertain". Unquantified corroboration ("others confirmed it is common")
   is "uncertain".`;
 
+/**
+ * The sub-element definitions, assembled from the content pack VERBATIM.
+ *
+ * The builder assembles; it never re-describes. Before this existed both
+ * prompts handed the model bare ids and it had to infer meaning from the slug
+ * — which is exactly how a bare count ("3") failed to register as a checkable
+ * source, even though the pack defines that sub-element as "an observation, a
+ * count, a quotation, or a link". The model was being asked to judge against
+ * definitions it had never been shown.
+ */
+export function subElementBlock(criterion: Criterion): string {
+  return criterion.checkpoints
+    .slice()
+    .sort((a, b) => a.order - b.order)
+    .flatMap((cp) => [
+      `     ${cp.id}:`,
+      ...(cp.sub_elements ?? []).flatMap((se) => [
+        `       ${se.id} — ${se.label_en}`,
+        ...(se.note ? [`         ${se.note}`] : []),
+      ]),
+    ])
+    .join("\n");
+}
+
 export function buildSystemPrompt(criterion: Criterion): string {
   const strand = criterion.display.subtitle_en;
   return `You are the adjudication layer of a formative writing tool for IB MYP Design,
@@ -231,19 +255,11 @@ ${CHECKPOINT_DEFINITIONS}
    policy deterministically.
 
 11. sub_elements. Each checkpoint is a compound: report which halves the text
-   contains, using ONLY the ids listed for that checkpoint below. Mark each
-   "present", "absent", or "unclear".
+   contains. Mark EVERY id below "present", "absent", or "unclear" — report all
+   ten, including for checkpoints you judged "missing", where knowing which
+   half is absent is the whole point.
 
-     persona:       sub:persona.named_user
-                    sub:persona.distinguishing_attribute
-     problem:       sub:problem.stated_deficiency
-                    sub:problem.attached_to_user
-     context:       sub:context.place
-                    sub:context.occasion
-     justification: sub:justification.consequence
-                    sub:justification.linked_to_problem
-     evidence:      sub:evidence.checkable_source
-                    sub:evidence.supports_problem
+${subElementBlock(criterion)}
 
    These do NOT decide anything. Report them as you find them and do not let
    them pull your verdict in either direction — a checkpoint with both halves

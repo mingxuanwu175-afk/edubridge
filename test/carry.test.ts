@@ -118,6 +118,7 @@ describe("merge honors sentence-anchored carry (J3②)", () => {
       satisfied: [],
       uncertain: [],
       missing: [],
+      sub_elements: {},
       evidence_role: "unclear",
       project_frame: { user_span: null, problem_span: null },
       priority_checkpoint_id: null,

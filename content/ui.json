@@ -62,9 +62,9 @@
     "action": "Revise your draft and re-scan",
     "try_next": "Answer the next question",
     "ladder_note": "The questions for this checkpoint get more focused as you go.",
-    "_status_sub_element_partial": "PROVISIONAL (S2-J3, 2026-08-08) — wording pending the pause-2 table. Verb rule: this path ran no detector over the draft, so it says CONFIRMED / STILL OPEN, not detected / not detected. {landed} and {open} are joined DIMENSION labels only, never content words.",
+    "_status_sub_element_partial": "PROVISIONAL (S2-J3, 2026-08-08) — wording pending the pause-2 table. Verb rule: this path ran no detector over the draft, so it says CONFIRMED / NOT CONFIRMED, never detected / not detected. {landed} and {open} are joined DIMENSION labels only, never content words. open_only covers the case where nothing landed but something came back unclear — 'unclear' is not 'absent', so the per-checkpoint absence sentence would contradict it.",
     "sub_element_partial": "This answer confirms: {landed}. Still open: {open}.",
-    "sub_element_open_only": "Still open: {open}.",
+    "sub_element_open_only": "This answer has not confirmed: {open}.",
     "sub_element_join": ", ",
     "_status_stopped": "PROVISIONAL (S2-J2, 2026-08-08) — pending the pause-2 table. ONE sentence true of BOTH stop states (sub-element budget spent / checkpoint fuse): invariant 8 asks copy to be true, not to expose the state machine. No failure or giving-up tone, nothing that steers content, and no 'detected' — this path ran no detector over the draft.",
     "stopped": "That is as far as the questions go for this checkpoint this round. It stays open — edit your draft and scan again to pick it up from the new text."

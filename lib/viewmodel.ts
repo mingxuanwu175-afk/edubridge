@@ -104,12 +104,21 @@ export function buildScanViewModel(
       // render as a hollow mark, because the difference between them is an
       // internal distinction the student has no use for — and collapsing it
       // here means no component can accidentally surface a third state.
-      // Only the DIMENSION label travels; the internal gloss never does.
-      subElements: (cp.sub_elements ?? []).map((se) => ({
-        id: se.id,
-        label: lang === "zh" ? se.label_zh : se.label_en,
-        present: a?.subElements?.[se.id] === "present",
-      })),
+      // Only the DIMENSION label travels; the definition never does.
+      //
+      // NO DATA → NO MARKS (architect ruling, 2026-08-08). Only sub-elements
+      // the pipeline actually REPORTED are rendered. An L1-locked checkpoint
+      // and a degraded scan carry none, and drawing two hollow marks for them
+      // would be the display layer asserting an absence the pipeline never
+      // claimed — the same defect class as copy that says "not detected" when
+      // the verdict was "unclear".
+      subElements: (cp.sub_elements ?? [])
+        .filter((se) => a?.subElements?.[se.id] !== undefined)
+        .map((se) => ({
+          id: se.id,
+          label: lang === "zh" ? se.label_zh : se.label_en,
+          present: a?.subElements?.[se.id] === "present",
+        })),
       // W1: the pipeline baked ONE language into `rationale`; re-resolve the
       // SAME chosen sentence (same key) for this view's language, so switching
       // language re-renders the explanation instead of leaving it behind.

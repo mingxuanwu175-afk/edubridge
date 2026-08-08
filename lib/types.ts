@@ -146,7 +146,19 @@ export const SubElementSchema = z.object({
   weight: z.number().int().positive().default(1),
   label_en: z.string(),
   label_zh: z.string(),
-  /** internal documentation ONLY — never rendered; see the note above */
+  /**
+   * The DEFINITION, shipped verbatim into both prompts (S2-J1 fix, 2026-08-08):
+   * the model was previously handed bare ids and had to guess a sub-element's
+   * meaning from its slug, which is how a bare count failed to register as a
+   * checkable source. Content pack stays the single source of truth — the
+   * prompt builders assemble, they never re-describe.
+   *
+   * Consequence to remember: this field is now a JUDGMENT INPUT. Editing it is
+   * a prompt change and triggers the full battle.
+   *
+   * It is still never RENDERED. `label_*` is the only student-facing string;
+   * a definition on screen would be a menu of content directions (red line 3).
+   */
   note: z.string().optional(),
 });
 export type SubElement = z.infer<typeof SubElementSchema>;
