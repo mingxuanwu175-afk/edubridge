@@ -32,7 +32,9 @@
     "evidence_prefix_answer": "来自你的回答：",
     "skipped_label": "已跳过",
     "skipped_action": "现在回答它",
-    "start_over": "重新开始"
+    "start_over": "重新开始",
+    "_status_sub_element_legend": "临时稿（S2-P1 §2.2，2026-08-08）——待暂停点②对照表批审。说明实心圆点与空心圆点各代表什么，且全程不计数（增补 I）：不写「X / Y」、不求和、不出百分比。",
+    "sub_element_legend": "实心＝已在你的草稿里确认。空心＝还没能确认。"
   },
   "fixnext": {
     "recommend_label": "从这里开始",
@@ -90,7 +92,21 @@
     "answers_note": "这些是你自己的原话，一字未改。高亮部分是承载 checkpoint 的句子。请你自己把它们织进草稿。",
     "copy_button": "复制全部文本",
     "copied_note": "已复制。",
-    "final_scan_button": "最终扫描"
+    "final_scan_button": "最终扫描",
+    "_status_workbench": "临时稿（S2-P2/P3，2026-08-08）——终稿待暂停点②对照表批审。draft_hint 只保证一件学生必须能信的事：插入是把他的原话放进去，不是改写。map_types 是封闭词表（lib/maptypes.ts），只有学生自己的原话里含有对应标记词时，节点才带这个标签。",
+    "draft_hint": "在这里修改你的草稿，然后重新扫描。「插入」会把回答按你原本打的字放进去——只是放置，绝不改写。",
+    "insert_button": "插入草稿",
+    "inserted_note": "已插入。",
+    "copy_entry_button": "复制",
+    "map_types": {
+      "photo": "照片",
+      "link": "链接",
+      "survey": "问卷",
+      "quote": "原话",
+      "observation": "观察",
+      "count": "计数",
+      "measurement": "测量"
+    }
   },
   "skip_dialog": {
     "title_template": "跳过 {name}？",

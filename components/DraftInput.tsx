@@ -10,7 +10,6 @@ interface Props {
   /** P1: genre-only reassurance under the box — never subject-matter content */
   genreNote: string;
   /** P2: shown only when the input was entered via "Final scan" */
-  finalScanHint: string | null;
   scanLabel: string;
   value: string;
   truncated: boolean;
@@ -26,7 +25,6 @@ export function DraftInput({
   charLimitNote,
   truncationNotice,
   genreNote,
-  finalScanHint,
   scanLabel,
   value,
   truncated,
@@ -45,11 +43,6 @@ export function DraftInput({
 
   return (
     <div>
-      {finalScanHint && (
-        <p className="mb-3 rounded-lg border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-sm leading-relaxed text-blue-900 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-200">
-          {finalScanHint}
-        </p>
-      )}
       <div className="flex items-baseline justify-between">
         <label htmlFor="draft" className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
           {label}

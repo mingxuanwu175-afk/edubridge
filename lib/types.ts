@@ -371,6 +371,8 @@ export const UiCopySchema = z.object({
     skipped_label: z.string(),
     skipped_action: z.string(),
     start_over: z.string(),
+    /** S2-P1 §2.2: what a filled vs hollow mark means. Never a count. */
+    sub_element_legend: z.string(),
   }),
   fixnext: z.object({
     recommend_label: z.string(),
@@ -425,6 +427,21 @@ export const UiCopySchema = z.object({
     copy_button: z.string(),
     copied_note: z.string(),
     final_scan_button: z.string(),
+    // S2-P2 workbench
+    draft_hint: z.string(),
+    insert_button: z.string(),
+    inserted_note: z.string(),
+    copy_entry_button: z.string(),
+    // S2-P3 map — the closed type vocabulary, localised
+    map_types: z.object({
+      photo: z.string(),
+      link: z.string(),
+      survey: z.string(),
+      quote: z.string(),
+      observation: z.string(),
+      count: z.string(),
+      measurement: z.string(),
+    }),
   }),
   skip_dialog: z.object({
     title_template: z.string(),
@@ -548,6 +565,12 @@ export const ChecklistRowVMSchema = z.object({
       })
     )
     .default([]),
+  // S2-P3: type labels for the structure map, from a CLOSED system vocabulary
+  // (see lib/maptypes.ts). Localised server-side like every other rendered
+  // string, because the client is criterion-blind and cannot read the lexicon
+  // the labels are derived from. Empty when the student's words support none —
+  // an unlabelled node is correct, a guessed one is not.
+  typeLabels: z.array(z.string()).default([]),
   rationale: z.string(),
   evidenceQuote: z.string().nullable(),
   // Where the green quote was earned. Answer-earned quotes must not render

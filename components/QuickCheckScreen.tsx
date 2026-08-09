@@ -49,7 +49,14 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
     why: string;
   } | null>(null);
 
-  const inScan = state.phase === "input" || state.phase === "scanning";
+  // S2-P2: a scan fired from the Summary keeps the workbench on screen — the
+  // student is editing in it, so swapping it for the paste screen mid-scan
+  // would throw away the thing they are working in.
+  const inSummary =
+    state.phase === "submitReport" ||
+    (state.phase === "scanning" && state.scanOrigin === "summary");
+  const inScan =
+    (state.phase === "input" || state.phase === "scanning") && !inSummary;
 
   // P5: three failed attempts on a point in this generation parks it — a
   // DERIVED state, never a PointStatus. A fresh scan opens a new generation.
@@ -112,7 +119,6 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
               charLimitNote={ui.input.char_limit_note}
               truncationNotice={ui.input.truncation_notice}
               genreNote={ui.input.genre_note}
-              finalScanHint={state.finalScanHint ? ui.input.final_scan_hint : null}
               scanLabel={ui.input.scan_button}
               value={state.draft}
               truncated={state.truncated}
@@ -168,7 +174,7 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
               </div>
             )}
 
-            {state.phase === "submitReport" ? (
+            {inSummary ? (
               <SubmitReadiness
                 report={buildSubmitReport(
                   view,
@@ -178,16 +184,37 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
                   state.answers
                 )}
                 mapHeading={ui.submit.map_heading}
+                mapLegend={ui.checklist.sub_element_legend}
                 openHeading={ui.submit.open_heading}
                 copiedNote={ui.submit.copied_note}
                 backLabel={ui.submit.back_button}
-                finalScanLabel={ui.submit.final_scan_button}
-                onFinalScan={() => dispatch({ type: "FINAL_SCAN" })}
                 onPickGap={(pointId) => {
                   dispatch({ type: "CLOSE_SUBMIT" });
                   dispatch({ type: "CHOOSE_GAP", pointId });
                 }}
                 onBack={() => dispatch({ type: "CLOSE_SUBMIT" })}
+                draftLabel={ui.input.label}
+                draftHint={ui.submit.draft_hint}
+                draftValue={state.draft}
+                onDraftChange={(text) =>
+                  dispatch({
+                    type: "SET_DRAFT",
+                    draft: text,
+                    truncated: text.length > INPUT_CHAR_LIMIT,
+                  })
+                }
+                insertLabel={ui.submit.insert_button}
+                insertedNote={ui.submit.inserted_note}
+                copyEntryLabel={ui.submit.copy_entry_button}
+                finalScanLabel={ui.submit.final_scan_button}
+                onFinalScan={scan}
+                scanning={state.phase === "scanning"}
+                scanningStages={[
+                  ui.scanning.stage_reading,
+                  ui.scanning.stage_checking,
+                  ui.scanning.stage_preparing,
+                ]}
+                error={state.phase === "submitReport" ? state.error : null}
               />
             ) : state.phase === "confirmed" && confirmation ? (
               <ConfirmationPanel
@@ -346,7 +373,7 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
               </div>
             )}
 
-            {state.phase !== "submitReport" && (
+            {!inSummary && (
               <ProgressChecklist
                 rows={view.rows}
                 satisfiedCount={view.satisfiedCount}
@@ -364,7 +391,7 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
               />
             )}
 
-            {state.phase !== "submitReport" && (
+            {!inSummary && (
               <div className="flex flex-wrap items-center gap-4 border-t border-neutral-200 pt-4 dark:border-neutral-800">
                 <button
                   type="button"

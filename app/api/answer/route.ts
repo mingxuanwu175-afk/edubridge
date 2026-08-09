@@ -16,6 +16,7 @@ import { sentenceContaining } from "@/lib/carry";
 import { callAnswerJudgment, type AnswerExchange } from "@/lib/ai/answer";
 import { applyAnswerGates } from "@/lib/answer-merge";
 import { composeSubElementRevise, resolveAnswerRevise } from "@/lib/answer-copy";
+import { typeLabelsFor } from "@/lib/maptypes";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
@@ -241,6 +242,11 @@ export async function POST(req: Request) {
     // Batch 0 item 4: this span was verified against the ANSWER, not the
     // draft — the UI must not caption it "From your text:".
     evidenceSource: "answer",
+    // S2-P3: same closed vocabulary as the scan path, off the span that was
+    // just verified against the answer. Display only — see lib/maptypes.ts.
+    typeLabels: typeLabelsFor(pack.criterion, span).map(
+      (k) => getUiCopy(l).submit.map_types[k]
+    ),
     why: l === "zh" ? cp.why_it_matters_zh : cp.why_it_matters_en,
     estimatedMinutes: cp.estimated_minutes,
     question: null,

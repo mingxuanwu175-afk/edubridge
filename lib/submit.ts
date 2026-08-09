@@ -34,13 +34,22 @@ export interface AnswerGroup {
   entries: { text: string; span: string | null }[];
 }
 
-/** P4: one node of the zero-AI structure map. */
+/** P4 / S2-P3: one branch of the zero-AI structure map. */
 export interface MapNode {
   pointId: string;
   name: string;
   status: PointStatus;
   /** ~8-word verbatim snippet for satisfied nodes; null for open ones */
   quote: string | null;
+  /**
+   * S2-P3 leaves. Same source as the checklist row — one status, rendered
+   * twice — so the map can never disagree with the list beside it. Empty when
+   * the pipeline reported nothing, which renders as no leaves at all rather
+   * than as hollow ones claiming an absence nobody found.
+   */
+  subElements: { id: string; label: string; present: boolean }[];
+  /** closed system vocabulary, already localised (lib/maptypes.ts) */
+  typeLabels: string[];
 }
 
 export interface SubmitReport {
@@ -48,12 +57,12 @@ export interface SubmitReport {
   shown: SubmitRow[];
   open: SubmitRow[];
   /**
-   * P4 structure map: center = persona + problem span keywords (verbatim
-   * only; falls back to checkpoint names when a span is unavailable —
-   * ruling M covers open/degraded/carried states), five status-coloured
-   * branches with verbatim snippets. Zero AI, zero fetch.
+   * S2-P3 structure map: a connector tree. Root = the criterion's display
+   * name (增补 H) — the old root spliced two raw excerpts with a middle dot
+   * and was measured unreadable. Five status-coloured branches, each with its
+   * sub-element leaves. Zero AI, zero fetch.
    */
-  map: { center: string; nodes: MapNode[] };
+  map: { root: string; nodes: MapNode[] };
   /** deterministic pointer at the highest-leverage open gap, or null */
   strongerLine: string | null;
   /** shown instead of open rows when everything is satisfied */
@@ -109,21 +118,21 @@ export function buildSubmitReport(
     const words = text.trim().split(/\s+/);
     return words.length <= 8 ? text.trim() : `${words.slice(0, 8).join(" ")}…`;
   };
-  const centerPart = (pointId: string): string => {
-    const row = rows.find((r) => r.pointId === pointId);
-    if (!row) return "";
-    return row.evidenceQuote ? clip8(row.evidenceQuote) : row.name;
-  };
   const map = {
-    center: [centerPart("persona"), centerPart("problem")]
-      .filter(Boolean)
-      .join(" · "),
-    nodes: rows.map((r) => ({
-      pointId: r.pointId,
-      name: r.name,
-      status: r.status,
-      quote: r.evidenceQuote ? clip8(r.evidenceQuote) : null,
-    })),
+    // 增补 H: the criterion's display name. It is already in the content pack
+    // and already through the red-line linter, so it costs no approval.
+    root: view.title,
+    nodes: rows.map((r) => {
+      const vm = view.rows.find((x) => x.pointId === r.pointId);
+      return {
+        pointId: r.pointId,
+        name: r.name,
+        status: r.status,
+        quote: r.evidenceQuote ? clip8(r.evidenceQuote) : null,
+        subElements: vm?.subElements ?? [],
+        typeLabels: vm?.typeLabels ?? [],
+      };
+    }),
   };
 
   // Prefer the server-computed priority when it is still an open, unskipped

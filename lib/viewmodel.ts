@@ -8,6 +8,7 @@ import type {
   UiCopy,
 } from "./types";
 import { selectQuestion, type TargetSignal } from "./questions";
+import { typeLabelsFor } from "./maptypes";
 import { selectTarget, type GenerationAttempt } from "./orchestration";
 import type { QuestionHistory } from "./types";
 
@@ -124,6 +125,13 @@ export function buildScanViewModel(
       // language re-renders the explanation instead of leaving it behind.
       rationale: rationaleFor(pack, lang, a),
       evidenceQuote: a?.evidenceQuote ?? null,
+      // S2-P3: derived HERE, server-side, because the client is criterion-blind
+      // and the classifier reads the pack's SOURCE_MARKER lexicon. It runs off
+      // the already-span-verified quote and can reach no verdict — see the note
+      // at the top of lib/maptypes.ts for why that boundary is load-bearing.
+      typeLabels: typeLabelsFor(pack.criterion, a?.evidenceQuote ?? null).map(
+        (k) => ui.submit.map_types[k]
+      ),
       // Scan-derived quotes come from the draft; the client overrides this to
       // "answer" when it carries an answer-earned quote across a re-scan.
       evidenceSource: "draft" as const,

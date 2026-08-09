@@ -63,13 +63,16 @@ describe("buildSubmitReport (pure client, zero AI)", () => {
     expect(report.strongerLine).toBeNull();
   });
 
-  it("map center comes from the persona+problem spans; nodes are status-typed (P4)", () => {
+  it("map root is the criterion display name; nodes are status-typed (S2-P3 / 增补 H)", () => {
     const { result, view } = viewFor(partialText);
     const statuses: Record<string, PointStatus> = {};
     for (const a of result.assessments) statuses[a.pointId] = a.status;
     const report = buildSubmitReport(view, ui, statuses, result.priorityPointId);
-    // mock marks persona+problem satisfied with quotes from the text
-    expect(report.map.center).toContain("Many students");
+    // 增补 H: the root is the criterion, not a splice of two raw excerpts —
+    // the old centre put two clipped quotes either side of a middle dot and
+    // was measured unreadable.
+    expect(report.map.root).toBe(view.title);
+    expect(report.map.root).not.toContain("·  ");
     expect(report.map.nodes).toHaveLength(5);
     const persona = report.map.nodes.find((n) => n.pointId === "persona")!;
     expect(persona.status).toBe("satisfied");
@@ -78,7 +81,7 @@ describe("buildSubmitReport (pure client, zero AI)", () => {
     expect(evidence.quote).toBeNull();
   });
 
-  it("map center falls back to checkpoint names when no spans exist (ruling M)", () => {
+  it("map root does not depend on any span existing (增补 H supersedes ruling M)", () => {
     const { view } = viewFor(partialText);
     const statuses: Record<string, PointStatus> = {
       persona: "missing",
@@ -89,7 +92,10 @@ describe("buildSubmitReport (pure client, zero AI)", () => {
     };
     const rows = view.rows.map((r) => ({ ...r, evidenceQuote: null }));
     const report = buildSubmitReport({ ...view, rows }, ui, statuses, "persona");
-    expect(report.map.center).toBe("User Persona · Problem Statement");
+    // no spans anywhere, and the root is still a readable, already-approved
+    // string — that is the whole point of moving it off the student's text.
+    expect(report.map.root).toBe(view.title);
+    expect(report.map.root.length).toBeGreaterThan(0);
   });
 
   it("answer collection keeps confirming answers in FULL, span marked (P2 supersedes P12 span-only)", () => {

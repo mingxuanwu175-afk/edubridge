@@ -133,8 +133,13 @@ export interface QuickCheckState {
   confirmation: Bilingual<string> | null;
   revisePrompt: Bilingual<string> | null;
   error: string | null;
-  /** P2: entered the input screen via "Final scan" — show the weave-in hint */
-  finalScanHint: boolean;
+  /**
+   * S2-P2: where the running scan was fired from. The Summary is a workbench
+   * now — Final scan there scans the draft box in place and the Summary
+   * refreshes under it, so the same SCAN_* cycle has to land back where it
+   * started instead of always returning to the checklist.
+   */
+  scanOrigin: "input" | "summary";
   /** first full-scan satisfied count, kept for a later Before/After read */
   firstScanCount: number | null;
   /** visible re-scan feedback: what a fresh explicit scan changed */
@@ -166,7 +171,7 @@ export const initialState: QuickCheckState = {
   confirmation: null,
   revisePrompt: null,
   error: null,
-  finalScanHint: false,
+  scanOrigin: "input",
   firstScanCount: null,
   delta: null,
 };
@@ -187,7 +192,6 @@ export type Action =
   | { type: "SET_LANG"; lang: Lang }
   | { type: "OPEN_SUBMIT" }
   | { type: "CLOSE_SUBMIT" }
-  | { type: "FINAL_SCAN" }
   | { type: "EDIT_DRAFT" }
   | { type: "RESET" }
   | { type: "RESTORE"; state: QuickCheckState };
@@ -244,7 +248,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         error: null,
         confirmation: null,
         revisePrompt: null,
-        finalScanHint: false,
+        scanOrigin: state.phase === "submitReport" ? "summary" : "input",
       };
 
     case "SET_LANG":
@@ -293,7 +297,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
 
       return {
         ...state,
-        phase: "reviewing",
+        phase: state.scanOrigin === "summary" ? "submitReport" : "reviewing",
         views,
         statuses: nextStatuses,
         carryAnchors,
@@ -320,7 +324,13 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
 
     case "SCAN_FAIL":
       if (action.seq !== state.seq) return state;
-      return { ...state, phase: "input", error: action.error };
+      // Back to wherever the scan was fired from — a failed scan from the
+      // Summary must not throw away the workbench the student was editing in.
+      return {
+        ...state,
+        phase: state.scanOrigin === "summary" ? "submitReport" : "input",
+        error: action.error,
+      };
 
     case "SET_ANSWER_DRAFT":
       return { ...state, answerDraft: action.text };
@@ -532,11 +542,8 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
 
     // P2: the Summary's closing action — back to the prefilled input with the
     // weave-your-answers-in guidance up top.
-    case "FINAL_SCAN":
-      return { ...state, phase: "input", error: null, finalScanHint: true };
-
     case "EDIT_DRAFT":
-      return { ...state, phase: "input", error: null, finalScanHint: false };
+      return { ...state, phase: "input", error: null };
 
     case "RESET":
       return { ...initialState };

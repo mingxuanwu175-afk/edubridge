@@ -32,7 +32,9 @@
     "evidence_prefix_answer": "From your answer:",
     "skipped_label": "Skipped",
     "skipped_action": "Answer it now",
-    "start_over": "Start over"
+    "start_over": "Start over",
+    "_status_sub_element_legend": "PROVISIONAL (S2-P1 §2.2, 2026-08-08) — pending the pause-2 copy table. Says what a filled vs hollow dot means, and never counts them (增补 I): no 'X of Y', no total, no percentage.",
+    "sub_element_legend": "Solid = confirmed in your draft. Outline = not confirmed yet."
   },
   "fixnext": {
     "recommend_label": "Start here",
@@ -90,7 +92,21 @@
     "answers_note": "Your own words from this session, exactly as you typed them. The highlighted part is what carried the checkpoint. Weave them into your draft yourself.",
     "copy_button": "Copy all as text",
     "copied_note": "Copied.",
-    "final_scan_button": "Final scan"
+    "final_scan_button": "Final scan",
+    "_status_workbench": "PROVISIONAL (S2-P2/P3, 2026-08-08) — final wording pending the pause-2 copy table. draft_hint states the one thing the student must be able to trust about Insert: it places their words, it does not rewrite them. map_types is a CLOSED vocabulary (lib/maptypes.ts); a node carries a label only when the student's own quoted words contain the marker for it.",
+    "draft_hint": "Edit your draft here, then scan it again. Insert places an answer exactly as you typed it — placed, never rewritten.",
+    "insert_button": "Insert into draft",
+    "inserted_note": "Inserted.",
+    "copy_entry_button": "Copy",
+    "map_types": {
+      "photo": "photo",
+      "link": "link",
+      "survey": "survey",
+      "quote": "quote",
+      "observation": "observation",
+      "count": "count",
+      "measurement": "measurement"
+    }
   },
   "skip_dialog": {
     "title_template": "Skip {name}?",
