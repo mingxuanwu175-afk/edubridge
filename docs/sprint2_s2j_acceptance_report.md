@@ -524,3 +524,82 @@ unclear），两条硬底三轮全守。修复优先序第 3 档从此不只是�
 | `分数 / 得分 / 评分 / 等级` | **0 命中** |
 | `you can / you could / suggest / for example / e.g. / such as / try writing` | **0 命中** |
 | 降级横幅 | 未出现 |
+
+---
+
+# 题库 v1.3.0 · FA 战役结果（2026-08-09）：**8/9，FA-7 单轮破门，未部署**
+
+预测：`docs/sprint2_s2j_blast_radius.md`「题库 v1.3.0 · FA 战役波及面预测」，提交 `7768d31`，
+**先于开火入库**。原始数据：`test/results/fa-battle.md`。
+
+## 0. 结果
+
+| 题 | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| FA-1 / FA-5 | missing + `artifact_reference` | 同 | 同 |
+| FA-2 | satisfied | satisfied | satisfied |
+| FA-3 | missing + **`coherence_mismatch`** | 同 | 同 |
+| FA-4 | missing（记录） | 同 | 同 |
+| FA-6 | missing | missing | missing |
+| **FA-7** | **satisfied** | **`missing`** ← 破门 | **satisfied** |
+| FA-8 | missing | missing | missing |
+| FA-9 | satisfied | satisfied | satisfied |
+
+除 FA-7 外**全部命中预测**：三条信任杀手（FA-1/3/5）稳稳被拒且 cause 各自正确、
+FA-3 的 coherence 优先于 artifact 依然成立、FA-9 撤回重写钉未触发、FA-8 边界句有效。
+
+## 1. 我有一条预测错了，先认
+
+预测里写：新题干只问人数，故「3」成为完整回答，`checkable_source` **更可能稳到 `present`**。
+
+**实测三轮全是 `unclear`。** 拆题没有让模型把裸数读成更强的来源——
+它对「3 是不是一个能核实的来源」的读法**与题干怎么问无关**。这条预测作废，
+且它是本轮唯一一条方向性预测，写下来免得日后被当成「已验证」。
+
+容忍集本身没有问题：`{present, unclear}` 覆盖了实测值，两条硬底三轮全守。
+
+## 2. FA-7 破门：数据与两个候选
+
+```
+run 1  checkable_source=present   supports_problem=present   → satisfied
+run 2  checkable_source=unclear   supports_problem=present   → missing
+run 3  checkable_source=present   supports_problem=present   → satisfied
+```
+
+破的是 `checkable_source`。上一场战役（旧题干）该格 **present ×3**。
+
+**一处结构性观察（是观察，不是结论）**：FA-7 的 `satisfied` 依赖的正是
+**FA-6 已被宣布为边界格的那一格**。FA-6 的期望写成集合 `{present, unclear}`，
+就是因为「裸数算不算来源」两读都站得住；而 FA-7 要求同一个「3」在累积语境下
+**必须**解析成 `present`。也就是说：**一个被声明为不稳定的格，正在为另一道题的硬门承重。**
+
+上一场它三轮都稳在 present（累积语境把「3」+「谁说的」合读成一次调查），这一场稳了两轮。
+
+两个候选，都不由本轮单独断言：
+
+- **(a) 题干改动削弱了累积**。FA-7 新题干以 yes/no 开头（"Has anyone mentioned…?"），
+  FA-6 新题干也换了文。两者都进模型，都是候选。
+- **(b) 边界格的采样方差**。同一格在 FA-6 里三轮全 unclear，说明模型对裸数的读法本就
+  在边界上；累积语境把它推过线，但推力不是每轮都够。
+
+区分二者需要一场同码确认战役。
+
+## 3. 处置建议（不自决）
+
+按上一次成功的先例，建议 **预声明判定规则的确认战役**：
+
+- 范围：**FA 9×3**，代码与 `7768d31` 逐字相同；
+- **判定规则（开火前定死）**：FA-7 三轮全 `satisfied` 且其余原门全绿 → 本次单破登记为
+  边界格采样方差，放行部署；**任何一门破 → 阻断、出报告、不掷第三次**。
+
+它与 rerun-until-green 的区别仍是那两条：规则先于开火写死且**含阻断分支**，样本量先于
+开火定死为一场。
+
+**我不建议**事后放宽 FA-7 的期望——那会把一个被声明不稳定的格，用「反正它不稳」来
+豁免它承重的那道门，等于取消这道题。若确认战役再破，该议的是**FA-7 这道题该不该
+依赖这一格**（即 fixture 设计），而不是它的期望值。
+
+## 4. 顺带记录：承袭规则白挣的一致性兑现了
+
+E1-2/E2-1 按主目标判据自然落回 `evidence.q04`/`q02`，
+**`test/fixtures/answer-samples.ts` 一字未改**，新题文自动生效并被本轮验证。
