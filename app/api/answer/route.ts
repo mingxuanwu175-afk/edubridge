@@ -298,11 +298,24 @@ export async function POST(req: Request) {
       : null,
   });
 
+  // S2-P1 defect fix. Same filter as rowFor: no data → no marks, so a half
+  // nobody judged still renders nothing rather than a hollow mark claiming an
+  // absence. Display only — `subElements` itself stays non-gating.
+  const subRowsFor = (l: "en" | "zh") =>
+    (cp.sub_elements ?? [])
+      .filter((se) => subElements[se.id] !== undefined)
+      .map((se) => ({
+        id: se.id,
+        label: l === "zh" ? se.label_zh : se.label_en,
+        present: subElements[se.id] === "present",
+      }));
+
   const response: AnswerResponse = {
     pointId,
     status,
     cause,
     subElements,
+    subElementRows: { en: subRowsFor("en"), zh: subRowsFor("zh") },
     nextTargetSubId,
     stopped,
     confirmation:

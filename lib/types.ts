@@ -789,6 +789,17 @@ export const AnswerResponseSchema = z.object({
   subElements: z
     .record(z.string(), z.enum(["present", "absent", "unclear"]))
     .default({}),
+  // S2-P1 defect fix: the same states, RENDERING-READY, in both languages.
+  // Sent on every response — not only a satisfying one — because a partial
+  // answer is exactly the case where the copy says "confirms X" and the mark
+  // used to stay hollow. Labels come from the server because the client is
+  // criterion-blind and could not name a half the scan never reported.
+  subElementRows: z
+    .object({
+      en: z.array(z.object({ id: z.string(), label: z.string(), present: z.boolean() })),
+      zh: z.array(z.object({ id: z.string(), label: z.string(), present: z.boolean() })),
+    })
+    .default({ en: [], zh: [] }),
   /** S2-J2: which sub-element the NEXT question is aimed at, null if none */
   nextTargetSubId: z.string().nullable().default(null),
   /** S2-J2: questioning stopped for this checkpoint this generation */

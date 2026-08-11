@@ -10,6 +10,7 @@ import type {
   QuestionHistory,
   ScanViewModel,
 } from "@/lib/types";
+import { mergeSubElementRows } from "@/lib/subdisplay";
 
 /**
  * Front-end state machine (TECH_SPEC §6).
@@ -378,6 +379,19 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         const rows = v.rows.map((row) => {
           let out =
             row.pointId === r.pointId && r.updatedRow ? r.updatedRow[lang] : row;
+          // S2-P1 defect fix: the marks follow EVERY answer, not only one that
+          // carried the whole checkpoint. Before this, a partial answer printed
+          // "This answer confirms: X" beside a mark that stayed hollow.
+          // Monotonic within the generation — see lib/subdisplay.ts.
+          if (out.pointId === r.pointId) {
+            out = {
+              ...out,
+              subElements: mergeSubElementRows(
+                out.subElements,
+                r.subElementRows?.[lang] ?? []
+              ),
+            };
+          }
           if (next.question && out.pointId === next.question.pointId) {
             out = {
               ...out,
