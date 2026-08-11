@@ -3,6 +3,55 @@
 All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapore.
 
 ## Unreleased (post-★2 product-owner rulings)
+### V1 SPRINT 2 · S2-P1 — question bank v1.3.0, two-part questions, parallel angles (2026-08-09, deployed)
+
+- **34 questions replace 40.** Jointly rewritten by the product owner and architect
+  after the first draft was overturned wholesale. Every question is two parts — a stem
+  plus "your answer should include" — and tests exactly ONE point. Set sizes float
+  (8/6/6/7/7); every point has at least three parallel angles.
+- **Parallel angles replace the escalation ladder.** A rung index used to floor every
+  search, and reuse took the "sharpest" question. Both encoded the premise that an
+  unanswered question means the student was not pushed hard enough. The premise was
+  wrong — a student stalls because the question was not small enough — so selection
+  walks the pool in order and same-point questions are different ways in.
+- **Ids inherited on one rule**: a question keeps its id iff its primary target is
+  unchanged. 30 inherited, 4 new, 10 retired, never reused. The rule paid for itself —
+  the two FA fixture questions landed back on their original ids, so the fixtures
+  needed no edit and the new wording was verified automatically.
+- **The marks now follow every answer, not only a satisfying one.** A partial answer
+  used to print "This answer confirms: X" beside a mark that stayed hollow — the
+  orchestrator already believed X had landed; only the display did not know. Marks are
+  monotonic within a generation, mirroring the statuses invariant.
+- **All S2-P1 copy landed**: ten sub-element labels, the five answer-path refusals
+  (verb rule intact, nouns aligned to the new bank), the UI micro-copy pass, and the
+  ladder note rewritten for parallel angles — the walkthrough caught it still promising
+  a behaviour that had been abolished.
+- **Guards**: the "questions are open" check moved from the stem to the structure,
+  because openness now lives in the second part; the answer clause is a closed road
+  into the judgment input, pinned like the sub-element definitions before it.
+- **Battles**: FA 9×3 twice — 8/9 with FA-7 breaking once, then a pre-declared
+  confirmation battle passing 9/9, resolving the break as boundary-cell variance
+  without becoming rerun-until-green. No scan battle: the bank never reaches the scan
+  prompt, and `test/prompt-dump.test.ts` proves it from the real builder.
+
+### V1 SPRINT 2 · S2-P lines B and C — the Summary becomes a workbench, the map becomes a tree (2026-08-09)
+
+- **S2-P2**: the Summary holds an EDITABLE draft, each answer has its own Insert, and
+  Final scan reads that box and refreshes the Summary underneath it. Four manual steps
+  (copy → switch screen → paste → scan) become one. Insert is mechanical placement —
+  measured in the walkthrough as the answer verbatim plus exactly one separating space.
+  The old "Final scan jumps back to a prefilled input screen" flow is gone.
+- **S2-P3**: the map is a connector tree — root = the criterion display name (增补 H),
+  five status-coloured branches, sub-element leaves read from the SAME row data the
+  checklist renders so the two can never disagree. The card grid and the unreadable
+  "two excerpts joined by a middle dot" centre are gone. Horizontal on desktop,
+  vertical on mobile.
+- **Type labels without touching judgment**: nodes may carry a word from a closed
+  vocabulary (photo / link / survey / quote / observation / count / measurement),
+  derived in a pure display function from the pack's existing SOURCE_MARKER lexicon and
+  the already-verified quote. Asking the model for a source type would have been a
+  change to its output obligation — a judgment change costing a full battle.
+
 ### V1 SPRINT 2 · S2-J — sub-elements, three-round orchestration, and one measured retreat (2026-08-08, deployed)
 
 - **Shipped**: the sub-element model (each checkpoint judged as two halves, strictly
