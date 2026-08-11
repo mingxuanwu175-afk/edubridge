@@ -63,7 +63,7 @@
     "degraded_body": "AI 检查暂时不可用，这个回答无法被确认，也不会被否定。这一格保持打开——稍后再扫描一次。",
     "action": "改草稿，然后重新扫描",
     "try_next": "回答下一个问题",
-    "ladder_note": "这一格的问题会越问越具体。",
+    "ladder_note": "这一格还有别的问法——下一题会换一个角度来问。",
     "sub_element_partial": "这条回答确认了：{landed}。还没着落的：{open}。",
     "sub_element_open_only": "这条回答还没能确认：{open}。",
     "sub_element_join": "、",

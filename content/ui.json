@@ -63,7 +63,7 @@
     "degraded_body": "AI checking is unavailable right now, so this answer could not be confirmed either way. The checkpoint stays open — run the scan again later.",
     "action": "Revise your draft and re-scan",
     "try_next": "Answer the next question",
-    "ladder_note": "The questions for this checkpoint get more focused as you go.",
+    "ladder_note": "There is more than one way to ask about this checkpoint — the next question comes at it from a different angle.",
     "sub_element_partial": "This answer confirms: {landed}. Still open: {open}.",
     "sub_element_open_only": "This answer has not confirmed: {open}.",
     "sub_element_join": ", ",
