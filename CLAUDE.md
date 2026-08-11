@@ -96,6 +96,14 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
   the deferred edit, and model drift as candidate causes, with no way to separate them.
   The claim itself must be written into the report, as Batch 0 §6 did, so a later baseline
   turns it from an argument into a checked declaration.
+- **A guard that fires on nothing is not a guard.** After writing or loosening a
+  check, prove it bites: run it against a case you already know it should catch and
+  see it catch that one. Measured 2026-08-09: the rewritten "questions are open"
+  guard used a question-word heuristic, "take into account **when** designing" read
+  as an interrogative, and the pin ended up matching zero of 34 questions — a fully
+  green suite asserting nothing. The suite going green is evidence the code compiles,
+  not evidence the guard works. Same family as running the real code path: a test can
+  only protect what it can actually reach.
 - **Verification instruments must run the REAL code path.** To check what reaches the
   model, dump the actual prompt builder's output; to check what a student sees, go through
   the actual route. A string reconstructed in a test proves nothing about the code — this
@@ -105,6 +113,13 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
 - **After a multi-file batch edit, check the commit diff actually contains every target
   file.** A patch that silently fails to match is more dangerous than one that errors,
   because the run afterwards looks like evidence about a change that was never made.
+- **The question bank's "what to include" clause is NOT a judgment input** (2026-08-09
+  ruling). Every question is two parts — the stem, plus what a complete answer contains
+  — but only the STEM reaches `callAnswerJudgment`. The clause does its work through
+  the student: a better-specified question produces a fuller answer, and the fuller
+  answer is what the model reads. Feeding the clause in directly is the same channel as
+  shipping sub-element definitions (below), whose collapse is this family's one measured
+  data point. Rule first, then attempt; pinned in `test/prompt-dump.test.ts`.
 - **Sub-element definitions are NOT a judgment input, and reintroducing them is a judgment
   change** (2026-08-08, measured): shipping the pack's definitions into the scan prompt
   did not move the cell it was aimed at and collapsed evidence toward "missing" — the model

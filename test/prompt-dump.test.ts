@@ -78,6 +78,22 @@ describe("what reaches the model", () => {
     }
   });
 
+  it("sends the question bank's answer clauses to neither path", () => {
+    // Closed road (2026-08-09 ruling). The clause reaches the model only
+    // through the student's fuller answer — never as prompt text, where it
+    // would read as a threshold. Same channel as the sub-element definitions
+    // below, and that road has the measured collapse.
+    const pack2 = getContentPack("A1")!;
+    const clauses = Object.values(pack2.questions.sets)
+      .flat()
+      .flatMap((q) => [q.in_answer_en, q.in_answer_zh]);
+    expect(clauses.length).toBe(68);
+    const leaked = clauses.filter(
+      (c) => scanPrompt.includes(c) || answerPrompt.includes(c)
+    );
+    expect(leaked, "an answer clause leaked into a prompt").toEqual([]);
+  });
+
   it("sends sub-element DEFINITIONS to neither path", () => {
     // Closed road. label_en is the student-facing name of a half; note is its
     // rubric definition. Both read as thresholds when they land in a prompt.
