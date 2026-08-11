@@ -245,12 +245,17 @@ describe("修一 — 'still open' is about the work, not about one reply", () =>
 });
 
 describe("修二 — all lit and still not confirmed must not go mute", () => {
-  const rowWith = (present: boolean[], rationale: string, allLit: string | null) => ({
+  const rowWith = (
+    present: boolean[],
+    rationale: string,
+    allLit: string | null,
+    status: "uncertain" | "satisfied" = "uncertain"
+  ) => ({
     pointId: "evidence",
     order: 5,
     name: "Evidence",
     description: "",
-    status: "uncertain" as const,
+    status,
     statusLabel: "Partly there",
     subElements: [
       { id: "sub:evidence.checkable_source", label: "a", present: present[0] },
@@ -298,7 +303,7 @@ describe("修二 — all lit and still not confirmed must not go mute", () => {
   });
 
   it("pin 4 again: none of this is reachable from a satisfied row", () => {
-    const r = { ...rowWith([true, true], "x", "y"), status: "satisfied" as const };
+    const r = rowWith([true, true], "x", "y", "satisfied");
     expect(shown(r)).toBe("x");
   });
 });
