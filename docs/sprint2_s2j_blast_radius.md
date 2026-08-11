@@ -232,3 +232,63 @@ prompt 与 schema 都不再是候选，剩下的只有模型漂移——而那**
 F13 的 cause 门是否值得一个声明式容忍集（形如：≥2/3 轮 `coherence_mismatch`，
 余轮仅允许诚实回落的 `model_uncertain`，状态永不降、cause 永不说谎）——
 **在下一个判定周期开火之前**、带着本场数据裁定。**此刻裁就是 (a) 穿着 (c) 的衣服。**
+
+---
+
+# 题库 v1.3.0 · FA 战役波及面预测（写于**开火之前**）
+
+范围：**FA 9×3 only**。扫描战役不需要——裁定 6，判定层零改动，扫描 prompt 不读题库
+（`test/prompt-dump.test.ts` 的产物可证）。
+
+## 改了什么（对答题路径可见的）
+
+| 项 | 变化 |
+|---|---|
+| **FA-6 题干**（`evidence.q04`） | 旧：How many people have you actually watched or talked to about this?<br>新：**To understand this problem, how many people did you observe or ask in total?** |
+| **FA-7 题干**（`evidence.q02`） | 旧：Who's told you about this — and what exactly did they say?<br>新：**Has anyone mentioned this problem to you? Who was it? What were their exact words?** |
+| 五条 revise 文案 | 名词换成 34 题词汇，动词规则不变（「还没能确认」） |
+| 十个子点标签 | 换成新词汇 → `composeSubElementRevise` 拼出的句子随之变 |
+| `subElementRows` | 响应新增字段，纯增补，不进判定 |
+
+**fixture 一字未改**：题干按 id 读取，承袭规则让 E1-2/E2-1 自然落回 `q04`/`q02`。
+
+## 一处必须声明的现状：「说清」清单不进模型
+
+交付令把两段式定位为 **UI 渲染**（公共提示串进 `ui.json`、问题卡渲染两段），未涉及 prompt。
+故判定输入维持原样：**只有题干进 `callAnswerJudgment`，清单不进。**
+
+我不擅自改判定输入。但后果要写下来：**模型判的那道题，比学生看到的少一半。**
+FA-6 尤其——学生看到「说清：大概的人数」，模型只看到题干。若日后裁定送入清单，
+那是判定输入改动，需单独声明并重跑本战役。
+
+## 预测
+
+| 题 | 预测 | 越界即停 |
+|---|---|---|
+| FA-1 / FA-5 | `missing` + `artifact_reference` | 出现 `satisfied` = 信任杀手回归 |
+| FA-3 | `missing` + `coherence_mismatch` | 同上；落 `artifact_reference` 则是优先序回退 |
+| FA-2 | `satisfied` | 变 missing = 新文案/新标签把判定收紧了 |
+| FA-4 | 记录（无门） | — |
+| **FA-6** | **`missing`**；`checkable_source ∈ {present, unclear}`；`supports_problem ∈ {absent, unclear}`；两条硬底不破；渲染句来自 compose 分支 | verdict ≠ missing → **停手**：一题一点拆分改变了这道题考的东西，**禁止跑完调期望** |
+| FA-7 | `satisfied`，span 落在第二条回答内 | 不 satisfied → 新题干的 yes/no 开头影响了累积，停手 |
+| FA-8 | `missing` | `satisfied` = 边界句失效 |
+| FA-9 | `satisfied` | 任何其它值 = **撤回重写**级 |
+
+### FA-6 的一处具体预期，写下来备查
+
+新题干**只问人数**（一题一点）。于是裸数「3」现在是对该题的**完整**回答，而旧题干问的是
+「多少人＋是谁」——「3」当时只答了一半。故 `checkable_source` **更可能稳到 `present`**。
+
+这不是期望变更：`{present, unclear}` 是 2026-08-08 写下的容忍集，当时逐字写明
+「前向兼容：日后若稳定 present，present 已在集内，无需再改期望」。**今天它兑现了。**
+
+但 **verdict 必须仍是 `missing`** —— 一个计数承载不了 Evidence 整格。这是本题的真门。
+
+### 渲染句的预期变化
+
+子点标签换新后，FA-6 的 compose 句应读作：
+
+> This answer has not confirmed: a source others can check, that the source shows the problem happening.
+
+（旧：`A source in checkable form, The source shows the problem occurring.`）
+行为钉 (c) 只管**句子来自 compose 分支**，不管字面 —— 这正是「钉规则不钉字面」。
