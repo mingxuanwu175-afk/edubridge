@@ -425,6 +425,16 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         {
           checkpointId: r.pointId,
           targetSubId: state.activeTargetSubId,
+          // 修一/修二: which halves the BOARD is already showing lit for this
+          // checkpoint. "Still open" is a claim about the work, not about one
+          // reply, and only the client knows the merged state.
+          boardSubElements: (
+            state.views?.[state.lang].rows.find(
+              (r) => r.pointId === active.priority!.pointId
+            )?.subElements ?? []
+          )
+            .filter((s) => s.present)
+            .map((s) => s.id),
           satisfied: r.status === "satisfied",
           // "Lit up" = a half turned present on this attempt, which resets the
           // dead streak: fatigue comes from misfiring in a row, not from
@@ -765,6 +775,16 @@ export function useQuickCheck(
           priorAnswers: state.answersThisGen[active.priority.pointId] ?? [],
           generationAttempts: state.generationAttempts,
           targetSubId: state.activeTargetSubId,
+          // 修一/修二: which halves the BOARD is already showing lit for this
+          // checkpoint. "Still open" is a claim about the work, not about one
+          // reply, and only the client knows the merged state.
+          boardSubElements: (
+            state.views?.[state.lang].rows.find(
+              (r) => r.pointId === active.priority!.pointId
+            )?.subElements ?? []
+          )
+            .filter((s) => s.present)
+            .map((s) => s.id),
           questionHistory: state.questionHistory,
           lang: state.lang,
           mock: new URLSearchParams(window.location.search).has("mock"),

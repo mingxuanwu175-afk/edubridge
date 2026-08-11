@@ -4,6 +4,7 @@ import { runRules } from "@/lib/rules/engine";
 import { mergeVerdicts } from "@/lib/merge";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { higherState, mergeSubElementRows } from "@/lib/subdisplay";
+import { composeSubElementRevise } from "@/lib/answer-copy";
 import { initialState, reducer, type QuickCheckState } from "@/hooks/useQuickCheck";
 import type { AnswerResponse, ScanViewModel } from "@/lib/types";
 import type { AiVerdict } from "@/lib/ai/schema";
@@ -175,5 +176,129 @@ describe("pin 4 — none of this can move a verdict", () => {
     // ...and the mark the answer confirmed is now lit, which is the whole point.
     const persona = a.find((r) => r.pointId === "persona")!;
     expect(persona.subElements.find((s) => s.id === NAMED)?.present).toBe(true);
+  });
+});
+
+/**
+ * 修一 / 修二 — the three defects the product owner's production self-test
+ * exposed. The judgment layer was right every time; the display and the copy
+ * were the ones telling the student something untrue.
+ */
+describe("修一 — 'still open' is about the work, not about one reply", () => {
+  const SOURCE = "sub:evidence.checkable_source";
+  const SUPPORTS = "sub:evidence.supports_problem";
+  const labels = [
+    { id: SOURCE, label: "a source others can check" },
+    { id: SUPPORTS, label: "that the source shows the problem happening" },
+  ];
+  const uiRevise = ui.revise;
+
+  it("a half already lit on the board is not listed as still open", () => {
+    // The production case: the scan had lit checkable_source, the student then
+    // answered about something else, and the card listed checkable_source as
+    // "not confirmed". Both sentences were true of their own scope and the
+    // pair contradicted itself on screen.
+    const out = composeSubElementRevise(
+      uiRevise,
+      labels,
+      { [SOURCE]: "absent", [SUPPORTS]: "unclear" },
+      new Set([SOURCE])
+    );
+    expect(out).not.toBeNull();
+    expect(out).not.toContain("a source others can check");
+    expect(out).toContain("that the source shows the problem happening");
+  });
+
+  it("without the board set it still behaves as before (guard bites)", () => {
+    // Known positive: same states, empty board → the old wording returns,
+    // proving the intersection is what changed the outcome and not something
+    // else in thefunction.
+    const out = composeSubElementRevise(uiRevise, labels, {
+      [SOURCE]: "absent",
+      [SUPPORTS]: "unclear",
+    });
+    expect(out).toContain("a source others can check");
+  });
+
+  it("what THIS answer confirmed is untouched — landed is a fact about the reply", () => {
+    const out = composeSubElementRevise(
+      uiRevise,
+      labels,
+      { [SOURCE]: "present", [SUPPORTS]: "absent" },
+      new Set()
+    );
+    expect(out).toContain("This answer confirms");
+  });
+
+  it("intersection empty → no partial sentence, so the caller must speak instead", () => {
+    // This is the hand-off into 修二: silence here is only correct because
+    // something else takes over.
+    expect(
+      composeSubElementRevise(
+        uiRevise,
+        labels,
+        { [SOURCE]: "absent", [SUPPORTS]: "absent" },
+        new Set([SOURCE, SUPPORTS])
+      )
+    ).toBeNull();
+  });
+});
+
+describe("修二 — all lit and still not confirmed must not go mute", () => {
+  const rowWith = (present: boolean[], rationale: string, allLit: string | null) => ({
+    pointId: "evidence",
+    order: 5,
+    name: "Evidence",
+    description: "",
+    status: "uncertain" as const,
+    statusLabel: "Partly there",
+    subElements: [
+      { id: "sub:evidence.checkable_source", label: "a", present: present[0] },
+      { id: "sub:evidence.supports_problem", label: "b", present: present[1] },
+    ],
+    typeLabels: [],
+    rationale,
+    rationaleAllLit: allLit,
+    evidenceQuote: null,
+    why: "",
+    estimatedMinutes: 2,
+    question: null,
+  });
+
+  // The selection logic exactly as ChecklistRow applies it.
+  const shown = (r: ReturnType<typeof rowWith>) => {
+    const satisfied = r.status === "satisfied";
+    const allLit = r.subElements.length > 0 && r.subElements.every((s) => s.present);
+    return !satisfied && allLit && r.rationaleAllLit ? r.rationaleAllLit : r.rationale;
+  };
+
+  it("every half lit + not satisfied → the elements_unlinked sentence takes over", () => {
+    const r = rowWith([true, true], "STALE single-cause line", "each part found, not joined");
+    expect(shown(r)).toBe("each part found, not joined");
+  });
+
+  it("the stale single-cause line is NOT what renders in that state", () => {
+    const r = rowWith([true, true], "STALE single-cause line", "each part found, not joined");
+    expect(shown(r)).not.toContain("STALE");
+  });
+
+  it("one half still dark → the scan sentence stays (guard bites both ways)", () => {
+    const r = rowWith([true, false], "the ordinary line", "unlinked");
+    expect(shown(r)).toBe("the ordinary line");
+  });
+
+  it("every checkpoint actually has an elements_unlinked sentence to switch to", () => {
+    // A takeover with nothing to take over with would be silent failure.
+    for (const cp of pack.criterion.checkpoints) {
+      for (const lang of ["en", "zh"] as const) {
+        const s = pack.feedback.rationale[lang].by_cause?.[`${cp.id}.elements_unlinked`];
+        expect(typeof s === "string" && s.length > 0, `${cp.id}/${lang}`).toBe(true);
+      }
+    }
+  });
+
+  it("pin 4 again: none of this is reachable from a satisfied row", () => {
+    const r = { ...rowWith([true, true], "x", "y"), status: "satisfied" as const };
+    expect(shown(r)).toBe("x");
   });
 });

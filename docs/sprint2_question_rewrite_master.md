@@ -227,9 +227,10 @@ E2-2 用"有没有见过、如果见过"问法，不预设亲眼见过；E1-2 �
 
 **E1-1【直问】**
 - ZH：Evidence（证据）是你用来向别人证明你的产品需求是真实的东西。你怎么知道你要解决的这个问题是真实存在的？
-  - 回答里说清：一样别人能核实的东西——数过的数、别人说过的原话、亲眼见过的情况、查到的资料和数据。
+  - 回答里说清：一样别人能核实的东西——数过的数、别人说过的原话、查到的资料和数据。
 - EN：Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?
-  - Your answer should include: one thing that others can verify — a count you made, someone's exact words, something you saw with your own eyes, or facts and data you looked up.
+  - Your answer should include: one thing that others can verify — a count you made, someone's exact words, or facts and data you looked up.
+  - （修订 2026-08-10：清单删「亲眼见过的情况」——生产实测确认判官对"顺便目击的场景"发放不稳定（认"显示问题"、摇摆于"可核实"），承诺须对齐稳定发放。目击路径由 E2-2/E2-3 承接，瞄"来源显示问题正在发生"半格，该半判官稳定发放。）
 
 **E1-2【情景】**（FA-6 题干）
 - ZH：为了弄清这个问题，你一共观察过或者问过多少人？

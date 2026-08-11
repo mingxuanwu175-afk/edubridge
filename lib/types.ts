@@ -587,6 +587,13 @@ export const ChecklistRowVMSchema = z.object({
       })
     )
     .default([]),
+  /**
+   * 修二: the sentence to show once the BOARD has every half lit and the
+   * checkpoint still is not satisfied — a state reached by ANSWERS, after the
+   * scan that wrote `rationale`. Pre-resolved server-side; the client only
+   * chooses between two strings it was given, which keeps it criterion-blind.
+   */
+  rationaleAllLit: z.string().nullable().default(null),
   // S2-P3: type labels for the structure map, from a CLOSED system vocabulary
   // (see lib/maptypes.ts). Localised server-side like every other rendered
   // string, because the client is criterion-blind and cannot read the lexicon
@@ -781,6 +788,13 @@ export const AnswerRequestSchema = z.object({
     .optional(),
   /** which sub-element the question being answered was aimed at */
   targetSubId: z.string().nullable().optional(),
+  /**
+   * 修一/修二: the sub-element ids this checkpoint is already showing LIT on
+   * the board. Display state only — it decides what the refusal sentence may
+   * call "still open", never what the verdict is. Optional so an older client
+   * degrades to the pre-fix wording rather than failing.
+   */
+  boardSubElements: z.array(z.string()).optional(),
   lang: z.enum(["en", "zh"]).optional(),
   mock: z.boolean().optional(),
 });

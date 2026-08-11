@@ -73,6 +73,27 @@ export function ChecklistRow({
 }: Props) {
   const satisfied = row.status === "satisfied";
   const skipped = row.status === "skipped";
+
+  // 修二 (production self-test, 2026-08-10). Once the board shows EVERY half
+  // lit and the row is still not satisfied, the scan-time sentence has been
+  // outgrown: it names one missing element while the display shows none
+  // missing. Measured in production — evidence sat at ●● still captioned
+  // "a source was detected, but it supports why solving this matters".
+  //
+  // In that state the row switches to the elements_unlinked sentence, the only
+  // one true of it: each part was found, and they were not confirmed as joined
+  // into one. The verdict is right to withhold — an article that is checkable
+  // but argues the benefit, plus a sighting that shows the problem but is hard
+  // to check, are two halves of two different tickets. What was broken was the
+  // display going mute about why.
+  //
+  // Display only: this picks between two sentences the server already wrote.
+  // It moves no status, and a satisfied row never reaches it.
+  const allLit =
+    row.subElements.length > 0 && row.subElements.every((s) => s.present);
+  const rowRationale =
+    !satisfied && allLit && row.rationaleAllLit ? row.rationaleAllLit : row.rationale;
+
   return (
     <li
       className={`row-reveal rounded-lg border px-4 py-3 transition-colors ${
@@ -100,9 +121,9 @@ export function ChecklistRow({
             </span>
             <SubElementDots subElements={row.subElements} />
           </div>
-          {!satisfied && !skipped && row.rationale && (
+          {!satisfied && !skipped && rowRationale && (
             <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-              {row.rationale}
+              {rowRationale}
             </p>
           )}
           {satisfied && row.evidenceQuote && (

@@ -221,6 +221,16 @@ export async function POST(req: Request) {
     }
   }
 
+  // 修一/修二: the board's lit set, and whether it now covers every half.
+  // Strictly display inputs — nothing below them touches status or cause.
+  const boardPresent = new Set(parsed.data.boardSubElements ?? []);
+  for (const [id, s] of Object.entries(subElements)) {
+    if (s === "present") boardPresent.add(id);
+  }
+  const allLitOnBoard =
+    (cp.sub_elements ?? []).length > 0 &&
+    (cp.sub_elements ?? []).every((se) => boardPresent.has(se.id));
+
   // W1: everything user-facing below is built for BOTH languages from the one
   // verdict above, so a language toggle is a pure client re-render.
   const rowFor = (l: "en" | "zh"): ChecklistRowVM => ({
@@ -245,6 +255,8 @@ export async function POST(req: Request) {
         ? pack.criterion.internal_states.display_label_zh
         : pack.criterion.internal_states.display_label_en)["satisfied"] ?? "",
     rationale: "",
+    // A satisfied row has no "all lit but not confirmed" state to describe.
+    rationaleAllLit: null,
     evidenceQuote: span,
     // Batch 0 item 4: this span was verified against the ANSWER, not the
     // draft — the UI must not caption it "From your text:".
@@ -272,13 +284,28 @@ export async function POST(req: Request) {
     // That is strictly more informative than any cause sentence and it is the
     // fix for the loop the product owner hit — being told nothing was found
     // right after supplying a count.
+    // 修二: every half is lit on the board and the checkpoint still is not
+    // satisfied. That is not silence and it is not a single missing element —
+    // it is exactly what elements_unlinked describes: each part was found, and
+    // they were not confirmed as joined into one. Evidence is the case that
+    // exposed it: an article that is checkable but argues the benefit, plus a
+    // sighting that shows the problem but is hard to check, are two halves of
+    // two different tickets. The verdict was right to withhold; the display
+    // going mute about it was the defect.
+    if (allLitOnBoard) {
+      const unlinked =
+        pack.feedback.rationale[l].by_cause?.[`${pointId}.elements_unlinked`];
+      if (unlinked) return unlinked;
+    }
+
     const partial = composeSubElementRevise(
       getUiCopy(l).revise,
       (cp.sub_elements ?? []).map((se) => ({
         id: se.id,
         label: l === "zh" ? se.label_zh : se.label_en,
       })),
-      subElements
+      subElements,
+      boardPresent
     );
     if (partial) return partial;
     return (

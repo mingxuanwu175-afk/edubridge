@@ -125,6 +125,17 @@ export function buildScanViewModel(
       // SAME chosen sentence (same key) for this view's language, so switching
       // language re-renders the explanation instead of leaving it behind.
       rationale: rationaleFor(pack, lang, a),
+      // 修二 (production self-test, 2026-08-10): the sentence to show once the
+      // BOARD has every half lit and the checkpoint still is not satisfied.
+      // That state is reached by answers, after the scan that wrote `rationale`
+      // — so the row would otherwise keep displaying a single-cause line the
+      // board has already outgrown (measured: evidence ●● still captioned
+      // benefit_source_only). Pre-resolved here because the client is
+      // criterion-blind; it only ever CHOOSES between two server-written
+      // strings, and choosing is not composing.
+      rationaleAllLit:
+        pack.feedback.rationale[lang].by_cause?.[`${cp.id}.elements_unlinked`] ??
+        null,
       evidenceQuote: a?.evidenceQuote ?? null,
       // S2-P3: derived HERE, server-side, because the client is criterion-blind
       // and the classifier reads the pack's SOURCE_MARKER lexicon. It runs off
