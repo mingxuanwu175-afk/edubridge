@@ -146,12 +146,12 @@ describe("S2-J1 presentation constraints (增补 I / red line 2)", () => {
     expect(row.subElements).toEqual([
       {
         id: "sub:persona.named_user",
-        label: "A specific person or group",
+        label: "who the user is",
         present: true,
       },
       {
         id: "sub:persona.distinguishing_attribute",
-        label: "A distinguishing attribute",
+        label: "what the user is like",
         present: false,
       },
     ]);
@@ -176,7 +176,7 @@ describe("S2-J1 presentation constraints (增补 I / red line 2)", () => {
     const zh = buildScanViewModel(pack, ui, r, "zh").rows.find(
       (x) => x.pointId === "persona"
     )!;
-    expect(zh.subElements[0].label).toBe("指名了具体的人或人群");
+    expect(zh.subElements[0].label).toBe("使用者是谁");
   });
 
   it("the DEFINITION never reaches the view model, only the label", () => {
@@ -197,7 +197,7 @@ describe("S2-J1 presentation constraints (增补 I / red line 2)", () => {
       expect(rendered, `definition leaked: ${note}`).not.toContain(note);
     }
     // ...while the labels DO render, so this is not passing by rendering nothing
-    expect(rendered).toContain("A specific person or group");
+    expect(rendered).toContain("who the user is");
   });
 });
 

@@ -392,25 +392,36 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
             )}
 
             {!inSummary && (
-              <div className="flex flex-wrap items-center gap-4 border-t border-neutral-200 pt-4 dark:border-neutral-800">
-                <button
-                  type="button"
-                  onClick={() => dispatch({ type: "OPEN_SUBMIT" })}
-                  className={
-                    totalAttempts >= 5
-                      ? "inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
-                      : "text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
-                  }
-                >
-                  {ui.submit.entry_button}
-                </button>
-                <button
-                  type="button"
-                  onClick={reset}
-                  className="text-sm text-neutral-400 underline-offset-2 hover:underline"
-                >
-                  {ui.checklist.start_over}
-                </button>
+              <div className="border-t border-neutral-200 pt-4 dark:border-neutral-800">
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => dispatch({ type: "OPEN_SUBMIT" })}
+                    className={
+                      totalAttempts >= 5
+                        ? "inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+                        : "text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+                    }
+                  >
+                    {ui.submit.entry_button}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={reset}
+                    className="text-sm text-neutral-400 underline-offset-2 hover:underline"
+                  >
+                    {ui.checklist.start_over}
+                  </button>
+                </div>
+                {/* S2-P1 §2: both buttons were unlabelled jumps. Summary did not
+                    say what was behind it, and Start over destroys the draft and
+                    every answer with no warning at all. */}
+                <p className="mt-1.5 text-xs leading-relaxed text-neutral-500">
+                  {ui.submit.entry_note}
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-neutral-400">
+                  {ui.checklist.start_over_note}
+                </p>
               </div>
             )}
 

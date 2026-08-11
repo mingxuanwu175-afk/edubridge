@@ -302,7 +302,12 @@ describe("resolveAnswerRevise (invariant 8 on the answer path)", () => {
     const r = resolveAnswerRevise(pack.feedback, "en", "evidence", null);
     expect(r.key).toBeNull();
     expect(r.contradicts).toBe(false);
-    expect(r.text).toContain("no checkable source was detected");
+    // Pin the VERB RULE, not the wording: this path ran no detector over the
+    // draft, so its refusal may only say "not yet confirmed". A literal-string
+    // assertion here just breaks on every approved copy change and proves
+    // nothing about the rule it was guarding.
+    expect(r.text).toContain("has not yet confirmed");
+    expect(r.text).not.toMatch(/detected/i);
   });
 
   it("coherence names the scan row explicitly (reuse, written down)", () => {

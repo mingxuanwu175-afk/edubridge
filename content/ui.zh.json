@@ -12,8 +12,7 @@
     "scan_button": "扫描我的草稿",
     "char_limit_note": "读取前 4,000 个字符。",
     "truncation_notice": "粘贴内容超过了 4,000 字符，本次只扫描了前 4,000 个。分段扫描，才能把整篇都看一遍。",
-    "genre_note": "以上哪种都行——都算 Criterion A 的写作。",
-    "final_scan_hint": "把 Summary 里你的回答抄进上面的草稿，然后扫描新版本。"
+    "genre_note": "以上哪种都行——都算 Criterion A 的写作。"
   },
   "scanning": {
     "stage_reading": "正在读你的草稿……",
@@ -33,21 +32,22 @@
     "skipped_label": "已跳过",
     "skipped_action": "现在回答它",
     "start_over": "重新开始",
-    "_status_sub_element_legend": "临时稿（S2-P1 §2.2，2026-08-08）——待暂停点②对照表批审。说明实心圆点与空心圆点各代表什么，且全程不计数（增补 I）：不写「X / Y」、不求和、不出百分比。",
-    "sub_element_legend": "实心＝已在你的草稿里确认。空心＝还没能确认。"
+    "sub_element_legend": "实心＝已从你写下的内容中确认。空心＝还没能确认。",
+    "start_over_note": "会清空这次的记录，回到粘贴草稿的那一屏。"
   },
   "fixnext": {
     "recommend_label": "从这里开始",
     "why_label": "这个 checkpoint 为什么重要",
-    "question_label": "一个问题",
+    "question_label": "一次一个问题",
     "answer_placeholder": "用你自己的话回答。",
-    "fix_button_template": "回答后重新检查 {name}（约 {minutes} 分钟）",
-    "choose_different": "换一个缺口",
-    "gap_picker_heading": "未完成的缺口",
-    "gap_picker_hint": "推荐只是优先级，不是命令。在改别的部分？挑另一个缺口。",
-    "skip_link": "先跳过这个问题",
+    "fix_button_template": "回答后再查一次{name}（约 {minutes} 分钟）",
+    "choose_different": "换一个检查点来做",
+    "gap_picker_heading": "还没完成的检查点",
+    "gap_picker_hint": "推荐的检查点是优先项，不是规定顺序。想先弄草稿的别的部分？直接选那一个。",
+    "skip_link": "先把这个检查点放一放",
     "all_done_title": "没有要回答的了",
-    "all_done_body": "每个 checkpoint 都已经在你的草稿里成立。打开 Summary 看收尾视图，或者改完草稿后再扫一次。"
+    "all_done_body": "每个 checkpoint 都已经在你的草稿里成立。打开 Summary 看收尾视图，或者改完草稿后再扫一次。",
+    "in_answer_label": "回答里说清："
   },
   "confirmation": {
     "continue_button": "回到清单"
@@ -64,11 +64,9 @@
     "action": "改草稿，然后重新扫描",
     "try_next": "回答下一个问题",
     "ladder_note": "这一格的问题会越问越具体。",
-    "_status_sub_element_partial": "临时稿（S2-J3，2026-08-08），措辞待暂停点②对照表。动词规则：本路径未对草稿跑过任何检测器，故说「确认了／还没能确认」，绝不说「检测到／未检测到」。{landed} 与 {open} 只拼接维度名，绝不含内容词。open_only 覆盖「无 present 但有 unclear」——unclear 不等于 absent，此时那句按格的缺席文案会与之矛盾。",
     "sub_element_partial": "这条回答确认了：{landed}。还没着落的：{open}。",
     "sub_element_open_only": "这条回答还没能确认：{open}。",
     "sub_element_join": "、",
-    "_status_stopped": "临时稿（S2-J2，2026-08-08），待暂停点②对照表。一句话对**两种**停问状态（子点配额用尽／板块保险丝）都为真：invariant 8 要求文案为真，不要求暴露内部状态机。无失败或放弃语气、不指向任何内容方向、不说「检测」——本路径未对草稿跑过检测器。",
     "stopped": "这一格本轮的提问先到这里。缺口仍然开着——改完草稿再扫一次，会从新的文字继续。"
   },
   "low_information": {
@@ -89,11 +87,10 @@
     "stronger_template": "想在提交前更扎实：{name} 是先要补的那个缺口。",
     "all_clear": "五个 checkpoint 都有着落了。每一项背后现在都有支撑。自己再通读一遍，然后交上去。",
     "answers_heading": "本次会话中你的回答",
-    "answers_note": "这些是你自己的原话，一字未改。高亮部分是承载 checkpoint 的句子。请你自己把它们织进草稿。",
+    "answers_note": "这是你在这次里自己写下的话，一字未改。高亮的部分是让检查点通过的那一句。",
     "copy_button": "复制全部文本",
     "copied_note": "已复制。",
-    "final_scan_button": "最终扫描",
-    "_status_workbench": "临时稿（S2-P2/P3，2026-08-08）——终稿待暂停点②对照表批审。draft_hint 只保证一件学生必须能信的事：插入是把他的原话放进去，不是改写。map_types 是封闭词表（lib/maptypes.ts），只有学生自己的原话里含有对应标记词时，节点才带这个标签。",
+    "final_scan_button": "重新扫描这份草稿",
     "draft_hint": "在这里修改你的草稿，然后重新扫描。「插入」会把回答按你原本打的字放进去——只是放置，绝不改写。",
     "insert_button": "插入草稿",
     "inserted_note": "已插入。",
@@ -106,7 +103,8 @@
       "observation": "观察",
       "count": "计数",
       "measurement": "测量"
-    }
+    },
+    "entry_note": "你的回答、草稿的结构图，以及还没完成的部分。"
   },
   "skip_dialog": {
     "title_template": "跳过 {name}？",

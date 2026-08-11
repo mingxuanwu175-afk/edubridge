@@ -528,15 +528,15 @@
         {
           "id": "sub:persona.named_user",
           "weight": 2,
-          "label_en": "A specific person or group",
-          "label_zh": "指名了具体的人或人群",
+          "label_en": "who the user is",
+          "label_zh": "使用者是谁",
           "note": "An individual or a bounded group, not an unmodified plural noun."
         },
         {
           "id": "sub:persona.distinguishing_attribute",
           "weight": 1,
-          "label_en": "A distinguishing attribute",
-          "label_zh": "一个区分性特征",
+          "label_en": "what the user is like",
+          "label_zh": "使用者的特征",
           "note": "At least one attribute that constrains design: age, role, routine, environment, or a limitation they live with."
         }
       ]
@@ -603,15 +603,15 @@
         {
           "id": "sub:problem.stated_deficiency",
           "weight": 2,
-          "label_en": "A deficiency in the current situation",
-          "label_zh": "现状中的缺陷或失效",
+          "label_en": "what is going wrong",
+          "label_zh": "哪件事出了问题",
           "note": "Something failing or unmet in the situation as it exists today, not an intention to build."
         },
         {
           "id": "sub:problem.attached_to_user",
           "weight": 1,
-          "label_en": "The deficiency belongs to that user",
-          "label_zh": "缺陷归属于该用户",
+          "label_en": "that it happens to your user",
+          "label_zh": "这事落在使用者身上",
           "note": "The difficulty is stated as this user's, not in the abstract."
         }
       ]
@@ -674,15 +674,15 @@
         {
           "id": "sub:context.place",
           "weight": 1,
-          "label_en": "A place or setting",
-          "label_zh": "地点或场合",
+          "label_en": "where it happens",
+          "label_zh": "在哪儿发生",
           "note": "A place or setting where it happens."
         },
         {
           "id": "sub:context.occasion",
           "weight": 1,
-          "label_en": "A time, activity or frequency",
-          "label_zh": "时机、活动或频率",
+          "label_en": "when it happens",
+          "label_zh": "什么时候发生",
           "note": "A time, an activity, or a frequency — the moment of use."
         }
       ]
@@ -751,15 +751,15 @@
         {
           "id": "sub:justification.consequence",
           "weight": 2,
-          "label_en": "A consequence or what is at stake",
-          "label_zh": "后果或利害",
+          "label_en": "what it costs the user",
+          "label_zh": "不解决的代价",
           "note": "What is at stake, or what follows if the problem stays unsolved."
         },
         {
           "id": "sub:justification.linked_to_problem",
           "weight": 1,
-          "label_en": "The consequence follows from this problem",
-          "label_zh": "后果与该问题相连",
+          "label_en": "that the cost comes from this problem",
+          "label_zh": "代价连得回这个问题",
           "note": "The consequence follows from THIS problem, not a general appeal to importance."
         }
       ]
@@ -837,15 +837,15 @@
         {
           "id": "sub:evidence.checkable_source",
           "weight": 2,
-          "label_en": "A source in checkable form",
-          "label_zh": "可核实形式的来源",
+          "label_en": "a source others can check",
+          "label_zh": "能核实的来源",
           "note": "A source in checkable form: an observation, a count, a quotation, or a link."
         },
         {
           "id": "sub:evidence.supports_problem",
           "weight": 1,
-          "label_en": "The source shows the problem occurring",
-          "label_zh": "来源支撑问题正在发生",
+          "label_en": "that the source shows the problem happening",
+          "label_zh": "来源显示问题正在发生",
           "note": "The source shows the problem occurring (role 1). A source that only argues why solving matters is role 2."
         }
       ]

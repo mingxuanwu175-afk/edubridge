@@ -12,8 +12,7 @@
     "scan_button": "Scan my draft",
     "char_limit_note": "Reads the first 4,000 characters.",
     "truncation_notice": "Your paste went past 4,000 characters, so only the first 4,000 were scanned. Scan one section at a time to get a read on all of it.",
-    "genre_note": "Any of these is fine — it all counts as Criterion A writing.",
-    "final_scan_hint": "Copy your answers from the Summary into your draft above, then scan the new version."
+    "genre_note": "Any of these is fine — it all counts as Criterion A writing."
   },
   "scanning": {
     "stage_reading": "Reading your draft…",
@@ -33,21 +32,22 @@
     "skipped_label": "Skipped",
     "skipped_action": "Answer it now",
     "start_over": "Start over",
-    "_status_sub_element_legend": "PROVISIONAL (S2-P1 §2.2, 2026-08-08) — pending the pause-2 copy table. Says what a filled vs hollow dot means, and never counts them (增补 I): no 'X of Y', no total, no percentage.",
-    "sub_element_legend": "Solid = confirmed in your draft. Outline = not confirmed yet."
+    "sub_element_legend": "Solid = confirmed from what you have written. Outline = not yet confirmed.",
+    "start_over_note": "Clears this session and returns to the paste screen."
   },
   "fixnext": {
     "recommend_label": "Start here",
     "why_label": "Why this checkpoint matters",
-    "question_label": "One question",
+    "question_label": "One question at a time",
     "answer_placeholder": "Answer in your own words.",
-    "fix_button_template": "Answer, then re-check {name} (approx. {minutes} min)",
-    "choose_different": "Choose a different gap",
-    "gap_picker_heading": "Open gaps",
-    "gap_picker_hint": "The recommended gap is a priority, not an order. Working on a different part? Pick another gap.",
-    "skip_link": "Skip this question for now",
+    "fix_button_template": "Answer, then check {name} again (about {minutes} min)",
+    "choose_different": "Work on a different checkpoint",
+    "gap_picker_heading": "Checkpoints still open",
+    "gap_picker_hint": "The recommended checkpoint is a priority, not an order. Working on a different part of your draft? Pick that one instead.",
+    "skip_link": "Set this checkpoint aside for now",
     "all_done_title": "Nothing left to answer",
-    "all_done_body": "Every checkpoint is shown in your draft. Open the Summary for the closing view, or run a Final scan after your next edit."
+    "all_done_body": "Every checkpoint is shown in your draft. Open the Summary for the closing view, or run a Final scan after your next edit.",
+    "in_answer_label": "Your answer should include:"
   },
   "confirmation": {
     "continue_button": "Back to the checklist"
@@ -64,11 +64,9 @@
     "action": "Revise your draft and re-scan",
     "try_next": "Answer the next question",
     "ladder_note": "The questions for this checkpoint get more focused as you go.",
-    "_status_sub_element_partial": "PROVISIONAL (S2-J3, 2026-08-08) — wording pending the pause-2 table. Verb rule: this path ran no detector over the draft, so it says CONFIRMED / NOT CONFIRMED, never detected / not detected. {landed} and {open} are joined DIMENSION labels only, never content words. open_only covers the case where nothing landed but something came back unclear — 'unclear' is not 'absent', so the per-checkpoint absence sentence would contradict it.",
     "sub_element_partial": "This answer confirms: {landed}. Still open: {open}.",
     "sub_element_open_only": "This answer has not confirmed: {open}.",
     "sub_element_join": ", ",
-    "_status_stopped": "PROVISIONAL (S2-J2, 2026-08-08) — pending the pause-2 table. ONE sentence true of BOTH stop states (sub-element budget spent / checkpoint fuse): invariant 8 asks copy to be true, not to expose the state machine. No failure or giving-up tone, nothing that steers content, and no 'detected' — this path ran no detector over the draft.",
     "stopped": "That is as far as the questions go for this checkpoint this round. It stays open — edit your draft and scan again to pick it up from the new text."
   },
   "low_information": {
@@ -89,11 +87,10 @@
     "stronger_template": "If you want it stronger before submitting: {name} is the gap to work on first.",
     "all_clear": "All five checkpoints are covered. Each of them now has something standing behind it. Read your draft once more, then hand it in.",
     "answers_heading": "Your answers from this session",
-    "answers_note": "Your own words from this session, exactly as you typed them. The highlighted part is what carried the checkpoint. Weave them into your draft yourself.",
+    "answers_note": "Your own words from this session, exactly as you typed them. The highlighted part is what carried the checkpoint.",
     "copy_button": "Copy all as text",
     "copied_note": "Copied.",
-    "final_scan_button": "Final scan",
-    "_status_workbench": "PROVISIONAL (S2-P2/P3, 2026-08-08) — final wording pending the pause-2 copy table. draft_hint states the one thing the student must be able to trust about Insert: it places their words, it does not rewrite them. map_types is a CLOSED vocabulary (lib/maptypes.ts); a node carries a label only when the student's own quoted words contain the marker for it.",
+    "final_scan_button": "Scan this draft again",
     "draft_hint": "Edit your draft here, then scan it again. Insert places an answer exactly as you typed it — placed, never rewritten.",
     "insert_button": "Insert into draft",
     "inserted_note": "Inserted.",
@@ -106,7 +103,8 @@
       "observation": "observation",
       "count": "count",
       "measurement": "measurement"
-    }
+    },
+    "entry_note": "Your answers, your draft as a map, and what is still open."
   },
   "skip_dialog": {
     "title_template": "Skip {name}?",

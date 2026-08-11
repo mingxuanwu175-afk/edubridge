@@ -27,7 +27,6 @@
         "answer.evidence.artifact_reference": "A reference to a photo or attachment was detected, but only text can be read here, so the item itself cannot be checked.",
         "answer.context.artifact_reference": "A photo or attachment was pointed to as the setting, but only text can be read here, so the item itself cannot be checked.",
         "answer.shared.span_verification_failed": "The sentence this judgment relied on was not found in this answer, so the checkpoint is held as not confirmed.",
-        "_status_elements_unlinked": "PROVISIONAL (S2-J2, 2026-08-08). Wording is a working draft pending the pause-2 total copy table; the mechanism ships with it so no elements_unlinked verdict can fall through to a sentence that contradicts it. Trigger is strictly all-present, so every row may assert that each element was detected.",
         "persona.elements_unlinked": "A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.",
         "problem.elements_unlinked": "A difficulty and a user were each detected, but this scan could not confirm the difficulty is stated as theirs.",
         "context.elements_unlinked": "A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use.",
@@ -141,7 +140,6 @@
         "answer.evidence.artifact_reference": "检测到了对照片或附件的引用，但这里只能读取文字，因此无法核实该物本身。",
         "answer.context.artifact_reference": "情境指向了一张照片或附件，但这里只能读取文字，因此无法核实该物本身。",
         "answer.shared.span_verification_failed": "本次判断所依据的句子没有在你这条回答里找到，此项按「未确认」处理。",
-        "_status_elements_unlinked": "临时稿（S2-J2，2026-08-08）。措辞待暂停点②总对照表批审；机制随之上线，以免 elements_unlinked 判决落到与之矛盾的句子上。触发条件为严格全 present，故每行都有资格断言各要素均已被检测到。",
         "persona.elements_unlinked": "分别检测到了一个人和一个区分性细节，但这次扫描无法确认它们描述的是同一个使用者。",
         "problem.elements_unlinked": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "context.elements_unlinked": "分别检测到了地点和时机，但这次扫描无法确认它们描述的是同一个使用时刻。",
@@ -234,20 +232,20 @@
     }
   },
   "revise": {
-    "_shape": "two-part detected/not-detected shape per ★1 ruling G①; shown when an answer does not confirm the checkpoint",
+    "_shape": "confirmed/not-yet-confirmed shape. VERB RULE: this path ran no detector over the draft, so it may only say NOT YET CONFIRMED — never 'not detected', which would claim a search that never happened. Nouns track the question bank's vocabulary so the refusal and the questions name the same things.",
     "en": {
-      "persona": "Your answer was read, and no specific person or group with a design-constraining attribute was detected in it. The checkpoint stays open.",
-      "problem": "Your answer was read, and no deficiency in the current situation was detected in it — something that exists now and fails for someone. The checkpoint stays open.",
-      "context": "Your answer was read, and no specific occasion was detected in it — a place, an activity, a time, or a frequency. The checkpoint stays open.",
-      "justification": "Your answer was read, and no consequence of leaving the problem unsolved was detected in it. The checkpoint stays open.",
-      "evidence": "Your answer was read, and no checkable source was detected in it — nothing counted, quoted, photographed, or cited. The checkpoint stays open."
+      "persona": "Your answer was read, and it has not yet confirmed who the user is, or something about them that sets them apart. The checkpoint stays open.",
+      "problem": "Your answer was read, and it has not yet confirmed what is going wrong — something that exists now and happens to your user. The checkpoint stays open.",
+      "context": "Your answer was read, and it has not yet confirmed the setting — where the problem happens, or when. The checkpoint stays open.",
+      "justification": "Your answer was read, and it has not yet confirmed what leaving the problem unsolved costs your user. The checkpoint stays open.",
+      "evidence": "Your answer was read, and it has not yet confirmed a source anyone else could check. The checkpoint stays open."
     },
     "zh": {
-      "persona": "已读取你的回答，其中未检测到带有可约束设计特征的具体人群。该检查点保持未完成。",
-      "problem": "已读取你的回答，其中未检测到当前处境里的缺陷——现在就存在、正在让某个人受困的东西。该检查点保持未完成。",
-      "context": "已读取你的回答，其中未检测到具体的情境——地点、活动、时间或频率。该检查点保持未完成。",
-      "justification": "已读取你的回答，其中未检测到问题不解决会带来的后果。该检查点保持未完成。",
-      "evidence": "已读取你的回答，其中未检测到可核实的来源——没有被计数、引用、拍摄或注明出处的内容。该检查点保持未完成。"
+      "persona": "已读取你的回答，其中还没能确认使用者是谁，或者一条把他和别人区分开的特征。该检查点保持未完成。",
+      "problem": "已读取你的回答，其中还没能确认哪件事出了问题——一件现在就存在、发生在你的使用者身上的事。该检查点保持未完成。",
+      "context": "已读取你的回答，其中还没能确认问题发生的场合——在哪儿，或者什么时候。该检查点保持未完成。",
+      "justification": "已读取你的回答，其中还没能确认问题不解决会带来的代价。该检查点保持未完成。",
+      "evidence": "已读取你的回答，其中还没能确认一个别人能去核实的来源。该检查点保持未完成。"
     }
   },
   "submit_perception": {

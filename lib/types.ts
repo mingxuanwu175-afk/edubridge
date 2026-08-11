@@ -351,7 +351,6 @@ export const UiCopySchema = z.object({
     char_limit_note: z.string(),
     truncation_notice: z.string(),
     genre_note: z.string(),
-    final_scan_hint: z.string(),
   }),
   scanning: z.object({
     stage_reading: z.string(),
@@ -371,6 +370,8 @@ export const UiCopySchema = z.object({
     skipped_label: z.string(),
     skipped_action: z.string(),
     start_over: z.string(),
+    /** S2-P1 §2: what Start over actually destroys, said before it is pressed */
+    start_over_note: z.string(),
     /** S2-P1 §2.2: what a filled vs hollow mark means. Never a count. */
     sub_element_legend: z.string(),
   }),
@@ -384,6 +385,8 @@ export const UiCopySchema = z.object({
     gap_picker_heading: z.string(),
     gap_picker_hint: z.string(),
     skip_link: z.string(),
+    /** S2-P1 裁定 4: label above every question's "what to include" clause */
+    in_answer_label: z.string(),
     all_done_title: z.string(),
     all_done_body: z.string(),
   }),
@@ -415,6 +418,8 @@ export const UiCopySchema = z.object({
   degraded: z.object({ banner_title: z.string(), banner_body: z.string() }),
   submit: z.object({
     entry_button: z.string(),
+    /** S2-P1 §2: what is behind the Summary button */
+    entry_note: z.string(),
     back_button: z.string(),
     title: z.string(),
     map_heading: z.string(),
