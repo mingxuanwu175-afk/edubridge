@@ -603,3 +603,26 @@ run 3  checkable_source=present   supports_problem=present   → satisfied
 
 E1-2/E2-1 按主目标判据自然落回 `evidence.q04`/`q02`，
 **`test/fixtures/answer-samples.ts` 一字未改**，新题文自动生效并被本轮验证。
+
+---
+
+# FA-7 确认战役（2026-08-09）：**通过，放行部署**
+
+预声明：`docs/sprint2_s2j_blast_radius.md`「FA-7 确认战役 · 预声明」，提交 `2cc3fa3`，
+**先于开火入库**；战役前 `git status` 干净，代码与 `7768d31` 逐字相同。
+
+| 条件 | 实测 |
+|---|---|
+| FA-7 三轮全 `satisfied` | **是**（`checkable_source=present, supports_problem=present` ×3） |
+| 其余原门全绿 | **是**，全表 0 条 FAIL |
+
+**处置：上一轮 run 2 的单破登记为边界格采样方差**——`checkable_source` 对裸数「3」的
+两读性此前已有 ×6 档案，方差通道已知；本轮该格在 FA-6 中仍是 `unclear` ×3，
+在 FA-7 的累积语境中 `present` ×3，两者并存正是「同一片段在不同语境下读法不同」的机制在工作。
+
+## 预登记事项：本轮未触发，继续挂账
+
+「FA-7 是否应该把 satisfied 押在一个已声明两读的格子上」——本轮未再破，故不议。
+议题保留，带数据再裁。
+
+同时记录裁定原文：**一格的容忍集描述的是它自己的合法取值，不豁免依赖它的题。**
