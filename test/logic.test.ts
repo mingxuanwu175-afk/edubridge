@@ -89,60 +89,78 @@ describe("selectPriority vs golden set (F1-F10 scope)", () => {
 describe("selectQuestion", () => {
   const bank = pack.questions;
 
-  it("serves the n-th question on the n-th targeting", () => {
-    expect(selectQuestion(bank, "persona", 0, [])!.question.id).toBe("A1.persona.q01");
-    expect(selectQuestion(bank, "persona", 1, ["A1.persona.q01"])!.question.id).toBe(
-      "A1.persona.q02"
-    );
+  it("serves the pool in order, one angle at a time", () => {
+    const pool = bank.sets.persona.map((q) => q.id);
+    expect(selectQuestion(bank, "persona", [])!.question.id).toBe(pool[0]);
+    expect(selectQuestion(bank, "persona", [pool[0]])!.question.id).toBe(pool[1]);
   });
 
   it("never repeats an asked question", () => {
-    const q = selectQuestion(bank, "persona", 0, ["A1.persona.q01"]);
-    expect(q!.question.id).toBe("A1.persona.q02");
+    const pool = bank.sets.persona.map((q) => q.id);
+    expect(selectQuestion(bank, "persona", [pool[0]])!.question.id).toBe(pool[1]);
   });
 
-  it("reuses the deepest question rather than leaving the student unasked", () => {
-    // S2-J2 cross-generation freshness: exhaustion is no longer null. Every
-    // question having been asked ONCE, across the whole session, is not a
-    // reason to show nothing — it is a reason to show the sharpest one again.
+  it("reuse starts at the top of the pool rather than leaving the student unasked", () => {
+    // S2-J2 cross-generation freshness: exhaustion is not null. Every angle
+    // having been tried once is not a reason to show nothing. Ruling 3 decides
+    // WHICH one comes back: with no ladder there is no "sharpest", so pool
+    // order rules here as everywhere else.
     const all = bank.sets.persona.map((q) => q.id);
-    expect(selectQuestion(bank, "persona", 3, all)!.question.id).toBe(
-      bank.sets.persona[bank.sets.persona.length - 1].id
-    );
+    expect(selectQuestion(bank, "persona", all)!.question.id).toBe(all[0]);
   });
 
   // J5: targeted selection — labels steer, the ladder still floors the depth.
   describe("targeted selection (J5)", () => {
+    // Every question is two parts now, and carries the one point it tests.
+    const tq = (id: string, en: string, zh: string, targets: string[] = []) => ({
+      id, en, zh,
+      in_answer_en: "x", in_answer_zh: "x",
+      primary_target: targets[0] ?? id,
+      targets: targets.length ? targets : [id],
+    });
     const tBank = {
       criterion_id: "A1",
       version: "test",
       selection: "test",
       sets: {
         j: [
-          { id: "q1", en: "one?", zh: "一？" },
-          { id: "q2", en: "two?", zh: "二？", targets: ["restates_cause"] },
-          { id: "q3", en: "three?", zh: "三？", targets: ["no_stakes"] },
-          { id: "q4", en: "four?", zh: "四？", targets: ["restates_cause"] },
+          tq("q1", "one?", "一？"),
+          tq("q2", "two?", "二？", ["restates_cause"]),
+          tq("q3", "three?", "三？", ["no_stakes"]),
+          tq("q4", "four?", "四？", ["restates_cause"]),
         ],
       },
     };
 
-    it("takes the shallowest targeted question at depth ≥ the rung", () => {
-      expect(selectQuestion(tBank, "j", 0, [], "restates_cause")!.question.id).toBe("q2");
+    it("takes the first unasked question in pool order for the target", () => {
+      expect(selectQuestion(tBank, "j", [], "restates_cause")!.question.id).toBe("q2");
     });
 
-    it("never descends below the current rung for a target", () => {
-      // rung 3: q3 (targets no_stakes) sits at depth 2 — too shallow; ladder wins
-      expect(selectQuestion(tBank, "j", 3, [], "no_stakes")!.question.id).toBe("q4");
+    it("a target reaches its question anywhere in the pool (ruling 3)", () => {
+      // Before v1.3.0 a rung index floored this search and q3 could be ruled
+      // out for sitting "too shallow". There is no depth any more: q3 is the
+      // one question tagged for this label, so it is the one served.
+      expect(selectQuestion(tBank, "j", [], "no_stakes")!.question.id).toBe("q3");
     });
 
     it("skips asked targeted questions to the next targeted one", () => {
-      expect(selectQuestion(tBank, "j", 0, ["q2"], "restates_cause")!.question.id).toBe("q4");
+      expect(selectQuestion(tBank, "j", ["q2"], "restates_cause")!.question.id).toBe("q4");
     });
 
-    it("unknown label falls back to the pure ladder", () => {
-      expect(selectQuestion(tBank, "j", 0, [], "solution_as_problem")!.question.id).toBe("q1");
-      expect(selectQuestion(tBank, "j", 0, [], null)!.question.id).toBe("q1");
+    it("unknown label falls back to the next unasked angle", () => {
+      expect(selectQuestion(tBank, "j", [], "solution_as_problem")!.question.id).toBe("q1");
+      expect(selectQuestion(tBank, "j", [], null)!.question.id).toBe("q1");
+    });
+
+    it("three asks on one point are three different angles, in order", () => {
+      // The property ruling 3 is actually for: never the same question twice
+      // while the pool still has an angle nobody has tried.
+      const asked: string[] = [];
+      for (const want of ["q1", "q2", "q3"]) {
+        const q = selectQuestion(tBank, "j", asked, null)!.question.id;
+        expect(q).toBe(want);
+        asked.push(q);
+      }
     });
   });
 });

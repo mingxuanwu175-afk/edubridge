@@ -1,14 +1,25 @@
 import type { Question, QuestionBank } from "./types";
 
 /**
- * Deterministic question selection: the n-th time a checkpoint becomes the
- * priority target, serve its n-th question; never repeat a question within a
- * session. No dynamic generation — V1 questions come from the bank only.
+ * Deterministic question selection: within a checkpoint, serve the next
+ * question in POOL ORDER that has not been asked this session, preferring one
+ * tagged for the current target label. No dynamic generation — V1 questions
+ * come from the bank only.
  *
- * J5 targeting: when the last failure carried a label X (reason_code / cause)
- * and an unasked question tagged for X exists at depth ≥ the current rung,
- * take the shallowest such question; otherwise fall back to the pure ladder.
- * Depth never goes DOWN for a target — the broad→narrow escalation survives.
+ * S2-P1 ruling 3 — PARALLEL ANGLES, NOT AN ESCALATION LADDER. Until v1.3.0 a
+ * rung index floored every search: a targeted question was only eligible at
+ * depth >= the current rung, and reuse took the DEEPEST question on the theory
+ * that a repeat should be "the sharpest one". Both encoded the same premise —
+ * that an unanswered question means the student was not pushed hard enough.
+ * The premise was wrong. A student stalls because the question was not small
+ * enough, so same-point questions are now different ways IN (direct →
+ * situational → more specific), and the pool is walked in order rather than
+ * climbed.
+ *
+ * The rung itself did not disappear — orchestration still counts asks per
+ * sub-element to run coverage, the failure budget and the fuse. It simply no
+ * longer restricts WHICH questions may be served, so `asked` (session-wide) is
+ * the only thing advancing the pointer, which is all that was ever needed.
  *
  * S2-J2 adds a SECOND kind of label (a sub-element id) alongside the J5 one,
  * and 增补 D settles which wins by FRESHNESS, not by type: whichever signal
@@ -54,7 +65,6 @@ export interface QuestionChoice {
 export function selectQuestion(
   bank: QuestionBank,
   questionSet: string,
-  timesTargeted: number,
   askedIds: ReadonlySet<string> | string[],
   target?: string | null | TargetSignal[]
 ): QuestionChoice | null {
@@ -63,42 +73,36 @@ export function selectQuestion(
 
   const asked = askedIds instanceof Set ? askedIds : new Set(askedIds);
 
-  const startIndex = Math.min(Math.max(timesTargeted, 0), set.length - 1);
-
   const signals: TargetSignal[] = Array.isArray(target)
     ? [...target].sort(byFreshness)
     : target
       ? [{ label: target, from: "scan", kind: "reason_code" }]
       : [];
 
-  // Each label in turn: the freshest that has an unasked question at or below
-  // the current rung wins. A label with no question available is simply passed
-  // over — it must not consume the turn and leave the student unasked.
+  // Each label in turn: the freshest one with an unasked question anywhere in
+  // the pool wins. A label with no question left is simply passed over — it
+  // must not consume the turn and leave the student unasked.
   //
   // `asked` is SESSION-wide, not per generation, so a re-scan never serves the
   // same question again while the bank still has an unasked one for that
   // target — the "why is it asking me this again" complaint.
   for (const signal of signals) {
-    for (let i = startIndex; i < set.length; i++) {
+    for (let i = 0; i < set.length; i++) {
       if (!asked.has(set[i].id) && set[i].targets?.includes(signal.label)) {
         return { question: set[i], matched: signal.label };
       }
     }
   }
 
-  // Walk forward from the scheduled question past anything already asked.
-  for (let i = startIndex; i < set.length; i++) {
-    if (!asked.has(set[i].id)) return { question: set[i], matched: null };
-  }
-  // Everything from the scheduled point on is used up; take the earliest
-  // unasked one instead of repeating.
-  for (let i = 0; i < startIndex; i++) {
+  // No label reached a fresh question: take the next unasked angle in order.
+  for (let i = 0; i < set.length; i++) {
     if (!asked.has(set[i].id)) return { question: set[i], matched: null };
   }
   // Nothing unasked is left anywhere in the set. ONLY NOW is reuse allowed,
-  // and it takes the DEEPEST question for the target: if a student must see a
-  // question twice, it should be the sharpest one, not the broad opener they
-  // already answered.
+  // and it takes the FIRST question in pool order for the target. Before
+  // ruling 3 this took the LAST one, on the theory that a repeat should be the
+  // sharpest question available; with the ladder gone there is no sharpest,
+  // only a first, so pool order decides here as it does everywhere else.
   //
   // ANY unasked question — even an untargeted one — beats ANY repeat, which is
   // why this sits below the ladder rather than beside the targeted pass.
@@ -112,11 +116,11 @@ export function selectQuestion(
   //   (c) the reuse fallback still exists below, so there is no dead end where
   //       the student is left with no question at all.
   for (const signal of signals) {
-    for (let i = set.length - 1; i >= 0; i--) {
+    for (let i = 0; i < set.length; i++) {
       if (set[i].targets?.includes(signal.label)) {
         return { question: set[i], matched: signal.label };
       }
     }
   }
-  return set.length ? { question: set[set.length - 1], matched: null } : null;
+  return { question: set[0], matched: null };
 }

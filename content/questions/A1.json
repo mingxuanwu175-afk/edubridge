@@ -1,223 +1,249 @@
 {
   "criterion_id": "A1",
-  "version": "1.2.0",
-  "selection": "deterministic by (checkpoint_id, answer attempts); a failure label pulls the shallowest unasked question tagged for it at depth >= the current rung (J5). No dynamic generation in V1.",
-  "_targets_note": "Label vocabulary = reason_code | downgrade_cause | future sub-element. Mapping approved at pause point 3 (architect + product owner, 2026-08-07). Untagged questions ride the ladder only. S2-J5 (2026-08-08, approved): sub-element ids added alongside the reason_code labels; both vocabularies coexist. Tags hang on a question's INTENT (which gap it probes), which survives the S2-P1 wording rewrite — that is why tagging goes first and the rewrite only touches text fields.",
+  "version": "1.3.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests, and it is what id inheritance is judged on - a question whose primary target changed is a different question and takes a new id. `targets` may carry extra labels to widen reach, but a question only ever CONSUMES the label it was selected for. Same-point questions are parallel angles (direct -> situational -> more specific), not increasing pressure: an unanswered question means the question was not small enough, not that the student was not pushed hard enough.",
   "sets": {
     "persona": [
       {
         "id": "A1.persona.q01",
-        "en": "Who's this for — who actually ends up using it?",
-        "zh": "这东西做出来，到底是谁在用？",
+        "en": "A persona simply means: who your product is for. So, who is your user?",
+        "zh": "persona（使用者画像）说的就是：这个项目做出来给谁用。你的使用者是谁？",
+        "in_answer_en": "① whether it's one person or a group of people ② exactly who they are — \"everyone\" or \"the general public\" doesn't count.",
+        "in_answer_zh": "① 是一个人还是一群人 ② 具体到能指出来——不能是\"大家\"\"所有人\"。",
+        "primary_target": "sub:persona.named_user",
         "targets": [
-          "universal_audience",
-          "sub:persona.named_user"
+          "sub:persona.named_user",
+          "universal_audience"
+        ]
+      },
+      {
+        "id": "A1.persona.q08",
+        "en": "When you first saw what your product needed to be and what standards it had to meet, who came to mind? What person or group would need this product?",
+        "zh": "当你拿到产品的大致内容和标准时，你脑袋里冒出来需要用上这个产品的人和人群是谁？",
+        "in_answer_en": "who they are.",
+        "in_answer_zh": "那是谁。",
+        "primary_target": "sub:persona.named_user",
+        "targets": [
+          "sub:persona.named_user",
+          "universal_audience"
+        ]
+      },
+      {
+        "id": "A1.persona.q09",
+        "en": "Imagine your product is finished. Who is the first person you would give it to?",
+        "zh": "想象你的东西做好了，你第一个会拿去给谁用？",
+        "in_answer_en": "who that person — or that group — is.",
+        "in_answer_zh": "那个人、或那群人，是谁。",
+        "primary_target": "sub:persona.named_user",
+        "targets": [
+          "sub:persona.named_user",
+          "universal_audience"
         ]
       },
       {
         "id": "A1.persona.q02",
-        "en": "If I've never met this person, how would you describe them to me?",
-        "zh": "如果我完全没见过这个人，你会怎么跟我介绍他？",
+        "en": "Pretend I've never met your user. Introduce them to me.",
+        "zh": "假设我完全不认识你的使用者，把他介绍给我。",
+        "in_answer_en": "their age, their role or job, their everyday habits, and any physical or practical difficulties they have.",
+        "in_answer_zh": "他的年龄、身份或工作、平时的习惯、身体或生活上的不便。",
+        "primary_target": "sub:persona.distinguishing_attribute",
         "targets": [
-          "no_distinguishing_attribute",
-          "sub:persona.distinguishing_attribute"
+          "sub:persona.distinguishing_attribute",
+          "no_distinguishing_attribute"
         ]
       },
       {
-        "id": "A1.persona.q03",
-        "en": "How old are they, what do they do all day — what's their life like?",
-        "zh": "这个人多大、平时做什么、一天是怎么过的？",
+        "id": "A1.persona.q10",
+        "en": "Is there anything about your user that you need to take into account when designing?",
+        "zh": "你的使用者身上，有没有哪个特点，是你设计的时候必须考虑进去的？",
+        "in_answer_en": "① what that thing is ② how it affects or changes your design.",
+        "in_answer_zh": "① 这个特点是什么 ② 它会逼你的设计做出什么改变。",
+        "primary_target": "sub:persona.distinguishing_attribute",
         "targets": [
-          "no_distinguishing_attribute",
-          "sub:persona.distinguishing_attribute"
+          "sub:persona.distinguishing_attribute",
+          "no_distinguishing_attribute"
         ]
       },
       {
         "id": "A1.persona.q04",
-        "en": "Picture the hours they'd actually be using it — where are they spending that time?",
-        "zh": "在会用到它的那些时间里，这个人一般待在哪儿？",
-        "targets": [
-          "sub:persona.distinguishing_attribute"
-        ]
-      },
-      {
-        "id": "A1.persona.q05",
-        "en": "How do they get by right now — what do they already use or do?",
-        "zh": "现在没有你这个东西，他是怎么对付过去的——已经在用什么、做什么？",
+        "en": "Think about the moments when your user will actually use your product. Where are they, and what are they doing at the time?",
+        "zh": "想一想使用者真的会用到你的产品的时候。那些时候他在哪儿、正在干什么？",
+        "in_answer_en": "① when and where ② what they're in the middle of doing.",
+        "in_answer_zh": "① 什么时候、在哪 ② 他当时手上的事。",
+        "primary_target": "sub:persona.distinguishing_attribute",
         "targets": [
           "sub:persona.distinguishing_attribute"
         ]
       },
       {
         "id": "A1.persona.q06",
-        "en": "When they're choosing one of these, what matters most to them?",
-        "zh": "挑这类东西的时候，这个人最在乎什么？",
+        "en": "Which feature of your product do you think your user will care about most? And why would that be the one?",
+        "zh": "你觉得你的使用者会最看重你的产品的哪个特点？为什么他最看重的会是这一点？",
+        "in_answer_en": "① which feature that is ② why — what about them makes that the one they care about most.",
+        "in_answer_zh": "① 他最看重的特点是什么 ② 为什么——他是个什么样的人，才会最看重这一点。",
+        "primary_target": "sub:persona.distinguishing_attribute",
         "targets": [
           "sub:persona.distinguishing_attribute"
         ]
       },
       {
         "id": "A1.persona.q07",
-        "en": "Plenty of people might use the same thing — what makes your person different from them?",
-        "zh": "很多人都可能用同一样东西——你的这个人跟他们不一样在哪？",
+        "en": "What is it about your user that makes them need your product more than other people do?",
+        "zh": "你的使用者身上，有哪一点让他比别人更需要你的产品？",
+        "in_answer_en": "① what that thing is ② why it makes your product especially necessary for them.",
+        "in_answer_zh": "① 那一点是什么 ② 为什么有了这一点，他就特别需要。",
+        "primary_target": "sub:persona.distinguishing_attribute",
         "targets": [
+          "sub:persona.distinguishing_attribute",
           "no_distinguishing_attribute",
-          "universal_audience",
-          "sub:persona.distinguishing_attribute"
-        ]
-      },
-      {
-        "id": "A1.persona.q08",
-        "en": "Be honest — when you wrote this, whose face was in your head, and how do you know them?",
-        "zh": "说实话，写的时候你脑子里浮现的是谁？你是怎么认识他的？",
-        "targets": [
-          "universal_audience",
-          "sub:persona.named_user"
+          "universal_audience"
         ]
       }
     ],
     "problem": [
       {
         "id": "A1.problem.q01",
-        "en": "So for this person, what's not working right now?",
-        "zh": "对这个人来说，现在到底哪里不对劲？",
+        "en": "A problem statement describes something that is already going wrong right now — the problem your product is meant to solve. For your user, what is going wrong at the moment? Where do they run into trouble or difficulty?",
+        "zh": "Problem Statement（问题陈述）描述的是当下就已经在出问题的事，也就是你的产品要解决的问题。对你的使用者来说，现在是哪件事出了问题，在什么事情上有不便和难处呢？",
+        "in_answer_en": "① what the problem is ② what makes it bad — it takes too long, requires too much effort, can't be done, is easy to get wrong, is uncomfortable, or something else. Focus only on the current situation — do not talk about the product you plan to make.",
+        "in_answer_zh": "① 出问题的是哪件事 ② 怎么个不行——太费时、太费力、做不到、容易出错、不舒服，或者别的。注意只写现在的状况，不写你打算做的产品。",
+        "primary_target": "sub:problem.stated_deficiency",
         "targets": [
-          "solution_as_problem",
           "sub:problem.stated_deficiency",
-          "sub:problem.attached_to_user"
+          "solution_as_problem"
         ]
       },
       {
         "id": "A1.problem.q02",
-        "en": "Forget what you're planning to make for a second — what happens today, as things are?",
-        "zh": "先不管你要做什么——今天、现在，事情是什么样的？",
-        "targets": [
-          "solution_as_problem",
-          "attribute_wish",
-          "sub:problem.stated_deficiency"
-        ]
-      },
-      {
-        "id": "A1.problem.q03",
-        "en": "Out of all of it, which part is hardest for them?",
-        "zh": "这一整件事里，最让他头疼的是哪一部分？",
+        "en": "Your product doesn't exist yet. On an ordinary day, what trouble does your user run into — the trouble you want to solve?",
+        "zh": "你的产品现在还没有做出来，那么在平常的日子里，你的使用者会遇上你想解决的什么麻烦？",
+        "in_answer_en": "one specific thing that actually happens today.",
+        "in_answer_zh": "一件今天真实会发生的事。",
+        "primary_target": "sub:problem.stated_deficiency",
         "targets": [
           "sub:problem.stated_deficiency",
-          "sub:problem.attached_to_user"
-        ]
-      },
-      {
-        "id": "A1.problem.q04",
-        "en": "When it gets in their way, what do they end up doing to get around it?",
-        "zh": "被卡住的时候，他都是怎么绕过去的？",
-        "targets": [
-          "sub:problem.attached_to_user"
-        ]
-      },
-      {
-        "id": "A1.problem.q05",
-        "en": "Think back — when did you first notice this, and what were you looking at right then?",
-        "zh": "回想一下——你第一次注意到这个问题是什么时候？当时你正看着什么？",
-        "targets": [
-          "sub:problem.stated_deficiency"
+          "solution_as_problem",
+          "attribute_wish"
         ]
       },
       {
         "id": "A1.problem.q06",
-        "en": "Finish this out loud: \"The problem is that…\" — how does it end?",
-        "zh": "把这句话说完：「问题就在于……」——后半句是什么？",
+        "en": "Finish this sentence in your own words: \"The user problem I want to solve is…\"",
+        "zh": "用你自己的话补完这句：「我要解决的使用者的问题是……」",
+        "in_answer_en": "a second half that says what actually goes wrong — a general category alone is not enough.",
+        "in_answer_zh": "后半句要说出具体哪里出错，只写一个大类的名字不算补完。",
+        "primary_target": "sub:problem.stated_deficiency",
         "targets": [
+          "sub:problem.stated_deficiency",
           "solution_as_problem",
-          "label_domain",
-          "sub:problem.stated_deficiency"
+          "label_domain"
         ]
       },
       {
-        "id": "A1.problem.q07",
-        "en": "Pin it down for me — what exactly goes wrong, and at what moment?",
-        "zh": "帮我钉死它——到底是什么出了问题？是在哪一刻出的？",
+        "id": "A1.problem.q04",
+        "en": "Your product doesn't exist yet. So how is your user dealing with the problem right now?",
+        "zh": "现在你的产品还没有做出来，那么你的使用者现在是怎么应付你要解决的问题的呢？",
+        "in_answer_en": "① what they use or do now ② where that approach falls short.",
+        "in_answer_zh": "① 他现在用什么、或者怎么做 ② 这个办法差在哪儿。",
+        "primary_target": "sub:problem.attached_to_user",
         "targets": [
-          "label_domain",
-          "sub:problem.stated_deficiency"
+          "sub:problem.attached_to_user"
         ]
       },
       {
-        "id": "A1.problem.q08",
-        "en": "If someone said \"that's just a generic complaint\", how would you show them it's sharper than that?",
-        "zh": "如果有人说「这不就是句普通抱怨吗」，你怎么让他看出这比抱怨具体？",
+        "id": "A1.problem.q03",
+        "en": "Of all the difficulties your user faces, what is the most frustrating or hardest part for them?",
+        "zh": "使用者遇到的困难中，对他来说最烦恼最难的部分是什么？",
+        "in_answer_en": "① what that hardest part is ② what makes it hard.",
+        "in_answer_zh": "① 最难的那部分是什么 ② 难在哪。",
+        "primary_target": "sub:problem.attached_to_user",
         "targets": [
-          "attribute_wish",
-          "sub:problem.stated_deficiency"
+          "sub:problem.attached_to_user"
+        ]
+      },
+      {
+        "id": "A1.problem.q09",
+        "en": "Does everyone run into this problem, or does your user run into it especially often?",
+        "zh": "这个问题是所有人都会遇到，还是你的使用者碰上得特别多？",
+        "in_answer_en": "how your user runs into it more than other people, or is more strongly affected by it.",
+        "in_answer_zh": "他比别人碰上得多、或者受影响更大在哪。",
+        "primary_target": "sub:problem.attached_to_user",
+        "targets": [
+          "sub:problem.attached_to_user",
+          "attribute_wish"
         ]
       }
     ],
     "context": [
       {
         "id": "A1.context.q01",
-        "en": "Where does this actually happen?",
-        "zh": "这件事实际上发生在哪儿？",
+        "en": "Context means the setting where your user runs into the problem. Where does this problem usually happen?",
+        "zh": "Context（情境）说的是你的使用者遇到你需要解决的问题的场合。这个问题一般发生在什么地方？",
+        "in_answer_en": "① the specific place ② what that place is usually like at the time.",
+        "in_answer_zh": "① 具体的地点 ② 那个地方当时一般是什么状况。",
+        "primary_target": "sub:context.place",
         "targets": [
-          "no_situation",
-          "sub:context.place"
-        ]
-      },
-      {
-        "id": "A1.context.q02",
-        "en": "The moment it goes wrong — what are they in the middle of doing?",
-        "zh": "出问题的那一刻，他手上正在干什么？",
-        "targets": [
-          "no_situation",
-          "context_is_persona_attribute",
-          "coherence_mismatch",
-          "sub:context.occasion"
-        ]
-      },
-      {
-        "id": "A1.context.q03",
-        "en": "When does this usually hit — what time of day, and how often?",
-        "zh": "这事一般什么时候冒出来？一天里的哪个时段，多久一次？",
-        "targets": [
-          "no_situation",
-          "sub:context.occasion"
+          "sub:context.place",
+          "no_situation"
         ]
       },
       {
         "id": "A1.context.q04",
-        "en": "Right then, what else is going on around them?",
-        "zh": "就在那个时候，他周围还发生着什么？",
+        "en": "When the problem happens, what are your user's surroundings usually like?",
+        "zh": "问题发生的时候，你的使用者周围一般是什么样的？",
+        "in_answer_en": "what the environment is like, and what other people or things nearby are involved.",
+        "in_answer_zh": "环境怎么样、旁边还有什么相关的人或东西。",
+        "primary_target": "sub:context.place",
         "targets": [
           "sub:context.place"
         ]
       },
       {
         "id": "A1.context.q05",
-        "en": "If I were standing next to them when this happens, what would I see?",
-        "zh": "如果这事发生时我就站在他旁边，我会看到什么？",
+        "en": "If I were standing right next to your user when the problem happened, what kind of scene would I probably see?",
+        "zh": "如果问题发生时我正好站在你的使用者旁边，我大概会看到一个什么样的场面？",
+        "in_answer_en": "the scene — the place, the things around, and what's going on. Focus on the situation, not the person.",
+        "in_answer_zh": "写场面——地方、周围的东西、正在发生的事，不是介绍他这个人。",
+        "primary_target": "sub:context.place",
         "targets": [
+          "sub:context.place",
+          "context_is_persona_attribute"
+        ]
+      },
+      {
+        "id": "A1.context.q03",
+        "en": "When does your user's problem usually come up, and how often?",
+        "zh": "你需要解决的使用者的问题一般什么时候出现？多久一次？",
+        "in_answer_en": "① the time of day ② roughly how frequently it happens.",
+        "in_answer_zh": "① 一天里的哪个时候 ② 大概多久一次。",
+        "primary_target": "sub:context.occasion",
+        "targets": [
+          "sub:context.occasion",
+          "no_situation"
+        ]
+      },
+      {
+        "id": "A1.context.q02",
+        "en": "What is your user usually doing when this problem comes up?",
+        "zh": "这个问题一般是趁你的使用者干什么的时候冒出来的？",
+        "in_answer_en": "the activity they are in the middle of when the problem comes up.",
+        "in_answer_zh": "问题冒出来时，他正在做的那件事。",
+        "primary_target": "sub:context.occasion",
+        "targets": [
+          "sub:context.occasion",
+          "no_situation",
           "context_is_persona_attribute",
-          "sub:context.place"
+          "coherence_mismatch"
         ]
       },
       {
         "id": "A1.context.q06",
-        "en": "Each time it happens, how long does it drag on?",
-        "zh": "每次发生，这情况要拖多久？",
-        "targets": [
-          "sub:context.occasion"
-        ]
-      },
-      {
-        "id": "A1.context.q07",
-        "en": "Who else is around when this happens?",
-        "zh": "这事发生的时候，旁边还有谁在？",
-        "targets": [
-          "sub:context.place"
-        ]
-      },
-      {
-        "id": "A1.context.q08",
-        "en": "What has to line up around them for this to even happen?",
-        "zh": "周围得凑齐什么条件，这个问题才会冒出来？",
+        "en": "Each time it happens, how long does it last?",
+        "zh": "每次发生，这个情况会持续多久？",
+        "in_answer_en": "roughly how long it lasts.",
+        "in_answer_zh": "大概持续多长时间。",
+        "primary_target": "sub:context.occasion",
         "targets": [
           "sub:context.occasion"
         ]
@@ -226,150 +252,172 @@
     "justification": [
       {
         "id": "A1.justification.q01",
-        "en": "Why is this worth solving at all?",
-        "zh": "这件事究竟为什么值得去解决？",
+        "en": "Justification means explaining why the problem your product addresses is worth solving. If this problem never gets solved, what will it cost your user?",
+        "zh": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
+        "in_answer_en": "the cost they will pay — time, energy, mood, money, health, or something else. Note that this is about the consequences of the problem — not the problem itself, and not how it started in the first place.",
+        "in_answer_zh": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。",
+        "primary_target": "sub:justification.consequence",
         "targets": [
+          "sub:justification.consequence",
           "no_stakes",
-          "sub:justification.consequence"
-        ]
-      },
-      {
-        "id": "A1.justification.q02",
-        "en": "If nothing changes, what happens to them?",
-        "zh": "如果一切照旧，这个人会怎么样？",
-        "targets": [
-          "restates_cause",
-          "no_stakes",
-          "sub:justification.consequence"
+          "restates_cause"
         ]
       },
       {
         "id": "A1.justification.q03",
-        "en": "What is this costing them — time, energy, comfort, something else?",
-        "zh": "这件事让他搭进去了什么——时间、精力、舒服，还是别的？",
+        "en": "Every time this problem happens, it causes your user some kind of loss. What are those losses?",
+        "zh": "这个问题每发生一次，都会对你的使用者造成一些损失。这些损失是什么？",
+        "in_answer_en": "① what the user loses ② roughly how much, or how serious it is.",
+        "in_answer_zh": "① 用户损失的是什么 ② 大概有多少、或者有多严重。",
+        "primary_target": "sub:justification.consequence",
         "targets": [
-          "restates_problem",
-          "sub:justification.consequence"
+          "sub:justification.consequence",
+          "restates_problem"
         ]
       },
       {
         "id": "A1.justification.q04",
-        "en": "Say this keeps happening every day — what does that start to do to them?",
-        "zh": "假如这事天天都来一遍——时间一长，会对他造成什么？",
+        "en": "Suppose this problem happens to your user every day for a long time. As it keeps happening, what does it all add up to? What does it do to your user over time?",
+        "zh": "假设你要解决的问题在用户身上天天发生，持续很长一段时间。累积下来，它会累积成什么样？会给你的使用者带来什么？",
+        "in_answer_en": "the consequences that build up when the problem continues over a long period.",
+        "in_answer_zh": "拖久了累积出来的后果。",
+        "primary_target": "sub:justification.consequence",
         "targets": [
-          "restates_cause",
-          "sub:justification.consequence"
+          "sub:justification.consequence",
+          "restates_cause"
         ]
       },
       {
         "id": "A1.justification.q05",
-        "en": "When they're stuck with this, who else feels it?",
-        "zh": "他被这事困住的时候，还有谁跟着受影响？",
+        "en": "When this problem happens, who else does it affect besides your user?",
+        "zh": "这个问题发生的时候，除了你的使用者自己，还有谁会跟着受影响？",
+        "in_answer_en": "① who else ② how it affects them.",
+        "in_answer_zh": "① 还有谁 ② 他们怎么受的影响。",
+        "primary_target": "sub:justification.consequence",
         "targets": [
           "sub:justification.consequence"
         ]
       },
       {
         "id": "A1.justification.q06",
-        "en": "Imagine it's just gone tomorrow — what changes in their day?",
-        "zh": "想象这问题明天突然消失了——他的一天会有什么不一样？",
+        "en": "Imagine the problem that has been bothering your user is simply gone tomorrow, with everything else unchanged. What is different about your user's day?",
+        "zh": "想象明天一直困扰着使用者的那个问题恰好消失了，其他一切都不变。你的使用者的一天会有什么不同？",
+        "in_answer_en": "a difference that ties back to the problem itself — not to anything else.",
+        "in_answer_zh": "那个不同要关系到问题本身。",
+        "primary_target": "sub:justification.linked_to_problem",
         "targets": [
-          "restates_problem",
-          "sub:justification.linked_to_problem"
+          "sub:justification.linked_to_problem",
+          "restates_problem"
         ]
       },
       {
         "id": "A1.justification.q07",
-        "en": "They've got other problems too — why does this one jump the queue?",
-        "zh": "他手上麻烦事不止这一件——凭什么这件排最前面？",
+        "en": "Your user surely has more than one thing that bothers them. Why does this problem deserve to be solved first?",
+        "zh": "你的使用者烦心的事肯定不止这一件。为什么这一件值得排在前面先解决？",
+        "in_answer_en": "what makes this one matter more than the others.",
+        "in_answer_zh": "这一件比别的更要紧在哪。",
+        "primary_target": "sub:justification.linked_to_problem",
         "targets": [
           "sub:justification.linked_to_problem"
         ]
       },
       {
-        "id": "A1.justification.q08",
-        "en": "Someone says \"that's too small to bother with\" — what do you say back?",
-        "zh": "有人说「这点小事犯不着」——你怎么回他？",
+        "id": "A1.justification.q09",
+        "en": "Are the costs you wrote down caused specifically by this problem, or would they still be there even after the problem is solved?",
+        "zh": "你写的这些代价，是专门由这个问题造成的吗？还是就算问题解决了，它们也还在？",
+        "in_answer_en": "how these costs are connected to this problem.",
+        "in_answer_zh": "这些代价和这个问题是怎么连在一起的。",
+        "primary_target": "sub:justification.linked_to_problem",
         "targets": [
-          "no_stakes",
-          "sub:justification.consequence"
+          "sub:justification.linked_to_problem",
+          "restates_problem"
         ]
       }
     ],
     "evidence": [
       {
         "id": "A1.evidence.q01",
-        "en": "How do you know this is real, and not just a feeling?",
-        "zh": "你怎么知道这是真事，而不只是一种感觉？",
+        "en": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
+        "zh": "Evidence（证据）是你用来向别人证明你的产品需求是真实的东西。你怎么知道你要解决的这个问题是真实存在的？",
+        "in_answer_en": "one thing that others can verify — a count you made, someone's exact words, something you saw with your own eyes, or facts and data you looked up.",
+        "in_answer_zh": "一样别人能核实的东西——数过的数、别人说过的原话、亲眼见过的情况、查到的资料和数据。",
+        "primary_target": "sub:evidence.checkable_source",
         "targets": [
-          "unsourced_claim",
-          "sub:evidence.checkable_source"
-        ]
-      },
-      {
-        "id": "A1.evidence.q02",
-        "en": "Who's told you about this — and what exactly did they say?",
-        "zh": "谁跟你说起过这事？他原话是怎么说的？",
-        "targets": [
-          "unsourced_claim",
           "sub:evidence.checkable_source",
-          "sub:evidence.supports_problem"
-        ]
-      },
-      {
-        "id": "A1.evidence.q03",
-        "en": "What have you seen with your own eyes, and when was that?",
-        "zh": "你亲眼见过什么？是在什么时候？",
-        "targets": [
-          "benefit_source_only",
-          "sub:evidence.checkable_source",
-          "sub:evidence.supports_problem"
+          "unsourced_claim"
         ]
       },
       {
         "id": "A1.evidence.q04",
-        "en": "How many people have you actually watched or talked to about this?",
-        "zh": "为这事你真正观察过、聊过的有几个人？",
+        "en": "To understand this problem, how many people did you observe or ask in total?",
+        "zh": "为了弄清这个问题，你一共观察过或者问过多少人？",
+        "in_answer_en": "roughly how many people.",
+        "in_answer_zh": "大概的人数。",
+        "primary_target": "sub:evidence.checkable_source",
         "targets": [
+          "sub:evidence.checkable_source",
           "unsourced_claim",
-          "benefit_source_only",
-          "sub:evidence.checkable_source"
+          "benefit_source_only"
         ]
       },
       {
         "id": "A1.evidence.q05",
-        "en": "When you looked beyond your own experience, what did you find?",
-        "zh": "跳出你自己的经历去查过之后，你找到了什么？",
+        "en": "Besides going by your own experience, did you look into the problem you're solving? What did you find?",
+        "zh": "除了根据你自己的经历来做判断，你有没有去查过你要解决的问题？查到了什么？",
+        "in_answer_en": "① where you looked ② what you found.",
+        "in_answer_zh": "① 在哪查的 ② 查到的内容。",
+        "primary_target": "sub:evidence.checkable_source",
         "targets": [
           "sub:evidence.checkable_source"
-        ]
-      },
-      {
-        "id": "A1.evidence.q06",
-        "en": "If you had to photograph this to show someone, what would you aim the camera at?",
-        "zh": "如果要拍张照让别人看懂这个情况，你会把镜头对准什么？",
-        "targets": [
-          "artifact_reference",
-          "sub:evidence.supports_problem"
         ]
       },
       {
         "id": "A1.evidence.q07",
-        "en": "What numbers could you put on it — how often, how bad?",
-        "zh": "这事能用什么数字说清楚——多常发生、有多严重？",
+        "en": "What can you count or measure about this problem? What number did you get?",
+        "zh": "关于这个问题，有什么是能数出来或量出来的？数出来是多少？",
+        "in_answer_en": "① what you counted or measured ② the number you got. It has to be something you actually counted or measured, not a number you estimated yourself.",
+        "in_answer_zh": "① 能量化的是什么 ② 结果是多少。要真数过、量过的，不是自己估着打的分。",
+        "primary_target": "sub:evidence.checkable_source",
         "targets": [
+          "sub:evidence.checkable_source",
           "self_rating",
-          "unsourced_claim",
-          "sub:evidence.checkable_source"
+          "unsourced_claim"
         ]
       },
       {
-        "id": "A1.evidence.q08",
-        "en": "Picture the biggest doubter you know — what would they need to see before they believed you?",
-        "zh": "想一个最不信你的人——他得看到什么才肯信？",
+        "id": "A1.evidence.q02",
+        "en": "Has anyone mentioned this problem to you? Who was it? What were their exact words?",
+        "zh": "有人跟你说起过这个问题吗？是谁说的？他原话是怎么说的？",
+        "in_answer_en": "① who it was ② their exact words ③ roughly how often they bring it up to you.",
+        "in_answer_zh": "① 是谁 ② 他的原话 ③ 他大概多经常跟你提起。",
+        "primary_target": "sub:evidence.supports_problem",
         "targets": [
-          "self_rating",
-          "sub:evidence.supports_problem"
+          "sub:evidence.supports_problem",
+          "unsourced_claim"
+        ]
+      },
+      {
+        "id": "A1.evidence.q03",
+        "en": "Have you ever seen this problem happen with your own eyes? If so, what was it like?",
+        "zh": "你有没有亲眼见过这个问题发生？如果见过，当时是什么样的？",
+        "in_answer_en": "the one time you saw it — when it was, and what happened.",
+        "in_answer_zh": "你见到的那一次——什么时候、发生了什么。",
+        "primary_target": "sub:evidence.supports_problem",
+        "targets": [
+          "sub:evidence.supports_problem",
+          "benefit_source_only"
+        ]
+      },
+      {
+        "id": "A1.evidence.q06",
+        "en": "Imagine the problem as it's happening, captured in a photo. What would be in that photo?",
+        "zh": "想象这个问题正在发生的样子，像被拍进一张照片里。这张照片里会有什么？",
+        "in_answer_en": "the things visible in the picture. Just saying \"I have a photo\" doesn't count.",
+        "in_answer_zh": "写出画面里能看见的东西。光说\"我有照片\"不算。",
+        "primary_target": "sub:evidence.supports_problem",
+        "targets": [
+          "sub:evidence.supports_problem",
+          "artifact_reference"
         ]
       }
     ]

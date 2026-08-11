@@ -267,7 +267,7 @@ E2-2 用"有没有见过、如果见过"问法，不预设亲眼见过；E1-2 �
 - ZH：想象这个问题正在发生的样子，像被拍进一张照片里。这张照片里会有什么？
   - 回答里说清：写出画面里能看见的东西。光说"我有照片"不算。
 - EN：Imagine the problem as it's happening, captured in a photo. What would be in that photo?
-  - Your answer should include: the things you can see in the picture. Just saying "I have a photo" doesn't count.
+  - Your answer should include: the things visible in the picture. Just saying "I have a photo" doesn't count.
 
 ---
 

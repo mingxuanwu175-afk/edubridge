@@ -9,6 +9,8 @@ interface Props {
   recommendLabel: string;
   whyLabel: string;
   questionLabel: string;
+  /** S2-P1 ruling 4: the label above every question's "what to include" clause */
+  inAnswerLabel: string;
   answerPlaceholder: string;
   fixButtonText: string; // pre-filled template
   chooseDifferentLabel: string;
@@ -34,6 +36,7 @@ export function FixNextCard({
   recommendLabel,
   whyLabel,
   questionLabel,
+  inAnswerLabel,
   answerPlaceholder,
   fixButtonText,
   chooseDifferentLabel,
@@ -76,6 +79,13 @@ export function FixNextCard({
           </p>
           <p className="mt-1 text-[17px] font-medium leading-snug text-neutral-900 dark:text-neutral-50">
             {question.text}
+          </p>
+          {/* Part two. Not decoration: the stem may be an imperative or open
+              with a yes/no clause, and this is what tells the student what a
+              complete answer actually contains. */}
+          <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            <span className="font-medium text-neutral-500">{inAnswerLabel}</span>{" "}
+            {question.inAnswer}
           </p>
           <textarea
             ref={ref}

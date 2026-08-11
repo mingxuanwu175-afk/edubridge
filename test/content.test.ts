@@ -32,12 +32,22 @@ describe("content registry", () => {
     }
   });
 
-  it("every checkpoint has a question set with 8 open questions", () => {
+  it("every checkpoint has a question set, and every point has parallel angles", () => {
+    // S2-P1 ruling 5: set sizes float (persona 8, problem 6, …). What is fixed
+    // is the FLOOR — every point a question can target needs at least three
+    // different ways in, because three failed attempts is what the fuse allows
+    // and a student should never see the same angle twice inside that budget.
+    let total = 0;
     for (const c of pack.criterion.checkpoints) {
       const set = pack.questions.sets[c.question_set];
       expect(set, `question set ${c.question_set}`).toBeDefined();
-      expect(set).toHaveLength(8);
+      total += set.length;
+      for (const se of c.sub_elements ?? []) {
+        const angles = set.filter((q) => q.primary_target === se.id);
+        expect(angles.length, `${se.id} needs >= 3 parallel angles`).toBeGreaterThanOrEqual(3);
+      }
     }
+    expect(total).toBe(34);
   });
 
   it("every checkpoint has rationale + confirmation copy in both languages", () => {

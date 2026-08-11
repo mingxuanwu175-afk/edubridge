@@ -251,10 +251,27 @@ export const QuestionSchema = z.object({
   id: z.string(),
   en: z.string(),
   zh: z.string(),
-  // J5: which failure labels this question targets (reason_code / cause /
-  // sub-element vocabulary). Selection prefers an unasked targeted question
-  // at depth ≥ the current ladder rung; absent → pure ladder.
+  // S2-P1 ruling 4: every question is two parts — the stem, plus what a
+  // complete answer contains. REQUIRED, not optional: the old "structural
+  // note, when it seemed useful" shape is gone, and a missing clause should
+  // fail the build rather than render an empty line under a question.
+  in_answer_en: z.string(),
+  in_answer_zh: z.string(),
+  // S2-P1 ruling 2 (one question, one point): the single point this question
+  // tests. Enforced below to be a member of `targets` — selection reads that
+  // list, so a primary target outside it would be unreachable.
+  primary_target: z.string(),
+  // Extra labels widen which failures can reach this question. A question only
+  // ever CONSUMES the label it was selected for, so a co-tag riding along
+  // never counts as covered.
   targets: z.array(z.string()).optional(),
+}).superRefine((q, ctx) => {
+  if (!(q.targets ?? []).includes(q.primary_target)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `${q.id}: primary_target ${q.primary_target} is not in targets`,
+    });
+  }
 });
 export type Question = z.infer<typeof QuestionSchema>;
 
@@ -586,7 +603,12 @@ export const ChecklistRowVMSchema = z.object({
   estimatedMinutes: z.number(),
   // Pre-resolved question so "Choose a different gap" needs no round-trip —
   // null for satisfied rows or an exhausted bank.
-  question: z.object({ id: z.string(), text: z.string() }).nullable(),
+  // S2-P1 ruling 4: two parts. `inAnswer` is what a complete answer contains;
+  // it is not decoration, it is what makes an imperative or a yes/no-shaped
+  // stem an open question.
+  question: z
+    .object({ id: z.string(), text: z.string(), inAnswer: z.string() })
+    .nullable(),
 });
 export type ChecklistRowVM = z.infer<typeof ChecklistRowVMSchema>;
 
@@ -614,7 +636,12 @@ export const ScanViewModelSchema = z.object({
     })
     .nullable(),
   question: z
-    .object({ id: z.string(), pointId: z.string(), text: z.string() })
+    .object({
+      id: z.string(),
+      pointId: z.string(),
+      text: z.string(),
+      inAnswer: z.string(),
+    })
     .nullable(),
   // Teacher-perspective lines for the client-side submit read (zero AI, zero
   // fetch): keyed by pointId, shown for any non-satisfied status.
@@ -769,7 +796,12 @@ const NextStepSchema = z.object({
     })
     .nullable(),
   question: z
-    .object({ id: z.string(), pointId: z.string(), text: z.string() })
+    .object({
+      id: z.string(),
+      pointId: z.string(),
+      text: z.string(),
+      inAnswer: z.string(),
+    })
     .nullable(),
 });
 

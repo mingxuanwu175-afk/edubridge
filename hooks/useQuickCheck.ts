@@ -231,7 +231,12 @@ export function activeFrom(
       estimatedMinutes: row.estimatedMinutes,
     },
     question: row.question
-      ? { id: row.question.id, pointId: row.pointId, text: row.question.text }
+      ? {
+          id: row.question.id,
+          pointId: row.pointId,
+          text: row.question.text,
+          inAnswer: row.question.inAnswer,
+        }
       : null,
   };
 }
@@ -395,7 +400,11 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           if (next.question && out.pointId === next.question.pointId) {
             out = {
               ...out,
-              question: { id: next.question.id, text: next.question.text },
+              question: {
+                id: next.question.id,
+                text: next.question.text,
+                inAnswer: next.question.inAnswer,
+              },
             };
           }
           return out;

@@ -82,7 +82,6 @@ export function buildScanViewModel(
       const q = selectQuestion(
         questions,
         cp.question_set,
-        choice?.rung ?? history.timesTargeted[cp.id] ?? 0,
         history.askedIds,
         signals
       );
@@ -90,6 +89,8 @@ export function buildScanViewModel(
         question = {
           id: q.question.id,
           text: lang === "zh" ? q.question.zh : q.question.en,
+          inAnswer:
+            lang === "zh" ? q.question.in_answer_zh : q.question.in_answer_en,
         };
       }
     }
@@ -154,6 +155,7 @@ export function buildScanViewModel(
         id: row.question.id,
         pointId: priorityCp.id,
         text: row.question.text,
+        inAnswer: row.question.inAnswer,
       };
     }
   }

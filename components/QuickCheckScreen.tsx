@@ -295,6 +295,7 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
                 recommendLabel={ui.fixnext.recommend_label}
                 whyLabel={ui.fixnext.why_label}
                 questionLabel={ui.fixnext.question_label}
+                inAnswerLabel={ui.fixnext.in_answer_label}
                 answerPlaceholder={ui.fixnext.answer_placeholder}
                 fixButtonText={fillTemplate(ui.fixnext.fix_button_template, {
                   name: active.priority.name,

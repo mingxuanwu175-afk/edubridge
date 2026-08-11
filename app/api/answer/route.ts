@@ -148,8 +148,14 @@ export async function POST(req: Request) {
     ? pack.criterion.checkpoints.find((c) => c.id === nextPriorityId) ?? null
     : null;
 
-  let nextQuestion: { id: string; pointId: string; en: string; zh: string } | null =
-    null;
+  let nextQuestion: {
+    id: string;
+    pointId: string;
+    en: string;
+    zh: string;
+    inAnswerEn: string;
+    inAnswerZh: string;
+  } | null = null;
   let nextTargetSubId: string | null = null;
   let stopped = false;
 
@@ -193,7 +199,6 @@ export async function POST(req: Request) {
       const q = selectQuestion(
         pack.questions,
         nextCp.question_set,
-        choice.rung,
         askedIds,
         signals
       );
@@ -203,6 +208,8 @@ export async function POST(req: Request) {
           pointId: nextCp.id,
           en: q.question.en,
           zh: q.question.zh,
+          inAnswerEn: q.question.in_answer_en,
+          inAnswerZh: q.question.in_answer_zh,
         };
         // Consumption follows the SELECTED label, not the incidental co-tags a
         // question happens to carry (architect clarification): a question is
@@ -294,6 +301,7 @@ export async function POST(req: Request) {
           id: nextQuestion.id,
           pointId: nextQuestion.pointId,
           text: l === "zh" ? nextQuestion.zh : nextQuestion.en,
+          inAnswer: l === "zh" ? nextQuestion.inAnswerZh : nextQuestion.inAnswerEn,
         }
       : null,
   });
