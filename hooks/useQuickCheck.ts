@@ -10,7 +10,7 @@ import type {
   QuestionHistory,
   ScanViewModel,
 } from "@/lib/types";
-import { mergeSubElementRows } from "@/lib/subdisplay";
+import { mergeStates, mergeSubElementRows } from "@/lib/subdisplay";
 
 /**
  * Front-end state machine (TECH_SPEC §6).
@@ -141,6 +141,12 @@ export interface QuickCheckState {
    * started instead of always returning to the checklist.
    */
   scanOrigin: "input" | "summary";
+  /**
+   * The BOARD's graded sub-element state, per checkpoint — the one world state
+   * every consumer reads (see lib/subdisplay.ts). Language-independent, so a
+   * toggle cannot touch it. Reset by a scan, upgraded by answers.
+   */
+  boardSubElements: Record<string, Record<string, "present" | "absent" | "unclear">>;
   /** first full-scan satisfied count, kept for a later Before/After read */
   firstScanCount: number | null;
   /** visible re-scan feedback: what a fresh explicit scan changed */
@@ -173,6 +179,7 @@ export const initialState: QuickCheckState = {
   revisePrompt: null,
   error: null,
   scanOrigin: "input",
+  boardSubElements: {},
   firstScanCount: null,
   delta: null,
 };
@@ -288,7 +295,12 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       // row — that downgrade is visible above.
       const carryAnchors: QuickCheckState["carryAnchors"] = {};
       const targetLabels: QuickCheckState["targetLabels"] = {};
+      // A scan re-judges the whole draft, so it REPLACES the board rather than
+      // merging into it — the same rule the dots follow, and the only place a
+      // half is allowed to go dark.
+      const board: QuickCheckState["boardSubElements"] = {};
       for (const a of result.assessments) {
+        board[a.pointId] = { ...(a.subElements ?? {}) };
         if (a.status === "satisfied") {
           carryAnchors[a.pointId] = {
             evidenceQuote: a.evidenceQuote,
@@ -315,6 +327,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         generationAttempts: [],
         activeTargetSubId: null,
         stoppedThisGen: [],
+        boardSubElements: board,
         activePointId: view.priority?.pointId ?? null,
         answerDraft: "",
         firstScanCount:
@@ -377,6 +390,17 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         ],
       };
 
+      // The board takes the answer as an INPUT to the merge, never as the world
+      // (lib/subdisplay.ts). This is the single store the dots, the sentences
+      // and question targeting all read.
+      const nextBoard = {
+        ...state.boardSubElements,
+        [r.pointId]: mergeStates(
+          state.boardSubElements[r.pointId] ?? {},
+          r.subElements ?? {}
+        ),
+      };
+
       // Both languages get the same structural update — the replacement row
       // and the newly selected question, each in its own wording (W1).
       const applyAnswer = (v: ScanViewModel, lang: Lang): ScanViewModel => {
@@ -425,16 +449,6 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         {
           checkpointId: r.pointId,
           targetSubId: state.activeTargetSubId,
-          // 修一/修二: which halves the BOARD is already showing lit for this
-          // checkpoint. "Still open" is a claim about the work, not about one
-          // reply, and only the client knows the merged state.
-          boardSubElements: (
-            state.views?.[state.lang].rows.find(
-              (r) => r.pointId === active.priority!.pointId
-            )?.subElements ?? []
-          )
-            .filter((s) => s.present)
-            .map((s) => s.id),
           satisfied: r.status === "satisfied",
           // "Lit up" = a half turned present on this attempt, which resets the
           // dead streak: fatigue comes from misfiring in a row, not from
@@ -466,6 +480,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           questionHistory,
           answers,
           generationAttempts,
+          boardSubElements: nextBoard,
           activeTargetSubId,
           stoppedThisGen,
           confirmedByAnswer: state.confirmedByAnswer.includes(r.pointId)
@@ -485,6 +500,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         questionHistory,
         answers,
         generationAttempts,
+        boardSubElements: nextBoard,
         activeTargetSubId,
         stoppedThisGen,
         attemptsThisGen: {
@@ -775,16 +791,11 @@ export function useQuickCheck(
           priorAnswers: state.answersThisGen[active.priority.pointId] ?? [],
           generationAttempts: state.generationAttempts,
           targetSubId: state.activeTargetSubId,
-          // 修一/修二: which halves the BOARD is already showing lit for this
-          // checkpoint. "Still open" is a claim about the work, not about one
-          // reply, and only the client knows the merged state.
-          boardSubElements: (
-            state.views?.[state.lang].rows.find(
-              (r) => r.pointId === active.priority!.pointId
-            )?.subElements ?? []
-          )
-            .filter((s) => s.present)
-            .map((s) => s.id),
+          // The board's graded state for EVERY checkpoint. Every checkpoint,
+          // because the next question may land on a different one, and sending
+          // only the current one leaves targeting with zero view of that row —
+          // the worse half of the same defect.
+          boardSubElements: state.boardSubElements,
           questionHistory: state.questionHistory,
           lang: state.lang,
           mock: new URLSearchParams(window.location.search).has("mock"),

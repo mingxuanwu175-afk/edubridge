@@ -789,12 +789,18 @@ export const AnswerRequestSchema = z.object({
   /** which sub-element the question being answered was aimed at */
   targetSubId: z.string().nullable().optional(),
   /**
-   * 修一/修二: the sub-element ids this checkpoint is already showing LIT on
-   * the board. Display state only — it decides what the refusal sentence may
-   * call "still open", never what the verdict is. Optional so an older client
-   * degrades to the pre-fix wording rather than failing.
+   * The BOARD's graded sub-element state, keyed by checkpoint. Every
+   * checkpoint, not just the one being answered: the next question may land on
+   * a different row, and sending only the current one leaves targeting with no
+   * view of that row at all.
+   *
+   * It decides what the refusal sentence may call "still open" and which half
+   * the next question aims at — never what the verdict is. Optional so an older
+   * client degrades to the previous behaviour rather than failing.
    */
-  boardSubElements: z.array(z.string()).optional(),
+  boardSubElements: z
+    .record(z.string(), z.record(z.string(), z.enum(["present", "absent", "unclear"])))
+    .optional(),
   lang: z.enum(["en", "zh"]).optional(),
   mock: z.boolean().optional(),
 });

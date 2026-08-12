@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { getContentPack } from "@/content/registry";
+import { mergeStates } from "@/lib/subdisplay";
+import {
+  selectTarget,
+  stopReason,
+  type GenerationAttempt,
+} from "@/lib/orchestration";
 import { selectQuestion, type TargetSignal } from "@/lib/questions";
 import {
   allSubElementsPresent,
@@ -281,5 +287,95 @@ describe("selectQuestion freshness ordering (增补 D)", () => {
 
   it("the legacy string form still behaves as a scan-derived reason code", () => {
     expect(selectQuestion(bank, "j", [], "restates_cause")!.question.id).toBe("q2");
+  });
+});
+
+/**
+ * 选题输入缺陷 (2026-08-10) — the third instance of "one answer's view vs the
+ * board's view", and the first whose consequence was BEHAVIOUR rather than
+ * copy: the orchestrator aimed a question at a half the board already showed
+ * filled, and aimed with no view at all whenever the priority moved.
+ *
+ * Orchestration was never wrong. These pins are about the STATE it is handed,
+ * so they are written on the merge and on selectTarget together — the pair is
+ * the contract.
+ */
+describe("选题输入 — orchestration reads the merged board, never one answer", () => {
+  const evidence = pack.criterion.checkpoints.find((c) => c.id === "evidence")!;
+  const SOURCE = "sub:evidence.checkable_source";
+  const SUPPORTS = "sub:evidence.supports_problem";
+  // The production sequence: scan lit checkable_source; E2-1 was served for
+  // supports_problem and failed.
+  const afterFailedE21: GenerationAttempt[] = [
+    { checkpointId: "evidence", targetSubId: SUPPORTS, satisfied: false, litUp: false },
+  ];
+  const boardLit = { [SOURCE]: "present" as const };
+  // What a failed E2-1 reports: it never mentioned the source, so it says absent.
+  const answerSaysNothing = { [SOURCE]: "absent" as const, [SUPPORTS]: "absent" as const };
+
+  it("pin 1 — a half already lit on the board is never targeted (same checkpoint)", () => {
+    const merged = mergeStates(boardLit, answerSaysNothing);
+    const c = selectTarget(evidence, merged, afterFailedE21)!;
+    expect(c.subElement.id).toBe(SUPPORTS);
+  });
+
+  it("pin 1b — and the un-merged input is what used to break it (guard bites)", () => {
+    // Known positive: the exact input the route passed before the fix picks the
+    // lit half. Without this the pin above could pass for unrelated reasons.
+    const c = selectTarget(evidence, answerSaysNothing, afterFailedE21)!;
+    expect(c.subElement.id).toBe(SOURCE);
+  });
+
+  it("pin 2 — cross-checkpoint: the board is read there too, not treated as empty", () => {
+    // The worse half. The route used to pass {} for any checkpoint other than
+    // the one just answered, so a scan-lit half was invisible to targeting.
+    const persona = pack.criterion.checkpoints.find((c) => c.id === "persona")!;
+    const NAMED = "sub:persona.named_user";
+    const ATTR = "sub:persona.distinguishing_attribute";
+    const board = { [NAMED]: "present" as const };
+    expect(selectTarget(persona, mergeStates(board, {}), [])!.subElement.id).toBe(ATTR);
+    // ...and with the old empty view it picks the lit one, by weight.
+    expect(selectTarget(persona, {}, [])!.subElement.id).toBe(NAMED);
+  });
+
+  it("pin 3 — one answer's absent cannot overturn the board's present", () => {
+    expect(mergeStates(boardLit, answerSaysNothing)[SOURCE]).toBe("present");
+  });
+
+  it("pin 4 — one answer's present DOES light a half the board had dark", () => {
+    // Paired with pin 3 on purpose: together they prove this is a merge, not
+    // "the board overrides the answer". Under an override the newly confirmed
+    // half could never appear, and the student would answer into a void.
+    const merged = mergeStates({ [SUPPORTS]: "absent" }, { [SUPPORTS]: "present" });
+    expect(merged[SUPPORTS]).toBe("present");
+    expect(selectTarget(evidence, mergeStates(boardLit, { [SUPPORTS]: "present" }), [])).toBeNull();
+  });
+
+  it("pin 5 — both halves lit is completion, not a stop", () => {
+    const merged = mergeStates(boardLit, { [SUPPORTS]: "present" });
+    expect(selectTarget(evidence, merged, afterFailedE21)).toBeNull();
+    expect(stopReason(evidence, merged, afterFailedE21)).toBeNull();
+  });
+
+  it("pin 6 — unclear is still a gap, and still loses to a present", () => {
+    // The graded merge has to survive the middle state: `unclear` outranks
+    // `absent` (so it is not silently downgraded) and loses to `present` (so a
+    // confirmed half is not re-opened by a later hedge).
+    expect(mergeStates({ [SOURCE]: "unclear" }, { [SOURCE]: "absent" })[SOURCE]).toBe("unclear");
+    expect(mergeStates({ [SOURCE]: "present" }, { [SOURCE]: "unclear" })[SOURCE]).toBe("present");
+    const c = selectTarget(evidence, { [SOURCE]: "unclear", [SUPPORTS]: "present" }, [])!;
+    expect(c.subElement.id).toBe(SOURCE);
+  });
+
+  it("pin 7 — merging states touches nothing but states", () => {
+    // The whole fix is an input swap. Nothing here returns a verdict, a cause,
+    // a span or a status, and selectTarget never has.
+    const merged = mergeStates(boardLit, answerSaysNothing);
+    expect(Object.keys(merged).sort()).toEqual([SOURCE, SUPPORTS].sort());
+    for (const v of Object.values(merged)) {
+      expect(["present", "absent", "unclear"]).toContain(v);
+    }
+    const c = selectTarget(evidence, merged, afterFailedE21)!;
+    expect(Object.keys(c).sort()).toEqual(["phase", "rung", "subElement"]);
   });
 });

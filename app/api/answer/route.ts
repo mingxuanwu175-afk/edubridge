@@ -17,6 +17,7 @@ import { callAnswerJudgment, type AnswerExchange } from "@/lib/ai/answer";
 import { applyAnswerGates } from "@/lib/answer-merge";
 import { composeSubElementRevise, resolveAnswerRevise } from "@/lib/answer-copy";
 import { typeLabelsFor } from "@/lib/maptypes";
+import { mergeStates } from "@/lib/subdisplay";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
@@ -137,6 +138,20 @@ export async function POST(req: Request) {
   // Question progression (product-owner ruling): the index for a checkpoint
   // is its ANSWER-ATTEMPT count — this attempt included — capped by the set
   // length inside selectQuestion. A failed attempt therefore sharpens the
+  // The board's merged state for the checkpoint just answered. One answer is
+  // an INPUT to this merge, never the world — see lib/subdisplay.ts for why
+  // that distinction has now cost three defects.
+  const board = parsed.data.boardSubElements ?? {};
+  const mergedHere = mergeStates(board[pointId] ?? {}, subElements);
+  const boardPresent = new Set(
+    Object.entries(mergedHere)
+      .filter(([, s]) => s === "present")
+      .map(([id]) => id)
+  );
+  const allLitOnBoard =
+    (cp.sub_elements ?? []).length > 0 &&
+    (cp.sub_elements ?? []).every((se) => boardPresent.has(se.id));
+
   // next question for the same point; pure re-renders never advance.
   const timesAfterAttempt: Record<string, number> = {
     ...history.timesTargeted,
@@ -179,8 +194,17 @@ export async function POST(req: Request) {
   // Selected for both outcomes: on a miss the revise panel still leads, but
   // the same point's card now waits with the next, sharper question.
   if (nextCp) {
-    const known: Record<string, "present" | "absent" | "unclear"> =
-      nextCp.id === pointId ? subElements : {};
+    // THE FIX (2026-08-10). This used to be `nextCp.id === pointId ? subElements : {}`
+    // — one answer's view of its own checkpoint, and NO view at all of any
+    // other. A single answer reports `absent` for every half it did not happen
+    // to mention, so the orchestrator kept aiming at halves the board was
+    // already showing filled, and aimed blind whenever the priority moved.
+    // Orchestration was never wrong; it was reading a narrower world than the
+    // student was looking at. Same merge as the dots and the sentences.
+    const known =
+      nextCp.id === pointId
+        ? mergedHere
+        : mergeStates(board[nextCp.id] ?? {}, {});
     const choice = selectTarget(nextCp, known, attempts);
     if (choice === null && nextCp.id === pointId) {
       // Stopped for THIS generation only. The gap stays open and visible; a
@@ -220,16 +244,6 @@ export async function POST(req: Request) {
       }
     }
   }
-
-  // 修一/修二: the board's lit set, and whether it now covers every half.
-  // Strictly display inputs — nothing below them touches status or cause.
-  const boardPresent = new Set(parsed.data.boardSubElements ?? []);
-  for (const [id, s] of Object.entries(subElements)) {
-    if (s === "present") boardPresent.add(id);
-  }
-  const allLitOnBoard =
-    (cp.sub_elements ?? []).length > 0 &&
-    (cp.sub_elements ?? []).every((se) => boardPresent.has(se.id));
 
   // W1: everything user-facing below is built for BOTH languages from the one
   // verdict above, so a language toggle is a pure client re-render.
