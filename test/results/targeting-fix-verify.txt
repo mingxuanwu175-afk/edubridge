@@ -1,0 +1,24 @@
+PRODUCTION VERIFICATION — targeting input fix (2026-08-10)
+build: edubridge-iospuf808 · https://edubridge-weld.vercel.app
+
+STEP 1 · scan the desk draft
+  priority        = evidence
+  board evidence  = { checkable_source: "present", supports_problem: "unclear" }   (●○)
+  question served = A1.evidence.q02   (E2-1, aimed at the EMPTY half — correct)
+
+STEP 2 · answer E2-1 with a reply that confirms nothing
+  "no one really, I just think it is a problem"
+
+STEP 3 · what the system asks next
+  target          = sub:evidence.supports_problem      <-- the half still open
+  question served = A1.evidence.q03                    <-- E2-2
+  text            = "Have you ever seen this problem happen with your own eyes?
+                     If so, what was it like?"
+
+  BEFORE THE FIX this served A1.evidence.q01 (E1-1), aimed at checkable_source —
+  the half the board was already showing filled.
+
+STEP 4 · the board did not regress
+  board evidence  = { checkable_source: "present", supports_problem: "unclear" }
+  The failed answer reported checkable_source as absent; the merge kept present.
+  (pin 3, verified in production rather than only in a unit test)

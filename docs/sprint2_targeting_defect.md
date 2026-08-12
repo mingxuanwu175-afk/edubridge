@@ -104,3 +104,75 @@ verdict / status / cause / span 不受影响。属增补 D「确定性可测」�
 但它会改变学生看到的停问频率。我认为不需要额外文案，`revise.stopped` 一句对两态都成立；
 若认为需要区分「都亮了但没确认」与「问完了」，那是修二 elements_unlinked 句族的地盘，
 已经在线，无需新串。
+
+---
+
+# 修复与复验（2026-08-10）：**已部署，验收通过**
+
+提交 `6428b32`；`tsc` / **983 项测试** / `next build` / 红线三测全绿。
+部署 `edubridge-iospuf808`，已挂学生链接。
+
+## 拔根：状态语义收拢成一套
+
+裁定要点 3 要求「任何子点状态的消费者只准读合并态」。这条不是靠注释保证的——
+`mergeSubElementRows`（圆点）现在**由 `mergeStates` 实现**，不再自带一套布尔 `||` 语义；
+路由的文案与选题读同一个 `mergeStates` 的输出。三个消费者，一个函数。
+
+规则写在 `lib/subdisplay.ts` 合并函数正上方，点名了三次复发的实例，
+并留了给第四个消费者的话。
+
+## 复验：产品负责人的实测序列，走真实路径
+
+原始记录：`test/results/targeting-fix-verify.txt`。
+
+| 步 | 观测 |
+|---|---|
+| 扫描桌面稿 | 优先级 = evidence；棋盘 **●○**（`checkable_source: present`）；出题 **q02 = E2-1** ✔ |
+| 答 E2-1 使其失败 | "no one really, I just think it is a problem" |
+| **下一题** | 目标 = `supports_problem`；出题 **`A1.evidence.q03` = E2-2**<br>「Have you ever seen this problem happen with your own eyes? If so, what was it like?」 ✔ |
+| 棋盘未回退 | `checkable_source` 仍为 `present`——失败回答报的 `absent` 没有推翻它（**pin 3 的生产验证**，不止单测） |
+
+**修前该步出的是 `A1.evidence.q01`（E1-1）**，瞄已亮的半边。裁定四的验收条件逐字满足。
+
+（截图未能取得：浏览器面板未显示时无法合成帧。以上为通过真实代码路径读取的会话状态与实际渲染题面，
+非重建值。）
+
+## 七钉全绿，含两条「已知阳性」对照
+
+pin 1b 与 pin 2 后半各喂一次**修前的输入**，证明它们确实选中已亮的半边——
+没有这两条，前面的钉子可能因无关原因通过。这是「空转的守卫等于没有」的直接应用。
+
+---
+
+# 走查中另外发现两处，**未修，报请裁定**
+
+## 残留 A · 按格文案仍会点名已亮的半边
+
+失败回答后渲染的是：
+
+> Your answer was read, and it has not yet confirmed **a source anyone else could check**. The checkpoint stays open.
+
+这句对**这条回答**为真，但它点名的正是棋盘显示为实心的那半。
+
+机制：修一的交集**生效了**（`checkable_source` 已被排除出 open 集），于是 open 只剩
+`supports_problem`；但该格状态是 `absent` 而非 `unclear`，compose 按既定规则返回 null
+（「全 absent → cause 文案更真」），控制权交给**按格兜底串**——而那串是写死的整格描述，
+不受交集约束。
+
+这是同一疾病的**第四处**，且是唯一一处发生在「兜底」而非「组合」文案上。
+修法方向（不自决）：全亮时已由 elements_unlinked 接管；此处是「部分亮 + 余下全 absent」，
+可考虑让 compose 在该态也开口（只列 open），而不是让位给整格断言。
+
+## 残留 B · 用「换一个检查点」回到某格时，会重发已问过的题
+
+实测：evidence 的 q02 已问过，经「Work on a different checkpoint」再选 evidence，
+**又出 q02**。
+
+机制：行上的 `question` 是**扫描时**算好的；答题路由只替换 `nextCp` 那一行的题。
+若答题后优先级移到别格，原格的行就留着扫描时的旧题，而 `CHOOSE_GAP` 直接渲染它。
+
+这正是「为什么又问我同一道题」那类体感，且与选题的会话级 `asked` 集合矛盾——
+`asked` 里明明有 q02。修法方向（不自决）：`CHOOSE_GAP` 时按当前 `asked` 与棋盘态重选，
+而不是渲染行上的存货。
+
+两处都**未在本批修**：它们各自需要裁定，且都不在本次批准的范围内。
