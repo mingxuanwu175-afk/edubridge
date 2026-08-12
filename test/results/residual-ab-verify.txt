@@ -1,0 +1,30 @@
+PRODUCTION VERIFICATION — residuals A and B (2026-08-10)
+build: aliased at https://edubridge-weld.vercel.app · commit 6828b48
+
+SCENARIO A · the refusal sentence must not name a half the board shows lit
+  board evidence  = { checkable_source: "present", supports_problem: "unclear" }  (●○)
+  answered E2-1 with "no one really, I just think it is a problem"  (confirms nothing)
+
+  rendered:  "This answer has not confirmed: that the source shows the problem happening."
+  names the lit half? NO
+
+  BEFORE: "Your answer was read, and it has not yet confirmed a source anyone else
+           could check. The checkpoint stays open."
+          — the per-checkpoint fallback, unbounded by the intersection, naming the
+            half the board was showing filled.
+
+SCENARIO B · returning to a checkpoint must not re-serve a question already asked
+  two checkpoints open (justification, evidence)
+  answered evidence q02 (E2-1) and failed  ->  priority moved to justification
+
+  evidence row after that answer = A1.evidence.q03      <-- refreshed, though it was
+                                                            NOT the checkpoint served
+  "Work on a different checkpoint" -> Evidence
+  on screen: "Have you ever seen this problem happen with your own eyes? If so,
+              what was it like?"   (E2-2 = q03)
+  askedIds  = ["A1.evidence.q02"]
+  re-served an already-asked question? NO
+
+  BEFORE: the row kept the SCAN-time question (q02) because only the next-priority
+          row was replaced, so returning to evidence re-served the question the
+          session had already asked.

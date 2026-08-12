@@ -176,3 +176,45 @@ pin 1b 与 pin 2 后半各喂一次**修前的输入**，证明它们确实选�
 而不是渲染行上的存货。
 
 两处都**未在本批修**：它们各自需要裁定，且都不在本次批准的范围内。
+
+---
+
+# 残留 A / B 修复与复验（2026-08-10）：**已部署，两场景均通过**
+
+提交 `6828b48`；`tsc` / **988 项测试** / `next build` / 红线三测全绿。判定面零触碰。
+原始记录：`test/results/residual-ab-verify.txt`。
+
+## 残留 A · 兜底串同样服从交集
+
+`composeSubElementRevise` 的「全 absent」分支现在**开口**而不是让位。原裁定
+「全 absent → cause 文案更真」的前提是**有 cause 可让**；无 cause 时让出去，落到的是
+一句不受交集约束的整格断言——这正是本例的病。路由的顺序也随之写明：
+**真 cause 最锋利，仍居首；compose 次之；按格兜底串只留给棋盘零知识态**
+（L1 锁死 / 降级 / 无子点数据）。
+
+**家族级钉子钉在输出上**：穷举 3×3 状态 × 3 种棋盘亮法，断言**已亮的半边永不出现在
+「还没能确认」清单里**；配一条反向钉，确保有东西真的开着时它不会变哑——否则修复本身
+就成了新的失语。
+
+一处我把断言写宽了、随即收窄并说明：初版钉成「任何句子不得点名已亮的半边」，
+结果拦下了 `This answer confirms: a source others can check` ——那句**点名已亮的半边是对的**，
+它正是那个点亮起来的原因，与棋盘一致而非矛盾。缺陷从来只是「已亮的半边出现在缺失清单里」。
+钉子已收窄到 `Still open:` 之后的部分。
+
+**复验**：棋盘 ●○ 下答一句什么都没确认的回答，渲染
+
+> This answer has not confirmed: that the source shows the problem happening.
+
+只点名空着的那半。修前是整格断言「has not yet confirmed a source anyone else could check」。
+
+## 残留 B · 展示的题永远是选题器的当前输出
+
+答题响应新增 `refreshedQuestions`：为**每个未完成检查点**用「当前合并棋盘态 + 本世代尝试 +
+会话已问集」重算题目（纯计算，无模型调用）。客户端渲染它，不再渲染扫描时留在行上的库存。
+
+**复验（跨格路径，即报告的原形）**：两格未完成 → 答 evidence 的 q02 并失败 →
+优先级移到 justification → **evidence 行仍被刷新为 q03** → 「换一个检查点」回到 evidence，
+屏幕出的是 **E2-2**「Have you ever seen this problem happen with your own eyes?」，
+`askedIds` 里的 q02 没有被重发。
+
+这关掉的是产品负责人第一轮实测原始抱怨（「重进还是问同一道题」）在展示层的最后一个藏身处。
