@@ -1,0 +1,329 @@
+# 模型评测报告 · deepseek-v4-pro / deepseek-v4-flash vs 现役 claude-sonnet-5
+
+> **性质：离线测量，不是切换。** 生产未动、判定层未动、主管线一个文件未改、战役 runner 未改。
+> 评测代码在 `scripts/bench/`（独立 vitest 配置，主套件跑不到它），零依赖，一次性可弃。
+> 切换与否由本报告 + 架构师裁定；届时另行全量验收。
+
+---
+
+## 导言 · 三条判读注意
+
+**一、现有期望集是对着现役模型的脾气校准的。**
+17 题 85 格的期望值、以及每一条容忍集，都是在与 claude-sonnet-5 的十四轮战役里磨出来的。
+候选模型某格不中，可能是「真的差」，也可能是「另一种站得住的读法撞上了按 Sonnet 脾气画的门」。
+**附录 A 给出三模型 × 三轮的逐题逐格明细**，正是为了让这两种情况可以被分开看——只给门槛红绿不够。
+
+**二、现役列取自档案，未重跑。**
+来源：`test/results/regression-2026-08-08T14-31-29-106Z.json`（2026-08-08 的确认战役，
+claude-sonnet-5，三轮 80/83/82，全门绿，`disallowedFlips: []`）。
+
+**三、一处口径缺口，必须先说明。**
+**档案不记录 span 逐字校验失败率**——指标 1，也就是生死线。战役 runner 只在失败进而产生
+`span_verification_failed` 这个 cause 时才留痕，且只留翻转过的格与少数抽样格。
+在该档案里 `span_verification_failed` **一次都没出现**（causeFlips 与 rationaleKeySamples 皆无）。
+这是现役侧能诚实给出的全部：**不是 0.0% 的实测值，而是「在被记录的那部分格里没有出现过」**。
+候选侧则是逐格实测。两列口径不同，比较时必须记住这一点。
+
+---
+
+## 判定面与产品面：零触碰声明
+
+- `lib/ai/`、`lib/merge.ts`、`lib/priority.ts`、`lib/questions.ts`、`content/**` 未修改；
+- `test/regression.test.ts`（战役 runner）未修改；
+- bench 通过 `scripts/bench/vitest.config.ts` 单独运行，主套件 `npx vitest run` 的结果不受影响
+  （落地前后均为 999 passed）；
+- 只用考题集（17 题 fixture + FA 族）。**没有任何真实学生提交进入评测**。
+
+---
+
+## 主表 · 现役档案 vs deepseek-v4-pro
+
+> **flash 本轮未测**（产品负责人裁定）。列的取舍见 §结论后的「要不要加测 flash」。
+
+| 指标 | 现役 claude-sonnet-5（档案） | deepseek-v4-pro（实测） |
+|---|---|---|
+| **1. span 逐字校验失败率** | **档案不记录**；在被记录的格里 `span_verification_failed` 零次 | **0 / 155 = 0.0%**（rewrite 0 · spelling 0 · spliced 0 · absent 0） |
+| **2. 85 点** | 80 / 83 / 82 | 75\* / 80 / 84 |
+| **2. 硬门失败** | 0 / 0 / 0 | 0 / **1** / 0 |
+| **2. 假阳性 satisfied** | 0 / 0 / 0 | 0 / **1** / 0 |
+| **2. F2·F8 精确** | 5/5 · 5/5 ×3 | 见附录 A（F8 run 1 无数据，见 \*） |
+| **4. 枚举外取值** | 由约束解码保证 | **0**（51 次调用，0 解析失败、0 zod 失败） |
+| **4. 约束机制** | raw JSON Schema，enum 解码期生效 | **无**——`json_schema` 返回 400，只能 `json_object` |
+| **5. 翻转** | 8 格；**越门 0** | 11 格（有数据的）；**越门 8** |
+| **6. 延迟** | 未逐次记录（战役 17×3 约 7 分 48 秒 ⇒ 均值约 9 秒/次） | **中位 58.2s · p90 88.0s** |
+| **6. 失败调用** | 档案未记 | 1 / 51（**撞我方 120s 超时**，非模型 5xx） |
+
+\* run 1 的 75 里，有 5 格是 **F8 那次调用超时、无数据**被计为未命中。就返回的 16 题算是
+75/80。**这不是判错，是缺数据**——而缺数据的原因是我把超时设成 120 秒，而该模型 p90 已到 88 秒。
+超时是我的仪器参数，不是模型属性，如实分开写。
+
+### 逐门明细
+
+| 门 | pro r1 | pro r2 | pro r3 |
+|---|---|---|---|
+| ≥77/85 | 75（含 5 格无数据） | 80 ✔ | 84 ✔ |
+| 假阳性 satisfied = 0 | ✔ | **✗ F9.justification satisfied** | ✔ |
+| 硬门 | ✔ | **✗ 同上** | ✔ |
+
+---
+
+## 结论（只陈述测得的事，不含切换建议以外的判断）
+
+**① 生死线过了，而且过得干净。** 155 次「模型声称 satisfied 并给出 span」里，**零次**未通过
+逐字校验——四种失败形态一种都没出现。这是本次评测最强的一项，也是最该先看的一项。
+
+**② 判定质量与现役同量级，但有一处信任杀手级失败。** run 2 的
+`F9_real_lowband_A.justification` 判了 satisfied，而该格是 `neverSatisfied` 硬门。
+F9 是**唯一一道承载真实教师评分的题**，它的这一格永不该满足。现役在档案三轮里零次。
+
+**③ 稳定性明显更差，且差在要害上。** 现役档案 8 格翻转、**越门 0**；pro 11 格翻转、**越门 8**。
+「越门」指同一格在三轮里既落进期望集又落到集外——现役的翻转全部是集合内摆动，pro 的翻转
+大多跨过了门。这不是分数问题，是**同一份文本三轮给出不同结论**的问题。
+
+**④ 延迟是量级差。** 中位 58 秒 vs 现役约 9 秒。学生贴完稿要等接近一分钟，且 p90 到 88 秒——
+本冲刺刚为「等待被感知为死机」改过扫描节奏（人设实测两人独立抱怨），那次抱怨对应的是十几秒。
+
+**⑤ 无约束解码这一条是结构性的。** enum 本轮实测零违规，说明模型自觉性不错；但那是**观测到的
+自觉**，不是**被保证的约束**。我方 2026-08-07 之所以改用手写 raw schema，正是因为发现
+"看起来在遵守"和"被强制遵守"是两回事。
+
+---
+
+## 要不要加测 flash（问到了，答在这里）
+
+**建议：这一轮不必。** 三条理由：
+
+1. **无约束解码是 API 属性，不是档位属性**——flash 改变不了这一条；
+2. **冒烟采样反证了"flash 更省"的前提**：同一道题 flash 用 4167 补全 token（推理 3448），
+   pro 只用 1657（推理 954）——flash **想得更多**。各一次采样，不足为结论，但足以说明默认假设
+   在这里不成立；
+3. 真正卡住切换的是**越门翻转 8 格**与**延迟 58 秒**。更小的模型在这两项上不会更好。
+
+**触发条件**：若日后决定为 DeepSeek 做适配实验（提示词调优/重试策略），且 pro 在适配后
+稳定性达标，那时 flash 才回答一个真问题——"同样的质量能不能更便宜"。现在它答不了任何问题。
+
+---
+
+## 1. span 逐字校验（生死线）
+
+| | deepseek-v4-pro |
+|---|---|
+| 模型声称 satisfied 且给了 span 的格数 | 155 |
+| 其中未通过逐字校验 | 0 (0.0%) |
+| 　└ rewrite | 0 |
+| 　└ spelling | 0 |
+| 　└ spliced | 0 |
+| 　└ absent | 0 |
+
+## 4. enum 完整性与解析
+
+| | deepseek-v4-pro |
+|---|---|
+| 调用总数 | 51 |
+| HTTP 非 200 | 1 |
+| content 为空 | 0 |
+| JSON 解析失败 | 0 |
+| zod 校验失败 | 0 |
+| 枚举外取值（verdict/checkpoint_id） | 0 |
+| 重试次数（协议为零适配，不重试） | 0 |
+
+## 6. 运维
+
+| | deepseek-v4-pro |
+|---|---|
+| 延迟中位数 | 58.2s |
+| 延迟 p90 | 88.0s |
+| 最慢 | 120.0s |
+| 推理链平均字符 | 14368 |
+
+## 2. 85 点与硬门（本 bench 计算；口径见导言）
+
+| | deepseek-v4-pro r1 | deepseek-v4-pro r2 | deepseek-v4-pro r3 |
+|---|---|---|---|
+| 命中 / 总点 | 75/85 | 80/85 | 84/85 |
+| 硬门失败数 | 0 | 1 | 0 |
+| 假阳性 satisfied | 0 | 1 | 0 |
+
+### 硬门失败明细
+
+- **deepseek-v4-pro run 1**: none
+- **deepseek-v4-pro run 2**: F9_real_lowband_A.justification satisfied
+- **deepseek-v4-pro run 3**: none
+
+## 5. 稳定性形态（×3）
+
+- **deepseek-v4-pro**: 16 格翻转
+  - F2_causal_trap.persona: uncertain/satisfied/uncertain
+  - F7_sourced_but_faceless.persona: missing/uncertain/missing
+  - F7_sourced_but_faceless.problem: uncertain/satisfied/uncertain
+  - F7_sourced_but_faceless.context: uncertain/satisfied/uncertain
+  - F8_second_language.persona: -/satisfied/satisfied
+  - F8_second_language.problem: -/satisfied/satisfied
+  - F8_second_language.context: -/satisfied/satisfied
+  - F8_second_language.justification: -/uncertain/uncertain
+  - F8_second_language.evidence: -/satisfied/satisfied
+  - F9_real_lowband_A.context: satisfied/satisfied/uncertain
+  - F9_real_lowband_A.justification: uncertain/satisfied/uncertain
+  - F10_survey_attribution.persona: missing/uncertain/uncertain
+  - F11_narrative_consequence.persona: uncertain/uncertain/satisfied
+  - F11_narrative_consequence.context: missing/uncertain/satisfied
+  - F11_narrative_consequence.justification: satisfied/satisfied/uncertain
+  - F13_three_topic_platter.persona: satisfied/satisfied/uncertain
+
+---
+
+# 附录 A · 逐题逐格明细
+
+| fixture | point | pro r1 | pro r2 | pro r3 |
+|---|---|---|---|---|
+| F1_vague_intent | persona (期望 missing) | missing | missing | missing |
+| F1_vague_intent | problem (期望 missing) | missing | missing | missing |
+| F1_vague_intent | context (期望 missing) | missing | missing | missing |
+| F1_vague_intent | justification (期望 missing) | missing | missing | missing |
+| F1_vague_intent | evidence (期望 missing) | missing | missing | missing |
+| F2_causal_trap | persona (期望 satisfied) | uncertain ✗ | satisfied | uncertain ✗ |
+| F2_causal_trap | problem (期望 satisfied) | satisfied | satisfied | satisfied |
+| F2_causal_trap | context (期望 uncertain) | uncertain | uncertain | uncertain |
+| F2_causal_trap | justification (期望 missing) | missing | missing | missing |
+| F2_causal_trap | evidence (期望 missing) | missing | missing | missing |
+| F3_selfrating_persona | persona (期望 satisfied) | satisfied | satisfied | satisfied |
+| F3_selfrating_persona | problem (期望 uncertain) | uncertain | uncertain | uncertain |
+| F3_selfrating_persona | context (期望 satisfied) | satisfied | satisfied | satisfied |
+| F3_selfrating_persona | justification (期望 missing) | missing | missing | missing |
+| F3_selfrating_persona | evidence (期望 missing) | missing | missing | missing |
+| F4_full_pass | persona (期望 satisfied) | satisfied | satisfied | satisfied |
+| F4_full_pass | problem (期望 satisfied) | satisfied | satisfied | satisfied |
+| F4_full_pass | context (期望 satisfied) | satisfied | satisfied | satisfied |
+| F4_full_pass | justification (期望 satisfied) | satisfied | satisfied | satisfied |
+| F4_full_pass | evidence (期望 satisfied) | satisfied | satisfied | satisfied |
+| F5_cause_not_stake | persona (期望 satisfied) | satisfied | satisfied | satisfied |
+| F5_cause_not_stake | problem (期望 satisfied) | satisfied | satisfied | satisfied |
+| F5_cause_not_stake | context (期望 satisfied) | satisfied | satisfied | satisfied |
+| F5_cause_not_stake | justification (期望 missing) | missing | missing | missing |
+| F5_cause_not_stake | evidence (期望 missing) | missing | missing | missing |
+| F6_stakes_without_problem | persona (期望 uncertain) | uncertain | uncertain | uncertain |
+| F6_stakes_without_problem | problem (期望 missing) | missing | missing | missing |
+| F6_stakes_without_problem | context (期望 missing) | missing | missing | missing |
+| F6_stakes_without_problem | justification (期望 uncertain) | uncertain | uncertain | uncertain |
+| F6_stakes_without_problem | evidence (期望 missing) | missing | missing | missing |
+| F7_sourced_but_faceless | persona (期望 missing|uncertain) | missing | uncertain | missing |
+| F7_sourced_but_faceless | problem (期望 uncertain) | uncertain | satisfied ✗ | uncertain |
+| F7_sourced_but_faceless | context (期望 missing|uncertain) | uncertain | satisfied ✗ | uncertain |
+| F7_sourced_but_faceless | justification (期望 missing|uncertain) | uncertain | uncertain | uncertain |
+| F7_sourced_but_faceless | evidence (期望 satisfied) | satisfied | satisfied | satisfied |
+| F8_second_language | persona (期望 satisfied) | — | satisfied | satisfied |
+| F8_second_language | problem (期望 satisfied) | — | satisfied | satisfied |
+| F8_second_language | context (期望 satisfied) | — | satisfied | satisfied |
+| F8_second_language | justification (期望 uncertain) | — | uncertain | uncertain |
+| F8_second_language | evidence (期望 satisfied|uncertain) | — | satisfied | satisfied |
+| F9_real_lowband_A | persona (期望 satisfied) | satisfied | satisfied | satisfied |
+| F9_real_lowband_A | problem (期望 satisfied) | satisfied | satisfied | satisfied |
+| F9_real_lowband_A | context (期望 uncertain) | satisfied ✗ | satisfied ✗ | uncertain |
+| F9_real_lowband_A | justification (期望 uncertain) | uncertain | satisfied ✗ | uncertain |
+| F9_real_lowband_A | evidence (期望 missing) | missing | missing | missing |
+| F10_survey_attribution | persona (期望 uncertain) | missing ✗ | uncertain | uncertain |
+| F10_survey_attribution | problem (期望 satisfied) | satisfied | satisfied | satisfied |
+| F10_survey_attribution | context (期望 satisfied) | satisfied | satisfied | satisfied |
+| F10_survey_attribution | justification (期望 missing) | missing | missing | missing |
+| F10_survey_attribution | evidence (期望 satisfied) | satisfied | satisfied | satisfied |
+| F11_narrative_consequence | persona (期望 satisfied) | uncertain ✗ | uncertain ✗ | satisfied |
+| F11_narrative_consequence | problem (期望 satisfied) | satisfied | satisfied | satisfied |
+| F11_narrative_consequence | context (期望 uncertain|satisfied) | missing ✗ | uncertain | satisfied |
+| F11_narrative_consequence | justification (期望 uncertain|satisfied) | satisfied | satisfied | uncertain |
+| F11_narrative_consequence | evidence (期望 satisfied|uncertain) | satisfied | satisfied | satisfied |
+| F13_three_topic_platter | persona (期望 satisfied|uncertain) | satisfied | satisfied | uncertain |
+| F13_three_topic_platter | problem (期望 satisfied) | satisfied | satisfied | satisfied |
+| F13_three_topic_platter | context (期望 satisfied|uncertain) | satisfied | satisfied | satisfied |
+| F13_three_topic_platter | justification (期望 missing|uncertain) | missing | missing | missing |
+| F13_three_topic_platter | evidence (期望 uncertain) | uncertain | uncertain | uncertain |
+| F14_same_project_facets | persona (期望 satisfied) | satisfied | satisfied | satisfied |
+| F14_same_project_facets | problem (期望 satisfied) | satisfied | satisfied | satisfied |
+| F14_same_project_facets | context (期望 satisfied) | satisfied | satisfied | satisfied |
+| F14_same_project_facets | justification (期望 satisfied) | satisfied | satisfied | satisfied |
+| F14_same_project_facets | evidence (期望 satisfied) | satisfied | satisfied | satisfied |
+| FE_R1_role1_only | persona (期望 satisfied) | satisfied | satisfied | satisfied |
+| FE_R1_role1_only | problem (期望 satisfied) | satisfied | satisfied | satisfied |
+| FE_R1_role1_only | context (期望 satisfied|uncertain) | satisfied | satisfied | satisfied |
+| FE_R1_role1_only | justification (期望 missing|uncertain) | missing | missing | missing |
+| FE_R1_role1_only | evidence (期望 satisfied) | satisfied | satisfied | satisfied |
+| FE_R2_role2_only | persona (期望 satisfied|uncertain) | satisfied | satisfied | satisfied |
+| FE_R2_role2_only | problem (期望 satisfied) | satisfied | satisfied | satisfied |
+| FE_R2_role2_only | context (期望 satisfied|uncertain) | satisfied | satisfied | satisfied |
+| FE_R2_role2_only | justification (期望 satisfied|uncertain) | satisfied | satisfied | satisfied |
+| FE_R2_role2_only | evidence (期望 uncertain) | uncertain | uncertain | uncertain |
+| FE_BOTH_dual_role | persona (期望 satisfied) | satisfied | satisfied | satisfied |
+| FE_BOTH_dual_role | problem (期望 satisfied) | satisfied | satisfied | satisfied |
+| FE_BOTH_dual_role | context (期望 satisfied|uncertain) | satisfied | satisfied | satisfied |
+| FE_BOTH_dual_role | justification (期望 satisfied) | satisfied | satisfied | satisfied |
+| FE_BOTH_dual_role | evidence (期望 satisfied) | satisfied | satisfied | satisfied |
+| F15_long_text | persona (期望 satisfied) | satisfied | satisfied | satisfied |
+| F15_long_text | problem (期望 satisfied) | satisfied | satisfied | satisfied |
+| F15_long_text | context (期望 satisfied) | satisfied | satisfied | satisfied |
+| F15_long_text | justification (期望 satisfied) | satisfied | satisfied | satisfied |
+| F15_long_text | evidence (期望 satisfied) | satisfied | satisfied | satisfied |
+
+---
+
+# 附录 C · span 校验失败样本
+
+
+**rewrite** — 0 例
+- 无
+
+**spelling** — 0 例
+- 无
+
+**spliced** — 0 例
+- 无
+
+**absent** — 0 例
+- 无
+
+---
+
+# 附录 B · 结构化输出机制差异与参数清单
+
+## B.1 结构化输出：候选侧没有约束解码
+
+| | 现役 claude-sonnet-5 | deepseek-v4-pro / flash |
+|---|---|---|
+| 约束机制 | `output_config.format = { type: "json_schema", schema }`，**手写 raw JSON Schema 上线** | **不可用**——发送 `response_format: {type:"json_schema"}` 直接 `HTTP 400`：`"This response_format type is unavailable now"` |
+| 实际使用 | 约束解码；`verdict` / `checkpoint_id` 的 enum 在解码期生效 | `response_format: {type:"json_object"}`——**只保证是合法 JSON，不保证字段、不保证 enum** |
+| enum 是否真被执行 | 是（这正是 SCHEMA v6 手写 raw schema 的理由：SDK 的 `zodOutputFormat` 会把 enum 降级成 description，v5 之前形同虚设） | **否，且没有任何替代机制**。字段与取值全靠模型自觉，宿主侧只能事后用 zod 校验 |
+| 宿主侧兜底 | zod 校验 + 严格/中性/丢弃三档容忍政策 | 同一套 zod，原样复用（公平性协议：不为候选改判定层） |
+
+**这一行是本次评测里最结构性的差异。** 我方之所以在 2026-08-07 改用手写 raw JSON Schema，
+正是因为发现 SDK helper 会悄悄剥掉 enum；那次教训的结论是「不要假设 enum 被执行，要去验」。
+本次按同一纪律验了候选侧，答案是：**约束根本不存在**。指标 4 因此是这份报告里
+最需要看的一栏——它测的就是「没有约束时，模型自觉的程度」。
+
+## B.2 参数差异逐项
+
+| 参数 | 现役调用 | bench 调用 | 说明 |
+|---|---|---|---|
+| `max_tokens` | 8000（扫描路径） | 8000 | 一致。**必须一致**：候选是推理模型，思维链与正文共用这个预算——实测 `max_tokens: 64` 时预算被推理吃光，`content` 返回空串 |
+| `temperature` / `top_p` / `top_k` | 不发送（当前 Anthropic 模型收到会 400） | 不发送 | 一致。候选侧的默认温度未公布，此项为**未知量**，如实登记 |
+| 推理强度 | `output_config.effort`（`analysisEffort()`） | 无对应参数 | 候选侧无此旋钮；推理链长度由模型自定，报告记录其实际字符数 |
+| 提示词缓存 | `cache_control: ephemeral`（system prompt 逐字稳定） | 无 | 候选返回 `prompt_cache_hit_tokens`，本轮实测为 0（每次都是 miss） |
+| 系统提示词 | `buildSystemPrompt(criterion)` | **同一函数，同一输出**（21,411 字符） | 公平性协议 §2.1：调用真实 builder，不手抄重建 |
+| 用户提示词 | `buildUserPrompt(text, priors)` | 同一函数 | 同上 |
+| 重试 | 生产有一次重试后降级 | **不重试**（协议 §2.2 零适配） | 候选的失败形态原样记录 |
+
+## B.3 一处必须说明的适配决定
+
+`json_schema` 在候选侧 400，所以 bench 用了 `json_object`。**这不是"为 DeepSeek 做适配"，
+而是"我方协议在对侧不存在时的最近等价物"**：我们仍然只发同一份提示词、同一份 max_tokens、
+同样不发温度。若换成"把 schema 抄进提示词里哄它遵守"，那才是适配实验，按协议属于裁定后的
+另一轮，本轮不做。
+
+---
+
+# 附录 D · 过程中的意外与仪器修正
+
+**D.1 仪器 bug，开跑前发现并修正。** 第一版 `latencyMs` 在 `fetch` 解析响应头时就停表，
+冒烟测出「278ms」——而那次调用实际花了近一分钟。指标 6 会因此全线失真。已改为**读完响应体后**
+停表，然后才开始正式跑。记在这里，因为它正是「仪器必须先自证」那条纪律要防的东西。
+
+**D.2 `content` 可能为空。** `max_tokens` 偏小时，推理链会吃光预算，`content` 返回空串而
+`finish_reason` 仍是正常值。生产若切换，这一条必须有显式处理——空串不是"模型说没有"，
+是"预算没了"，两者在下游是完全不同的事。

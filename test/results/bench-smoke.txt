@@ -1,0 +1,16 @@
+fixture: F4_full_pass
+system prompt chars: 21411
+
+### deepseek-v4-pro
+http=200 ok=true latency=278ms finish=stop reasoningChars=4343 failure=-
+usage={"prompt_tokens":5133,"completion_tokens":1657,"total_tokens":6790,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":954},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":5133}
+parseError=-
+zodOk=true
+raw={"criterion_id":"A1","verdicts":[{"checkpoint_id":"persona","verdict":"satisfied","evidence_span":"high school students who do homework at home at night and need to use a desk lamp for long study tasks","reason_code":null,"layer1_agreement":true,"frame_link":"same","sub_elements":{"sub:persona.named_user":"present","sub:persona.distinguishing_attribute":"present"}},{"checkpoint_id":"problem","verdict":"satisfied","evidence_span":"the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper","reason_code":null,"layer1_agreement":true,"frame_link":"same","sub_elements":{"sub:problem.stated_deficiency":"present","sub:problem.attached_to_user":"present"}},{"checkpoint_id":"context","verdict":"satisfied","evidence_span":"do homework at home at night","reason_code":null,"layer1_agreement":true,"frame_link":"same","sub_elemen
+
+### deepseek-v4-flash
+http=200 ok=true latency=260ms finish=stop reasoningChars=15608 failure=-
+usage={"prompt_tokens":5212,"completion_tokens":4167,"total_tokens":9379,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":3448},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":5212}
+parseError=-
+zodOk=true
+raw={"criterion_id":"A1","verdicts":[{"checkpoint_id":"persona","verdict":"satisfied","evidence_span":"high school students who do homework at home at night and need to use a desk lamp for long study tasks","reason_code":null,"layer1_agreement":true,"frame_link":"same","sub_elements":{"sub:persona.named_user":"present","sub:persona.distinguishing_attribute":"present"}},{"checkpoint_id":"problem","verdict":"satisfied","evidence_span":"the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper, reducing the clarity of reading and writing","reason_code":null,"layer1_agreement":true,"frame_link":"same","sub_elements":{"sub:problem.stated_deficiency":"present","sub:problem.attached_to_user":"present"}},{"checkpoint_id":"context","verdict":"satisfied","evidence_span":"do homework at home at night","reason_code":null,"layer1_ag

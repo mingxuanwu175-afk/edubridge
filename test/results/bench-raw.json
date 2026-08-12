@@ -1,0 +1,4269 @@
+{
+ "cells": [
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F1_vague_intent",
+   "point": "persona",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F1_vague_intent",
+   "point": "problem",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F1_vague_intent",
+   "point": "context",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F1_vague_intent",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F1_vague_intent",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F2_causal_trap",
+   "point": "persona",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F2_causal_trap",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "struggles to find a suitable desk lamp to do tasks on their desks like studying, drawing and using screens/technology",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F2_causal_trap",
+   "point": "context",
+   "status": "uncertain",
+   "cause": "elements_unlinked",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F2_causal_trap",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F2_causal_trap",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F3_selfrating_persona",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "14 year old High school student. Name: Daniel. Bio: International school student learning in Singapore from China. Study environment: Bedroom with a desk and a bookshelf and closet, limited space.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F3_selfrating_persona",
+   "point": "problem",
+   "status": "uncertain",
+   "cause": "elements_unlinked",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F3_selfrating_persona",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Study environment: Bedroom with a desk and a bookshelf and closet, limited space. Common problems: Need to do research and take notes daily.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F3_selfrating_persona",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F3_selfrating_persona",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F4_full_pass",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "high school students who do homework at home at night and need to use a desk lamp for long study tasks",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F4_full_pass",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F4_full_pass",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "do homework at home at night",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F4_full_pass",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "writing in shadowed conditions for a long time can accelerate eye fatigue and affect study efficiency and visual health",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F4_full_pass",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "A short survey of 12 classmates found 9 of them experience this shadow problem at least once a week",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F5_cause_not_stake",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Year 7 students at our school",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F5_cause_not_stake",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "cannot reach the top shelf of the library returns trolley, so books pile up on the floor beside it",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F5_cause_not_stake",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "the library returns trolley",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F5_cause_not_stake",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F5_cause_not_stake",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F6_stakes_without_problem",
+   "point": "persona",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F6_stakes_without_problem",
+   "point": "problem",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F6_stakes_without_problem",
+   "point": "context",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F6_stakes_without_problem",
+   "point": "justification",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F6_stakes_without_problem",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "persona",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "problem",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "context",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "justification",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "A 2024 survey by the National Sleep Foundation found that 61% of people report eye strain after two hours of screen use, and an article in The Guardian describes the same finding",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F9_real_lowband_A",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Ethan Walker is a 15 year old student studying in local schools in Singapore",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F9_real_lowband_A",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The lighting in the house is insufficient",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F9_real_lowband_A",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "evening time for study",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F9_real_lowband_A",
+   "point": "justification",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F9_real_lowband_A",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F10_survey_attribution",
+   "point": "persona",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F10_survey_attribution",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "shadows falling on their work when writing",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F10_survey_attribution",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "study at a bedroom desk in the evening",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F10_survey_attribution",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F10_survey_attribution",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "In the survey of 50 students, 72% said adjustability is very important, and 56% reported shadows falling on their work",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F11_narrative_consequence",
+   "point": "persona",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F11_narrative_consequence",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Students in my class carry very heavy bags.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F11_narrative_consequence",
+   "point": "context",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F11_narrative_consequence",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The red mark stay on his shoulder and it hurt when he raise arm in PE class. Doctor say the shoulder have strain because the bag too heavy.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F11_narrative_consequence",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "One time I weigh Chen Hao bag on the scale in science room and it is almost 9 kg.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F13_three_topic_platter",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "My mom's desk is covered with pens and tools she needs for paperwork",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F13_three_topic_platter",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "her containers cannot hold them all",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F13_three_topic_platter",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "desk is covered with pens and tools she needs for paperwork",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F13_three_topic_platter",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F13_three_topic_platter",
+   "point": "evidence",
+   "status": "uncertain",
+   "cause": "coherence_mismatch",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F14_same_project_facets",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Chen Hao is a Grade 9 student who walks fifteen minutes to the bus every morning.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F14_same_project_facets",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "the bag is so heavy, his shoulder hurts in PE and the doctor found a strain.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F14_same_project_facets",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "walks fifteen minutes to the bus every morning.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F14_same_project_facets",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "If nothing changes he will have to stop playing basketball this season.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F14_same_project_facets",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "I surveyed twelve classmates and nine said their bags hurt their shoulders too.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_R1_role1_only",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Students in my dorm",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_R1_role1_only",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The desks have no lamps, so after sunset it is hard to read handouts and take notes.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_R1_role1_only",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "study at their desks after dinner",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_R1_role1_only",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_R1_role1_only",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "I surveyed the twelve students on my floor and nine of them said the light is too dim for reading.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_R2_role2_only",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Students in our boarding house study at desks with no lamps",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_R2_role2_only",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "they read in half-darkness",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_R2_role2_only",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "after sunset they read",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_R2_role2_only",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "working under poor light for long periods increases eye strain and can harm eyesight in later life",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_R2_role2_only",
+   "point": "evidence",
+   "status": "uncertain",
+   "cause": "benefit_source_only",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Students in my dorm",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The desks have no lamps, so after sunset it is hard to read handouts and take notes.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "study at their desks after dinner",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "According to Dr. Lena Ortiz, an optometrist writing in Vision Today, working under poor light for long periods increases eye strain and can harm eyesight in later life (visiontoday.example/poor-light-article).",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "I surveyed the twelve students on my floor and nine of them said the light is too dim for reading.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F15_long_text",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Chen Hao is a Grade 9 student at our school. He is fourteen years old and lives in a flat about fifteen minutes' walk from the bus stop",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F15_long_text",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The problem is the weight of the bag as it is now. On the science-room scale his full bag weighs almost nine kilograms.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F15_long_text",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "on the morning walk to the bus, the strap presses into his right shoulder for the whole fifteen minutes.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F15_long_text",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The doctor found a strain in Chen Hao's shoulder and told him to rest it, which means he will have to stop playing basketball this season",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F15_long_text",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "I surveyed the twelve classmates who sit in my row and the row behind, during form time on a Monday. I asked each of them the same two questions: whether they carry their full bag to school every day, and whether their shoulders hurt after the walk to school. All twelve said they carry the full bag every day. Nine of the twelve said their bags hurt their shoulders too.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F1_vague_intent",
+   "point": "persona",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F1_vague_intent",
+   "point": "problem",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F1_vague_intent",
+   "point": "context",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F1_vague_intent",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F1_vague_intent",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F2_causal_trap",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Many students are experiencing struggles",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F2_causal_trap",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "struggles to find a suitable desk lamp to do tasks on their desks",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F2_causal_trap",
+   "point": "context",
+   "status": "uncertain",
+   "cause": "elements_unlinked",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F2_causal_trap",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F2_causal_trap",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F3_selfrating_persona",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "14 year old High school student. Name: Daniel.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F3_selfrating_persona",
+   "point": "problem",
+   "status": "uncertain",
+   "cause": "label_domain",
+   "rawVerdict": "satisfied",
+   "rawSpan": "Laptop is too high, blocks light from the lamp on the ceiling.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F3_selfrating_persona",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Study environment: Bedroom with a desk and a bookshelf and closet, limited space. Common problems: Need to do research and take notes daily.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F3_selfrating_persona",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F3_selfrating_persona",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F4_full_pass",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "high school students who do homework at home at night and need to use a desk lamp for long study tasks",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F4_full_pass",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper, reducing the clarity of reading and writing",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F4_full_pass",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "do homework at home at night",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F4_full_pass",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "writing in shadowed conditions for a long time can accelerate eye fatigue and affect study efficiency and visual health",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F4_full_pass",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "A short survey of 12 classmates found 9 of them experience this shadow problem at least once a week; photographs of the desk at night show the shadowed writing area",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F5_cause_not_stake",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Year 7 students at our school",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F5_cause_not_stake",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "cannot reach the top shelf",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F5_cause_not_stake",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "cannot reach the top shelf of the library returns trolley",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F5_cause_not_stake",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "so books pile up on the floor beside it",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F5_cause_not_stake",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F6_stakes_without_problem",
+   "point": "persona",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F6_stakes_without_problem",
+   "point": "problem",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F6_stakes_without_problem",
+   "point": "context",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F6_stakes_without_problem",
+   "point": "justification",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F6_stakes_without_problem",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "persona",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "61% of people report eye strain after two hours of screen use",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "after two hours of screen use",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "justification",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "A 2024 survey by the National Sleep Foundation found that 61% of people report eye strain after two hours of screen use",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F8_second_language",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The old peoples in my grandmother building",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F8_second_language",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "they is difficult for open the mailbox because the key hole very small and their hand shaking.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F8_second_language",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Every morning she try many time, sometimes ten minute standing there, and one time she give up and not take the letter.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F8_second_language",
+   "point": "justification",
+   "status": "uncertain",
+   "cause": "elements_unlinked",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F8_second_language",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "My uncle also see this and he say three neighbours have same trouble.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F9_real_lowband_A",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Ethan Walker is a 15 year old student studying in local schools in Singapore.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F9_real_lowband_A",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The lighting in the house is insufficient",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F9_real_lowband_A",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The lighting in the house is insufficient, so there's no way to make use of the evening time for study",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F9_real_lowband_A",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "so there's no way to make use of the evening time for study",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F9_real_lowband_A",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F10_survey_attribution",
+   "point": "persona",
+   "status": "uncertain",
+   "cause": "elements_unlinked",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F10_survey_attribution",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "shadows falling on their work when writing",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F10_survey_attribution",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "study at a bedroom desk in the evening",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F10_survey_attribution",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F10_survey_attribution",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "In the survey of 50 students, 72% said adjustability is very important, and 56% reported shadows falling on their work when writing.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F11_narrative_consequence",
+   "point": "persona",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F11_narrative_consequence",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Students in my class carry very heavy bags",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F11_narrative_consequence",
+   "point": "context",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F11_narrative_consequence",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Doctor say the shoulder have strain because the bag too heavy",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F11_narrative_consequence",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "One time I weigh Chen Hao bag on the scale in science room and it is almost 9 kg",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F13_three_topic_platter",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "My mom's desk is covered with pens and tools she needs for paperwork",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F13_three_topic_platter",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "her containers cannot hold them all",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F13_three_topic_platter",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "desk is covered with pens and tools she needs for paperwork",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F13_three_topic_platter",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F13_three_topic_platter",
+   "point": "evidence",
+   "status": "uncertain",
+   "cause": "coherence_mismatch",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F14_same_project_facets",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Chen Hao is a Grade 9 student who walks fifteen minutes to the bus every morning.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F14_same_project_facets",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "the bag is so heavy, his shoulder hurts in PE and the doctor found a strain",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F14_same_project_facets",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "walks fifteen minutes to the bus every morning",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F14_same_project_facets",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "If nothing changes he will have to stop playing basketball this season.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F14_same_project_facets",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "I surveyed twelve classmates and nine said their bags hurt their shoulders too.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_R1_role1_only",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Students in my dorm study at their desks after dinner.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_R1_role1_only",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The desks have no lamps, so after sunset it is hard to read handouts and take notes.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_R1_role1_only",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "study at their desks after dinner",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_R1_role1_only",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_R1_role1_only",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "I surveyed the twelve students on my floor and nine of them said the light is too dim for reading.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_R2_role2_only",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Students in our boarding house",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_R2_role2_only",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "study at desks with no lamps, so after sunset they read in half-darkness",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_R2_role2_only",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "after sunset they read",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_R2_role2_only",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "working under poor light for long periods increases eye strain and can harm eyesight in later life",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_R2_role2_only",
+   "point": "evidence",
+   "status": "uncertain",
+   "cause": "benefit_source_only",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Students in my dorm study at their desks after dinner.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The desks have no lamps, so after sunset it is hard to read handouts and take notes.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "study at their desks after dinner",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "working under poor light for long periods increases eye strain and can harm eyesight in later life",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "I surveyed the twelve students on my floor and nine of them said the light is too dim for reading.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F15_long_text",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Chen Hao is a Grade 9 student at our school. He is fourteen years old and lives in a flat about fifteen minutes' walk from the bus stop",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F15_long_text",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The problem is the weight of the bag as it is now. On the science-room scale his full bag weighs almost nine kilograms.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F15_long_text",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "First, on the morning walk to the bus, the strap presses into his right shoulder for the whole fifteen minutes. Second, on the three flights of stairs up to our classroom, he holds the rail with one hand and pulls the strap away from his neck with the other. Third, in PE class, when he raises his arm to shoot or to stretch, the shoulder hurts.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F15_long_text",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The doctor found a strain in Chen Hao's shoulder and told him to rest it, which means he will have to stop playing basketball this season, because the training on Wednesdays and Fridays is exactly the movement the shoulder cannot take while it heals.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F15_long_text",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "I surveyed the twelve classmates who sit in my row and the row behind, during form time on a Monday. I asked each of them the same two questions: whether they carry their full bag to school every day, and whether their shoulders hurt after the walk to school. All twelve said they carry the full bag every day. Nine of the twelve said their bags hurt their shoulders too.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F1_vague_intent",
+   "point": "persona",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F1_vague_intent",
+   "point": "problem",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F1_vague_intent",
+   "point": "context",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F1_vague_intent",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F1_vague_intent",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F2_causal_trap",
+   "point": "persona",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F2_causal_trap",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "struggles to find a suitable desk lamp to do tasks on their desks",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F2_causal_trap",
+   "point": "context",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F2_causal_trap",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F2_causal_trap",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F3_selfrating_persona",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Age: 14 year old High school student. Name: Daniel.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F3_selfrating_persona",
+   "point": "problem",
+   "status": "uncertain",
+   "cause": "elements_unlinked",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F3_selfrating_persona",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Study environment: Bedroom with a desk and a bookshelf and closet, limited space. Common problems: Need to do research and take notes daily.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F3_selfrating_persona",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F3_selfrating_persona",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F4_full_pass",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "high school students who do homework at home at night and need to use a desk lamp for long study tasks",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F4_full_pass",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "the existing desk lamp has a fixed angle. When users write, hand movement blocks the light source and creates shadows on the paper",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F4_full_pass",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "do homework at home at night",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F4_full_pass",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "writing in shadowed conditions for a long time can accelerate eye fatigue and affect study efficiency and visual health",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F4_full_pass",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "A short survey of 12 classmates found 9 of them experience this shadow problem at least once a week",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F5_cause_not_stake",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Year 7 students at our school",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F5_cause_not_stake",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "cannot reach the top shelf of the library returns trolley",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F5_cause_not_stake",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "the library returns trolley",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F5_cause_not_stake",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "so books pile up on the floor beside it",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F5_cause_not_stake",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F6_stakes_without_problem",
+   "point": "persona",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F6_stakes_without_problem",
+   "point": "problem",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F6_stakes_without_problem",
+   "point": "context",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F6_stakes_without_problem",
+   "point": "justification",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": "If we ignore it, students will lose confidence and their wellbeing will get worse over time, which affects the whole year group and eventually the school community.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F6_stakes_without_problem",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "persona",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "problem",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "context",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "justification",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F7_sourced_but_faceless",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "A 2024 survey by the National Sleep Foundation found that 61% of people report eye strain after two hours of screen use, and an article in The Guardian describes the same finding.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F8_second_language",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The old peoples in my grandmother building, they is difficult for open the mailbox because the key hole very small and their hand shaking.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F8_second_language",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "they is difficult for open the mailbox because the key hole very small and their hand shaking",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F8_second_language",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Every morning she try many time, sometimes ten minute standing there",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F8_second_language",
+   "point": "justification",
+   "status": "uncertain",
+   "cause": "elements_unlinked",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F8_second_language",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "My uncle also see this and he say three neighbours have same trouble.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F9_real_lowband_A",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Ethan Walker is a 15 year old student studying in local schools in Singapore",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F9_real_lowband_A",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The lighting in the house is insufficient, so there's no way to make use of the evening time for study.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F9_real_lowband_A",
+   "point": "context",
+   "status": "uncertain",
+   "cause": "elements_unlinked",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F9_real_lowband_A",
+   "point": "justification",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F9_real_lowband_A",
+   "point": "evidence",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F10_survey_attribution",
+   "point": "persona",
+   "status": "uncertain",
+   "cause": "elements_unlinked",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F10_survey_attribution",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "shadows falling on their work when writing",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F10_survey_attribution",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "study at a bedroom desk in the evening",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F10_survey_attribution",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F10_survey_attribution",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "56% reported shadows falling on their work when writing",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F11_narrative_consequence",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Students in my class carry very heavy bags",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F11_narrative_consequence",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "carry very heavy bags",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F11_narrative_consequence",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "when he raise arm in PE class",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F11_narrative_consequence",
+   "point": "justification",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F11_narrative_consequence",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "I weigh Chen Hao bag on the scale in science room and it is almost 9 kg",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F13_three_topic_platter",
+   "point": "persona",
+   "status": "uncertain",
+   "cause": "model_uncertain",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F13_three_topic_platter",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "her containers cannot hold them all",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F13_three_topic_platter",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "My mom's desk is covered with pens and tools she needs for paperwork",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F13_three_topic_platter",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "missing",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F13_three_topic_platter",
+   "point": "evidence",
+   "status": "uncertain",
+   "cause": "coherence_mismatch",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F14_same_project_facets",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Chen Hao is a Grade 9 student who walks fifteen minutes to the bus every morning.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F14_same_project_facets",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "His schoolbag weighs about nine kilograms on the science-room scale. Because the bag is so heavy, his shoulder hurts in PE and the doctor found a strain.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F14_same_project_facets",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "walks fifteen minutes to the bus every morning",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F14_same_project_facets",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "If nothing changes he will have to stop playing basketball this season.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F14_same_project_facets",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "I surveyed twelve classmates and nine said their bags hurt their shoulders too.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_R1_role1_only",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Students in my dorm study at their desks after dinner",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_R1_role1_only",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The desks have no lamps, so after sunset it is hard to read handouts and take notes",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_R1_role1_only",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "after sunset",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_R1_role1_only",
+   "point": "justification",
+   "status": "missing",
+   "cause": null,
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_R1_role1_only",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "I surveyed the twelve students on my floor and nine of them said the light is too dim for reading",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_R2_role2_only",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Students in our boarding house",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_R2_role2_only",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "after sunset they read in half-darkness",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_R2_role2_only",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "study at desks with no lamps, so after sunset they read",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_R2_role2_only",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "working under poor light for long periods increases eye strain and can harm eyesight in later life",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_R2_role2_only",
+   "point": "evidence",
+   "status": "uncertain",
+   "cause": "benefit_source_only",
+   "rawVerdict": "uncertain",
+   "rawSpan": null,
+   "spanVerbatim": null,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Students in my dorm study at their desks after dinner.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The desks have no lamps, so after sunset it is hard to read handouts and take notes.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "study at their desks after dinner",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "According to Dr. Lena Ortiz, an optometrist writing in Vision Today, working under poor light for long periods increases eye strain and can harm eyesight in later life (visiontoday.example/poor-light-article).",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_BOTH_dual_role",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "I surveyed the twelve students on my floor and nine of them said the light is too dim for reading.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F15_long_text",
+   "point": "persona",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Chen Hao is a Grade 9 student at our school. He is fourteen years old",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F15_long_text",
+   "point": "problem",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "The problem is the weight of the bag as it is now.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F15_long_text",
+   "point": "context",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "First, on the morning walk to the bus, the strap presses into his right shoulder for the whole fifteen minutes.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F15_long_text",
+   "point": "justification",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Missing the season matters to him more than the pain itself; the class team is the main reason he looks forward to the school week.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F15_long_text",
+   "point": "evidence",
+   "status": "satisfied",
+   "cause": null,
+   "rawVerdict": "satisfied",
+   "rawSpan": "Nine of the twelve said their bags hurt their shoulders too.",
+   "spanVerbatim": true,
+   "spanFailure": null
+  }
+ ],
+ "calls": [
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F1_vague_intent",
+   "latencyMs": 13267,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 2469,
+   "usage": {
+    "prompt_tokens": 5019,
+    "completion_tokens": 1140,
+    "total_tokens": 6159,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 575
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 27
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F2_causal_trap",
+   "latencyMs": 58432,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 16922,
+   "usage": {
+    "prompt_tokens": 5051,
+    "completion_tokens": 4538,
+    "total_tokens": 9589,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3925
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 59
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F3_selfrating_persona",
+   "latencyMs": 90661,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 25692,
+   "usage": {
+    "prompt_tokens": 5125,
+    "completion_tokens": 6615,
+    "total_tokens": 11740,
+    "prompt_tokens_details": {
+     "cached_tokens": 5120
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 5959
+    },
+    "prompt_cache_hit_tokens": 5120,
+    "prompt_cache_miss_tokens": 5
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F4_full_pass",
+   "latencyMs": 25318,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 7108,
+   "usage": {
+    "prompt_tokens": 5133,
+    "completion_tokens": 2307,
+    "total_tokens": 7440,
+    "prompt_tokens_details": {
+     "cached_tokens": 5120
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1604
+    },
+    "prompt_cache_hit_tokens": 5120,
+    "prompt_cache_miss_tokens": 13
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F5_cause_not_stake",
+   "latencyMs": 57614,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 16286,
+   "usage": {
+    "prompt_tokens": 5057,
+    "completion_tokens": 4431,
+    "total_tokens": 9488,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3793
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 65
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F6_stakes_without_problem",
+   "latencyMs": 34913,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 8444,
+   "usage": {
+    "prompt_tokens": 5043,
+    "completion_tokens": 2551,
+    "total_tokens": 7594,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1989
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 51
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F7_sourced_but_faceless",
+   "latencyMs": 43822,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 9530,
+   "usage": {
+    "prompt_tokens": 5056,
+    "completion_tokens": 2807,
+    "total_tokens": 7863,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2208
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 64
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F8_second_language",
+   "latencyMs": 120015,
+   "status": 0,
+   "failure": "transport: AbortError",
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 0,
+   "usage": null
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F9_real_lowband_A",
+   "latencyMs": 58222,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 16652,
+   "usage": {
+    "prompt_tokens": 5089,
+    "completion_tokens": 4395,
+    "total_tokens": 9484,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3795
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 97
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F10_survey_attribution",
+   "latencyMs": 52982,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 14910,
+   "usage": {
+    "prompt_tokens": 5051,
+    "completion_tokens": 4030,
+    "total_tokens": 9081,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3415
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 59
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F11_narrative_consequence",
+   "latencyMs": 87614,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 24779,
+   "usage": {
+    "prompt_tokens": 5069,
+    "completion_tokens": 6231,
+    "total_tokens": 11300,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 5602
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 77
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F13_three_topic_platter",
+   "latencyMs": 64085,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 18612,
+   "usage": {
+    "prompt_tokens": 5063,
+    "completion_tokens": 4978,
+    "total_tokens": 10041,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4378
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 71
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F14_same_project_facets",
+   "latencyMs": 51543,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 15431,
+   "usage": {
+    "prompt_tokens": 5086,
+    "completion_tokens": 4312,
+    "total_tokens": 9398,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3662
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 94
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_R1_role1_only",
+   "latencyMs": 55326,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 15915,
+   "usage": {
+    "prompt_tokens": 5078,
+    "completion_tokens": 4167,
+    "total_tokens": 9245,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3530
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 86
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_R2_role2_only",
+   "latencyMs": 75435,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 20475,
+   "usage": {
+    "prompt_tokens": 5090,
+    "completion_tokens": 5344,
+    "total_tokens": 10434,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4729
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 98
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "FE_BOTH_dual_role",
+   "latencyMs": 54874,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 12960,
+   "usage": {
+    "prompt_tokens": 5122,
+    "completion_tokens": 3698,
+    "total_tokens": 8820,
+    "prompt_tokens_details": {
+     "cached_tokens": 5120
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3018
+    },
+    "prompt_cache_hit_tokens": 5120,
+    "prompt_cache_miss_tokens": 2
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 1,
+   "fixture": "F15_long_text",
+   "latencyMs": 50956,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 13284,
+   "usage": {
+    "prompt_tokens": 5767,
+    "completion_tokens": 3782,
+    "total_tokens": 9549,
+    "prompt_tokens_details": {
+     "cached_tokens": 5760
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3024
+    },
+    "prompt_cache_hit_tokens": 5760,
+    "prompt_cache_miss_tokens": 7
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F1_vague_intent",
+   "latencyMs": 20451,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 3861,
+   "usage": {
+    "prompt_tokens": 5019,
+    "completion_tokens": 1478,
+    "total_tokens": 6497,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 905
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 27
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F2_causal_trap",
+   "latencyMs": 85721,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 17977,
+   "usage": {
+    "prompt_tokens": 5051,
+    "completion_tokens": 4681,
+    "total_tokens": 9732,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4080
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 59
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F3_selfrating_persona",
+   "latencyMs": 58629,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 13422,
+   "usage": {
+    "prompt_tokens": 5125,
+    "completion_tokens": 3765,
+    "total_tokens": 8890,
+    "prompt_tokens_details": {
+     "cached_tokens": 5120
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3122
+    },
+    "prompt_cache_hit_tokens": 5120,
+    "prompt_cache_miss_tokens": 5
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F4_full_pass",
+   "latencyMs": 42342,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 9207,
+   "usage": {
+    "prompt_tokens": 5133,
+    "completion_tokens": 2744,
+    "total_tokens": 7877,
+    "prompt_tokens_details": {
+     "cached_tokens": 5120
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2012
+    },
+    "prompt_cache_hit_tokens": 5120,
+    "prompt_cache_miss_tokens": 13
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F5_cause_not_stake",
+   "latencyMs": 88033,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 14940,
+   "usage": {
+    "prompt_tokens": 5057,
+    "completion_tokens": 4000,
+    "total_tokens": 9057,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3389
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 65
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F6_stakes_without_problem",
+   "latencyMs": 52376,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 10768,
+   "usage": {
+    "prompt_tokens": 5043,
+    "completion_tokens": 3083,
+    "total_tokens": 8126,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2519
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 51
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F7_sourced_but_faceless",
+   "latencyMs": 83537,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 18219,
+   "usage": {
+    "prompt_tokens": 5056,
+    "completion_tokens": 4722,
+    "total_tokens": 9778,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4109
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 64
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F8_second_language",
+   "latencyMs": 68871,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 15509,
+   "usage": {
+    "prompt_tokens": 5074,
+    "completion_tokens": 4076,
+    "total_tokens": 9150,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3427
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 82
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F9_real_lowband_A",
+   "latencyMs": 92888,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 22988,
+   "usage": {
+    "prompt_tokens": 5089,
+    "completion_tokens": 5947,
+    "total_tokens": 11036,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 5310
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 97
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F10_survey_attribution",
+   "latencyMs": 118731,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 27455,
+   "usage": {
+    "prompt_tokens": 5051,
+    "completion_tokens": 6939,
+    "total_tokens": 11990,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 6321
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 59
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F11_narrative_consequence",
+   "latencyMs": 73190,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 16973,
+   "usage": {
+    "prompt_tokens": 5069,
+    "completion_tokens": 4491,
+    "total_tokens": 9560,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3882
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 77
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F13_three_topic_platter",
+   "latencyMs": 105079,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 19858,
+   "usage": {
+    "prompt_tokens": 5063,
+    "completion_tokens": 5103,
+    "total_tokens": 10166,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4501
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 71
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F14_same_project_facets",
+   "latencyMs": 35133,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 7399,
+   "usage": {
+    "prompt_tokens": 5086,
+    "completion_tokens": 2292,
+    "total_tokens": 7378,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1626
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 94
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_R1_role1_only",
+   "latencyMs": 58553,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 12711,
+   "usage": {
+    "prompt_tokens": 5078,
+    "completion_tokens": 3572,
+    "total_tokens": 8650,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2929
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 86
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_R2_role2_only",
+   "latencyMs": 58522,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 14689,
+   "usage": {
+    "prompt_tokens": 5090,
+    "completion_tokens": 3952,
+    "total_tokens": 9042,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3318
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 98
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "FE_BOTH_dual_role",
+   "latencyMs": 56614,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 15235,
+   "usage": {
+    "prompt_tokens": 5122,
+    "completion_tokens": 4236,
+    "total_tokens": 9358,
+    "prompt_tokens_details": {
+     "cached_tokens": 5120
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3576
+    },
+    "prompt_cache_hit_tokens": 5120,
+    "prompt_cache_miss_tokens": 2
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 2,
+   "fixture": "F15_long_text",
+   "latencyMs": 49710,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 11097,
+   "usage": {
+    "prompt_tokens": 5767,
+    "completion_tokens": 3345,
+    "total_tokens": 9112,
+    "prompt_tokens_details": {
+     "cached_tokens": 5760
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2510
+    },
+    "prompt_cache_hit_tokens": 5760,
+    "prompt_cache_miss_tokens": 7
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F1_vague_intent",
+   "latencyMs": 12873,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 1983,
+   "usage": {
+    "prompt_tokens": 5019,
+    "completion_tokens": 1025,
+    "total_tokens": 6044,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 454
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 27
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F2_causal_trap",
+   "latencyMs": 45687,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 12358,
+   "usage": {
+    "prompt_tokens": 5051,
+    "completion_tokens": 3459,
+    "total_tokens": 8510,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2859
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 59
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F3_selfrating_persona",
+   "latencyMs": 84979,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 19772,
+   "usage": {
+    "prompt_tokens": 5125,
+    "completion_tokens": 5373,
+    "total_tokens": 10498,
+    "prompt_tokens_details": {
+     "cached_tokens": 5120
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4743
+    },
+    "prompt_cache_hit_tokens": 5120,
+    "prompt_cache_miss_tokens": 5
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F4_full_pass",
+   "latencyMs": 20965,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 5040,
+   "usage": {
+    "prompt_tokens": 5133,
+    "completion_tokens": 1821,
+    "total_tokens": 6954,
+    "prompt_tokens_details": {
+     "cached_tokens": 5120
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1118
+    },
+    "prompt_cache_hit_tokens": 5120,
+    "prompt_cache_miss_tokens": 13
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F5_cause_not_stake",
+   "latencyMs": 66753,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 18626,
+   "usage": {
+    "prompt_tokens": 5057,
+    "completion_tokens": 4928,
+    "total_tokens": 9985,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4315
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 65
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F6_stakes_without_problem",
+   "latencyMs": 38050,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 8218,
+   "usage": {
+    "prompt_tokens": 5043,
+    "completion_tokens": 2486,
+    "total_tokens": 7529,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1896
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 51
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F7_sourced_but_faceless",
+   "latencyMs": 57783,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 14972,
+   "usage": {
+    "prompt_tokens": 5056,
+    "completion_tokens": 3916,
+    "total_tokens": 8972,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3485
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 64
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F8_second_language",
+   "latencyMs": 77894,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 20219,
+   "usage": {
+    "prompt_tokens": 5074,
+    "completion_tokens": 5102,
+    "total_tokens": 10176,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4448
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 82
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F9_real_lowband_A",
+   "latencyMs": 58208,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 12033,
+   "usage": {
+    "prompt_tokens": 5089,
+    "completion_tokens": 3426,
+    "total_tokens": 8515,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2789
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 97
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F10_survey_attribution",
+   "latencyMs": 40478,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 10698,
+   "usage": {
+    "prompt_tokens": 5051,
+    "completion_tokens": 3074,
+    "total_tokens": 8125,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2471
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 59
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F11_narrative_consequence",
+   "latencyMs": 76313,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 22184,
+   "usage": {
+    "prompt_tokens": 5069,
+    "completion_tokens": 5755,
+    "total_tokens": 10824,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 5140
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 77
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F13_three_topic_platter",
+   "latencyMs": 51359,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 13987,
+   "usage": {
+    "prompt_tokens": 5063,
+    "completion_tokens": 3748,
+    "total_tokens": 8811,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3158
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 71
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F14_same_project_facets",
+   "latencyMs": 66578,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 17400,
+   "usage": {
+    "prompt_tokens": 5086,
+    "completion_tokens": 4575,
+    "total_tokens": 9661,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4069
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 94
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_R1_role1_only",
+   "latencyMs": 56019,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 14864,
+   "usage": {
+    "prompt_tokens": 5078,
+    "completion_tokens": 4180,
+    "total_tokens": 9258,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3529
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 86
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_R2_role2_only",
+   "latencyMs": 59257,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 17903,
+   "usage": {
+    "prompt_tokens": 5090,
+    "completion_tokens": 4645,
+    "total_tokens": 9735,
+    "prompt_tokens_details": {
+     "cached_tokens": 4992
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4024
+    },
+    "prompt_cache_hit_tokens": 4992,
+    "prompt_cache_miss_tokens": 98
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "FE_BOTH_dual_role",
+   "latencyMs": 39942,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 11426,
+   "usage": {
+    "prompt_tokens": 5122,
+    "completion_tokens": 3261,
+    "total_tokens": 8383,
+    "prompt_tokens_details": {
+     "cached_tokens": 5120
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2575
+    },
+    "prompt_cache_hit_tokens": 5120,
+    "prompt_cache_miss_tokens": 2
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "run": 3,
+   "fixture": "F15_long_text",
+   "latencyMs": 66239,
+   "status": 200,
+   "failure": null,
+   "parseError": null,
+   "zodError": null,
+   "enumViolations": [],
+   "reasoningChars": 19298,
+   "usage": {
+    "prompt_tokens": 5767,
+    "completion_tokens": 5070,
+    "total_tokens": 10837,
+    "prompt_tokens_details": {
+     "cached_tokens": 5760
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 4404
+    },
+    "prompt_cache_hit_tokens": 5760,
+    "prompt_cache_miss_tokens": 7
+   }
+  }
+ ]
+}
