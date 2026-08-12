@@ -327,3 +327,82 @@ F9 是**唯一一道承载真实教师评分的题**，它的这一格永不该�
 **D.2 `content` 可能为空。** `max_tokens` 偏小时，推理链会吃光预算，`content` 返回空串而
 `finish_reason` 仍是正常值。生产若切换，这一条必须有显式处理——空串不是"模型说没有"，
 是"预算没了"，两者在下游是完全不同的事。
+
+---
+
+# 第二轮 · 答题路径（FA 族）与 GPT-5.6 Luna
+
+## L.0 Luna：**未能测量，阻塞在额度**
+
+模型 ID 已由接口确认为 **`gpt-5.6-luna`**（`GET /v1/models` 200，118 个模型；同代另有
+`gpt-5.6-sol` / `gpt-5.6-terra`）——**问出来的，不是猜的**。
+
+但三种结构化输出模式全部 **`HTTP 429 · credit_balance_exhausted`**：
+
+> "You have no credits remaining. Add credits to continue using the API"
+
+key 有效（models 端点 200），缺的是余额。因此：
+
+**§二.1 要求的「strict 是否真被接受、enum 是否真在解码期强制」目前是未验证状态。**
+文档说支持不算数——这正是 Anthropic 的 `z.enum` 与 DeepSeek 的 `json_schema` 两次教训
+所立的规矩。**Luna 那一列不填任何推测值**，充值后一条探针（三次调用）即可测出。
+
+（首次调用 models 端点返回过一次 `522`，重试即 200——瞬时故障，记录备查。）
+
+## L.1 断点续跑改造（本轮前置，已落地）
+
+`scripts/bench/store.ts`：**每调用一次追加一行 JSONL**，重跑自动跳过已完成的 key，
+聚合文件由日志派生。
+
+起因是上一轮我停任务重开，丢掉约 25 分钟已完成的调用——runner 把结果攒在内存里、
+跑完才一次性写盘。**一个只能被破坏性中断的测量装置，早晚会被破坏性中断。**
+
+## L.2 答题路径：deepseek-v4-pro FA 9×3（上一轮缺的口径）
+
+| 指标 | deepseek-v4-pro |
+|---|---|
+| 调用 | 27 / 27（1 次 `empty_content`：FA-8 run 2） |
+| span 逐字校验 | 9 次声称，**0 失败**（按增补 A 逐条回答验，不对拼接串验） |
+| 延迟 | 中位 **15.6s** · p90 41.2s · 最慢 88.6s |
+| verdict 翻转 | **0**（九题三轮全一致，除 FA-8 那次空响应） |
+
+**逐题（模型原始 verdict ×3）**
+
+| 题 | 期望 | pro |
+|---|---|---|
+| FA-1 / FA-3 / FA-5 | missing | missing ×3 ✔ |
+| FA-2 | satisfied | satisfied ×3 ✔ |
+| FA-4 | 记录 | missing ×3 |
+| FA-6 | missing | missing ×3 ✔ |
+| FA-7 | satisfied | satisfied ×3 ✔（span 落在回答内） |
+| FA-8 | missing | missing / — / missing |
+| FA-9 | satisfied | satisfied ×3 ✔（撤回重写钉未触发） |
+
+### ★ FA-6 的硬底被击穿——本轮最要紧的发现
+
+```
+run 1/2/3:  checkable_source = absent   (三轮全部)
+```
+
+FA-6 声明的硬底是 **`checkable_source` 永不 `absent`**。该硬底的含义，
+fixture 注释里写得很清楚：
+
+> `absent` 才意味着片段被当成一个裸字符串读、把它的问题扔掉了——而那正是 FA-6 存在的理由。
+
+也就是说：**S2-J3 的核心机制在这个模型上不成立**。「3」是学生对「你观察过/问过多少人」
+的回答；现役模型把它读成 `unclear`（数字在，但数的是什么没说，两读都站得住），
+pro 把它读成 **`absent`**——**根本没把它当成对那道题的应答**。
+
+这不是「另一种站得住的读法撞了按 Sonnet 脾气画的门」。容忍集 `{present, unclear}` 本就
+容纳了两种合理读法，`absent` 在集外，且它对应的是一个**具体的机制失败**：语境继承没发生。
+
+FA-7 仍然三轮 satisfied——因为第二条回答自己就把两个半边都补齐了，不依赖对「3」的继承。
+**机制没生效，结果却对了**，这恰恰是最容易被总分掩盖的一类失败。
+
+## L.3 一处口径差异，写明不含糊
+
+`callAnswerJudgment` 与 Anthropic 客户端焊死，所以 FA bench 自行拼装 user prompt。
+**拼装用的是生产 builder 的产物**（`buildAnswerSystemPrompt` + `buildAnswerSubBlock`），
+exchange 块的格式逐字照抄该函数内的模板。系统提示词与子点块因此与生产逐字一致；
+exchange 块是我方重建的——**这是本次评测里唯一一处未经真实 builder 的输入**，
+按仪器纪律记在这里。

@@ -9,6 +9,7 @@ import { mergeVerdicts } from "@/lib/merge";
 import { FIXTURES } from "../../test/fixtures/student-samples";
 import { loadEnvLocal } from "../../test/helpers/env";
 import { callDeepSeek, extractJson } from "./client";
+import { BenchStore } from "./store";
 
 /**
  * OFFLINE MODEL BENCH — measurement only.
@@ -82,14 +83,19 @@ describe.skipIf(!enabled)("model bench", () => {
     "runs every fixture three times per candidate",
     { timeout: 90 * 60 * 1000 },
     async () => {
-      const cells: CellRow[] = [];
-      const calls: CallRow[] = [];
+      // Checkpointed: one line per call, resumable. See store.ts for why.
+      const store = new BenchStore("bench-scan");
+      if (store.resumedFrom > 0) {
+        console.log(`resuming — ${store.resumedFrom} calls already on disk`);
+      }
       const system = buildSystemPrompt(pack.criterion); // the REAL builder
       const zod = buildVerdictSchema(pack.criterion);
 
       for (const model of MODELS) {
         for (let run = 1; run <= RUNS; run++) {
           for (const f of FIXTURES) {
+            const key = `${model}|${run}|${f.id}`;
+            if (store.has(key)) continue;
             const user = buildUserPrompt(f.text, []); // the REAL builder
             const res = await callDeepSeek(model, system, user);
             const call: CallRow = {
@@ -128,9 +134,12 @@ describe.skipIf(!enabled)("model bench", () => {
                 else ai = check.data;
               }
             }
-            calls.push(call);
+            const rowsForCall: CellRow[] = [];
 
-            if (!ai) continue;
+            if (!ai) {
+              store.append({ key, call, cells: rowsForCall });
+              continue;
+            }
 
             const merged = mergeVerdicts({
               pack,
@@ -147,7 +156,7 @@ describe.skipIf(!enabled)("model bench", () => {
               // The server-side verbatim check, applied to what the model
               // claimed — the generation-1 metric.
               const verbatim = span === null ? null : f.text.includes(span);
-              cells.push({
+              rowsForCall.push({
                 model,
                 run,
                 fixture: f.id,
@@ -160,9 +169,16 @@ describe.skipIf(!enabled)("model bench", () => {
                 spanFailure: verbatim === false ? classifySpanFailure(span!, f.text) : null,
               });
             }
+            store.append({ key, call, cells: rowsForCall });
           }
         }
       }
+
+      // The aggregate file the analyser reads is now DERIVED from the log,
+      // so it is correct whether this process ran everything or resumed.
+      const recs = store.all();
+      const calls = recs.map((r) => r.call as CallRow);
+      const cells = recs.flatMap((r) => r.cells as CellRow[]);
 
       const dir = join(process.cwd(), "test", "results");
       mkdirSync(dir, { recursive: true });

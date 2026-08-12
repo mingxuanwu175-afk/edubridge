@@ -1,0 +1,20 @@
+model: gpt-5.6-luna
+fixture: F4_full_pass
+
+### A · our production schema, strict:true
+http=429 ok=false latency=1705ms finish=null
+failure=http_429: { "error": { "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.", "type": "insufficient_quota", "param": null, "code": "credit_balance_exhausted" }
+usage=null
+reasoningTokens=0
+
+### B · our production schema, strict:false
+http=429 ok=false latency=698ms finish=null
+failure=http_429: { "error": { "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.", "type": "insufficient_quota", "param": null, "code": "credit_balance_exhausted" }
+usage=null
+reasoningTokens=0
+
+### C · json_object only
+http=429 ok=false latency=257ms finish=null
+failure=http_429: { "error": { "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.", "type": "insufficient_quota", "param": null, "code": "credit_balance_exhausted" }
+usage=null
+reasoningTokens=0
