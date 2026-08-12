@@ -1,0 +1,33 @@
+PRODUCTION VERIFICATION — persona-round fixes (2026-08-10) · commit fd1f16b
+
+修一 · edit-draft entry
+  DIAGNOSIS FIRST, as ordered. The button routes to phase "input" (the paste
+  screen S2-P2 abolished) — but that screen DOES prefill: measured textarea
+  value = 336 chars = the full draft. The reported empty grey box could NOT be
+  reproduced. What is confirmed is the inconsistency, not data loss.
+  Fixed anyway per the ruling: EDIT_DRAFT now opens the workbench, which makes
+  the reported scare structurally impossible whatever its origin.
+  Pinned exhaustively over every action that reaches an editing state.
+
+修二 · "nothing to upload"
+  EN screen: "Paste the text from your slides or document — there is nothing to upload."
+  ZH screen: "把 PPT 或文档里的文字复制进来就行——不需要上传文件。"
+
+修三 · scanning rhythm (sampled every 0.9s through a real ~10s scan)
+  0.0s ◐○○   2.7s ✓◐○   6.3s ✓✓◐   9.0s ✓✓◐
+  Something changes at 2.7s and again at 6.3s. Before: all three lines were
+  done at 1.4s and nothing moved for the remaining ten seconds.
+
+修四 · insert marks
+  three answers inserted in sequence -> all three buttons read "已插入。"
+  insertedAnswers = ["persona:0","problem:0","evidence:0"]
+  all three texts present in the draft box
+  (answers injected into the session so the workbench had entries to insert;
+   the component, the reducer and the page are the real ones)
+
+修五 · Chinese interface
+  bare "checkpoint"/"Summary" on screen: NONE
+  leftover English-style spacing between Chinese words: NONE
+  placeholder: "把作业里 Problem Statement（问题陈述）、persona（使用者画像）或
+                design brief（设计说明）那部分的文字粘贴进来。"
+  footer no longer mentions PCUP
