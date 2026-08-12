@@ -18,7 +18,7 @@
     "unit_noun_en": "checkpoint",
     "unit_noun_zh": "检查点",
     "provenance_en": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
-    "provenance_zh": "条目表述来自 MYP Design 评估标准 A（探究与分析）第一条。交付物结构依据 Grade 10 PCUP Criterion A 任务说明。"
+    "provenance_zh": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。"
   },
   "naming_policy": {
     "forbidden_display_strings": [
@@ -759,7 +759,7 @@
           "id": "sub:justification.linked_to_problem",
           "weight": 1,
           "label_en": "that the cost comes from this problem",
-          "label_zh": "代价连得回这个问题",
+          "label_zh": "代价确实是这个问题造成的",
           "note": "The consequence follows from THIS problem, not a general appeal to importance."
         }
       ]
@@ -773,7 +773,7 @@
       "name_zh": "支持性证据",
       "estimated_minutes": 2,
       "why_it_matters_en": "A need that is demonstrated reads differently from a need that is claimed.",
-      "why_it_matters_zh": "被展示出来的需求和被宣称的需求，读起来是两回事。",
+      "why_it_matters_zh": "光说「有需求」，和拿出证据证明「有需求」，在评审眼里是两回事。",
       "student_description_en": "Something outside your own assertion that shows the need is real — what was observed, counted, quoted, or sourced.",
       "student_description_zh": "在你自己的断言之外，能证明这个需求真实存在的东西——观察到的、计数的、引用的或有出处的内容。",
       "satisfied_test_en": "The text refers to a source beyond the writer's bare claim: named others who confirmed it, a count or statistic about the problem, a quotation, an interview, an article, or an image of the situation. Self-reported preference ratings are not evidence that the problem exists.",
@@ -872,6 +872,6 @@
       "majority-composite persona"
     ],
     "input_guidance_en": "Paste your Problem Statement, persona description, or design brief analysis.",
-    "input_guidance_zh": "粘贴你的 Problem Statement、persona 描述，或 design brief 分析。"
+    "input_guidance_zh": "把作业里 Problem Statement（问题陈述）、persona（使用者画像）或 design brief（设计说明）那部分的文字粘贴进来。"
   }
 }

@@ -9,6 +9,8 @@ interface Props {
   truncationNotice: string;
   /** P1: genre-only reassurance under the box — never subject-matter content */
   genreNote: string;
+  /** 修二: there is no upload — said, not left to be inferred */
+  noUploadNote: string;
   /** P2: shown only when the input was entered via "Final scan" */
   scanLabel: string;
   value: string;
@@ -25,6 +27,7 @@ export function DraftInput({
   charLimitNote,
   truncationNotice,
   genreNote,
+  noUploadNote,
   scanLabel,
   value,
   truncated,
@@ -43,6 +46,9 @@ export function DraftInput({
 
   return (
     <div>
+      <p className="mb-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+        {noUploadNote}
+      </p>
       <div className="flex items-baseline justify-between">
         <label htmlFor="draft" className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
           {label}

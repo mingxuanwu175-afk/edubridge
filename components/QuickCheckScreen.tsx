@@ -119,6 +119,7 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
               charLimitNote={ui.input.char_limit_note}
               truncationNotice={ui.input.truncation_notice}
               genreNote={ui.input.genre_note}
+              noUploadNote={ui.input.no_upload_note}
               scanLabel={ui.input.scan_button}
               value={state.draft}
               truncated={state.truncated}
@@ -206,6 +207,8 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
                 insertLabel={ui.submit.insert_button}
                 insertedNote={ui.submit.inserted_note}
                 copyEntryLabel={ui.submit.copy_entry_button}
+                insertedKeys={state.insertedAnswers}
+                onInserted={(key) => dispatch({ type: "MARK_INSERTED", key })}
                 finalScanLabel={ui.submit.final_scan_button}
                 onFinalScan={scan}
                 scanning={state.phase === "scanning"}

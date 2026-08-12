@@ -147,6 +147,15 @@ export interface QuickCheckState {
    * toggle cannot touch it. Reset by a scan, upgraded by answers.
    */
   boardSubElements: Record<string, Record<string, "present" | "absent" | "unclear">>;
+  /**
+   * 修四: which answers have been placed into the draft this generation.
+   * "Inserted." used to be a two-second flash inside the component, so
+   * inserting a second answer re-rendered the first one's label back to
+   * "Insert into draft" — a tester read that as "did the earlier ones get
+   * dropped?" and had to re-scan to find out. The insertion always worked;
+   * what was missing was a record of it that outlives a re-render.
+   */
+  insertedAnswers: string[];
   /** first full-scan satisfied count, kept for a later Before/After read */
   firstScanCount: number | null;
   /** visible re-scan feedback: what a fresh explicit scan changed */
@@ -180,6 +189,7 @@ export const initialState: QuickCheckState = {
   error: null,
   scanOrigin: "input",
   boardSubElements: {},
+  insertedAnswers: [],
   firstScanCount: null,
   delta: null,
 };
@@ -200,6 +210,7 @@ export type Action =
   | { type: "SET_LANG"; lang: Lang }
   | { type: "OPEN_SUBMIT" }
   | { type: "CLOSE_SUBMIT" }
+  | { type: "MARK_INSERTED"; key: string }
   | { type: "EDIT_DRAFT" }
   | { type: "RESET" }
   | { type: "RESTORE"; state: QuickCheckState };
@@ -328,6 +339,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         activeTargetSubId: null,
         stoppedThisGen: [],
         boardSubElements: board,
+        insertedAnswers: [],
         activePointId: view.priority?.pointId ?? null,
         answerDraft: "",
         firstScanCount:
@@ -598,8 +610,21 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
 
     // P2: the Summary's closing action — back to the prefilled input with the
     // weave-your-answers-in guidance up top.
+    case "MARK_INSERTED":
+      return state.insertedAnswers.includes(action.key)
+        ? state
+        : { ...state, insertedAnswers: [...state.insertedAnswers, action.key] };
+
     case "EDIT_DRAFT":
-      return { ...state, phase: "input", error: null };
+      // 修一 (persona test, 2026-08-10). This used to return to the paste
+      // screen — the entry point S2-P2 abolished. The draft was in fact still
+      // there and prefilled (measured), but sending a student back to the
+      // screen they started on reads as "where did my work go", and one tester
+      // said so in exactly those words. The workbench is the single editing
+      // surface now: the draft is in the box, the answers are beside it, and
+      // the scan happens in place. No student should reach an editing state by
+      // a route that shows them less than that one does.
+      return { ...state, phase: "submitReport", error: null };
 
     case "RESET":
       return { ...initialState };

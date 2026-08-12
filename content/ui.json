@@ -12,7 +12,8 @@
     "scan_button": "Scan my draft",
     "char_limit_note": "Reads the first 4,000 characters.",
     "truncation_notice": "Your paste went past 4,000 characters, so only the first 4,000 were scanned. Scan one section at a time to get a read on all of it.",
-    "genre_note": "Any of these is fine — it all counts as Criterion A writing."
+    "genre_note": "Any of these is fine — it all counts as Criterion A writing.",
+    "no_upload_note": "Paste the text from your slides or document — there is nothing to upload."
   },
   "scanning": {
     "stage_reading": "Reading your draft…",

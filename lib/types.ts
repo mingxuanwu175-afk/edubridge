@@ -368,6 +368,13 @@ export const UiCopySchema = z.object({
     char_limit_note: z.string(),
     truncation_notice: z.string(),
     genre_note: z.string(),
+    /**
+     * 修二: says the thing the product never said — that there is no upload.
+     * A tester arrived from "it checks your PPT", found no upload button, and
+     * nearly closed the tab. Absence of a feature is not self-evident; it has
+     * to be stated, or the student infers it by failing to find it.
+     */
+    no_upload_note: z.string(),
   }),
   scanning: z.object({
     stage_reading: z.string(),

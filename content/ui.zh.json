@@ -12,18 +12,19 @@
     "scan_button": "扫描我的草稿",
     "char_limit_note": "读取前 4,000 个字符。",
     "truncation_notice": "粘贴内容超过了 4,000 字符，本次只扫描了前 4,000 个。分段扫描，才能把整篇都看一遍。",
-    "genre_note": "以上哪种都行——都算 Criterion A 的写作。"
+    "genre_note": "以上哪种都行——都算 Criterion A 的写作。",
+    "no_upload_note": "把 PPT 或文档里的文字复制进来就行——不需要上传文件。"
   },
   "scanning": {
     "stage_reading": "正在读你的草稿……",
-    "stage_checking": "正在检查 5 个 checkpoint……",
+    "stage_checking": "正在检查 5 个检查点……",
     "stage_preparing": "正在准备清单……"
   },
   "checklist": {
-    "heading": "Checkpoint 清单",
+    "heading": "检查点清单",
     "satisfied_heading": "已达成",
     "missing_heading": "未达成",
-    "progress_template": "{satisfied} 个完成，共 {total} 个 checkpoint",
+    "progress_template": "已完成 {satisfied} 个，共 {total} 个检查点",
     "delta_newly_complete_prefix": "本次新完成：",
     "delta_remaining_template": "还剩 {count} 个",
     "delta_downgraded_prefix": "这次重扫后不再确认：",
@@ -37,7 +38,7 @@
   },
   "fixnext": {
     "recommend_label": "从这里开始",
-    "why_label": "这个 checkpoint 为什么重要",
+    "why_label": "这个检查点为什么重要",
     "question_label": "一次一个问题",
     "answer_placeholder": "用你自己的话回答。",
     "fix_button_template": "回答后再查一次{name}（约 {minutes} 分钟）",
@@ -46,7 +47,7 @@
     "gap_picker_hint": "推荐的检查点是优先项，不是规定顺序。想先弄草稿的别的部分？直接选那一个。",
     "skip_link": "先把这个检查点放一放",
     "all_done_title": "没有要回答的了",
-    "all_done_body": "每个 checkpoint 都已经在你的草稿里成立。打开 Summary 看收尾视图，或者改完草稿后再扫一次。",
+    "all_done_body": "每个检查点都已经在你的草稿里成立。打开总结看收尾视图，或者改完草稿后再扫一次。",
     "in_answer_label": "回答里说清："
   },
   "confirmation": {
@@ -55,11 +56,11 @@
   "parked": {
     "body": "这一格可能需要回到草稿里补，而不是在快问快答里解决。它会留在清单上。",
     "skip_button": "先跳过这格",
-    "summary_button": "去 Summary"
+    "summary_button": "去总结"
   },
   "revise": {
     "heading": "还没有确认",
-    "generic_body": "已读取你的回答，其中还没有显示出这个 checkpoint 需要的内容。这一格保持打开。",
+    "generic_body": "已读取你的回答，其中还没有显示出这个检查点需要的内容。这一格保持打开。",
     "degraded_body": "AI 检查暂时不可用，这个回答无法被确认，也不会被否定。这一格保持打开——稍后再扫描一次。",
     "action": "改草稿，然后重新扫描",
     "try_next": "回答下一个问题",
@@ -75,17 +76,17 @@
   },
   "degraded": {
     "banner_title": "AI 检查暂时不可用",
-    "banner_body": "本次扫描只用了规则检测。规则能发现明显缺失的部分，但无法确认已写出的部分——所以这个模式下不会有 checkpoint 被标为已达成，而不是去猜。"
+    "banner_body": "本次扫描只用了规则检测。规则能发现明显缺失的部分，但无法确认已写出的部分——所以这个模式下不会有检查点被标为已达成，而不是去猜。"
   },
   "submit": {
-    "entry_button": "Summary",
+    "entry_button": "总结",
     "back_button": "返回快速检查",
-    "title": "Summary",
+    "title": "总结",
     "map_heading": "草稿的结构图",
     "open_heading": "还没有着落的部分",
     "skipped_note": "你选择先把这一格放在一边。",
     "stronger_template": "想在提交前更扎实：{name} 是先要补的那个缺口。",
-    "all_clear": "五个 checkpoint 都有着落了。每一项背后现在都有支撑。自己再通读一遍，然后交上去。",
+    "all_clear": "五个检查点都有着落了。每一项背后现在都有支撑。自己再通读一遍，然后交上去。",
     "answers_heading": "本次会话中你的回答",
     "answers_note": "这是你在这次里自己写下的话，一字未改。高亮的部分是让检查点通过的那一句。",
     "copy_button": "复制全部文本",
@@ -112,7 +113,7 @@
     "consequences": [
       "它会以橙色的已跳过状态留在清单上。",
       "在草稿覆盖它之前，重新扫描会继续把它当作未展示。",
-      "Summary 会把它显示为一个还打开着的缺口。"
+      "总结会把它显示为一个还打开着的缺口。"
     ],
     "keep_button": "继续回答",
     "confirm_button": "跳过它"

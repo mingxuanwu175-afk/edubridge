@@ -23,6 +23,9 @@ interface Props {
   insertLabel: string;
   insertedNote: string;
   copyEntryLabel: string;
+  /** 修四: keys already placed into the draft this generation */
+  insertedKeys: readonly string[];
+  onInserted: (key: string) => void;
   finalScanLabel: string;
   onFinalScan: () => void;
   scanning: boolean;
@@ -78,6 +81,8 @@ export function SubmitReadiness({
   insertLabel,
   insertedNote,
   copyEntryLabel,
+  insertedKeys,
+  onInserted,
   finalScanLabel,
   onFinalScan,
   scanning,
@@ -111,7 +116,7 @@ export function SubmitReadiness({
     const trail = after.length === 0 || /^\s/.test(after) ? "" : " ";
     const next = `${before}${lead}${text}${trail}${after}`;
     onDraftChange(next);
-    note(key);
+    onInserted(key);
     // put the caret after what was just placed, so a second insert does not
     // land inside the first
     const caret = before.length + lead.length + text.length;
@@ -231,11 +236,11 @@ export function SubmitReadiness({
                       <div className="mt-1.5 flex flex-wrap items-center gap-3">
                         <button
                           type="button"
-                          onClick={() => insert(e.text, `i:${key}`)}
+                          onClick={() => insert(e.text, key)}
                           disabled={scanning}
                           className="rounded-md border border-blue-200 px-2.5 py-1 text-xs font-medium text-blue-700 transition hover:bg-blue-50 disabled:opacity-50 dark:border-blue-900 dark:text-blue-400 dark:hover:bg-blue-950/40"
                         >
-                          {flash === `i:${key}` ? insertedNote : insertLabel}
+                          {insertedKeys.includes(key) ? insertedNote : insertLabel}
                         </button>
                         <button
                           type="button"
