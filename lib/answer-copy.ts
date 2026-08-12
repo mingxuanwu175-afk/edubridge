@@ -150,13 +150,18 @@ export function composeSubElementRevise(
     xs.map((x) => x.label).join(ui.sub_element_join);
 
   if (landed.length === 0) {
-    // Nothing landed, but something came back UNCLEAR. The per-checkpoint
-    // fallback asserts a flat absence ("no checkable source was detected"),
-    // and unclear is precisely not absence — rendering it there contradicts
-    // what the pipeline said. Measured on FA-6: the pipeline reported unclear
-    // and the student was told nothing had been found.
-    const anyUnclear = open.some((se) => states[se.id] === "unclear");
-    if (!anyUnclear) return null; // all absent — the cause copy is truer
+    // Nothing landed. This used to return null unless something was UNCLEAR,
+    // handing the all-absent case to the per-checkpoint fallback — and that
+    // fallback is a fixed sentence about the whole checkpoint, so it names
+    // halves the board may already be showing lit. That was the fourth
+    // appearance of the same defect, this time in the fallback layer.
+    //
+    // The original ruling ("all absent → the cause copy is truer") assumed
+    // there WAS a cause to defer to. When there is one the caller still puts
+    // it first; when there is not, deferring meant handing the student a
+    // sentence no longer bounded by what is actually open. So this branch now
+    // speaks in either case, and it can only ever name `open`, which the
+    // board intersection has already filtered.
     return ui.sub_element_open_only.replace("{open}", join(open));
   }
 

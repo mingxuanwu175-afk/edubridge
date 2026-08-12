@@ -307,3 +307,186 @@ describe("修二 — all lit and still not confirmed must not go mute", () => {
     expect(shown(r)).toBe("x");
   });
 });
+
+describe("残留 A — FAMILY pin: no rendered sentence may name a lit half", () => {
+  const SOURCE = "sub:evidence.checkable_source";
+  const SUPPORTS = "sub:evidence.supports_problem";
+  const labels = [
+    { id: SOURCE, label: "a source others can check" },
+    { id: SUPPORTS, label: "that the source shows the problem happening" },
+  ];
+  const STATES = ["present", "absent", "unclear"] as const;
+
+  /**
+   * Asserted on the OUTPUT, over every state combination, rather than on any
+   * one branch. Four separate branches have now had to learn this rule one at
+   * a time; pinned here there is nowhere for a fifth to grow.
+   *
+   * Scoped to the STILL-OPEN clause, deliberately. The confirming clause names
+   * a lit half on purpose — "This answer confirms: a source others can check"
+   * is why that mark is lit, and it agrees with the board rather than
+   * contradicting it. The defect was only ever a lit half appearing in the
+   * list of what is missing.
+   */
+  const openPart = (text: string): string => {
+    const i = text.indexOf("Still open:");
+    return i === -1 ? text : text.slice(i);
+  };
+
+  it("exhaustively: a board-lit half is never listed as still open", () => {
+    const offenders: string[] = [];
+    for (const a of STATES) {
+      for (const b of STATES) {
+        for (const lit of [[SOURCE], [SUPPORTS], [SOURCE, SUPPORTS]]) {
+          const text = composeSubElementRevise(
+            ui.revise,
+            labels,
+            { [SOURCE]: a, [SUPPORTS]: b },
+            new Set(lit)
+          );
+          if (text === null) continue;
+          const scope = openPart(text);
+          for (const id of lit) {
+            const label = labels.find((l) => l.id === id)!.label;
+            if (scope.includes(label)) {
+              offenders.push(`${a}/${b} lit=${lit.join("+")} → ${text}`);
+            }
+          }
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("and it still SPEAKS whenever something is genuinely open (not silence)", () => {
+    // The other half of the rule: bounding the sentence must not turn it mute,
+    // or the fix becomes the defect it replaced.
+    for (const a of STATES) {
+      const text = composeSubElementRevise(
+        ui.revise,
+        labels,
+        { [SOURCE]: "present", [SUPPORTS]: a },
+        new Set([SOURCE])
+      );
+      if (a === "present") expect(text).toBeNull();
+      else expect(text, `open half went unmentioned for ${a}`).not.toBeNull();
+    }
+  });
+
+  it("guard bites: without the board set, the lit half IS named", () => {
+    const text = composeSubElementRevise(
+      ui.revise,
+      labels,
+      { [SOURCE]: "absent", [SUPPORTS]: "absent" },
+      new Set()
+    );
+    expect(text).toContain("a source others can check");
+  });
+});
+
+describe("残留 B — the shown question is always the selector's current output", () => {
+  const q = (id: string) => ({ id, text: id, inAnswer: "x" });
+
+  it("a refreshed question replaces the one the scan left on the row", () => {
+    const view = viewOf("I want to make something.");
+    const stale = {
+      ...view,
+      rows: view.rows.map((r) =>
+        r.pointId === "evidence" ? { ...r, question: q("A1.evidence.q02") } : r
+      ),
+    };
+    const before: QuickCheckState = {
+      ...initialState,
+      phase: "verifying",
+      seq: 1,
+      views: { en: stale, zh: stale },
+      activePointId: "persona",
+      questionHistory: { askedIds: ["A1.evidence.q02"], timesTargeted: {} },
+    };
+    const response = {
+      pointId: "persona",
+      status: "missing",
+      cause: null,
+      subElements: {},
+      subElementRows: { en: [], zh: [] },
+      refreshedQuestions: {
+        en: { evidence: q("A1.evidence.q03") },
+        zh: { evidence: q("A1.evidence.q03") },
+      },
+      nextTargetSubId: null,
+      stopped: false,
+      confirmation: null,
+      revisePrompt: { en: "r", zh: "r" },
+      degraded: false,
+      updatedRow: null,
+      carryAnchor: null,
+      next: { en: { priority: null, question: null }, zh: { priority: null, question: null } },
+    } as unknown as AnswerResponse;
+
+    const after = reducer(before, { type: "ANSWER_OK", seq: 1, response, answerText: "x" });
+    const evidence = after.views!.en.rows.find((r) => r.pointId === "evidence")!;
+    // The row was NOT the one answered, and it still moved on.
+    expect(evidence.question!.id).toBe("A1.evidence.q03");
+  });
+
+  it("an already-asked question is never what a row goes on showing", () => {
+    // The display-layer mirror of the selection rule: while the pool still has
+    // an unasked angle, the session must not be shown one it has answered.
+    const view = viewOf("I want to make something.");
+    const stale = {
+      ...view,
+      rows: view.rows.map((r) =>
+        r.pointId === "evidence" ? { ...r, question: q("A1.evidence.q02") } : r
+      ),
+    };
+    const before: QuickCheckState = {
+      ...initialState,
+      phase: "verifying",
+      seq: 1,
+      views: { en: stale, zh: stale },
+      activePointId: "persona",
+      questionHistory: { askedIds: ["A1.evidence.q02"], timesTargeted: {} },
+    };
+    const response = {
+      pointId: "persona",
+      status: "missing",
+      cause: null,
+      subElements: {},
+      subElementRows: { en: [], zh: [] },
+      // The route computes this for EVERY still-open checkpoint, which is what
+      // makes the assertion below hold for rows the student never touched —
+      // including the one just answered, whose question becomes "asked" in
+      // this very reducer step.
+      refreshedQuestions: {
+        en: {
+          evidence: q("A1.evidence.q03"),
+          persona: q("A1.persona.q09"),
+          problem: q("A1.problem.q02"),
+          context: q("A1.context.q04"),
+          justification: q("A1.justification.q03"),
+        },
+        zh: {
+          evidence: q("A1.evidence.q03"),
+          persona: q("A1.persona.q09"),
+          problem: q("A1.problem.q02"),
+          context: q("A1.context.q04"),
+          justification: q("A1.justification.q03"),
+        },
+      },
+      nextTargetSubId: null,
+      stopped: false,
+      confirmation: null,
+      revisePrompt: { en: "r", zh: "r" },
+      degraded: false,
+      updatedRow: null,
+      carryAnchor: null,
+      next: { en: { priority: null, question: null }, zh: { priority: null, question: null } },
+    } as unknown as AnswerResponse;
+
+    const after = reducer(before, { type: "ANSWER_OK", seq: 1, response, answerText: "x" });
+    const asked = new Set(after.questionHistory.askedIds);
+    for (const r of after.views!.en.rows) {
+      if (r.question) expect(asked.has(r.question.id), `${r.pointId} re-shows an asked question`).toBe(false);
+    }
+  });
+});

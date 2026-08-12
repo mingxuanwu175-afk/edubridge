@@ -245,6 +245,36 @@ export async function POST(req: Request) {
     }
   }
 
+  // 残留 B: recompute the question for EVERY still-open checkpoint, not only
+  // the next priority. The row's question used to be whatever the SCAN had
+  // computed; if the student answered here and the priority then moved
+  // elsewhere, this row kept its stale question and re-serving it on "work on
+  // a different checkpoint" showed a question the session had already asked —
+  // contradicting the very `asked` set selection maintains. Pure computation,
+  // no model call: the display should never hold stock the selector has
+  // already moved past.
+  const refreshed: Record<string, { id: string; en: string; zh: string; inAnswerEn: string; inAnswerZh: string }> = {};
+  for (const c of pack.criterion.checkpoints) {
+    if (statuses[c.id] === "satisfied" || statuses[c.id] === "skipped") continue;
+    const knownFor =
+      c.id === pointId ? mergedHere : mergeStates(board[c.id] ?? {}, {});
+    const pick = selectTarget(c, knownFor, attempts);
+    const sig: TargetSignal[] = [];
+    if (pick) sig.push({ label: pick.subElement.id, from: "answer", kind: "sub_element" });
+    const relayedFor = parsed.data.targetLabels?.[c.id];
+    if (relayedFor) sig.push({ label: relayedFor, from: "scan", kind: "reason_code" });
+    const rq = selectQuestion(pack.questions, c.question_set, askedIds, sig);
+    if (rq) {
+      refreshed[c.id] = {
+        id: rq.question.id,
+        en: rq.question.en,
+        zh: rq.question.zh,
+        inAnswerEn: rq.question.in_answer_en,
+        inAnswerZh: rq.question.in_answer_zh,
+      };
+    }
+  }
+
   // W1: everything user-facing below is built for BOTH languages from the one
   // verdict above, so a language toggle is a pure client re-render.
   const rowFor = (l: "en" | "zh"): ChecklistRowVM => ({
@@ -312,6 +342,10 @@ export async function POST(req: Request) {
       if (unlinked) return unlinked;
     }
 
+    // A real cause is still the sharpest thing we can say, so it leads.
+    const keyed = resolveAnswerRevise(pack.feedback, l, pointId, cause);
+    if (cause && keyed.text) return keyed.text;
+
     const partial = composeSubElementRevise(
       getUiCopy(l).revise,
       (cp.sub_elements ?? []).map((se) => ({
@@ -322,10 +356,13 @@ export async function POST(req: Request) {
       boardPresent
     );
     if (partial) return partial;
-    return (
-      resolveAnswerRevise(pack.feedback, l, pointId, cause).text ||
-      getUiCopy(l).revise.generic_body
-    );
+
+    // Last resort: the per-checkpoint sentence, which describes the WHOLE
+    // checkpoint and is therefore only honest when we know nothing about its
+    // halves — an L1 lock, a degraded scan, a checkpoint with no sub-elements.
+    // With half-level data in hand it would name halves the board is already
+    // showing lit, which is the defect this ordering exists to prevent.
+    return keyed.text || getUiCopy(l).revise.generic_body;
   };
 
   const nextFor = (l: "en" | "zh") => ({
@@ -379,6 +416,20 @@ export async function POST(req: Request) {
     degraded,
     updatedRow:
       status === "satisfied" ? { en: rowFor("en"), zh: rowFor("zh") } : null,
+    refreshedQuestions: {
+      en: Object.fromEntries(
+        Object.entries(refreshed).map(([id, q]) => [
+          id,
+          { id: q.id, text: q.en, inAnswer: q.inAnswerEn },
+        ])
+      ),
+      zh: Object.fromEntries(
+        Object.entries(refreshed).map(([id, q]) => [
+          id,
+          { id: q.id, text: q.zh, inAnswer: q.inAnswerZh },
+        ])
+      ),
+    },
     // J3②: the sentence anchor lives in the ANSWER text. It carries across a
     // re-scan only once the student has woven that sentence into the draft.
     // J3② + 增补 A: the anchor's sentence is scoped to the answer the span was

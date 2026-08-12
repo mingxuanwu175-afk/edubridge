@@ -421,7 +421,14 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
               ),
             };
           }
-          if (next.question && out.pointId === next.question.pointId) {
+          // 残留 B: every open row takes the selector's CURRENT question, not
+          // the one the scan left on it. A row that keeps stock the selector
+          // has moved past is how "work on a different checkpoint" re-served a
+          // question this session had already asked.
+          const fresh = r.refreshedQuestions?.[lang]?.[out.pointId];
+          if (fresh) {
+            out = { ...out, question: fresh };
+          } else if (next.question && out.pointId === next.question.pointId) {
             out = {
               ...out,
               question: {

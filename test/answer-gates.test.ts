@@ -421,13 +421,18 @@ describe("S2-J3 partial-credit copy", () => {
     expect(text).not.toMatch(/detect/i);
   });
 
-  it("says nothing when nothing landed — the cause sentence is truer there", () => {
-    expect(
-      composeSubElementRevise(ui, subs, {
-        "sub:evidence.checkable_source": "absent",
-        "sub:evidence.supports_problem": "absent",
-      })
-    ).toBeNull();
+  it("all absent now SPEAKS — deferring handed the student an unbounded claim", () => {
+    // Superseded 2026-08-10. The old rule ("all absent -> the cause copy is
+    // truer") assumed there was a cause to defer to. With no cause, deferring
+    // landed on the per-checkpoint sentence, which describes the whole
+    // checkpoint and so names halves the board may already show lit. The
+    // caller still puts a real cause first; what changed is the no-cause case.
+    const text = composeSubElementRevise(ui, subs, {
+      "sub:evidence.checkable_source": "absent",
+      "sub:evidence.supports_problem": "absent",
+    });
+    expect(text).not.toBeNull();
+    expect(text).not.toMatch(/detect/i);
   });
 
   it("says nothing when everything landed", () => {
@@ -483,13 +488,20 @@ describe("S2-J3 unclear is not absence (defect ③)", () => {
     expect(text).toContain("A source in checkable form");
   });
 
-  it("everything flatly absent still defers to the cause copy", () => {
-    expect(
-      composeSubElementRevise(ui, subs, {
+  it("and a half the BOARD already lit is never named, whatever its own state", () => {
+    // The intersection is what bounds this sentence; without it, speaking in
+    // the all-absent case would have re-created the very defect it fixes.
+    const text = composeSubElementRevise(
+      ui,
+      subs,
+      {
         "sub:evidence.checkable_source": "absent",
         "sub:evidence.supports_problem": "absent",
-      })
-    ).toBeNull();
+      },
+      new Set(["sub:evidence.checkable_source"])
+    );
+    expect(text).not.toContain("A source in checkable form");
+    expect(text).toContain("The source shows the problem occurring");
   });
 
   it("nothing reported at all says nothing", () => {

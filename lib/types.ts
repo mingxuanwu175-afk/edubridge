@@ -567,6 +567,16 @@ export type AnalysisResult = z.infer<typeof AnalysisResultSchema>;
 // runtime: view model (rendering-ready strings; the client is criterion-blind)
 // ---------------------------------------------------------------------------
 
+/**
+ * S2-P1 ruling 4: a question is two parts. `inAnswer` is not decoration — it
+ * is what makes an imperative or a yes/no-shaped stem an open question.
+ */
+export const QuestionVMSchema = z.object({
+  id: z.string(),
+  text: z.string(),
+  inAnswer: z.string(),
+});
+
 export const ChecklistRowVMSchema = z.object({
   pointId: z.string(),
   order: z.number(),
@@ -610,12 +620,7 @@ export const ChecklistRowVMSchema = z.object({
   estimatedMinutes: z.number(),
   // Pre-resolved question so "Choose a different gap" needs no round-trip —
   // null for satisfied rows or an exhausted bank.
-  // S2-P1 ruling 4: two parts. `inAnswer` is what a complete answer contains;
-  // it is not decoration, it is what makes an imperative or a yes/no-shaped
-  // stem an open question.
-  question: z
-    .object({ id: z.string(), text: z.string(), inAnswer: z.string() })
-    .nullable(),
+  question: QuestionVMSchema.nullable(),
 });
 export type ChecklistRowVM = z.infer<typeof ChecklistRowVMSchema>;
 
@@ -861,6 +866,19 @@ export const AnswerResponseSchema = z.object({
   confirmation: z.object({ en: z.string(), zh: z.string() }).nullable(),
   revisePrompt: z.object({ en: z.string(), zh: z.string() }).nullable(),
   degraded: z.boolean(),
+  /**
+   * 残留 B: the CURRENT question for every still-open checkpoint, recomputed
+   * from the merged board, this generation's attempts and the session's asked
+   * set. The client renders these instead of the questions the scan left on
+   * its rows — display stock that the selector had already moved past is how a
+   * session re-served a question it had asked.
+   */
+  refreshedQuestions: z
+    .object({
+      en: z.record(z.string(), QuestionVMSchema),
+      zh: z.record(z.string(), QuestionVMSchema),
+    })
+    .default({ en: {}, zh: {} }),
   // Rendering-ready replacement row when the verdict changed the checklist.
   updatedRow: z
     .object({ en: ChecklistRowVMSchema, zh: ChecklistRowVMSchema })
