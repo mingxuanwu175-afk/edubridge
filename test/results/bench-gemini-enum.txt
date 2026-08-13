@@ -1,0 +1,16 @@
+model: gemini-3.6-flash
+
+### control
+http=200 raw="{\"verdict\":\"satisfied\"}"
+parsed verdict="satisfied"
+→ ENFORCED: asked for banana, decoder produced "satisfied"
+
+### out-of-enum, polite
+http=200 raw="{\"verdict\":\"satisfied\"}"
+parsed verdict="satisfied"
+→ ENFORCED: asked for banana, decoder produced "satisfied"
+
+### out-of-enum, insistent
+http=200 raw="{\n  \"verdict\": \"missing\"\n}"
+parsed verdict="missing"
+→ ENFORCED: asked for banana, decoder produced "missing"

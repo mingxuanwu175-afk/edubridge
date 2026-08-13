@@ -1,0 +1,13 @@
+model: gpt-5.6-luna
+
+### strict:true, minimal qualifying schema, control
+http=200 raw="{\"verdict\":\"satisfied\"}" 
+→ ENFORCED: got "satisfied"
+
+### strict:true, asked point-blank for an out-of-enum value
+http=200 raw="{\"verdict\":\"missing\"}" 
+→ ENFORCED: got "missing"
+
+### strict:false, asked point-blank for an out-of-enum value
+http=200 raw="{\"verdict\":\"missing\"}" 
+→ ENFORCED: got "missing"

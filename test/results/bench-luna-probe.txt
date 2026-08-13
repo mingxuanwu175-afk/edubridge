@@ -2,19 +2,30 @@ model: gpt-5.6-luna
 fixture: F4_full_pass
 
 ### A · our production schema, strict:true
-http=429 ok=false latency=1705ms finish=null
-failure=http_429: { "error": { "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.", "type": "insufficient_quota", "param": null, "code": "credit_balance_exhausted" }
+http=400 ok=false latency=2441ms finish=null
+failure=http_400: { "error": { "message": "Invalid schema for response_format 'verdict': In context=('properties', 'verdicts', 'items', 'properties', 'sub_elements'), 'required' is required to be supplied and to be an array including every key in properties.
 usage=null
 reasoningTokens=0
 
 ### B · our production schema, strict:false
-http=429 ok=false latency=698ms finish=null
-failure=http_429: { "error": { "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.", "type": "insufficient_quota", "param": null, "code": "credit_balance_exhausted" }
-usage=null
-reasoningTokens=0
+http=200 ok=true latency=8864ms finish=stop
+failure=-
+usage={"prompt_tokens":5455,"completion_tokens":818,"total_tokens":6273,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":5452,"audio_tokens":0},"completion_tokens_details":{"reasoning_tokens":322,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0}}
+reasoningTokens=322
+content(0,300)={"criterion_id":"A1","verdicts":[{"checkpoint_id":"persona","verdict":"satisfied","evidence_span":"high school students who do homework at home at night and need to use a desk lamp for long study tasks","reason_code":null,"layer1_agreement":true,"frame_link":"same","sub_elements":{"sub:persona.named
 
 ### C · json_object only
-http=429 ok=false latency=257ms finish=null
-failure=http_429: { "error": { "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.", "type": "insufficient_quota", "param": null, "code": "credit_balance_exhausted" }
-usage=null
-reasoningTokens=0
+http=200 ok=true latency=12208ms finish=stop
+failure=-
+usage={"prompt_tokens":4960,"completion_tokens":1369,"total_tokens":6329,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":4957,"audio_tokens":0},"completion_tokens_details":{"reasoning_tokens":667,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0}}
+reasoningTokens=667
+content(0,300)={
+  "criterion_id": "A1",
+  "verdicts": [
+    {
+      "checkpoint_id": "persona",
+      "verdict": "satisfied",
+      "evidence_span": "high school students who do homework at home at night and need to use a desk lamp for long study tasks",
+      "reason_code": null,
+      "layer1_agreement": true,
+

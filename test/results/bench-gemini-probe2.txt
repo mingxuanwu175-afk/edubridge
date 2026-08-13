@@ -1,0 +1,16 @@
+model: gemini-3.6-flash
+
+## thinkingBudget accepted values
+- budget=0: http=400 http_400: { "error": { "code": 400, "message": "Request contains an invalid argument.", "s
+- budget=1: http=200 ok thoughts=0 content="{\"verdict\":\"satisfied\"}"
+- budget=64: http=200 ok thoughts=0 content="{\"verdict\":\"satisfied\"}"
+- budget=128: http=200 ok thoughts=0 content="{\"verdict\":\"satisfied\"}"
+- budget=512: http=200 ok thoughts=0 content="{\"verdict\":\"satisfied\"}"
+- budget=-1: http=200 ok thoughts=188 content="Here is the JSON requested"
+- budget=(omitted): http=200 ok thoughts=161 content="{\"verdict\":\"satisfied\"}"
+
+## enum enforcement — asked point-blank for an out-of-enum value
+- budget=-1: http=200 verdict="(no parse)" raw="Here is the JSON requested:\n```json"
+  → ENFORCED at decode time
+- budget=(omitted): http=200 verdict="(no parse)" raw="Here is the JSON requested:\n```"
+  → ENFORCED at decode time

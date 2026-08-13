@@ -29,7 +29,10 @@ export class BenchStore {
       for (const line of readFileSync(this.path, "utf8").split("\n")) {
         if (!line.trim()) continue;
         try {
-          this.done.add((JSON.parse(line) as Record_).key);
+          const rec = JSON.parse(line) as Record_ & { settled?: boolean };
+          // Records written before `settled` existed are treated as settled —
+          // correct, because every one of them carried data.
+          if (rec.settled !== false) this.done.add(rec.key);
         } catch {
           // A truncated last line is the one thing JSONL costs; skip it.
         }
@@ -37,14 +40,27 @@ export class BenchStore {
     }
   }
 
-  /** Already recorded? Then the call does not need making again. */
+  /**
+   * Already SETTLED? Only a call that produced usable data counts.
+   *
+   * The first version marked every appended record as done, success or not, so
+   * a run that hit a quota wall wrote 37 failures down as finished business and
+   * a resume would have skipped them forever. That is the mirror image of the
+   * defect that lost data the round before: both come from letting "we wrote
+   * something down" stand in for "this call is settled". A 429 is not settled.
+   */
   has(key: string): boolean {
     return this.done.has(key);
   }
 
-  append(rec: Record_): void {
-    appendFileSync(this.path, JSON.stringify(rec) + "\n", "utf8");
-    this.done.add(rec.key);
+  /**
+   * `settled` is the caller's judgement about whether this record answers the
+   * question. Unsettled records are still written — a failure shape is data —
+   * but the key stays open so a later run retries it.
+   */
+  append(rec: Record_, settled = true): void {
+    appendFileSync(this.path, JSON.stringify({ ...rec, settled }) + "\n", "utf8");
+    if (settled) this.done.add(rec.key);
   }
 
   all(): Record_[] {

@@ -1,0 +1,26 @@
+model: gemini-3.6-flash
+fixture: F4_full_pass
+
+### A · responseSchema (converted from our raw JSON Schema), thinkingBudget 0
+http=400 ok=false latency=762ms finish=null
+failure=http_400: { "error": { "code": 400, "message": "Request contains an invalid argument.", "status": "INVALID_ARGUMENT" } } 
+usage=null
+thoughtTokens=0
+
+### B · responseMimeType json only, no schema, thinkingBudget 0
+http=400 ok=false latency=618ms finish=null
+failure=http_400: { "error": { "code": 400, "message": "Request contains an invalid argument.", "status": "INVALID_ARGUMENT" } } 
+usage=null
+thoughtTokens=0
+
+### C · responseSchema, thinking left at default
+http=200 ok=true latency=7785ms finish=STOP
+failure=-
+usage={"promptTokenCount":5216,"candidatesTokenCount":512,"totalTokenCount":6459,"promptTokensDetails":[{"modality":"TEXT","tokenCount":5216}],"thoughtsTokenCount":731,"serviceTier":"standard"}
+thoughtTokens=731
+jsonParse=ok zodOk=true
+verdicts=persona:satisfied, problem:satisfied, context:satisfied, justification:satisfied, evidence:satisfied
+
+### D · enum enforcement probe (asked for an out-of-enum value)
+http=400 ok=false content=""
+→ if the value is NOT "banana", the enum was enforced at decode time

@@ -137,7 +137,7 @@ describe.skipIf(!enabled)("model bench", () => {
             const rowsForCall: CellRow[] = [];
 
             if (!ai) {
-              store.append({ key, call, cells: rowsForCall });
+              store.append({ key, call, cells: rowsForCall }, rowsForCall.length > 0);
               continue;
             }
 
@@ -169,7 +169,7 @@ describe.skipIf(!enabled)("model bench", () => {
                 spanFailure: verbatim === false ? classifySpanFailure(span!, f.text) : null,
               });
             }
-            store.append({ key, call, cells: rowsForCall });
+            store.append({ key, call, cells: rowsForCall }, rowsForCall.length > 0);
           }
         }
       }
