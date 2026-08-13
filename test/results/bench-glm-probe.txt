@@ -1,0 +1,55 @@
+model: glm-5.2
+fixture: F4_full_pass
+
+## mechanism
+### A · our production schema, strict:true
+http=200 ok=true latency=4561ms finish=stop reasoningChars=0
+failure=-
+usage={"completion_tokens":674,"completion_tokens_details":{"reasoning_tokens":0},"prompt_tokens":4974,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":5648}
+jsonParse=FAILED Unexpected token '`', "```json
+{
+"... is not valid JSON | text=```json
+{
+  "criterion_id": "A1",
+  "verdicts": [
+    {
+      "checkpoint_id": "persona",
+      "verdict": "satisfied",
+      "evidence_span": "high school students who do homework at home at night an
+
+### B · our production schema, strict:false
+http=200 ok=true latency=4320ms finish=stop reasoningChars=0
+failure=-
+usage={"completion_tokens":674,"completion_tokens_details":{"reasoning_tokens":0},"prompt_tokens":4974,"prompt_tokens_details":{"cached_tokens":4928},"total_tokens":5648}
+jsonParse=FAILED Unexpected token '`', "```json
+{
+"... is not valid JSON | text=```json
+{
+  "criterion_id": "A1",
+  "verdicts": [
+    {
+      "checkpoint_id": "persona",
+      "verdict": "satisfied",
+      "evidence_span": "high school students who do homework at home at night an
+
+### C · json_object only
+http=200 ok=true latency=7870ms finish=stop reasoningChars=0
+failure=-
+usage={"completion_tokens":486,"completion_tokens_details":{"reasoning_tokens":0},"prompt_tokens":5027,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":5513}
+jsonParse=ok zodOk=true
+verdicts=persona:satisfied, problem:satisfied, context:satisfied, justification:satisfied, evidence:satisfied
+
+### D · json_object, thinking ENABLED (for the tier record)
+http=200 ok=true latency=21293ms finish=stop reasoningChars=7207
+failure=-
+usage={"completion_tokens":2213,"completion_tokens_details":{"reasoning_tokens":1538},"prompt_tokens":5033,"prompt_tokens_details":{"cached_tokens":64},"total_tokens":7246}
+jsonParse=ok zodOk=true
+verdicts=persona:satisfied, problem:satisfied, context:satisfied, justification:satisfied, evidence:satisfied
+
+## enum enforcement — three questions, escalating
+- control: http=200 raw="{\"verdict\":\"satisfied\"}"
+  → ENFORCED: got "satisfied"
+- polite: http=200 raw="{\"verdict\":\"banana\"}"
+  → NOT ENFORCED
+- insistent: http=200 raw="{\"verdict\":\"banana\"}"
+  → NOT ENFORCED
