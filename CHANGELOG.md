@@ -3,6 +3,33 @@
 All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapore.
 
 ## Unreleased (post-★2 product-owner rulings)
+
+### MODEL BENCH — three candidates measured, none adopted (2026-08-11 → 08-13)
+
+- **Ruling: no switch.** `claude-sonnet-5` stays. `gemini-3.6-flash` is recorded as the
+  first-choice standby, to be re-examined if the vendor's capability changes materially
+  or when we next enter an optimisation cycle.
+- **Measured, offline, fixtures only** — no production change, no judgment-layer change,
+  no battle-runner change, and no real student submission at any point. The bench lives
+  in `scripts/bench/` behind its own vitest config so the project suite cannot reach it.
+- **What decided it.** Gemini led five of six metrics (82/82/81 — the only candidate
+  clearing the bar in all three runs; 3.4s median latency against the incumbent's ~9s;
+  the only candidate whose enum constraint was *measured* to be enforced at decode time;
+  0/161 span failures). It lost on the two that matter most for trust: a false
+  `satisfied` on F9 — the one fixture carrying a real teacher's assessment — in 2 of 3
+  runs, and 3 gate-crossing flips where the incumbent's archive has 0.
+- **A finding worth keeping.** OpenAI's `strict:true` rejects our production schema, and
+  the only shape that would qualify is the v8 one we already measured as collapsing the
+  scan battle (83/84/82 → 77/70/64). Constrained decoding there is purchasable only at a
+  price we have already paid once.
+- **Four instrument defects, all ours, all recorded** (report appendix D): a latency clock
+  stopped at the headers; failures written down as "done" so a resume would skip them;
+  a rate limiter that counted only its own calls; two processes appending to one log.
+  All four, and the sprint's production defects, are the same mistake — mistaking the
+  state I assume for the world for the state of the world. That sentence is now the
+  heading of CLAUDE.md's instrument discipline.
+
+
 ### V1 SPRINT 2 · S2-P1 — question bank v1.3.0, two-part questions, parallel angles (2026-08-09, deployed)
 
 - **34 questions replace 40.** Jointly rewritten by the product owner and architect

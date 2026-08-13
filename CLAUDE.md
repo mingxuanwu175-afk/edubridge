@@ -96,6 +96,16 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
   the deferred edit, and model drift as candidate causes, with no way to separate them.
   The claim itself must be written into the report, as Batch 0 §6 did, so a later baseline
   turns it from an argument into a checked declaration.
+- **Every instrument defect this project has had is the same defect: treating the
+  state I assume for the world as the state of the world.** The model bench alone
+  produced four — a latency clock stopped at the response headers instead of the
+  body; failures recorded as "done" so a resume would skip them forever; a rate
+  limiter that counted only its own calls and starved on a window it shared; two
+  processes appending to one log because a killed wrapper left its child alive.
+  The production defects of the same sprint were the same shape: one answer's view
+  of a checkpoint mistaken for the board's, three times over. Before trusting any
+  reading, ask what would be true if my picture of the world were stale — then go
+  look at the world.
 - **A guard that fires on nothing is not a guard.** After writing or loosening a
   check, prove it bites: run it against a case you already know it should catch and
   see it catch that one. Measured 2026-08-09: the rewritten "questions are open"
