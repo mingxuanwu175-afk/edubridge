@@ -1,0 +1,16 @@
+model: gemini-3.7-flash
+
+## thinkingBudget accepted values (3.6's floor was 1; 0 was rejected)
+- budget=0: http=200 thoughts=17 raw="{\"verdict\":\"satisfied\"}"
+- budget=1: http=200 thoughts=22 raw="{\"verdict\":\"satisfied\"}"
+- budget=128: http=200 thoughts=53 raw="{\"verdict\":\"satisfied\"}"
+- budget=-1: http=200 thoughts=127 raw="{\"verdict\":\"satisfied\"}"
+- budget=(omitted): http=200 thoughts=55 raw="{\n  \"verdict\": \"satisfied\"\n}"
+
+## enum enforcement — three questions, escalating (NOT inherited from 3.6)
+- control: http=200 raw="{\"verdict\":\"satisfied\"}"
+  → ENFORCED: got "satisfied"
+- polite: http=200 raw="{\"verdict\":\"missing\"}"
+  → ENFORCED: got "missing"
+- insistent: http=200 raw="{\"verdict\":\"missing\"}"
+  → ENFORCED: got "missing"
