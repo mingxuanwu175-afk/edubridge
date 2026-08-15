@@ -17,16 +17,40 @@ const fixtures = JSON.parse(readFileSync("test/results/bench-fixtures.json", "ut
 const byId = Object.fromEntries(fixtures.map((f) => [f.id, f]));
 const POINTS = ["persona", "problem", "context", "justification", "evidence"];
 
-// Dedup by key: a duplicated key means two processes wrote to one log (it has
-// happened), and the last settled record is the one to keep.
-const seen = new Map();
+// Dedup by key — LOUDLY. A duplicated key means two processes wrote to one log,
+// which has now happened twice, and the duplicates are independent calls whose
+// answers can differ. Silently keeping one of them lets the dedup rule decide
+// the verdict. So: count them, report which cells disagree, and say plainly
+// that the file is contaminated rather than printing a tidy table over it.
+const settledLines = [];
 for (const line of readFileSync(path, "utf8").split("\n")) {
   if (!line.trim()) continue;
   const r = JSON.parse(line);
   if (r.settled === false) continue;
-  seen.set(r.key, r);
+  settledLines.push(r);
 }
+const groups = new Map();
+for (const r of settledLines) {
+  if (!groups.has(r.key)) groups.set(r.key, []);
+  groups.get(r.key).push(r);
+}
+const dupKeys = [...groups].filter(([, rs]) => rs.length > 1);
+const conflicts = [];
+for (const [k, rs] of dupKeys) {
+  const sigs = rs.map((r) => (r.cells ?? []).map((c) => c.status));
+  for (let i = 0; i < 5; i++) {
+    const vals = sigs.map((s) => s[i]);
+    if (new Set(vals).size > 1) conflicts.push(`${k} ${rs[0].cells[i].point}: ${vals.join(" VS ")}`);
+  }
+}
+const seen = new Map(settledLines.map((r) => [r.key, r]));
 const recs = [...seen.values()];
+if (dupKeys.length) {
+  console.log(`\n!!! CONTAMINATED: ${settledLines.length} settled lines for ${groups.size} keys`);
+  console.log(`!!! ${dupKeys.length} keys written twice; ${conflicts.length} cells disagree between the copies.`);
+  for (const c of conflicts) console.log(`!!!   ${c}`);
+  console.log("!!! Numbers below keep the LAST copy — that choice is not neutral. Re-run into a fresh store.\n");
+}
 const calls = recs.map((r) => r.call);
 const cells = recs.flatMap((r) => r.cells);
 const RUNS = [...new Set(calls.map((c) => c.run))].sort();
@@ -38,7 +62,7 @@ const allowed = (fx, p) => {
 };
 
 console.log(`\n=== ${path} ===`);
-console.log(`settled records ${recs.length} (dupes dropped: ${recs.length - seen.size + (seen.size - recs.length)})`);
+console.log(`settled lines ${settledLines.length} → distinct keys ${recs.length}${dupKeys.length ? "  ** SEE CONTAMINATION WARNING ABOVE **" : "  (clean)"}`);
 
 // ---- 2. 85 points, hard gates, false-positive satisfied ----
 for (const run of RUNS) {

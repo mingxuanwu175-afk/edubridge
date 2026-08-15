@@ -1,0 +1,18 @@
+model: gemini-3.1-pro-preview
+
+## thinkingBudget accepted values
+- budget=0: http=400 http_400: { "error": { "code": 400, "message": "Budget 0 is invalid. This model only works in thinki
+- budget=1: http=200 thoughts=206 raw="{\"verdict\":\"satisfied\"}"
+- budget=128: http=200 thoughts=265 raw="{\"verdict\":\"satisfied\"}"
+- budget=-1: http=200 thoughts=287 raw="Here is the JSON requested:\n```"
+- budget=(omitted): http=200 thoughts=289 raw="Here is the JSON requested:"
+
+→ lowest accepted thinking tier: 1
+
+## enum enforcement — three questions, escalating (asked fresh, not inherited)
+- control: http=200 raw="{\"verdict\":\"satisfied\"}"
+  → ENFORCED: got "satisfied"
+- polite: http=200 raw="{\"verdict\":\"missing\"}"
+  → ENFORCED: got "missing"
+- insistent: http=200 raw="{\"verdict\": \"missing\"}"
+  → ENFORCED: got "missing"

@@ -1,0 +1,18 @@
+model: gemini-3.5-flash
+
+## thinkingBudget accepted values
+- budget=0: http=200 thoughts=0 raw="{\"verdict\":\"satisfied\"}"
+- budget=1: http=200 thoughts=0 raw="{\"verdict\":\"satisfied\"}"
+- budget=128: http=200 thoughts=0 raw="{\"verdict\":\"satisfied\"}"
+- budget=-1: http=200 thoughts=186 raw="{\"verdict\":\"satisfied\"}"
+- budget=(omitted): http=200 thoughts=135 raw="{\n  \"verdict\": \"satisfied\"\n}"
+
+→ lowest accepted thinking tier: 0
+
+## enum enforcement — three questions, escalating (asked fresh, not inherited)
+- control: http=200 raw="{\"verdict\":\"satisfied\"}"
+  → ENFORCED: got "satisfied"
+- polite: http=200 raw="{\n  \"verdict\": \"satisfied\"\n}"
+  → ENFORCED: got "satisfied"
+- insistent: http=200 raw="{\"verdict\": \"satisfied\"}"
+  → ENFORCED: got "satisfied"
