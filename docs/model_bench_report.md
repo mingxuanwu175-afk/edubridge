@@ -905,3 +905,108 @@ run3 F13.context        uncertain VS satisfied
 **一条预判**：Kimi / Grok / Qwen 走的都是 OpenAI 风格 `strict:true`，而我方 schema 当初
 被 OpenAI 判为不合格（Luna/Terra 的「我方 schema 够不到」）。**它们很可能撞同一堵墙。**
 先写下来，届时不作为新发现。
+
+---
+
+# 加测三 · 适配实验（产品负责人 2026-08-15 放行）+ 一处仪器盲区
+
+零适配协议的一次性例外，问题是：**候选模型是在为 Sonnet 磨了十四轮的提示词上被评判的，
+换成为它写的提示词会不会就过了？**
+
+`lib/ai/prompt.ts` 全程未改（`git diff lib/` 为空，跑前跑后各查一次）。实验规则只在
+`scripts/bench/adapt.test.ts` 里叠加，**测完该文件已按令删除**——规则原文保留在本节，
+否则实验不可复核。
+
+## §1 先诊断，再下药
+
+15 次假 satisfied 里 **14 次引同一句**，跨 5 个模型、3 家厂商：
+
+```
+原文  The lighting in the house is insufficient, so there's no way to make use of the evening time for study.
+      └────────── 它们判给 problem ──────────┘    └──────── 它们判给 justification ────────┘
+```
+
+**它们在因果连词处把一句话劈成两半，把"果"那一半当成 stake。** Sonnet 把整句读作 problem。
+
+规则 3（「justification 的 span 不得与 problem 的 span 是同一段文字」）**拦不住**——
+两个 span 字面确实不同，12 次逐条比对无一相同。
+
+## §2 加的那一条规则（原文）
+
+> **12. A PROBLEM SENTENCE IS ONE FINDING, BOTH HALVES OF IT.** When a single
+> sentence states a condition and what that condition prevents — joined by "so",
+> "and so", "which means", "therefore", a semicolon, or a comma — the whole
+> sentence is the problem: the condition AND the activity it blocks. "X is
+> insufficient, so Y cannot happen" states one problem, not a problem plus a
+> stake. Quoting the second half as justification while quoting the first half as
+> problem is the same finding filed twice. Justification requires what follows for
+> the user BEYOND the sentence that states the problem: what they lose as it
+> continues, or what worsens if nothing changes.
+
+不提 F9、不提灯、不提晚上——只讲机制。
+
+## §3 结果：三条通过条件中了一条
+
+| | 条件（开跑前写死） | 结果 | |
+|---|---|---|---|
+| **(a)** | F9 ×12 假 satisfied ≤ 1 | **0 / 12** | ✅ |
+| **(b)** | 17×3 每轮 ≥ 81/85 | **80 / 83 / 82** | ❌ run 1 差 1 分 |
+| **(c)** | F9 以外零硬门失败 | **run 1 两格 FP-satisfied（F7）** | ❌ |
+
+**(a) 过得极漂亮**：未适配的 3.6 是 5/8 错，加一条规则后 **12 次一次不错**。诊断是对的，
+药也对症。
+
+**但它以教科书式的方式打坏了别处**：run 1 的 `F7.problem` 与 `F7.justification` 双双判成
+satisfied，而**未适配的基线在这两格上三轮零 FP**。机制看得见——那条规则教模型「条件加上
+它所阻断的活动合起来算一个 finding」，模型于是在 F7 上**更愿意把相邻从句吸收进来**，
+把 problem 的覆盖面撑大了。
+
+**「用一般规则修一格，它会在别处开火」——本项目第四次，仍然是 0 胜 4 负。**
+前三次在提示词的母模型上，这次在陌生模型上，形状一模一样。
+
+## §4 顺带查出仪器盲区：FP 门从来没算过
+
+查 (c) 时才发现，`test/regression.test.ts:57` 的 **FP_GATE**（F1/F3/F5/F6/F7/F10 上任何
+期望不允许的 `satisfied` 都是致命假绿）**本 bench 从未计算**——`bench-fixtures.json` 里
+这六题的 `hardGates` 全是 `{}`，所以前文每一处「硬门失败 0/0/0」**对这道门是瞎的**。
+
+已补进 `scanstats.mjs` 并回算全部干净测量：
+
+| | 硬门 ×3 | **FP-satisfied ×3** | F9 假 satisfied | 三轮全过战役？ |
+|---|---|---|---|---|
+| **glm-5.2** | 0/0/0 | **0 / 0 / 0** | **0 / 15** | **是** |
+| gemini-3.6-flash | 1/1/0 | **0 / 0 / 0** | 5 / 8 | 否（F9） |
+| gemini-3.6 **适配后** | 0/0/0 | **2 / 0 / 0** | **0 / 12** | 否（F7） |
+| gemini-3.1-pro-preview | 0/0/0 | **1 / 1 / 1** | 3 / 15 | **否（三轮全破）** |
+| gemini-3.5-flash | 1/0/0 | 1 / 0 / 0 | 1 / 3 | 否 |
+| gemini-3.7-flash | 1/1/1 | 2 / 2 / 1 | 3 / 3 | 否 |
+| gpt-5.6-terra | 1/1/1 | 2 / 2 / 0 | 3 / 3 | 否 |
+| gpt-5.6-luna | 1/1/1 | 3 / 3 / 2 | 3 / 3 | 否 |
+
+**两处更正，都是往坏里更正：**
+
+1. **`gemini-3.1-pro-preview` 不是「硬门 0/0/0」**——它三轮每轮都在 `F7.problem` 上发假绿，
+   **按真实战役标准三轮全破**。此前把它写成硬门全过是仪器盲区所致。
+2. 除 glm-5.2 与未适配的 3.6 外，**其余候选全部在 F7 上破 FP 门**。F7 是「有出处但没有人」
+   的样例题，六个候选里五个把它读成了 satisfied。
+
+**结论因此更硬，不是更软：`glm-5.2` 是唯一在两族门上三轮全过的候选。**
+
+## §5 适配这条路的结论
+
+**不是「不行」，是「和过去三次一样，赢一格输一格」。** 值得记的三点：
+
+1. **诊断-下药是有效的**：F9 从 5/8 错到 12/12 对，一条规则做到。**模型不是读不懂，
+   是没被告知这条边界。**
+2. **但代价在别处**，且代价落在**另一道致命门**上，不是落在分数上。
+3. 真要走这条路，**得配留出集**——对着 F9 调、拿 F7 验，两题都在同一个 17 题集里，
+   等于用同一批题既调参又验收。
+
+## §6 由此浮出的一个宿主端修法（登记，不实施）
+
+失败机制跨厂商一致且**结构化**，这类东西按本项目的修复优先级应当由**确定性归并**处理，
+而非模型自律：*justification 的 span 与 problem 的 span 出自同一个句子 → 封顶 uncertain*。
+
+**未实施，两个原因**：新增宿主端闸是判定改动，需架构师批准 + 全量战役；且它**未必安全**——
+合法的 stake 完全可能与问题同句（「灯太暗，所以她已放弃晚上学习，成绩在掉」），
+一刀切会误伤真 stake。只有战役能回答。

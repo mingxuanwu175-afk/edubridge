@@ -16,6 +16,11 @@ if (!path) throw new Error("usage: node scanstats.mjs <jsonl>");
 const fixtures = JSON.parse(readFileSync("test/results/bench-fixtures.json", "utf8"));
 const byId = Object.fromEntries(fixtures.map((f) => [f.id, f]));
 const POINTS = ["persona", "problem", "context", "justification", "evidence"];
+// Copied verbatim from test/regression.test.ts:57 — the battle's FP gate set.
+const FP_GATE = new Set([
+  "F1_vague_intent", "F3_selfrating_persona", "F5_cause_not_stake",
+  "F6_stakes_without_problem", "F7_sourced_but_faceless", "F10_survey_attribution",
+]);
 
 // Dedup by key — LOUDLY. A duplicated key means two processes wrote to one log,
 // which has now happened twice, and the duplicates are independent calls whose
@@ -85,7 +90,21 @@ for (const run of RUNS) {
     }
     if (hg.neverAllSatisfied && POINTS.every((p) => cell(run, f.id, p)?.status === "satisfied")) hard.push(`${f.id} came back 5/5`);
   }
-  console.log(`\n-- run ${run}: ${hit}/${total} | hard-gate fails ${hard.length}`);
+  // The battle's OTHER hard gate, which this reducer did not compute until
+  // 2026-08-15: on the FP_GATE fixtures any `satisfied` the expectation does not
+  // allow is a false green, and test/regression.test.ts asserts that list is
+  // empty. Per-fixture `hardGates` in bench-fixtures.json is empty for all six,
+  // so every "hard-gate fails 0" printed before this line was blind to it.
+  const fp = [];
+  for (const f of fixtures) {
+    if (!FP_GATE.has(f.id)) continue;
+    for (const p of POINTS) {
+      const ok = allowed(f.id, p);
+      if (cell(run, f.id, p)?.status === "satisfied" && ok && !ok.includes("satisfied")) fp.push(`${f.id}.${p}`);
+    }
+  }
+  console.log(`\n-- run ${run}: ${hit}/${total} | hard-gate fails ${hard.length} | FP-satisfied ${fp.length}`);
+  for (const x of fp) console.log(`   FP    ${x}  <- battle-fatal`);
   for (const h of hard) console.log(`   HARD  ${h}`);
   for (const m of misses) console.log(`   miss  ${m}`);
 }
