@@ -1,5 +1,7 @@
 # 模型评测报告 · deepseek-v4-pro / gpt-5.6-luna / gemini-3.6-flash vs 现役 claude-sonnet-5
 
+> **2026-09-04 全列按生产门回读，硬门数以 regate 结果为准**（`test/results/bench-regate.txt`；前文各表的"硬门失败"行已被取代）。
+
 > **终裁（架构师，2026-08-13）：不切换。现役 `claude-sonnet-5` 锁定维持。
 > `gemini-3.6-flash` 记为头号候补。** 详见文末「终裁」节。
 

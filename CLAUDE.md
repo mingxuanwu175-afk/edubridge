@@ -106,6 +106,17 @@ Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, s
   of a checkpoint mistaken for the board's, three times over. Before trusting any
   reading, ask what would be true if my picture of the world were stale — then go
   look at the world.
+- **A gate is computed once.** After the production gate code has been called
+  per call, an aggregation layer that "summarises" gate results by recomputing
+  them is a re-implementation — and 2026-09-04 was the third defect of exactly
+  that family: the reducer's hand-written gate arithmetic silently lacked
+  `mustBeSatisfied` / `mustCause`; re-reading every column through the
+  production code changed the hard-gate count of four of the six columns and
+  retracted a "the only candidate that passes" conclusion. Rule: the gate
+  verdict is persisted with the record; every other layer may only transcribe
+  it, never recompute it. Whenever the gate code or a gate evaluation changes
+  anywhere, `scripts/bench/regate.test.ts` must re-read every historical column
+  through the production gates.
 - **A guard that fires on nothing is not a guard.** After writing or loosening a
   check, prove it bites: run it against a case you already know it should catch and
   see it catch that one. Measured 2026-08-09: the rewritten "questions are open"
