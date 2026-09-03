@@ -30,6 +30,8 @@ export interface QwenOptions {
   /** raw JSON Schema, sent as-is — the same object the production call sends */
   schema?: Record<string, unknown>;
   strict?: boolean;
+  /** DashScope's thinking switch; undefined = not sent (production sends nothing) */
+  enableThinking?: boolean;
   maxTokens?: number;
   timeoutMs?: number;
 }
@@ -42,7 +44,7 @@ export async function callQwen(
 ): Promise<BenchCall> {
   const key = process.env.QWEN_API_KEY;
   if (!key) throw new Error("QWEN_API_KEY missing");
-  const { schema, strict = true, maxTokens = 8000, timeoutMs = 900_000 } = opts;
+  const { schema, strict = true, enableThinking, maxTokens = 8000, timeoutMs = 900_000 } = opts;
 
   const body: Record<string, unknown> = {
     model,
@@ -52,6 +54,7 @@ export async function callQwen(
     ],
     max_tokens: maxTokens,
   };
+  if (enableThinking !== undefined) body.enable_thinking = enableThinking;
   if (schema) {
     body.response_format = { type: "json_schema", json_schema: { name: "verdict", strict, schema } };
   } else {

@@ -8,12 +8,13 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 
-const MODELS = ["qwen3.8-max-0902", "qwen3.8-flash"];
+const SUFFIX = process.argv[2] ?? "";
+const MODELS = (process.env.BENCH_MODELS ?? "qwen3.8-max-0902,qwen3.8-flash").split(",");
 const POINTS = ["persona", "problem", "context", "justification", "evidence"];
 const med = (xs) => { const s = xs.slice().sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
 
 for (const model of MODELS) {
-  const path = `test/results/bench-qcell-${model.replace(/[^a-z0-9]/gi, "")}.jsonl`;
+  const path = `test/results/bench-qcell-${model.replace(/[^a-z0-9]/gi, "")}${SUFFIX}.jsonl`;
   if (!existsSync(path)) { console.log(`\n## ${model}: no store yet`); continue; }
   const lines = readFileSync(path, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
   const settled = lines.filter((r) => r.settled !== false);
@@ -24,7 +25,7 @@ for (const model of MODELS) {
   const dup = settled.length - new Set(settled.map((r) => r.key)).size;
   const retried = lines.filter((r) => r.settled === false).length;
   console.log(`
-## ${model}   (${settled.length} settled / ${lines.length} lines; ${retried} first-round aborts retried${dup ? `  !!! ${dup} DUPLICATE SETTLED KEYS — contaminated` : ""})`);
+## ${model}${SUFFIX}   (${settled.length} settled / ${lines.length} lines; ${retried} first-round aborts retried${dup ? `  !!! ${dup} DUPLICATE SETTLED KEYS — contaminated` : ""})`);
   let closed = null;
   for (const [item, fixture] of [["②", "F9_real_lowband_A"], ["③", "F7_sourced_but_faceless"]]) {
     const rs = settled.filter((r) => r.call.fixture === fixture).sort((a, b) => a.call.i - b.call.i);

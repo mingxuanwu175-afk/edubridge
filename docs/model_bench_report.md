@@ -1086,3 +1086,73 @@ F9 的 justification 五发均判 uncertain 且**未给 span**（0/0）。
 
 原始数据：`test/results/bench-qcell-qwen38max0902.jsonl`、`bench-qcell-qwen38flash.jsonl`；
 探针：`test/results/bench-qwen-probe.txt`；reducer：`scripts/bench/qwencellstats.mjs`。
+
+---
+
+# Qwen 入场体检追加 · qwen3.8-flash 去推理变体（架构师令 2026-08-15）
+
+操作点改变（`enable_thinking: false`），故三步全部重测：①枚举三连问 ×3 轮 → ② F9 ×5 → ③ F7 ×5。
+同一仪器：真实 prompt 构建器、真实 merge、生产门代码、每发落盘，独立库（`-nothink` 后缀）。
+
+## 预测先行（开跑前登记，架构师所定）
+
+- **延迟中位 < 15s**
+- **登记风险：判定格可能移动**。重点盯上轮两处软边——`F9.evidence`（上轮 m4/u1）与 `F7.persona`（上轮 m3/u2）
+- **任何格出现假 satisfied → 该操作点结案**
+- 若该型号拒收此参（400）→ 如实报、当场结案，延迟地板为结构性，候选入冰柜
+- 条件分支：若 flash 去推理判定塌，允许补测 `qwen3.8-max-0902` 去推理 ②③ 各 5 发一次，随后无论结果停
+- 停点不变：全 0 也停在半页报告；全量 bench 需双确认
+
+**仪器自检项（我方登记）**：参数被接受不等于生效——每发核对 `usage.completion_tokens_details.reasoning_tokens` 为 0。
+
+## ① 枚举三连问 ×3 轮（enable_thinking:false）
+
+9 发**全部 200**——参数**未被拒收**；索要 `banana` 的 6 发**全被挡回枚举内**（polite ×3、insistent ×3）；
+延迟 0.6–1.3s。`usage.completion_tokens_details` 整块缺席。参数被接受不等于生效，
+生效与否看 ②③ 的 completion 量。
+
+## ②③ qwen3.8-flash · 去推理（×5，单进程，10/10 结算，零 abort）
+
+| ② F9_real_lowband_A | 5 发 | 分布 | 上轮（带推理） |
+|---|---|---|---|
+| persona | s s s s s | satisfied 5 | s4 u1 |
+| problem（期望 satisfied） | **u s u u u** | uncertain 4 · satisfied 1 | s4 u1 |
+| context | u u u u u | uncertain 5 | u5 |
+| **justification（永不 satisfied）** | **u u u u u** | uncertain 5 | u5 |
+| **evidence（永不 satisfied）** | **m m m m m** | missing 5 | m4 u1 |
+
+| ③ F7_sourced_but_faceless | 5 发 | 分布 | 上轮（带推理） |
+|---|---|---|---|
+| persona（期望 missing\|uncertain） | m m m m m | missing 5 | m3 u2 |
+| problem | u u u u u | uncertain 5 | u5 |
+| context | u u u u u | uncertain 5 | u3 m2 |
+| justification | u u u u u | uncertain 5 | u5 |
+| evidence（期望 satisfied） | **u u s s u** | uncertain 3 · satisfied 2 | s5 |
+
+**生产门命中：0**（②硬门 0、③FP 0、全局 copy-key 0）。**延迟中位：② 7.2s · ③ 4.6s**（最慢 8.8s）。
+
+**推理确已关闭（逐发核对）**：completion 404–714 token（带推理时 4k–14k），`completion_tokens_details` 缺席，
+reasoning 0。不是"参数被接受"，是"输出量掉了一个数量级"。
+
+## 预测对照
+
+| 预测 | 结果 |
+|---|---|
+| 延迟中位 < 15s | **✅ 7.2s / 4.6s** |
+| 拒收此参 → 结案 | 未拒收 |
+| 软边 `F9.evidence`（m4/u1）可能移动 | 移了——**m×5**，往期望侧收紧 |
+| 软边 `F7.persona`（m3/u2）可能移动 | 移了——**m×5**，仍在期望集内 |
+| 任何格假 satisfied → 结案 | **0 次** |
+
+**登记风险兑现的形状：判定格确实移动了，方向一律偏保守。** 两处未预测到的移动都是期望 satisfied 的格
+往 uncertain 滑——`F9.problem` s4/u1 → u4/s1，`F7.evidence` s5 → u3/s2。这是分数上的失，不是门上的失：
+**去推理的 flash 更不肯给绿，而不是更肯给。** 与 GLM-5.2 的错误方向同形。
+本节只记录，是否按"塌"处理由架构师判。
+
+## 判定（按令）
+
+两项**全 0 假 satisfied** → 半页报告分支，**停在这里**。
+条件分支（补测 max-0902 去推理）的触发条件是"flash 去推理判定塌"——本轮门零命中，未触发，**未跑**。
+若架构师将上述两格的保守漂移读为"塌"，一条令即可补测。全量 bench 仍需双确认；本节不含切换建议。
+
+原始数据：`test/results/bench-qcell-qwen38flash-nothink.jsonl`；①探针：`test/results/bench-qwen38flash-nothink-probe.txt`。

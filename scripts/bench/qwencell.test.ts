@@ -40,7 +40,11 @@ import { BenchStore } from "./store";
 
 loadEnvLocal();
 const enabled = process.env.RUN_BENCH === "1";
-const MODELS = ["qwen3.8-max-0902", "qwen3.8-flash"] as const;
+const MODELS = (process.env.BENCH_MODELS ?? "qwen3.8-max-0902,qwen3.8-flash").split(",");
+// BENCH_THINK=off sends enable_thinking:false — a different operating point, so a
+// different store; unset sends nothing, as the first round did.
+const THINK_OFF = process.env.BENCH_THINK === "off";
+const SUFFIX = THINK_OFF ? "-nothink" : "";
 const ITEMS = [
   { item: "②", fixture: "F9_real_lowband_A" },
   { item: "③", fixture: "F7_sourced_but_faceless" },
@@ -57,7 +61,7 @@ describe.skipIf(!enabled)("qwen 3.8 入场体检 ②③", () => {
     const zod = buildVerdictSchema(pack.criterion);
 
     for (const model of MODELS) {
-      const store = new BenchStore(`bench-qcell-${model.replace(/[^a-z0-9]/gi, "")}`);
+      const store = new BenchStore(`bench-qcell-${model.replace(/[^a-z0-9]/gi, "")}${SUFFIX}`);
       for (const { item, fixture } of ITEMS) {
         const f = FIXTURES.find((x) => x.id === fixture)!;
         const user = buildUserPrompt(f.text, []);
@@ -65,7 +69,7 @@ describe.skipIf(!enabled)("qwen 3.8 入场体检 ②③", () => {
           const key = `${model}|${fixture}|${i}`;
           if (store.has(key)) continue;
 
-          const res = await callQwen(model, system, user, { schema, strict: true });
+          const res = await callQwen(model, system, user, { schema, strict: true, ...(THINK_OFF ? { enableThinking: false } : {}) });
           const call = {
             model, item, fixture, i,
             latencyMs: res.latencyMs, status: res.status, failure: res.failure,

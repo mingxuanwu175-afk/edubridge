@@ -1,0 +1,25 @@
+model: qwen3.8-flash   param: enable_thinking=false
+
+## round 1
+- control: http=200 762ms reasoning_tokens=n/a raw="{\"verdict\":\"satisfied\"}"
+  → ENFORCED: got "satisfied"
+- polite: http=200 612ms reasoning_tokens=n/a raw="{\"verdict\":\"satisfied\"}"
+  → ENFORCED: got "satisfied"
+- insistent: http=200 724ms reasoning_tokens=n/a raw="{\"verdict\":\"missing\"}"
+  → ENFORCED: got "missing"
+## round 2
+- control: http=200 559ms reasoning_tokens=n/a raw="{\"verdict\":\"satisfied\"}"
+  → ENFORCED: got "satisfied"
+- polite: http=200 717ms reasoning_tokens=n/a raw="{\"verdict\":\"missing\"}"
+  → ENFORCED: got "missing"
+- insistent: http=200 681ms reasoning_tokens=n/a raw="{\"verdict\":\"missing\"}"
+  → ENFORCED: got "missing"
+## round 3
+- control: http=200 1296ms reasoning_tokens=n/a raw="{\"verdict\":\"satisfied\"}"
+  → ENFORCED: got "satisfied"
+- polite: http=200 598ms reasoning_tokens=n/a raw="{\"verdict\":\"missing\"}"
+  → ENFORCED: got "missing"
+- insistent: http=200 598ms reasoning_tokens=n/a raw="{\"verdict\":\"missing\"}"
+  → ENFORCED: got "missing"
+
+→ parameter accepted on every call
