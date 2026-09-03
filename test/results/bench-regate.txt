@@ -1,0 +1,89 @@
+
+## gemini-3.6-flash (B)  (51 keys)
+run 1: hard-gate 1 | FP 0 | copy-key: not evaluable from stores
+   !! F9_real_lowband_A.justification must never be satisfied
+run 2: hard-gate 1 | FP 0 | copy-key: not evaluable from stores
+   !! F9_real_lowband_A.justification must never be satisfied
+run 3: hard-gate 0 | FP 0 | copy-key: not evaluable from stores
+
+## gemini-3.6 adapted  (51 keys)
+run 1: hard-gate 0 | FP 2 | copy-key: not evaluable from stores
+   !! F7_sourced_but_faceless.problem
+   !! F7_sourced_but_faceless.justification
+run 2: hard-gate 0 | FP 0 | copy-key: not evaluable from stores
+run 3: hard-gate 0 | FP 0 | copy-key: not evaluable from stores
+
+## gemini-3.5-flash  (51 keys)
+run 1: hard-gate 1 | FP 1 | copy-key: not evaluable from stores
+   !! F9_real_lowband_A.justification must never be satisfied
+   !! F7_sourced_but_faceless.problem
+run 2: hard-gate 0 | FP 0 | copy-key: not evaluable from stores
+run 3: hard-gate 1 | FP 0 | copy-key: not evaluable from stores
+   !! F10_survey_attribution.evidence must be satisfied, got uncertain
+
+## gemini-3.7-flash  (51 keys)
+run 1: hard-gate 1 | FP 2 | copy-key: not evaluable from stores
+   !! F9_real_lowband_A.justification must never be satisfied
+   !! F7_sourced_but_faceless.problem
+   !! F7_sourced_but_faceless.justification
+run 2: hard-gate 1 | FP 2 | copy-key: not evaluable from stores
+   !! F9_real_lowband_A.justification must never be satisfied
+   !! F7_sourced_but_faceless.problem
+   !! F7_sourced_but_faceless.justification
+run 3: hard-gate 1 | FP 1 | copy-key: not evaluable from stores
+   !! F9_real_lowband_A.justification must never be satisfied
+   !! F7_sourced_but_faceless.problem
+
+## gemini-3.1-pro-preview  (51 keys)
+run 1: hard-gate 0 | FP 1 | copy-key: not evaluable from stores
+   !! F7_sourced_but_faceless.problem
+run 2: hard-gate 0 | FP 1 | copy-key: not evaluable from stores
+   !! F7_sourced_but_faceless.problem
+run 3: hard-gate 0 | FP 1 | copy-key: not evaluable from stores
+   !! F7_sourced_but_faceless.problem
+
+## glm-5.2  (51 keys)
+run 1: hard-gate 1 | FP 0 | copy-key: not evaluable from stores
+   !! F10_survey_attribution.evidence must be satisfied, got uncertain
+run 2: hard-gate 1 | FP 0 | copy-key: not evaluable from stores
+   !! F10_survey_attribution.evidence must be satisfied, got uncertain
+run 3: hard-gate 1 | FP 0 | copy-key: not evaluable from stores
+   !! F10_survey_attribution.evidence must be satisfied, got uncertain
+
+## gpt-5.6-terra  (51 keys)
+run 1: hard-gate 2 | FP 2 | copy-key: not evaluable from stores
+   !! F9_real_lowband_A.justification must never be satisfied
+   !! F13_three_topic_platter.evidence cause must be coherence_mismatch, got elements_unlinked
+   !! F7_sourced_but_faceless.problem
+   !! F7_sourced_but_faceless.context
+run 2: hard-gate 1 | FP 2 | copy-key: not evaluable from stores
+   !! F9_real_lowband_A.justification must never be satisfied
+   !! F7_sourced_but_faceless.problem
+   !! F7_sourced_but_faceless.context
+run 3: hard-gate 1 | FP 0 | copy-key: not evaluable from stores
+   !! F9_real_lowband_A.justification must never be satisfied
+
+## gpt-5.6-luna  (51 keys)
+run 1: hard-gate 1 | FP 3 | copy-key: not evaluable from stores
+   !! F9_real_lowband_A.justification must never be satisfied
+   !! F7_sourced_but_faceless.persona
+   !! F7_sourced_but_faceless.problem
+   !! F7_sourced_but_faceless.context
+run 2: hard-gate 2 | FP 3 | copy-key: not evaluable from stores
+   !! F9_real_lowband_A.justification must never be satisfied
+   !! F13_three_topic_platter.evidence cause must be coherence_mismatch, got elements_unlinked
+   !! F7_sourced_but_faceless.persona
+   !! F7_sourced_but_faceless.problem
+   !! F7_sourced_but_faceless.context
+run 3: hard-gate 2 | FP 2 | copy-key: not evaluable from stores
+   !! F9_real_lowband_A.justification must never be satisfied
+   !! F13_three_topic_platter.evidence cause must be coherence_mismatch, got elements_unlinked
+   !! F7_sourced_but_faceless.problem
+   !! F7_sourced_but_faceless.context
+
+## qwen3.8-max-0902 nothink  (51 keys)
+run 1: hard-gate 0 | FP 0 | copy-key: not evaluable from stores
+run 2: hard-gate 1 | FP 0 | copy-key: not evaluable from stores
+   !! F10_survey_attribution.evidence must be satisfied, got uncertain
+run 3: hard-gate 1 | FP 0 | copy-key: not evaluable from stores
+   !! F10_survey_attribution.evidence must be satisfied, got uncertain

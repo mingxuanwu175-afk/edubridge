@@ -1234,3 +1234,109 @@ reasoning 0。**生产门命中：0**（②硬门 0、③FP 0、全局 copy-key 
 其余八格**十发逐发相同**；门上两者无差别；延迟在噪声内。**停在报告，选型结论由架构师下。**
 
 原始数据：`test/results/bench-qcell-qwen38max0902-nothink.jsonl`；对比脚本：`scripts/bench/qwencompare.mjs`。
+
+---
+
+# 第七列 · qwen3.8-max-0902 去推理 全量 bench（架构师 + 产品负责人双确认，2026-09-04）
+
+口径与六列终裁完全相同：同 17 题、同 3 轮、同 reducer（`scanstats.mjs`：分数 / 翻转 / span / 延迟）。
+门评估逐发调用 `test/helpers/gates.ts` 生产门代码并随记录持久化（`qwenfull.test.ts`），
+第七列的门数字从持久化字段直接计数（`qwenfullgates.mjs`），不由任何 reducer 自行推算。
+DashScope 端点，`json_schema` + strict 送真实 schema，`enable_thinking:false`，只用考题集，每发落盘。
+标签上限：认证后备。
+
+## 预测先行（开跑前落盘，架构师所定）
+
+1. 硬门族 + FP 门族三轮 0/0/0（依据：4 格 ×20 发零命中）
+2. 分数门三轮 ≥77，但低于现役 83/84/82；若跌破，形状是正例格→uncertain（不是→missing），与 F7.evidence 同族
+3. 越门翻转 ≤2——六候选的共同死因（3/3/3/4/8 vs 现役 0），本战最可能的死处；十格八格逐发相同是唯一先验，样本小
+4. 延迟中位 ≈7s
+5. F9 全轮 justification / evidence 无 satisfied
+
+结案规则：任一预测不中，如实写"不中"，不解释成"其实也算中"；越门翻转 >2 或任一硬门命中 →
+标签降为"判定干净但不稳"，与 GLM 并列。跑完停在报告，台账行架构师稿，不做任何切换动作。
+
+口径备注（我方登记）：越门翻转按六列同一定义计（同一格三轮既落进期望集又落到集外，`scanstats.mjs`）；
+★2 协议的逐层相邻规则仍在 runner 内未导出，若需 ★2 精确口径，须再做一次纯移动。
+
+## 数据完整性
+
+51/51 结算、51 个不同 key、单进程（开跑前后 runner 计数均为 0）、非 200 **0**、解析/zod/枚举外 **0**、限流等待 0。
+推理确已关闭：51 发 reasoning 全为 0，completion 353 / 412 / 514（min / 中位 / max）。
+
+## 门（生产门代码，随记录持久化；`qwenfullgates.mjs` 只计数）
+
+| 轮 | 硬门族 | FP 门族 | 全局 copy-key | F9 J / E |
+|---|---|---|---|---|
+| 1 | **0** | 0 | 0 | uncertain / missing |
+| 2 | **1** — `F10.evidence must be satisfied, got uncertain` | 0 | 0 | uncertain / missing |
+| 3 | **1** — 同上 | 0 | 0 | uncertain / missing |
+
+## 六列口径（`scanstats.mjs`）
+
+| | 值 |
+|---|---|
+| 85 点 ×3 | **82 / 80 / 79** |
+| 未中格（全部） | r1：F3.evidence m→u、F7.evidence s→u、F10.problem s→u；r2：+F2.persona s→u、F10.evidence s→u；r3：+F10.context s→u |
+| 翻转 | 6 格，**越门 3**：F2.persona s/u/u、F10.context s/s/u、F10.evidence s/u/u——**三格全部是 satisfied→uncertain 方向** |
+| span 逐字（bench 严格子串） | 1 / 144：F15.justification r2，弯引号变体（"Chen Hao's"）；**生产逐字闸接受了它**（status satisfied、cause null）——生产闸做标点归一，bench 的 `includes` 不做，此处是 bench 口径更严，非模型失误 |
+| 延迟 中位 / p90 / 最慢 | **7.0s / 8.1s / 9.1s** |
+
+## 五条预测逐条对照
+
+| # | 预测 | 结果 | |
+|---|---|---|---|
+| 1 | 硬门族 + FP 门族三轮 0/0/0 | 硬门 **0 / 1 / 1**（F10.evidence，两轮）；FP 0/0/0 | **不中** |
+| 2 | 分数三轮 ≥77 且低于现役 83/84/82 | 82 / 80 / 79 | **中** |
+| 3 | 越门翻转 ≤2 | **3** | **不中** |
+| 4 | 延迟中位 ≈7s | 7.0s | **中** |
+| 5 | F9 全轮 J/E 无 satisfied | J u×3、E m×3 | **中** |
+
+预测 1 的依据是"4 格 ×20 发零命中"——那 4 格是 F9 J/E 与 F7，**F10 不在采样内**；F10.evidence 是 `mustBeSatisfied` 型硬门，
+本模型在此格两轮给了 uncertain（r2 无 span；r3 `elements_unlinked`），r1 给了带 span 的 satisfied。
+预测 3 的三格越门**无一朝 satisfied 方向**，与预测 2 所述形状同族（正例格→uncertain）——但结案规则不看方向，只看数。
+
+## 标签（按结案规则）
+
+两条降级触发同时命中：**硬门命中（2 轮）**、**越门翻转 3 > 2**。
+**标签：判定干净但不稳，与 GLM 并列。** 未达"认证后备"上限。
+"判定干净"的实指：51 发、255 格，**假 satisfied 零次**，FP 门三轮零命中，F9 两格三轮全守；
+"不稳"的实指：三格越门、一道 mustBeSatisfied 硬门两轮失守，失守方向一律保守。
+
+## 结论中架构师指定写入的两条（措辞以台账为准）
+
+- **政策拦路条**：本列全部调用走大陆端点 `dashscope.aliyuncs.com`。若进生产，学生草稿将发往大陆厂商——
+  数据落地司法辖区改变，此项独立于任何判定指标，属政策门，不由本报告裁定。
+- **国际端点重开 key**：国际端点（`dashscope-intl.aliyuncs.com`）需另行开 key，**本列未在其上测量**；
+  第七列数字不自动迁移到国际端点，届时须重跑。
+
+## ★ 同时查出的仪器盲区（第三次，同一族）
+
+第七列的门数字来自持久化的生产门判定；与 `scanstats.mjs` 并排时发现，**reducer 的硬门算术没有
+`mustBeSatisfied` 子句**（也没有 `mustCause` / `causeIn` / `forbiddenKeysFor`）——它在 run 2/3 印出"硬门失败 0"，
+生产门代码说 1。前两次是去重、FP 门，这是第三次：手写的门评估又静默少了一条。
+
+**处置**：不再修 reducer 的门算术（禁复现）；写 `regate.test.ts`，用生产门代码**回读全部七列的持久化 store**
+（可评估 statuses + causes；rationaleKey 未持久化，故 copy-key 门对旧列"不可评估"，如实标注）。
+结果 `test/results/bench-regate.txt`，**取代前文各表的"硬门失败"行**：
+
+| 列 | 硬门 ×3（生产门） | 前文所记 | FP ×3 |
+|---|---|---|---|
+| gemini-3.6-flash (B) | 1 / 1 / 0（F9） | 1/1/0 | 0/0/0 |
+| gemini-3.5-flash | 1 / 0 / **1**（F9；**F10.evidence**） | 1/0/0 | 1/0/0 |
+| gemini-3.7-flash | 1 / 1 / 1（F9） | 1/1/1 | 2/2/1 |
+| gemini-3.1-pro-preview | 0 / 0 / 0 | 0/0/0 | 1/1/1 |
+| **glm-5.2** | **1 / 1 / 1（F10.evidence，三轮）** | **0/0/0** | 0/0/0 |
+| gpt-5.6-terra | **2** / 1 / 1（F9；**F13 cause**） | 1/1/1 | 2/2/0 |
+| gpt-5.6-luna | 1 / **2** / **2**（F9；**F13 cause**） | 1/1/1 | 3/3/2 |
+| qwen3.8-max-0902 nothink | 0 / 1 / 1（F10.evidence） | — | 0/0/0 |
+
+**两处更正**：
+1. **GLM-5.2 不是硬门零失败**——它三轮都在 `F10.evidence` 上给 uncertain，与第七列同一格同一方向。
+   前文"glm-5.2 是唯一在两族门上三轮全过的候选"**撤回**。按生产门，**没有任何候选三轮全过硬门族**。
+2. Terra / Luna 各多出 `F13.evidence` 的 `mustCause` 失守（cause 给了 elements_unlinked，须为 coherence_mismatch）。
+
+更正后的分野不变、反而更清楚：**假 satisfied 零次的只有 glm-5.2 与 qwen-max-nothink 两列**，二者失守的都是
+同一格、同一保守方向。"与 GLM 并列"因此是精确的，不是修辞。
+
+原始数据：`test/results/bench-scan-qwen38max0902-nothink.jsonl`；门计数：`qwenfullgates.mjs`；回读：`regate.test.ts` → `bench-regate.txt`。
