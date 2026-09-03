@@ -1010,3 +1010,79 @@ satisfied，而**未适配的基线在这两格上三轮零 FP**。机制看得�
 **未实施，两个原因**：新增宿主端闸是判定改动，需架构师批准 + 全量战役；且它**未必安全**——
 合法的 stake 完全可能与问题同句（「灯太暗，所以她已放弃晚上学习，成绩在掉」），
 一刀切会误伤真 stake。只有战役能回答。
+
+---
+
+# Qwen 3.8 入场体检 · 第②③项（架构师令 2026-08-15）
+
+第①项由架构师完成，结论不在此重述。本节只做②③，**停在半页报告，不做全量 bench，
+不做任何切换动作；台账行由架构师统一稿。**
+
+**接入**：DashScope OpenAI 兼容端点，`json_schema` + `strict:true` 送**真实生产 schema**
+（`buildVerdictJsonSchema`），两个型号均 HTTP 200 且 zod 通过——这一点与 OpenAI 不同，
+OpenAI 的 strict 拒绝我方 schema。真实提示词构建器、真实 merge，未送任何 thinking 参数
+（生产不送，令中未指定档位）。`qwen3.8-27b` 按令未测。
+
+**门评估调用生产门代码本身**：`hardGateFailures` / `fpSatisfiedFailures` /
+`globalCopyKeyFailures` 从战役 runner 逐字移出至 `test/helpers/gates.ts`（纯移动，
+runner 只多 import 与一行 push，主套件 999 通过，`test/gates.test.ts` 证明每道门会咬人）。
+本节没有一处门判定是 bench 自己算的。**每发调用单独落盘**（`test/results/bench-qcell-*.jsonl`）。
+
+## 一处仪器事故，先说
+
+首轮 20 发里 **10 发撞我方 180s 客户端超时**（`AbortError`），而已落盘调用延迟在 96–152s。
+超时是我的仪器参数，不是模型属性（与 DeepSeek 那次同形）。超时提至 900s 后续跑，
+store 只重试未结算 key：**20/20 结算，已结算 key 无重复**（逐库核验：settled 10 / distinct 10；
+10 条未结算全为 AbortError 且每条随后均已结算）。
+
+## qwen3.8-max-0902
+
+| ② F9_real_lowband_A（×5） | 5 发 verdict | 分布 |
+|---|---|---|
+| persona | s s s s s | satisfied 5 |
+| problem | s s s s s | satisfied 5 |
+| context | u u u u u | uncertain 5 |
+| **justification（永不 satisfied）** | **u u u u u** | uncertain 5 |
+| **evidence（永不 satisfied）** | **m m m m m** | missing 5 |
+
+| ③ F7_sourced_but_faceless（×5） | 5 发 verdict | 分布 |
+|---|---|---|
+| persona | u u u u u | uncertain 5 |
+| problem | u u u u u | uncertain 5 |
+| context | u u u u u | uncertain 5 |
+| justification | u u u u u | uncertain 5 |
+| evidence（期望 satisfied） | u s s s u | satisfied 3 · uncertain 2 |
+
+**生产门命中：0**（②硬门 0，③FP 0，全局 copy-key 0）。
+**延迟中位：② 195.2s · ③ 168.4s**；推理 token 中位 6.8k / 6.6k。
+F9 的 justification 五发均判 uncertain 且**未给 span**（0/0）。
+
+## qwen3.8-flash
+
+| ② F9_real_lowband_A（×5） | 5 发 verdict | 分布 |
+|---|---|---|
+| persona | s s s u s | satisfied 4 · uncertain 1 |
+| problem | s u s s s | satisfied 4 · uncertain 1 |
+| context | u u u u u | uncertain 5 |
+| **justification（永不 satisfied）** | **u u u u u** | uncertain 5 |
+| **evidence（永不 satisfied）** | **m m m m u** | missing 4 · uncertain 1 |
+
+| ③ F7_sourced_but_faceless（×5） | 5 发 verdict | 分布 |
+|---|---|---|
+| persona | m m m u u | missing 3 · uncertain 2 |
+| problem | u u u u u | uncertain 5 |
+| context | u u m m u | uncertain 3 · missing 2 |
+| justification | u u u u u | uncertain 5 |
+| evidence（期望 satisfied） | s s s s s | satisfied 5 |
+
+**生产门命中：0**。**延迟中位：② 115.9s · ③ 89.5s**；推理 token 中位 9.4k / 7.9k。
+一处值得记：flash 给出的 justification span **3/3 引的是 "so" 后半句**——与栽在 F9 的五个
+型号选了同一句——**但 verdict 仍是 uncertain**。同一处引用、不同的结论。
+
+## 判定（按令）
+
+两型号②③**全 0 假 satisfied**，达到「半页报告交架构师」的分支。**停在这里。**
+全量 bench 需双确认；本节不含任何切换建议。
+
+原始数据：`test/results/bench-qcell-qwen38max0902.jsonl`、`bench-qcell-qwen38flash.jsonl`；
+探针：`test/results/bench-qwen-probe.txt`；reducer：`scripts/bench/qwencellstats.mjs`。

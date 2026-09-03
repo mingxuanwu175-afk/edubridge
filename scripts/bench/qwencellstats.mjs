@@ -16,10 +16,15 @@ for (const model of MODELS) {
   const path = `test/results/bench-qcell-${model.replace(/[^a-z0-9]/gi, "")}.jsonl`;
   if (!existsSync(path)) { console.log(`\n## ${model}: no store yet`); continue; }
   const lines = readFileSync(path, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
-  const keys = new Set(lines.map((r) => r.key));
-  const dup = lines.length - keys.size;
   const settled = lines.filter((r) => r.settled !== false);
-  console.log(`\n## ${model}   (${settled.length} settled / ${lines.length} lines${dup ? `  !!! ${dup} DUPLICATE KEYS — contaminated` : ""})`);
+  // Contamination = two SETTLED records for one key (two processes on one
+  // log). An unsettled abort followed by its settled retry is the store's
+  // resume contract, not contamination — v1 of this line counted those and
+  // cried wolf over a normal resume.
+  const dup = settled.length - new Set(settled.map((r) => r.key)).size;
+  const retried = lines.filter((r) => r.settled === false).length;
+  console.log(`
+## ${model}   (${settled.length} settled / ${lines.length} lines; ${retried} first-round aborts retried${dup ? `  !!! ${dup} DUPLICATE SETTLED KEYS — contaminated` : ""})`);
   let closed = null;
   for (const [item, fixture] of [["②", "F9_real_lowband_A"], ["③", "F7_sourced_but_faceless"]]) {
     const rs = settled.filter((r) => r.call.fixture === fixture).sort((a, b) => a.call.i - b.call.i);
