@@ -1,0 +1,4 @@
+qwen3.8-max-0902: http=200 latency=49305ms zod=true reasoning=1349 
+  head: "{\n  \"criterion_id\": \"A1\",\n  \"verdicts\": [\n   {\n   \"checkpoint_id\": \"persona\",\n   \"verdict\": \"satisfied\",\n   \"evidence_sp"
+qwen3.8-flash: http=200 latency=31240ms zod=true reasoning=2303 
+  head: "{\n  \"criterion_id\": \"A1\",\n  \"verdicts\": [\n   {\n   \"checkpoint_id\": \"persona\",\n   \"verdict\": \"satisfied\",\n   \"evidence_sp"

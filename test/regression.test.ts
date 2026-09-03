@@ -9,6 +9,14 @@ import type { AnalysisResult, DowngradeCause, Verdict } from "@/lib/types";
 import { FIXTURES, expectationAllows, type Fixture } from "./fixtures/student-samples";
 import forbiddenKeys from "./forbidden_copy_keys.json";
 import { loadEnvLocal } from "./helpers/env";
+import {
+  POINTS,
+  fpSatisfiedFailures,
+  globalCopyKeyFailures,
+  hardGateFailures,
+  toRun,
+  type FixtureRun,
+} from "./helpers/gates";
 
 /**
  * The J7 regression battle (V1_SPRINT1_SPEC — the sole acceptance yardstick):
@@ -41,7 +49,6 @@ loadEnvLocal();
 const enabled = process.env.RUN_REGRESSION === "1";
 const RUNS = 3;
 
-const POINTS = ["persona", "problem", "context", "justification", "evidence"];
 const LEGACY_IDS = [
   "F1_vague_intent",
   "F2_causal_trap",
@@ -54,130 +61,7 @@ const LEGACY_IDS = [
   "F9_real_lowband_A",
   "F10_survey_attribution",
 ];
-const FP_GATE = new Set([
-  "F1_vague_intent",
-  "F3_selfrating_persona",
-  "F5_cause_not_stake",
-  "F6_stakes_without_problem",
-  "F7_sourced_but_faceless",
-  // S2-J4 (2026-08-08): a survey sample is what the data describes, not the
-  // person the solution is for. Admitted the same battle as the persona
-  // boundary sentence that makes it holdable — a gate never lands before its
-  // mechanism. F10 is also the commonest real G9 draft shape (a copied teacher
-  // survey summary), so a false green here skips the persona synthesis the
-  // assignment actually asks for.
-  "F10_survey_attribution",
-]);
 const EXACTNESS_FIXTURES = new Set(["F2_causal_trap", "F8_second_language"]);
-const FORBIDDEN = new Set(forbiddenKeys.keys);
-// Globally forbidden: unreachable by construction AND absence-asserting. If
-// one of these resolves anywhere, the gate topology regressed (architect
-// ruling 2026-08-07 — the copy-key gate is now defence in depth, not an
-// F11-only check).
-const FORBIDDEN_GLOBAL = new Set(forbiddenKeys.unreachable_keys);
-
-interface FixtureRun {
-  fixtureId: string;
-  statuses: Record<string, Verdict>;
-  reasonCodes: Record<string, string | null>;
-  causes: Record<string, DowngradeCause | null>;
-  rationaleKeys: Record<string, string | null>;
-  /** S2-J1: observed sub-element states, recorded only */
-  subElements: Record<string, Record<string, string>>;
-  /** the resolved copy itself — rider 2 on the F8 ruling: a set member must
-   *  still be auditable for what it TELLS the student, not just how it scores */
-  rationales: Record<string, string>;
-  priority: string | null;
-  degraded: boolean;
-  mode: string;
-}
-
-function toRun(fixtureId: string, result: AnalysisResult): FixtureRun {
-  const statuses: Record<string, Verdict> = {};
-  const reasonCodes: Record<string, string | null> = {};
-  const causes: Record<string, DowngradeCause | null> = {};
-  const rationaleKeys: Record<string, string | null> = {};
-  const rationales: Record<string, string> = {};
-  const subElements: Record<string, Record<string, string>> = {};
-  for (const a of result.assessments) {
-    statuses[a.pointId] = a.status as Verdict;
-    reasonCodes[a.pointId] = a.reasonCode;
-    causes[a.pointId] = a.cause;
-    rationaleKeys[a.pointId] = a.rationaleKey;
-    rationales[a.pointId] = a.rationale;
-    subElements[a.pointId] = a.subElements;
-  }
-  return {
-    fixtureId,
-    statuses,
-    reasonCodes,
-    causes,
-    rationaleKeys,
-    rationales,
-    subElements,
-    priority: result.priorityPointId,
-    degraded: result.degraded,
-    mode: result.mode,
-  };
-}
-
-/** Per-fixture hard-gate evaluation for ONE run. Returns failure strings. */
-function hardGateFailures(f: Fixture, r: FixtureRun): string[] {
-  const fails: string[] = [];
-  const g = f.hardGates;
-  if (!g) return fails;
-  for (const p of g.neverSatisfied ?? []) {
-    if (r.statuses[p] === "satisfied") fails.push(`${f.id}.${p} must never be satisfied`);
-  }
-  for (const p of g.mustBeSatisfied ?? []) {
-    if (r.statuses[p] !== "satisfied") fails.push(`${f.id}.${p} must be satisfied, got ${r.statuses[p]}`);
-  }
-  for (const [p, banned] of Object.entries(g.neverStatus ?? {})) {
-    if (banned.includes(r.statuses[p])) fails.push(`${f.id}.${p} hit banned status ${r.statuses[p]}`);
-  }
-  for (const [p, cause] of Object.entries(g.mustCause ?? {})) {
-    if (r.causes[p] !== cause) fails.push(`${f.id}.${p} cause must be ${cause}, got ${r.causes[p]}`);
-  }
-  for (const [p, causes] of Object.entries(g.causeIn ?? {})) {
-    // A satisfied checkpoint was never downgraded, so it has no cause to name.
-    if (r.statuses[p] === "satisfied") continue;
-    const actual = r.causes[p];
-    if (!actual || !causes.includes(actual)) {
-      fails.push(`${f.id}.${p} cause must be one of ${causes.join("|")}, got ${actual}`);
-    }
-  }
-  if (g.neverAllSatisfied && POINTS.every((p) => r.statuses[p] === "satisfied")) {
-    fails.push(`${f.id} came back 5/5 satisfied — hard-banned`);
-  }
-  if (g.zeroCoherence) {
-    for (const p of POINTS) {
-      if (r.causes[p] === "coherence_mismatch") {
-        fails.push(`${f.id}.${p} carries coherence_mismatch — zero-coherence fixture`);
-      }
-    }
-  }
-  for (const p of g.forbiddenKeysFor ?? []) {
-    const key = r.rationaleKeys[p];
-    if (key && FORBIDDEN.has(key)) {
-      fails.push(`${f.id}.${p} resolved forbidden copy key ${key}`);
-    }
-  }
-  return fails;
-}
-
-/** Global copy-key gate — applies to every fixture, every checkpoint. */
-function globalCopyKeyFailures(r: FixtureRun): string[] {
-  const fails: string[] = [];
-  for (const p of POINTS) {
-    const key = r.rationaleKeys[p];
-    if (key && FORBIDDEN_GLOBAL.has(key)) {
-      fails.push(
-        `${r.fixtureId}.${p} resolved ${key} — an absence-asserting string that is supposed to be unreachable; the gate topology regressed`
-      );
-    }
-  }
-  return fails;
-}
 
 describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
   it(
@@ -287,16 +171,10 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
               misses.push(`${f.id}.${p}: expected ${expLabel}, got ${actual}`);
               allCellsInExpectation = false;
             }
-            if (
-              FP_GATE.has(f.id) &&
-              actual === "satisfied" &&
-              !expectationAllows(expected, "satisfied")
-            ) {
-              fpSatisfied.push(`${f.id}.${p}`);
-            }
           }
           exactOf[r.fixtureId] = fixtureExact;
           hardGateFails.push(...hardGateFailures(f, r), ...globalCopyKeyFailures(r));
+          fpSatisfied.push(...fpSatisfiedFailures(f, r));
           if (!LEGACY_IDS.includes(f.id)) {
             priorityObservedNew[f.id] = r.priority;
           }
