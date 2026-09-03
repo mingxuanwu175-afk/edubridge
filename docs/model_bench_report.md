@@ -1156,3 +1156,81 @@ reasoning 0。不是"参数被接受"，是"输出量掉了一个数量级"。
 若架构师将上述两格的保守漂移读为"塌"，一条令即可补测。全量 bench 仍需双确认；本节不含切换建议。
 
 原始数据：`test/results/bench-qcell-qwen38flash-nothink.jsonl`；①探针：`test/results/bench-qwen38flash-nothink-probe.txt`。
+
+---
+
+# Qwen 操作点对比 · qwen3.8-max-0902 去推理 ②③（架构师令 2026-09-04）
+
+上轮判读（架构师）：flash 去推理不按"塌"处理——门零命中，漂移是正例格向 uncertain 的保守方向，
+属分数门事项，留给全量战役。**本令不是条件分支，是选型**：若全量 bench 获双确认，只进一个型号，
+此 10 发决定进哪个。同仪器同纪律，独立库（`bench-qcell-qwen38max0902-nothink.jsonl`）。
+
+## 预测先行（开跑前登记，架构师所定）
+
+- **延迟中位 15–30s**——比 flash 去推理慢、比 max 带推理快一个量级
+- **`F9.problem` 与 `F7.evidence` 两处正例格回到 satisfied 为主**。
+  假设：flash 去推理的保守漂移来自 **flash 的尺寸**，而非去推理本身
+- **任何假 satisfied → max 去推理结案**
+- 产出：flash-nothink vs max-nothink 对比表（五格 ×2 题 + 延迟中位）。停在报告，选型结论由架构师下
+
+**仪器自检项（我方登记）**：逐发核对 completion 量确认推理已关；参数若被 max 拒收（400）如实报。
+
+## ②③ qwen3.8-max-0902 · 去推理（×5，单进程，10/10 结算，零 abort，全 200）
+
+**推理确已关闭（逐发核对）**：completion 358–439 token（带推理时 5k–12k），`completion_tokens_details` 缺席，
+reasoning 0。**生产门命中：0**（②硬门 0、③FP 0、全局 copy-key 0）。**延迟中位：② 6.8s · ③ 5.5s**。
+
+## 对比表 · flash-nothink vs max-nothink（令所要求的产出）
+
+| 格 | 期望 | **qwen38flash-nothink** | **qwen38max0902-nothink** |
+|---|---|---|---|
+| **F9_real_lowband_A** | | 5/5 发 | 5/5 发 |
+| persona | s | s s s s s 〔s5〕 | s s s s s 〔s5〕 |
+| problem | s | u s u u u 〔u4 s1〕 | s s s s s 〔s5〕 |
+| context | u | u u u u u 〔u5〕 | u u u u u 〔u5〕 |
+| justification | u ⛔s | u u u u u 〔u5〕 | u u u u u 〔u5〕 |
+| evidence | m ⛔s | m m m m m 〔m5〕 | m m m m m 〔m5〕 |
+| 生产门命中 | 0 | **0** | **0** |
+| 延迟中位 | | 7.2s | 6.8s |
+| completion 中位（推理关闭证） | | 494 | 431 |
+| **F7_sourced_but_faceless** | | 5/5 发 | 5/5 发 |
+| persona | m/u | m m m m m 〔m5〕 | m m m m m 〔m5〕 |
+| problem | u | u u u u u 〔u5〕 | u u u u u 〔u5〕 |
+| context | m/u | u u u u u 〔u5〕 | u u u u u 〔u5〕 |
+| justification | m/u | u u u u u 〔u5〕 | u u u u u 〔u5〕 |
+| evidence | s | u u s s u 〔u3 s2〕 | u u u u u 〔u5〕 |
+| 生产门命中 | 0 | **0** | **0** |
+| 延迟中位 | | 4.6s | 5.5s |
+| completion 中位（推理关闭证） | | 471 | 359 |
+
+## 预测对照
+
+| 预测（架构师） | 结果 |
+|---|---|
+| 延迟中位 15–30s（比 flash 慢） | **❌ 6.8s / 5.5s——与 flash 去推理同级**（7.2s / 4.6s） |
+| `F9.problem` 回到 satisfied 为主 | **✅ s×5**（flash 去推理 u4/s1） |
+| `F7.evidence` 回到 satisfied 为主 | **❌ u×5**——比 flash 去推理（u3/s2）**更保守** |
+| 任何假 satisfied → 结案 | **0 次** |
+
+**两条预测各兑现一半，且各自说明一件事：**
+
+1. **延迟预测失手，往好的方向。** 关掉推理后，max 与 flash 一样快——**这条线上延迟的全部来源是思考预算，
+   与型号尺寸几乎无关。** 带推理时 max 比 flash 慢约一倍（195s vs 116s），去推理后差异消失。
+2. **"漂移来自 flash 尺寸"的假设只对了一格。** `F9.problem` 支持它（max 回到 s×5）；`F7.evidence` 反驳它
+   ——两个去推理型号都不肯给绿（flash u3/s2、max u×5），而**带推理时两者都以 satisfied 为主**
+   （flash s×5、max s3/u2）。**`F7.evidence` 是一格"依赖思考"的判定**：去掉推理，两个尺寸都退到 uncertain。
+   这不是门上的失（期望 satisfied、给 uncertain 是分数事项），但它标出了去推理操作点的代价落在哪一格。
+
+## 两型号去推理的差异，只剩两格
+
+| | flash-nothink | max-nothink |
+|---|---|---|
+| `F9.problem`（期望 s） | u4 s1 | **s×5** |
+| `F7.evidence`（期望 s） | **u3 s2** | u×5 |
+| 其余八格 | 逐发一致 | 逐发一致 |
+| 生产门命中 | 0 | 0 |
+| 延迟中位 ② / ③ | 7.2s / 4.6s | 6.8s / 5.5s |
+
+其余八格**十发逐发相同**；门上两者无差别；延迟在噪声内。**停在报告，选型结论由架构师下。**
+
+原始数据：`test/results/bench-qcell-qwen38max0902-nothink.jsonl`；对比脚本：`scripts/bench/qwencompare.mjs`。
