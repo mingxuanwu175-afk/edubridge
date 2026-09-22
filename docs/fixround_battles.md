@@ -39,8 +39,6 @@ and may never become exam material.
 - PX-7: only a cell coming back missing is a break. A satisfied↔uncertain move is recorded under the ★2 rule and does not stop anything;
 - PX-4/5: recorded, not gated beyond the two hard gates above.
 
-**Result**: _(appended after the battle)_
-
 **Result (fired 2026-09-23 03:24 SGT, after the prediction commit cabe37c) — EVERY GATE GREEN, and every declared set held.**
 
 `claude-sonnet-5`, effort `low`. Scan 557 s, FA 67 s, PX 236 s. Results: `test/results/regression-2026-09-22T19-33-56-063Z.json`, `test/results/fa-battle-2026-09-22T19-33-57-497Z.json`, `test/results/px-A.json`.
@@ -51,15 +49,15 @@ Scan 82 / 83 / 83, zero false greens, zero hard-gate failures, zero gate-crossin
 
 | # | justification | evidence | what it settles |
 |---|---|---|---|
-| PX-1 | missing,  ×3 | satisfied | the layer-1 lock is exactly as the investigation found |
-| PX-2 | missing,  ×3 | missing | same |
-| PX-3 | missing,  ×3 | missing | same — the negative control |
+| PX-1 | missing, `restates_cause` ×3 | satisfied | the layer-1 lock is exactly as the investigation found |
+| PX-2 | missing, `restates_cause` ×3 | missing | same |
+| PX-3 | missing, `restates_cause` ×3 | missing | same — the negative control |
 | PX-4 | missing ×3 | missing | a cause-shaped consequence does not pass |
 | PX-5 | satisfied | **satisfied** ×3, both halves present | a photo described in words carries evidence |
 | PX-6 | satisfied | **uncertain ×3, never satisfied** | the J2 gate holds |
 | PX-7 | satisfied | satisfied | all five satisfied ×3 |
 
-**J2 closes as a question about which span gets quoted, not a false green**: with the bare image line and the survey clause gone, evidence came back uncertain in all three runs. Twice it resolved  — correctly, because the persona line still carries survey percentages — and once .
+**J2 closes as a question about which span gets quoted, not a false green**: with the bare image line and the survey clause gone, evidence came back uncertain in all three runs. Twice it resolved `evidence.reason_codes.unsourced_claim.quantified` — correctly, because the persona line still carries survey percentages — and once it came back with cause `coherence_mismatch`.
 
 **PX-5 is the cell worth watching**: with the photo described in a sentence and the evidence section deleted, evidence is satisfied with both halves present in all three runs. It is inside the declared set, so it is recorded, not a break.
 
