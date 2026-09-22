@@ -160,6 +160,10 @@ export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unk
       .map((s) => [s.id, { type: "string", enum: ["present", "absent", "unclear"] }])
   );
 
+  // Round 4: evidence_role exists only where the pack declares a dual-role
+  // policy to feed. A1 does, so its schema is byte-identical; a board without
+  // one is not asked for a classification nothing would read.
+  const dualRole = Boolean(criterion.judgment_rules.dual_role);
   return {
     type: "object",
     additionalProperties: false,
@@ -170,7 +174,7 @@ export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unk
       "satisfied",
       "uncertain",
       "missing",
-      "evidence_role",
+      ...(dualRole ? ["evidence_role"] : []),
       "priority_checkpoint_id",
       "next_question_id",
     ],
@@ -216,10 +220,14 @@ export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unk
       satisfied: { type: "array", items: { type: "string" } },
       uncertain: { type: "array", items: { type: "string" } },
       missing: { type: "array", items: { type: "string" } },
-      evidence_role: {
-        type: "string",
-        enum: ["problem_exists", "supports_justification", "unclear"],
-      },
+      ...(dualRole
+        ? {
+            evidence_role: {
+              type: "string",
+              enum: ["problem_exists", "supports_justification", "unclear"],
+            },
+          }
+        : {}),
       priority_checkpoint_id: nullableString,
       next_question_id: nullableString,
     },

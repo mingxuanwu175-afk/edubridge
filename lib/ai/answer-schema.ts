@@ -63,8 +63,12 @@ export type AnswerVerdict = z.infer<typeof AnswerVerdictSchema>;
  * model was forced to produce rather than one it found.
  */
 export function buildAnswerJsonSchema(
-  subElementIds: readonly string[] = []
+  subElementIds: readonly string[] = [],
+  // Round 4: only a pack with a dual-role policy is asked for evidence_role.
+  // Default true, so every existing call — and A1 — is byte-identical.
+  opts: { evidenceRole?: boolean } = {}
 ): Record<string, unknown> {
+  const evidenceRole = opts.evidenceRole ?? true;
   const nullableString = { type: ["string", "null"] };
   return {
     type: "object",
@@ -73,7 +77,7 @@ export function buildAnswerJsonSchema(
       "verdict",
       "reason_code",
       "frame_link",
-      "evidence_role",
+      ...(evidenceRole ? ["evidence_role"] : []),
       "sub_elements",
       "evidence_span",
     ],
@@ -81,10 +85,14 @@ export function buildAnswerJsonSchema(
       verdict: { type: "string", enum: ["satisfied", "missing"] },
       reason_code: nullableString,
       frame_link: { type: "string", enum: ["same", "different", "unclear"] },
-      evidence_role: {
-        type: "string",
-        enum: ["problem_exists", "supports_justification", "unclear"],
-      },
+      ...(evidenceRole
+        ? {
+            evidence_role: {
+              type: "string",
+              enum: ["problem_exists", "supports_justification", "unclear"],
+            },
+          }
+        : {}),
       // Only the target checkpoint's ids — this path judges one checkpoint, so
       // unlike the scan schema there is nothing to filter afterwards.
       sub_elements: {

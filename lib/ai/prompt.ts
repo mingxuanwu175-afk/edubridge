@@ -43,6 +43,10 @@ export function buildSystemPrompt(criterion: Criterion): string {
   // what stays here is the skeleton every board shares.
   const f = criterion.prompts;
   const s = f.scan;
+  // evidence_role is asked for only where a dual-role policy reads it.
+  const roleLine = criterion.judgment_rules.dual_role
+    ? '  "evidence_role": "problem_exists" | "supports_justification" | "unclear",\n'
+    : "";
   const idUnion = criterion.checkpoints
     .slice()
     .sort((a, b) => a.order - b.order)
@@ -144,8 +148,7 @@ ${s.rule_8}
   "satisfied": [checkpoint_id, ...],
   "uncertain": [checkpoint_id, ...],
   "missing": [checkpoint_id, ...],
-  "evidence_role": "problem_exists" | "supports_justification" | "unclear",
-  "project_frame": { "user_span": string | null, "problem_span": string | null },
+${roleLine}  "project_frame": { "user_span": string | null, "problem_span": string | null },
   "priority_checkpoint_id": checkpoint_id | null,   // advisory; host recomputes
   "next_question_id": null                           // host selects; always null
 }

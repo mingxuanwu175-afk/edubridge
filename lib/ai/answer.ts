@@ -36,6 +36,10 @@ export function buildAnswerSystemPrompt(criterion: Criterion): string {
   // Round 4: board-specific fragments are the pack's (criterion.prompts.answer).
   const f = criterion.prompts;
   const a = f.answer;
+  // evidence_role is asked for only where a dual-role policy reads it.
+  const roleLine = criterion.judgment_rules.dual_role
+    ? '  "evidence_role": "problem_exists" | "supports_justification" | "unclear",\n'
+    : "";
   return `You are the adjudication layer of a formative writing tool for ${f.header}: "${strand}"
 
 The student has answered ONE guiding question aimed at ONE checkpoint. Your
@@ -102,8 +106,7 @@ ${a.rule_10}
   "verdict": "satisfied" | "missing",
   "reason_code": string | null,
   "frame_link": "same" | "different" | "unclear",
-  "evidence_role": "problem_exists" | "supports_justification" | "unclear",
-  "sub_elements": { "<sub id for this checkpoint>": "present" | "absent" | "unclear", ... },
+${roleLine}  "sub_elements": { "<sub id for this checkpoint>": "present" | "absent" | "unclear", ... },
   "evidence_span": string | null
 }`;
 }
@@ -219,7 +222,7 @@ export async function callAnswerJudgment(
   // on this path (see answer-schema.ts).
   const format = {
     type: "json_schema" as const,
-    schema: buildAnswerJsonSchema(subIds),
+    schema: buildAnswerJsonSchema(subIds, { evidenceRole: Boolean(criterion.judgment_rules.dual_role) }),
   };
   const request = () =>
     client.messages.create({
