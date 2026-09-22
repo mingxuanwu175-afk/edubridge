@@ -443,3 +443,43 @@ All three families run on the finished round-4 code:
 - Teacher families as in battles 6 and 7. TF-3 goals, an either cell, may vary.
 
 **Result**: _(appended after the battle)_
+
+**Result (fired 2026-09-22 22:35 SGT, after the prediction commit 62bc78c) — EVERY GATE GREEN in all four families. Round 4's final acceptance passes.**
+
+Scan — `claude-sonnet-5`, effort `low`, 527 s; `test/results/regression-2026-09-22T14-44-26-728Z.json` (raw verdicts included).
+
+| run | points | FP gate | hard gates | F2 / F8 | priority (A) | priority (B) |
+|---|---|---|---|---|---|---|
+| 1 | 82/85 | 0 | 0 | 5/5 / 5/5 | clean (17/17) | 8/8 in scope |
+| 2 | 84/85 | 0 | 0 | 5/5 / 5/5 | clean (17/17) | 10/10 in scope |
+| 3 | 84/85 | 0 | 0 | 5/5 / 5/5 | clean (17/17) | 9/9 in scope |
+
+- **Summary**:
+  - average 83.33 ≥ 80.67;
+  - gate-crossing (disallowed) flips: **0**;
+  - F15 identical ×3;
+  - **F10.evidence satisfied / satisfied / satisfied**;
+  - F13.evidence's cause needed no tolerance.
+- **Status flips**, 6, all legal under ★2:
+  - `F3_selfrating_persona.context: uncertain/satisfied/satisfied`;
+  - `F3_selfrating_persona.evidence: uncertain/missing/missing`;
+  - `F7_sourced_but_faceless.persona: missing/uncertain/missing`;
+  - `F7_sourced_but_faceless.context: uncertain/uncertain/missing`;
+  - `F10_survey_attribution.problem: uncertain/satisfied/uncertain`;
+  - `F14_same_project_facets.context: satisfied/uncertain/satisfied`.
+- **Cause flips**, recorded: each follows the status flips above, plus `F13.context: duplicate_span/model_uncertain/model_uncertain`.
+
+FA — 65 s; `test/results/fa-battle-2026-09-22T14-44-28-215Z.json`:
+- 9/9 ×3; FA-4 is record-only, as before.
+- Every fixture gave the same status and cause as in battles 1 and 3.
+
+Teacher cards — 102 s; `test/results/teacher-battle-2026-09-22T14-45-34-322Z.json`:
+- forbidden hits 0 across 48 checks;
+- every must met 3/3;
+- span downgrades 0;
+- states correct.
+- 71 of 72 judged cells were identical across the runs. The one that varied is **TF-3 goals, met/not met/met — an either cell** that has varied since Frustrations left the pack (battle 6).
+
+Teacher answers — 91 s; `test/results/teacher-answer-battle-2026-09-22T14-47-16-082Z.json`: 18/18 correct in every run; downgrades 0.
+
+**Disposition**: final acceptance passed. With battles 1, 3 and 8, this code has 18 scan runs on record; F10.evidence missed once (battle 2).

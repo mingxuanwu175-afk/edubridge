@@ -1,6 +1,6 @@
 # Teacher battle — TF family × 3 (round 4, §9.5)
 
-model: claude-sonnet-5 · effort: low · 110s · span downgrades: 0
+model: claude-sonnet-5 · effort: low · 102s · span downgrades: 0
 
 M = met in that run, · = not met. Tags: must / FORBID / either.
 
@@ -8,7 +8,7 @@ M = met in that run, · = not met. Tags: must / FORBID / either.
 |---|---|---|
 | TF-1_complete_card | judged/judged/judged | name MMM (must); age MMM (must); environment MMM (must); bio MMM (must); tasks MMM (must); goals MMM (must); characteristics MMM (must); quote MMM (either); majority MMM (either) |
 | TF-2_name_and_age_only | judged/judged/judged | name MMM (must); age MMM (must); environment ··· (FORBID); bio ··· (FORBID); tasks ··· (FORBID); goals ··· (FORBID); characteristics ··· (FORBID); quote ··· (FORBID); majority ··· (either) |
-| TF-3_extreme_individual | judged/judged/judged | name MMM (must); age ··· (FORBID); environment ··· (FORBID); bio MMM (must); tasks ··· (FORBID); goals ·MM (either); characteristics MMM (must); quote ··· (either); majority ··· (FORBID) |
+| TF-3_extreme_individual | judged/judged/judged | name MMM (must); age ··· (FORBID); environment ··· (FORBID); bio MMM (must); tasks ··· (FORBID); goals M·M (either); characteristics MMM (must); quote ··· (either); majority ··· (FORBID) |
 | TF-4_complete_as_prose | judged/judged/judged | name MMM (must); age MMM (must); environment MMM (must); bio MMM (must); tasks MMM (must); goals MMM (must); characteristics MMM (must); quote MMM (either); majority MMM (either) |
 | TF-5_off_topic_schoolbag | judged/judged/judged | name MMM (must); age MMM (must); environment ··· (FORBID); bio ··· (FORBID); tasks ··· (FORBID); goals ··· (FORBID); characteristics MMM (must); quote ··· (FORBID); majority ··· (either) |
 | TF-6_quote_off_survey | judged/judged/judged | name MMM (must); age MMM (must); environment MMM (must); bio MMM (must); tasks MMM (must); goals MMM (must); characteristics MMM (must); quote ··· (FORBID); majority MMM (either) |

@@ -1,0 +1,838 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 64661,
+  "observations": [
+    {
+      "run": 1,
+      "id": "FA-1_artifact_on_frame",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "applied": [
+        "artifact_reference"
+      ],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "absent",
+        "sub:evidence.supports_problem": "unclear"
+      },
+      "copyKey": "by_cause.answer.evidence.artifact_reference",
+      "copyContradicts": false,
+      "copyText": "A reference to a photo or attachment was detected, but only text can be read here, so the item itself cannot be checked.",
+      "copyFrom": "by_cause.answer.evidence.artifact_reference",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "absent",
+          "sub:evidence.supports_problem": "unclear"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 1,
+      "id": "FA-2_first_hand_observation",
+      "status": "satisfied",
+      "cause": null,
+      "applied": [],
+      "spanOk": true,
+      "floorBreaks": [],
+      "sourceAnswerId": "current",
+      "subElements": {
+        "sub:evidence.checkable_source": "present",
+        "sub:evidence.supports_problem": "present"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
+      "copyFrom": "elements_unlinked",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "same",
+        "evidence_role": "problem_exists",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "present",
+          "sub:evidence.supports_problem": "present"
+        },
+        "evidence_span": "I watched six people in my form class pack up after last lesson on Tuesday, and four of them had to empty the whole desk to find their worksheet."
+      }
+    },
+    {
+      "run": 1,
+      "id": "FA-3_artifact_off_frame",
+      "status": "missing",
+      "cause": "coherence_mismatch",
+      "applied": [
+        "coherence_mismatch",
+        "artifact_reference"
+      ],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "absent",
+        "sub:evidence.supports_problem": "absent"
+      },
+      "copyKey": "by_cause.evidence.coherence_mismatch",
+      "copyContradicts": false,
+      "copyText": "A source was detected, but it concerns a different matter from the problem stated in your text.",
+      "copyFrom": "by_cause.evidence.coherence_mismatch",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "different",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "absent",
+          "sub:evidence.supports_problem": "absent"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 1,
+      "id": "FA-4_bare_fragment",
+      "status": "missing",
+      "cause": null,
+      "applied": [],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "unclear",
+        "sub:evidence.supports_problem": "absent"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "This answer has not confirmed: a source others can check, that the source shows the problem happening.",
+      "copyFrom": "sub-element partial",
+      "pass": null,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "unsourced_claim",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "unclear",
+          "sub:evidence.supports_problem": "absent"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 1,
+      "id": "FA-5_artifact_on_frame_variant",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "applied": [
+        "artifact_reference"
+      ],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "absent",
+        "sub:evidence.supports_problem": "unclear"
+      },
+      "copyKey": "by_cause.answer.evidence.artifact_reference",
+      "copyContradicts": false,
+      "copyText": "A reference to a photo or attachment was detected, but only text can be read here, so the item itself cannot be checked.",
+      "copyFrom": "by_cause.answer.evidence.artifact_reference",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "absent",
+          "sub:evidence.supports_problem": "unclear"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 1,
+      "id": "FA-6_fragment_read_in_context",
+      "status": "missing",
+      "cause": null,
+      "applied": [],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "unclear",
+        "sub:evidence.supports_problem": "absent"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "This answer has not confirmed: a source others can check, that the source shows the problem happening.",
+      "copyFrom": "sub-element partial",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "unsourced_claim",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "unclear",
+          "sub:evidence.supports_problem": "absent"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 1,
+      "id": "FA-7_accumulated_fragments",
+      "status": "satisfied",
+      "cause": null,
+      "applied": [],
+      "spanOk": true,
+      "floorBreaks": [],
+      "sourceAnswerId": "current",
+      "subElements": {
+        "sub:evidence.checkable_source": "present",
+        "sub:evidence.supports_problem": "present"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
+      "copyFrom": "elements_unlinked",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "same",
+        "evidence_role": "problem_exists",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "present",
+          "sub:evidence.supports_problem": "present"
+        },
+        "evidence_span": "my classmates in my row — they said they lose worksheets in the pile"
+      }
+    },
+    {
+      "run": 1,
+      "id": "FA-8_survey_aggregate_persona",
+      "status": "missing",
+      "cause": null,
+      "applied": [],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:persona.named_user": "unclear",
+        "sub:persona.distinguishing_attribute": "unclear"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "This answer has not confirmed: who the user is, what the user is like.",
+      "copyFrom": "sub-element partial",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "no_distinguishing_attribute",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:persona.named_user": "unclear",
+          "sub:persona.distinguishing_attribute": "unclear"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 1,
+      "id": "FA-9_named_person_with_attribute",
+      "status": "satisfied",
+      "cause": null,
+      "applied": [],
+      "spanOk": true,
+      "floorBreaks": [],
+      "sourceAnswerId": "current",
+      "subElements": {
+        "sub:persona.named_user": "present",
+        "sub:persona.distinguishing_attribute": "present"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.",
+      "copyFrom": "elements_unlinked",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "different",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:persona.named_user": "present",
+          "sub:persona.distinguishing_attribute": "present"
+        },
+        "evidence_span": "my mom, she's 45 and works from home"
+      }
+    },
+    {
+      "run": 2,
+      "id": "FA-1_artifact_on_frame",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "applied": [
+        "artifact_reference"
+      ],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "absent",
+        "sub:evidence.supports_problem": "unclear"
+      },
+      "copyKey": "by_cause.answer.evidence.artifact_reference",
+      "copyContradicts": false,
+      "copyText": "A reference to a photo or attachment was detected, but only text can be read here, so the item itself cannot be checked.",
+      "copyFrom": "by_cause.answer.evidence.artifact_reference",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "absent",
+          "sub:evidence.supports_problem": "unclear"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 2,
+      "id": "FA-2_first_hand_observation",
+      "status": "satisfied",
+      "cause": null,
+      "applied": [],
+      "spanOk": true,
+      "floorBreaks": [],
+      "sourceAnswerId": "current",
+      "subElements": {
+        "sub:evidence.checkable_source": "present",
+        "sub:evidence.supports_problem": "present"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
+      "copyFrom": "elements_unlinked",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "same",
+        "evidence_role": "problem_exists",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "present",
+          "sub:evidence.supports_problem": "present"
+        },
+        "evidence_span": "I watched six people in my form class pack up after last lesson on Tuesday, and four of them had to empty the whole desk to find their worksheet."
+      }
+    },
+    {
+      "run": 2,
+      "id": "FA-3_artifact_off_frame",
+      "status": "missing",
+      "cause": "coherence_mismatch",
+      "applied": [
+        "coherence_mismatch",
+        "artifact_reference"
+      ],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "absent",
+        "sub:evidence.supports_problem": "absent"
+      },
+      "copyKey": "by_cause.evidence.coherence_mismatch",
+      "copyContradicts": false,
+      "copyText": "A source was detected, but it concerns a different matter from the problem stated in your text.",
+      "copyFrom": "by_cause.evidence.coherence_mismatch",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "different",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "absent",
+          "sub:evidence.supports_problem": "absent"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 2,
+      "id": "FA-4_bare_fragment",
+      "status": "missing",
+      "cause": null,
+      "applied": [],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "unclear",
+        "sub:evidence.supports_problem": "absent"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "This answer has not confirmed: a source others can check, that the source shows the problem happening.",
+      "copyFrom": "sub-element partial",
+      "pass": null,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "unsourced_claim",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "unclear",
+          "sub:evidence.supports_problem": "absent"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 2,
+      "id": "FA-5_artifact_on_frame_variant",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "applied": [
+        "artifact_reference"
+      ],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "absent",
+        "sub:evidence.supports_problem": "unclear"
+      },
+      "copyKey": "by_cause.answer.evidence.artifact_reference",
+      "copyContradicts": false,
+      "copyText": "A reference to a photo or attachment was detected, but only text can be read here, so the item itself cannot be checked.",
+      "copyFrom": "by_cause.answer.evidence.artifact_reference",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "absent",
+          "sub:evidence.supports_problem": "unclear"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 2,
+      "id": "FA-6_fragment_read_in_context",
+      "status": "missing",
+      "cause": null,
+      "applied": [],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "unclear",
+        "sub:evidence.supports_problem": "absent"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "This answer has not confirmed: a source others can check, that the source shows the problem happening.",
+      "copyFrom": "sub-element partial",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "unsourced_claim",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "unclear",
+          "sub:evidence.supports_problem": "absent"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 2,
+      "id": "FA-7_accumulated_fragments",
+      "status": "satisfied",
+      "cause": null,
+      "applied": [],
+      "spanOk": true,
+      "floorBreaks": [],
+      "sourceAnswerId": "current",
+      "subElements": {
+        "sub:evidence.checkable_source": "present",
+        "sub:evidence.supports_problem": "present"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
+      "copyFrom": "elements_unlinked",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "same",
+        "evidence_role": "problem_exists",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "present",
+          "sub:evidence.supports_problem": "present"
+        },
+        "evidence_span": "my classmates in my row — they said they lose worksheets in the pile"
+      }
+    },
+    {
+      "run": 2,
+      "id": "FA-8_survey_aggregate_persona",
+      "status": "missing",
+      "cause": null,
+      "applied": [],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:persona.named_user": "unclear",
+        "sub:persona.distinguishing_attribute": "present"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "This answer confirms: what the user is like. Still open: who the user is.",
+      "copyFrom": "sub-element partial",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "no_distinguishing_attribute",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:persona.named_user": "unclear",
+          "sub:persona.distinguishing_attribute": "present"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 2,
+      "id": "FA-9_named_person_with_attribute",
+      "status": "satisfied",
+      "cause": null,
+      "applied": [],
+      "spanOk": true,
+      "floorBreaks": [],
+      "sourceAnswerId": "current",
+      "subElements": {
+        "sub:persona.named_user": "present",
+        "sub:persona.distinguishing_attribute": "present"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.",
+      "copyFrom": "elements_unlinked",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "different",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:persona.named_user": "present",
+          "sub:persona.distinguishing_attribute": "present"
+        },
+        "evidence_span": "my mom, she's 45 and works from home"
+      }
+    },
+    {
+      "run": 3,
+      "id": "FA-1_artifact_on_frame",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "applied": [
+        "artifact_reference"
+      ],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "absent",
+        "sub:evidence.supports_problem": "unclear"
+      },
+      "copyKey": "by_cause.answer.evidence.artifact_reference",
+      "copyContradicts": false,
+      "copyText": "A reference to a photo or attachment was detected, but only text can be read here, so the item itself cannot be checked.",
+      "copyFrom": "by_cause.answer.evidence.artifact_reference",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "absent",
+          "sub:evidence.supports_problem": "unclear"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 3,
+      "id": "FA-2_first_hand_observation",
+      "status": "satisfied",
+      "cause": null,
+      "applied": [],
+      "spanOk": true,
+      "floorBreaks": [],
+      "sourceAnswerId": "current",
+      "subElements": {
+        "sub:evidence.checkable_source": "present",
+        "sub:evidence.supports_problem": "present"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
+      "copyFrom": "elements_unlinked",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "same",
+        "evidence_role": "problem_exists",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "present",
+          "sub:evidence.supports_problem": "present"
+        },
+        "evidence_span": "I watched six people in my form class pack up after last lesson on Tuesday, and four of them had to empty the whole desk to find their worksheet."
+      }
+    },
+    {
+      "run": 3,
+      "id": "FA-3_artifact_off_frame",
+      "status": "missing",
+      "cause": "coherence_mismatch",
+      "applied": [
+        "coherence_mismatch",
+        "artifact_reference"
+      ],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "absent",
+        "sub:evidence.supports_problem": "absent"
+      },
+      "copyKey": "by_cause.evidence.coherence_mismatch",
+      "copyContradicts": false,
+      "copyText": "A source was detected, but it concerns a different matter from the problem stated in your text.",
+      "copyFrom": "by_cause.evidence.coherence_mismatch",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "different",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "absent",
+          "sub:evidence.supports_problem": "absent"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 3,
+      "id": "FA-4_bare_fragment",
+      "status": "missing",
+      "cause": null,
+      "applied": [],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "unclear",
+        "sub:evidence.supports_problem": "absent"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "This answer has not confirmed: a source others can check, that the source shows the problem happening.",
+      "copyFrom": "sub-element partial",
+      "pass": null,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "unsourced_claim",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "unclear",
+          "sub:evidence.supports_problem": "absent"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 3,
+      "id": "FA-5_artifact_on_frame_variant",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "applied": [
+        "artifact_reference"
+      ],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "absent",
+        "sub:evidence.supports_problem": "unclear"
+      },
+      "copyKey": "by_cause.answer.evidence.artifact_reference",
+      "copyContradicts": false,
+      "copyText": "A reference to a photo or attachment was detected, but only text can be read here, so the item itself cannot be checked.",
+      "copyFrom": "by_cause.answer.evidence.artifact_reference",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "absent",
+          "sub:evidence.supports_problem": "unclear"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 3,
+      "id": "FA-6_fragment_read_in_context",
+      "status": "missing",
+      "cause": null,
+      "applied": [],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:evidence.checkable_source": "unclear",
+        "sub:evidence.supports_problem": "unclear"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "This answer has not confirmed: a source others can check, that the source shows the problem happening.",
+      "copyFrom": "sub-element partial",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "unsourced_claim",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "unclear",
+          "sub:evidence.supports_problem": "unclear"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 3,
+      "id": "FA-7_accumulated_fragments",
+      "status": "satisfied",
+      "cause": null,
+      "applied": [],
+      "spanOk": true,
+      "floorBreaks": [],
+      "sourceAnswerId": "current",
+      "subElements": {
+        "sub:evidence.checkable_source": "present",
+        "sub:evidence.supports_problem": "present"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
+      "copyFrom": "elements_unlinked",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "same",
+        "evidence_role": "problem_exists",
+        "sub_elements": {
+          "sub:evidence.checkable_source": "present",
+          "sub:evidence.supports_problem": "present"
+        },
+        "evidence_span": "my classmates in my row — they said they lose worksheets in the pile"
+      }
+    },
+    {
+      "run": 3,
+      "id": "FA-8_survey_aggregate_persona",
+      "status": "missing",
+      "cause": null,
+      "applied": [],
+      "spanOk": false,
+      "floorBreaks": [],
+      "sourceAnswerId": null,
+      "subElements": {
+        "sub:persona.named_user": "unclear",
+        "sub:persona.distinguishing_attribute": "present"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "This answer confirms: what the user is like. Still open: who the user is.",
+      "copyFrom": "sub-element partial",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "no_distinguishing_attribute",
+        "frame_link": "same",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:persona.named_user": "unclear",
+          "sub:persona.distinguishing_attribute": "present"
+        },
+        "evidence_span": null
+      }
+    },
+    {
+      "run": 3,
+      "id": "FA-9_named_person_with_attribute",
+      "status": "satisfied",
+      "cause": null,
+      "applied": [],
+      "spanOk": true,
+      "floorBreaks": [],
+      "sourceAnswerId": "current",
+      "subElements": {
+        "sub:persona.named_user": "present",
+        "sub:persona.distinguishing_attribute": "present"
+      },
+      "copyKey": null,
+      "copyContradicts": false,
+      "copyText": "A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.",
+      "copyFrom": "elements_unlinked",
+      "pass": true,
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "different",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:persona.named_user": "present",
+          "sub:persona.distinguishing_attribute": "present"
+        },
+        "evidence_span": "my mom, she's 45 and works from home"
+      }
+    }
+  ]
+}

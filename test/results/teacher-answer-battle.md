@@ -1,6 +1,6 @@
 # Teacher answer battle — 18 answers × 3 (round 4, D5, §9.6)
 
-model: claude-sonnet-5 · effort: low · 110s · span downgrades: 0
+model: claude-sonnet-5 · effort: low · 91s · span downgrades: 0
 
 M = met in that run, · = not met.
 
