@@ -68,15 +68,15 @@
 
 | 样本 | criterion | band | 性质 |
 |---|---|---|---|
-| Haorui B3 | B | 7-8 | 真实做工 + 结构化展示（迭代叙事/引用/量化） |
+| the B3 high-band student (real, consented) | B | 7-8 | 真实做工 + 结构化展示（迭代叙事/引用/量化） |
 | Steve B summative | B | 5 | 真实做工 + AI抛光，缺 coded annotation 规范 → 中band封顶 |
-| Ronald（自述） | 总体 | ~5 | "努力≠分数" |
+| the self-rated ~5 interviewee (real, consented)（自述） | 总体 | ~5 | "努力≠分数" |
 | Steve C summative | C | 4-5 | 缺整个 C2、C1 无步骤耗时 |
 | Steve A（三月原始） | A | 3-4 | 真实但无结构（F9 锚点） |
 | Steve D rebuild | D | 3-4 | **AI抛光文本 + 证据空洞** |
 | 真实学生样本 G9（自述） | 书面 | ~3 | 无判断系统用户 |
 
-一句话故事（pitch 用）：纯努力（Steve A）3-4，纯AI抛光（Steve D）3-4，做了但展示不规范（Steve B）5，做了且结构化展示（Haorui）7-8。**分数跟着"可核实的结构化证据"走——EduBridge 做的就是在提交前告诉你缺哪块证据，而不是替你抛光文字。**
+一句话故事（pitch 用）：纯努力（Steve A）3-4，纯AI抛光（Steve D）3-4，做了但展示不规范（Steve B）5，做了且结构化展示（the B3 high-band student (real, consented)）7-8。**分数跟着"可核实的结构化证据"走——EduBridge 做的就是在提交前告诉你缺哪块证据，而不是替你抛光文字。**
 
 ---
 

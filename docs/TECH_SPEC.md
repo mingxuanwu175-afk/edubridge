@@ -21,10 +21,10 @@
 | ② 判断管线 | 规则证否 → LLM 语义证实（强制原文引用）→ 确定性验证 | 工程，非训练 |
 | ③ 信任设计 | 预写解释、原文引用高亮、无分数预测、单主按钮 | 产品设计 |
 
-**打分数据（Haorui 7-8 / Steve 3-4 / Ronald ~5 / the G9 lamp student (real, consented) ~3）的真实用途**：
+**打分数据（the B3 high-band student (real, consented) 7-8 / Steve 3-4 / the self-rated ~5 interviewee (real, consented) ~5 / the G9 lamp student (real, consented) ~3）的真实用途**：
 1. **评测集（golden set）**——8 个 fixture 的来源和判断校准，每次改 prompt/规则跑回归；
 2. **对比素材**——Module 1 高分/低分对比页、LLM prompt 里的 few-shot 对比例子；
-3. **band 分离特征规则**——从 Haorui vs Steve 对比提炼的 R1-R7（迭代叙事、锚定标注、量化、spec引用……）未来直译成 B3 checkpoint。
+3. **band 分离特征规则**——从 the B3 high-band student (real, consented) vs Steve 对比提炼的 R1-R7（迭代叙事、锚定标注、量化、spec引用……）未来直译成 B3 checkpoint。
 
 "对比高分低分找不同"这个直觉**完全正确**，错的只是"训练"这个机制——对比由人（和我）做一次，产物是规则和范例，不是权重。
 
@@ -164,7 +164,7 @@ Reducer 内置两条铁律：过期 seq 丢弃；`applyStatus` 单调（✅ 不�
 - **fixtures**（`A1_judgment_design.md` §8，8条）：F1 空洞意图 / F2 the G9 lamp student (real, consented) because陷阱 / F3 90%自评陷阱 / F4 PRD满分例 / F5 因果非利害 / F6 有利害无问题 / F7 有来源无人物 / F8 二语语法意思完整。
 - **回归门槛**：verdict ≥36/40；F1/F3/F5/F6/F7 误判 satisfied=0；priority 8/8；F2、F8 满分；同 prompt 跑3次输出一致。
 - 触发时机：改 prompt / lexicon / 模型 / merge 逻辑 前后必跑。
-- 校准阶梯：Haorui 7-8、Ronald ~5、Steve 3-4、the G9 lamp student (real, consented) ~3（作用见 §0）。
+- 校准阶梯：the B3 high-band student (real, consented) 7-8、the self-rated ~5 interviewee (real, consented) ~5、Steve 3-4、the G9 lamp student (real, consented) ~3（作用见 §0）。
 - Demo 后：30 份真实提交 → ○△✗ 标注（映射 satisfied/uncertain/missing）→ 扩至 ~150 判定点。
 
 ## 8. 失败模式与保险（约90分钟，全上）
@@ -190,7 +190,7 @@ Reducer 内置两条铁律：过期 seq 丢弃；`applyStatus` 单调（✅ 不�
 |---|---|---|
 | B2 pack | 教师 8 行 grid 直译为 checkpoints（≥3方案/sketches+photos/材料工艺/testing vs spec/coded annotations/tables/conclusion/modifications） | ★★★ grid 已 OCR |
 | B3 pack | R1-R7 规则（迭代叙事/锚定标注/量化/spec引用/受力分析/测试解读/组织性） | ★★★ 对比分析已完成 |
-| Vision 输入 | B/C 作业以图为主；Ronald 流失触发器="不能读图立刻关" | V2，B2 上线前必须 |
+| Vision 输入 | B/C 作业以图为主；the self-rated ~5 interviewee (real, consented) 流失触发器="不能读图立刻关" | V2，B2 上线前必须 |
 | Guided Build | 内部四态 uncertain 已预留 | V1.5 |
 | per-school pack | 任务层教师自助配置 | V2+ |
 | 轻量分类器 | 数百标注后做成本/一致性优化 | V2+，见 §0 |

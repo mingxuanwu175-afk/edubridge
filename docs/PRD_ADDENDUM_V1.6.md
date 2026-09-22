@@ -3,7 +3,7 @@
 > ⚠ **Part 2（Demo PRD）为历史**；总路线以 `docs/ROADMAP_V2.md` 为准。Part 1 的 R8（扩展顺序 A1→B2→B3）已被产品负责人推翻。
 
 > 本文档是对 `EduBridge_PRD_V1.5` 的增量修订，不替代原文。结构：Part 1 = 整体产品PRD修订清单；Part 2 = Demo PRD（独立部分）；Part 3 = 开放决策。
-> 修订依据（2026-08-05 新证据）：官方《MYP Design Guide 2015》criterion A-D 全部年级评分表（`docs/source_rubrics/myp_design_guide_2015_criteria.md`）；XCL教师 B2 任务评分表 OCR（`docs/source_rubrics/xcl_teacher_rubric_and_exemplars.md`）；Haorui(7-8) vs Steve(3-4) B3 对比分析（`docs/student_work_notes/b3_contrast_haorui_vs_steve.md`）；G9 学生作业图像记录（`docs/student_work_notes/g9_student_work_images.md`）；Ronald / the G9 lamp student (real, consented) 访谈逐字稿（`docs/interviews/`）。
+> 修订依据（2026-08-05 新证据）：官方《MYP Design Guide 2015》criterion A-D 全部年级评分表（`docs/source_rubrics/myp_design_guide_2015_criteria.md`）；XCL教师 B2 任务评分表 OCR（`docs/source_rubrics/xcl_teacher_rubric_and_exemplars.md`）；the B3 high-band student (real, consented)(7-8) vs Steve(3-4) B3 对比分析（`docs/student_work_notes/b3_contrast_highband_vs_steve.md`）；G9 学生作业图像记录（`docs/student_work_notes/g9_student_work_images.md`）；the self-rated ~5 interviewee (real, consented) / the G9 lamp student (real, consented) 访谈逐字稿（`docs/interviews/`）。
 
 ---
 
@@ -16,7 +16,7 @@
 - 模块改名：`A1 · Identify a Need`；副标题用官方 strand i 原文
 - 交付物称 `Problem Statement`；五个检查项统一叫 **checkpoint**（UI 禁用 "scoring point/评分点"）
 - schema 预留 `A4 = Design Brief` 为独立模块
-- **新增 Module 1 内容页：「A1 和 A4 的区别」。** 依据：Ronald 原话 *"we wrote a design brief, we also wrote the problem statement. For me the two things are extremely similar. I don't see why they are two parts."* —— 学生真实分不清，这是一个高价值解释点，也是命名修正的用户侧证据。
+- **新增 Module 1 内容页：「A1 和 A4 的区别」。** 依据：the self-rated ~5 interviewee (real, consented) 原话 *"we wrote a design brief, we also wrote the problem statement. For me the two things are extremely similar. I don't see why they are two parts."* —— 学生真实分不清，这是一个高价值解释点，也是命名修正的用户侧证据。
 
 ### R2. 判断架构重写：「规则优先」→「规则证否 + LLM证实 + 引用验证」
 
@@ -59,35 +59,35 @@ Content Pack = 官方层 + 任务层
 | 误解 | 来源原话 | 对应纠正 |
 |---|---|---|
 | 长度=质量 | the G9 lamp student (real, consented)：*"我写的太多他说不简洁给个三分，写的太少又说我没好好写也给个三分"* | checkpoint 满足与否与长度无关；展示"短而满足"与"长而空洞"对比 |
-| A1≈A4 | Ronald：*"design brief 和 problem statement 极其相似，不懂为什么是两部分"* | A1=论证需求存在，A4=汇总研究后的设计任务定义 |
-| 努力=分数 | Ronald：*"锁在家里三天只做design，还是只有5分"* | band 上移靠命中 strand 动词（explain→justify→detail），不靠时长 |
+| A1≈A4 | the self-rated ~5 interviewee (real, consented)：*"design brief 和 problem statement 极其相似，不懂为什么是两部分"* | A1=论证需求存在，A4=汇总研究后的设计任务定义 |
+| 努力=分数 | the self-rated ~5 interviewee (real, consented)：*"锁在家里三天只做design，还是只有5分"* | band 上移靠命中 strand 动词（explain→justify→detail），不靠时长 |
 | 做了=会被看见 | Steve 案例：实物工艺真实存在，页面无标注无测量无迭代叙事 → 3-4 | "done ≠ shown"；evidence checkpoint 的存在意义 |
 | 模板填完=完成 | the G9 lamp student (real, consented)：*"它上面写什么我就写什么"* + *"我会对一下有没有什么东西没写"* | 存在检查≠质量检查；这正是产品要补的那一层 |
 
 ### R6. 三类缺失类型获得实证锚点（更新原分类框架）
 
-- **表达问题（done_not_shown）**：Steve B3 = 教科书案例。实物box joint/wing nut真实做了，但照片无标注、无测量、无 before→after、无 spec 引用 → 3-4。而 Haorui 7-8 的分离特征全部是**展示行为**：迭代叙事（前版→问题→改动→机理）、图注交叉引用、在自己实物上标注受力、量化尺寸。→ 产品判断规则直接继承（R1-R7 见 `b3_contrast_haorui_vs_steve.md`）。
+- **表达问题（done_not_shown）**：Steve B3 = 教科书案例。实物box joint/wing nut真实做了，但照片无标注、无测量、无 before→after、无 spec 引用 → 3-4。而 the B3 high-band student (real, consented) 7-8 的分离特征全部是**展示行为**：迭代叙事（前版→问题→改动→机理）、图注交叉引用、在自己实物上标注受力、量化尺寸。→ 产品判断规则直接继承（R1-R7 见 `b3_contrast_highband_vs_steve.md`）。
 - **能力问题**：the G9 lamp student (real, consented) 卡在 C（Fusion 不会，教学视频无旁白看不懂）→ V1 不解决建模能力，只做 supplementary links；但要在 UI 诚实说明边界。
-- **思维问题**：Ronald "sometimes I just don't have any idea" → Guided Build 的目标场景（V1.5+）。
+- **思维问题**：the self-rated ~5 interviewee (real, consented) "sometimes I just don't have any idea" → Guided Build 的目标场景（V1.5+）。
 
 ### R7. 交互与文案修订（吸收架构评审 + 访谈）
 
 1. streaming 改为**分阶段感知呈现**（0ms"正在读草稿"→400ms"检查5个checkpoint"→逐行揭示）。不做token流。
 2. 移动端不 autofocus（弹键盘会遮住checklist），仅 `pointer: fine` 时聚焦。
 3. 输入截断 ~1500 字符并可见提示——防整本 portfolio 粘贴导致虚假 5/5。
-4. **文案 tone 规范（新增硬约束）**：无 emoji、无AI腔、无空洞鼓励。证据：the G9 lamp student (real, consented) *"非常不喜欢他说话方式……表情包后面写一堆"*；Ronald 偏好 specific/detailed 胜过 simplified（*"I'm not afraid of reading text"*）。认知确认文案走"具体做对了什么+rubric为什么在乎"，不走"Great job!"。
-5. 学术诚信定位的接受条件（来自纯手写用户）：the G9 lamp student (real, consented) 的采纳条件是 *"如果他是一个不会让人产生依赖的情况……那就用"* → 首页定位语要正面回应"不产生依赖"：只问问题、不给内容、用完即走。Ronald 同款诉求：*"I want something that can leave me, so one day eventually I don't need that anymore"* —— 这句可以直接当产品 slogan 素材。
+4. **文案 tone 规范（新增硬约束）**：无 emoji、无AI腔、无空洞鼓励。证据：the G9 lamp student (real, consented) *"非常不喜欢他说话方式……表情包后面写一堆"*；the self-rated ~5 interviewee (real, consented) 偏好 specific/detailed 胜过 simplified（*"I'm not afraid of reading text"*）。认知确认文案走"具体做对了什么+rubric为什么在乎"，不走"Great job!"。
+5. 学术诚信定位的接受条件（来自纯手写用户）：the G9 lamp student (real, consented) 的采纳条件是 *"如果他是一个不会让人产生依赖的情况……那就用"* → 首页定位语要正面回应"不产生依赖"：只问问题、不给内容、用完即走。the self-rated ~5 interviewee (real, consented) 同款诉求：*"I want something that can leave me, so one day eventually I don't need that anymore"* —— 这句可以直接当产品 slogan 素材。
 
 ### R8. V1 扩展顺序调整：A1 → B2 → B3（原：A1-C2 平铺）
 
 依据三条：
-1. **痛点强度**：Ronald 明确 B 最难最耗时（*"developing ideas, sketches, annotations, how prototypes meet the specification — takes all my time and energy"*）。
+1. **痛点强度**：the self-rated ~5 interviewee (real, consented) 明确 B 最难最耗时（*"developing ideas, sketches, annotations, how prototypes meet the specification — takes all my time and energy"*）。
 2. **数据就绪度**：B2 已有教师 8 行评分表（可直译为 8 个 checkpoint）；B3 已有 7-8 vs 3-4 黄金对比对与 R1-R7 规则。C 部分数据最弱（访谈备案阶段就标记"C还不成熟"）。
-3. **输入形态**：A1 是纯文本（Quick Check 直接可用）；B/C 作业以图为主，需要 vision 支持（V2）。Ronald 的流失触发器原话：*"AI 不能读图/读文档，我会立刻关掉"* —— 所以 B2/B3 上线时必须同步上 vision/截图输入，否则学生第一次粘贴就会失望。
+3. **输入形态**：A1 是纯文本（Quick Check 直接可用）；B/C 作业以图为主，需要 vision 支持（V2）。the self-rated ~5 interviewee (real, consented) 的流失触发器原话：*"AI 不能读图/读文档，我会立刻关掉"* —— 所以 B2/B3 上线时必须同步上 vision/截图输入，否则学生第一次粘贴就会失望。
 
 ### R9. ChatGPT 竞争定位更新（访谈实证）
 
-Ronald 的 deadline 工作流就是本产品的手动版：*"I send my incompleted work to ChatGPT, send the rubric, ask what are the biggest mistakes I have made, fix those."* 但他自己总结了三个失败点：ChatGPT 读不懂教师 rubric（*"they add a lot of random things, I usually delete things instead of adding"*）、C 部分无用（Fusion 不认识）、语气不像人。→ 竞品页/pitch 的对比表直接引用。
+the self-rated ~5 interviewee (real, consented) 的 deadline 工作流就是本产品的手动版：*"I send my incompleted work to ChatGPT, send the rubric, ask what are the biggest mistakes I have made, fix those."* 但他自己总结了三个失败点：ChatGPT 读不懂教师 rubric（*"they add a lot of random things, I usually delete things instead of adding"*）、C 部分无用（Fusion 不认识）、语气不像人。→ 竞品页/pitch 的对比表直接引用。
 
 ---
 
@@ -127,12 +127,12 @@ Guided Build ／ A1 以外的 criterion ／ 登录与账号 ／ 数据库 ／ �
 
 | 学生 | 分数 | 来源 | 作用 |
 |---|---|---|---|
-| Haorui | 7-8（教师评，B部分） | B3 页 OCR | 高band特征来源（迭代叙事/引用/量化） |
-| Ronald | ~5，最好6（自述，总体） | 访谈 | 中band；"努力≠分数"案例 |
+| the B3 high-band student (real, consented) | 7-8（教师评，B部分） | B3 页 OCR | 高band特征来源（迭代叙事/引用/量化） |
+| the self-rated ~5 interviewee (real, consented) | ~5，最好6（自述，总体） | 访谈 | 中band；"努力≠分数"案例 |
 | Steve | **A 3-4 · B 5 · C 4-5 · D 3-4**（自忆，待Managebac截图核实） | 全套作业文件 | A=3-4 且 A 部分作业在手 → **demo criterion 的真实低band样本**；B3 对比修正为 7-8 vs 5 |
 | the G9 lamp student (real, consented) | 自述反复得3（写太多/太少都3） | 访谈 + 30页portfolio | 低band书面表达 + 无判断系统用户 |
 
-> 修正记录（08-05晚）：先前误将 Steve 的 3-4 归到 B3。实际 B=5，3-4 是 A 和 D。含义：① Haorui vs Steve 的 B3 对比是 **7-8 vs 5**（顶band vs 中band 的分离特征，依然成立且更有信息量——中band不是没做，是展示行为不足）；② Steve 的 A 部分（persona/design brief）是 3-4，且原始文件在手 → 必须进 A1 评测 fixture（F9）；③ Steve D.pptx 文本质量接近高band 但 D 实得 3-4 → 强烈支持"后期重做"假设，时间线核实中。
+> 修正记录（08-05晚）：先前误将 Steve 的 3-4 归到 B3。实际 B=5，3-4 是 A 和 D。含义：① the B3 high-band student (real, consented) vs Steve 的 B3 对比是 **7-8 vs 5**（顶band vs 中band 的分离特征，依然成立且更有信息量——中band不是没做，是展示行为不足）；② Steve 的 A 部分（persona/design brief）是 3-4，且原始文件在手 → 必须进 A1 评测 fixture（F9）；③ Steve D.pptx 文本质量接近高band 但 D 实得 3-4 → 强烈支持"后期重做"假设，时间线核实中。
 
 ### Demo 后第一次迭代方向（预告，不承诺）
 
