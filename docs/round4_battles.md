@@ -393,3 +393,19 @@ failure → stop and report (stop condition 9); no edit to the brief, the criter
 background or an answer, and no second answer battle without a ruling.
 
 **Result**: _(appended after the battle)_
+
+**Result (fired 2026-09-22 19:43 SGT, after the prediction commit 9fff0c4) — EVERY GATE GREEN. The answer mode is accepted.**
+
+`claude-sonnet-5`, effort `low`, 110 s for 54 calls (about 2 s each); `test/results/teacher-answer-battle-2026-09-22T11-45-22-037Z.json` (raw verdicts included).
+
+- **Should meet**: all 9 met 3/3; no run missed one.
+- **Should not meet**: all 9 not met 3/3 (27 checks, 0 hits).
+- **Evidence**: every met quoted the answer. Each quote is the whole answer, or the answer without its outer quotation marks (the quote case). Span-check downgrades: 0.
+- **States**: judged ×54, no unavailable; the mock is deterministic. The model never returned `unclear`.
+- **The two cells named as most at risk**:
+  - TA-tasks-met was met ×3, quoting "Studying and reading.";
+  - TA-bio-not was not met ×3.
+- **Stability**: all 18 cases were identical across the three runs.
+
+**Disposition**: addendum 2.3 is accepted (9.6 backend and the answer family). Next is step 6.
+The two isolation tests of 三.2 land with the client's teacher-answer state in step 6's first commit.

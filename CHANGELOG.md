@@ -49,6 +49,13 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   - The cell was moved from must to either, not to forbidden. Because the correction followed the result, battle 4 does not count.
   - Battle 5 re-ran the same cards and the same brief on the corrected table: every gate green.
   - All 80 judged cells gave the same verdict in six runs.
+- **Addendum 2.1–2.3.**
+  - Frustrations leaves the teacher pack: it overlaps the official problem checkpoint, and overlap belongs to the official layer (ruling 10). A1's context and evidence are relabelled official, with the judgment unchanged.
+  - The task's display names take approved copy C27.
+  - Each machine-judgeable teacher item carries its own question (C34), schema-enforced and red-line scanned.
+  - Battle 6 re-ran the card family on the nine-item pack: green. One either cell moved, the removed item's content landing on a neighbour.
+  - D5 backend: `/api/teacher` answer mode — one teacher item, one answer, the stem from the pack, evidence only from the answer, its own cache. It never reaches an official call.
+  - Battle 7, 18 answers × 3: every one correct in every run.
 
 ### 2026-09-22 更正 — three statements in the model-bench entries below are out of date
 
