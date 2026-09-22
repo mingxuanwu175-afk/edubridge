@@ -4,6 +4,68 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### ROUND 4 — judgment layer parameterised; official and teacher layers (2026-09-22 →, in progress)
+
+- **Step 0 — housekeeping.** The architect's 09-22 doc pass committed as written. The
+  two classmate names still present in four tracked docs replaced with descriptive
+  labels (working tree only — history is untouched; the full-history cleanse remains
+  the precondition for any visibility change). This CHANGELOG backfilled. CLAUDE.md,
+  TESTING.md and DEPLOY.md aligned with what the code actually does.
+
+### 2026-09-22 更正 — three statements in the model-bench entries below are out of date
+
+Written as a new entry; the entries below are left as they were written.
+
+- **The first-choice standby is no longer `gemini-3.6-flash`.** The standby order is now
+  `qwen3.8-max-0902` with thinking off, then `glm-5.2`. Its label is "first in the
+  standby order, judgment clean but unstable" — **not a certified fallback** — and the
+  China-vendor policy block is unchanged. Ledger: ROADMAP_V2 §6.
+- **Gemini's 82/82/81 and 3 gate-crossing flips came from a contaminated store**: two
+  processes had appended to one log, and which duplicate a dedup kept decided the
+  headline. The clean single-process re-measure is 81/82/82 with 2 gate-crossing flips.
+- **"Four instrument defects" was not the final count.** More followed — the
+  contaminated store, a resume trusted to a "stopped" notice, a bench that never
+  computed the FP gate, and a reducer whose hard-gate arithmetic lacked
+  `mustBeSatisfied` / `mustCause`. See CLAUDE.md's instrument-discipline entries.
+
+### MODEL BENCH, continued — more columns, a seventh, and the gate the bench never computed (2026-08-13 → 09-04)
+
+- **Terra and GLM-5.2 (fa53cb9).** Terra repeated Luna on F9 (false `satisfied` 3/3): a
+  bigger tier bought score, not F9. GLM-5.2 held F9, but its structured output is
+  accepted and not enforced — asked point-blank for an out-of-enum value, it returned
+  it behind an HTTP 200.
+- **Gemini 3.7 (a753f7b)**: 76/81/83, F9 3/3, 8 gate-crossing flips. Newer, and worse
+  where it matters.
+- **Gemini 3.6 re-measured clean (26b5a09)** — see the correction above. The reducer now
+  shouts when a store holds conflicting duplicate keys instead of quietly picking one.
+- **Gemini 3.5-flash and 3.1-pro-preview (10063ad).** Across three flash generations F9
+  went wrong 9 times in 14 calls — a family property. 3.1-pro looked clean at 0/3;
+  twelve more F9 samples, N fixed beforehand, found 3/12. Three runs can condemn a
+  model but cannot clear one. GLM-5.2 on the same sampling: 0/12.
+- **Prompt adaptation, one authorised exception (8f61c1b).** The failing models split
+  one sentence at its causal connective and filed the blocked-activity half as the
+  stake. One mechanism-level rule fixed F9 on 3.6 (5/8 wrong → 0/12) and broke F7 (two
+  false greens where the baseline had none). Fixing one cell with a general prompt
+  rule is now 0 for 4. `lib/` untouched throughout; the experiment file was deleted.
+- **The bench never computed the FP gate** — the six FP fixtures carry empty
+  `hardGates` in its fixture file. Found while checking that experiment; back-applied.
+- **The battle's gate code moved into `test/helpers/gates.ts` (d5b4e57)**, verbatim, so a
+  bench calls the production gates instead of copying them. `test/gates.test.ts` shows
+  each gate biting on a run it must catch.
+- **Qwen 3.8 admission check (bba2b63, 7694f36, 3ec194b).** F9 and F7 ×5 on max-0902 and
+  flash: zero false `satisfied`, but 90–195 s per call with thinking on. With
+  `enable_thinking:false` both run at about 5–7 s and still hold both cells; the drift
+  is conservative. On this line latency is the thinking budget, not model size.
+- **Seventh column (617cbf7): qwen3.8-max-0902, thinking off, full 17×3** — 82/80/79,
+  7.0 s median, zero false `satisfied` in 255 cells, FP gate 0/0/0, F9 held; hard gate
+  0/1/1 (F10.evidence answered uncertain) and 3 gate-crossing flips. Label: judgment
+  clean but unstable, level with GLM-5.2.
+- **Every store re-gated through the production code** (`scripts/bench/regate.test.ts`):
+  the reducer's own gate arithmetic had no `mustBeSatisfied` / `mustCause`. Four of
+  six columns changed hard-gate counts, and "GLM-5.2 alone passes both gate families"
+  was retracted.
+- **Ledger closed (abb2acf)**; CLAUDE.md gains "A gate is computed once".
+
 ### MODEL BENCH — three candidates measured, none adopted (2026-08-11 → 08-13)
 
 - **Ruling: no switch.** `claude-sonnet-5` stays. `gemini-3.6-flash` is recorded as the
@@ -29,6 +91,30 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   state I assume for the world for the state of the world. That sentence is now the
   heading of CLAUDE.md's instrument discipline.
 
+
+### V1 SPRINT 2 · post-S2-P — targeting reads the board; five persona-round fixes (2026-08-10 → 08-12, deployed)
+
+Never entered here at the time; backfilled 2026-09-22.
+
+- **The board and the sentence agree (5711f83, a3131a5).** The answer route's copy now
+  reads the merged board, and when every half of a checkpoint is lit it says so rather
+  than naming a half as still open.
+- **Targeting read one answer, not the board (e718122 diagnosis, 6428b32 fix).** The
+  orchestrator picked the next question from the current answer's own verdict, so it
+  could aim at a half the board already showed lit. Fixed by giving targeting the
+  state the dots show: one merge semantics (`mergeStates` / `higherState` in
+  `lib/subdisplay.ts`) now serves dots, copy and targeting. Verified in production
+  against the product owner's reproduction sequence (c0bf8b5).
+- **Two residuals (6828b48, verified 1b3e1c9).** The per-checkpoint fallback sentence
+  obeys the same intersection, so a lit half is never named as open; and the question
+  shown is always the selector's current output — returning through "switch
+  checkpoint" no longer re-shows a question already asked.
+- **Five fixes from four simulated students (fd1f16b, verified bf89aff):** every route
+  into editing lands on the workbench with the draft present; "nothing to upload" said
+  plainly in both languages; scanning stages paced across a real 8–15 s scan so the
+  wait does not read as a freeze; inserted marks survive a re-render and reset with
+  the generation; structural UI words in Chinese on the Chinese side, with no
+  English-style spacing.
 
 ### V1 SPRINT 2 · S2-P1 — question bank v1.3.0, two-part questions, parallel angles (2026-08-09, deployed)
 
