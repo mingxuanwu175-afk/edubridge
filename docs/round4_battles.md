@@ -232,3 +232,19 @@ returned the same verdicts: 9 met, and quote not met because the card has no quo
 - **Any failure:** stop and report the case, item and run, with the raw verdict. Neither the teacher brief nor a case is edited, and there is no second teacher battle without a ruling.
 
 **Result**: _(appended after the battle)_
+
+**Result (fired 2026-09-22 18:21 SGT, after the prediction commit 9070b7a) — ONE MUST FAILED: TF-3 goals, 0/3. Round stopped (order §15).**
+
+`claude-sonnet-5`, effort `low`, 117 s for 24 calls in sequence (about 4.9 s each); `test/results/teacher-battle-2026-09-22T10-21-06-313Z.json` (raw verdicts included), table in `test/results/teacher-battle.md`.
+
+- **Forbidden**: 0 hits in 3 runs across TF-2, TF-3, TF-5 and TF-6 (29 forbidden cells).
+- **Must**: every must was met 3/3 except **TF-3 goals, not met in all three runs**.
+- **Evidence**: every met carried a verified quote; span-check downgrades: 0.
+- **States**: TF-1…8 were judged ×3; TF-9 was low_information ×3 with no call; the mock was deterministic. No unavailable.
+- **Either cells**:
+  - quote met ×3 on TF-1/4/7/8; not met on TF-3, which has no quote;
+  - majority met ×3 on TF-1/4/6/7/8; not met on TF-2/TF-5.
+
+**The failed cell**: the model returned `not_met` in all three runs and quoted the line each time: `a lamp that plays music while he draws`. The model did not invent anything, and the host did not downgrade anything. The model is reading the criterion "at least one key need the persona has for **their light or lighting**" literally: the need is music, not light. The table says must. The prediction had already named this cell as a likely miss.
+
+By the rule committed first, the battle has failed and that result stands. The teacher brief and the cases are unchanged. There is no second teacher battle without a ruling, and step 6 has not started.
