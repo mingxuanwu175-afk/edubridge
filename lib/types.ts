@@ -110,7 +110,15 @@ const AntiSignalSchema = z.object({
 });
 
 const Layer1Schema = z.object({
-  absence_proof: AbsenceProofSchema,
+  /**
+   * Which layer-1 rule family judges this checkpoint (lib/rules/engine.ts
+   * RULE_FAMILIES). Absent = no rule at all: never locked, prior "unknown".
+   * Round 4 — was a switch on the checkpoint id.
+   */
+  family: z.string().optional(),
+  // Optional since round 4: a checkpoint with no family has no absence proof.
+  // A1 declares one on every checkpoint (pinned in test/content.test.ts).
+  absence_proof: AbsenceProofSchema.optional(),
   presence_prior: PresencePriorSchema,
   anti_signals: z.array(AntiSignalSchema),
 });

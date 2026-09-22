@@ -480,6 +480,7 @@
       "student_description_zh": "将会使用该方案的具体人群，描述到足以让后续设计决定追溯回这个人的程度。",
       "satisfied_test_en": "The text names a user group AND states at least one attribute that constrains design — age, role, routine, environment, or a limitation they live with. A bare group noun with no attribute is uncertain, not satisfied.",
       "layer1": {
+        "family": "persona",
         "absence_proof": {
           "rule": "NOT match_any(HUMAN_NOUN) after removing FIRST_PERSON_EXCLUDED",
           "confidence": "high",
@@ -555,6 +556,7 @@
       "student_description_zh": "该使用者当前处境中什么正在失效——写成现有条件的不足，而不是写成要做某样东西的打算。",
       "satisfied_test_en": "The text describes a deficiency, failure, or unmet need in the situation as it exists today, attached to a user. An intention to make a product is not a problem. A desirable product attribute is not a problem.",
       "layer1": {
+        "family": "problem",
         "absence_proof": {
           "rule": "NOT match_any(DEFICIENCY) AND NOT regex:\\b(no|not|without|never)\\s+\\w+",
           "confidence": "high",
@@ -630,6 +632,7 @@
       "student_description_zh": "困难出现的那个时刻——使用者身处何地、正在做什么、这种情况多久出现一次。",
       "satisfied_test_en": "The text specifies a situation: place, activity, timing, or frequency. A demographic fact is not a context. A product category noun that happens to contain a place word does not count.",
       "layer1": {
+        "family": "context",
         "absence_proof": {
           "rule": "NOT (match_any(SITUATION_ACTIVITY) OR match_any(SITUATION_NOUN) OR frequency_regex)",
           "confidence": "medium-high",
@@ -701,6 +704,7 @@
       "student_description_zh": "这个问题为什么值得解决——由它引出什么后果，以及如果放着不管什么会变糟。",
       "satisfied_test_en": "The text states a consequence, cost, or stake that follows from the problem persisting, distinct from the statement of the problem itself. An explanation of why the problem EXISTS is a cause, not a justification, and does not satisfy this checkpoint.",
       "layer1": {
+        "family": "justification",
         "absence_proof": {
           "rule": "NOT match_any(CONSEQUENCE)",
           "confidence": "high",
@@ -783,6 +787,7 @@
         "teacher": "Requires at least one of: statistic, infographic, article link, or primary photograph of the situation. Matches the Gr10 PCUP deck slide 24. First-hand observation qualifies only when it is about the problem occurring, from a named person with a specific count or specific incident; preference declarations never qualify."
       },
       "layer1": {
+        "family": "evidence",
         "absence_proof": {
           "rule": "NOT match_any(SOURCE_MARKER) AND NOT regex:\\d AND NOT regex:https?://",
           "confidence": "high",

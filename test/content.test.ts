@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getContentPack, listCriterionIds } from "@/content/registry";
+import { RULE_FAMILIES } from "@/lib/rules/engine";
 
 /**
  * Content integrity: the registry zod-parses every JSON at import, so simply
@@ -23,6 +24,35 @@ describe("content registry", () => {
       "justification",
       "evidence",
     ]);
+  });
+
+  // Round 4: layer-1 families are declared, not switched on the id. What
+  // the compiler used to guarantee is now a content test, no looser.
+  it("every declared layer-1 family exists, and every lexicon it reads is in the pack", () => {
+    for (const id of listCriterionIds()) {
+      const crit = getContentPack(id)!.criterion;
+      for (const c of crit.checkpoints) {
+        const name = c.layer1.family;
+        if (name === undefined) continue;
+        expect(RULE_FAMILIES[name], `${id}.${c.id}: unknown family ${name}`).toBeDefined();
+        for (const lx of RULE_FAMILIES[name].lexicons) {
+          expect(Array.isArray(crit.lexicons[lx]) && crit.lexicons[lx].length > 0, `${id}.${c.id}: family ${name} reads ${lx}, missing from the pack`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("A1: each checkpoint keeps its own family and its absence proof", () => {
+    expect(pack.criterion.checkpoints.map((c) => [c.id, c.layer1.family])).toEqual([
+      ["persona", "persona"],
+      ["problem", "problem"],
+      ["context", "context"],
+      ["justification", "justification"],
+      ["evidence", "evidence"],
+    ]);
+    for (const c of pack.criterion.checkpoints) {
+      expect(c.layer1.absence_proof, `A1.${c.id} absence_proof`).toBeDefined();
+    }
   });
 
   it("anchors reference existing checkpoints (or null)", () => {

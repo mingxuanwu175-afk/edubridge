@@ -37,7 +37,7 @@ export interface RulesReport {
   points: PointSignals[];
 }
 
-function priorFromScore(
+export function priorFromScore(
   score: number,
   map: Record<string, string>
 ): Prior {
@@ -56,6 +56,167 @@ function priorFromScore(
   return "unknown";
 }
 
+type Lexicons = Criterion["lexicons"];
+interface FamilyResult {
+  absent: boolean;
+  score: number;
+  reasonCode: string | null;
+}
+interface RuleFamily {
+  /** the lexicons this family reads — a content test asserts each exists */
+  lexicons: readonly string[];
+  run: (text: NormalizedText, lex: Lexicons) => FamilyResult;
+}
+
+/**
+ * The layer-1 rule families (round 4, step 3). A checkpoint opts in with
+ * `layer1.family` in its content pack; the code of each family is what the
+ * old per-checkpoint switch ran, moved here verbatim. The `families[].rule`
+ * strings in a pack are documentation only and are never interpreted — they
+ * are not equivalent to this code.
+ */
+export const RULE_FAMILIES: Record<string, RuleFamily> = {
+  persona: {
+    lexicons: ["HUMAN_NOUN", "PERSONA_ATTRIBUTE"],
+    run: (text, lex) => {
+      let absent = false;
+      let score = 0;
+      let reasonCode: string | null = null;
+      const hasHuman = matchAny(text, lex.HUMAN_NOUN);
+      absent = !hasHuman;
+      if (hasHuman) score += 1;
+      if (matchAny(text, lex.PERSONA_ATTRIBUTE)) score += 2;
+      if (testRegexRaw(text, "\\b(Name|Called|named)\\s*[:\\-]?\\s*[A-Z][a-z]+"))
+        score += 2;
+      return { absent, score, reasonCode };
+    },
+  },
+  problem: {
+    lexicons: ["DEFICIENCY"],
+    run: (text, lex) => {
+      let absent = false;
+      let score = 0;
+      let reasonCode: string | null = null;
+      const deficiency = matchAny(text, lex.DEFICIENCY);
+      const negation = testRegex(text, "\\b(no|not|without|never)\\s+\\w+");
+      absent = !deficiency && !negation;
+      if (deficiency) score += 2;
+      if (
+        testRegex(
+          text,
+          "\\b(not|no|isn't|aren't|doesn't|don't)\\s+(\\w+\\s+){0,2}(enough|suitable|able|possible|comfortable|work|working)"
+        )
+      )
+        score += 2;
+      if (testRegex(text, "\\b(currently|right now|at the moment|existing|today)\\b") ||
+          /目前|现在|现有/.test(text.norm))
+        score += 1;
+      if (
+        testRegex(text, "\\b(i want to make|i will design|i am making|my product will)\\b") ||
+        /我想做|我要设计/.test(text.norm)
+      ) {
+        reasonCode = "solution_as_problem";
+      } else if (
+        testRegex(text, "\\b(eco-friendly|sustainable|cheap|beautiful|modern|smart|portable)\\b") &&
+        !deficiency
+      ) {
+        reasonCode = "attribute_wish";
+      }
+      return { absent, score, reasonCode };
+    },
+  },
+  context: {
+    lexicons: ["SITUATION_ACTIVITY", "SITUATION_PREP", "SITUATION_NOUN"],
+    run: (text, lex) => {
+      let absent = false;
+      let score = 0;
+      let reasonCode: string | null = null;
+      const activity = matchAny(text, lex.SITUATION_ACTIVITY);
+      const locative = windowMatch(text, lex.SITUATION_PREP, lex.SITUATION_NOUN, 3);
+      const anyNoun = matchAny(text, lex.SITUATION_NOUN);
+      const frequency =
+        testRegex(
+          text,
+          "\\b(every|daily|each (day|night|week)|often|usually|whenever|times a)\\b"
+        ) || /每天|经常|每次/.test(text.norm);
+      // Absence needs NO situational trace at all. The preposition-window
+      // requirement lives in the PRIOR only: "desk lamp" still never
+      // counts toward presence, but a bare "bedroom" in a persona card is
+      // the documented boundary case Layer 2 must arbitrate — the gate
+      // firing there (F3/F8/F9) contradicted the fixture set.
+      absent = !activity && !anyNoun && !frequency;
+      if (locative) score += 2;
+      if (activity) score += 2;
+      if (frequency) score += 1;
+      return { absent, score, reasonCode };
+    },
+  },
+  justification: {
+    lexicons: ["CONSEQUENCE", "CONSEQUENCE_DECOYS_EXCLUDED"],
+    run: (text, lex) => {
+      let absent = false;
+      let score = 0;
+      let reasonCode: string | null = null;
+      const consequence = matchAny(text, lex.CONSEQUENCE);
+      absent = !consequence;
+      if (consequence) score += 2;
+      if (
+        testRegex(text, "\\bif .{0,40}\\b(will|would|could)\\b") ||
+        /如果.{0,20}(就|会)/.test(text.norm)
+      )
+        score += 2;
+      if (
+        testRegex(
+          text,
+          "\\b(health|safety|eyesight|posture|confidence|dignity|inclusion|efficiency|grades|wellbeing)\\b"
+        )
+      )
+        score += 1;
+      if (matchAny(text, lex.CONSEQUENCE_DECOYS_EXCLUDED) && !consequence) {
+        reasonCode = "restates_cause";
+      }
+      return { absent, score, reasonCode };
+    },
+  },
+  evidence: {
+    lexicons: ["SOURCE_MARKER", "DEFICIENCY", "HUMAN_NOUN", "SELF_RATING_DECOY"],
+    run: (text, lex) => {
+      let absent = false;
+      let score = 0;
+      let reasonCode: string | null = null;
+      const source = matchAny(text, lex.SOURCE_MARKER);
+      const numeral = /\d/.test(text.norm);
+      const url = /https?:\/\//.test(text.norm);
+      absent = !source && !numeral && !url;
+      if (source) score += 2;
+      if (
+        numeralNearLexicon(text, [...lex.DEFICIENCY, ...lex.HUMAN_NOUN], 12)
+      )
+        score += 2;
+      if (url) score += 1;
+      if (
+        testRegex(
+          text,
+          "\\b(classmates|friends|my teacher|other students)\\b.{0,40}\\b(said|told|agreed|confirmed|reported)\\b"
+        ) ||
+        /(同学|老师).{0,40}(说|表示)/.test(text.norm)
+      )
+        score += 2;
+      if (matchAny(text, lex.SELF_RATING_DECOY)) {
+        reasonCode = "self_rating";
+      } else if (
+        testRegex(text, "\\b(many|most|a lot of|everyone knows)\\b") &&
+        !source
+      ) {
+        reasonCode = "unsourced_claim";
+      } else if (/很多|大多数/.test(text.norm) && !source) {
+        reasonCode = "unsourced_claim";
+      }
+      return { absent, score, reasonCode };
+    },
+  },
+};
+
 export function runRules(criterion: Criterion, rawText: string): RulesReport {
   const text = normalizeText(rawText);
   const lex = criterion.lexicons;
@@ -69,124 +230,24 @@ export function runRules(criterion: Criterion, rawText: string): RulesReport {
     .slice()
     .sort((a, b) => a.order - b.order)
     .map((cp) => {
-      let absent = false;
-      let score = 0;
-      let reasonCode: string | null = null;
-
-      switch (cp.id) {
-        case "persona": {
-          const hasHuman = matchAny(text, lex.HUMAN_NOUN);
-          absent = !hasHuman;
-          if (hasHuman) score += 1;
-          if (matchAny(text, lex.PERSONA_ATTRIBUTE)) score += 2;
-          if (testRegexRaw(text, "\\b(Name|Called|named)\\s*[:\\-]?\\s*[A-Z][a-z]+"))
-            score += 2;
-          break;
-        }
-        case "problem": {
-          const deficiency = matchAny(text, lex.DEFICIENCY);
-          const negation = testRegex(text, "\\b(no|not|without|never)\\s+\\w+");
-          absent = !deficiency && !negation;
-          if (deficiency) score += 2;
-          if (
-            testRegex(
-              text,
-              "\\b(not|no|isn't|aren't|doesn't|don't)\\s+(\\w+\\s+){0,2}(enough|suitable|able|possible|comfortable|work|working)"
-            )
-          )
-            score += 2;
-          if (testRegex(text, "\\b(currently|right now|at the moment|existing|today)\\b") ||
-              /目前|现在|现有/.test(text.norm))
-            score += 1;
-          if (
-            testRegex(text, "\\b(i want to make|i will design|i am making|my product will)\\b") ||
-            /我想做|我要设计/.test(text.norm)
-          ) {
-            reasonCode = "solution_as_problem";
-          } else if (
-            testRegex(text, "\\b(eco-friendly|sustainable|cheap|beautiful|modern|smart|portable)\\b") &&
-            !deficiency
-          ) {
-            reasonCode = "attribute_wish";
-          }
-          break;
-        }
-        case "context": {
-          const activity = matchAny(text, lex.SITUATION_ACTIVITY);
-          const locative = windowMatch(text, lex.SITUATION_PREP, lex.SITUATION_NOUN, 3);
-          const anyNoun = matchAny(text, lex.SITUATION_NOUN);
-          const frequency =
-            testRegex(
-              text,
-              "\\b(every|daily|each (day|night|week)|often|usually|whenever|times a)\\b"
-            ) || /每天|经常|每次/.test(text.norm);
-          // Absence needs NO situational trace at all. The preposition-window
-          // requirement lives in the PRIOR only: "desk lamp" still never
-          // counts toward presence, but a bare "bedroom" in a persona card is
-          // the documented boundary case Layer 2 must arbitrate — the gate
-          // firing there (F3/F8/F9) contradicted the fixture set.
-          absent = !activity && !anyNoun && !frequency;
-          if (locative) score += 2;
-          if (activity) score += 2;
-          if (frequency) score += 1;
-          break;
-        }
-        case "justification": {
-          const consequence = matchAny(text, lex.CONSEQUENCE);
-          absent = !consequence;
-          if (consequence) score += 2;
-          if (
-            testRegex(text, "\\bif .{0,40}\\b(will|would|could)\\b") ||
-            /如果.{0,20}(就|会)/.test(text.norm)
-          )
-            score += 2;
-          if (
-            testRegex(
-              text,
-              "\\b(health|safety|eyesight|posture|confidence|dignity|inclusion|efficiency|grades|wellbeing)\\b"
-            )
-          )
-            score += 1;
-          if (matchAny(text, lex.CONSEQUENCE_DECOYS_EXCLUDED) && !consequence) {
-            reasonCode = "restates_cause";
-          }
-          break;
-        }
-        case "evidence": {
-          const source = matchAny(text, lex.SOURCE_MARKER);
-          const numeral = /\d/.test(text.norm);
-          const url = /https?:\/\//.test(text.norm);
-          absent = !source && !numeral && !url;
-          if (source) score += 2;
-          if (
-            numeralNearLexicon(text, [...lex.DEFICIENCY, ...lex.HUMAN_NOUN], 12)
-          )
-            score += 2;
-          if (url) score += 1;
-          if (
-            testRegex(
-              text,
-              "\\b(classmates|friends|my teacher|other students)\\b.{0,40}\\b(said|told|agreed|confirmed|reported)\\b"
-            ) ||
-            /(同学|老师).{0,40}(说|表示)/.test(text.norm)
-          )
-            score += 2;
-          if (matchAny(text, lex.SELF_RATING_DECOY)) {
-            reasonCode = "self_rating";
-          } else if (
-            testRegex(text, "\\b(many|most|a lot of|everyone knows)\\b") &&
-            !source
-          ) {
-            reasonCode = "unsourced_claim";
-          } else if (/很多|大多数/.test(text.norm) && !source) {
-            reasonCode = "unsourced_claim";
-          }
-          break;
-        }
-        default:
-          // Unknown checkpoint (future pack): no absence proof, no prior.
-          absent = false;
+      const name = cp.layer1.family;
+      if (name === undefined) {
+        // No declared family (round 4): nothing can prove absence and nothing
+        // scores presence, so the prior is "unknown" outright. Never
+        // priorFromScore(0, map) — that hands a checkpoint no rule ever
+        // looked at the pack's map["0"] ("likely_absent" in A1), a claim
+        // sent into the prompt that nothing measured.
+        return { pointId: cp.id, absent: false, prior: "unknown" as Prior, reasonCode: null };
       }
+      const family = RULE_FAMILIES[name];
+      if (!family) {
+        // A typo in a pack must not quietly become "no rule"; the content
+        // test catches it before it ships, and here it fails loudly.
+        throw new Error(`rules: unknown family "${name}" on ${cp.id}`);
+      }
+      const found = family.run(text, lex);
+      let absent = found.absent;
+      const { score, reasonCode } = found;
 
       if (gateSkipped) absent = false;
 
