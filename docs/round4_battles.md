@@ -341,3 +341,20 @@ run, the real `runTeacherCheck`. One battle.
 no edit to the brief or a case.
 
 **Result**: _(appended after the battle)_
+
+**Result (fired 2026-09-22 19:27 SGT, after the prediction commit 3c19656) — EVERY GATE GREEN.**
+
+`claude-sonnet-5`, effort `low`, 110 s for 24 calls; `test/results/teacher-battle-2026-09-22T11-29-20-514Z.json` (raw verdicts included).
+
+- **Forbidden**: 0 hits across 16 cells × 3 runs (48 checks).
+- **Must**: every must met 3/3.
+- **Evidence**: span-check downgrades: 0.
+- **States**: correct; no unavailable.
+- **Stability**: of the 72 judged cells, 71 are identical across the three runs.
+- **The one that moved is an either cell: TF-3 goals, not met / met / met.** In battles 4–5 it was not met in six runs out of six. The raw record shows the mechanism the prediction named:
+  - run 1 is not met, quoting the music-lamp line, as before;
+  - run 3 is met, quoting that same line;
+  - run 2 is met, quoting **the glare line under "Frustrations:"**. With no frustrations item left to hold it, a lighting problem was credited as a goal.
+- The cell is either, by the 2026-09-22 ruling, so no gate moves. This is recorded as a measured instance of "changing the output obligation moves verdicts", on a cell that has no gate.
+
+**Disposition**: addendum 2.2 accepted; on to 2.3.
