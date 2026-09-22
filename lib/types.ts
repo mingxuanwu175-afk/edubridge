@@ -182,6 +182,9 @@ export const CheckpointSchema = z.object({
   student_description_en: z.string(),
   student_description_zh: z.string(),
   satisfied_test_en: z.string(),
+  // Round 4: what the model reads for this checkpoint (both prompts). Moved
+  // verbatim out of lib/ai/prompt.ts; a judgment input, never rendered.
+  definition: z.string(),
   evidence_strictness: EvidenceStrictnessSchema.optional(),
   // S2-J1. Optional so a criterion pack without them still validates.
   sub_elements: z.array(SubElementSchema).optional(),
@@ -249,6 +252,39 @@ export const JudgmentRulesSchema = z
   .strict();
 export type JudgmentRules = z.infer<typeof JudgmentRulesSchema>;
 
+/**
+ * Board-specific fragments of the two system prompts (round 4). The skeleton
+ * every board shares stays in lib/ai/prompt.ts / lib/ai/answer.ts; these are
+ * the parts that name a board's checkpoints, codes and examples. A judgment
+ * input — editing one is a prompt change and needs the full battle.
+ */
+const PromptsSchema = z.object({
+  _note: z.string().optional(),
+  header: z.string(),
+  scan: z.object({
+    intro_scope: z.string(),
+    definitions_heading: z.string(),
+    rule_3: z.string(),
+    rule_5: z.string(),
+    rule_7: z.string(),
+    rule_9: z.string(),
+    rule_10: z.string(),
+    rule_11: z.string(),
+    rule_8: z.string(),
+    entries_rule: z.string(),
+    examples: z.string(),
+  }),
+  answer: z.object({
+    rule_5: z.string(),
+    rule_6: z.string(),
+    signals_preamble: z.string(),
+    rule_7: z.string(),
+    rule_8: z.string(),
+    rule_9: z.string(),
+    rule_10: z.string(),
+  }),
+});
+
 export const CriterionSchema = z.object({
   criterion_id: z.string(),
   schema_version: z.string(),
@@ -304,6 +340,8 @@ export const CriterionSchema = z.object({
   checkpoints: z.array(CheckpointSchema),
   // Round 4: which checkpoints each judgment rule covers (see above).
   judgment_rules: JudgmentRulesSchema.default({}),
+  // Round 4: the board-specific parts of both system prompts.
+  prompts: PromptsSchema,
   // Per-school/task calibration data (Content Pack task layer). Shape varies
   // per pack; judgment code never depends on it structurally.
   task_layer: z.record(z.string(), z.unknown()).optional(),

@@ -74,7 +74,7 @@ import { getContentPack, getUiCopy } from "@/content/registry";
 import { runQuickScan } from "@/lib/pipeline";
 import { runRules } from "@/lib/rules/engine";
 import { clearVerdictCache, verdictCacheKey } from "@/lib/ai/cache";
-import { buildSystemPrompt, CHECKPOINT_DEFINITIONS } from "@/lib/ai/prompt";
+import { buildSystemPrompt, checkpointDefinitions } from "@/lib/ai/prompt";
 import { buildAnswerSystemPrompt } from "@/lib/ai/answer";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { resolveAnswerRevise } from "@/lib/answer-copy";
@@ -99,6 +99,9 @@ const BASE = {
 
 const sha = (s: string) => createHash("sha256").update(s, "utf8").digest("hex");
 const pack = getContentPack("A1")!;
+// Round 4 step 3: the A1 constant became each checkpoint's pack field; the
+// joined text must keep the base hash.
+const CHECKPOINT_DEFINITIONS = checkpointDefinitions(pack.criterion);
 const PIDS = pack.criterion.checkpoints
   .slice()
   .sort((a, b) => a.order - b.order)

@@ -1,7 +1,7 @@
 import type { Checkpoint, Criterion, ProjectFrame } from "@/lib/types";
 import { getAnthropicClient, analysisModel } from "./client";
 import { analysisEffort } from "./effort";
-import { CHECKPOINT_DEFINITIONS } from "./prompt";
+import { checkpointDefinitions } from "./prompt";
 import {
   AnswerVerdictSchema,
   buildAnswerJsonSchema,
@@ -33,8 +33,10 @@ function safeJson(text: string): unknown {
 
 export function buildAnswerSystemPrompt(criterion: Criterion): string {
   const strand = criterion.display.subtitle_en;
-  return `You are the adjudication layer of a formative writing tool for IB MYP Design,
-Criterion A, strand i: "${strand}"
+  // Round 4: board-specific fragments are the pack's (criterion.prompts.answer).
+  const f = criterion.prompts;
+  const a = f.answer;
+  return `You are the adjudication layer of a formative writing tool for ${f.header}: "${strand}"
 
 The student has answered ONE guiding question aimed at ONE checkpoint. Your
 only job is to decide whether the answer, read together with the draft it
@@ -45,7 +47,7 @@ else.
 
 ## THE CHECKPOINT DEFINITIONS
 
-${CHECKPOINT_DEFINITIONS}
+${checkpointDefinitions(criterion)}
 
 ## VERDICT RULES
 
@@ -69,69 +71,21 @@ ${CHECKPOINT_DEFINITIONS}
    Do not credit the checkpoint because a competent student would obviously
    have meant it.
 
-5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the
-   object, not the sentence. A fragment inherits the question's context and
-   must be read inside it:
-     asked how many people they observed, "3" means three people observed;
-     asked what they would photograph, "my mom's bed" means the subject of the
-     photograph is a bed — which is then a frame question, not a new problem
-     statement.
-   This is interpretation of what the student said, NOT generosity about what
-   they meant. A fragment supplies exactly what the question asked for and
-   nothing more: "3" gives a count and says nothing about who or how.
+${a.rule_5}
 
-6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive
-   replies about the same checkpoint in one sitting, so read them as one
-   account: a count from the first and the people and method from the second
-   together make a complete description. Earlier answers are not superseded by
-   later ones.
+${a.rule_6}
 
 ## SIGNALS YOU REPORT BUT DO NOT ACT ON
 
-The four fields below are classifications, not verdicts. The host applies
-each policy deterministically. Report what you see and leave your verdict to
-rules 1-4.
+${a.signals_preamble}
 
-7. reason_code — the named way this answer falls short, or null. Use only a
-   code from THIS checkpoint's list; anything else is discarded:
-     persona:       universal_audience | no_distinguishing_attribute
-     problem:       solution_as_problem | attribute_wish | label_domain
-     context:       no_situation | artifact_reference
-     justification: restates_problem | restates_cause
-     evidence:      self_rating | unsourced_claim | artifact_reference
+${a.rule_7}
 
-   artifact_reference: this is a TEXT-ONLY tool. A mention of a photo, image,
-   or attachment ("here is a photo of her desk", "see the picture") cannot be
-   verified here. Text DESCRIBING a photographed fact ("I photographed his
-   desk at 9pm; the shadow covers the page") is judged as text, normally.
-   NARROW: this code is for material whose CONTENT sits outside the answer. A
-   citation or quotation whose substance IS stated is not an artifact
-   reference — the claim is present and readable, and its role is what
-   evidence_role records. Reserve it for photos, images, and attachments.
+${a.rule_8}
 
-8. frame_link — does this answer's material belong to the same matter as the
-   project frame given below?
-     "same"      — the same matter, including related aspects of one project
-     "different" — ONLY on an obvious change of subject: the project's problem
-                   is desk organisation, but the answer is about a bed.
-                   Nothing subtler than that.
-     "unclear"   — cannot tell, or no frame was given. Affects nothing.
-   Judge the SUBJECT the answer is about, not the words it borrows. An answer
-   naming a different person, object, or place from the one the project is
-   about is "different" even when it answers the question's form correctly.
+${a.rule_9}
 
-9. evidence_role — the role of the strongest external source in the answer:
-     "problem_exists"         — the source shows the problem is real/occurring
-     "supports_justification" — it speaks only to why solving matters
-     "unclear"                — no external source, or its role cannot be told
-
-10. sub_elements — which halves of THIS checkpoint the answers now supply.
-   Use only the ids listed in the request. Mark each "present", "absent", or
-   "unclear". Judge them ACROSS ALL the answers shown, per rule 6. These never
-   decide the verdict; rules 1-6 do. A fragment that supplies one half marks
-   that half present and leaves the other absent — that is the point of the
-   field, and understating it makes the student re-answer something they have
-   already given.
+${a.rule_10}
 
 ## INTEGRITY CONSTRAINTS — violations invalidate the whole response
 
