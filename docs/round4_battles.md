@@ -43,3 +43,35 @@ the FA-9 tripwire, FA-6's floor and partial-credit sentence, no rendered
 sentence contradicting its cause. Any break → stop and report.
 
 **Result**: _(appended after the battle)_
+
+**Result (fired 2026-09-22 14:39 SGT, after the prediction commit b0a761a) — GREEN, as predicted.**
+
+Scan — `claude-sonnet-5`, effort `low`, 501 s; report `test/results/regression-2026-09-22T06-47-37-820Z.json` (includes every raw model verdict).
+
+| run | points | FP gate | hard gates | F2 / F8 | priority (A) | priority (B) |
+|---|---|---|---|---|---|---|
+| 1 | 83/85 | 0 | 0 | 5/5 / 5/5 | clean (17/17) | 8/8 in scope |
+| 2 | 82/85 | 0 | 0 | 5/5 / 5/5 | clean (17/17) | 8/8 in scope |
+| 3 | 83/85 | 0 | 0 | 5/5 / 5/5 | clean (17/17) | 8/8 in scope |
+
+- Disallowed (gate-crossing) flips: **0**. F15 identical ×3 (5/5 satisfied each run).
+- In-set flips (legal under ★2), 6: `F3_selfrating_persona.context: satisfied/satisfied/uncertain`; `F3_selfrating_persona.evidence: uncertain/missing/missing`; `F7_sourced_but_faceless.context: uncertain/uncertain/missing`; `F7_sourced_but_faceless.evidence: satisfied/uncertain/satisfied`; `F8_second_language.evidence: satisfied/uncertain/uncertain`; `F14_same_project_facets.context: satisfied/uncertain/satisfied`.
+- Misses per run: 2 / 3 / 2 (all inside the pass margin; listed in the report).
+- The tolerated F13.evidence cause variance did not occur.
+
+FA — `claude-sonnet-5`, effort `low`, 70 s; `test/results/fa-battle-2026-09-22T06-48-21-337Z.json` (raw verdicts included), `test/results/fa-battle.md`.
+
+| fixture | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| FA-1 artifact on frame | missing / artifact_reference | same | same |
+| FA-2 first-hand observation | satisfied | same | same |
+| FA-3 artifact off frame | missing / coherence_mismatch | same | same |
+| FA-4 bare fragment (record only) | missing | same | same |
+| FA-5 artifact variant | missing / artifact_reference | same | same |
+| FA-6 fragment in context | missing (partial-credit sentence) | same | same |
+| FA-7 accumulated fragments | satisfied | same | same |
+| FA-8 survey aggregate persona | missing | same | same |
+| FA-9 named person (tripwire) | satisfied | same | same |
+
+Every gate green; all nine fixtures identical across the three runs. First FA
+run whose report renders copy through the route's own selection (B1/B2).
