@@ -51,18 +51,22 @@ export function StructureMap({ heading, root, nodes, legend, onPick }: Props) {
 
           {/* the fan of edges, drawn once for all five branches */}
           <svg
-            className="hidden h-[19rem] w-10 shrink-0 sm:block"
-            viewBox="0 0 40 304"
+            className="hidden w-10 shrink-0 sm:block"
+            // Round 4: the fan follows the node count — it was drawn for five
+            // (19rem, viewBox 304, root at 152). One row is 3.8rem (60.8px).
+            style={{ height: `${nodes.length * 3.8}rem` }}
+            viewBox={`0 0 40 ${nodes.length * 60.8}`}
             preserveAspectRatio="none"
             aria-hidden="true"
           >
             {nodes.map((n, i) => {
               // one row is 3.8rem tall (60.8px); centre of row i
               const y = i * 60.8 + 30.4;
+              const mid = (nodes.length * 60.8) / 2;
               return (
                 <path
                   key={n.pointId}
-                  d={`M0 152 C 20 152, 20 ${y}, 40 ${y}`}
+                  d={`M0 ${mid} C 20 ${mid}, 20 ${y}, 40 ${y}`}
                   fill="none"
                   className="stroke-neutral-300 dark:stroke-neutral-700"
                   strokeWidth={1.5}

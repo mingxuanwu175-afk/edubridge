@@ -280,5 +280,68 @@
       "justification": "✅  必要性论证 已达成\n你现在不只是在描述问题，而是在说明它为什么值得被解决。\n这对应 A1 中分量最重的「对问题重要性的判断」——展示出你理解的不只是「存在这个问题」，还有「这个问题为什么重要」。",
       "evidence": "✅  支持性证据 已达成\n你现在用自己断言之外的东西支撑这个需求——被观察到的、被计数的，或者由他人转述的内容。\n这对应 A1 条目中「论证」的那一半——一个被展示出来的需求，而不是一个被宣称的需求，这也是一手观察和有出处的数字在这个阶段被看作最有力支撑的原因。"
     }
+  },
+  "answer_copy_table": {
+    "persona": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      }
+    },
+    "problem": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "label_domain": {
+        "unreachable": true,
+        "note": "Names where a difficulty sits inside a DRAFT's persona list — a claim about a structure a single answer does not have. Enforced by its absence from the pack's answer_reason_codes, not merely declared here."
+      }
+    },
+    "context": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "coherence_mismatch": {
+        "key": "context.coherence_mismatch",
+        "note": "Reused: 'a different matter from the problem stated in your text' is still true here, and not by luck — coherence only fires when frameSpansOk holds, which is exactly the condition guaranteeing a problem span was located."
+      },
+      "artifact_reference": {
+        "key": "answer.context.artifact_reference"
+      }
+    },
+    "justification": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "coherence_mismatch": {
+        "key": "justification.coherence_mismatch"
+      }
+    },
+    "evidence": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "coherence_mismatch": {
+        "key": "evidence.coherence_mismatch"
+      },
+      "artifact_reference": {
+        "key": "answer.evidence.artifact_reference"
+      },
+      "benefit_source_only": {
+        "key": "evidence.benefit_source_only",
+        "note": "Reused: path-neutral — it describes what the source speaks to, which does not depend on where the source was read."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "All five checkpoints are covered. Each of them now has something standing behind it.",
+      "sep": " ",
+      "close": "Read your draft once more, then hand it in."
+    },
+    "zh": {
+      "lead": "五个检查点都有着落了。每一项背后现在都有支撑。",
+      "sep": "",
+      "close": "自己再通读一遍，然后交上去。"
+    }
   }
 }

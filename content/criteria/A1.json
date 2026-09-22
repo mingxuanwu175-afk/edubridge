@@ -18,7 +18,9 @@
     "unit_noun_en": "checkpoint",
     "unit_noun_zh": "检查点",
     "provenance_en": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
-    "provenance_zh": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。"
+    "provenance_zh": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "based_on_en": "Based on the official MYP Design Criterion A, plus your school's project brief where provided.",
+    "based_on_zh": "基于官方 MYP Design Criterion A，以及你学校提供的项目任务书（如有配置）。"
   },
   "naming_policy": {
     "forbidden_display_strings": [
@@ -489,6 +491,70 @@
       "rule_8": "8. frame_link — does this answer's material belong to the same matter as the\n   project frame given below?\n     \"same\"      — the same matter, including related aspects of one project\n     \"different\" — ONLY on an obvious change of subject: the project's problem\n                   is desk organisation, but the answer is about a bed.\n                   Nothing subtler than that.\n     \"unclear\"   — cannot tell, or no frame was given. Affects nothing.\n   Judge the SUBJECT the answer is about, not the words it borrows. An answer\n   naming a different person, object, or place from the one the project is\n   about is \"different\" even when it answers the question's form correctly.",
       "rule_9": "9. evidence_role — the role of the strongest external source in the answer:\n     \"problem_exists\"         — the source shows the problem is real/occurring\n     \"supports_justification\" — it speaks only to why solving matters\n     \"unclear\"                — no external source, or its role cannot be told",
       "rule_10": "10. sub_elements — which halves of THIS checkpoint the answers now supply.\n   Use only the ids listed in the request. Mark each \"present\", \"absent\", or\n   \"unclear\". Judge them ACROSS ALL the answers shown, per rule 6. These never\n   decide the verdict; rules 1-6 do. A fragment that supplies one half marks\n   that half present and leaves the other absent — that is the point of the\n   field, and understating it makes the student re-answer something they have\n   already given."
+    }
+  },
+  "mock_policy": {
+    "_note": "Canned verdicts for MOCK_MODE / ?mock=1 (round 4: moved verbatim from lib/mock.ts). Never a judgment input.",
+    "build_intent": {
+      "pattern": "\\b(make|build|design|create)\\b|我想做|我要设计",
+      "flags": "i",
+      "checkpoint": "problem",
+      "reason_code": "solution_as_problem"
+    },
+    "mid": {
+      "statuses": {
+        "persona": "satisfied",
+        "problem": "satisfied",
+        "context": "uncertain",
+        "justification": "missing",
+        "evidence": "missing"
+      },
+      "reason_codes": [
+        {
+          "pattern": "\\bbecause\\b|因为",
+          "flags": "i",
+          "checkpoint": "justification",
+          "reason_code": "restates_cause"
+        }
+      ],
+      "quotes": {
+        "persona": {
+          "pattern": "\\b(student|user|people|person|classmate|teacher|child|senior)\\w*\\b",
+          "flags": "i"
+        },
+        "problem": {
+          "pattern": "\\b(problem|struggl|difficult|hard|cannot|can't|fail|shadow|block)\\w*\\b",
+          "flags": "i"
+        }
+      }
+    },
+    "full": {
+      "statuses": {
+        "persona": "satisfied",
+        "problem": "satisfied",
+        "context": "satisfied",
+        "justification": "satisfied",
+        "evidence": "uncertain"
+      },
+      "reason_codes": [],
+      "quotes": {
+        "persona": {
+          "pattern": "\\b(student|user|people|person)\\w*\\b",
+          "flags": "i"
+        },
+        "problem": {
+          "pattern": "\\b(problem|fixed|shadow|difficult)\\w*\\b",
+          "flags": "i"
+        },
+        "context": {
+          "pattern": "\\b(at|when|night|home|desk|during)\\b",
+          "flags": "i"
+        },
+        "justification": {
+          "pattern": "\\b(fatigue|health|efficiency|worse|risk)\\w*\\b",
+          "flags": "i"
+        }
+      }
     }
   },
   "judgment_rules": {

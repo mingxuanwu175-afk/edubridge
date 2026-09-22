@@ -258,6 +258,29 @@ export type JudgmentRules = z.infer<typeof JudgmentRulesSchema>;
  * the parts that name a board's checkpoints, codes and examples. A judgment
  * input — editing one is a prompt change and needs the full battle.
  */
+/** A regex as data: source + flags, compiled where it is used. */
+const PatternSchema = z.object({ pattern: z.string(), flags: z.string().default("") });
+
+/**
+ * MOCK_MODE / ?mock=1 canned verdicts, per board (round 4). Was a block of A1
+ * literals in lib/mock.ts; moved verbatim — the same regex sources and the
+ * same per-tier statuses — so the demo parachute (and the screenshots taken
+ * through it) render exactly as before. Never a judgment input.
+ */
+const MockTierSchema = z.object({
+  statuses: z.record(z.string(), z.enum(["satisfied", "uncertain", "missing"])),
+  reason_codes: z
+    .array(PatternSchema.extend({ checkpoint: z.string(), reason_code: z.string() }))
+    .default([]),
+  quotes: z.record(z.string(), PatternSchema).default({}),
+});
+const MockPolicySchema = z.object({
+  _note: z.string().optional(),
+  build_intent: PatternSchema.extend({ checkpoint: z.string(), reason_code: z.string() }).optional(),
+  mid: MockTierSchema,
+  full: MockTierSchema,
+});
+
 const PromptsSchema = z.object({
   _note: z.string().optional(),
   header: z.string(),
@@ -301,6 +324,10 @@ export const CriterionSchema = z.object({
     unit_noun_zh: z.string(),
     provenance_en: z.string(),
     provenance_zh: z.string(),
+    // Round 4: the footer line names a board ("Criterion A"), so it is the
+    // board's — shared site-wide it would be false on every other board.
+    based_on_en: z.string(),
+    based_on_zh: z.string(),
   }),
   naming_policy: z.object({
     forbidden_display_strings: z.array(z.string()),
@@ -342,6 +369,8 @@ export const CriterionSchema = z.object({
   judgment_rules: JudgmentRulesSchema.default({}),
   // Round 4: the board-specific parts of both system prompts.
   prompts: PromptsSchema,
+  // Round 4: the demo parachute's canned verdicts (lib/mock.ts).
+  mock_policy: MockPolicySchema.optional(),
   // Per-school/task calibration data (Content Pack task layer). Shape varies
   // per pack; judgment code never depends on it structurally.
   task_layer: z.record(z.string(), z.unknown()).optional(),
@@ -431,6 +460,21 @@ const RationaleLangSchema = z
   })
   .catchall(RationalePerPointSchema);
 
+/**
+ * The answer path's copy table (round 4: moved verbatim from lib/answer-copy.ts,
+ * keys unchanged). Every reachable (checkpoint, cause) pair names its copy key
+ * explicitly, or is a checked claim that it cannot occur. See lib/answer-copy.ts
+ * for why reuse must be written down rather than inherited.
+ */
+export const AnswerCopyEntrySchema = z.union([
+  z.object({ key: z.string(), note: z.string().optional() }),
+  z.object({ unreachable: z.literal(true), note: z.string() }),
+]);
+export type AnswerCopyEntry = z.infer<typeof AnswerCopyEntrySchema>;
+
+/** The Summary's all-clear line, split so a teacher line can sit before the close. */
+const AllClearSchema = z.object({ lead: z.string(), sep: z.string(), close: z.string() });
+
 export const FeedbackPackSchema = z.object({
   criterion_id: z.string(),
   version: z.string(),
@@ -449,6 +493,9 @@ export const FeedbackPackSchema = z.object({
     en: z.record(z.string(), z.string()),
     zh: z.record(z.string(), z.string()),
   }),
+  answer_copy_table: z.record(z.string(), z.record(z.string(), AnswerCopyEntrySchema)).optional(),
+  // Round 4: board copy (it counts the board's checkpoints), moved out of ui.json.
+  all_clear: z.object({ en: AllClearSchema, zh: AllClearSchema }).optional(),
 });
 export type FeedbackPack = z.infer<typeof FeedbackPackSchema>;
 
@@ -553,7 +600,6 @@ export const UiCopySchema = z.object({
     open_heading: z.string(),
     skipped_note: z.string(),
     stronger_template: z.string(),
-    all_clear: z.string(),
     answers_heading: z.string(),
     answers_note: z.string(),
     copy_button: z.string(),
@@ -592,7 +638,6 @@ export const UiCopySchema = z.object({
   footer: z.object({
     // Conditional wording ("where provided") so deployments without a school
     // task layer are not lied to (P6).
-    based_on: z.string(),
     about_standards_label: z.string(),
     session_note: z.string(),
   }),

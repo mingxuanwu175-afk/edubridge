@@ -52,7 +52,11 @@ export function runMockScan(
       ? "low_information"
       : "full";
 
-  const buildIntent = /\b(make|build|design|create)\b|我想做|我要设计/i.test(text);
+  // Round 4: every per-checkpoint literal below is the pack's mock_policy,
+  // moved verbatim. A board without one gets "uncertain" everywhere.
+  const policy = criterion.mock_policy;
+  const re = (p: { pattern: string; flags: string }) => new RegExp(p.pattern, p.flags);
+  const buildIntent = policy?.build_intent ? re(policy.build_intent).test(text) : false;
 
   // Canned verdict tiers.
   const statuses: Record<string, PointStatus> = {};
@@ -61,26 +65,16 @@ export function runMockScan(
 
   if (mode === "low_information") {
     for (const cp of criterion.checkpoints) statuses[cp.id] = "missing";
-    if (buildIntent) reasonCodes["problem"] = "solution_as_problem";
-  } else if (words < WORD_TIERS.full) {
-    statuses.persona = "satisfied";
-    statuses.problem = "satisfied";
-    statuses.context = "uncertain";
-    statuses.justification = "missing";
-    statuses.evidence = "missing";
-    if (/\bbecause\b|因为/i.test(text)) reasonCodes["justification"] = "restates_cause";
-    quotes.persona = pickQuote(text, /\b(student|user|people|person|classmate|teacher|child|senior)\w*\b/i);
-    quotes.problem = pickQuote(text, /\b(problem|struggl|difficult|hard|cannot|can't|fail|shadow|block)\w*\b/i);
+    if (buildIntent && policy?.build_intent) {
+      reasonCodes[policy.build_intent.checkpoint] = policy.build_intent.reason_code;
+    }
   } else {
-    statuses.persona = "satisfied";
-    statuses.problem = "satisfied";
-    statuses.context = "satisfied";
-    statuses.justification = "satisfied";
-    statuses.evidence = "uncertain";
-    quotes.persona = pickQuote(text, /\b(student|user|people|person)\w*\b/i);
-    quotes.problem = pickQuote(text, /\b(problem|fixed|shadow|difficult)\w*\b/i);
-    quotes.context = pickQuote(text, /\b(at|when|night|home|desk|during)\b/i);
-    quotes.justification = pickQuote(text, /\b(fatigue|health|efficiency|worse|risk)\w*\b/i);
+    const tier = words < WORD_TIERS.full ? policy?.mid : policy?.full;
+    for (const cp of criterion.checkpoints) statuses[cp.id] = tier?.statuses[cp.id] ?? "uncertain";
+    for (const rc of tier?.reason_codes ?? []) {
+      if (re(rc).test(text)) reasonCodes[rc.checkpoint] = rc.reason_code;
+    }
+    for (const [id, p] of Object.entries(tier?.quotes ?? {})) quotes[id] = pickQuote(text, re(p));
   }
 
   // Carryover mirrors the real pipeline (J3②): skipped survives as a user

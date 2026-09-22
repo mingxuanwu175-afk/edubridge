@@ -17,7 +17,7 @@
   },
   "scanning": {
     "stage_reading": "Reading your draft…",
-    "stage_checking": "Checking 5 checkpoints…",
+    "stage_checking": "Checking {total} checkpoints…",
     "stage_preparing": "Preparing your checklist…"
   },
   "checklist": {
@@ -86,7 +86,6 @@
     "open_heading": "What is still open",
     "skipped_note": "You chose to set this one aside.",
     "stronger_template": "If you want it stronger before submitting: {name} is the gap to work on first.",
-    "all_clear": "All five checkpoints are covered. Each of them now has something standing behind it. Read your draft once more, then hand it in.",
     "answers_heading": "Your answers from this session",
     "answers_note": "Your own words from this session, exactly as you typed them. The highlighted part is what carried the checkpoint.",
     "copy_button": "Copy all as text",
@@ -126,7 +125,6 @@
     "answer_failed": "Your answer did not go through. It is still in the box — send it again."
   },
   "footer": {
-    "based_on": "Based on the official MYP Design Criterion A, plus your school's project brief where provided.",
     "about_standards_label": "About the standards",
     "session_note": "Nothing you paste here is stored on a server. Your session lives in this browser tab and is gone when you close it."
   }

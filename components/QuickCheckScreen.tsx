@@ -22,6 +22,10 @@ export interface ChromeCopy {
   title: string;
   subtitle: string;
   provenance: string;
+  /** the footer's "based on" line — the board's (round 4) */
+  basedOn: string;
+  /** the Summary's all-clear line in parts — the board's (round 4) */
+  allClear: { lead: string; sep: string; close: string } | null;
   inputPlaceholder: string;
   ui: UiCopy;
 }
@@ -41,7 +45,7 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
     answerFailed: chrome[lang].ui.errors.answer_failed,
     lang,
   });
-  const { title, subtitle, provenance, inputPlaceholder, ui } = chrome[state.lang];
+  const { title, subtitle, provenance, basedOn, allClear, inputPlaceholder, ui } = chrome[state.lang];
   const [gapPickerOpen, setGapPickerOpen] = useState(false);
   const [skipTarget, setSkipTarget] = useState<{
     pointId: string;
@@ -182,7 +186,8 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
                   ui,
                   state.statuses,
                   active.priority?.pointId ?? null,
-                  state.answers
+                  state.answers,
+                  { allClear }
                 )}
                 mapHeading={ui.submit.map_heading}
                 mapLegend={ui.checklist.sub_element_legend}
@@ -451,7 +456,7 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
       </main>
 
       <footer className="mt-12 space-y-1.5 border-t border-neutral-200 pt-4 dark:border-neutral-800">
-        <p className="text-xs leading-relaxed text-neutral-400">{ui.footer.based_on}</p>
+        <p className="text-xs leading-relaxed text-neutral-400">{basedOn}</p>
         {/* P6: strand-i / task-brief detail folds away instead of leading */}
         <details className="text-xs leading-relaxed text-neutral-400">
           <summary className="cursor-pointer select-none underline-offset-2 hover:underline">

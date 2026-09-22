@@ -1,5 +1,6 @@
 import { getContentPack, getUiCopy } from "@/content/registry";
 import { QuickCheckScreen, type ChromeCopy } from "@/components/QuickCheckScreen";
+import { fillTemplate } from "@/lib/viewmodel";
 
 /**
  * Server component: the ONLY place criterion content meets the page. The
@@ -32,10 +33,22 @@ export default async function Home({
       title: l === "zh" ? d.label_zh : d.label_en,
       subtitle: l === "zh" ? d.subtitle_zh : d.subtitle_en,
       provenance: l === "zh" ? d.provenance_zh : d.provenance_en,
+      // Round 4: board copy that used to live in ui.json (it names or counts
+      // the board), assembled here — the client stays criterion-blind.
+      basedOn: l === "zh" ? d.based_on_zh : d.based_on_en,
+      allClear: pack.feedback.all_clear?.[l] ?? null,
       inputPlaceholder:
         (l === "zh" ? taskLayer?.input_guidance_zh : taskLayer?.input_guidance_en) ??
         ui.input.fallback_placeholder,
-      ui,
+      ui: {
+        ...ui,
+        scanning: {
+          ...ui.scanning,
+          stage_checking: fillTemplate(ui.scanning.stage_checking, {
+            total: String(pack.criterion.checkpoints.length),
+          }),
+        },
+      },
     };
   };
 

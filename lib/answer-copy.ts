@@ -30,64 +30,16 @@ import type { Lang } from "./copy";
  * ─────────────────────────────────────────────────────────────────────────
  */
 
-/**
- * An entry is either a copy key, or a checked claim that the pair cannot occur.
- * "unreachable" is verified against the derived reachable set — a declaration,
- * not an assertion (same discipline as unreachable_keys in
- * test/forbidden_copy_keys.json).
+/*
+ * The explicit table lives in the board's feedback pack since round 4
+ * (feedback.answer_copy_table; moved verbatim, keys unchanged). An entry is
+ * either a copy key — keys prefixed `answer.` are answer-path variants that had
+ * to be authored, unprefixed keys are scan-path rows deliberately reused, each
+ * named rather than inherited — or a checked claim that the pair cannot occur,
+ * verified against the derived reachable set (same discipline as
+ * unreachable_keys in test/forbidden_copy_keys.json).
  */
-export type AnswerCopyEntry =
-  | { key: string; note?: string }
-  | { unreachable: true; note: string };
-
-/** Shared answer-path variant of the span-verification sentence. */
-const SPAN_FAILED = "answer.shared.span_verification_failed";
-
-/**
- * The explicit table. Keys prefixed `answer.` are answer-path variants that had
- * to be authored; unprefixed keys are scan-path rows deliberately reused, each
- * named here rather than inherited.
- */
-export const ANSWER_COPY_TABLE: Record<
-  string,
-  Partial<Record<DowngradeCause, AnswerCopyEntry>>
-> = {
-  persona: {
-    span_verification_failed: { key: SPAN_FAILED },
-  },
-  problem: {
-    span_verification_failed: { key: SPAN_FAILED },
-    label_domain: {
-      unreachable: true,
-      note:
-        "Names where a difficulty sits inside a DRAFT's persona list — a claim " +
-        "about a structure a single answer does not have. Enforced by its " +
-        "absence from the pack's answer_reason_codes, not merely declared here.",
-    },
-  },
-  context: {
-    span_verification_failed: { key: SPAN_FAILED },
-    // Reused: "a different matter from the problem stated in your text" is
-    // still true here, and NOT by luck — 增补 B only lets coherence fire when
-    // frameSpansOk holds, which is exactly the condition guaranteeing a
-    // problem span was located. Every assertion a sentence makes must be
-    // guaranteed by its trigger condition; here it is.
-    coherence_mismatch: { key: "context.coherence_mismatch" },
-    artifact_reference: { key: "answer.context.artifact_reference" },
-  },
-  justification: {
-    span_verification_failed: { key: SPAN_FAILED },
-    coherence_mismatch: { key: "justification.coherence_mismatch" },
-  },
-  evidence: {
-    span_verification_failed: { key: SPAN_FAILED },
-    coherence_mismatch: { key: "evidence.coherence_mismatch" },
-    artifact_reference: { key: "answer.evidence.artifact_reference" },
-    // Reused: path-neutral — it describes what the source speaks to, which
-    // does not depend on where the source was read.
-    benefit_source_only: { key: "evidence.benefit_source_only" },
-  },
-};
+export type { AnswerCopyEntry } from "./types";
 
 export interface ResolvedAnswerRevise {
   /** canonical lang-independent key, or null when the per-checkpoint copy ran */
@@ -179,7 +131,7 @@ export function resolveAnswerRevise(
   const fallback = feedback.revise[lang][pointId] ?? "";
   if (cause === null) return { key: null, text: fallback, contradicts: false };
 
-  const entry = ANSWER_COPY_TABLE[pointId]?.[cause];
+  const entry = feedback.answer_copy_table?.[pointId]?.[cause];
   if (!entry || "unreachable" in entry) {
     return { key: null, text: fallback, contradicts: true };
   }

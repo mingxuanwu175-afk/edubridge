@@ -6,7 +6,6 @@ import {
   reachableAnswerCauses,
 } from "@/lib/answer-merge";
 import {
-  ANSWER_COPY_TABLE,
   composeSubElementRevise,
   resolveAnswerRevise,
 } from "@/lib/answer-copy";
@@ -21,6 +20,8 @@ import { FA_DRAFT, FA_FRAME } from "./fixtures/answer-samples";
  */
 
 const pack = getContentPack("A1")!;
+// Round 4: the table moved into the feedback pack, keys unchanged.
+const ANSWER_COPY_TABLE = pack.feedback.answer_copy_table ?? {};
 
 const ANSWER = "here is a photo of her messy desk";
 

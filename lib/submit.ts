@@ -91,7 +91,9 @@ export function buildSubmitReport(
   sessionAnswers: Record<
     string,
     { questionId: string; text: string; span?: string | null; at: string }[]
-  > = {}
+  > = {},
+  /** board copy the page assembled (round 4): the all-clear line in parts */
+  board: { allClear?: { lead: string; sep: string; close: string } | null } = {}
 ): SubmitReport {
   const toRow = (row: ChecklistRowVM): SubmitRow => {
     const status = statuses[row.pointId] ?? row.status;
@@ -188,7 +190,10 @@ export function buildSubmitReport(
     strongerLine: priorityRow
       ? fillTemplate(ui.submit.stronger_template, { name: priorityRow.name })
       : null,
-    allClear: open.length === 0 ? ui.submit.all_clear : null,
+    allClear:
+      open.length === 0 && board.allClear
+        ? board.allClear.lead + board.allClear.sep + board.allClear.close
+        : null,
     answers,
   };
 }

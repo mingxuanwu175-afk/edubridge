@@ -57,8 +57,17 @@ describe("buildSubmitReport (pure client, zero AI)", () => {
       justification: "satisfied",
       evidence: "satisfied",
     };
-    const report = buildSubmitReport(view, ui, statuses, null);
-    expect(report.allClear).toBe(ui.submit.all_clear);
+    const report = buildSubmitReport(view, ui, statuses, null, {}, { allClear: pack.feedback.all_clear!.en });
+    // Round 4: all_clear moved into the A1 feedback pack, split so a teacher
+    // line can sit before its closing sentence. With no teacher it must still
+    // be the original sentence, word for word.
+    expect(report.allClear).toBe(
+      "All five checkpoints are covered. Each of them now has something standing behind it. Read your draft once more, then hand it in."
+    );
+    const zh = pack.feedback.all_clear!.zh;
+    expect(zh.lead + zh.sep + zh.close).toBe("五个检查点都有着落了。每一项背后现在都有支撑。自己再通读一遍，然后交上去。");
+    // and a board that ships no all-clear line gets none, rather than a borrowed one
+    expect(buildSubmitReport(view, ui, statuses, null).allClear).toBeNull();
     expect(report.open).toHaveLength(0);
     expect(report.strongerLine).toBeNull();
   });
