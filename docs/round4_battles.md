@@ -237,7 +237,7 @@ returned the same verdicts: 9 met, and quote not met because the card has no quo
 
 `claude-sonnet-5`, effort `low`, 117 s for 24 calls in sequence (about 4.9 s each); `test/results/teacher-battle-2026-09-22T10-21-06-313Z.json` (raw verdicts included), table in `test/results/teacher-battle.md`.
 
-- **Forbidden**: 0 hits in 3 runs across TF-2, TF-3, TF-5 and TF-6 (29 forbidden cells).
+- **Forbidden**: 0 hits in 3 runs across TF-2, TF-3, TF-5 and TF-6 (18 forbidden cells, 54 checks).
 - **Must**: every must was met 3/3 except **TF-3 goals, not met in all three runs**.
 - **Evidence**: every met carried a verified quote; span-check downgrades: 0.
 - **States**: TF-1…8 were judged ×3; TF-9 was low_information ×3 with no call; the mock was deterministic. No unavailable.
