@@ -125,3 +125,35 @@ Attribution (evidence only, no model calls):
   (`3eb554e`) and the current code produce **byte-identical** results and view models. With the B0
   recording and the 3a replay also byte-identical, the refactored host side is not the cause:
   this is the model sampling `uncertain` on F10's evidence cell.
+
+---
+
+## Battle 3 · pre-declared confirmation (architect ruling 2026-09-22, option 1)
+
+**Code frozen at `2813797`, not one line changed** (since then only docs, the CHANGELOG
+and battle 2's report were committed; checked with `git diff --name-only 2813797 HEAD`
+over lib/ app/ components/ hooks/ content/ scripts/ and the test sources — empty).
+Scan 17 × 3 and FA 9 × 3; the FA half also stands in for battle 2's unfired FA half.
+Configuration as battles 1 and 2. **Sample size fixed at one battle. There is no
+battle 4 in any branch.**
+
+"All gates" means every gate battle 2 declared: each run ≥ 77/85, every hard gate
+and the FP gate, zero gate-crossing flips, F15 identical ×3, the three-run average
+≥ 80.67, and every FA gate the runner asserts.
+
+- **Branch A** — every gate green and FA 9/9 ×3 → battle 2's single F10.evidence
+  miss is recorded as sampling variance (1 in 15 runs of the current code so far),
+  and the round continues to step 4.
+- **Branch B** — F10.evidence comes back `uncertain` again (in any number of runs),
+  while every OTHER gate is green and FA passes in full → no further battle of any
+  kind. This battle's new raw verdicts are replayed through `3eb554e` and the current
+  code and must be byte-identical. The report records a model-side finding:
+  "claude-sonnet-5 at effort=low misses F10.evidence N/15". Registered as its own
+  judgment-cycle item; the only candidate levers are structural (e.g. effort), never
+  the prompt (0 for 4). The round then continues through steps 4–6, and step 7's
+  closing report lists the finding separately for the product owner, who decides
+  whether to ship.
+- **Branch C** — any other gate breaks, any FA fixture fails, or the replay is not
+  byte-identical → stop and report.
+
+**Result**: _(appended after the battle)_
