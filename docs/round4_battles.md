@@ -358,3 +358,38 @@ no edit to the brief or a case.
 - The cell is either, by the 2026-09-22 ruling, so no gate moves. This is recorded as a measured instance of "changing the output obligation moves verdicts", on a cell that has no gate.
 
 **Disposition**: addendum 2.2 accepted; on to 2.3.
+
+## Battle 7 · Teacher answer family (D5, order §9.6)
+
+**What it tests**: the answer mode added in this commit. One answer to one teacher
+item is judged by `runTeacherAnswerCheck`:
+- the stem is taken from the pack by item id;
+- the item's own criterion text (9.4) is used, plus one rule: evidence may come only from the answer;
+- the schema has one item, and the span is checked against the answer.
+
+The cases are the §9.6 table, 9 items × {should meet, should not meet} = 18 answers, verbatim. A script checked them against the addendum: 9/9 rows, 0 mismatches.
+- All 18 share one constructed background `scannedText` (addendum 三.4), 37 words and only about the problem:
+  > "Many lamps are hard to adjust, so the light often ends up in the wrong place. This design project looks at why that happens, how much it matters, and what a better lamp would need to change."
+
+**Configuration**: `claude-sonnet-5`, effort `low`, the cache is cleared per run, and every case runs ×3.
+- It is fired with `-t "answer battle"`, so only this family runs.
+- The draft family is not re-fired: its prompt and schema are byte-identical after the shared survey section was factored out (sha256 `2e5e9519…` / `f2d20d9d…` before and after). Battle 6 on those exact bytes stands.
+- Both families run together in step 7's full battle (§11).
+
+**Gates** (§9.6 + 三.4):
+- A should-not answer met in any run is a failure.
+- A should-meet answer must be met in ≥2 of 3 runs; a missed run is reported.
+- Every met quotes the ANSWER verbatim; the downgrade count is reported.
+- Every state is `judged`; an `unavailable` is a failure, with no rerun.
+- The mock is deterministic.
+
+**Prediction**: every gate green.
+- Most at risk, should meet: **TA-tasks-met** ("Studying and reading."). The criterion asks for activities done "regularly … at a desk or with a light", and the answer says neither. The stem supplies both, but the stem is context, not evidence.
+- Most at risk, should not meet: **TA-bio-not** ("She has two cats."). It is background, but has no link to studying or light; the criterion says that is not met.
+- The rest have one clear reading each: "Mia"; 13 vs 16; the bedroom desk vs the library; one activity; a phone; the two quotes; 13 + the bedroom desk vs 17 + a café.
+
+**Decision rule**: all green → the answer mode is accepted and step 6 begins. Any
+failure → stop and report (stop condition 9); no edit to the brief, the criteria, the
+background or an answer, and no second answer battle without a ruling.
+
+**Result**: _(appended after the battle)_
