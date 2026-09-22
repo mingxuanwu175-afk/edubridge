@@ -3,7 +3,10 @@
  * commit (round 4's zero-judgment-change check).
  *
  *   npx vitest run test/recording.test.ts      # regenerate first
- *   node scripts/recording-compare.mjs <base-commit>
+ *   node scripts/recording-compare.mjs <base-commit> [path]
+ *
+ * [path] defaults to the B0 recording; the step-3 replay file
+ * (test/recording/a1-replay.txt) is compared the same way.
  *
  * Reads the base as a raw git blob (`git show <base>:<path>`, no eol
  * conversion) and the working file as raw bytes, and compares with
@@ -15,10 +18,10 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-const PATH = "test/recording/a1-recording.txt";
 const base = process.argv[2];
+const PATH = process.argv[3] || "test/recording/a1-recording.txt";
 if (!base) {
-  console.error("usage: node scripts/recording-compare.mjs <base-commit>");
+  console.error("usage: node scripts/recording-compare.mjs <base-commit> [path]");
   process.exit(2);
 }
 const expected = execFileSync("git", ["show", `${base}:${PATH}`], { maxBuffer: 64 * 1024 * 1024 });
