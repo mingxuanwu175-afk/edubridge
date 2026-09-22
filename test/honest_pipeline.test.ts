@@ -5,6 +5,7 @@ import { mergeVerdicts } from "@/lib/merge";
 import { resolveRationale } from "@/lib/copy";
 import type { AiVerdict } from "@/lib/ai/schema";
 import forbidden from "./forbidden_copy_keys.json";
+import { PX_FIXTURES } from "./fixtures/px-samples";
 
 /**
  * J1 — the honest-explanation pipeline (CLAUDE.md invariant 8).
@@ -627,5 +628,72 @@ describe("forbidden copy keys (F11 gate plumbing)", () => {
       const text = typeof node === "string" ? node : (node as { default: string }).default;
       expect(typeof text).toBe("string");
     }
+  });
+});
+
+/**
+ * Fix round §六 — the merge-layer counterpart of the rules-layer guard.
+ *
+ * The lexicon does not decide the verdict; it decides WHO decides. While
+ * "tired" was absent from CONSEQUENCE, layer 1 proved the justification
+ * missing on PX-1, and merge was obliged to keep that lock however the model
+ * read the sentence. With the word in place the same model verdict survives —
+ * and PX-3, which names no consequence at all, stays locked exactly as before.
+ */
+describe("§六: who rules on justification is decided by the lexicon", () => {
+  const px = (id: string) => PX_FIXTURES.find((f) => f.id.startsWith(id))!.text;
+
+  /**
+   * Only the justification claim is under test, so the other three abstain —
+   * but the PROBLEM must be satisfied, or the anchor gate caps justification at
+   * uncertain before the lexicon ever matters and the guard would be measuring
+   * the wrong mechanism.
+   */
+  function claimsJustification(span: string, frame: { user: string; problem: string }): AiVerdict {
+    const ids = ["persona", "problem", "context", "justification", "evidence"];
+    const claimed: Record<string, string> = { justification: span, problem: frame.problem };
+    return {
+      criterion_id: "A1",
+      verdicts: ids.map((id) => ({
+        checkpoint_id: id,
+        verdict: claimed[id] ? ("satisfied" as const) : ("uncertain" as const),
+        evidence_span: claimed[id] ?? null,
+        reason_code: null,
+        layer1_agreement: true,
+        frame_link: "same" as const,
+      })) as AiVerdict["verdicts"],
+      satisfied: [],
+      uncertain: [],
+      missing: [],
+      evidence_role: "problem_exists",
+      project_frame: { user_span: frame.user, problem_span: frame.problem },
+      priority_checkpoint_id: null,
+      next_question_id: null,
+    };
+  }
+
+  const PX1_SPAN = "their eyes get tired and they make more mistakes in their homework";
+  const PX1_FRAME = {
+    user: "Students who do homework at their bedroom desk in the evening",
+    problem: "cannot see their work clearly",
+  };
+  const PX3_SPAN = "the light cannot be moved when they switch from writing to reading or drawing";
+  const PX3_FRAME = {
+    user: "Grade 9 students who study at a bedroom desk in the evening",
+    problem: "do not have lighting that suits the way they work",
+  };
+
+  it("PX-1: the model's satisfied verdict survives merge — L1 no longer overrules it", () => {
+    const text = px("PX-1");
+    expect(text).toContain(PX1_SPAN); // the span is the student's own words
+    const j = point(merge(claimsJustification(PX1_SPAN, PX1_FRAME), text), "justification");
+    expect(j.status).toBe("satisfied");
+  });
+
+  it("PX-3: no consequence named, so L1 keeps the lock and the claim is overruled", () => {
+    const text = px("PX-3");
+    expect(text).toContain(PX3_SPAN);
+    const j = point(merge(claimsJustification(PX3_SPAN, PX3_FRAME), text), "justification");
+    expect(j.status).toBe("missing");
   });
 });

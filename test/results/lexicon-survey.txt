@@ -1,4 +1,4 @@
-lexicon terms: 60
+lexicon terms: 62
  .   F1_vague_intent              expected=missing
  .   F2_causal_trap               expected=missing
  .   F3_selfrating_persona        expected=missing

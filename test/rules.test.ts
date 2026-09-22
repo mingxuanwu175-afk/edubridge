@@ -3,6 +3,7 @@ import { getContentPack } from "@/content/registry";
 import { runRules } from "@/lib/rules/engine";
 import { normalizeText } from "@/lib/rules/normalize";
 import { FIXTURES, expectationAllows } from "./fixtures/student-samples";
+import { PX_FIXTURES } from "./fixtures/px-samples";
 
 const pack = getContentPack("A1")!;
 const criterion = pack.criterion;
@@ -89,6 +90,39 @@ describe("absence gate vs golden set", () => {
         "My user is a student painting at her desk in the evening and the main constraint is the fixed lamp angle which makes shading difficult for her."
       );
       expect(report.points.find((p) => p.pointId === "justification")?.absent).toBe(true);
+    });
+  });
+
+  /**
+   * Fix round §六, the same shape as J0 one layer down: tiredness is the cost a
+   * student names most often, and while the lexicon lacked the word, layer 1
+   * proved the justification absent before the model could read the sentence.
+   * PX-1 and PX-2 both name it; PX-3 names no consequence at all and is the
+   * negative control that must stay locked after the word is added.
+   */
+  describe("§六: CONSEQUENCE covers tiredness", () => {
+    const px = (id: string) => PX_FIXTURES.find((f) => f.id.startsWith(id))!.text;
+    const absent = (text: string) =>
+      runRules(criterion, text).points.find((p) => p.pointId === "justification")?.absent;
+
+    it("PX-1: 'their eyes get tired' leaves absence unprovable (L2 gets jurisdiction)", () => {
+      expect(absent(px("PX-1"))).toBe(false);
+    });
+
+    it("PX-2: 'students eyes get tired' likewise", () => {
+      expect(absent(px("PX-2"))).toBe(false);
+    });
+
+    it("PX-3: a problem statement with no consequence still locks", () => {
+      expect(absent(px("PX-3"))).toBe(true);
+    });
+
+    it("word-boundary safety: 'retired' and 'tiredly' are not the token", () => {
+      expect(
+        absent(
+          "My user is a retired teacher who marks papers at the kitchen table in the evening, and she moves the one lamp she owns from room to room."
+        )
+      ).toBe(true);
     });
   });
 });
