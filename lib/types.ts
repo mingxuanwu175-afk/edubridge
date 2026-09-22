@@ -467,6 +467,32 @@ export const TaskRegistrySchema = z.object({
 });
 export type TaskRegistry = z.infer<typeof TaskRegistrySchema>;
 
+/** POST /api/teacher (round 4): the text the last scan judged, under one teacher task. */
+export const TeacherRequestSchema = z.object({
+  criterionId: z.string(),
+  teacherTaskId: z.string(),
+  text: z.string(),
+  mock: z.boolean().optional(),
+});
+export type TeacherRequest = z.infer<typeof TeacherRequestSchema>;
+
+/**
+ * Only judged / mock carry items, and only machine-judgeable ones; every other
+ * state draws no box at all (invariant 8: nothing was checked, so nothing is
+ * marked). Items the machine cannot see are static and never appear here.
+ */
+export const TeacherResponseSchema = z.object({
+  state: z.enum(["judged", "low_information", "mock", "unavailable", "no_pack"]),
+  items: z.array(
+    z.object({
+      itemId: z.string(),
+      status: z.enum(["met", "not_met"]),
+      evidence: z.string().nullable(),
+    })
+  ),
+});
+export type TeacherResponse = z.infer<typeof TeacherResponseSchema>;
+
 // ---------------------------------------------------------------------------
 // content pack: questions/*.json
 // ---------------------------------------------------------------------------

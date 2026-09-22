@@ -1,0 +1,58 @@
+import { z } from "zod";
+import type { TeacherPack } from "@/lib/types";
+
+/**
+ * The teacher call's output shape (round 4, step 5) — its own schema, never the
+ * official one. One required property per MACHINE-judgeable item; an item the
+ * machine cannot see (the image) is not in the schema at all, so the model is
+ * never asked about it. Real enums on the wire (raw JSON Schema), and
+ * evidence_span sits LAST in every item for the same reason as the official
+ * schemas: end-of-generation garbage lands where the verbatim check rejects it.
+ * No other free-text field exists.
+ */
+
+// A teacher-call cache-key ingredient: bump when this shape changes.
+export const TEACHER_SCHEMA_VERSION = "1";
+
+export const TEACHER_STATUSES = ["met", "not_met", "unclear"] as const;
+
+export function machineItems(pack: TeacherPack) {
+  return pack.display.items.filter((i) => i.machine);
+}
+
+export function buildTeacherJsonSchema(pack: TeacherPack): Record<string, unknown> {
+  const ids = machineItems(pack).map((i) => i.id);
+  return {
+    type: "object",
+    additionalProperties: false,
+    required: ids,
+    properties: Object.fromEntries(
+      ids.map((id) => [
+        id,
+        {
+          type: "object",
+          additionalProperties: false,
+          required: ["status", "evidence_span"],
+          properties: {
+            status: { type: "string", enum: [...TEACHER_STATUSES] },
+            evidence_span: { type: ["string", "null"] },
+          },
+        },
+      ])
+    ),
+  };
+}
+
+/**
+ * Client-side validation of what came back. STRICT on `status`: it is the
+ * judgment, and a defaulted judgment would be an invented one — a corrupt
+ * value fails the parse and the call degrades to "unavailable".
+ */
+export function buildTeacherVerdictSchema(pack: TeacherPack) {
+  const item = z.object({
+    status: z.enum(TEACHER_STATUSES),
+    evidence_span: z.string().nullable(),
+  });
+  return z.object(Object.fromEntries(machineItems(pack).map((i) => [i.id, item])));
+}
+export type TeacherVerdict = Record<string, { status: (typeof TEACHER_STATUSES)[number]; evidence_span: string | null }>;
