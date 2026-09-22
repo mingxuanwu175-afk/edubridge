@@ -37,6 +37,18 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   hint, under a strict schema. A1's checkpoints carry documentation-only basis labels.
   The client-import guard now follows import chains, so no judge block can reach a
   browser bundle.
+- **Step 5 — the teacher call (446e244).** The teacher layer gets its own route, `/api/teacher`:
+  - The prompt is assembled only from the pack's judge block.
+  - The schema has one required property per machine-judgeable item. The image item is never asked about.
+  - It has its own cache, a per-request 15 s timeout and no retry, and never rejects.
+  - The official files are untouched since `c12a00a`. The architect corrected the order's baseline for that check from B2 to `c12a00a`: step 3 had to change official files.
+  - Server logs carry ids, statuses and counts only — never student text, quotes included. Architect ruling: the order's "quotes kept in the server log" contradicted the footer's "not stored on a server". Quotes travel only in the reply.
+- **Teacher battles 4 and 5 (TF-1…9, constructed).**
+  - Battle 4 failed one cell: TF-3 goals, not met in 3 of 3 runs.
+  - The architect ruled the expectation table wrong, not the judgment: a lamp that plays music is not clearly a need for the light.
+  - The cell was moved from must to either, not to forbidden. Because the correction followed the result, battle 4 does not count.
+  - Battle 5 re-ran the same cards and the same brief on the corrected table: every gate green.
+  - All 80 judged cells gave the same verdict in six runs.
 
 ### 2026-09-22 更正 — three statements in the model-bench entries below are out of date
 

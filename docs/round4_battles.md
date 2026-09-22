@@ -290,3 +290,19 @@ allows no further re-fire.
 - **Any cell fails**: stop and report. No edit to the brief or a card, and no further battle.
 
 **Result**: _(appended after the battle)_
+
+**Result (fired 2026-09-22 18:54 SGT, after the prediction commit 87d64c3) — EVERY GATE GREEN. Teacher judgment accepted.**
+
+`claude-sonnet-5`, effort `low`, 110 s for 24 calls in sequence (about 4.6 s each); `test/results/teacher-battle-2026-09-22T10-54-21-418Z.json` (raw verdicts included), table in `test/results/teacher-battle.md`.
+
+- **Forbidden**: 0 hits across 18 forbidden cells in 3 runs (54 checks).
+- **Must**: every must met 3/3; no run missed one.
+- **Evidence**: every met carried a verified quote; span-check downgrades: 0.
+- **States**: TF-1…8 judged ×3; TF-9 low_information ×3 with no call; mock deterministic; no unavailable.
+- **Either cells**:
+  - TF-3 goals was not met ×3, as in battle 4;
+  - quote met ×3 on TF-1/4/7/8, not met on TF-3;
+  - majority met ×3 on TF-1/4/6/7/8, not met on TF-2/5.
+- **Across battles 4 and 5**: all 80 judged cells (TF-1…8 × 10 items) gave the same verdict in all six runs; TF-9 is never judged.
+
+**Disposition**: step 5's teacher judgment (9.1–9.5) is accepted on battle 5. Battle 4 remains a recorded fail on the uncorrected table.
