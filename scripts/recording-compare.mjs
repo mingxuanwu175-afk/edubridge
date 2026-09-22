@@ -45,16 +45,20 @@ if (DECLARED) {
   const { changes } = JSON.parse(readFileSync(DECLARED, "utf8"));
   let text = expected.toString("utf8");
   for (const c of changes) {
-    const want = c.count?.[PATH];
-    if (typeof want !== "number") {
-      console.error(`declared change "${c.why}" gives no count for ${PATH}`);
+    // A count is given only for the file a change actually occurs in, so a
+    // declaration never carries a zero. An omitted count therefore asserts
+    // "this string is not in this file" — and is checked, not assumed.
+    const want = c.count?.[PATH] ?? 0;
+    if (want === 0 && PATH in (c.count ?? {})) {
+      console.error(`declared change "${c.why}": a count of 0 is not written — omit the file instead`);
       process.exit(1);
     }
     const got = text.split(c.from).length - 1;
     if (got !== want) {
-      console.error(`declared change "${c.why}": ${got} occurrence(s) in the base, declared ${want}`);
+      console.error(`declared change "${c.why}": ${got} occurrence(s) in the base, declared ${want || "none"}`);
       process.exit(1);
     }
+    if (want === 0) continue;
     text = text.split(c.from).join(c.to);
     console.log(`declared  ${String(want).padStart(4)} × ${c.why}`);
   }

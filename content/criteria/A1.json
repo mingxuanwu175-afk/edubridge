@@ -17,16 +17,14 @@
     "artifact_zh": "问题陈述",
     "unit_noun_en": "checkpoint",
     "unit_noun_zh": "检查点",
-    "provenance_en": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
-    "provenance_zh": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
-    "based_on_en": "Based on the official MYP Design Criterion A and one school's Criterion A brief.",
-    "based_on_zh": "基于官方 MYP Design 评估标准 A，以及一所学校的 Criterion A 任务说明。",
+    "provenance_en": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance_zh": "条目措辞译自官方 MYP Design 评估标准 A 的第一条。",
+    "based_on_en": "Based on the official MYP Design assessment criteria, Criterion A.",
+    "based_on_zh": "依据官方 MYP Design 评估标准 A。",
     "provenance_teacher_en": "Green ticks follow the official criteria as this tool reads them. Blue ticks follow your teacher's task notes.",
     "provenance_teacher_zh": "绿勾依据本工具对官方标准的解读，蓝勾依据你老师的任务说明。",
-    "based_on_teacher_en": "Based on the official MYP Design Criterion A and one school's Criterion A brief, plus your teacher's task notes.",
-    "based_on_teacher_zh": "基于官方 MYP Design 评估标准 A、一所学校的 Criterion A 任务说明，以及你老师的任务说明。",
-    "evidence_note_en": "The official wording asks you to justify the need. The Evidence checkpoint reads that more strictly: it needs a checkable source showing the problem is happening, and your own experience alone, or others agreeing without a number or a specific incident, does not count. A source only about why solving matters may count toward Justification instead.",
-    "evidence_note_zh": "官方原文要求论证需求的必要性。「支持性证据」这个检查点读得更严：需要一个能核实、并显示问题正在发生的来源；只有你自己的经历，或者别人同意但没有数字或具体事件，都不算。只讲为什么值得解决的来源，可能会算进「必要性论证」。"
+    "based_on_teacher_en": "Based on the official MYP Design assessment criteria, Criterion A, plus your teacher's task notes.",
+    "based_on_teacher_zh": "依据官方 MYP Design 评估标准 A，以及你老师的任务说明。"
   },
   "naming_policy": {
     "forbidden_display_strings": [
@@ -738,7 +736,7 @@
         {
           "id": "sub:problem.attached_to_user",
           "weight": 1,
-          "label_en": "that it happens to your user",
+          "label_en": "who it happens to",
           "label_zh": "这事落在使用者身上",
           "note": "The difficulty is stated as this user's, not in the abstract."
         }
@@ -892,7 +890,7 @@
         {
           "id": "sub:justification.linked_to_problem",
           "weight": 1,
-          "label_en": "that the cost comes from this problem",
+          "label_en": "how the cost comes from this problem",
           "label_zh": "代价确实是这个问题造成的",
           "note": "The consequence follows from THIS problem, not a general appeal to importance."
         }
@@ -981,7 +979,7 @@
         {
           "id": "sub:evidence.supports_problem",
           "weight": 1,
-          "label_en": "that the source shows the problem happening",
+          "label_en": "one that shows the problem happening",
           "label_zh": "来源显示问题正在发生",
           "note": "The source shows the problem occurring (role 1). A source that only argues why solving matters is role 2."
         }

@@ -142,7 +142,15 @@ function roundFourViolations(path: string, value: string): string[] {
     broken.push("count template (几项里几项)");
   }
   if (isZhPath(path)) {
-    if (/[\u4e00-\u9fff]\s+[\u4e00-\u9fff]/.test(value)) broken.push("space between Chinese characters");
+    // The five Chinese confirmations were signed off as written, spaces and
+    // all (see the scope note above). They were out of this rule's reach only
+    // because they had not changed since the snapshot; the 2026-09-23 pronoun
+    // pass touched one of them, which would have convicted approved copy for
+    // spacing nobody asked to change. Exempt by key, like the count rule.
+    const signedOffConfirmation = /(^|\.)confirmation\.zh\./.test(path);
+    if (!signedOffConfirmation && /[\u4e00-\u9fff]\s+[\u4e00-\u9fff]/.test(value)) {
+      broken.push("space between Chinese characters");
+    }
     if (/\b(checkpoints?|summary|summaries)\b/i.test(value)) broken.push("bare English checkpoint/summary in Chinese");
   }
   return broken;
@@ -377,6 +385,10 @@ describe("red lines over all content JSON", () => {
     expect(roundFourViolations("ui.teacher.heading", "{met} of {total}")).toContain("count template (X of Y)");
     expect(roundFourViolations("ui.zh.x", "{total}项里{done}项")).toContain("count template (几项里几项)");
     expect(roundFourViolations("ui.zh.x", "老师 要求")).toContain("space between Chinese characters");
+    // the exemption is by key and nothing else: the same spacing elsewhere in
+    // the same file is still convicted
+    expect(roundFourViolations("feedback.confirmation.zh.persona", "老师 要求")).toEqual([]);
+    expect(roundFourViolations("feedback.rationale.zh.persona", "老师 要求")).toContain("space between Chinese characters");
     expect(roundFourViolations("ui.zh.x", "打开 summary 看")).toContain("bare English checkpoint/summary in Chinese");
     expect(roundFourViolations("ui.x", "G9 Design (lighting project)")).toEqual([]);
     expect(roundFourViolations("ui.x", "Checking {total} checkpoints")).toEqual([]);

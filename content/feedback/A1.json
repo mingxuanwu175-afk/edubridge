@@ -141,7 +141,7 @@
         "answer.context.artifact_reference": "情境指向了一张照片或附件，但这里只能读取文字，因此无法核实该物本身。",
         "answer.shared.span_verification_failed": "本次判断所依据的句子没有在你这条回答里找到，此项按「未确认」处理。",
         "persona.elements_unlinked": "分别检测到了一个人和一个区分性细节，但这次扫描无法确认它们描述的是同一个使用者。",
-        "problem.elements_unlinked": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
+        "problem.elements_unlinked": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
         "context.elements_unlinked": "分别检测到了地点和时机，但这次扫描无法确认它们描述的是同一个使用时刻。",
         "justification.elements_unlinked": "分别检测到了一项后果和那个问题，但这次扫描无法确认该后果由那个问题引出。",
         "evidence.elements_unlinked": "分别检测到了一个来源和那个问题，但这次扫描无法确认该来源显示了那个问题正在发生。"
@@ -162,13 +162,13 @@
           "anchor_na": "未检测到对具体使用者的描述。你写下的内容说明了要做什么东西，未说明谁会使用它。"
         },
         "uncertain": {
-          "anchor_na": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。",
+          "anchor_na": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者使用者所面对的某种限制。",
           "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         }
       },
       "problem": {
         "missing": {
-          "anchor_satisfied": "你描述了使用者是谁，未说明他们此刻遇到的具体困难。文本识别出了一个人，未识别出这个人当前处境中什么正在失效。",
+          "anchor_satisfied": "你描述了使用者是谁，未说明使用者此刻遇到的具体困难。文本识别出了一个人，未识别出这个人当前处境中什么正在失效。",
           "anchor_unsatisfied": "未检测到对问题的定义，也未检测到具体的使用者。文本说明了要做什么，未说明谁正面对什么样的失效。"
         },
         "uncertain": {
@@ -183,11 +183,11 @@
       },
       "context": {
         "missing": {
-          "anchor_satisfied": "你描述了使用者是谁，未说明他们在什么具体情境下遇到这个问题。",
+          "anchor_satisfied": "你描述了使用者是谁，未说明使用者在什么具体情境下遇到这个问题。",
           "anchor_unsatisfied": "未检测到对使用场景的描述，也未检测到具体的使用者。文本没有把任何人放进任何地方。"
         },
         "uncertain": {
-          "anchor_satisfied": "你描述了使用者是谁以及事情发生在哪里，未描述困难出现的那一刻他们正在做什么，也未说明这种情况出现的频率。",
+          "anchor_satisfied": "你描述了使用者是谁以及事情发生在哪里，未描述困难出现的那一刻使用者正在做什么，也未说明这种情况出现的频率。",
           "anchor_unsatisfied": "检测到了一个场所，未检测到身处其中的人。文本描述了地点，未描述谁在那里。",
           "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         },
@@ -241,7 +241,7 @@
       "evidence": "Your answer was read, and it has not yet confirmed a source anyone else could check. The checkpoint stays open."
     },
     "zh": {
-      "persona": "已读取你的回答，其中还没能确认使用者是谁，或者一条把他和别人区分开的特征。该检查点保持未完成。",
+      "persona": "已读取你的回答，其中还没能确认使用者是谁，或者一条把使用者和别人区分开的特征。该检查点保持未完成。",
       "problem": "已读取你的回答，其中还没能确认哪件事出了问题——一件现在就存在、发生在你的使用者身上的事。该检查点保持未完成。",
       "context": "已读取你的回答，其中还没能确认问题发生的场合——在哪儿，或者什么时候。该检查点保持未完成。",
       "justification": "已读取你的回答，其中还没能确认问题不解决会带来的代价。该检查点保持未完成。",
@@ -274,9 +274,9 @@
       "evidence": "✅  Evidence satisfied\nYou are now supporting the need with something beyond your own assertion — what was observed, counted, or reported by other people.\nThis corresponds to the \"justify\" half of the A1 strand — a need that is demonstrated rather than claimed, which is why primary observation and sourced figures are treated as the strongest support at this stage."
     },
     "zh": {
-      "persona": "✅  用户画像 已达成\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\n这对应 A1 条目中的「特定客户或目标受众」——这条标准要求一个足够明确的使用者，明确到后续每一个设计决定都能追溯回他身上。",
+      "persona": "✅  用户画像 已达成\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\n这对应 A1 条目中的「特定客户或目标受众」——这条标准要求一个足够明确的使用者，明确到后续每一个设计决定都能追溯回这个人身上。",
       "problem": "✅  问题陈述 已达成\n你现在陈述的是现有处境中什么正在失效，而不是你打算做出什么。\n这对应 A1 中的「解决问题的必要性」——这条标准要求需求先于方案存在，并且这个需求属于使用者，而不属于设计者。",
-      "context": "✅  使用情境 已达成\n你把使用者放进了一个具体时刻——他身在何处、正在做什么、困难在何时浮现。\n这对应 A1 中说明需求的情境部分——这条标准要求问题发生在真实条件之下，因为后续的设计规格正是要放回这些条件里去检验。",
+      "context": "✅  使用情境 已达成\n你把使用者放进了一个具体时刻——使用者身在何处、正在做什么、困难在何时浮现。\n这对应 A1 中说明需求的情境部分——这条标准要求问题发生在真实条件之下，因为后续的设计规格正是要放回这些条件里去检验。",
       "justification": "✅  必要性论证 已达成\n你现在不只是在描述问题，而是在说明它为什么值得被解决。\n这对应 A1 中分量最重的「对问题重要性的判断」——展示出你理解的不只是「存在这个问题」，还有「这个问题为什么重要」。",
       "evidence": "✅  支持性证据 已达成\n你现在用自己断言之外的东西支撑这个需求——被观察到的、被计数的，或者由他人转述的内容。\n这对应 A1 条目中「论证」的那一半——一个被展示出来的需求，而不是一个被宣称的需求，这也是一手观察和有出处的数字在这个阶段被看作最有力支撑的原因。"
     }

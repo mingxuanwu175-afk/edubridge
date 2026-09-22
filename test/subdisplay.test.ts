@@ -227,7 +227,7 @@ describe("修一 — 'still open' is about the work, not about one reply", () =>
       { [SOURCE]: "present", [SUPPORTS]: "absent" },
       new Set()
     );
-    expect(out).toContain("This answer confirms");
+    expect(out).toContain("Confirmed by this answer");
   });
 
   it("intersection empty → no partial sentence, so the caller must speak instead", () => {
@@ -328,8 +328,11 @@ describe("残留 A — FAMILY pin: no rendered sentence may name a lit half", ()
    * contradicting it. The defect was only ever a lit half appearing in the
    * list of what is missing.
    */
+  // The marker comes from the copy itself, so a rewording cannot quietly stop
+  // this scan from looking at the right half of the sentence (order §三.2).
+  const stillOpenMarker = ui.revise.sub_element_partial.split("{open}")[0].trimEnd().split(". ").pop()!;
   const openPart = (text: string): string => {
-    const i = text.indexOf("Still open:");
+    const i = text.indexOf(stillOpenMarker);
     return i === -1 ? text : text.slice(i);
   };
 

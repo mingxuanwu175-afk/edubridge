@@ -487,7 +487,9 @@ describe("S2-J3 unclear is not absence (defect ③)", () => {
       "sub:evidence.checkable_source": "unclear",
       "sub:evidence.supports_problem": "absent",
     })!;
-    expect(text).toContain("has not confirmed");
+    // 2026-09-23: the open-only sentence no longer says what the answer failed
+    // to do; it says what is still open (order §三.2).
+    expect(text).toContain("Still open after this answer");
     expect(text).not.toMatch(/detect/i);
     expect(text).toContain("A source in checkable form");
   });

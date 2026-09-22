@@ -368,17 +368,28 @@ describe("the chrome: only the display block of a teacher pack crosses to the br
     }
   });
 
-  it("the board's round-4 copy is in place: C20 provenance, C21, both C22 lines, C23", () => {
-    const d = pack.criterion.display;
-    const c = buildChrome(pack, "en");
-    expect([c.provenance, c.provenanceTeacher, c.basedOn, c.basedOnTeacher, c.evidenceNote]).toEqual([
-      d.provenance_en,
-      d.provenance_teacher_en,
-      d.based_on_en,
-      d.based_on_teacher_en,
-      d.evidence_note_en,
-    ]);
-    expect(c.provenance.startsWith("Strand wording: official MYP Design assessment criteria")).toBe(true);
+  it("the board's provenance and footer say only what copyright needs (ruling 1, 2026-09-23)", () => {
+    // The old lines told an outside student the tool was checking them against
+    // one school's brief, and explained at length that Evidence is read more
+    // strictly than the official wording. Both are gone: the provenance now
+    // states only where the wording comes from.
+    for (const lang of ["en", "zh"] as const) {
+      const d = pack.criterion.display;
+      const c = buildChrome(pack, lang);
+      expect([c.provenance, c.provenanceTeacher, c.basedOn, c.basedOnTeacher]).toEqual([
+        lang === "zh" ? d.provenance_zh : d.provenance_en,
+        lang === "zh" ? d.provenance_teacher_zh : d.provenance_teacher_en,
+        lang === "zh" ? d.based_on_zh : d.based_on_en,
+        lang === "zh" ? d.based_on_teacher_zh : d.based_on_teacher_en,
+      ]);
+      // the long evidence note is gone entirely, so the footer renders nothing for it
+      expect(c.evidenceNote).toBeNull();
+      for (const line of [c.provenance, c.basedOn, c.basedOnTeacher]) {
+        expect(line).not.toContain("one school");
+        expect(line).not.toContain("一所学校");
+      }
+    }
+    expect(buildChrome(pack, "en").provenance.startsWith("Strand wording: official MYP Design")).toBe(true);
   });
 });
 
