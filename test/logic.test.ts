@@ -566,16 +566,39 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 describe("criterion-blind client (architecture invariant 1)", () => {
-  it("components/ and hooks/ never import from content/", () => {
-    for (const dir of ["components", "hooks"]) {
-      for (const file of readdirSync(join(process.cwd(), dir))) {
-        const src = readFileSync(join(process.cwd(), dir, file), "utf8");
-        expect(
-          /from\s+["']@\/content\//.test(src),
-          `${dir}/${file} imports content`
-        ).toBe(false);
-      }
-    }
+  // Round 4: the old check read components/ and hooks/ one level deep (a
+  // subfolder threw EISDIR) and only their own import lines — a lib module they
+  // import could pull content/ into the browser bundle unseen. The teacher packs'
+  // judge blocks raise the stakes: they must never ship to a client. So the
+  // guard now follows the import CHAIN from every client file, recursively, and
+  // fails on any runtime import that resolves into content/. `import type` (and
+  // named imports that are all `type`) are erased at compile time and ignored.
+  it("nothing reachable from components/ or hooks/ imports content/ at runtime", () => {
+    expect(clientContentImports(["components", "hooks"])).toEqual([]);
+  });
+
+  it("the chain guard bites: a lib module that imports content, reached from a client file", () => {
+    const hits = clientContentImports(["components", "hooks"], {
+      // a synthetic client file importing a real lib module, plus that lib
+      // module rewritten to import the registry at runtime
+      extra: {
+        "components/__probe.tsx": 'import { mergeStates } from "@/lib/subdisplay";\n',
+        "lib/subdisplay.ts": 'import { getContentPack } from "@/content/registry";\nexport const x = getContentPack;\n',
+      },
+    });
+    // the real hooks/useQuickCheck.ts reaches lib/subdisplay.ts first, so the
+    // reported chain may start there — what matters is that the planted import
+    // is caught through the lib module a client file really uses
+    expect(hits.length).toBeGreaterThan(0);
+    expect(hits.every((h) => h.endsWith("lib/subdisplay.ts -> content/registry.ts"))).toBe(true);
+    // and a type-only import on the same path is not a runtime dependency
+    const typeOnly = clientContentImports(["components", "hooks"], {
+      extra: {
+        "components/__probe.tsx": 'import { mergeStates } from "@/lib/subdisplay";\n',
+        "lib/subdisplay.ts": 'import type { ContentPack } from "@/content/registry";\nimport { type ContentPack as P } from "@/content/registry";\n',
+      },
+    });
+    expect(typeOnly).toEqual([]);
   });
 
   it("no component renders confidence (architecture invariant 6)", () => {
@@ -585,3 +608,102 @@ describe("criterion-blind client (architecture invariant 1)", () => {
     }
   });
 });
+
+
+/**
+ * Every client-reachable runtime import of content/, as "a -> b -> content/x"
+ * chains. Starts from every .ts/.tsx under the given dirs (recursively), and
+ * follows @/ and relative imports through lib/, components/ and hooks/.
+ * `extra` overlays synthetic file contents (used to prove the guard bites).
+ */
+function clientContentImports(
+  roots: string[],
+  opts: { extra?: Record<string, string> } = {}
+): string[] {
+  const cwd = process.cwd();
+  const extra = opts.extra ?? {};
+  const read = (rel: string): string | null => {
+    if (rel in extra) return extra[rel];
+    try {
+      return readFileSync(join(cwd, rel), "utf8");
+    } catch {
+      return null;
+    }
+  };
+  const walk = (dir: string): string[] =>
+    readdirSync(join(cwd, dir), { withFileTypes: true }).flatMap((d) =>
+      d.isDirectory()
+        ? walk(`${dir}/${d.name}`)
+        : /\.(ts|tsx)$/.test(d.name)
+          ? [`${dir}/${d.name}`]
+          : []
+    );
+  const starts = [...new Set([...roots.flatMap(walk), ...Object.keys(extra).filter((f) => roots.some((r) => f.startsWith(r + "/")))])];
+
+  const resolve = (from: string, spec: string): string | null => {
+    let base: string;
+    if (spec.startsWith("@/")) base = spec.slice(2);
+    else if (spec.startsWith(".")) {
+      const parts = from.split("/").slice(0, -1);
+      for (const seg of spec.split("/")) {
+        if (seg === "..") parts.pop();
+        else if (seg !== ".") parts.push(seg);
+      }
+      base = parts.join("/");
+    } else return null; // a package
+    for (const cand of [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`]) {
+      if (read(cand) !== null && /\.(ts|tsx|json)$/.test(cand)) return cand;
+    }
+    return base.startsWith("content/") ? base : null;
+  };
+
+  // runtime import specifiers of one source (type-only imports dropped)
+  const runtimeImports = (src: string): string[] => {
+    const out: string[] = [];
+    const re = /(?:^|\n)\s*(import|export)\s+(type\s+)?([^;'"]*?)\s*from\s*["']([^"']+)["']|(?:^|\n)\s*import\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(src)) !== null) {
+      if (m[5] || m[6]) {
+        out.push((m[5] ?? m[6])!);
+        continue;
+      }
+      if (m[2]) continue; // import type … / export type …
+      const clause = m[3] ?? "";
+      const named = /\{([^}]*)\}/.exec(clause);
+      const defaultOrNs = clause.replace(/\{[^}]*\}/, "").replace(/,/g, "").trim();
+      const allNamedAreTypes =
+        named !== null &&
+        named[1]
+          .split(",")
+          .map((x) => x.trim())
+          .filter(Boolean)
+          .every((x) => x.startsWith("type "));
+      if (named && allNamedAreTypes && defaultOrNs === "") continue;
+      out.push(m[4]);
+    }
+    return out;
+  };
+
+  const hits = new Set<string>();
+  const seen = new Set<string>();
+  const queue: Array<{ file: string; chain: string[] }> = starts.map((f) => ({ file: f, chain: [f] }));
+  while (queue.length) {
+    const { file, chain } = queue.shift()!;
+    if (seen.has(file)) continue;
+    seen.add(file);
+    const src = read(file);
+    if (src === null) continue;
+    for (const spec of runtimeImports(src)) {
+      const target = resolve(file, spec);
+      if (!target) continue;
+      if (target.startsWith("content/")) {
+        hits.add([...chain, target].join(" -> "));
+        continue;
+      }
+      if (/^(lib|components|hooks)\//.test(target) && /\.(ts|tsx)$/.test(target)) {
+        queue.push({ file: target, chain: [...chain, target] });
+      }
+    }
+  }
+  return [...hits].sort();
+}

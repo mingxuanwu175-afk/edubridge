@@ -1,0 +1,19 @@
+{
+  "version": "1",
+  "_note": "School -> teacher task -> which boards that task has a teacher pack for. Ids are neutral; a teacher's real name never enters an id, a string or a file here (display names pending the product owner's ruling). Packs are loaded by content/tasks/loader.ts, server-side only.",
+  "schools": [
+    {
+      "id": "xcl",
+      "name_en": "XCL World Academy",
+      "name_zh": "XCL World Academy",
+      "tasks": [
+        {
+          "id": "xcl-g9-lighting",
+          "name_en": "G9 Design (lighting project)",
+          "name_zh": "G9 Design（台灯项目）",
+          "packs": ["A1"]
+        }
+      ]
+    }
+  ]
+}

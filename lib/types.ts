@@ -169,6 +169,17 @@ export const SubElementSchema = z.object({
 });
 export type SubElement = z.infer<typeof SubElementSchema>;
 
+/**
+ * Where a checkpoint comes from (round 4): the official MYP wording, a school's
+ * task brief, or both. DOCUMENTATION ONLY — no code reads it and nothing
+ * renders it (pinned in test/content.test.ts); how A1's five are labelled
+ * awaits the product owner's ruling on which of them are official.
+ */
+const BasisSchema = z.object({
+  kind: z.enum(["official", "task", "both"]),
+  source: z.string(),
+});
+
 export const CheckpointSchema = z.object({
   id: z.string(), // stable, namespaced at runtime as `${criterionId}.${id}`, never renumbered
   order: z.number().int().positive(),
@@ -185,6 +196,7 @@ export const CheckpointSchema = z.object({
   // Round 4: what the model reads for this checkpoint (both prompts). Moved
   // verbatim out of lib/ai/prompt.ts; a judgment input, never rendered.
   definition: z.string(),
+  basis: BasisSchema.optional(),
   evidence_strictness: EvidenceStrictnessSchema.optional(),
   // S2-J1. Optional so a criterion pack without them still validates.
   sub_elements: z.array(SubElementSchema).optional(),
@@ -371,11 +383,89 @@ export const CriterionSchema = z.object({
   prompts: PromptsSchema,
   // Round 4: the demo parachute's canned verdicts (lib/mock.ts).
   mock_policy: MockPolicySchema.optional(),
-  // Per-school/task calibration data (Content Pack task layer). Shape varies
-  // per pack; judgment code never depends on it structurally.
-  task_layer: z.record(z.string(), z.unknown()).optional(),
+  // What is left of the task layer in an OFFICIAL pack (round 4). The teacher
+  // material moved to content/tasks/. evidence_role_policy is a scan cache-key
+  // ingredient; the input guidance is the default paste hint. Strict, so a key
+  // added here fails loudly instead of being silently dropped by zod — a
+  // dropped evidence_role_policy would change every cache key.
+  task_layer: z
+    .object({
+      evidence_role_policy: z.string().optional(),
+      input_guidance_en: z.string().optional(),
+      input_guidance_zh: z.string().optional(),
+    })
+    .strict()
+    .optional(),
 });
 export type Criterion = z.infer<typeof CriterionSchema>;
+
+// ---------------------------------------------------------------------------
+// teacher layer (round 4): content/tasks/
+// ---------------------------------------------------------------------------
+
+/** One teacher requirement, as a student sees it. */
+export const TeacherItemSchema = z.object({
+  /** task:<task id>.<slug> — neutral; never a teacher's name */
+  id: z.string().regex(/^task:[a-z0-9-]+\.[a-z0-9_]+$/),
+  /** the official checkpoint row it renders on; null = "the whole piece" */
+  checkpoint: z.string().nullable(),
+  /** false = the machine cannot see it (a dashed box, "check this yourself") */
+  machine: z.boolean(),
+  basis: z.literal("task"),
+  label_en: z.string(),
+  label_zh: z.string(),
+});
+export type TeacherItem = z.infer<typeof TeacherItemSchema>;
+
+/**
+ * A teacher's extra requirements for one board. `display` is what a student
+ * may see; `judge` is what only the separate teacher call sees — it never
+ * enters a view model, the page chrome, or any OFFICIAL call. `notes` is
+ * documentation and is neither shown nor sent.
+ */
+export const TeacherPackSchema = z.object({
+  task_id: z.string(),
+  criterion_id: z.string(),
+  /** a teacher-call cache-key ingredient */
+  version: z.string(),
+  display: z.object({
+    _note: z.string().optional(),
+    items: z.array(TeacherItemSchema),
+  }),
+  judge: z.object({
+    _note: z.string().optional(),
+    brief_en: z.string(),
+    /** keyed by item slug; exactly the machine-judgeable items */
+    criteria: z.record(z.string(), z.string()),
+    survey_note: z.string().optional(),
+    survey: z.array(z.string()),
+    written_responses: z.array(z.string()),
+  }),
+  notes: z.record(z.string(), z.string()).optional(),
+});
+export type TeacherPack = z.infer<typeof TeacherPackSchema>;
+
+/** School -> teacher task -> the boards that task has a teacher pack for. */
+export const TaskRegistrySchema = z.object({
+  version: z.string(),
+  _note: z.string().optional(),
+  schools: z.array(
+    z.object({
+      id: z.string().regex(/^[a-z0-9-]+$/),
+      name_en: z.string(),
+      name_zh: z.string(),
+      tasks: z.array(
+        z.object({
+          id: z.string().regex(/^[a-z0-9-]+$/),
+          name_en: z.string(),
+          name_zh: z.string(),
+          packs: z.array(z.string()),
+        })
+      ),
+    })
+  ),
+});
+export type TaskRegistry = z.infer<typeof TaskRegistrySchema>;
 
 // ---------------------------------------------------------------------------
 // content pack: questions/*.json

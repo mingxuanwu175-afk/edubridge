@@ -26,6 +26,17 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 - **Confirmation battle: one hard-gate break (F10.evidence, run 2), round stopped for
   the architect.** The model's own raw verdict was uncertain; battle 2's 48 raw verdicts
   replay byte-identical through the pre-refactor code.
+- **Battle 3, pre-declared by the architect's ruling — branch A.** Scan 82/84/83, FA 9/9 ×3,
+  every gate green on the frozen code: battle 2's miss is sampling variance (1 in 15 runs),
+  step 3 accepted. The four pre-S2-J1 screenshot states retired.
+- **Step 4 — official and teacher layers.** A task registry (school → teacher task → boards)
+  and the first teacher pack, for the G9 lighting task: eleven persona requirements from
+  courseware slide 26 for students to see, and a model-only judge block. The teacher
+  material left A1's official task_layer (the old checklist had two unsourced items; the
+  survey summary merged two answers) — what stays is the cache-key policy and the paste
+  hint, under a strict schema. A1's checkpoints carry documentation-only basis labels.
+  The client-import guard now follows import chains, so no judge block can reach a
+  browser bundle.
 
 ### 2026-09-22 更正 — three statements in the model-bench entries below are out of date
 

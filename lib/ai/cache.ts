@@ -52,7 +52,7 @@ export function verdictCacheKey(criterion: Criterion, studentText: string): stri
       (c) => c.id === criterion.judgment_rules.evidence_strictness_key?.checkpoint
     )?.evidence_strictness?.v1_setting ?? "none";
   const rolePolicy =
-    (criterion.task_layer?.["evidence_role_policy"] as string | undefined) ?? "none";
+    criterion.task_layer?.evidence_role_policy ?? "none";
   return sha256(
     [
       keyNormalize(studentText),

@@ -22,9 +22,7 @@ export default async function Home({
   const pack = getContentPack("A1");
   if (!pack) throw new Error("A1 content pack missing from registry");
 
-  const taskLayer = pack.criterion.task_layer as
-    | { input_guidance_en?: string; input_guidance_zh?: string }
-    | undefined;
+  const taskLayer = pack.criterion.task_layer;
 
   const chromeFor = (l: "en" | "zh"): ChromeCopy => {
     const ui = getUiCopy(l);

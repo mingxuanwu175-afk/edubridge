@@ -596,6 +596,7 @@
       "student_description_zh": "将会使用该方案的具体人群，描述到足以让后续设计决定追溯回这个人的程度。",
       "satisfied_test_en": "The text names a user group AND states at least one attribute that constrains design — age, role, routine, environment, or a limitation they live with. A bare group noun with no attribute is uncertain, not satisfied.",
       "definition": "persona — A specific user, named as a group or individual, PLUS at least one\n  attribute that constrains design: age, role, routine, environment, or a\n  limitation they live with.\n  A bare group noun with no attribute is \"uncertain\".\n  An unmodified plural group noun (\"people\", \"users\", \"students\" with no\n  distinguishing attribute, situation, or qualifier) does not constitute a\n  specified target audience — treat as \"uncertain\" at best.\n  A group described only as survey respondents or aggregated data (\"the 50\n  students surveyed\", \"most respondents\") is not by itself a specified user.\n  A persona requires the text to present a person or group as who the solution\n  is for. Treat survey-aggregate framing as uncertain at best.\n  \"Everyone\", \"anyone\", \"people in general\" is \"missing\".\n  The writer is not the user unless the text says so.",
+      "basis": {"kind":"official","source":"Official strand i: \"for a specified client/target audience\"."},
       "layer1": {
         "family": "persona",
         "absence_proof": {
@@ -673,6 +674,7 @@
       "student_description_zh": "该使用者当前处境中什么正在失效——写成现有条件的不足，而不是写成要做某样东西的打算。",
       "satisfied_test_en": "The text describes a deficiency, failure, or unmet need in the situation as it exists today, attached to a user. An intention to make a product is not a problem. A desirable product attribute is not a problem.",
       "definition": "problem — A deficiency, failure, or unmet need in the situation AS IT EXISTS\n  TODAY, attached to the user.\n  An intention to build something is NOT a problem.\n  A desirable property of a future product is NOT a problem.\n  A difficulty stated with no person attached is \"uncertain\".\n  A difficulty recorded under a labelled card field — a line introduced by a\n  label and colon such as \"Common problems:\" or \"Frustrations:\" — is at most\n  \"uncertain\" NO MATTER how specific the wording inside the field is. The\n  card notes a difficulty as a fact about the user; specificity inside a card\n  row does not convert a noted difficulty into a stated problem. (A \"Problem\n  Statement:\" section is not a card field — judge its content normally.)",
+      "basis": {"kind":"official","source":"Official strand i: \"a solution to a problem\"."},
       "layer1": {
         "family": "problem",
         "absence_proof": {
@@ -750,6 +752,7 @@
       "student_description_zh": "困难出现的那个时刻——使用者身处何地、正在做什么、这种情况多久出现一次。",
       "satisfied_test_en": "The text specifies a situation: place, activity, timing, or frequency. A demographic fact is not a context. A product category noun that happens to contain a place word does not count.",
       "definition": "context — The occasion on which the difficulty appears: place, activity,\n  timing, or frequency.\n  A demographic fact about the user is NOT a context.\n  A product-category noun that happens to contain a place word is NOT a context.\n  A place stated with no activity or timing is \"uncertain\".\n  \"satisfied\" needs the difficulty tied to a specific spot or occasion of use\n  — a particular place (a desk in a bedroom, a returns trolley in a library, a\n  mailbox) or a concrete recurring moment (doing homework at night, every\n  morning). Situational details may be scattered across the text; read them\n  together. A condition covering a whole dwelling or building with no specific\n  spot or occasion (\"the house is dark in the evenings\") is \"uncertain\".",
+      "basis": {"kind":"task","source":"Not named in official strand i. Comes from the school Criterion A brief that the five-checkpoint split follows."},
       "layer1": {
         "family": "context",
         "absence_proof": {
@@ -823,6 +826,7 @@
       "student_description_zh": "这个问题为什么值得解决——由它引出什么后果，以及如果放着不管什么会变糟。",
       "satisfied_test_en": "The text states a consequence, cost, or stake that follows from the problem persisting, distinct from the statement of the problem itself. An explanation of why the problem EXISTS is a cause, not a justification, and does not satisfy this checkpoint.",
       "definition": "justification — A consequence, cost, or stake that follows from the problem\n  persisting. It must be distinct in content from the problem statement itself.\n  A named quotation or article that supports why solving this matters COUNTS as\n  material for this checkpoint — a sourced stake is a stake.\n  CRITICAL: an explanation of why the problem EXISTS is a cause, not a\n  justification. Causal connectives (\"because\", \"since\", \"so\", \"due to\") are\n  not evidence of justification and are frequently the opposite.\n  A description of the problem happening — an incident, a failed attempt, one\n  specific occasion of the difficulty — belongs to the problem, not to\n  justification. Time spent struggling during the incident, and abandoning the\n  attempt (\"she gave up\", \"stopped trying\"), are still the incident itself.\n  When narrated incidents show the user paying a cost — time lost, an attempt\n  abandoned, a use of their time forfeited — justification is exactly\n  \"uncertain\": a stake is glimpsed but never stated as what follows. Do not\n  drop to \"missing\" while such visible costs are present, and do not rise to\n  \"satisfied\" without what follows beyond the incidents themselves: what the\n  user loses over time, or what worsens if nothing changes.\n  Asserting that the problem is important, without saying what follows from it,\n  is \"uncertain\".\n  If no problem is stated in the text, justification is at most \"uncertain\" —\n  stakes cannot be \"satisfied\" for a problem that has not been stated.",
+      "basis": {"kind":"official","source":"Official strand i: \"explain and justify the need\"."},
       "layer1": {
         "family": "justification",
         "absence_proof": {
@@ -902,6 +906,7 @@
       "student_description_zh": "在你自己的断言之外，能证明这个需求真实存在的东西——观察到的、计数的、引用的或有出处的内容。",
       "satisfied_test_en": "The text refers to a source beyond the writer's bare claim: named others who confirmed it, a count or statistic about the problem, a quotation, an interview, an article, or an image of the situation. Self-reported preference ratings are not evidence that the problem exists.",
       "definition": "evidence — Support that the problem ITSELF is real — that it exists, occurs,\n  or affects people — which the assessor could check: a count or statistic\n  about the problem, a survey or questionnaire result, an interview or\n  quotation from an identified person about the problem, an article or link\n  documenting the problem, or a photograph or measurement of the situation.\n  A source that speaks only to why solving would matter, or to the benefits of\n  solving, does NOT satisfy this checkpoint whatever its quality. It is still\n  a DETECTED source, so this checkpoint is \"uncertain\" — never \"missing\" —\n  and its support belongs to justification; record it in evidence_role as\n  \"supports_justification\". Not satisfying a checkpoint and not existing are\n  different findings, and only one of them is true here.\n  A described first-person act of measuring or surveying — who measured, with\n  what instrument, how many respondents — is source context and counts as\n  evidence that the problem exists; a bare number with no stated origin\n  remains an unsourced claim or self-rating.\n  First-hand observation qualifies ONLY when it is an observation of the\n  problem occurring, reported with a named or identified person AND a specific\n  count or specific incident (\"my uncle also saw this and says three\n  neighbours have the same trouble\" qualifies — an identified witness plus a\n  count, and informal wording does not weaken it; \"my classmates agree this\n  is common\" does not qualify — no count, no incident, nothing checkable).\n  Preference declarations never qualify, whoever they come from.\n  Self-reported preference ratings (\"Importance of adjustability: 90%\") are NOT\n  evidence that the problem occurs; they record what the user wants.\n  The writer's own experience alone, with no other person referred to, is\n  \"uncertain\". Unquantified corroboration (\"others confirmed it is common\")\n  is \"uncertain\".",
+      "basis": {"kind":"both","source":"Official strand i asks the student to justify the need; this checkpoint judges that at the school brief's stricter tier (evidence_strictness v1_setting = teacher, and the dual-role policy)."},
       "evidence_strictness": {
         "v1_setting": "teacher",
         "lenient": "Personal observation corroborated by named others counts as satisfied. Matches the original PRD worked example.",
@@ -978,25 +983,7 @@
     }
   ],
   "task_layer": {
-    "pack_id": "XCL_G9_Lighting_2025-26",
     "evidence_role_policy": "role1_required",
-    "a1_task_shape": "A1 = persona synthesis. The teacher provides an n=50 survey with aggregated results; the student's task is to synthesise the most common answers into one realistic user (majority-composite rule, avoiding extreme individuals).",
-    "survey_majorities": {
-      "age_13_14": 0.72,
-      "bedroom_desk": 0.6,
-      "shadows_when_writing": 0.56,
-      "cannot_adjust": 0.48,
-      "want_adjustability": 0.92
-    },
-    "a4_note": "A4 = teacher-given brief (Adjustable Desk Task Light + 4 success criteria); students annotate it in five colours (problem / user / requirements / constraints / success). G9 students never write a problem statement from zero; the problem hides in the persona's Frustrations column.",
-    "a3_note": "A3 does not exist in this project; the G9 pack never renders A3.",
-    "evidence_note": "Evidence in G9 = citing the teacher survey data with attribution. Attributed statistics hit SOURCE_MARKER and satisfy; bare percentages remain self_rating decoys.",
-    "supplementary_checklist": [
-      "one real quotation",
-      "name plus real photo (stock images do not qualify)",
-      "IB learner profiles",
-      "majority-composite persona"
-    ],
     "input_guidance_en": "Paste your Problem Statement, persona description, or design brief analysis.",
     "input_guidance_zh": "把作业里 Problem Statement（问题陈述）、persona（使用者画像）或 design brief（设计说明）那部分的文字粘贴进来。"
   }

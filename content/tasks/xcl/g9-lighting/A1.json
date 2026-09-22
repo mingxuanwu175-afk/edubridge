@@ -1,0 +1,141 @@
+{
+  "task_id": "xcl-g9-lighting",
+  "criterion_id": "A1",
+  "version": "1",
+  "display": {
+    "_note": "Student-visible. Every item is one teacher requirement, rendered on the row of the checkpoint it hangs on, never counted. Source: the G9 lighting courseware, slide 26, 'Primary persona details to include' — the teacher files all of them under the primary persona, so every item hangs on persona. basis is always 'task'.",
+    "items": [
+      {
+        "id": "task:xcl-g9-lighting.name",
+        "checkpoint": "persona",
+        "machine": true,
+        "basis": "task",
+        "label_en": "A name for your persona",
+        "label_zh": "给使用者起的名字"
+      },
+      {
+        "id": "task:xcl-g9-lighting.image",
+        "checkpoint": "persona",
+        "machine": false,
+        "basis": "task",
+        "label_en": "A suitable image of your persona",
+        "label_zh": "一张合适的使用者图片"
+      },
+      {
+        "id": "task:xcl-g9-lighting.age",
+        "checkpoint": "persona",
+        "machine": true,
+        "basis": "task",
+        "label_en": "An age that matches the survey's most common answer",
+        "label_zh": "年龄和问卷里最多人的回答一致"
+      },
+      {
+        "id": "task:xcl-g9-lighting.environment",
+        "checkpoint": "persona",
+        "machine": true,
+        "basis": "task",
+        "label_en": "A study setting that matches the survey's most common answer",
+        "label_zh": "学习环境和问卷里最多人的回答一致"
+      },
+      {
+        "id": "task:xcl-g9-lighting.bio",
+        "checkpoint": "persona",
+        "machine": true,
+        "basis": "task",
+        "label_en": "A short background (Bio) linked to the task",
+        "label_zh": "一段和任务有关的背景介绍（Bio）"
+      },
+      {
+        "id": "task:xcl-g9-lighting.tasks",
+        "checkpoint": "persona",
+        "machine": true,
+        "basis": "task",
+        "label_en": "The range of tasks they regularly do",
+        "label_zh": "他平时常做的各种事"
+      },
+      {
+        "id": "task:xcl-g9-lighting.frustrations",
+        "checkpoint": "persona",
+        "machine": true,
+        "basis": "task",
+        "label_en": "Frustrations: problems with their current lighting",
+        "label_zh": "Frustrations：他现在的灯有什么问题"
+      },
+      {
+        "id": "task:xcl-g9-lighting.goals",
+        "checkpoint": "persona",
+        "machine": true,
+        "basis": "task",
+        "label_en": "Goals: their key needs",
+        "label_zh": "Goals：他的关键需求"
+      },
+      {
+        "id": "task:xcl-g9-lighting.characteristics",
+        "checkpoint": "persona",
+        "machine": true,
+        "basis": "task",
+        "label_en": "Characteristics (your teacher's notes mention the IB learner profile)",
+        "label_zh": "性格特点（老师的任务说明里提到了 IB 学习者特质）"
+      },
+      {
+        "id": "task:xcl-g9-lighting.quote",
+        "checkpoint": "persona",
+        "machine": true,
+        "basis": "task",
+        "label_en": "One short quote based on the survey's written answers",
+        "label_zh": "一句根据问卷文字回答写的简短引语"
+      },
+      {
+        "id": "task:xcl-g9-lighting.majority",
+        "checkpoint": "persona",
+        "machine": true,
+        "basis": "task",
+        "label_en": "A persona built from the survey's most common answers, not one unusual person",
+        "label_zh": "由问卷里最常见的回答拼成的使用者，不写极端个例"
+      }
+    ]
+  },
+  "judge": {
+    "_note": "Model-only. NEVER enters a view model, the page chrome or any official call. The three written responses are topic material and must never be shown to a student.",
+    "brief_en": "You check one teacher's extra persona requirements for a Grade 9 desk-lamp design task. For each listed item, decide whether the student's text meets it, and quote the student's own words as evidence. You never write, rewrite or suggest content. Judge only what the text says. If you cannot quote an exact, contiguous span of the student's text that shows the item, the item is not met.",
+    "criteria": {
+      "name": "the persona is given a personal name. A role or group (\"a student\", \"teenagers\") is not a name.",
+      "age": "an age or age range is stated, and it falls within 13–14 (the survey's most common answer). Any other age, or no age: not met.",
+      "environment": "the place where the persona studies is stated, and it is a desk in their bedroom (the most common answer). Another place, or no place: not met.",
+      "bio": "there is background about the persona (interests, history, situation) that connects to studying, desk work or lighting. Background with no such link: not met.",
+      "tasks": "at least two different activities the persona regularly does at a desk or with a light are named.",
+      "frustrations": "at least one problem with the persona's current lighting is stated.",
+      "goals": "at least one key need the persona has for their light or lighting is stated.",
+      "characteristics": "personality traits or qualities of the persona are listed or described. IB learner profile words count; other traits count too.",
+      "quote": "a short quotation in the persona's voice (in quotation marks, or clearly marked as said by the persona), one or two sentences, whose meaning matches at least one of the survey's written responses below. A quote on another subject: not met.",
+      "majority": "taken as a whole, the persona agrees with the survey's most common answers: at least two stated details (age, study place, tasks, problems) match the most common answers, and no stated detail matches only a rare answer."
+    },
+    "survey_note": "Courseware slides 24-25, n=50. Clauses as given in the architect's order of 2026-09-22, one per line, not rewritten.",
+    "survey": [
+      "age 13–14: 72%, 15–16: 28%",
+      "study location: bedroom desk 60%, study room 24%, classroom/shared space 16%",
+      "main tasks (the form said \"select up to two\", but the reported figures add to 232%): studying 80%, reading 64%, writing 52%, drawing 36%",
+      "daily use 68%, a few times a week 24%, rarely/never 8%",
+      "common problems: creates shadows 56%, too dim 44%, cannot adjust easily 48%, glare 32%",
+      "adjustability very important 72%, important 20%, slightly/not important 8%",
+      "preferred adjustment: adjustable arm 40%, adjustable neck 36%, rotating head 20%, moving base 4%",
+      "light preference: soft white 64%, bright white 20%, adjustable brightness 12%, not sure 4%",
+      "top priority: function 48%, appearance 32%, comfort for the eyes 12%, sustainability 8%"
+    ],
+    "written_responses": [
+      "Less shadow when my hand is on the page",
+      "Easier to move the light where I need it",
+      "Not too bright at night"
+    ]
+  },
+  "notes": {
+    "_note": "Internal documentation moved out of A1's official task_layer in round 4 (no code read any of it). Never rendered, never sent to a model.",
+    "pack_id": "XCL_G9_Lighting_2025-26",
+    "a1_task_shape": "A1 = persona synthesis. The teacher provides an n=50 survey with aggregated results; the student's task is to synthesise the most common answers into one realistic user (majority-composite rule, avoiding extreme individuals).",
+    "a3_note": "A3 does not exist in this project; the G9 pack never renders A3.",
+    "a4_note": "A4 = teacher-given brief (Adjustable Desk Task Light + 4 success criteria); students annotate it in five colours (problem / user / requirements / constraints / success). G9 students never write a problem statement from zero; the problem hides in the persona's Frustrations column.",
+    "evidence_note": "Evidence in G9 = citing the teacher survey data with attribution. Attributed statistics hit SOURCE_MARKER and satisfy; bare percentages remain self_rating decoys.",
+    "replaced_supplementary_checklist": "The old four-item supplementary_checklist is replaced by display.items. Two of its items had no source in the courseware: 'name plus real photo (stock images do not qualify)' — slide 26 says 'Name and a suitable image'; and 'one real quotation' — slide 26 says 'One short quote based on written responses'.",
+    "removed_survey_majorities": "survey_majorities was dropped, not moved: want_adjustability 0.92 merged 72% + 20%, and shadows_when_writing named a question the survey never asked. judge.survey carries the survey as given."
+  }
+}

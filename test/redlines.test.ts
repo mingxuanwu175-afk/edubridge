@@ -7,6 +7,7 @@ import feedbackA1 from "@/content/feedback/A1.json";
 import uiCopy from "@/content/ui.json";
 import uiCopyZh from "@/content/ui.zh.json";
 import roundStart from "./redlines-baseline.json";
+import { getTaskRegistry, listTeacherPacks } from "@/content/tasks/loader";
 
 /**
  * The red-line linter (CLAUDE.md red line 1+2, A1_judgment_design §4).
@@ -67,6 +68,24 @@ for (const cp of criterionA1.checkpoints) {
   for (const se of cp.sub_elements ?? []) {
     entries.push({ path: `criteria.${cp.id}.sub_elements.${se.id}.label_en`, value: se.label_en });
     entries.push({ path: `criteria.${cp.id}.sub_elements.${se.id}.label_zh`, value: se.label_zh });
+  }
+}
+
+// Round 4: the teacher layer's student-visible strings — each teacher pack's
+// display items and the registry's names. The judge block is model-only and is
+// never shown, so it is deliberately not scanned here.
+for (const [key, tp] of Object.entries(listTeacherPacks())) {
+  tp.display.items.forEach((it, i) => {
+    entries.push({ path: `tasks.${key}.items[${i}].label_en`, value: it.label_en });
+    entries.push({ path: `tasks.${key}.items[${i}].label_zh`, value: it.label_zh });
+  });
+}
+for (const school of getTaskRegistry().schools) {
+  entries.push({ path: `tasks.registry.${school.id}.name_en`, value: school.name_en });
+  entries.push({ path: `tasks.registry.${school.id}.name_zh`, value: school.name_zh });
+  for (const task of school.tasks) {
+    entries.push({ path: `tasks.registry.${task.id}.name_en`, value: task.name_en });
+    entries.push({ path: `tasks.registry.${task.id}.name_zh`, value: task.name_zh });
   }
 }
 
