@@ -39,18 +39,24 @@ const CHROME_CANDIDATES = [
   "/usr/bin/chromium",
 ].filter(Boolean);
 
-// SHOT_STATES=a,b,c renders those archived states instead (file = state name).
-// Round 4 needed it: the four README states predate S2-J1 and crash the current
-// ChecklistRow (their row view models have no subElements), so the baseline is
-// rendered from states captured on the current code with ?mock=1.
-const SHOTS = process.env.SHOT_STATES
-  ? process.env.SHOT_STATES.split(",").map((state) => ({ state, out: state + ".png" }))
-  : [
-      { state: "01_carry_kept", out: "j3-carry-kept.png" },
-      { state: "02_downgrade", out: "j3-visible-downgrade.png" },
-      { state: "03_summary", out: "summary.png" },
-      { state: "04_zh", out: "zh-state.png" },
-    ];
+// The seven states captured on 2026-09-22 from a ?mock=1 session on the current
+// code (round 4). The four earlier README states predated S2-J1 — their row view
+// models had no subElements and crashed ChecklistRow — and were retired by the
+// architect's ruling of the same day. SHOT_STATES=a,b,c renders a subset; each
+// file is named after its state.
+const DEFAULT_STATES = [
+  "r4_en_checklist",
+  "r4_en_summary",
+  "r4_en_confirmed",
+  "r4_en_all_done",
+  "r4_zh_checklist",
+  "r4_zh_summary",
+  "r4_zh_all_done",
+];
+const SHOTS = (process.env.SHOT_STATES ? process.env.SHOT_STATES.split(",") : DEFAULT_STATES).map((state) => ({
+  state,
+  out: state + ".png",
+}));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

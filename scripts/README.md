@@ -5,14 +5,25 @@ the deployed app. The tools are `.mjs` on purpose: `tsconfig.json` includes
 `**/*.ts`, so a `.ts` file dropped in this directory *would* be pulled into
 `tsc --noEmit`. Keep tools as `.mjs` unless you want them typechecked.
 
-## Regenerating the README screenshots
+## Regenerating the screenshots
 
-The four images in `docs/screenshots/` are rendered from archived session
-states, not hand-captured. Start the dev server, then:
+Screenshots are rendered from archived session states, not hand-captured. The
+current states are the seven `screenshot-states/r4_*.json`, captured on
+2026-09-22 from a `?mock=1` session on the current code; they are also the
+round-4 baseline in `docs/screenshots/round4-baseline/`. Start the dev server,
+then:
 
 ```bash
-node scripts/screenshots.mjs
+node scripts/screenshots.mjs <outDir>
 ```
+
+`SHOT_STATES=a,b` renders a subset, `SHOT_VIEWPORT=390x844` a phone width,
+`SHOT_SCHEME=dark` dark mode, `SHOT_DPR=1` half the pixel density.
+
+The four README images still in `docs/screenshots/` came from states that were
+retired on 2026-09-22: they predated S2-J1, and their row view models (no
+`subElements`) crashed ChecklistRow into the error boundary. Those images can
+no longer be regenerated as they were.
 
 Each shot loads `screenshot-states/*.json` into `sessionStorage` before any page
 script runs, so the app hydrates it exactly as it would for a student who
@@ -58,9 +69,9 @@ any `screenshot-states/*.json`, confirm:
 3. the embedded system copy still passes the red-line blocklist — these files
    are not content JSON, so `test/redlines.test.ts` does not scan them.
 
-The four committed snapshots were checked on 2026-08-07: 10 distinct
-student-authored strings, all from the constructed schoolbag sample, zero name
-hits, zero red-line hits.
+The seven committed snapshots were checked on 2026-09-22: 2 distinct
+student-authored strings (one invented draft, one invented answer), zero name
+hits.
 
 ## Storage-key coupling
 
@@ -68,4 +79,6 @@ hits, zero red-line hits.
 `hooks/useQuickCheck.ts` and bumps whenever the persisted shape changes — when
 it does, old snapshots stop hydrating and the run fails loudly at the content
 wait rather than silently shooting an empty input screen. Recapture the states
-at that point.
+at that point. A shape change WITHOUT a key bump is worse: the retired states
+hydrated and then crashed into the error boundary, so the tool now stops the
+moment it sees that boundary instead of waiting out its timeout.
