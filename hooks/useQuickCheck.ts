@@ -165,8 +165,10 @@ export interface QuickCheckState {
   delta: { newlyComplete: string[]; downgraded: string[] } | null;
   /**
    * Round 4 (D4, D5): the teacher layer, in its own block. Never inside a
-   * ChecklistRowVM (an official answer replaces its whole row), never counted,
-   * never read by an official request — see lib/answer-request.ts.
+   * ChecklistRowVM (an official answer replaces its whole row). Counted only
+   * in the teacher layer's own blue bar (fix round F5) — never in the official
+   * progress, the all-clear test, priority or the map — and never read by an
+   * official request (see lib/answer-request.ts).
    */
   teacher: TeacherSlice;
 }
@@ -608,11 +610,21 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       return { ...state, phase: "reviewing", revisePrompt: null };
 
     case "CHOOSE_GAP": {
-      const exists = state.views?.[state.lang].rows.some(
-        (r) => r.pointId === action.pointId
-      );
-      if (!exists) return state;
-      return { ...state, activePointId: action.pointId, answerDraft: "" };
+      // F9: the refusal comes FIRST and returns the state untouched — phase
+      // and confirmation included. A completed checkpoint is not a target: the
+      // map used to offer one, and a persona tester read being sent back to a
+      // question they had answered as the tool undoing their work.
+      const row = state.views?.[state.lang].rows.find((r) => r.pointId === action.pointId);
+      if (!row) return state;
+      if ((state.statuses[action.pointId] ?? row.status) === "satisfied") return state;
+      return {
+        ...state,
+        // F10: leaving for another checkpoint takes the confirmation panel
+        // down with it, instead of stranding a green panel above the question.
+        ...(state.phase === "confirmed" ? { phase: "reviewing" as const, confirmation: null } : {}),
+        activePointId: action.pointId,
+        answerDraft: "",
+      };
     }
 
     case "SKIP_POINT": {
@@ -727,6 +739,12 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       if (state.teacher.answerPending !== null) return state;
       return {
         ...state,
+        // F10 — the declared exception to "a teacher action moves no official
+        // field": the confirmation panel is display, not judgment. Answering a
+        // teacher question while a green panel sits at the top left that panel
+        // stranded above the row being worked on. No status, view, priority or
+        // answer log is touched.
+        ...(state.phase === "confirmed" ? { phase: "reviewing" as const, confirmation: null } : {}),
         teacher: {
           ...state.teacher,
           answerSeq: action.seq,
@@ -780,7 +798,10 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       return { ...state, teacher: { ...state.teacher, answerPending: null, answerFailed: action.itemId } };
 
     case "RESET":
-      return { ...initialState };
+      // F10: the language is the student's choice about the interface, not
+      // part of the work. Starting over in Chinese used to throw them back to
+      // English.
+      return { ...initialState, lang: state.lang };
 
     case "RESTORE":
       return action.state;
@@ -930,12 +951,18 @@ function loadSession(): QuickCheckState | null {
   }
 }
 
-export function clearSession() {
+/**
+ * F12 (product owner's ruling 6): "Start over" clears the draft and the
+ * answers and keeps the school and teacher — re-picking them every time was
+ * pure friction. The crash restart still clears everything, because it is
+ * recovering from a state that may itself be the problem.
+ */
+export function clearSession({ keepSelection = false }: { keepSelection?: boolean } = {}) {
   try {
     sessionStorage.removeItem(STORAGE_KEY);
     sessionStorage.removeItem(SCAN_CACHE_KEY);
     sessionStorage.removeItem(TEACHER_CACHE_KEY);
-    sessionStorage.removeItem(SELECTION_KEY);
+    if (!keepSelection) sessionStorage.removeItem(SELECTION_KEY);
   } catch {
     // ignore
   }
@@ -1135,7 +1162,7 @@ export function useQuickCheck(
   );
 
   const reset = useCallback(() => {
-    clearSession();
+    clearSession({ keepSelection: true });
     dispatch({ type: "RESET" });
   }, []);
 

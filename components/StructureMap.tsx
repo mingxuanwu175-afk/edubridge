@@ -1,6 +1,7 @@
 "use client";
 
 import type { MapNode } from "@/lib/submit";
+import { ownQuoteMarks } from "@/lib/quotes";
 
 interface Props {
   heading: string;
@@ -90,13 +91,12 @@ export function StructureMap({ heading, root, nodes, legend, onPick }: Props) {
                 : skipped
                   ? "bg-amber-500"
                   : "bg-neutral-400";
-              return (
-                <li key={n.pointId} className="sm:flex sm:h-[3.8rem] sm:items-center">
-                  <button
-                    type="button"
-                    onClick={() => onPick(n.pointId)}
-                    className={`w-full rounded-lg border px-3 py-2 text-left transition hover:brightness-[0.98] ${tone}`}
-                  >
+              // F9: a completed checkpoint is not a target. It used to be a
+              // button that jumped the student back to a question they had
+              // already answered, which one persona tester read as "it undid
+              // my work".
+              const body = (
+                  <>
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />
                       <span className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
@@ -133,11 +133,28 @@ export function StructureMap({ heading, root, nodes, legend, onPick }: Props) {
                     </span>
 
                     {n.quote && (
-                      <span className="mt-1 block text-xs leading-relaxed text-neutral-500">
-                        “{n.quote}”
+                      <span
+                        title={n.quote}
+                        className="mt-1 block text-xs leading-relaxed text-neutral-500 sm:truncate"
+                      >
+                        {ownQuoteMarks(n.quote) ? n.quote : `“${n.quote}”`}
                       </span>
                     )}
-                  </button>
+                  </>
+              );
+              return (
+                <li key={n.pointId} className="sm:flex sm:h-[3.8rem] sm:items-center">
+                  {satisfied ? (
+                    <div className={`w-full rounded-lg border px-3 py-2 text-left ${tone}`}>{body}</div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onPick(n.pointId)}
+                      className={`w-full rounded-lg border px-3 py-2 text-left transition hover:brightness-[0.98] ${tone}`}
+                    >
+                      {body}
+                    </button>
+                  )}
                 </li>
               );
             })}

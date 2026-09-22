@@ -3,8 +3,9 @@ import { fillTemplate } from "./viewmodel";
 /**
  * The teacher layer on the client (round 4, D3/D4/D5) — pure functions, no
  * content imports. The server ships a rendering-ready catalog in the page
- * chrome (invariant 1); this file only picks from it. Nothing here is ever
- * counted: teacher items never reach the official progress, the "n of 5",
+ * chrome (invariant 1); this file only picks from it. Teacher items are
+ * counted ONLY in the teacher layer's own blue bar (fix round F5, product
+ * owner's ruling 3): they never reach the official progress, the "n of 5",
  * the all-green test, priority, the gap picker or the map.
  */
 
@@ -286,5 +287,74 @@ export function teacherSummaryData(
       const mark = teacherMark(it, t);
       return { id: it.id, label: it.label, mark, markLabel: markLabel[mark], answers: confirmedTeacherAnswers(t, it.id) };
     }),
+  };
+}
+
+// ── fix round: three readers of teacherMark, and one label helper ──────────
+//
+// F3, F4 and F5 all take their input from `teacherMark` above and nowhere
+// else. None of them may write a second set of mark rules, and none may infer
+// "can this be answered" or "where did it come from" from the counts.
+
+/** F3: this item can be answered right now — judged, still a ring, has a question, has tries left. */
+export function teacherAskable(item: TeacherItemVM, t: TeacherSlice): boolean {
+  return (
+    teacherJudged(t) &&
+    teacherMark(item, t) === "ring" &&
+    item.question !== null &&
+    teacherAnswersLeft(t, item.id) > 0
+  );
+}
+
+/**
+ * F4: the Summary's teacher sentence. A ring outranks an answer-lit tick,
+ * which outranks all-confirmed; nothing at all until the judgment finished.
+ */
+export function teacherAllClearInsert(
+  items: TeacherItemVM[],
+  t: TeacherSlice,
+  copy: { all_clear_insert: string; all_clear_insert_answers: string; all_clear_insert_confirmed: string }
+): string | null {
+  if (!teacherJudged(t)) return null;
+  const marks = items.map((i) => teacherMark(i, t));
+  if (marks.includes("ring")) return copy.all_clear_insert;
+  if (marks.includes("tick_answer")) return copy.all_clear_insert_answers;
+  return copy.all_clear_insert_confirmed;
+}
+
+/**
+ * F5: the teacher layer's own progress (product owner's ruling 3, 2026-09-23).
+ * Counted the way the official bar counts — what the screen shows — and never
+ * merged into it: teacher items stay out of the official progress, the
+ * all-clear test, priority and the map. Only machine-judgeable items count;
+ * a dashed box is not something this tool can confirm. Null until judged.
+ */
+export function teacherProgress(items: TeacherItemVM[], t: TeacherSlice): { met: number; total: number } | null {
+  if (!teacherJudged(t)) return null;
+  const machine = items.filter((i) => i.machine);
+  const met = machine.filter((i) => {
+    const mark = teacherMark(i, t);
+    return mark === "tick" || mark === "tick_answer";
+  }).length;
+  return { met, total: machine.length };
+}
+
+/**
+ * F7: what the selector's one line shows. Until a teacher is chosen the button
+ * always invites — on the paste screen, the checklist and the Summary alike;
+ * only a chosen teacher turns it into "Change".
+ */
+export function selectorRow(
+  selection: TeacherSelection | null,
+  catalog: TeacherCatalogVM,
+  copy: { collapsed: string; expand: string; change: string; chip_official: string; chip_template: string },
+  variant: "input" | "chip"
+): { line: string | null; chip: string | null; button: string } {
+  const hasTeacher = Boolean(selection?.taskId);
+  const showLine = variant === "input" && !hasTeacher;
+  return {
+    line: showLine ? copy.collapsed : null,
+    chip: showLine ? null : chipText(selection, catalog, copy),
+    button: hasTeacher ? copy.change : copy.expand,
   };
 }

@@ -34,23 +34,25 @@
     "skipped_action": "现在回答它",
     "start_over": "重新开始",
     "sub_element_legend": "实心＝已从你写下的内容中确认。空心＝还没能确认。",
-    "start_over_note": "会清空这次的记录，回到粘贴草稿的那一屏。"
+    "start_over_note": "会清空草稿和回答，回到粘贴草稿的那一屏。学校和老师的选择会保留。"
   },
   "fixnext": {
     "recommend_label": "从这里开始",
     "why_label": "这个检查点为什么重要",
     "question_label": "一次一个问题",
     "answer_placeholder": "用你自己的话回答。",
-    "fix_button_template": "回答后再查一次{name}（约 {minutes} 分钟）",
+    "fix_button_template": "检查这条回答",
     "choose_different": "换一个检查点来做",
     "gap_picker_heading": "还没完成的检查点",
     "gap_picker_hint": "推荐的检查点是优先项，不是规定顺序。想先弄草稿的别的部分？直接选那一个。",
     "skip_link": "先把这个检查点放一放",
     "all_done_title": "没有要回答的了",
-    "all_done_body": "每个检查点都已确认，有的来自草稿，有的来自你的回答。回答要插入之后才在草稿里：打开总结看收尾视图，或者改完草稿后再扫一次。",
+    "all_done_body": "每个检查点都已确认。",
     "in_answer_label": "回答里说清：",
     "all_done_set_aside_title": "暂时没有要问的问题了",
-    "all_done_set_aside_body": "除了你先放一边的，其余检查点都已确认，有的来自草稿，有的来自你的回答。回答要插入之后才在草稿里：打开总结看收尾视图，或者改完草稿后再扫一次。"
+    "all_done_set_aside_body": "除了你先放一边的，其余检查点都已确认。",
+    "all_done_answers_note": "其中有的来自你的回答。回答要插入之后才在草稿里：打开总结，插入回答，再点「{scan}」。",
+    "all_done_teacher_title": "你老师的要求还有题要答"
   },
   "confirmation": {
     "continue_button": "回到清单"
@@ -93,7 +95,7 @@
     "copy_button": "复制全部文本",
     "copied_note": "已复制。",
     "final_scan_button": "重新扫描这份草稿",
-    "draft_hint": "在这里修改你的草稿，然后重新扫描。「插入」会把回答按你原本打的字放进去——只是放置，绝不改写。",
+    "draft_hint": "在这里修改你的草稿，然后重新扫描。「插入草稿」会把回答原样另起一段放进去——放在你光标最后停留的那一行下面；你还没在框里动过的时候，就放到最后。",
     "insert_button": "插入草稿",
     "inserted_note": "已插入。",
     "copy_entry_button": "复制",
@@ -106,7 +108,12 @@
       "count": "计数",
       "measurement": "测量"
     },
-    "entry_note": "你的回答、草稿的结构图，以及还没完成的部分。"
+    "entry_note": "你的回答、草稿的结构图，以及还没完成的部分。",
+    "answers_pending_template": "{names}：已从你的回答确认，还没从草稿里确认。把这些回答放进草稿后，再扫描一次。",
+    "names_join": "、",
+    "draft_too_long": "你的草稿超过了 4,000 个字符。扫描只读前 4,000 个，后面的内容不会被检查——包括插在末尾的回答。",
+    "english_reminder": "这条回答是中文，你的草稿是英文。交之前记得自己把它写成英文。",
+    "copy_failed": "这个浏览器没能复制。请自己选中文字复制。"
   },
   "skip_dialog": {
     "title_template": "跳过 {name}？",
@@ -143,7 +150,8 @@
     "chip_official": "官方标准",
     "chip_template": "官方标准｜{school}｜{task}",
     "no_pack": "你老师的任务说明没有覆盖这一部分，本次只按官方标准检查。",
-    "done": "完成"
+    "done": "完成",
+    "not_listed": "我的学校不在列表里"
   },
   "teacher": {
     "heading": "你老师另外要求的",
@@ -161,6 +169,9 @@
     "answer_not_confirmed": "这条回答还没能确认这一项。",
     "answer_exhausted": "这一项先问到这里。把它写进草稿再扫一次，照样有效。",
     "answer_failed": "这条回答这次没能检查。",
-    "answer_submit": "检查这条回答"
+    "answer_submit": "检查这条回答",
+    "progress_template": "已确认 {met} 项，共 {total} 项机器能查的老师要求",
+    "all_clear_insert_confirmed": "你老师另外还有要求，机器能查的都已确认。虚线框需要你自己核对。",
+    "all_clear_insert_answers": "你老师另外还有要求。机器能查的都已确认，其中有的只来自你的回答，也要插入草稿。虚线框需要你自己核对。"
   }
 }

@@ -129,6 +129,9 @@ describe("增补 I — nothing on these surfaces can be counted", () => {
       ui.submit.insert_button,
       ui.submit.inserted_note,
       ui.submit.copy_entry_button,
+      ui.submit.copy_button,
+      ui.submit.copied_note,
+      ui.submit.copy_failed,
       ...Object.values(ui.submit.map_types),
     ];
     for (const s of strings) {

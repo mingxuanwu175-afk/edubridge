@@ -4,6 +4,17 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### FIX ROUND — what five persona testers hit (2026-09-23 →, in progress)
+
+- **Step 1 — the interface, and nothing the judgment can see.** The recording and the replay are byte-identical to `05245b1`, with no declared changes at all.
+  - **Insert into draft** (four of five testers): it placed the answer at `selectionStart`, which is 0 in a box nobody has clicked, so the answer landed in front of the first sentence — and a caret left inside a word split that word. It now goes after the caret's LINE, or at the end when the student has not worked in the box, always as its own paragraph, and the only characters ever added are newlines (`lib/insert.ts`; the old rule is kept in the test and run through the same scan).
+  - **The Summary told students to hand it in** while checkpoints stood on answers nobody had inserted. The all-clear line is now withheld until the draft itself carries them, and those checkpoints are named.
+  - **"Nothing left to answer"** appeared while the teacher's own questions were still open, and claimed the draft carried everything. It now says only what is guaranteed.
+  - **Two progress bars** (product owner's ruling 3): green for the official checkpoints, blue for the teacher's requirements, counted apart and never merged.
+  - **The selector** is a card with a real button that keeps inviting until a teacher is actually chosen, a radio dot per school, a way out for a school this tool does not carry, and a correct `aria-expanded` with focus returning to the button.
+  - **The scanning stages** scroll into view, and the results scroll to the top of the page once they land — on a phone a tester pressed scan and saw nothing happen.
+  - **Smaller ones**: a completed checkpoint is no longer a target in the map; the confirmation panel steps aside when another checkpoint or a teacher question is taken up; a quoted excerpt is not wrapped in a second layer of quotes; "Start over" keeps the language and, by ruling 6, the school and teacher; "copy all" carries the teacher's answers (ruling 7); the answer button no longer promises a number of minutes; the integrity notice is full text on the entry screen and one expandable line elsewhere (ruling 5 — never removed, only folded); a Chinese answer heading into an English draft says so; a draft over the scan's limit says so; copying reports success or failure beside the button instead of overwriting its label; and the two pre-existing lint errors in the rules engine are gone.
+  - **A defect the walkthrough caught that no node test could**: the caret and focus were set before the re-render that carries the new draft, so the student saw neither. Walkthrough and screenshots: `docs/fixround_walkthrough.md`, `docs/screenshots/fixround/`.
 ### ROUND 4 — judgment layer parameterised; official and teacher layers (2026-09-22 →, in progress)
 
 - **Step 0 — housekeeping.** The architect's 09-22 doc pass committed as written. The

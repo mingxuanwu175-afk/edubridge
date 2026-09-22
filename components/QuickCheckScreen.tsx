@@ -1,17 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { UiCopy } from "@/lib/types";
 import { useQuickCheck } from "@/hooks/useQuickCheck";
 import { useTeacherSelection } from "@/hooks/useTeacherSelection";
 import {
   activeTeacher,
+  confirmedTeacherAnswers,
   groupTeacherItems,
+  teacherAllClearInsert,
+  teacherAskable,
   teacherCopyOn,
   teacherJudged,
+  teacherProgress,
   teacherSummaryData,
   type TeacherCatalogVM,
 } from "@/lib/teacher-view";
+import { allDoneCopy } from "@/lib/alldone";
+import { isEntryScreen } from "@/lib/screens";
 import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT } from "@/lib/limits";
 import { buildSubmitReport } from "@/lib/submit";
@@ -95,9 +101,21 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
   const teacherCopy = teacherCopyOn(state.teacher);
   const teacherItems = teacherOn ? teacherCatalog.items[state.teacher.taskId ?? ""] ?? [] : [];
   const judgedTeacher = teacherJudged(state.teacher);
+  // F5: the teacher layer's own count, from teacherMark and nothing else.
+  const teacherBar = teacherProgress(teacherItems, state.teacher);
+  // F3: a teacher question that can still be answered right now.
+  const teacherOpen = teacherItems.some((i) => teacherAskable(i, state.teacher));
+  // F2/F3: a checkpoint that went green from an answer whose words are not in
+  // the draft yet — read off the row's own evidenceSource.
+  const answersPending =
+    view !== null &&
+    view.rows.some(
+      (r) => (state.statuses[r.pointId] ?? r.status) === "satisfied" && r.evidenceSource === "answer"
+    );
+  // F12 (product owner's ruling 6): the draft and the answers go; the school
+  // and teacher stay chosen (the hook keeps their storage key).
   const startOver = () => {
     reset();
-    choose(null);
   };
   const selector = (variant: "input" | "chip") => (
     <TeacherSelector
@@ -122,6 +140,17 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
     />
   );
   const [gapPickerOpen, setGapPickerOpen] = useState(false);
+  // F8: after a scan the results replace the paste screen further down the
+  // page; on a phone the student was left looking at the old scroll position.
+  // Only a scan the student pressed scrolls — never a restored session.
+  const mainRef = useRef<HTMLElement>(null);
+  const scanPressed = useRef(false);
+  useEffect(() => {
+    if (state.phase === "reviewing" && scanPressed.current) {
+      scanPressed.current = false;
+      mainRef.current?.scrollIntoView({ block: "start" });
+    }
+  }, [state.phase]);
   const [skipTarget, setSkipTarget] = useState<{
     pointId: string;
     name: string;
@@ -134,8 +163,9 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
   const inSummary =
     state.phase === "submitReport" ||
     (state.phase === "scanning" && state.scanOrigin === "summary");
-  const inScan =
-    (state.phase === "input" || state.phase === "scanning") && !inSummary;
+  // F8/F11: one rule for "the entry screen" — the paste screen, and a scan
+  // fired from it. A scan fired from the Summary keeps the workbench.
+  const inScan = isEntryScreen(state.phase, state.scanOrigin);
 
   // P5: three failed attempts on a point in this generation parks it — a
   // DERIVED state, never a PointStatus. A fresh scan opens a new generation.
@@ -182,14 +212,17 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
       </header>
 
       <div className="mt-5">
+        {/* Red line 4: rendered on every screen, outside every condition.
+            F11 only folds it to one line away from the entry screen. */}
         <IntegrityNotice
           title={ui.integrity.title}
           body={ui.integrity.body}
           positioning={ui.integrity.positioning}
+          compact={!inScan}
         />
       </div>
 
-      <main className="mt-8 space-y-6">
+      <main ref={mainRef} className="mt-8 space-y-6">
         {inScan && (
           <>
             {selector("input")}
@@ -212,7 +245,10 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
                   truncated: text.length > INPUT_CHAR_LIMIT,
                 })
               }
-              onScan={scan}
+              onScan={() => {
+                scanPressed.current = true;
+                scan();
+              }}
             />
             {state.phase === "scanning" && (
               <ScanningStages
@@ -265,8 +301,24 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
                   state.statuses,
                   active.priority?.pointId ?? null,
                   state.answers,
-                  { allClear, teacherInsert: judgedTeacher ? ui.teacher.all_clear_insert : null }
+                  {
+                    allClear,
+                    // F4: the sentence follows the marks — a ring, then an
+                    // answer-lit tick, then all-confirmed.
+                    teacherInsert: teacherAllClearInsert(teacherItems, state.teacher, ui.teacher),
+                  },
+                  // F13 (product owner's ruling 7): the teacher's answers ride
+                  // along in "copy all as text".
+                  teacherItems
+                    .map((i) => ({
+                      name: i.label,
+                      entries: confirmedTeacherAnswers(state.teacher, i.id).map((a) => a.text),
+                    }))
+                    .filter((g) => g.entries.length > 0)
                 )}
+                tooLongNote={state.draft.length > INPUT_CHAR_LIMIT ? ui.submit.draft_too_long : null}
+                englishReminder={ui.submit.english_reminder}
+                copyFailedNote={ui.submit.copy_failed}
                 teacher={
                   teacherOn
                     ? teacherSummaryData(teacherItems, state.teacher, { ...ui.teacher, no_pack: ui.selector.no_pack })
@@ -411,22 +463,49 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
                 onEditDraft={() => dispatch({ type: "EDIT_DRAFT" })}
               />
             ) : (
-              // C25: "every checkpoint is shown in your draft" was false for a
-              // checkpoint confirmed by an answer not yet inserted, and "nothing
-              // left to answer" was false while a set-aside one can still be
-              // answered from its row.
-              <section className="rounded-xl border-2 border-green-200 bg-green-50/60 p-5 dark:border-green-900 dark:bg-green-950/40">
-                <p className="font-semibold text-green-900 dark:text-green-200">
-                  {view.rows.some((r) => r.status === "skipped")
-                    ? ui.fixnext.all_done_set_aside_title
-                    : ui.fixnext.all_done_title}
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-green-950/80 dark:text-green-100/80">
-                  {view.rows.some((r) => r.status === "skipped")
-                    ? ui.fixnext.all_done_set_aside_body
-                    : ui.fixnext.all_done_body}
-                </p>
-              </section>
+              // C25 + F3: it used to claim the draft carried every checkpoint,
+              // which was false for one confirmed by an answer nobody had
+              // inserted, and to say there was nothing left to answer while the
+              // teacher's own questions were still open. It now says only what
+              // is guaranteed, and defers to the teacher's open questions.
+              (() => {
+                const done = allDoneCopy(ui.fixnext, ui.submit.final_scan_button, {
+                  setAside: view.rows.some((r) => r.status === "skipped"),
+                  teacherOpen,
+                  answersPending,
+                });
+                return (
+                  <section
+                    className={
+                      teacherOpen
+                        ? "rounded-xl border-2 border-neutral-200 bg-neutral-50 p-5 dark:border-neutral-800 dark:bg-neutral-900"
+                        : "rounded-xl border-2 border-green-200 bg-green-50/60 p-5 dark:border-green-900 dark:bg-green-950/40"
+                    }
+                  >
+                    <p
+                      className={
+                        teacherOpen
+                          ? "font-semibold text-neutral-900 dark:text-neutral-100"
+                          : "font-semibold text-green-900 dark:text-green-200"
+                      }
+                    >
+                      {done.title}
+                    </p>
+                    {done.lines.map((line) => (
+                      <p
+                        key={line}
+                        className={
+                          teacherOpen
+                            ? "mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400"
+                            : "mt-1 text-sm leading-relaxed text-green-950/80 dark:text-green-100/80"
+                        }
+                      >
+                        {line}
+                      </p>
+                    ))}
+                  </section>
+                );
+              })()
             )}
 
             {gapPickerOpen && state.phase === "reviewing" && (
@@ -502,6 +581,15 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
                 activePointId={active.priority?.pointId ?? null}
                 animateReveal={state.phase === "reviewing"}
                 onPick={(pointId) => dispatch({ type: "CHOOSE_GAP", pointId })}
+                teacherProgressValue={teacherBar}
+                teacherProgressLabel={
+                  teacherBar
+                    ? fillTemplate(ui.teacher.progress_template, { met: teacherBar.met, total: teacherBar.total })
+                    : null
+                }
+                subElementLegend={
+                  view.rows.some((r) => r.subElements.length > 0) ? ui.checklist.sub_element_legend : null
+                }
                 {...(() => {
                   // Teacher items never enter view.rows: they ride inside the row
                   // they hang on, or in one trailing item of their own (C18).

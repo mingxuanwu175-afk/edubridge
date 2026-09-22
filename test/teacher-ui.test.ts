@@ -382,20 +382,28 @@ describe("the chrome: only the display block of a teacher pack crosses to the br
   });
 });
 
-describe("C24: the Summary's all-clear line takes the teacher sentence between its lead and its close", () => {
-  it("inserted only when the teacher judgment has finished; teacher items never decide whether the line shows", () => {
+describe("C24: the Summary's teacher sentence, beside the all-clear line", () => {
+  // Fix round F2 moved it OUT of the all-clear line: it is now its own
+  // paragraph. Spliced in, the new "confirmed from your answers" line would
+  // have swallowed it whole whenever both applied.
+  it("its own paragraph once every official row is green; teacher items never decide whether the line shows", () => {
     const allClear = pack.feedback.all_clear!;
     const view = buildScanViewModel(pack, en, runMockScan(pack, DRAFT, {}, "en"), "en");
     const allGreen = Object.fromEntries(view.rows.map((r) => [r.pointId, "satisfied" as const]));
-    const plain = buildSubmitReport(view, en, allGreen, null, {}, { allClear: allClear.en }).allClear;
-    expect(plain).toBe(allClear.en.lead + allClear.en.sep + allClear.en.close);
-    const withTeacher = buildSubmitReport(view, en, allGreen, null, {}, { allClear: allClear.en, teacherInsert: en.teacher.all_clear_insert }).allClear;
-    expect(withTeacher).toBe(allClear.en.lead + " " + en.teacher.all_clear_insert + " " + allClear.en.close);
+    const plain = buildSubmitReport(view, en, allGreen, null, {}, { allClear: allClear.en });
+    expect(plain.allClear).toBe(allClear.en.lead + allClear.en.sep + allClear.en.close);
+    expect(plain.teacherNote).toBeNull();
+    const withTeacher = buildSubmitReport(view, en, allGreen, null, {}, { allClear: allClear.en, teacherInsert: en.teacher.all_clear_insert });
+    expect(withTeacher.allClear).toBe(allClear.en.lead + allClear.en.sep + allClear.en.close);
+    expect(withTeacher.teacherNote).toBe(en.teacher.all_clear_insert);
     const zhView = buildScanViewModel(pack, zh, runMockScan(pack, DRAFT, {}, "zh"), "zh");
-    const zhLine = buildSubmitReport(zhView, zh, allGreen, null, {}, { allClear: allClear.zh, teacherInsert: zh.teacher.all_clear_insert }).allClear;
-    expect(zhLine).toBe(allClear.zh.lead + zh.teacher.all_clear_insert + allClear.zh.close);
-    // an open official row: no all-clear line at all, whatever the teacher says
+    const zhReport = buildSubmitReport(zhView, zh, allGreen, null, {}, { allClear: allClear.zh, teacherInsert: zh.teacher.all_clear_insert });
+    expect(zhReport.allClear).toBe(allClear.zh.lead + allClear.zh.sep + allClear.zh.close);
+    expect(zhReport.teacherNote).toBe(zh.teacher.all_clear_insert);
+    // an open official row: neither line, whatever the teacher says
     const open = { ...allGreen, persona: "missing" as const };
-    expect(buildSubmitReport(view, en, open, null, {}, { allClear: allClear.en, teacherInsert: en.teacher.all_clear_insert }).allClear).toBeNull();
+    const openReport = buildSubmitReport(view, en, open, null, {}, { allClear: allClear.en, teacherInsert: en.teacher.all_clear_insert });
+    expect(openReport.allClear).toBeNull();
+    expect(openReport.teacherNote).toBeNull();
   });
 });

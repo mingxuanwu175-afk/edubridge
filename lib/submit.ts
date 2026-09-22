@@ -68,6 +68,20 @@ export interface SubmitReport {
   /** shown instead of open rows when everything is satisfied */
   allClear: string | null;
   /**
+   * Fix round F2: checkpoints that went green from an ANSWER whose words are
+   * not in the draft yet. Three persona testers read "hand it in" while two
+   * checkpoints stood on answers they had never inserted. It holds the line
+   * naming those checkpoints, and while it is non-null the all-clear line is
+   * withheld.
+   */
+  answersPending: string | null;
+  /**
+   * Fix round F2: the teacher's sentence, once its own paragraph rather than
+   * a clause spliced into the all-clear line — otherwise the pending line
+   * above would swallow it whole.
+   */
+  teacherNote: string | null;
+  /**
    * Verbatim answer collection — nothing rewritten, merged, or added; the
    * student weaves their own words into the draft themselves. Draft
    * integration (restructuring their words) is Guided Build territory and
@@ -101,7 +115,13 @@ export function buildSubmitReport(
      * whether the line shows — only the official rows do.
      */
     teacherInsert?: string | null;
-  } = {}
+  } = {},
+  /**
+   * Fix round F13 (product owner's ruling 7): the teacher layer's confirming
+   * answers, so "copy all as text" carries them too. Client-only, like the
+   * teacher layer itself: nothing here reaches a view model or a request.
+   */
+  teacherAnswers: { name: string; entries: string[] }[] = []
 ): SubmitReport {
   const toRow = (row: ChecklistRowVM): SubmitRow => {
     const status = statuses[row.pointId] ?? row.status;
@@ -122,6 +142,11 @@ export function buildSubmitReport(
   const rows = view.rows.map(toRow);
   const shown = rows.filter((r) => r.status === "satisfied");
   const open = rows.filter((r) => r.status !== "satisfied");
+  // F2: green, but only because of an answer — the draft itself does not carry
+  // it yet. Read off the row's own evidenceSource; nothing else is consulted.
+  const answerOnly = view.rows.filter(
+    (r) => (statuses[r.pointId] ?? r.status) === "satisfied" && r.evidenceSource === "answer"
+  );
 
   // P4 map — student's own words only, clipped to ~8 words per node.
   const clip8 = (text: string): string => {
@@ -184,9 +209,14 @@ export function buildSubmitReport(
           note: ui.submit.answers_note,
           copyLabel: ui.submit.copy_button,
           groups,
-          plainText: groups
-            .map((g) => `${g.name}\n${g.entries.map((e) => e.text).join("\n")}`)
-            .join("\n\n"),
+          plainText: [
+            groups.map((g) => `${g.name}\n${g.entries.map((e) => e.text).join("\n")}`).join("\n\n"),
+            // F13: the teacher's part follows, under its own heading. With no
+            // teacher answers the output is what it has always been.
+            ...(teacherAnswers.length > 0
+              ? [[ui.teacher.heading, ...teacherAnswers.map((g) => `${g.name}\n${g.entries.join("\n")}`)].join("\n\n")]
+              : []),
+          ].join("\n\n"),
         }
       : null;
 
@@ -198,12 +228,18 @@ export function buildSubmitReport(
     strongerLine: priorityRow
       ? fillTemplate(ui.submit.stronger_template, { name: priorityRow.name })
       : null,
+    // F2: "hand it in" only when the DRAFT carries every checkpoint.
     allClear:
-      open.length === 0 && board.allClear
-        ? board.teacherInsert
-          ? board.allClear.lead + board.allClear.sep + board.teacherInsert + board.allClear.sep + board.allClear.close
-          : board.allClear.lead + board.allClear.sep + board.allClear.close
+      open.length === 0 && answerOnly.length === 0 && board.allClear
+        ? board.allClear.lead + board.allClear.sep + board.allClear.close
         : null,
+    answersPending:
+      answerOnly.length > 0
+        ? fillTemplate(ui.submit.answers_pending_template, {
+            names: answerOnly.map((r) => r.name).join(ui.submit.names_join),
+          })
+        : null,
+    teacherNote: open.length === 0 ? board.teacherInsert ?? null : null,
     answers,
   };
 }

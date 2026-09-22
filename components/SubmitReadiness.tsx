@@ -1,7 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SubmitReport } from "@/lib/submit";
+import { planInsert } from "@/lib/insert";
+import { copyText } from "@/lib/clipboard";
+import { answerNeedsEnglishReminder } from "@/lib/langmix";
 import { StructureMap } from "./StructureMap";
 import { ScanningStages } from "./ScanningStages";
 import { HighlightedAnswer } from "./HighlightedAnswer";
@@ -26,6 +29,12 @@ interface Props {
   insertLabel: string;
   insertedNote: string;
   copyEntryLabel: string;
+  /** fix round F1: shown under the box once the draft passes the scan's limit */
+  tooLongNote: string | null;
+  /** fix round F1: a Chinese answer heading into an English draft */
+  englishReminder: string;
+  /** fix round F1: the clipboard refused */
+  copyFailedNote: string;
   /** 修四: keys already placed into the draft this generation */
   insertedKeys: readonly string[];
   onInserted: (key: string) => void;
@@ -67,6 +76,9 @@ export function SubmitReadiness({
   insertLabel,
   insertedNote,
   copyEntryLabel,
+  tooLongNote,
+  englishReminder,
+  copyFailedNote,
   insertedKeys,
   onInserted,
   finalScanLabel,
@@ -76,41 +88,79 @@ export function SubmitReadiness({
   error,
   teacher = null,
 }: Props) {
-  const [copiedAll, setCopiedAll] = useState(false);
-  const [flash, setFlash] = useState<string | null>(null);
+  // F1: which button was copied from last, and whether it worked. The status
+  // is rendered BESIDE the button, in a live region, and stays until the next
+  // copy — the old code overwrote the button's own label for two seconds, so a
+  // student who looked away never learned whether it had worked.
+  const [copyStatus, setCopyStatus] = useState<{ key: string; ok: boolean } | null>(null);
   const draftRef = useRef<HTMLTextAreaElement>(null);
-
-  const note = (key: string) => {
-    setFlash(key);
-    setTimeout(() => setFlash((f) => (f === key ? null : f)), 2000);
+  /**
+   * F1: has the student themselves put a caret in the box? Only their own
+   * click, typing or arrow key counts. The tool's own focus()/setSelectionRange
+   * after an insert must not, or the next insert would chase the last one.
+   */
+  const placedByStudent = useRef(false);
+  const markPlaced = () => {
+    placedByStudent.current = true;
   };
-
-  const copy = (text: string, key: string) => {
-    navigator.clipboard.writeText(text).then(() => note(key)).catch(() => {});
+  /**
+   * Where the caret goes once the new draft has actually rendered. Setting it
+   * straight after onDraftChange looked right and was not: the re-render that
+   * carries the new value lands afterwards and resets the selection to the end,
+   * so the student saw neither the selection nor the focus. Caught in the F1
+   * walkthrough, which is the only instrument that could catch it.
+   */
+  const pendingSelection = useRef<{ start: number; end: number } | null>(null);
+  const showSelection = () => {
+    const p = pendingSelection.current;
+    const el = draftRef.current;
+    pendingSelection.current = null;
+    if (!p || !el) return;
+    el.setSelectionRange(p.start, p.end);
+    el.focus();
+    // the box itself has to be on screen: the button that was pressed sits
+    // further down the Summary, and focus alone does not always bring it back
+    el.scrollIntoView({ block: "nearest" });
+    // and the placed paragraph has to be inside the box's own scroll. Measured
+    // by share of the text rather than by counting newlines: a long line wraps
+    // into several rendered lines, and counting "\n" put the estimate short.
+    if (el.scrollHeight > el.clientHeight) {
+      const share = el.value.length > 0 ? p.end / el.value.length : 1;
+      const target = share * el.scrollHeight - el.clientHeight / 2;
+      el.scrollTop = Math.max(0, Math.min(target, el.scrollHeight - el.clientHeight));
+    }
   };
+  useEffect(showSelection, [draftValue]);
+
+  const copy = async (text: string, key: string) => {
+    setCopyStatus({ key, ok: await copyText(text) });
+  };
+  const copyNote = (key: string) =>
+    copyStatus?.key === key ? (copyStatus.ok ? copiedNote : copyFailedNote) : "";
 
   /**
-   * Place the answer verbatim at the cursor. The only things added are the
-   * separators needed so the insertion is not glued to the neighbouring word
-   * — spacing is typography, not authorship.
+   * Place the answer verbatim, as its own paragraph (F1, lib/insert.ts). The
+   * only characters ever added are newlines; the words are the student's and
+   * are never rewritten, joined or smoothed — that would be the tool writing
+   * the draft, which is red line 1.
    */
   const insert = (text: string, key: string) => {
     const el = draftRef.current;
-    const at = el ? el.selectionStart : draftValue.length;
-    const before = draftValue.slice(0, at);
-    const after = draftValue.slice(at);
-    const lead = before.length === 0 || /\s$/.test(before) ? "" : " ";
-    const trail = after.length === 0 || /^\s/.test(after) ? "" : " ";
-    const next = `${before}${lead}${text}${trail}${after}`;
-    onDraftChange(next);
+    // selectionEnd, not Start: an answer is often several lines, and the caret
+    // sits at the end of what was placed last.
+    const caret = placedByStudent.current && el ? el.selectionEnd : null;
+    const plan = planInsert(draftValue, text, caret);
+    pendingSelection.current = { start: plan.start, end: plan.end };
+    if (plan.kind === "insert") {
+      // the effect above shows the selection once this value has rendered
+      onDraftChange(plan.next);
+    } else {
+      // already in the draft: no re-render is coming, so show it now
+      showSelection();
+    }
+    // An answer already in the draft still counts as inserted: the button says
+    // so, and the student is shown where it sits.
     onInserted(key);
-    // put the caret after what was just placed, so a second insert does not
-    // land inside the first
-    const caret = before.length + lead.length + text.length;
-    requestAnimationFrame(() => {
-      el?.focus();
-      el?.setSelectionRange(caret, caret);
-    });
   };
 
   return (
@@ -119,17 +169,32 @@ export function SubmitReadiness({
         {report.title}
       </h2>
 
-      {/* zone ① — the headline: one line, gap or all-clear */}
-      {report.allClear ? (
-        <p className="mt-4 rounded-lg border border-green-200 bg-green-50/60 px-4 py-3 text-sm leading-relaxed text-green-950/90 dark:border-green-900 dark:bg-green-950/40 dark:text-green-100">
-          {report.allClear}
-        </p>
-      ) : (
-        report.strongerLine && (
-          <p className="mt-4 text-sm font-medium leading-relaxed text-neutral-800 dark:text-neutral-200">
-            {report.strongerLine}
-          </p>
-        )
+{/* zone ① — the headline. Hidden while a scan runs, so a re-scan cannot
+          flash the previous verdict's sentence (F2). */}
+      {!scanning && (
+        <>
+          {report.allClear ? (
+            <p className="mt-4 rounded-lg border border-green-200 bg-green-50/60 px-4 py-3 text-sm leading-relaxed text-green-950/90 dark:border-green-900 dark:bg-green-950/40 dark:text-green-100">
+              {report.allClear}
+            </p>
+          ) : (
+            report.strongerLine && (
+              <p className="mt-4 text-sm font-medium leading-relaxed text-neutral-800 dark:text-neutral-200">
+                {report.strongerLine}
+              </p>
+            )
+          )}
+          {report.answersPending && (
+            <p className="mt-3 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm leading-relaxed text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+              {report.answersPending}
+            </p>
+          )}
+          {report.teacherNote && (
+            <p className="mt-3 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm leading-relaxed text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+              {report.teacherNote}
+            </p>
+          )}
+        </>
       )}
 
       {/* zone ② — the workbench: editable draft + in-place scan */}
@@ -144,7 +209,12 @@ export function SubmitReadiness({
           id="workbench-draft"
           ref={draftRef}
           value={draftValue}
-          onChange={(e) => onDraftChange(e.target.value)}
+          onChange={(e) => {
+            markPlaced();
+            onDraftChange(e.target.value);
+          }}
+          onMouseDown={markPlaced}
+          onKeyDown={markPlaced}
           disabled={scanning}
           rows={10}
           className="mt-2 block w-full resize-y rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm leading-relaxed text-neutral-900 outline-none transition focus:border-blue-500 disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
@@ -152,6 +222,9 @@ export function SubmitReadiness({
         <p className="mt-1.5 text-sm leading-relaxed text-neutral-500">
           {draftHint}
         </p>
+        {tooLongNote && (
+          <p className="mt-1.5 text-sm leading-relaxed text-amber-700 dark:text-amber-400">{tooLongNote}</p>
+        )}
         <div className="mt-3 flex flex-wrap items-center gap-4">
           <button
             type="button"
@@ -203,9 +276,10 @@ export function SubmitReadiness({
           insertLabel={insertLabel}
           insertedNote={insertedNote}
           copyLabel={copyEntryLabel}
-          copiedNote={copiedNote}
           insertedKeys={insertedKeys}
-          flashKey={flash}
+          copyNote={copyNote}
+          englishReminder={englishReminder}
+          draftValue={draftValue}
           disabled={scanning}
           onInsert={insert}
           onCopy={copy}
@@ -237,6 +311,9 @@ export function SubmitReadiness({
                       <p className="whitespace-pre-wrap text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
                         <HighlightedAnswer text={e.text} span={e.span} />
                       </p>
+                      {answerNeedsEnglishReminder(e.text, draftValue) && (
+                        <p className="mt-1 text-xs leading-relaxed text-amber-700 dark:text-amber-400">{englishReminder}</p>
+                      )}
                       <div className="mt-1.5 flex flex-wrap items-center gap-3">
                         <button
                           type="button"
@@ -251,8 +328,11 @@ export function SubmitReadiness({
                           onClick={() => copy(e.text, `c:${key}`)}
                           className="text-xs text-neutral-500 underline-offset-2 hover:underline"
                         >
-                          {flash === `c:${key}` ? copiedNote : copyEntryLabel}
+                          {copyEntryLabel}
                         </button>
+                        <span aria-live="polite" className="text-xs text-neutral-500">
+                          {copyNote(`c:${key}`)}
+                        </span>
                       </div>
                     </div>
                   );
@@ -261,21 +341,18 @@ export function SubmitReadiness({
             ))}
           </ul>
           {/* demoted to secondary: per-answer Insert is the primary path now */}
-          <button
-            type="button"
-            onClick={() => {
-              navigator.clipboard
-                .writeText(report.answers!.plainText)
-                .then(() => {
-                  setCopiedAll(true);
-                  setTimeout(() => setCopiedAll(false), 2000);
-                })
-                .catch(() => {});
-            }}
-            className="mt-3 text-xs text-neutral-500 underline-offset-2 hover:underline"
-          >
-            {copiedAll ? copiedNote : report.answers.copyLabel}
-          </button>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => copy(report.answers!.plainText, "c:all")}
+              className="text-xs text-neutral-500 underline-offset-2 hover:underline"
+            >
+              {report.answers.copyLabel}
+            </button>
+            <span aria-live="polite" className="text-xs text-neutral-500">
+              {copyNote("c:all")}
+            </span>
+          </div>
         </div>
       )}
 

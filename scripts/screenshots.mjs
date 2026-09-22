@@ -211,7 +211,7 @@ for (const shot of SHOTS) {
     // clears any naive length threshold, which is how the bad shots passed.
     // A state the app cannot render lands on the error boundary; say so
     // instead of timing out on it (that is how the stale states hid).
-    `(() => { if (document.body.innerText.includes("Something broke on our side")) throw new Error("error boundary"); return !!document.body.innerText.match(/checkpoints complete|个完成，共|个，共|Summary|总结|YOUR DRAFT AS A MAP|Every checkpoint|每个检查点|Back to the checklist/); })()`,
+    `(() => { if (document.body.innerText.includes("Something broke on our side")) throw new Error("error boundary"); return !!document.body.innerText.match(/checkpoints complete|个完成，共|个，共|Summary|总结|YOUR DRAFT AS A MAP|Every checkpoint|每个检查点|Back to the checklist|Scan my draft|扫描我的草稿/); })()`,
     `${shot.state} content`
   );
   await sleep(1800); // entrance transitions + webfont swap

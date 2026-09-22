@@ -1,19 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { UiCopy } from "@/lib/types";
-import { chipText, selectSchool, type TeacherCatalogVM, type TeacherSelection } from "@/lib/teacher-view";
+import { selectSchool, selectorRow, type TeacherCatalogVM, type TeacherSelection } from "@/lib/teacher-view";
 
 /**
- * The teacher selector (round 4, 10.1). Collapsed by default, so a student who
- * never touches it scans on the official criteria exactly as before; it never
- * takes focus. Expanded: three columns — official (fixed, cannot be turned
- * off), school, teacher (only once a school is chosen). Picking "official
- * criteria, no teacher notes", picking a teacher, or Done collapses it.
+ * The teacher selector (round 4, 10.1; fix round F7).
  *
- * `variant="input"` is the paste screen's collapsed line (C1 + C2) while no
- * teacher is chosen; everywhere else, and once a teacher is chosen, the chip
- * (C10 / C11) with a separate Change button (C9).
+ * A persona tester in a hurry never found it: it read as one more grey line of
+ * chrome. It is now a card of its own with a real button, and the button
+ * invites ("choose my school or teacher") until a teacher is actually chosen —
+ * on the checklist and the Summary too, not only on the paste screen.
+ *
+ * Still collapsed by default, so a student who ignores it scans on the
+ * official criteria exactly as before, and it never takes focus. Expanded:
+ * three columns — official (fixed, cannot be turned off), school, teacher
+ * (only once a school is chosen). Choosing, or Done, collapses it and returns
+ * focus to the button.
  */
 export function TeacherSelector({
   copy,
@@ -32,41 +35,63 @@ export function TeacherSelector({
   onChoose: (next: TeacherSelection | null) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const panelId = useId();
+  const toggle = useRef<HTMLButtonElement>(null);
   const school = catalog.schools.find((s) => s.id === selection?.schoolId) ?? null;
-  const showCollapsedLine = variant === "input" && !selection?.taskId;
+  const row = selectorRow(selection, catalog, copy, variant);
+
+  const close = () => {
+    setExpanded(false);
+    toggle.current?.focus();
+  };
 
   const option = (active: boolean) =>
-    `w-full rounded-md border px-3 py-1.5 text-left text-sm transition ${
+    `flex w-full items-center gap-2 rounded-md border px-3 py-1.5 text-left text-sm transition ${
       active
         ? "border-blue-500 bg-blue-50 text-blue-900 dark:border-blue-400 dark:bg-blue-950/40 dark:text-blue-100"
         : "border-neutral-200 text-neutral-700 hover:bg-neutral-50 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
     }`;
 
+  /** The school column's radio dot — deliberately not the teacher layer's ring or tick. */
+  const radio = (active: boolean) => (
+    <span
+      aria-hidden
+      className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border ${
+        active ? "border-blue-600 dark:border-blue-400" : "border-neutral-400 dark:border-neutral-500"
+      }`}
+    >
+      {active && <span className="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />}
+    </span>
+  );
+
   return (
-    <div className="text-sm">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        {showCollapsedLine ? (
-          <span className="text-neutral-600 dark:text-neutral-400">{copy.collapsed}</span>
+    <div className="rounded-lg border border-blue-200 bg-blue-50/40 px-4 py-3 text-sm dark:border-blue-900 dark:bg-blue-950/20">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        {row.line !== null ? (
+          <span className="text-neutral-700 dark:text-neutral-300">{row.line}</span>
         ) : (
-          <span className="rounded-full border border-neutral-300 px-3 py-0.5 text-xs text-neutral-700 dark:border-neutral-700 dark:text-neutral-300">
-            {chipText(selection, catalog, copy)}
+          <span className="rounded-md border border-neutral-300 px-3 py-1 text-xs text-neutral-700 dark:border-neutral-700 dark:text-neutral-300">
+            {row.chip}
           </span>
         )}
-        {!expanded && (
-          <button
-            type="button"
-            onClick={() => setExpanded(true)}
-            aria-expanded={false}
-            className="text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
-          >
-            {showCollapsedLine ? copy.expand : copy.change}
-          </button>
-        )}
+        <button
+          ref={toggle}
+          type="button"
+          onClick={() => (expanded ? close() : setExpanded(true))}
+          aria-expanded={expanded}
+          aria-controls={panelId}
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-blue-300 px-3 py-1.5 text-sm font-medium text-blue-800 transition hover:bg-blue-100/60 max-sm:w-full max-sm:justify-center dark:border-blue-800 dark:text-blue-200 dark:hover:bg-blue-900/40"
+        >
+          {row.button}
+          <span aria-hidden className="text-xs">
+            {expanded ? "▴" : "▾"}
+          </span>
+        </button>
       </div>
-      {noPack && <p className="mt-1 text-xs leading-relaxed text-neutral-500">{copy.no_pack}</p>}
+      {noPack && <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{copy.no_pack}</p>}
 
       {expanded && (
-        <div className="mt-3 rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-800 dark:bg-neutral-900">
+        <div id={panelId} className="mt-3 rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-800 dark:bg-neutral-900">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">{copy.official_heading}</p>
@@ -91,9 +116,23 @@ export function TeacherSelector({
                     onClick={() => onChoose(selectSchool(selection, s.id))}
                     className={option(school?.id === s.id)}
                   >
-                    {s.name}
+                    {radio(school?.id === s.id)}
+                    <span className="min-w-0 break-words">{s.name}</span>
                   </button>
                 ))}
+                {/* F7: a student from another school needs a way out that does
+                    not ask them to name their school. Nothing is collected. */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    onChoose(null);
+                    close();
+                  }}
+                  className={option(false)}
+                >
+                  {radio(false)}
+                  <span className="min-w-0 break-words">{copy.not_listed}</span>
+                </button>
               </div>
             </div>
             <div>
@@ -105,11 +144,11 @@ export function TeacherSelector({
                     aria-pressed={!selection?.taskId}
                     onClick={() => {
                       onChoose({ schoolId: school.id, taskId: null });
-                      setExpanded(false);
+                      close();
                     }}
                     className={option(!selection?.taskId)}
                   >
-                    {copy.teacher_none}
+                    <span className="min-w-0 break-words">{copy.teacher_none}</span>
                   </button>
                   {school.tasks.map((t) => (
                     <button
@@ -118,11 +157,11 @@ export function TeacherSelector({
                       aria-pressed={selection?.taskId === t.id}
                       onClick={() => {
                         onChoose({ schoolId: school.id, taskId: t.id });
-                        setExpanded(false);
+                        close();
                       }}
                       className={option(selection?.taskId === t.id)}
                     >
-                      {t.name}
+                      <span className="min-w-0 break-words">{t.name}</span>
                     </button>
                   ))}
                 </div>
@@ -133,7 +172,7 @@ export function TeacherSelector({
           </div>
           <button
             type="button"
-            onClick={() => setExpanded(false)}
+            onClick={close}
             className="mt-3 text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
           >
             {copy.done}

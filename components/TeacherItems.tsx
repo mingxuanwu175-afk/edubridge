@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { UiCopy } from "@/lib/types";
 import {
   teacherAnswersLeft,
+  teacherAskable,
   teacherBlockView,
   teacherMark,
   type TeacherItemVM,
@@ -12,6 +13,7 @@ import {
 } from "@/lib/teacher-view";
 import { TeacherGlyph } from "./TeacherGlyph";
 import { TeacherQuestionCard } from "./TeacherQuestionCard";
+import { ownQuoteMarks } from "@/lib/quotes";
 
 /**
  * The teacher requirements on one checklist row (round 4, 10.3 and 10.5): a
@@ -67,7 +69,11 @@ export function TeacherItems({
           {items.map((item) => {
             const mark = teacherMark(item, teacher);
             const left = teacherAnswersLeft(teacher, item.id);
-            const askable = mark === "ring" && item.question !== null;
+            // F3: one source for "can this be answered now" (lib/teacher-view)
+            const askable = teacherAskable(item, teacher);
+            // the three-tries note keeps its own condition: an item with no
+            // tries left is no longer askable, but still says so
+            const exhausted = mark === "ring" && item.question !== null && left === 0;
             return (
               <li key={item.id} className="flex items-start gap-2">
                 <TeacherGlyph mark={mark} label={markLabel[mark]} />
@@ -80,11 +86,13 @@ export function TeacherItems({
                     <p className="text-xs text-neutral-500">
                       {answerCaption}{" "}
                       <mark className="rounded bg-blue-100 px-1 py-0.5 text-blue-900 dark:bg-blue-900/60 dark:text-blue-100">
-                        “{teacher.litByAnswer[item.id]}”
+                        {ownQuoteMarks(teacher.litByAnswer[item.id])
+                          ? teacher.litByAnswer[item.id]
+                          : `“${teacher.litByAnswer[item.id]}”`}
                       </mark>
                     </p>
                   )}
-                  {askable && left > 0 && (
+                  {askable && (
                     <div>
                       <button
                         type="button"
@@ -114,7 +122,7 @@ export function TeacherItems({
                       )}
                     </div>
                   )}
-                  {askable && left === 0 && <p className="text-xs text-neutral-500">{copy.answer_exhausted}</p>}
+                  {exhausted && <p className="text-xs text-neutral-500">{copy.answer_exhausted}</p>}
                 </div>
               </li>
             );

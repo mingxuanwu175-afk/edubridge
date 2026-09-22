@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { ChecklistRowVM } from "@/lib/types";
+import { ownQuoteMarks } from "@/lib/quotes";
 
 interface Props {
   row: ChecklistRowVM;
@@ -10,7 +11,11 @@ interface Props {
   active: boolean;
   revealDelayMs?: number;
   onPick?: (pointId: string) => void;
-  /** round 4: the teacher requirements on this row, rendered after the skipped block; never counted */
+  /**
+   * round 4: the teacher requirements on this row, rendered after the skipped
+   * block. Counted only in the teacher layer's own blue bar (fix round F5) —
+   * never in the official progress, the all-clear test, priority or the map.
+   */
   teacher?: ReactNode;
 }
 
@@ -140,7 +145,7 @@ export function ChecklistRow({
             <p className="mt-1 text-sm leading-relaxed text-neutral-500">
               {row.evidenceSource === "answer" ? evidencePrefixAnswer : evidencePrefix}{" "}
               <mark className="rounded bg-green-100 px-1 py-0.5 text-green-900 dark:bg-green-900/60 dark:text-green-100">
-                “{row.evidenceQuote}”
+                {ownQuoteMarks(row.evidenceQuote) ? row.evidenceQuote : `“${row.evidenceQuote}”`}
               </mark>
             </p>
           )}

@@ -1,4 +1,5 @@
 import type { TeacherSummaryData } from "@/lib/teacher-view";
+import { answerNeedsEnglishReminder } from "@/lib/langmix";
 import { TeacherGlyph } from "./TeacherGlyph";
 import { HighlightedAnswer } from "./HighlightedAnswer";
 
@@ -7,16 +8,18 @@ import { HighlightedAnswer } from "./HighlightedAnswer";
  * open official rows, so a persona row that went green would take its teacher
  * items with it — they need a place of their own. Every item with its mark;
  * confirming teacher answers carry Insert and Copy exactly like official ones
- * (verbatim placement at the cursor, never composition — red line 1).
+ * (verbatim placement, never composition — red line 1), through the same
+ * insert and copy paths as the official answers (fix round F1).
  */
 export function TeacherSummaryBlock({
   data,
   insertLabel,
   insertedNote,
   copyLabel,
-  copiedNote,
+  copyNote,
+  englishReminder,
+  draftValue,
   insertedKeys,
-  flashKey,
   disabled,
   onInsert,
   onCopy,
@@ -25,9 +28,11 @@ export function TeacherSummaryBlock({
   insertLabel: string;
   insertedNote: string;
   copyLabel: string;
-  copiedNote: string;
+  /** the shared copy status, rendered beside the button that was pressed */
+  copyNote: (key: string) => string;
+  englishReminder: string;
+  draftValue: string;
   insertedKeys: readonly string[];
-  flashKey: string | null;
   disabled: boolean;
   onInsert: (text: string, key: string) => void;
   onCopy: (text: string, key: string) => void;
@@ -52,6 +57,11 @@ export function TeacherSummaryBlock({
                       <p className="whitespace-pre-wrap text-neutral-700 dark:text-neutral-300">
                         <HighlightedAnswer text={a.text} span={a.span} tone="blue" />
                       </p>
+                      {answerNeedsEnglishReminder(a.text, draftValue) && (
+                        <p className="mt-1 text-xs leading-relaxed text-amber-700 dark:text-amber-400">
+                          {englishReminder}
+                        </p>
+                      )}
                       <div className="mt-1 flex flex-wrap items-center gap-3">
                         <button
                           type="button"
@@ -66,8 +76,11 @@ export function TeacherSummaryBlock({
                           onClick={() => onCopy(a.text, `c:${key}`)}
                           className="text-xs text-neutral-500 underline-offset-2 hover:underline"
                         >
-                          {flashKey === `c:${key}` ? copiedNote : copyLabel}
+                          {copyLabel}
                         </button>
+                        <span aria-live="polite" className="text-xs text-neutral-500">
+                          {copyNote(`c:${key}`)}
+                        </span>
                       </div>
                     </div>
                   );

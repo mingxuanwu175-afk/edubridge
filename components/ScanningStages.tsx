@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface Props {
   stages: [string, string, string];
@@ -23,6 +23,13 @@ interface Props {
  */
 export function ScanningStages({ stages }: Props) {
   const [stage, setStage] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
+
+  // F8: two persona testers pressed scan with the button at the bottom of a
+  // phone screen and saw nothing happen — the stages were below the fold.
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: "nearest" });
+  }, []);
 
   useEffect(() => {
     // Paced across a real scan (typically 8-15s) rather than across 1.4s.
@@ -35,7 +42,7 @@ export function ScanningStages({ stages }: Props) {
   }, []);
 
   return (
-    <div className="py-10" role="status" aria-live="polite">
+    <div ref={box} className="py-10" role="status" aria-live="polite">
       {stages.map((label, i) => {
         const done = i < stage;
         const live = i === stage;

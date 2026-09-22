@@ -13,10 +13,19 @@ interface Props {
   activePointId: string | null;
   animateReveal: boolean;
   onPick?: (pointId: string) => void;
-  /** round 4: the teacher block for a row, or null — never counted in the progress above */
+  /** round 4: the teacher block for a row, or null — never counted in the green bar above */
   teacherFor?: (pointId: string) => ReactNode;
   /** round 4: teacher items that hang on no row (C18) — their own <li>, never in view.rows */
   teacherTrailing?: ReactNode;
+  /**
+   * Fix round F5 (product owner's ruling 3): the teacher layer's own bar,
+   * beside the official one and never merged into it. Pre-filled label and the
+   * counts from lib/teacher-view's teacherProgress; null until judged.
+   */
+  teacherProgressLabel?: string | null;
+  teacherProgressValue?: { met: number; total: number } | null;
+  /** fix round F6: what a filled and a hollow dot mean, when any row shows dots */
+  subElementLegend?: string | null;
 }
 
 export function ProgressChecklist({
@@ -32,10 +41,17 @@ export function ProgressChecklist({
   onPick,
   teacherFor,
   teacherTrailing,
+  teacherProgressLabel = null,
+  teacherProgressValue = null,
+  subElementLegend = null,
 }: Props) {
   const pct = totalCount > 0 ? (satisfiedCount / totalCount) * 100 : 0;
-  return (
-    <section aria-label={progressLabel}>
+  const teacherPct =
+    teacherProgressValue && teacherProgressValue.total > 0
+      ? (teacherProgressValue.met / teacherProgressValue.total) * 100
+      : 0;
+  const official = (
+    <>
       <div className="flex items-baseline justify-between">
         <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">{progressLabel}</p>
       </div>
@@ -45,6 +61,38 @@ export function ProgressChecklist({
           style={{ width: `${pct}%` }}
         />
       </div>
+    </>
+  );
+  return (
+    <section aria-label={progressLabel}>
+      {teacherProgressValue && teacherProgressLabel ? (
+        // Two bars, side by side and counted apart: green is the official
+        // checkpoints, blue is the teacher's own requirements. A teacher item
+        // never enters the green one.
+        <div className="grid grid-cols-2 gap-4">
+          <div className="min-w-0">{official}</div>
+          <div className="min-w-0">
+            <div className="flex items-baseline justify-between">
+              <p className="text-sm font-medium text-blue-900 dark:text-blue-200">{teacherProgressLabel}</p>
+            </div>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+              <div
+                className="h-full rounded-full bg-blue-600 transition-all duration-500 dark:bg-blue-500"
+                style={{ width: `${teacherPct}%` }}
+              />
+            </div>
+          </div>
+        </div>
+      ) : (
+        official
+      )}
+      {subElementLegend && (
+        <p className="mt-2 flex items-center gap-1.5 text-xs leading-relaxed text-neutral-500">
+          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-green-600 dark:bg-green-500" />
+          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full border border-neutral-300 dark:border-neutral-600" />
+          <span>{subElementLegend}</span>
+        </p>
+      )}
       <ul className="mt-4 space-y-2">
         {rows.map((row, i) => (
           <ChecklistRow

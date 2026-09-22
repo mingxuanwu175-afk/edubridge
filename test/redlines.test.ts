@@ -131,7 +131,13 @@ function roundFourViolations(path: string, value: string): string[] {
   if (/第[一二三四五1-5]年/.test(value)) broken.push("year band (第N年)");
   // DESIGN_LAWS §7: no new counts — "{n} of 5 checkpoints" is the one
   // grandfathered quantity. A lone total is not a count of progress.
-  if (/(\{\w+\}|\d+)\s*(of|out of|\/|／)\s*(\{\w+\}|\d+)/i.test(value)) broken.push("count template (X of Y)");
+  // 2026-09-23 addition (DESIGN_LAWS §七): the teacher layer gets a progress
+  // bar of its own, so its label is the second counted quantity — and the only
+  // one. Exempt by KEY, so no other string can borrow the shape.
+  const teacherProgressKey = /(^|\.)teacher\.progress_template$/.test(path);
+  if (!teacherProgressKey && /(\{\w+\}|\d+)\s*(of|out of|\/|／)\s*(\{\w+\}|\d+)/i.test(value)) {
+    broken.push("count template (X of Y)");
+  }
   if (/(\{\w+\}|\d+|几)\s*(项|个|条)?\s*(里|中)\s*(的)?\s*(\{\w+\}|\d+|几)/.test(value)) {
     broken.push("count template (几项里几项)");
   }
@@ -365,6 +371,10 @@ describe("red lines over all content JSON", () => {
     expect(roundFourViolations("ui.x", "MYP 3 criteria")).toContain("year band (MYP N)");
     expect(roundFourViolations("ui.zh.x", "第三年的标准")).toContain("year band (第N年)");
     expect(roundFourViolations("ui.x", "{done} of {total} requirements")).toContain("count template (X of Y)");
+    // the teacher bar's label is exempt by key; the same shape anywhere else is not
+    expect(roundFourViolations("ui.teacher.progress_template", "{met} of {total} teacher requirements this tool can check")).toEqual([]);
+    expect(roundFourViolations("ui.submit.progress_template", "{met} of {total} teacher requirements this tool can check")).toContain("count template (X of Y)");
+    expect(roundFourViolations("ui.teacher.heading", "{met} of {total}")).toContain("count template (X of Y)");
     expect(roundFourViolations("ui.zh.x", "{total}项里{done}项")).toContain("count template (几项里几项)");
     expect(roundFourViolations("ui.zh.x", "老师 要求")).toContain("space between Chinese characters");
     expect(roundFourViolations("ui.zh.x", "打开 summary 看")).toContain("bare English checkpoint/summary in Chinese");

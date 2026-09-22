@@ -731,6 +731,10 @@ export const UiCopySchema = z.object({
     /** C25: the all-done state when some checkpoint was set aside */
     all_done_set_aside_title: z.string(),
     all_done_set_aside_body: z.string(),
+    /** fix round F3: appended when a checkpoint is confirmed only from an answer */
+    all_done_answers_note: z.string(),
+    /** fix round F3: the teacher's own questions are still open */
+    all_done_teacher_title: z.string(),
   }),
   confirmation: z.object({ continue_button: z.string() }),
   parked: z.object({
@@ -778,6 +782,13 @@ export const UiCopySchema = z.object({
     insert_button: z.string(),
     inserted_note: z.string(),
     copy_entry_button: z.string(),
+    /** fix round F2: checkpoints confirmed from an answer that is not in the draft yet */
+    answers_pending_template: z.string(),
+    names_join: z.string(),
+    /** fix round F1: over the scan's character limit, and a Chinese answer in an English draft */
+    draft_too_long: z.string(),
+    english_reminder: z.string(),
+    copy_failed: z.string(),
     // S2-P3 map — the closed type vocabulary, localised
     map_types: z.object({
       photo: z.string(),
@@ -818,6 +829,8 @@ export const UiCopySchema = z.object({
     /** {school} and {task}: display names from the catalog */
     chip_template: z.string(),
     no_pack: z.string(),
+    /** fix round F7: the way out for a school this tool does not carry */
+    not_listed: z.string(),
     done: z.string(),
   }),
   /** Round 4 (D4, D5): the teacher block, its legend and its questions (C13-C19, C24, C30-C33). */
@@ -833,6 +846,11 @@ export const UiCopySchema = z.object({
     legend_blue_ring: z.string(),
     legend_dashed: z.string(),
     all_clear_insert: z.string(),
+    /** fix round F4: the same sentence once nothing is left ringed, and when answers carried it */
+    all_clear_insert_confirmed: z.string(),
+    all_clear_insert_answers: z.string(),
+    /** fix round F5: the teacher layer's own progress bar (product owner's ruling 3) */
+    progress_template: z.string(),
     answer_button: z.string(),
     answer_not_confirmed: z.string(),
     answer_exhausted: z.string(),
