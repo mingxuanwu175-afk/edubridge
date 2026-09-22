@@ -4,7 +4,7 @@ import { getTeacherPack } from "@/content/tasks/loader";
 import { TeacherRequestSchema, type TeacherResponse } from "@/lib/types";
 import { isMockForced } from "@/lib/env";
 import { truncateInput } from "@/lib/limits";
-import { runTeacherCheck } from "@/lib/ai/teacher";
+import { answerableItem, runTeacherAnswerCheck, runTeacherCheck } from "@/lib/ai/teacher";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
@@ -15,10 +15,17 @@ export const runtime = "nodejs";
  * has answered (never alongside it, so it cannot take the official call's
  * place in a shared rate limit), and changing teacher re-sends only this.
  *
- * It judges the text the last SCAN judged — the browser sends that, not the
- * live draft — and never writes anything official: no statuses, no degraded
- * flag, no priority. Business failures answer 200 with state "unavailable";
- * only malformed requests get 400.
+ * Two modes, one contract:
+ * - draft (default): judges the text the last SCAN judged — the browser sends
+ *   that, not the live draft — against every machine-judgeable item.
+ * - answer (D5): judges one answer to one teacher item's question. The stem
+ *   comes from the pack by itemId, never from the client; the scanned text is
+ *   background only. Nothing of it ever reaches an official call.
+ *
+ * Neither mode writes anything official: no statuses, no degraded flag, no
+ * priority. Business failures answer 200 with state "unavailable"; only
+ * malformed requests get 400 — in answer mode that includes an item that is
+ * not a machine-judgeable item of the pack, and an empty answer.
  */
 export async function POST(req: Request) {
   let body: unknown;
@@ -42,13 +49,31 @@ export async function POST(req: Request) {
     const reply: TeacherResponse = { state: "no_pack", items: [] };
     return NextResponse.json(reply);
   }
+  const mock = isMockForced() || parsed.data.mock === true;
+
+  if (parsed.data.mode === "answer") {
+    const { itemId, answer } = parsed.data;
+    if (!answerableItem(pack, itemId)) {
+      return NextResponse.json({ error: "unknown item" }, { status: 400 });
+    }
+    const check = await runTeacherAnswerCheck({
+      pack,
+      itemId,
+      answer,
+      scannedText: truncateInput(parsed.data.scannedText).text,
+      mock,
+      signal: req.signal,
+    });
+    const reply: TeacherResponse = { state: check.state, items: check.item ? [check.item] : [] };
+    return NextResponse.json(reply);
+  }
 
   const { text } = truncateInput(parsed.data.text);
   const check = await runTeacherCheck({
     criterion: official.criterion,
     pack,
     text,
-    mock: isMockForced() || parsed.data.mock === true,
+    mock,
     signal: req.signal,
   });
   const reply: TeacherResponse = { state: check.state, items: check.items };

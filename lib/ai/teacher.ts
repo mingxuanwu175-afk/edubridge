@@ -5,10 +5,14 @@ import { analysisEffort } from "./effort";
 import { draftHash } from "@/lib/frame";
 import { normalizeForSpan, normalizeText } from "@/lib/rules/normalize";
 import {
+  TEACHER_ANSWER_SCHEMA_VERSION,
   TEACHER_SCHEMA_VERSION,
+  TeacherAnswerVerdictSchema,
+  buildTeacherAnswerJsonSchema,
   buildTeacherJsonSchema,
   buildTeacherVerdictSchema,
   machineItems,
+  type TeacherAnswerVerdict,
   type TeacherVerdict,
 } from "./teacher-schema";
 
@@ -46,14 +50,27 @@ export interface TeacherCheck {
 const MAX_TOKENS = 2000;
 const TIMEOUT_MS = 15_000;
 
-export function buildTeacherSystemPrompt(pack: TeacherPack): string {
+const slugOf = (id: string) => id.slice(id.lastIndexOf(".") + 1);
+
+/** The survey section, shared by both modes so the two can never drift apart. */
+function surveySection(pack: TeacherPack): string {
   const j = pack.judge;
-  const slug = (id: string) => id.slice(id.lastIndexOf(".") + 1);
-  const items = machineItems(pack)
-    .map((i) => `${i.id}: ${j.criteria[slug(i.id)]}`)
-    .join("\n\n");
   const survey = j.survey.map((l) => `- ${l}`).join("\n");
   const responses = j.written_responses.map((r) => `- "${r}"`).join("\n");
+  return `## THE SURVEY
+
+The class survey the persona should be built from (n=50):
+${survey}
+
+Written responses the survey collected:
+${responses}`;
+}
+
+export function buildTeacherSystemPrompt(pack: TeacherPack): string {
+  const j = pack.judge;
+  const items = machineItems(pack)
+    .map((i) => `${i.id}: ${j.criteria[slugOf(i.id)]}`)
+    .join("\n\n");
   return `${j.brief_en}
 
 ## ITEMS
@@ -62,13 +79,7 @@ Judge every item below. Each id is a key of your output object.
 
 ${items}
 
-## THE SURVEY
-
-The class survey the persona should be built from (n=50):
-${survey}
-
-Written responses the survey collected:
-${responses}
+${surveySection(pack)}
 
 ## OUTPUT
 
@@ -118,6 +129,7 @@ export function teacherCacheKey(pack: TeacherPack, text: string): string {
 
 export function clearTeacherCache(): void {
   cache.clear();
+  answerCache.clear();
 }
 
 function remember(key: string, value: TeacherCheck): void {
@@ -250,5 +262,216 @@ export async function runTeacherCheck(input: {
   } catch (err) {
     console.warn("[teacher] call failed:", err instanceof Error ? `${err.name}: ${err.message}` : String(err));
     return { state: "unavailable", items: [], downgraded: 0, raw: null };
+  }
+}
+
+// ═══ D5: the answer mode — one teacher item, one student answer ═══
+//
+// The teacher layer's own questions. The answer is judged here and ONLY here:
+// it never enters an official call (the official answer route's history holds
+// official questions and answers only). Same model, effort, per-request
+// options and never-reject contract as the draft mode; its own prompt, schema
+// and cache. No 25-word threshold: a one-word answer ("Mia") is a real answer
+// to "What is your persona's name?".
+
+export interface TeacherAnswerCheck {
+  state: "judged" | "mock" | "unavailable";
+  /** the one item's result; null when nothing was judged */
+  item: TeacherItemResult | null;
+  /** a met whose span failed the verbatim check against the ANSWER */
+  downgraded: number;
+  raw: TeacherAnswerVerdict | null;
+}
+
+/** The machine-judgeable item with this id, or null — the route answers 400 on null. */
+export function answerableItem(pack: TeacherPack, itemId: string) {
+  return machineItems(pack).find((i) => i.id === itemId && i.question !== undefined) ?? null;
+}
+
+/**
+ * Assembled from the judge block like the draft mode, with the one item's
+ * criterion (the same text, 9.4) and one added rule: evidence may come only
+ * from the answer. Depends on nothing but its cache-key inputs.
+ */
+export function buildTeacherAnswerSystemPrompt(pack: TeacherPack, itemId: string): string {
+  const j = pack.judge;
+  return `${j.brief_en}
+
+## ONE ITEM, ONE ANSWER
+
+The student was asked one question about the item below and answered it.
+Decide whether the ANSWER meets the item. The student's draft is shown as
+background only: evidence may come only from the answer, never from the draft.
+
+## ITEM
+
+${itemId}: ${j.criteria[slugOf(itemId)]}
+
+${surveySection(pack)}
+
+## OUTPUT
+
+Output one JSON object and nothing else:
+  "status": "met" | "not_met" | "unclear"
+  "evidence_span": an EXACT, VERBATIM, CONTIGUOUS substring of the answer that
+                   shows the item, or null.
+A "met" needs an evidence_span found verbatim in the answer; a span that is
+not found there, including one taken from the draft, is rejected and the item
+counts as not met. When genuinely unsure, "unclear". No other text, in any field.`;
+}
+
+/**
+ * The question's STEM only, in English — the "what to include" clause is not a
+ * judgment input (the 2026-08-09 ruling, same as the official answer path). The
+ * stem comes from the pack by item id, never from the client.
+ */
+export function buildTeacherAnswerUserPrompt(stem: string, answer: string, scannedText: string): string {
+  return `background — the student's draft (never evidence):
+"""
+${scannedText}
+"""
+
+question:
+"""
+${stem}
+"""
+
+answer:
+"""
+${answer}
+"""`;
+}
+
+const answerCache = new Map<string, TeacherAnswerCheck>();
+
+/**
+ * Key: the mode, the item, the normalised answer and the normalised scanned
+ * text (draftHash's normalisation for both), the pack's identity and version,
+ * the answer schema version, this item's prompt hash, the model and the
+ * effort. Nothing else reaches the call, so nothing else is in the key.
+ */
+export function teacherAnswerCacheKey(pack: TeacherPack, itemId: string, answer: string, scannedText: string): string {
+  return sha256(
+    [
+      "answer",
+      itemId,
+      draftHash(answer),
+      draftHash(scannedText),
+      pack.task_id,
+      pack.criterion_id,
+      pack.version,
+      TEACHER_ANSWER_SCHEMA_VERSION,
+      sha256(buildTeacherAnswerSystemPrompt(pack, itemId)),
+      analysisModel(),
+      analysisEffort(),
+    ].join("\0")
+  );
+}
+
+function rememberAnswer(key: string, value: TeacherAnswerCheck): void {
+  if (answerCache.has(key)) answerCache.delete(key);
+  answerCache.set(key, value);
+  if (answerCache.size > MAX_ENTRIES) {
+    const oldest = answerCache.keys().next().value;
+    if (oldest !== undefined) answerCache.delete(oldest);
+  }
+}
+
+/** Verified against the ANSWER only: a span found only in the draft is rejected. */
+function settleAnswer(itemId: string, answer: string, raw: TeacherAnswerVerdict): { item: TeacherItemResult; downgraded: number } {
+  const span = raw.evidence_span;
+  if (raw.status === "met") {
+    if (span !== null && span.trim().length > 0 && normalizeForSpan(answer).includes(normalizeForSpan(span))) {
+      return { item: { itemId, status: "met", evidence: span }, downgraded: 0 };
+    }
+    return { item: { itemId, status: "not_met", evidence: null }, downgraded: 1 };
+  }
+  return { item: { itemId, status: "not_met", evidence: null }, downgraded: 0 };
+}
+
+/**
+ * The demo parachute, deterministic and offline: an answer of three words or
+ * more is met, quoting the whole answer (a real substring); a shorter one is
+ * not. Mirrors the official mock's "substantive answers pass".
+ */
+function mockAnswerVerdict(answer: string): TeacherAnswerVerdict {
+  const trimmed = answer.trim();
+  return normalizeText(trimmed).wordCount >= 3
+    ? { status: "met", evidence_span: trimmed }
+    : { status: "not_met", evidence_span: null };
+}
+
+/**
+ * Judge one answer to one teacher item. NEVER rejects. The route has already
+ * refused an unknown item or an empty answer; the guards here are the backstop
+ * and make no call.
+ */
+export async function runTeacherAnswerCheck(input: {
+  pack: TeacherPack;
+  itemId: string;
+  answer: string;
+  scannedText: string;
+  mock?: boolean;
+  signal?: AbortSignal;
+}): Promise<TeacherAnswerCheck> {
+  const { pack, itemId, answer, scannedText } = input;
+  const none: TeacherAnswerCheck = { state: "unavailable", item: null, downgraded: 0, raw: null };
+  try {
+    const item = answerableItem(pack, itemId);
+    if (!item || answer.trim().length === 0) return none;
+    if (input.mock) {
+      const raw = mockAnswerVerdict(answer);
+      return { state: "mock", ...settleAnswer(itemId, answer, raw), raw };
+    }
+
+    const key = teacherAnswerCacheKey(pack, itemId, answer, scannedText);
+    const hit = answerCache.get(key);
+    if (hit) {
+      answerCache.delete(key);
+      answerCache.set(key, hit);
+      return hit;
+    }
+
+    const response = await getAnthropicClient().messages.create(
+      {
+        model: analysisModel(),
+        max_tokens: MAX_TOKENS,
+        system: [{ type: "text" as const, text: buildTeacherAnswerSystemPrompt(pack, itemId) }],
+        output_config: {
+          effort: analysisEffort(),
+          format: { type: "json_schema" as const, schema: buildTeacherAnswerJsonSchema() },
+        },
+        messages: [{ role: "user" as const, content: buildTeacherAnswerUserPrompt(item.question!.en, answer, scannedText) }],
+      },
+      { signal: input.signal, timeout: TIMEOUT_MS, maxRetries: 0 }
+    );
+    for (const block of response.content) {
+      if (block.type !== "text" || block.text.trim().length === 0) continue;
+      const parsed = TeacherAnswerVerdictSchema.safeParse(safeJson(block.text));
+      if (parsed.success) {
+        const raw = parsed.data;
+        const result: TeacherAnswerCheck = { state: "judged", ...settleAnswer(itemId, answer, raw), raw };
+        // ids, status and a count — never the answer, the draft or the quote
+        console.info(
+          "[teacher] answer judged",
+          `${pack.task_id}/${pack.criterion_id}@${pack.version}`,
+          `item=${slugOf(itemId)}`,
+          `status=${result.item!.status}`,
+          `downgraded=${result.downgraded}`
+        );
+        rememberAnswer(key, result);
+        return result;
+      }
+    }
+    console.warn(
+      "[teacher] answer: no text block validated:",
+      `stop_reason=${response.stop_reason}`,
+      `out=${response.usage?.output_tokens}`,
+      `blocks=${response.content.map((b) => b.type).join("+")}`
+    );
+    return none;
+  } catch (err) {
+    console.warn("[teacher] answer call failed:", err instanceof Error ? `${err.name}: ${err.message}` : String(err));
+    return none;
   }
 }

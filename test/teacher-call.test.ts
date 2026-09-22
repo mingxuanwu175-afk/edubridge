@@ -29,8 +29,16 @@ vi.mock("@/lib/ai/client", async (importOriginal) => {
 import { getContentPack } from "@/content/registry";
 import { getTeacherPack } from "@/content/tasks/loader";
 import { buildSystemPrompt } from "@/lib/ai/prompt";
-import { buildTeacherJsonSchema } from "@/lib/ai/teacher-schema";
-import { buildTeacherSystemPrompt, clearTeacherCache, runTeacherCheck, teacherCacheKey } from "@/lib/ai/teacher";
+import { buildTeacherAnswerJsonSchema, buildTeacherJsonSchema } from "@/lib/ai/teacher-schema";
+import {
+  buildTeacherAnswerSystemPrompt,
+  buildTeacherSystemPrompt,
+  clearTeacherCache,
+  runTeacherAnswerCheck,
+  runTeacherCheck,
+  teacherAnswerCacheKey,
+  teacherCacheKey,
+} from "@/lib/ai/teacher";
 import { POST } from "@/app/api/teacher/route";
 
 const A1 = getContentPack("A1")!;
@@ -196,5 +204,170 @@ describe("the real /api/teacher route, every state", () => {
   it("malformed requests get 400", async () => {
     expect((await post({ criterionId: "A1", text: CARD })).status).toBe(400);
     expect((await post({ criterionId: "ZZ", teacherTaskId: "xcl-g9-lighting", text: CARD })).status).toBe(400);
+  });
+});
+
+// ═══ D5: the answer mode ═══
+
+const NAME = "task:xcl-g9-lighting.name";
+const GOALS = "task:xcl-g9-lighting.goals";
+const SCANNED =
+  "Many lamps are hard to adjust, so the light often ends up in the wrong place. " +
+  "This project looks at why that happens and what a better lamp would need to change.";
+const ask = (over: Record<string, unknown> = {}) =>
+  post({ mode: "answer", criterionId: "A1", teacherTaskId: "xcl-g9-lighting", itemId: NAME, answer: "Mia", scannedText: SCANNED, ...over });
+const item = (id: string) => PACK.display.items.find((i) => i.id === id)!;
+
+describe("answer mode: its own prompt and schema", () => {
+  it("one item, one answer: the same two fields, real enum, span last, nothing else", () => {
+    const s = buildTeacherAnswerJsonSchema() as { required: string[]; properties: Record<string, unknown>; additionalProperties: boolean };
+    expect(s.required).toEqual(["status", "evidence_span"]);
+    expect(Object.keys(s.properties)).toEqual(["status", "evidence_span"]);
+    expect(s.properties.status).toEqual({ type: "string", enum: ["met", "not_met", "unclear"] });
+    expect(s.additionalProperties).toBe(false);
+  });
+
+  it("the prompt carries this item's criterion only, the survey, and the answer-only evidence rule", () => {
+    const p = buildTeacherAnswerSystemPrompt(PACK, GOALS);
+    expect(p.startsWith(PACK.judge.brief_en)).toBe(true);
+    expect(p).toContain(`${GOALS}: ${PACK.judge.criteria.goals}`);
+    for (const [slug, c] of Object.entries(PACK.judge.criteria)) if (slug !== "goals") expect(p.includes(c), slug).toBe(false);
+    for (const l of PACK.judge.survey) expect(p).toContain(l);
+    for (const r of PACK.judge.written_responses) expect(p).toContain(r);
+    expect(p).toContain("evidence may come only from the answer, never from the draft");
+    // nothing official
+    expect(p).not.toContain("## VERDICT RULES");
+    for (const c of A1.criterion.checkpoints) expect(p.includes(c.definition)).toBe(false);
+  });
+
+  it("the stem comes from the pack by item id, in English; the include clause and a client-sent question never reach the model", async () => {
+    reply = () => ({ status: "met", evidence_span: "Mia" });
+    await ask({ question: "INJECTED QUESTION", itemId: GOALS, answer: "A light she can move." });
+    const user = (calls[0].params.messages as Array<{ content: string }>)[0].content;
+    const q = item(GOALS).question!;
+    expect(user).toContain(q.en);
+    for (const s of [q.in_answer_en, q.in_answer_zh, q.zh, "INJECTED QUESTION"]) expect(user.includes(s), s).toBe(false);
+    expect(user).toContain(SCANNED);
+    expect((calls[0].params.system as Array<{ text: string }>)[0].text).toBe(buildTeacherAnswerSystemPrompt(PACK, GOALS));
+    expect(calls[0].opts?.timeout).toBe(15000);
+    expect(calls[0].opts?.maxRetries).toBe(0);
+  });
+});
+
+describe("answer mode through the real route", () => {
+  it("no 25-word threshold: a one-word answer is judged", async () => {
+    reply = () => ({ status: "met", evidence_span: "Mia" });
+    const { status, json } = await ask();
+    expect(status).toBe(200);
+    expect(json).toEqual({ state: "judged", items: [{ itemId: NAME, status: "met", evidence: "Mia" }] });
+    expect(calls).toHaveLength(1);
+  });
+
+  it("evidence must come from the answer: a span found only in the scanned text is refused and counted", async () => {
+    reply = () => ({ status: "met", evidence_span: "hard to adjust" }); // in SCANNED, not in the answer
+    const r = await runTeacherAnswerCheck({ pack: PACK, itemId: GOALS, answer: "She needs a lamp.", scannedText: SCANNED });
+    expect(r.state).toBe("judged");
+    expect(r.item).toEqual({ itemId: GOALS, status: "not_met", evidence: null });
+    expect(r.downgraded).toBe(1);
+  });
+
+  it("unclear folds into not_met; a corrupt status degrades to unavailable, never an invented verdict", async () => {
+    reply = () => ({ status: "unclear", evidence_span: null });
+    expect((await ask()).json).toEqual({ state: "judged", items: [{ itemId: NAME, status: "not_met", evidence: null }] });
+    clearTeacherCache();
+    reply = () => ({ status: "maybe", evidence_span: null });
+    expect((await ask()).json).toEqual({ state: "unavailable", items: [] });
+  });
+
+  it("invalid requests get 400, like the draft mode: the image item, an unknown item, an empty answer, missing fields", async () => {
+    reply = () => ({ status: "met", evidence_span: "Mia" });
+    expect((await ask({ itemId: "task:xcl-g9-lighting.image" })).status).toBe(400); // dashed box: nothing to judge by
+    expect((await ask({ itemId: "task:xcl-g9-lighting.frustrations" })).status).toBe(400); // removed
+    expect((await ask({ itemId: "persona" })).status).toBe(400); // an official id is not a teacher item
+    expect((await ask({ answer: "   \n " })).status).toBe(400);
+    expect((await ask({ scannedText: undefined })).status).toBe(400);
+    expect((await ask({ itemId: undefined })).status).toBe(400);
+    expect(calls).toHaveLength(0);
+  });
+
+  it("no_pack for a task with no pack, like the draft mode", async () => {
+    expect((await ask({ teacherTaskId: "no-such-task" })).json).toEqual({ state: "no_pack", items: [] });
+    expect(calls).toHaveLength(0);
+  });
+
+  it("mock: deterministic and offline; three words or more is met quoting the answer, fewer is not", async () => {
+    const a = await ask({ mock: true, itemId: GOALS, answer: "  A light she can move.  " });
+    const b = await ask({ mock: true, itemId: GOALS, answer: "  A light she can move.  " });
+    expect(a.json).toEqual(b.json);
+    expect(a.json).toEqual({ state: "mock", items: [{ itemId: GOALS, status: "met", evidence: "A light she can move." }] });
+    expect((await ask({ mock: true })).json).toEqual({ state: "mock", items: [{ itemId: NAME, status: "not_met", evidence: null }] });
+    process.env.MOCK_MODE = "1";
+    expect((await ask()).json.state).toBe("mock");
+    expect(calls).toHaveLength(0);
+  });
+
+  it("its own cache: same item, answer and scanned text ask once; any of the three changing asks again; a failure is never cached", async () => {
+    reply = () => ({ status: "met", evidence_span: "Mia" });
+    await ask();
+    await ask({ answer: "Mia\r\n" }); // same after normalisation
+    expect(calls).toHaveLength(1);
+    await ask({ itemId: "task:xcl-g9-lighting.characteristics" });
+    await ask({ scannedText: SCANNED + " More." });
+    await ask({ answer: "Mia Chen" });
+    expect(calls).toHaveLength(4);
+    // the answer mode never shares a key with the draft mode
+    expect(teacherAnswerCacheKey(PACK, NAME, CARD, CARD)).not.toBe(teacherCacheKey(PACK, CARD));
+    clearTeacherCache();
+    calls.length = 0;
+    reply = () => {
+      throw new Error("503");
+    };
+    expect((await ask()).json).toEqual({ state: "unavailable", items: [] });
+    reply = () => ({ status: "met", evidence_span: "Mia" });
+    expect((await ask()).json.state).toBe("judged");
+    expect(calls).toHaveLength(2);
+  });
+
+  it("never rejects — an abort resolves to unavailable", async () => {
+    reply = () => {
+      const e = new Error("aborted");
+      e.name = "AbortError";
+      throw e;
+    };
+    const ac = new AbortController();
+    ac.abort();
+    await expect(
+      runTeacherAnswerCheck({ pack: PACK, itemId: NAME, answer: "Mia", scannedText: SCANNED, signal: ac.signal })
+    ).resolves.toMatchObject({ state: "unavailable", item: null });
+  });
+});
+
+describe("the teacher logs carry ids, statuses and counts — never student text", () => {
+  it("draft and answer modes, judged and failed", async () => {
+    const logged: string[] = [];
+    const spies = (["info", "warn", "error", "log"] as const).map((m) =>
+      vi.spyOn(console, m).mockImplementation((...args: unknown[]) => void logged.push(args.map(String).join(" ")))
+    );
+    try {
+      const answer = "She studies at the desk in her bedroom.";
+      reply = () => verdict({ "task:xcl-g9-lighting.environment": { status: "met", evidence_span: "the desk in her bedroom" } });
+      await post({ criterionId: "A1", teacherTaskId: "xcl-g9-lighting", text: CARD });
+      reply = () => ({ status: "met", evidence_span: "the desk in her bedroom" });
+      await ask({ itemId: "task:xcl-g9-lighting.environment", answer });
+      clearTeacherCache();
+      reply = () => {
+        throw new Error("503");
+      };
+      await post({ criterionId: "A1", teacherTaskId: "xcl-g9-lighting", text: CARD });
+      await ask({ itemId: "task:xcl-g9-lighting.environment", answer });
+      expect(logged.some((l) => l.startsWith("[teacher] judged"))).toBe(true); // the guard reaches real log lines
+      expect(logged.some((l) => l.startsWith("[teacher] answer judged"))).toBe(true);
+      expect(logged.some((l) => l.startsWith("[teacher] answer call failed"))).toBe(true);
+      for (const l of logged) {
+        for (const s of [CARD, answer, SCANNED, "the desk in her bedroom", "Lin"]) expect(l.includes(s), `${l} carries "${s}"`).toBe(false);
+      }
+    } finally {
+      for (const s of spies) s.mockRestore();
+    }
   });
 });

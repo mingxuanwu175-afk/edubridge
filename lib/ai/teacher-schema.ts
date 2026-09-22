@@ -56,3 +56,32 @@ export function buildTeacherVerdictSchema(pack: TeacherPack) {
   return z.object(Object.fromEntries(machineItems(pack).map((i) => [i.id, item])));
 }
 export type TeacherVerdict = Record<string, { status: (typeof TEACHER_STATUSES)[number]; evidence_span: string | null }>;
+
+// ── D5 answer mode: one item, one answer ──
+
+// A cache-key ingredient of the answer mode: bump when this shape changes.
+export const TEACHER_ANSWER_SCHEMA_VERSION = "1";
+
+/**
+ * The answer mode judges ONE item against ONE answer, so the shape is the
+ * draft mode's per-item object on its own: the same two fields, real enums,
+ * evidence_span last, no other free text.
+ */
+export function buildTeacherAnswerJsonSchema(): Record<string, unknown> {
+  return {
+    type: "object",
+    additionalProperties: false,
+    required: ["status", "evidence_span"],
+    properties: {
+      status: { type: "string", enum: [...TEACHER_STATUSES] },
+      evidence_span: { type: ["string", "null"] },
+    },
+  };
+}
+
+/** Strict on `status`, as in the draft mode: a corrupt verdict degrades the call. */
+export const TeacherAnswerVerdictSchema = z.object({
+  status: z.enum(TEACHER_STATUSES),
+  evidence_span: z.string().nullable(),
+});
+export type TeacherAnswerVerdict = z.infer<typeof TeacherAnswerVerdictSchema>;

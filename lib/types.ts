@@ -484,13 +484,32 @@ export const TaskRegistrySchema = z.object({
 });
 export type TaskRegistry = z.infer<typeof TaskRegistrySchema>;
 
-/** POST /api/teacher (round 4): the text the last scan judged, under one teacher task. */
-export const TeacherRequestSchema = z.object({
+/** POST /api/teacher, draft mode (round 4): the text the last scan judged, under one teacher task. */
+export const TeacherDraftRequestSchema = z.object({
+  mode: z.literal("draft").optional(),
   criterionId: z.string(),
   teacherTaskId: z.string(),
   text: z.string(),
   mock: z.boolean().optional(),
 });
+
+/**
+ * POST /api/teacher, answer mode (D5): one answer to one teacher item's
+ * question. No question text travels: the server takes the stem from the pack
+ * by itemId. scannedText is the text the last scan judged, background only —
+ * evidence must come from the answer. An empty answer is refused.
+ */
+export const TeacherAnswerRequestSchema = z.object({
+  mode: z.literal("answer"),
+  criterionId: z.string(),
+  teacherTaskId: z.string(),
+  itemId: z.string(),
+  answer: z.string().refine((a) => a.trim().length > 0),
+  scannedText: z.string(),
+  mock: z.boolean().optional(),
+});
+
+export const TeacherRequestSchema = z.union([TeacherAnswerRequestSchema, TeacherDraftRequestSchema]);
 export type TeacherRequest = z.infer<typeof TeacherRequestSchema>;
 
 /**
