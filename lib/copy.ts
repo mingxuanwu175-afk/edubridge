@@ -53,11 +53,10 @@ export function resolveRationale(
   const pack = feedback.rationale[lang];
 
   if (ctx.coldStart) {
-    const coldStart = pack.cold_start as Record<
-      string,
-      string | ({ default: string } & Record<string, string>) | undefined
-    >;
-    const entry = coldStart[ctx.pointId];
+    const entry = pack.cold_start[ctx.pointId] as
+      | string
+      | ({ default: string } & Record<string, string>)
+      | undefined;
     if (typeof entry === "string") {
       return { key: `cold_start.${ctx.pointId}`, text: entry };
     }
@@ -86,7 +85,9 @@ export function resolveRationale(
     }
   }
 
-  const point = pack[ctx.pointId as "persona"];
+  const point = pack[ctx.pointId] as
+    | { missing: Record<string, string>; uncertain: Record<string, string>; reason_codes?: Record<string, string | { default: string; quantified: string }> }
+    | undefined;
   if (!point) return { key: null, text: "" };
 
   if (ctx.reasonCode && point.reason_codes) {

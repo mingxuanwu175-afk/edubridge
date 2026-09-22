@@ -354,12 +354,14 @@ export type QuestionBank = z.infer<typeof QuestionBankSchema>;
 // content pack: feedback/*.json
 // ---------------------------------------------------------------------------
 
-// cold_start.persona carries a conditional variant (addendum v1.2 §7): the
-// product-implying sentence is only accurate when the input actually stated a
-// build intention, so it is keyed to reason_code solution_as_problem.
+// A cold_start entry may carry a conditional variant (addendum v1.2 §7): in
+// A1 the persona sentence implying a product is only accurate when the input
+// actually stated a build intention. The variant's key is if_<reason code>,
+// the pack's judgment_rules.cold_start_variant (A1: if_solution_as_problem);
+// the content test holds the object form to that one target checkpoint.
 const ColdStartEntrySchema = z.union([
   z.string(),
-  z.object({ default: z.string(), if_solution_as_problem: z.string() }),
+  z.object({ default: z.string() }).catchall(z.string()),
 ]);
 
 // evidence.reason_codes.unsourced_claim branches deterministically on whether
@@ -375,25 +377,21 @@ const RationalePerPointSchema = z.object({
   reason_codes: z.record(z.string(), ReasonCodeEntrySchema).optional(),
 });
 
-const RationaleLangSchema = z.object({
-  cold_start: z.object({
+// Round 4: language-level keys are fixed; every other key is one checkpoint's
+// block. This used to name A1's five checkpoints, and zod silently DROPS keys
+// a schema does not name — another board's blocks would have vanished at
+// import. Coverage (every checkpoint has its block and its cold_start entry)
+// is a content test, per pack, no looser than the old compile-time shape.
+const RationaleLangSchema = z
+  .object({
     _when: z.string().optional(),
-    persona: ColdStartEntrySchema,
-    problem: z.string(),
-    context: z.string(),
-    justification: z.string(),
-    evidence: z.string(),
-  }),
-  // J1: cause-keyed honest copy. Keys are "pointId.cause" plus the wildcard
-  // "*.span_verification_failed". A cause hit outranks reason-code and
-  // anchor-keyed copy — the truth of WHY outranks the guess of WHAT.
-  by_cause: z.record(z.string(), z.string()).optional(),
-  persona: RationalePerPointSchema,
-  problem: RationalePerPointSchema,
-  context: RationalePerPointSchema,
-  justification: RationalePerPointSchema,
-  evidence: RationalePerPointSchema,
-});
+    cold_start: z.object({ _when: z.string().optional() }).catchall(ColdStartEntrySchema),
+    // J1: cause-keyed honest copy. Keys are "pointId.cause" plus the wildcard
+    // "*.span_verification_failed". A cause hit outranks reason-code and
+    // anchor-keyed copy — the truth of WHY outranks the guess of WHAT.
+    by_cause: z.record(z.string(), z.string()).optional(),
+  })
+  .catchall(RationalePerPointSchema);
 
 export const FeedbackPackSchema = z.object({
   criterion_id: z.string(),

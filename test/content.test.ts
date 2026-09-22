@@ -86,6 +86,62 @@ describe("content registry", () => {
     expect(pack.criterion.judgment_rules.consequence_veto).toEqual({ checkpoint: "justification", lexicon: "CONSEQUENCE" });
   });
 
+  // Round 4: the feedback schema no longer names A1's checkpoints, so what
+  // the type used to guarantee is asserted here, per pack.
+  it("every pack covers each of its checkpoints in every copy block, both languages", () => {
+    for (const id of listCriterionIds()) {
+      const { criterion, feedback } = getContentPack(id)!;
+      const ids = criterion.checkpoints.map((c) => c.id);
+      const variant = criterion.judgment_rules.cold_start_variant;
+      for (const lang of ["en", "zh"] as const) {
+        const r = feedback.rationale[lang] as Record<string, unknown> & { cold_start: Record<string, unknown> };
+        for (const cp of ids) {
+          const block = r[cp] as { missing?: unknown; uncertain?: unknown } | undefined;
+          expect(block && typeof block.missing === "object" && typeof block.uncertain === "object", `${id} ${lang} rationale.${cp}`).toBe(true);
+          const cold = r.cold_start[cp];
+          expect(cold, `${id} ${lang} cold_start.${cp}`).toBeDefined();
+          if (typeof cold === "object") {
+            // the object form belongs to the declared variant target only
+            expect(variant?.target, `${id} ${lang}: cold_start.${cp} has a variant but is not the declared target`).toBe(cp);
+            expect(Object.keys(cold as object).sort()).toEqual(["default", `if_${variant!.reason_code}`].sort());
+          }
+        }
+        for (const block of ["revise", "submit_perception", "confirmation"] as const) {
+          const table = feedback[block][lang] as Record<string, string>;
+          for (const cp of ids) expect(typeof table[cp] === "string" && table[cp].length > 0, `${id} ${block}.${lang}.${cp}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("every by_cause key names a real checkpoint (notes, wildcards and answer.shared exempt)", () => {
+    for (const id of listCriterionIds()) {
+      const { criterion, feedback } = getContentPack(id)!;
+      const ids = new Set(criterion.checkpoints.map((c) => c.id));
+      for (const lang of ["en", "zh"] as const) {
+        for (const key of Object.keys(feedback.rationale[lang].by_cause ?? {})) {
+          if (key.startsWith("_") || key.startsWith("*.")) continue;
+          const parts = key.split(".");
+          const target = parts[0] === "answer" ? parts[1] : parts[0];
+          const ok = ids.has(target) || (parts[0] === "answer" && target === "shared");
+          expect(ok, `${id} ${lang} by_cause.${key} names no checkpoint`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("relations agree with the checkpoints: same ids, same anchors", () => {
+    // Two sources of one truth that nobody compared until round 4.
+    for (const id of listCriterionIds()) {
+      const crit = getContentPack(id)!.criterion;
+      if (!crit.relations) continue;
+      expect(Object.keys(crit.relations).sort()).toEqual(crit.checkpoints.map((c) => c.id).sort());
+      for (const c of crit.checkpoints) {
+        expect(crit.relations[c.id].anchor ?? null, `${id} relations.${c.id}.anchor`).toBe(c.anchor);
+      }
+    }
+  });
+
   it("A1: each checkpoint keeps its own family and its absence proof", () => {
     expect(pack.criterion.checkpoints.map((c) => [c.id, c.layer1.family])).toEqual([
       ["persona", "persona"],
