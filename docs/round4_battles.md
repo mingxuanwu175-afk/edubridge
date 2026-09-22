@@ -75,3 +75,29 @@ FA — `claude-sonnet-5`, effort `low`, 70 s; `test/results/fa-battle-2026-09-22
 
 Every gate green; all nine fixtures identical across the three runs. First FA
 run whose report renders copy through the route's own selection (B1/B2).
+
+---
+
+## Battle 2 · Step 3 confirmation (on `2813797`, the parameterised judgment layer)
+
+**Why**: step 3 moved every "which checkpoint" of the judgment layer into the
+pack. The primary evidence that A1's judgment did not change is already in:
+the B0 recording regenerates byte-identical (every request, schema, merged
+result, view model and route reply) and the replay of battle 1's raw verdicts
+through the host side is byte-identical. This battle is confirmation only —
+sampling has variance, so scores cannot be expected to match point for point.
+
+**Configuration**: as battle 1 — `claude-sonnet-5`, effort `low`, no MOCK_MODE,
+clean tree.
+
+**Prediction and decision rule (scan, 17 × 3)**: exactly battle 1's —
+every run ≥ 77/85; every hard gate and the FP gate green; zero gate-crossing
+flips; F15 identical ×3; the lone tolerated break is F13.evidence's cause on
+`model_uncertain` with everything else green. **Plus the numeric gate**: the
+three-run average ≥ battle 1's average − 2 = (83 + 82 + 83)/3 − 2 = **80.67**
+(total ≥ 242/255). Any other break → stop and report; no second throw.
+
+**Prediction and decision rule (FA, 9 × 3)**: as battle 1 — every gate the
+runner asserts. Any break → stop and report.
+
+**Result**: _(appended after the battle)_
