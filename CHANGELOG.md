@@ -11,6 +11,21 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   labels (working tree only — history is untouched; the full-history cleanse remains
   the precondition for any visibility change). This CHANGELOG backfilled. CLAUDE.md,
   TESTING.md and DEPLOY.md aligned with what the code actually does.
+- **Step 1 — instruments first (B0 14ab2ae, B1 4ec2b98, B2 14053bb).** A byte-for-byte
+  recording of every model request and judgment output, with synthetic verdicts built
+  to fire every merge rule (coverage asserted); two verbatim extractions; the NUL in
+  the cache key escaped; a mock-mode guard on the battle runner; raw verdicts
+  persisted; the red-line yes/no check that never ran (raw 0x08 bytes) fixed;
+  layer-1 golden snapshot; rule membership pinned by probing; baseline screenshots.
+- **Step 2 — baseline battle green**: scan 83/82/83, FA 9/9 ×3.
+- **Step 3 — judgment layer parameterised (3a–3g).** Layer-1 families, declared
+  judgment_rules, a feedback schema that no longer names A1, both system prompts
+  assembled from the pack, the periphery (mock, answer copy table, board strings,
+  map) reading the pack, and X1 — a synthetic board proving it. Recording and replay
+  byte-identical at every commit; the three base prompt hashes unchanged.
+- **Confirmation battle: one hard-gate break (F10.evidence, run 2), round stopped for
+  the architect.** The model's own raw verdict was uncertain; battle 2's 48 raw verdicts
+  replay byte-identical through the pre-refactor code.
 
 ### 2026-09-22 更正 — three statements in the model-bench entries below are out of date
 

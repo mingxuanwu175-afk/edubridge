@@ -101,3 +101,27 @@ three-run average ≥ battle 1's average − 2 = (83 + 82 + 83)/3 − 2 = **80.6
 runner asserts. Any break → stop and report.
 
 **Result**: _(appended after the battle)_
+
+**Result (fired 2026-09-22 15:17 SGT, after the prediction commit 97fa8b7) — SCAN BROKE ONE HARD GATE. Round stopped (order §15-3). FA half not fired.**
+
+Scan — `claude-sonnet-5`, effort `low`, 484 s; report `test/results/regression-2026-09-22T07-25-32-147Z.json` (raw verdicts included).
+
+| run | points | FP gate | hard gates | F2 / F8 | priority (A) | priority (B) |
+|---|---|---|---|---|---|---|
+| 1 | 83/85 | 0 | 0 | 5/5 / 5/5 | clean (17/17) | 8/8 in scope |
+| 2 | 82/85 | 0 | **1 — `F10_survey_attribution.evidence must be satisfied, got uncertain`** | 5/5 / 5/5 | clean (17/17) | 8/8 in scope |
+| 3 | 82/85 | 0 | 0 | 5/5 / 5/5 | clean (17/17) | 8/8 in scope |
+
+- Numeric gate: average 82.33 ≥ 80.67 — **held**. F15 identical ×3.
+- Disallowed flip: `F10_survey_attribution.evidence: satisfied/uncertain/satisfied [HARD]` — the same break, seen as a flip.
+- This is not the tolerated break (that is F13.evidence's cause); by the rule committed first,
+  the battle is failed and final. **No second throw.**
+
+Attribution (evidence only, no model calls):
+- Battle 2's persisted raw verdict for F10 run 2: the model itself returned evidence **`uncertain`**,
+  reason_code `self_rating` (with a span attached, which merge drops for a non-satisfied verdict),
+  evidence_role `problem_exists`. The host did not downgrade a satisfied verdict.
+- All 48 raw verdicts of battle 2 (×en/zh = 96 records) replayed through the pre-refactor host code
+  (`3eb554e`) and the current code produce **byte-identical** results and view models. With the B0
+  recording and the 3a replay also byte-identical, the refactored host side is not the cause:
+  this is the model sampling `uncertain` on F10's evidence cell.
