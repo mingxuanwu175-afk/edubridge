@@ -409,3 +409,37 @@ background or an answer, and no second answer battle without a ruling.
 
 **Disposition**: addendum 2.3 is accepted (9.6 backend and the answer family). Next is step 6.
 The two isolation tests of 三.2 land with the client's teacher-answer state in step 6's first commit.
+
+## Battle 8 · Final acceptance (step 7, §十一.2) — on `fd657ed`
+
+All three families run on the finished round-4 code:
+- scan 17 × 3;
+- FA 9 × 3;
+- the teacher card family (9 × 3) and the teacher answer family (18 × 3), fired together as §十一 asks.
+
+**Configuration**: `claude-sonnet-5`, effort `low`, clean tree (AGENTS.md untracked, as ruled). No `MOCK_MODE` in `.env.local` or the shell. The environment flags are set per command, so none outlives its run. Order: scan, FA, then teacher.
+
+**What changed on the official path since battle 3** (`4a9dcb8`):
+- Nothing in any official judgment file. The recording and the replay are byte-identical to their bases once the one declared copy change is applied: C20's provenance string, carried by the recorded view models, 27 + 27 occurrences in the recording and 51 + 51 in the replay (`recording-compare --declared`).
+- The prompt hashes and the scan cache key are unchanged.
+- This battle is therefore confirmation, and it is also the first battle on this exact code.
+
+**Decision rules** (§六, as declared for battles 1–3):
+- **Scan**:
+  - every run ≥ 77/85;
+  - every hard gate and the FP gate green, zero gate-crossing flips, F15 identical ×3;
+  - average ≥ 80.67 (battle 1's average − 2).
+  - The one tolerated break is F13.evidence's cause landing on `model_uncertain` with everything else green; it is recorded as sampling variance.
+  - **Any other break, F10.evidence included, stops the round.** There is no second throw; branch B of the battle-3 ruling was specific to that battle.
+- **FA**: every gate the runner asserts, 9/9 × 3.
+- **Teacher, cards**: the gate table of battle 6 (`3c19656`), with the §9.5 gates.
+- **Teacher, answers**: the table of battle 7 (`9fff0c4`), with the §9.6 gates.
+- **"Didn't finish" is not "finished and broke"**: a run aborted by an API failure before its gates are decided may be re-run whole, with the reason recorded.
+
+**Prediction**: every gate green.
+- Scan points in the 80s, as in battles 1–3 (83.00 average in battle 3).
+- The known risk is F10.evidence: 1 miss in the 15 runs of this code so far, about a 1-in-5 chance of at least one miss in three runs. The rule above applies to it unchanged.
+- FA identical to battles 1–3.
+- Teacher families as in battles 6 and 7. TF-3 goals, an either cell, may vary.
+
+**Result**: _(appended after the battle)_
