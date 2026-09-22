@@ -93,4 +93,62 @@ effort `low`, cache cleared per run, clean tree.
 - PX-1/2 coming back `missing` means the unlock did not reach production, and the deterministic guards lied — that is an instrument failure, and it stops the round;
 - the phase-B table is itself checked before firing (`test/px-gates.test.ts`): phase A is untouched, only PX-1/2 move, and both new gates are shown to convict the exact run phase A recorded three times.
 
-**Result**: _(appended after the battle)_
+**Result (fired 2026-09-23 03:48 SGT, after the prediction commit `6368d55`) — THE SCAN BATTLE BROKE. The round stops here.**
+
+`claude-sonnet-5`, effort `low`. Scan 466 s, PX 264 s. Results:
+`test/results/regression-2026-09-22T19-56-17-735Z.json`, `test/results/px-B.json`.
+Every number below is transcribed from those files, not recomputed.
+
+**The break**, run 2 of 3, one cell:
+
+> `F13_three_topic_platter.context cause must be one of coherence_mismatch|duplicate_span|model_uncertain, got elements_unlinked`
+
+Everything else in the scan battle held: 83 / 83 / 82 (gate ≥ 77), zero false
+greens, F2 and F8 exact 5/5 in all three runs, priority (A) clean 17/17 and (B)
+8/8 in scope in all three runs, zero gate-crossing flips.
+
+**The PX family passed in full — zero failures, zero cells outside a declared
+set, and the two predicted cells moved exactly as predicted:**
+
+| # | phase A | phase B | |
+|---|---|---|---|
+| PX-1 | justification missing + `restates_cause` ×3 | **satisfied ×3** | the lock is gone |
+| PX-2 | justification missing + `restates_cause` ×3 | **satisfied ×3** | the lock is gone |
+| PX-3 | missing + `restates_cause` ×3 | missing + `restates_cause` ×3 | the negative control held |
+| PX-4 | justification missing ×3 | uncertain ×3, `by_cause.justification.model_uncertain` | jurisdiction moved, the verdict did not: a cause-shaped tiredness still does not pass |
+| PX-5 | evidence satisfied ×3 | evidence satisfied ×3 | unchanged |
+| PX-6 | evidence uncertain ×3 | evidence uncertain ×3 | the J2 gate held |
+| PX-7 | five satisfied ×3 | five satisfied ×3 | unchanged |
+
+**What the break is and is not.** Three facts, each measured rather than argued:
+
+1. Layer 1 does not move on any of the 17. Running `runRules` over all 17
+   fixture texts with the pre-change criterion JSON (`cabe37c`) and the
+   post-change one gives byte-identical reports — the lexicon reaches F13 not
+   at all. The recording says the same thing for the request side: no prompt
+   byte changed.
+2. `elements_unlinked` is set in exactly one place (`lib/merge.ts:251`) and its
+   trigger is the model's own sub-element report: uncertain, no cause, no reason
+   code, every sub-element returned present. Layer 1 is not an input to it.
+3. F13's context cause was already unstable before this change. Battle A:
+   `model_uncertain / model_uncertain / duplicate_span`. Battle B:
+   `duplicate_span / elements_unlinked / model_uncertain`. Two of B's three
+   values are the ones A produced; the third is new.
+
+So the evidence points at sampling variance on a cell that was already varying,
+not at the lexicon. **That is an attribution, not a verdict, and it is not mine
+to rule.** The declared rule was "any hard-gate failure stops the round and is
+reported — no re-firing, no re-writing the exam or the spec to make it pass",
+and re-firing is precisely what a variance hypothesis would tempt one into. The
+run stands as it is.
+
+For the ruling, what run 2 would have told the student: *"A place and an
+occasion were each detected, but this scan could not confirm they describe the
+same moment of use."* That sentence asserts only what its trigger guarantees,
+so it is not a false explanation under invariant 8 — but it does not name what
+is actually wrong with F13, which is that its context belongs to a different
+project than its problem. The three causes the gate admits all do name it, or
+claim nothing specific.
+
+**Disposition**: stopped, pending the product owner's ruling. Not pushed, not
+deployed.
