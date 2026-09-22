@@ -69,9 +69,14 @@ export const TEACHER_CASES: TeacherCase[] = [
       "Information about characteristics: creative, confident, a risk-taker.\n" +
       "Frustrations: the classroom light causes glare on his glossy drawing paper.\n" +
       "Goals: a lamp that plays music while he draws.",
-    must: ["name", "frustrations", "goals", "characteristics", "bio"],
+    // goals: must → either (architect ruling 2026-09-22, after battle 4). Basis: the
+    // criterion text ("a key need the persona has for their light or lighting") and
+    // the teacher slides, whose Goals examples are all lighting needs (adjustable,
+    // comfortable, less shadow). A lamp that plays music is at most ambiguous. The
+    // correction came AFTER the result was seen, so battle 4 does not count as a pass.
+    must: ["name", "frustrations", "characteristics", "bio"],
     forbidden: ["age", "environment", "tasks", "majority"],
-    either: ["quote"],
+    either: ["quote", "goals"],
     state: "judged",
     note: "One unusual person: 17, a classroom, drawing only, glare only, a music lamp. Every survey-majority item must fail.",
   },

@@ -248,3 +248,45 @@ returned the same verdicts: 9 met, and quote not met because the card has no quo
 **The failed cell**: the model returned `not_met` in all three runs and quoted the line each time: `a lamp that plays music while he draws`. The model did not invent anything, and the host did not downgrade anything. The model is reading the criterion "at least one key need the persona has for **their light or lighting**" literally: the need is music, not light. The table says must. The prediction had already named this cell as a likely miss.
 
 By the rule committed first, the battle has failed and that result stands. The teacher brief and the cases are unchanged. There is no second teacher battle without a ruling, and step 6 has not started.
+
+## Battle 5 · Teacher family, re-fired on a corrected table (architect ruling 2026-09-22)
+
+**Ruling**: the error was in the architect's expectation table, not in the judgment.
+TF-3's goal, "a lamp that plays music", was constructed by the architect. The criterion
+text is "a key need the persona has for **their light or lighting**", and every Goals
+example in the teacher's slides is a lighting need (adjustable, comfortable, less
+shadow). By the criterion's own wording the cell is at most ambiguous. The model's
+3/3 not-met, quoting the line each time, is the strict reading we want.
+
+**The one correction**: TF-3 goals moves from **must to either**. It does not become
+forbidden: turning a positive cell into a negative one after seeing the result would
+be setting a gate after the fact. "Either" only admits the case was ambiguous as
+built; it adds no gate and loosens none. Goals stays a must on TF-1/4/6/7/8 (TF-1
+already 3/3) and forbidden on TF-2/5.
+
+**Basis of the correction**: the criterion text and the Goals examples in the
+courseware. **The correction was made after the result was seen, so battle 4 does
+not count as a pass.**
+
+**Unchanged**: every case text, the teacher brief (the pack is untouched), the runner
+and its gates, and every other cell of battle 4's table. The only diff to
+`test/fixtures/teacher-samples.ts` is TF-3's `must`/`either` arrays plus a comment
+recording the correction.
+
+**Configuration**: as battle 4 (`claude-sonnet-5`, effort `low`, cache cleared per
+run, the real `runTeacherCheck`). **One battle, sample size fixed**; the ruling
+allows no further re-fire.
+
+**Prediction**: every gate green.
+- Battle 4 already held every cell other than TF-3 goals: 0 forbidden hits, every
+  other must 3/3, 0 span downgrades, states correct.
+- The risk is sampling, not design. The cells most likely to move are the ones with
+  the least text behind them:
+  - TF-3 bio: the classroom drawing background. Battle 4 had it at 3/3.
+  - TF-2 characteristics (forbidden): the risk is hobbies read as traits. Battle 4 had it at 0/3.
+
+**Decision rule**:
+- **All green**: the teacher judgment is accepted.
+- **Any cell fails**: stop and report. No edit to the brief or a card, and no further battle.
+
+**Result**: _(appended after the battle)_
