@@ -1,9 +1,9 @@
 {
   "task_id": "xcl-g9-lighting",
   "criterion_id": "A1",
-  "version": "1",
+  "version": "2",
   "display": {
-    "_note": "Student-visible. Every item is one teacher requirement, rendered on the row of the checkpoint it hangs on, never counted. Source: the G9 lighting courseware, slide 26, 'Primary persona details to include' — the teacher files all of them under the primary persona, so every item hangs on persona. basis is always 'task'.",
+    "_note": "Student-visible. Every item is one teacher requirement, rendered on the row of the checkpoint it hangs on, never counted. Source: the G9 lighting courseware, slide 26, 'Primary persona details to include' — the teacher files all of them under the primary persona, so every item hangs on persona. basis is always 'task'. Frustrations is not here: it overlaps the official problem checkpoint, which owns it (ruling 10). Each machine-judgeable item carries its question (approved copy C34): the stem and what the answer should include; the dashed-box item has none.",
     "items": [
       {
         "id": "task:xcl-g9-lighting.name",
@@ -11,7 +11,13 @@
         "machine": true,
         "basis": "task",
         "label_en": "A name for your persona",
-        "label_zh": "给使用者起的名字"
+        "label_zh": "给使用者起的名字",
+        "question": {
+          "en": "What is your persona's name?",
+          "zh": "你的使用者叫什么名字？",
+          "in_answer_en": "① the name you gave them.",
+          "in_answer_zh": "① 你给他起的名字。"
+        }
       },
       {
         "id": "task:xcl-g9-lighting.image",
@@ -27,7 +33,13 @@
         "machine": true,
         "basis": "task",
         "label_en": "An age that matches the survey's most common answer",
-        "label_zh": "年龄和问卷里最多人的回答一致"
+        "label_zh": "年龄和问卷里最多人的回答一致",
+        "question": {
+          "en": "How old is your persona, and does that match the most common age in your teacher's survey?",
+          "zh": "你的使用者多大？这个年龄和老师问卷里最多人的回答一致吗？",
+          "in_answer_en": "① their age ② which age group was most common in the survey.",
+          "in_answer_zh": "① 他的年龄 ② 问卷里人数最多的是哪个年龄段。"
+        }
       },
       {
         "id": "task:xcl-g9-lighting.environment",
@@ -35,7 +47,13 @@
         "machine": true,
         "basis": "task",
         "label_en": "A study setting that matches the survey's most common answer",
-        "label_zh": "学习环境和问卷里最多人的回答一致"
+        "label_zh": "学习环境和问卷里最多人的回答一致",
+        "question": {
+          "en": "Where does your persona usually study, and does that match the survey's most common answer?",
+          "zh": "你的使用者平时在哪儿学习？这和问卷里最多人的回答一致吗？",
+          "in_answer_en": "① where they study ② which study place most people chose in the survey.",
+          "in_answer_zh": "① 他学习的地方 ② 问卷里最多人选的是哪个学习地点。"
+        }
       },
       {
         "id": "task:xcl-g9-lighting.bio",
@@ -43,7 +61,13 @@
         "machine": true,
         "basis": "task",
         "label_en": "A short background (Bio) linked to the task",
-        "label_zh": "一段和任务有关的背景介绍（Bio）"
+        "label_zh": "一段和任务有关的背景介绍（Bio）",
+        "question": {
+          "en": "Tell me about your persona's background. What in their interests or history connects to this task?",
+          "zh": "说说你的使用者的背景：他的兴趣或经历里，有什么和这个任务有关？",
+          "in_answer_en": "① a short background ② how it connects to the task.",
+          "in_answer_zh": "① 一段背景 ② 它和这个任务有什么关系。"
+        }
       },
       {
         "id": "task:xcl-g9-lighting.tasks",
@@ -51,15 +75,13 @@
         "machine": true,
         "basis": "task",
         "label_en": "The range of tasks they regularly do",
-        "label_zh": "他平时常做的各种事"
-      },
-      {
-        "id": "task:xcl-g9-lighting.frustrations",
-        "checkpoint": "persona",
-        "machine": true,
-        "basis": "task",
-        "label_en": "Frustrations: problems with their current lighting",
-        "label_zh": "Frustrations：他现在的灯有什么问题"
+        "label_zh": "他平时常做的各种事",
+        "question": {
+          "en": "What different things does your persona regularly do that need a light?",
+          "zh": "你的使用者平时常做哪些要用到灯的事？",
+          "in_answer_en": "① at least two things they often do.",
+          "in_answer_zh": "① 至少两件他常做的事。"
+        }
       },
       {
         "id": "task:xcl-g9-lighting.goals",
@@ -67,7 +89,13 @@
         "machine": true,
         "basis": "task",
         "label_en": "Goals: their key needs",
-        "label_zh": "Goals：他的关键需求"
+        "label_zh": "Goals：他的关键需求",
+        "question": {
+          "en": "What does your persona most need from a light?",
+          "zh": "对于灯，你的使用者最需要的是什么？",
+          "in_answer_en": "① what they need ② why they need it.",
+          "in_answer_zh": "① 他最需要的一点 ② 为什么需要。"
+        }
       },
       {
         "id": "task:xcl-g9-lighting.characteristics",
@@ -75,7 +103,13 @@
         "machine": true,
         "basis": "task",
         "label_en": "Characteristics (your teacher's notes mention the IB learner profile)",
-        "label_zh": "性格特点（老师的任务说明里提到了 IB 学习者特质）"
+        "label_zh": "性格特点（老师的任务说明里提到了 IB 学习者特质）",
+        "question": {
+          "en": "What kind of person is your persona?",
+          "zh": "你的使用者是个什么样的人？",
+          "in_answer_en": "① a few of their characteristics (your teacher's notes mention the IB learner profile).",
+          "in_answer_zh": "① 他的几个性格特点（老师的任务说明里提到了 IB 学习者特质）。"
+        }
       },
       {
         "id": "task:xcl-g9-lighting.quote",
@@ -83,7 +117,13 @@
         "machine": true,
         "basis": "task",
         "label_en": "One short quote based on the survey's written answers",
-        "label_zh": "一句根据问卷文字回答写的简短引语"
+        "label_zh": "一句根据问卷文字回答写的简短引语",
+        "question": {
+          "en": "If your persona said one short sentence, what would it be? Base it on the survey's written answers.",
+          "zh": "如果你的使用者说一句话，他会说什么？这句话要根据问卷里的文字回答来写。",
+          "in_answer_en": "① one short sentence, in quotes ② which written answer in the survey it comes from.",
+          "in_answer_zh": "① 他说的一句话，加上引号 ② 它对应问卷里哪一条文字回答。"
+        }
       },
       {
         "id": "task:xcl-g9-lighting.majority",
@@ -91,7 +131,13 @@
         "machine": true,
         "basis": "task",
         "label_en": "A persona built from the survey's most common answers, not one unusual person",
-        "label_zh": "由问卷里最常见的回答拼成的使用者，不写极端个例"
+        "label_zh": "由问卷里最常见的回答拼成的使用者，不写极端个例",
+        "question": {
+          "en": "Does your persona stand for most of the people in the survey, or only a few?",
+          "zh": "你的使用者代表的是问卷里的大多数人，还是少数人？",
+          "in_answer_en": "① which of their details match the survey's most common answers.",
+          "in_answer_zh": "① 他的哪些细节和问卷里最常见的回答一致。"
+        }
       }
     ]
   },
@@ -104,7 +150,6 @@
       "environment": "the place where the persona studies is stated, and it is a desk in their bedroom (the most common answer). Another place, or no place: not met.",
       "bio": "there is background about the persona (interests, history, situation) that connects to studying, desk work or lighting. Background with no such link: not met.",
       "tasks": "at least two different activities the persona regularly does at a desk or with a light are named.",
-      "frustrations": "at least one problem with the persona's current lighting is stated.",
       "goals": "at least one key need the persona has for their light or lighting is stated.",
       "characteristics": "personality traits or qualities of the persona are listed or described. IB learner profile words count; other traits count too.",
       "quote": "a short quotation in the persona's voice (in quotation marks, or clearly marked as said by the persona), one or two sentences, whose meaning matches at least one of the survey's written responses below. A quote on another subject: not met.",
@@ -136,6 +181,7 @@
     "a4_note": "A4 = teacher-given brief (Adjustable Desk Task Light + 4 success criteria); students annotate it in five colours (problem / user / requirements / constraints / success). G9 students never write a problem statement from zero; the problem hides in the persona's Frustrations column.",
     "evidence_note": "Evidence in G9 = citing the teacher survey data with attribution. Attributed statistics hit SOURCE_MARKER and satisfy; bare percentages remain self_rating decoys.",
     "replaced_supplementary_checklist": "The old four-item supplementary_checklist is replaced by display.items. Two of its items had no source in the courseware: 'name plus real photo (stock images do not qualify)' — slide 26 says 'Name and a suitable image'; and 'one real quotation' — slide 26 says 'One short quote based on written responses'.",
-    "removed_survey_majorities": "survey_majorities was dropped, not moved: want_adjustability 0.92 merged 72% + 20%, and shadows_when_writing named a question the survey never asked. judge.survey carries the survey as given."
+    "removed_survey_majorities": "survey_majorities was dropped, not moved: want_adjustability 0.92 merged 72% + 20%, and shadows_when_writing named a question the survey never asked. judge.survey carries the survey as given.",
+    "removed_frustrations": "Frustrations was removed in round 4 (ruling 10: where the official and teacher requirements overlap, the official layer owns it). A problem with the persona's current lighting is what the official problem checkpoint already judges. Version 1 -> 2."
   }
 }

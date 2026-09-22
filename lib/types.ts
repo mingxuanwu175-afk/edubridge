@@ -414,6 +414,23 @@ export const TeacherItemSchema = z.object({
   basis: z.literal("task"),
   label_en: z.string(),
   label_zh: z.string(),
+  /**
+   * The teacher layer's own question (D5), in the official question's two
+   * parts: the stem and what the answer should include. Every machine-judgeable
+   * item has one; the dashed-box item has none (nothing to judge an answer by).
+   * The answer goes only to the separate teacher call — never an official one.
+   */
+  question: z
+    .object({ en: z.string(), zh: z.string(), in_answer_en: z.string(), in_answer_zh: z.string() })
+    .strict()
+    .optional(),
+}).superRefine((it, ctx) => {
+  if (it.machine !== (it.question !== undefined)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `${it.id}: a machine-judgeable item needs a question, and a dashed-box item must not have one`,
+    });
+  }
 });
 export type TeacherItem = z.infer<typeof TeacherItemSchema>;
 

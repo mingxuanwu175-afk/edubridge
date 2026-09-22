@@ -66,7 +66,7 @@ describe("the teacher schema and prompt are the teacher's own", () => {
   it("one required property per machine-judgeable item; the image is not asked about", () => {
     const s = buildTeacherJsonSchema(PACK) as { required: string[]; properties: Record<string, { properties: Record<string, unknown>; required: string[] }> };
     expect(s.required).toEqual(MACHINE);
-    expect(MACHINE).toHaveLength(10);
+    expect(MACHINE).toHaveLength(9);
     expect(s.required).not.toContain("task:xcl-g9-lighting.image");
     for (const id of MACHINE) {
       expect(Object.keys(s.properties[id].properties)).toEqual(["status", "evidence_span"]); // span last
@@ -89,7 +89,7 @@ describe("the teacher schema and prompt are the teacher's own", () => {
   it("the cache key moves with the pack version, the model and the effort — and only the text otherwise", () => {
     const base = teacherCacheKey(PACK, CARD);
     expect(teacherCacheKey(PACK, CARD + "\r\n")).toBe(base); // same normalisation as draftHash
-    expect(teacherCacheKey({ ...PACK, version: "2" }, CARD)).not.toBe(base);
+    expect(teacherCacheKey({ ...PACK, version: `${PACK.version}-next` }, CARD)).not.toBe(base);
     process.env.ANALYSIS_MODEL = "another-model";
     expect(teacherCacheKey(PACK, CARD)).not.toBe(base);
     process.env.ANALYSIS_MODEL = "claude-sonnet-5";

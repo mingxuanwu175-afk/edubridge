@@ -78,6 +78,12 @@ for (const [key, tp] of Object.entries(listTeacherPacks())) {
   tp.display.items.forEach((it, i) => {
     entries.push({ path: `tasks.${key}.items[${i}].label_en`, value: it.label_en });
     entries.push({ path: `tasks.${key}.items[${i}].label_zh`, value: it.label_zh });
+    // D5: the teacher layer's own questions, both parts, both languages
+    if (it.question) {
+      for (const k of ["en", "zh", "in_answer_en", "in_answer_zh"] as const) {
+        entries.push({ path: `tasks.${key}.items[${i}].question.${k}`, value: it.question[k] });
+      }
+    }
   });
 }
 for (const school of getTaskRegistry().schools) {
@@ -338,6 +344,13 @@ describe("red lines over all content JSON", () => {
     // and the two exclusions still hold
     expect(isBareYesNo("Is it the desk or the lamp?")).toBe(false);
     expect(isBareYesNo("Is it dark? Is it cold?")).toBe(false);
+  });
+
+  it("the teacher questions are in the scan: both parts, both languages, every machine-judgeable item", () => {
+    const machine = Object.values(listTeacherPacks()).flatMap((tp) => tp.display.items.filter((i) => i.machine));
+    const scanned = entries.filter((e) => /^tasks\..+\.question\.(en|zh|in_answer_en|in_answer_zh)$/.test(e.path));
+    expect(machine.length).toBeGreaterThan(0);
+    expect(scanned).toHaveLength(machine.length * 4);
   });
 
   it("round-4 rules hold on every key added or changed this round", () => {

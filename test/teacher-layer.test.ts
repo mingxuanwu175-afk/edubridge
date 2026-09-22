@@ -5,6 +5,7 @@ import { getContentPack, getUiCopy, listCriterionIds } from "@/content/registry"
 import { getTaskRegistry, getTeacherPack, listTeacherPacks } from "@/content/tasks/loader";
 import { runQuickScan } from "@/lib/pipeline";
 import { buildScanViewModel } from "@/lib/viewmodel";
+import { TeacherItemSchema } from "@/lib/types";
 
 /**
  * The teacher layer's content (round 4, step 4): the task registry, the
@@ -49,14 +50,17 @@ describe("task registry and teacher packs", () => {
     }
   });
 
-  it("the G9 lighting pack: the eleven requirements of courseware slide 26, all on persona, image the one the machine cannot see", () => {
+  it("the G9 lighting pack: slide 26's requirements less Frustrations (ruling 10: it overlaps official problem), all on persona, image the one the machine cannot see", () => {
     const p = getTeacherPack("xcl-g9-lighting", "A1")!;
     expect(p.display.items.map((i) => i.id.split(".").pop())).toEqual([
-      "name", "image", "age", "environment", "bio", "tasks", "frustrations", "goals", "characteristics", "quote", "majority",
+      "name", "image", "age", "environment", "bio", "tasks", "goals", "characteristics", "quote", "majority",
     ]);
     expect(new Set(p.display.items.map((i) => i.checkpoint))).toEqual(new Set(["persona"]));
     expect(p.display.items.filter((i) => !i.machine).map((i) => i.id)).toEqual(["task:xcl-g9-lighting.image"]);
     expect(p.judge.written_responses).toHaveLength(3);
+    expect(p.version).toBe("2"); // frustrations removed: a teacher-cache-key ingredient moves
+    // a question on every machine-judgeable item, none on the dashed box
+    for (const it of p.display.items) expect(it.question !== undefined, it.id).toBe(it.machine);
     // the two courseware mismatches of the old checklist are gone
     const all = JSON.stringify(p.display);
     expect(all).not.toMatch(/stock images|real photo|real quotation/i);
@@ -68,16 +72,30 @@ describe("task registry and teacher packs", () => {
   });
 });
 
+describe("a teacher item's question (D5)", () => {
+  it("the schema bites: a machine-judgeable item without a question, or a dashed-box item with one, is refused", () => {
+    const p = getTeacherPack("xcl-g9-lighting", "A1")!;
+    const machine = p.display.items.find((i) => i.machine)!;
+    const dashed = p.display.items.find((i) => !i.machine)!;
+    expect(TeacherItemSchema.safeParse(machine).success).toBe(true);
+    expect(TeacherItemSchema.safeParse(dashed).success).toBe(true);
+    const { question: _q, ...noQuestion } = machine;
+    expect(TeacherItemSchema.safeParse(noQuestion).success).toBe(false);
+    expect(TeacherItemSchema.safeParse({ ...dashed, question: machine.question }).success).toBe(false);
+    expect(TeacherItemSchema.safeParse({ ...machine, question: { ...machine.question, extra: "x" } }).success).toBe(false);
+  });
+});
+
 describe("official packs: basis is documentation only", () => {
   const pack = getContentPack("A1")!;
 
-  it("A1 labels every checkpoint, as disclosed in the round-4 report", () => {
+  it("A1 labels every checkpoint official (ruling 10: where official and teacher overlap, official owns it)", () => {
     expect(pack.criterion.checkpoints.map((c) => [c.id, c.basis?.kind])).toEqual([
       ["persona", "official"],
       ["problem", "official"],
-      ["context", "task"],
+      ["context", "official"],
       ["justification", "official"],
-      ["evidence", "both"],
+      ["evidence", "official"],
     ]);
   });
 

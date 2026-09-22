@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "_note": "School -> teacher task -> which boards that task has a teacher pack for. Ids are neutral; a teacher's real name never enters an id, a string or a file here (display names pending the product owner's ruling). Packs are loaded by content/tasks/loader.ts, server-side only.",
+  "_note": "School -> teacher task -> which boards that task has a teacher pack for. Ids are neutral. A task's display name carries the teacher's surname and nothing more (product owner's ruling: the real name, never the full name, approved copy C27); these two display-name strings are the only place it appears — never an id, code, a comment or a commit. Packs are loaded by content/tasks/loader.ts, server-side only.",
   "schools": [
     {
       "id": "xcl",
@@ -9,8 +9,8 @@
       "tasks": [
         {
           "id": "xcl-g9-lighting",
-          "name_en": "G9 Design (lighting project)",
-          "name_zh": "G9 Design（台灯项目）",
+          "name_en": "Tombs, G9 Design (lighting project)",
+          "name_zh": "Tombs 老师（G9 Design 台灯项目）",
           "packs": ["A1"]
         }
       ]
