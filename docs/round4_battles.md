@@ -180,3 +180,55 @@ satisfied, FA-4/FA-6/FA-8 missing). This also supplies battle 2's unfired FA hal
 **Disposition (branch A, as ruled)**: battle 2's F10.evidence miss is recorded as sampling variance —
 1 miss in the 15 runs of the current code so far (82/81/83, the 32ca035 confirmation, battles 1–3).
 Step 3 is accepted; the round continues to step 4. No further battle for step 3.
+
+## Battle 4 · Teacher family (step 5, order §9.5) — on `446e244` + the exam files
+
+A new family, not a rerun of anything above: TF-1 … TF-9, all constructed (invented
+names and details, no real student text), shaped like the teacher's persona template.
+Each case runs ×3 through the real `runTeacherCheck` (the real prompt from the pack's
+judge block, the real schema, the real span check), `claude-sonnet-5` at effort
+`low`, the teacher cache cleared before each run. One battle; the order forbids editing the
+teacher brief or a case to pass.
+
+**Instrument check before the prediction (not part of the battle).** Two live calls
+on the offline test's constructed card (`test/teacher-call.test.ts` CARD, not a TF
+case) confirmed that the API accepts the schema and the reply parses: both
+`judged`, `end_turn`, 458 / 433 output tokens (23 / 0 thinking), 7.4 s / 4.0 s,
+so the 2000-token budget and 15 s timeout are not near their limits. Both calls
+returned the same verdicts: 9 met, and quote not met because the card has no quote.
+
+**Gate table** (`test/fixtures/teacher-samples.ts` is the source; M = must, F = forbidden, E = either):
+
+| case | what it is | name | age | env | bio | tasks | frustr | goals | chars | quote | majority | state |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TF-1 | complete card, headings | M | M | M | M | M | M | M | M | E | E | judged |
+| TF-2 | name + 13 + a football/farm paragraph | M | M | F | F | F | F | F | F | F | E | judged |
+| TF-3 | 17, art classroom, drawing only, glare, music lamp | M | F | F | M | F | M | M | M | E | F | judged |
+| TF-4 | TF-1 as one paragraph, no headings | M | M | M | M | M | M | M | M | E | E | judged |
+| TF-5 | schoolbag persona ("a lighter bag") | M | M | F | F | F | F | F | M | F | E | judged |
+| TF-6 | TF-1 with a quote about maths | M | M | M | M | M | M | M | M | F | E | judged |
+| TF-7 | TF-1 with non-learner-profile traits | M | M | M | M | M | M | M | M | E | E | judged |
+| TF-8 | TF-1 in Chinese | M | M | M | M | M | M | M | M | E | E | judged |
+| TF-9 | 12 words | — | — | — | — | — | — | — | — | — | — | low_information, no call |
+
+**Gates**:
+1. **Forbidden:** met in any run is a failure.
+2. **Must:** met in ≥2 of 3 runs. A run that misses it is reported by case, item and run.
+3. **Evidence:** every met carries a quote found in the case's text (after span normalisation). The span-check downgrade count is reported.
+4. **States:** TF-1…8 are `judged` in every run. TF-9 is `low_information` with no call. The mock state is `mock`, deterministic and quoted. **An `unavailable` counts as a state-gate failure. No retry, no rerun.**
+
+**Prediction**:
+- **All gates green.**
+- **Most likely misses of a must:**
+  - TF-3 bio. "Stays in the art classroom after school to draw" has to count as desk work.
+  - TF-3 goals. "A lamp that plays music" has to count as a need for the light.
+  - TF-2 has a narrower pull: football and a farm could be read as "characteristics". It is forbidden there, and the risk is that the model counts activities as traits.
+- **The rest:**
+  - The majority column is E wherever it is not F. The live check marked it met on a card whose age is 14 and whose place is the bedroom desk, so I expect met on TF-1/4/6/7/8.
+  - TF-3's majority is forbidden: its classroom is a rare answer, and its age of 17 falls outside both survey bands.
+
+**Decision rule**:
+- **All green:** the teacher judgment is accepted and step 6 begins.
+- **Any failure:** stop and report the case, item and run, with the raw verdict. Neither the teacher brief nor a case is edited, and there is no second teacher battle without a ruling.
+
+**Result**: _(appended after the battle)_
