@@ -65,6 +65,10 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   - **Copy approval**: all of it is approved copy, C1–C35. C35, the question card's button "Check this answer" / "检查这条回答", was approved during the round, because the official card's button text is a template with a minutes estimate.
   - **Review**: a four-lens review found five defects before commit, all fixed with tests. The worst was a second teacher answer silently discarding the first one while it was still in flight.
   - **Recording**: C20 replaced a provenance string that the recorded view models carry. `scripts/recording-compare.mjs --declared` applies that one declared change to the base, with exact counts, and requires byte identity everywhere else. Both the recording and the replay pass.
+- **Step 7 — final acceptance.**
+  - **Battle 8** on the finished code: scan 82/84/84 (average 83.33); FP 0, hard gates 0, gate-crossing flips 0; F10.evidence satisfied ×3. FA 9/9 ×3. Teacher cards: 0 forbidden hits, every must 3/3. Teacher answers: 18/18 ×3.
+  - **Walkthrough** (`docs/round4_walkthrough.md`), with real calls: official first and the teacher after, never concurrent. A teacher switch sends zero requests; failure shows C15, too short C16. An official answer's body carries no teacher content. Insert and rescan move a teacher tick from the answer to the draft. The no-API-key run degrades officially and shows C15 for the teacher.
+  - **Screenshots**: 53 renders in `docs/screenshots/round4-final/`. The default path differs from the baseline only where §十一.3 allows.
 
 ### 2026-09-22 更正 — three statements in the model-bench entries below are out of date
 

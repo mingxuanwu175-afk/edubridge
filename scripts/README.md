@@ -20,6 +20,20 @@ node scripts/screenshots.mjs <outDir>
 `SHOT_STATES=a,b` renders a subset, `SHOT_VIEWPORT=390x844` a phone width,
 `SHOT_SCHEME=dark` dark mode, `SHOT_DPR=1` half the pixel density.
 
+Round 4 teacher states are `screenshot-states/r4t_*.json`. A teacher state carries its
+selection beside it, in `<state>.selection.json`, which the tool seeds under
+`edubridge.selection.v1`. They are built from the real reducer, a mock scan and a mock
+teacher check (constructed text only). The step-7 renders are in
+`docs/screenshots/round4-final/`.
+
+## Comparing the recording
+
+`node scripts/recording-compare.mjs <base> [path]` byte-compares the regenerated recording
+(or the replay) with its base. `--declared test/recording/declared-changes.json` first
+applies approved COPY changes that a recorded view model carries (round 4: C20). Each
+entry must match the base exactly its declared count; then every section hash is
+recomputed, and the result must be byte-identical. Only a copy string may ever be declared.
+
 The four README images still in `docs/screenshots/` came from states that were
 retired on 2026-09-22: they predated S2-J1, and their row view models (no
 `subElements`) crashed ChecklistRow into the error boundary. Those images can
