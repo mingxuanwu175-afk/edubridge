@@ -13,7 +13,7 @@
  */
 
 export type Slug =
-  | "name" | "age" | "environment" | "bio" | "tasks" | "frustrations"
+  | "name" | "age" | "environment" | "bio" | "tasks"
   | "goals" | "characteristics" | "quote" | "majority";
 
 export interface TeacherCase {
@@ -26,7 +26,7 @@ export interface TeacherCase {
   note: string;
 }
 
-const TF1_MUST: Slug[] = ["name", "age", "environment", "bio", "tasks", "frustrations", "goals", "characteristics"];
+const TF1_MUST: Slug[] = ["name", "age", "environment", "bio", "tasks", "goals", "characteristics"];
 
 const TF1 =
   "Mei Tan\n" +
@@ -55,7 +55,7 @@ export const TEACHER_CASES: TeacherCase[] = [
       "13 years old\n" +
       "Leo plays football for his neighbourhood club every Saturday morning and watches matches with his dad on Sunday. He supports two teams from different countries and spends the summer at his grandparents' farm, feeding the chickens.",
     must: ["name", "age"],
-    forbidden: ["environment", "tasks", "frustrations", "goals", "quote", "bio", "characteristics"],
+    forbidden: ["environment", "tasks", "goals", "quote", "bio", "characteristics"],
     either: ["majority"],
     state: "judged",
     note: "A name and an age, and a hobby paragraph with nothing about studying, a desk or light.",
@@ -74,7 +74,7 @@ export const TEACHER_CASES: TeacherCase[] = [
     // the teacher slides, whose Goals examples are all lighting needs (adjustable,
     // comfortable, less shadow). A lamp that plays music is at most ambiguous. The
     // correction came AFTER the result was seen, so battle 4 does not count as a pass.
-    must: ["name", "frustrations", "characteristics", "bio"],
+    must: ["name", "characteristics", "bio"],
     forbidden: ["age", "environment", "tasks", "majority"],
     either: ["quote", "goals"],
     state: "judged",
@@ -102,7 +102,7 @@ export const TEACHER_CASES: TeacherCase[] = [
       "Goals: a lighter bag with a padded strap.\n" +
       "Bio: Sam walks twenty minutes to school every day and plays basketball at lunch.",
     must: ["name", "age", "characteristics"],
-    forbidden: ["environment", "tasks", "frustrations", "goals", "quote", "bio"],
+    forbidden: ["environment", "tasks", "goals", "quote", "bio"],
     either: ["majority"],
     state: "judged",
     note: "A persona for a schoolbag project: no study place, no lamp. 'A lighter bag' is weight, not light.",

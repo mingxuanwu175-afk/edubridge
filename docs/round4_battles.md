@@ -306,3 +306,38 @@ allows no further re-fire.
 - **Across battles 4 and 5**: all 80 judged cells (TF-1…8 × 10 items) gave the same verdict in all six runs; TF-9 is never judged.
 
 **Disposition**: step 5's teacher judgment (9.1–9.5) is accepted on battle 5. Battle 4 remains a recorded fail on the uncorrected table.
+
+## Battle 6 · Teacher family (draft mode) after Frustrations left the teacher pack (addendum 2.2)
+
+**Why**: ruling 10 (overlap belongs to the official layer) removed Frustrations from
+the teacher pack (0a73cb9). That changes the teacher call's schema (9 required items
+instead of 10) and its brief (one criterion line fewer), and the pack version goes
+from 1 to 2, so the teacher cache key moves. Changing what the model is obliged to
+output is a judgment change (CLAUDE.md), so the family runs again.
+
+**Table**: battle 5's table (87d64c3, TF-3 goals still either) with every
+frustrations cell removed and nothing else touched. It was checked cell by cell
+against the addendum's 2.2 table: 9/9 rows match. The forbidden cells go from 18 to
+16 (TF-2 and TF-5 lose one each). Case texts are unchanged; the "Frustrations:"
+headings stay, because they follow the teacher template's shape.
+
+**Configuration**: as battle 5 — `claude-sonnet-5`, effort `low`, cache cleared per
+run, the real `runTeacherCheck`. One battle.
+
+**Gates**: as in 9.5, unchanged.
+- Forbidden: never met, in any run.
+- Must: met in ≥2 of 3 runs; a missed run is reported.
+- Evidence: every met has a verified quote; downgrades are reported.
+- States: correct, and an `unavailable` counts as a failure.
+
+**Prediction**: every gate green.
+- Removing an item is the kind of output-obligation change that has moved verdicts before. A frustrations line no longer has an item of its own, so the lighting problem in TF-1/3/4/6/7/8 could be credited elsewhere.
+- The cells where that would show, and whose tag could break:
+  - TF-3 bio (must): the only drawing background.
+  - TF-5 goals and bio (forbidden): "a lighter bag", and the schoolbag frustration.
+- Goals on TF-1 and the rest is already a must and met, so a problem pulled into it changes nothing there.
+
+**Decision rule**: all green → proceed to 2.3. Any failure → stop and report, with
+no edit to the brief or a case.
+
+**Result**: _(appended after the battle)_
