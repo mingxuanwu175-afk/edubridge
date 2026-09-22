@@ -13283,7 +13283,7 @@ sha256: 2509cae596c63479f557cdb3dccad7333da6466b4e7254c4c1b1262f8915b30b
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
+sha256: 6f49d647e3c0c8f52c39f46ba40f5ac365486bbc0c1b2329bc9c2a90102ef995
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -13293,7 +13293,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -13448,7 +13448,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -13603,7 +13603,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -13754,7 +13754,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -13905,7 +13905,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -14067,7 +14067,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -14229,7 +14229,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -14372,7 +14372,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -14515,7 +14515,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -14670,7 +14670,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -14825,7 +14825,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -14976,7 +14976,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -15127,7 +15127,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -15300,7 +15300,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -15473,7 +15473,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -15639,7 +15639,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -15805,7 +15805,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -15948,7 +15948,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16091,7 +16091,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16244,7 +16244,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16397,7 +16397,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16542,7 +16542,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16687,7 +16687,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16834,7 +16834,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16981,7 +16981,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17120,7 +17120,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17259,7 +17259,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17404,7 +17404,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17549,7 +17549,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17715,7 +17715,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17881,7 +17881,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -18024,7 +18024,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -18167,7 +18167,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -18306,7 +18306,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -18445,7 +18445,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -18600,7 +18600,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -18755,7 +18755,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -18910,7 +18910,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -19065,7 +19065,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -19220,7 +19220,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -19375,7 +19375,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -19530,7 +19530,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -19685,7 +19685,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -19840,7 +19840,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -19995,7 +19995,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -20150,7 +20150,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -20305,7 +20305,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -20460,7 +20460,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -20615,7 +20615,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -20744,7 +20744,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -20873,7 +20873,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": true,
     "statusLabels": {
@@ -21028,7 +21028,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": true,
     "statusLabels": {
@@ -21183,7 +21183,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.",
+    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.",
     "mode": "full",
     "degraded": true,
     "statusLabels": {
@@ -21338,7 +21338,7 @@ sha256: ecfc9ce6b7c637d8fbe9b2dcaa39270a047e1b2882f2614cd108f1393dd0caeb
     "subtitle": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
     "artifact": "问题陈述",
     "unitNoun": "检查点",
-    "provenance": "条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。",
+    "provenance": "条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。",
     "mode": "full",
     "degraded": true,
     "statusLabels": {

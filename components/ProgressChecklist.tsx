@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { ChecklistRowVM } from "@/lib/types";
 import { ChecklistRow } from "./ChecklistRow";
 
@@ -12,6 +13,10 @@ interface Props {
   activePointId: string | null;
   animateReveal: boolean;
   onPick?: (pointId: string) => void;
+  /** round 4: the teacher block for a row, or null — never counted in the progress above */
+  teacherFor?: (pointId: string) => ReactNode;
+  /** round 4: teacher items that hang on no row (C18) — their own <li>, never in view.rows */
+  teacherTrailing?: ReactNode;
 }
 
 export function ProgressChecklist({
@@ -25,6 +30,8 @@ export function ProgressChecklist({
   activePointId,
   animateReveal,
   onPick,
+  teacherFor,
+  teacherTrailing,
 }: Props) {
   const pct = totalCount > 0 ? (satisfiedCount / totalCount) * 100 : 0;
   return (
@@ -49,8 +56,10 @@ export function ProgressChecklist({
             active={row.pointId === activePointId}
             revealDelayMs={animateReveal ? i * 120 : 0}
             onPick={onPick}
+            teacher={teacherFor?.(row.pointId)}
           />
         ))}
+        {teacherTrailing}
       </ul>
     </section>
   );

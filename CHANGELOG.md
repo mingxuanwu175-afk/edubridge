@@ -56,6 +56,15 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   - Battle 6 re-ran the card family on the nine-item pack: green. One either cell moved, the removed item's content landing on a neighbour.
   - D5 backend: `/api/teacher` answer mode — one teacher item, one answer, the stem from the pack, evidence only from the answer, its own cache. It never reaches an official call.
   - Battle 7, 18 answers × 3: every one correct in every run.
+- **Step 6 — the teacher layer on screen (D3, D4 front, D5 front, D6).**
+  - **Selector**: collapsed by default, so the official scan needs no click. Three columns: the official column is fixed; the teacher column opens once a school is chosen. A chip with Change sits on the paste screen, above the checklist and at the top of the Summary. The choice has its own sessionStorage key: it is validated against the catalog, restored after hydration, and cleared by Start over and by the crash restart.
+  - **Blue marks**: shown inside the row they hang on, never counted. Blue tick = confirmed, blue ring = not confirmed, grey dashed box = check it yourself. They are round where the official marks are square. Only a finished judgment draws boxes; every other state is one sentence.
+  - **Summary**: a teacher block of its own, with Insert and Copy on confirming teacher answers.
+  - **Copy**: the C19 legend, C24 in the all-clear line, the provenance and footer switching by selection (C20–C22), C23, and C25 fixing the all-done text that was false for answer-confirmed and set-aside checkpoints.
+  - **Teacher questions (D5)**: "Answer this" on each unconfirmed item. Three tries per scan generation, one answer in flight at a time. The answers are held apart from the official ones: the official request body is built by a function whose input type cannot carry them, and a route-level test shows none reaches the model.
+  - **Copy approval**: all of it is approved copy, C1–C35. C35, the question card's button "Check this answer" / "检查这条回答", was approved during the round, because the official card's button text is a template with a minutes estimate.
+  - **Review**: a four-lens review found five defects before commit, all fixed with tests. The worst was a second teacher answer silently discarding the first one while it was still in flight.
+  - **Recording**: C20 replaced a provenance string that the recorded view models carry. `scripts/recording-compare.mjs --declared` applies that one declared change to the base, with exact counts, and requires byte identity everywhere else. Both the recording and the replay pass.
 
 ### 2026-09-22 更正 — three statements in the model-bench entries below are out of date
 

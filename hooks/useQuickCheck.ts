@@ -9,8 +9,11 @@ import type {
   ProjectFrame,
   QuestionHistory,
   ScanViewModel,
+  TeacherResponse,
 } from "@/lib/types";
 import { mergeStates, mergeSubElementRows } from "@/lib/subdisplay";
+import { buildOfficialAnswerBody } from "@/lib/answer-request";
+import { initialTeacher, type TeacherSlice } from "@/lib/teacher-view";
 
 /**
  * Front-end state machine (TECH_SPEC §6).
@@ -160,6 +163,12 @@ export interface QuickCheckState {
   firstScanCount: number | null;
   /** visible re-scan feedback: what a fresh explicit scan changed */
   delta: { newlyComplete: string[]; downgraded: string[] } | null;
+  /**
+   * Round 4 (D4, D5): the teacher layer, in its own block. Never inside a
+   * ChecklistRowVM (an official answer replaces its whole row), never counted,
+   * never read by an official request — see lib/answer-request.ts.
+   */
+  teacher: TeacherSlice;
 }
 
 export const initialState: QuickCheckState = {
@@ -192,11 +201,12 @@ export const initialState: QuickCheckState = {
   insertedAnswers: [],
   firstScanCount: null,
   delta: null,
+  teacher: initialTeacher,
 };
 
 export type Action =
   | { type: "SET_DRAFT"; draft: string; truncated: boolean }
-  | { type: "SCAN_START"; seq: number }
+  | { type: "SCAN_START"; seq: number; /** the text this scan sends (the teacher judges it once the scan lands) */ text?: string }
   | { type: "SCAN_OK"; seq: number; response: AnalyzeResponse }
   | { type: "SCAN_FAIL"; seq: number; error: string }
   | { type: "SET_ANSWER_DRAFT"; text: string }
@@ -213,7 +223,15 @@ export type Action =
   | { type: "MARK_INSERTED"; key: string }
   | { type: "EDIT_DRAFT" }
   | { type: "RESET" }
-  | { type: "RESTORE"; state: QuickCheckState };
+  | { type: "RESTORE"; state: QuickCheckState }
+  // round 4: the teacher layer's own cycle, with its own sequence numbers
+  | { type: "TEACHER_SET_TASK"; taskId: string | null }
+  | { type: "TEACHER_START"; seq: number }
+  | { type: "TEACHER_OK"; seq: number; taskId: string; response: TeacherResponse }
+  | { type: "TEACHER_FAIL"; seq: number }
+  | { type: "TEACHER_ANSWER_START"; seq: number; itemId: string }
+  | { type: "TEACHER_ANSWER_OK"; seq: number; itemId: string; text: string; response: TeacherResponse }
+  | { type: "TEACHER_ANSWER_FAIL"; seq: number; itemId: string };
 
 /** Monotonic upgrade: satisfied never silently reverts. */
 function applyStatus(current: PointStatus | undefined, next: PointStatus): PointStatus {
@@ -273,6 +291,16 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         confirmation: null,
         revisePrompt: null,
         scanOrigin: state.phase === "submitReport" ? "summary" : "input",
+        // 10.2: a new scan voids the old teacher result (and drops any reply
+        // still in flight). The text it sends is what the teacher request
+        // will judge once this scan lands — never the live draft.
+        teacher: {
+          ...state.teacher,
+          pendingText: action.text ?? state.draft,
+          ...(state.teacher.taskId
+            ? { status: "pending" as const, items: {}, seq: state.teacher.seq + 1 }
+            : {}),
+        },
       };
 
     case "SET_LANG":
@@ -350,6 +378,24 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           isRescan && (newlyComplete.length > 0 || downgraded.length > 0)
             ? { newlyComplete, downgraded }
             : null,
+        // The teacher judges the text this scan judged. "idle" hands it to the
+        // hook, which sends the teacher request now that the official result
+        // is in (never alongside it). A new generation: answer-lit ticks and
+        // the per-item answer budget start over; the answer log stays.
+        teacher: {
+          ...state.teacher,
+          scannedText: state.teacher.pendingText ?? state.draft,
+          pendingText: null,
+          status: "idle",
+          items: {},
+          seq: state.teacher.seq + 1,
+          litByAnswer: {},
+          failedThisGen: {},
+          answerSeq: state.teacher.answerSeq + 1,
+          answerPending: null,
+          answerFailed: null,
+          answerNotConfirmed: null,
+        },
       };
     }
 
@@ -361,6 +407,13 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         ...state,
         phase: state.scanOrigin === "summary" ? "submitReport" : "input",
         error: action.error,
+        // the board on screen is still the last landed scan's: re-request the
+        // teacher result for that same text (usually a client-cache hit)
+        teacher: {
+          ...state.teacher,
+          pendingText: null,
+          ...(state.teacher.status === "pending" ? { status: "idle" as const } : {}),
+        },
       };
 
     case "SET_ANSWER_DRAFT":
@@ -626,6 +679,106 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       // a route that shows them less than that one does.
       return { ...state, phase: "submitReport", error: null };
 
+    // ── round 4: the teacher layer ──────────────────────────────────────────
+    // None of these touches an official field: statuses, views, answers,
+    // priority, delta and the scan seq are the official judgment's alone.
+
+    case "TEACHER_SET_TASK": {
+      if (action.taskId === state.teacher.taskId) return state;
+      // 10.1: changing teacher re-sends only the teacher request — the
+      // official result stays and nothing is re-scanned. Addendum 三.6: the
+      // teacher answers belonged to the old task's items, so they go.
+      return {
+        ...state,
+        teacher: {
+          ...initialTeacher,
+          taskId: action.taskId,
+          scannedText: state.teacher.scannedText,
+          pendingText: state.teacher.pendingText,
+          seq: state.teacher.seq + 1,
+          answerSeq: state.teacher.answerSeq + 1,
+          // the three-try budget belongs to the scan generation, not the
+          // selection: switching away and back must not reset it (item ids are
+          // namespaced by task, so another task's items never collide)
+          failedThisGen: state.teacher.failedThisGen,
+          status: action.taskId && state.phase === "scanning" ? "pending" : "idle",
+        },
+      };
+    }
+
+    case "TEACHER_START":
+      if (!state.teacher.taskId) return state;
+      return { ...state, teacher: { ...state.teacher, seq: action.seq, status: "checking" } };
+
+    case "TEACHER_OK": {
+      if (action.seq !== state.teacher.seq || action.taskId !== state.teacher.taskId) return state;
+      const items: Record<string, "met" | "not_met"> = {};
+      for (const it of action.response.items) items[it.itemId] = it.status;
+      return { ...state, teacher: { ...state.teacher, status: action.response.state, items } };
+    }
+
+    case "TEACHER_FAIL":
+      if (action.seq !== state.teacher.seq) return state;
+      return { ...state, teacher: { ...state.teacher, status: "unavailable", items: {} } };
+
+    case "TEACHER_ANSWER_START":
+      // one teacher answer at a time: a second start would make the first
+      // reply stale and leave its item with no tick, no C31 and no C33
+      if (state.teacher.answerPending !== null) return state;
+      return {
+        ...state,
+        teacher: {
+          ...state.teacher,
+          answerSeq: action.seq,
+          answerPending: action.itemId,
+          answerFailed: null,
+          answerNotConfirmed: null,
+        },
+      };
+
+    case "TEACHER_ANSWER_OK": {
+      if (action.seq !== state.teacher.answerSeq) return state;
+      const t = state.teacher;
+      const r = action.response;
+      const item = r.items.find((i) => i.itemId === action.itemId);
+      // Anything but a judgment (unavailable, no_pack) is a failed request:
+      // C33, and it does not use up one of the three tries (addendum 三.5).
+      if ((r.state !== "judged" && r.state !== "mock") || !item) {
+        return { ...state, teacher: { ...t, answerPending: null, answerFailed: action.itemId } };
+      }
+      const log = [
+        ...(t.answers[action.itemId] ?? []),
+        { text: action.text, status: item.status, evidence: item.evidence, at: new Date().toISOString() },
+      ];
+      if (item.status === "met") {
+        // Lit until the next scan, which judges the draft again: an answer
+        // shows it was said, inserting it puts it in the draft.
+        return {
+          ...state,
+          teacher: {
+            ...t,
+            answerPending: null,
+            answers: { ...t.answers, [action.itemId]: log },
+            litByAnswer: { ...t.litByAnswer, [action.itemId]: item.evidence ?? action.text.trim() },
+          },
+        };
+      }
+      return {
+        ...state,
+        teacher: {
+          ...t,
+          answerPending: null,
+          answerNotConfirmed: action.itemId,
+          answers: { ...t.answers, [action.itemId]: log },
+          failedThisGen: { ...t.failedThisGen, [action.itemId]: (t.failedThisGen[action.itemId] ?? 0) + 1 },
+        },
+      };
+    }
+
+    case "TEACHER_ANSWER_FAIL":
+      if (action.seq !== state.teacher.answerSeq) return state;
+      return { ...state, teacher: { ...state.teacher, answerPending: null, answerFailed: action.itemId } };
+
     case "RESET":
       return { ...initialState };
 
@@ -635,6 +788,34 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
     default:
       return state;
   }
+}
+
+/**
+ * The official /api/answer body for the checkpoint now in focus — the exact
+ * function submitAnswer sends. It reads official fields only and hands them to
+ * buildOfficialAnswerBody, whose input type cannot carry the teacher block.
+ */
+export function officialAnswerBody(state: QuickCheckState, criterionId: string, mock: boolean) {
+  const active = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);
+  const pointId = active.priority?.pointId ?? "";
+  return buildOfficialAnswerBody({
+    criterionId,
+    pointId,
+    questionId: active.question?.id ?? "",
+    answer: state.answerDraft,
+    draftText: state.draft,
+    knownStatuses: state.statuses,
+    targetLabels: state.targetLabels,
+    projectFrame: state.projectFrame,
+    attemptsThisGen: state.attemptsThisGen,
+    priorAnswers: state.answersThisGen[pointId] ?? [],
+    generationAttempts: state.generationAttempts,
+    targetSubId: state.activeTargetSubId,
+    boardSubElements: state.boardSubElements,
+    questionHistory: state.questionHistory,
+    lang: state.lang,
+    mock,
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -650,6 +831,13 @@ const STORAGE_KEY = "edubridge.quickcheck.v4";
 // guarantee (the server's raw-verdict LRU is per-instance best-effort).
 const SCAN_CACHE_KEY = "edubridge.scancache.v1";
 const SCAN_CACHE_MAX = 6;
+
+// Round 4: the teacher reply has its own cache key, and an "unavailable"
+// reply is never stored (the scan cache keeps degraded results; this one
+// must not). The selection has its own key too, in sessionStorage, never
+// localStorage — the footer says the session lives in this tab.
+const TEACHER_CACHE_KEY = "edubridge.teachercache.v1";
+export const SELECTION_KEY = "edubridge.selection.v1";
 
 function readScanCache(): { key: string; response: AnalyzeResponse }[] {
   try {
@@ -677,6 +865,33 @@ function storeScan(key: string, response: AnalyzeResponse) {
   }
 }
 
+function readTeacherCache(): { key: string; response: TeacherResponse }[] {
+  try {
+    const raw = sessionStorage.getItem(TEACHER_CACHE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function cachedTeacher(key: string): TeacherResponse | null {
+  return readTeacherCache().find((e) => e.key === key)?.response ?? null;
+}
+
+function storeTeacher(key: string, response: TeacherResponse) {
+  if (response.state === "unavailable") return;
+  try {
+    const entries = readTeacherCache().filter((e) => e.key !== key);
+    entries.push({ key, response });
+    while (entries.length > SCAN_CACHE_MAX) entries.shift();
+    sessionStorage.setItem(TEACHER_CACHE_KEY, JSON.stringify(entries));
+  } catch {
+    // best-effort, like the scan cache
+  }
+}
+
 function saveSession(state: QuickCheckState) {
   try {
     const snapshot = { ...state, error: null };
@@ -700,7 +915,16 @@ function loadSession(): QuickCheckState | null {
           ? "reviewing"
           : "input"
         : parsed.phase;
-    return { ...initialState, ...parsed, phase, error: null };
+    // the teacher block: an in-flight state cannot survive a reload — "idle"
+    // lets the hook ask again (usually a client-cache hit)
+    const t = { ...initialTeacher, ...(parsed.teacher ?? {}) };
+    const teacher: TeacherSlice = {
+      ...t,
+      status: t.status === "pending" || t.status === "checking" ? "idle" : t.status,
+      pendingText: null,
+      answerPending: null,
+    };
+    return { ...initialState, ...parsed, phase, error: null, teacher };
   } catch {
     return null;
   }
@@ -710,6 +934,8 @@ export function clearSession() {
   try {
     sessionStorage.removeItem(STORAGE_KEY);
     sessionStorage.removeItem(SCAN_CACHE_KEY);
+    sessionStorage.removeItem(TEACHER_CACHE_KEY);
+    sessionStorage.removeItem(SELECTION_KEY);
   } catch {
     // ignore
   }
@@ -746,7 +972,7 @@ export function useQuickCheck(
 
   const scan = useCallback(async () => {
     const seq = ++seqRef.current;
-    dispatch({ type: "SCAN_START", seq });
+    dispatch({ type: "SCAN_START", seq, text: state.draft });
     try {
       // J3②: skipped rides knownStatuses (user choice); satisfied rides
       // previousAssessments with sentence anchors — the server decides carry.
@@ -810,28 +1036,9 @@ export function useQuickCheck(
       const res = await fetch("/api/answer", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          criterionId,
-          pointId: active.priority.pointId,
-          questionId: active.question.id,
-          answer: state.answerDraft,
-          draftText: state.draft,
-          knownStatuses: state.statuses,
-          targetLabels: state.targetLabels,
-          projectFrame: state.projectFrame,
-          attemptsThisGen: state.attemptsThisGen,
-          priorAnswers: state.answersThisGen[active.priority.pointId] ?? [],
-          generationAttempts: state.generationAttempts,
-          targetSubId: state.activeTargetSubId,
-          // The board's graded state for EVERY checkpoint. Every checkpoint,
-          // because the next question may land on a different one, and sending
-          // only the current one leaves targeting with zero view of that row —
-          // the worse half of the same defect.
-          boardSubElements: state.boardSubElements,
-          questionHistory: state.questionHistory,
-          lang: state.lang,
-          mock: new URLSearchParams(window.location.search).has("mock"),
-        }),
+        body: JSON.stringify(
+          officialAnswerBody(state, criterionId, new URLSearchParams(window.location.search).has("mock"))
+        ),
         signal: controller.signal,
       });
       clearTimeout(timer);
@@ -846,7 +1053,86 @@ export function useQuickCheck(
     } catch {
       dispatch({ type: "ANSWER_FAIL", seq, error: errorCopy.answerFailed });
     }
-  }, [criterionId, state.views, state.lang, state.activePointId, state.answerDraft, state.draft, state.statuses, state.targetLabels, state.projectFrame, state.attemptsThisGen, state.answersThisGen, state.generationAttempts, state.activeTargetSubId, state.questionHistory, errorCopy.answerFailed]);
+  }, [criterionId, state, errorCopy.answerFailed]);
+
+  // ── round 4: the teacher request, sent after the official scan has landed ──
+  // "idle" with a task, a landed scan and no scan running is the one signal:
+  // SCAN_OK sets it (a cache-served scan too), a teacher switch sets it, and a
+  // restore sets it. Its own seq drops a reply that a newer scan or switch has
+  // made stale; the browser gives up at 20 s; "unavailable" is never cached.
+  const t = state.teacher;
+  const scanLanded = state.views !== null && state.phase !== "scanning";
+  useEffect(() => {
+    if (!t.taskId || t.status !== "idle" || t.scannedText === null || !scanLanded) return;
+    const seq = t.seq + 1;
+    const taskId = t.taskId;
+    const body = {
+      criterionId,
+      teacherTaskId: taskId,
+      text: t.scannedText,
+      mock: new URLSearchParams(window.location.search).has("mock"),
+    };
+    dispatch({ type: "TEACHER_START", seq });
+    const key = JSON.stringify(body);
+    const hit = cachedTeacher(key);
+    if (hit) {
+      dispatch({ type: "TEACHER_OK", seq, taskId, response: hit });
+      return;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    fetch("/api/teacher", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`teacher failed (${res.status})`);
+        const response = (await res.json()) as TeacherResponse;
+        storeTeacher(key, response);
+        dispatch({ type: "TEACHER_OK", seq, taskId, response });
+      })
+      .catch(() => dispatch({ type: "TEACHER_FAIL", seq }))
+      .finally(() => clearTimeout(timer));
+  }, [criterionId, t.taskId, t.status, t.scannedText, t.seq, scanLanded]);
+
+  /** D5: one answer to one teacher item — judged by the teacher call only. */
+  const submitTeacherAnswer = useCallback(
+    async (itemId: string, answer: string) => {
+      const teacher = state.teacher;
+      // an empty answer is never sent (addendum 三.1); one answer at a time
+      if (!teacher.taskId || teacher.scannedText === null || answer.trim().length === 0 || teacher.answerPending !== null) return;
+      const seq = teacher.answerSeq + 1;
+      dispatch({ type: "TEACHER_ANSWER_START", seq, itemId });
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      try {
+        const res = await fetch("/api/teacher", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            mode: "answer",
+            criterionId,
+            teacherTaskId: teacher.taskId,
+            itemId,
+            answer,
+            scannedText: teacher.scannedText,
+            mock: new URLSearchParams(window.location.search).has("mock"),
+          }),
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error(`teacher answer failed (${res.status})`);
+        const response = (await res.json()) as TeacherResponse;
+        dispatch({ type: "TEACHER_ANSWER_OK", seq, itemId, text: answer, response });
+      } catch {
+        dispatch({ type: "TEACHER_ANSWER_FAIL", seq, itemId });
+      } finally {
+        clearTimeout(timer);
+      }
+    },
+    [criterionId, state.teacher]
+  );
 
   const reset = useCallback(() => {
     clearSession();
@@ -860,5 +1146,5 @@ export function useQuickCheck(
   const confirmation = state.confirmation?.[state.lang] ?? null;
   const revisePrompt = state.revisePrompt?.[state.lang] ?? null;
 
-  return { state, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, reset };
+  return { state, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, submitTeacherAnswer, reset };
 }

@@ -172,8 +172,9 @@ export type SubElement = z.infer<typeof SubElementSchema>;
 /**
  * Where a checkpoint comes from (round 4): the official MYP wording, a school's
  * task brief, or both. DOCUMENTATION ONLY — no code reads it and nothing
- * renders it (pinned in test/content.test.ts); how A1's five are labelled
- * awaits the product owner's ruling on which of them are official.
+ * renders it (pinned in test/teacher-layer.test.ts). A1's five are all
+ * "official" by ruling 10 (2026-09-22): where the official and teacher
+ * requirements overlap, the official layer owns it.
  */
 const BasisSchema = z.object({
   kind: z.enum(["official", "task", "both"]),
@@ -340,6 +341,18 @@ export const CriterionSchema = z.object({
     // board's — shared site-wide it would be false on every other board.
     based_on_en: z.string(),
     based_on_zh: z.string(),
+    // Round 4 (C21, C22, C23): the teacher-mode line of the provenance and of
+    // the footer, used ONLY while a teacher pack covers this board (a board
+    // some teacher pack covers must declare both — test/teacher-layer.test.ts);
+    // and a board's own note on reading its official wording more strictly,
+    // shown in both modes. Board copy, so it lives with the board. Optional:
+    // a board no teacher covers, with no stricter reading, has none of them.
+    provenance_teacher_en: z.string().optional(),
+    provenance_teacher_zh: z.string().optional(),
+    based_on_teacher_en: z.string().optional(),
+    based_on_teacher_zh: z.string().optional(),
+    evidence_note_en: z.string().optional(),
+    evidence_note_zh: z.string().optional(),
   }),
   naming_policy: z.object({
     forbidden_display_strings: z.array(z.string()),
@@ -715,6 +728,9 @@ export const UiCopySchema = z.object({
     in_answer_label: z.string(),
     all_done_title: z.string(),
     all_done_body: z.string(),
+    /** C25: the all-done state when some checkpoint was set aside */
+    all_done_set_aside_title: z.string(),
+    all_done_set_aside_body: z.string(),
   }),
   confirmation: z.object({ continue_button: z.string() }),
   parked: z.object({
@@ -786,6 +802,43 @@ export const UiCopySchema = z.object({
     restart_button: z.string(),
     scan_failed: z.string(),
     answer_failed: z.string(),
+  }),
+  /** Round 4 (D3): the teacher selector and its chip (C1-C12, C29). */
+  selector: z.object({
+    collapsed: z.string(),
+    expand: z.string(),
+    official_heading: z.string(),
+    official_item: z.string(),
+    school_heading: z.string(),
+    teacher_heading: z.string(),
+    choose_school_first: z.string(),
+    teacher_none: z.string(),
+    change: z.string(),
+    chip_official: z.string(),
+    /** {school} and {task}: display names from the catalog */
+    chip_template: z.string(),
+    no_pack: z.string(),
+    done: z.string(),
+  }),
+  /** Round 4 (D4, D5): the teacher block, its legend and its questions (C13-C19, C24, C30-C33). */
+  teacher: z.object({
+    heading: z.string(),
+    check_yourself: z.string(),
+    failed: z.string(),
+    too_short: z.string(),
+    checking: z.string(),
+    whole_piece: z.string(),
+    legend_green: z.string(),
+    legend_blue_tick: z.string(),
+    legend_blue_ring: z.string(),
+    legend_dashed: z.string(),
+    all_clear_insert: z.string(),
+    answer_button: z.string(),
+    answer_not_confirmed: z.string(),
+    answer_exhausted: z.string(),
+    answer_failed: z.string(),
+    /** approved 2026-09-22: the official card's submit text is a {name}/{minutes} template */
+    answer_submit: z.string(),
   }),
   footer: z.object({
     // Conditional wording ("where provided") so deployments without a school

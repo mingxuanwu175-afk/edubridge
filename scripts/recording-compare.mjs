@@ -13,18 +13,64 @@
  * Buffer.compare — never git diff, never text mode: the repo has
  * core.autocrlf=true and no .gitattributes, so git would not show a CR change.
  * On a mismatch it names the sections whose sha256 differs. Exit 1 on mismatch.
+ *
+ *   node scripts/recording-compare.mjs <base> [path] --declared test/recording/declared-changes.json
+ *
+ * --declared: approved COPY changes that a recorded view model carries (round 4:
+ * C20 replaced the provenance line). Each entry's `from` is replaced by `to`
+ * in the BASE, and must occur exactly its declared count for this path — a
+ * change that no longer matches, or matches more or less than declared, fails.
+ * Then every section's sha256 line is recomputed from its body, and the result
+ * must equal the regenerated file byte for byte. Anything not declared still
+ * fails, so this admits a named copy change and nothing else.
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-const base = process.argv[2];
-const PATH = process.argv[3] || "test/recording/a1-recording.txt";
+const argv = process.argv.slice(2);
+const di = argv.indexOf("--declared");
+const DECLARED = di >= 0 ? argv[di + 1] : null;
+if (di >= 0) argv.splice(di, 2);
+const base = argv[0];
+const PATH = argv[1] || "test/recording/a1-recording.txt";
 if (!base) {
   console.error("usage: node scripts/recording-compare.mjs <base-commit> [path]");
   process.exit(2);
 }
-const expected = execFileSync("git", ["show", `${base}:${PATH}`], { maxBuffer: 64 * 1024 * 1024 });
+let expected = execFileSync("git", ["show", `${base}:${PATH}`], { maxBuffer: 64 * 1024 * 1024 });
+const shaText = (t) => createHash("sha256").update(t, "utf8").digest("hex");
+
+if (DECLARED) {
+  const { changes } = JSON.parse(readFileSync(DECLARED, "utf8"));
+  let text = expected.toString("utf8");
+  for (const c of changes) {
+    const want = c.count?.[PATH];
+    if (typeof want !== "number") {
+      console.error(`declared change "${c.why}" gives no count for ${PATH}`);
+      process.exit(1);
+    }
+    const got = text.split(c.from).length - 1;
+    if (got !== want) {
+      console.error(`declared change "${c.why}": ${got} occurrence(s) in the base, declared ${want}`);
+      process.exit(1);
+    }
+    text = text.split(c.from).join(c.to);
+    console.log(`declared  ${String(want).padStart(4)} × ${c.why}`);
+  }
+  // Layout: '== <name> ==', 'sha256: <hex of body>', the body, a blank line;
+  // sections joined by '\n'. Recompute each hash from its (changed) body.
+  const lines = text.split("\n");
+  const heads = [];
+  for (let i = 0; i + 1 < lines.length; i++) {
+    if (/^== .+ ==$/.test(lines[i]) && /^sha256: [0-9a-f]{64}$/.test(lines[i + 1])) heads.push(i);
+  }
+  heads.forEach((h, k) => {
+    const end = k + 1 < heads.length ? heads[k + 1] - 1 : lines.length - 1; // the blank line after the body
+    lines[h + 1] = `sha256: ${shaText(lines.slice(h + 2, end).join("\n"))}`;
+  });
+  expected = Buffer.from(lines.join("\n"), "utf8");
+}
 const actual = readFileSync(PATH);
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 

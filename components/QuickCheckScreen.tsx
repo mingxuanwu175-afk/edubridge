@@ -1,8 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { UiCopy } from "@/lib/types";
 import { useQuickCheck } from "@/hooks/useQuickCheck";
+import { useTeacherSelection } from "@/hooks/useTeacherSelection";
+import {
+  activeTeacher,
+  groupTeacherItems,
+  teacherCopyOn,
+  teacherJudged,
+  teacherSummaryData,
+  type TeacherCatalogVM,
+} from "@/lib/teacher-view";
 import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT } from "@/lib/limits";
 import { buildSubmitReport } from "@/lib/submit";
@@ -17,13 +26,24 @@ import { DegradedBanner } from "./DegradedBanner";
 import { SubmitReadiness } from "./SubmitReadiness";
 import { SkipDialog } from "./SkipDialog";
 import { ErrorBoundary } from "./ErrorBoundary";
+import { TeacherSelector } from "./TeacherSelector";
+import { TeacherItems } from "./TeacherItems";
+import { TeacherLegend } from "./TeacherLegend";
 
 export interface ChromeCopy {
   title: string;
   subtitle: string;
   provenance: string;
-  /** the footer's "based on" line — the board's (round 4) */
+  /** C21: added to the provenance only while a teacher pack covers this board */
+  provenanceTeacher: string | null;
+  /** the footer's "based on" line — the board's (round 4, C22) */
   basedOn: string;
+  /** C22, teacher version: only while a teacher pack covers this board */
+  basedOnTeacher: string | null;
+  /** C23: the evidence checkpoint reads the official wording more strictly — both modes */
+  evidenceNote: string | null;
+  /** round 4: schools, teachers and each pack's student-visible items, for this board */
+  teacherCatalog: TeacherCatalogVM;
   /** the Summary's all-clear line in parts — the board's (round 4) */
   allClear: { lead: string; sep: string; close: string } | null;
   inputPlaceholder: string;
@@ -40,12 +60,67 @@ interface Props {
 }
 
 export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
-  const { state, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, reset } = useQuickCheck(criterionId, {
+  const { state, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(criterionId, {
     scanFailed: chrome[lang].ui.errors.scan_failed,
     answerFailed: chrome[lang].ui.errors.answer_failed,
     lang,
   });
-  const { title, subtitle, provenance, basedOn, allClear, inputPlaceholder, ui } = chrome[state.lang];
+  const {
+    title,
+    subtitle,
+    provenance,
+    provenanceTeacher,
+    basedOn,
+    basedOnTeacher,
+    evidenceNote,
+    allClear,
+    inputPlaceholder,
+    teacherCatalog,
+    ui,
+  } = chrome[state.lang];
+
+  // Round 4: the teacher selection. Ids only, so one catalog validates it for
+  // both languages. A chosen teacher with no pack for this board is the C12
+  // fallback: official only, decided here from the catalog.
+  const { selection, choose, ready } = useTeacherSelection(chrome.en.teacherCatalog);
+  const { taskId: activeTaskId, noPack } = activeTeacher(selection, teacherCatalog);
+  useEffect(() => {
+    if (ready && state.teacher.taskId !== activeTaskId) {
+      dispatch({ type: "TEACHER_SET_TASK", taskId: activeTaskId });
+    }
+  }, [ready, activeTaskId, state.teacher.taskId, dispatch]);
+  // Teacher-mode copy (C19, C21, C22, C24) only while a pack covers this board —
+  // never in the C12 fallback, including the server's no_pack backstop.
+  const teacherOn = state.teacher.taskId !== null;
+  const teacherCopy = teacherCopyOn(state.teacher);
+  const teacherItems = teacherOn ? teacherCatalog.items[state.teacher.taskId ?? ""] ?? [] : [];
+  const judgedTeacher = teacherJudged(state.teacher);
+  const startOver = () => {
+    reset();
+    choose(null);
+  };
+  const selector = (variant: "input" | "chip") => (
+    <TeacherSelector
+      copy={ui.selector}
+      catalog={teacherCatalog}
+      selection={selection}
+      noPack={noPack}
+      variant={variant}
+      onChoose={choose}
+    />
+  );
+  const teacherBlock = (items: typeof teacherItems) => (
+    <TeacherItems
+      items={items}
+      teacher={state.teacher}
+      copy={ui.teacher}
+      noPack={ui.selector.no_pack}
+      answerCaption={ui.checklist.evidence_prefix_answer}
+      inAnswerLabel={ui.fixnext.in_answer_label}
+      answerPlaceholder={ui.fixnext.answer_placeholder}
+      onSubmitAnswer={submitTeacherAnswer}
+    />
+  );
   const [gapPickerOpen, setGapPickerOpen] = useState(false);
   const [skipTarget, setSkipTarget] = useState<{
     pointId: string;
@@ -117,6 +192,7 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
       <main className="mt-8 space-y-6">
         {inScan && (
           <>
+            {selector("input")}
             <DraftInput
               label={ui.input.label}
               placeholder={inputPlaceholder}
@@ -179,6 +255,8 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
               </div>
             )}
 
+            {inSummary && selector("chip")}
+
             {inSummary ? (
               <SubmitReadiness
                 report={buildSubmitReport(
@@ -187,8 +265,13 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
                   state.statuses,
                   active.priority?.pointId ?? null,
                   state.answers,
-                  { allClear }
+                  { allClear, teacherInsert: judgedTeacher ? ui.teacher.all_clear_insert : null }
                 )}
+                teacher={
+                  teacherOn
+                    ? teacherSummaryData(teacherItems, state.teacher, { ...ui.teacher, no_pack: ui.selector.no_pack })
+                    : null
+                }
                 mapHeading={ui.submit.map_heading}
                 mapLegend={ui.checklist.sub_element_legend}
                 openHeading={ui.submit.open_heading}
@@ -328,12 +411,20 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
                 onEditDraft={() => dispatch({ type: "EDIT_DRAFT" })}
               />
             ) : (
+              // C25: "every checkpoint is shown in your draft" was false for a
+              // checkpoint confirmed by an answer not yet inserted, and "nothing
+              // left to answer" was false while a set-aside one can still be
+              // answered from its row.
               <section className="rounded-xl border-2 border-green-200 bg-green-50/60 p-5 dark:border-green-900 dark:bg-green-950/40">
                 <p className="font-semibold text-green-900 dark:text-green-200">
-                  {ui.fixnext.all_done_title}
+                  {view.rows.some((r) => r.status === "skipped")
+                    ? ui.fixnext.all_done_set_aside_title
+                    : ui.fixnext.all_done_title}
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-green-950/80 dark:text-green-100/80">
-                  {ui.fixnext.all_done_body}
+                  {view.rows.some((r) => r.status === "skipped")
+                    ? ui.fixnext.all_done_set_aside_body
+                    : ui.fixnext.all_done_body}
                 </p>
               </section>
             )}
@@ -383,6 +474,20 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
             )}
 
             {!inSummary && (
+              <div className="space-y-3">
+                {selector("chip")}
+                {judgedTeacher && (
+                  <TeacherLegend
+                    green={ui.teacher.legend_green}
+                    blueTick={ui.teacher.legend_blue_tick}
+                    blueRing={ui.teacher.legend_blue_ring}
+                    dashed={ui.teacher.legend_dashed}
+                  />
+                )}
+              </div>
+            )}
+
+            {!inSummary && (
               <ProgressChecklist
                 rows={view.rows}
                 satisfiedCount={view.satisfiedCount}
@@ -397,6 +502,22 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
                 activePointId={active.priority?.pointId ?? null}
                 animateReveal={state.phase === "reviewing"}
                 onPick={(pointId) => dispatch({ type: "CHOOSE_GAP", pointId })}
+                {...(() => {
+                  // Teacher items never enter view.rows: they ride inside the row
+                  // they hang on, or in one trailing item of their own (C18).
+                  const grouped = groupTeacherItems(teacherItems, view.rows.map((r) => r.pointId));
+                  return {
+                    teacherFor: (pointId: string) =>
+                      grouped.byRow[pointId] ? teacherBlock(grouped.byRow[pointId]) : null,
+                    teacherTrailing:
+                      grouped.wholePiece.length > 0 ? (
+                        <li className="rounded-lg border border-neutral-200 bg-white px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900">
+                          <p className="font-medium text-neutral-900 dark:text-neutral-100">{ui.teacher.whole_piece}</p>
+                          {teacherBlock(grouped.wholePiece)}
+                        </li>
+                      ) : null,
+                  };
+                })()}
               />
             )}
 
@@ -416,7 +537,7 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
                   </button>
                   <button
                     type="button"
-                    onClick={reset}
+                    onClick={startOver}
                     className="text-sm text-neutral-400 underline-offset-2 hover:underline"
                   >
                     {ui.checklist.start_over}
@@ -456,13 +577,15 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
       </main>
 
       <footer className="mt-12 space-y-1.5 border-t border-neutral-200 pt-4 dark:border-neutral-800">
-        <p className="text-xs leading-relaxed text-neutral-400">{basedOn}</p>
+        <p className="text-xs leading-relaxed text-neutral-400">{teacherCopy && basedOnTeacher ? basedOnTeacher : basedOn}</p>
         {/* P6: strand-i / task-brief detail folds away instead of leading */}
         <details className="text-xs leading-relaxed text-neutral-400">
           <summary className="cursor-pointer select-none underline-offset-2 hover:underline">
             {ui.footer.about_standards_label}
           </summary>
           <p className="mt-1">{provenance}</p>
+          {teacherCopy && provenanceTeacher && <p className="mt-1">{provenanceTeacher}</p>}
+          {evidenceNote && <p className="mt-1">{evidenceNote}</p>}
         </details>
         <p className="text-xs leading-relaxed text-neutral-400">{ui.footer.session_note}</p>
       </footer>

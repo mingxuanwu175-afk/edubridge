@@ -1,0 +1,73 @@
+import { getUiCopy, type ContentPack } from "@/content/registry";
+import { getTaskRegistry, getTeacherPack } from "@/content/tasks/loader";
+import type { ChromeCopy } from "@/components/QuickCheckScreen";
+import { fillTemplate } from "./viewmodel";
+import type { TeacherCatalogVM } from "./teacher-view";
+
+/**
+ * SERVER ONLY — imported by app/page.tsx. The one place a board's content and
+ * the teacher layer meet the page: the client receives rendering-ready strings
+ * and stays criterion-blind (architecture invariant 1).
+ *
+ * From a teacher pack only the `display` block crosses: ids, labels, the row an
+ * item hangs on, whether the machine can see it, and its question. The `judge`
+ * block (brief, criteria, survey, written responses) and `notes` never do.
+ */
+export function buildTeacherCatalog(criterionId: string, lang: "en" | "zh"): TeacherCatalogVM {
+  const items: TeacherCatalogVM["items"] = {};
+  const schools = getTaskRegistry().schools.map((school) => ({
+    id: school.id,
+    name: lang === "zh" ? school.name_zh : school.name_en,
+    tasks: school.tasks.map((task) => {
+      const pack = task.packs.includes(criterionId) ? getTeacherPack(task.id, criterionId) : null;
+      if (pack) {
+        items[task.id] = pack.display.items.map((it) => ({
+          id: it.id,
+          checkpoint: it.checkpoint,
+          machine: it.machine,
+          label: lang === "zh" ? it.label_zh : it.label_en,
+          question: it.question
+            ? {
+                text: lang === "zh" ? it.question.zh : it.question.en,
+                inAnswer: lang === "zh" ? it.question.in_answer_zh : it.question.in_answer_en,
+              }
+            : null,
+        }));
+      }
+      return { id: task.id, name: lang === "zh" ? task.name_zh : task.name_en };
+    }),
+  }));
+  return { schools, items };
+}
+
+export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
+  const ui = getUiCopy(lang);
+  const d = pack.criterion.display;
+  const taskLayer = pack.criterion.task_layer;
+  const zh = lang === "zh";
+  return {
+    title: zh ? d.label_zh : d.label_en,
+    subtitle: zh ? d.subtitle_zh : d.subtitle_en,
+    provenance: zh ? d.provenance_zh : d.provenance_en,
+    // Round 4 (C21, C22, C23). The teacher-mode lines are used only while a
+    // teacher pack covers this board; the evidence note shows in both modes.
+    provenanceTeacher: (zh ? d.provenance_teacher_zh : d.provenance_teacher_en) ?? null,
+    // Round 4: board copy that used to live in ui.json (it names or counts
+    // the board), assembled here — the client stays criterion-blind.
+    basedOn: zh ? d.based_on_zh : d.based_on_en,
+    basedOnTeacher: (zh ? d.based_on_teacher_zh : d.based_on_teacher_en) ?? null,
+    evidenceNote: (zh ? d.evidence_note_zh : d.evidence_note_en) ?? null,
+    allClear: pack.feedback.all_clear?.[lang] ?? null,
+    inputPlaceholder: (zh ? taskLayer?.input_guidance_zh : taskLayer?.input_guidance_en) ?? ui.input.fallback_placeholder,
+    teacherCatalog: buildTeacherCatalog(pack.criterion.criterion_id, lang),
+    ui: {
+      ...ui,
+      scanning: {
+        ...ui.scanning,
+        stage_checking: fillTemplate(ui.scanning.stage_checking, {
+          total: String(pack.criterion.checkpoints.length),
+        }),
+      },
+    },
+  };
+}

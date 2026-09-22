@@ -4,6 +4,9 @@ import { useRef, useState } from "react";
 import type { SubmitReport } from "@/lib/submit";
 import { StructureMap } from "./StructureMap";
 import { ScanningStages } from "./ScanningStages";
+import { HighlightedAnswer } from "./HighlightedAnswer";
+import type { TeacherSummaryData } from "@/lib/teacher-view";
+import { TeacherSummaryBlock } from "./TeacherSummaryBlock";
 
 interface Props {
   report: SubmitReport;
@@ -31,25 +34,8 @@ interface Props {
   scanning: boolean;
   scanningStages: [string, string, string];
   error: string | null;
-}
-
-/** Full answer text with the carrying span highlighted (P2). */
-function HighlightedAnswer({ text, span }: { text: string; span: string | null }) {
-  if (span) {
-    const idx = text.toLowerCase().indexOf(span.toLowerCase());
-    if (idx !== -1) {
-      return (
-        <>
-          {text.slice(0, idx)}
-          <mark className="rounded bg-green-100 px-0.5 text-green-900 dark:bg-green-900/60 dark:text-green-100">
-            {text.slice(idx, idx + span.length)}
-          </mark>
-          {text.slice(idx + span.length)}
-        </>
-      );
-    }
-  }
-  return <>{text}</>;
+  /** round 4: the teacher block (10.4); null while no teacher pack covers this board */
+  teacher?: TeacherSummaryData | null;
 }
 
 /**
@@ -88,6 +74,7 @@ export function SubmitReadiness({
   scanning,
   scanningStages,
   error,
+  teacher = null,
 }: Props) {
   const [copiedAll, setCopiedAll] = useState(false);
   const [flash, setFlash] = useState<string | null>(null);
@@ -207,6 +194,23 @@ export function SubmitReadiness({
           onPick={onPickGap}
         />
       </div>
+
+      {/* zone ③b — the teacher's extra requirements (round 4): the Summary lists
+          only open rows, so teacher items need a place of their own */}
+      {teacher && (
+        <TeacherSummaryBlock
+          data={teacher}
+          insertLabel={insertLabel}
+          insertedNote={insertedNote}
+          copyLabel={copyEntryLabel}
+          copiedNote={copiedNote}
+          insertedKeys={insertedKeys}
+          flashKey={flash}
+          disabled={scanning}
+          onInsert={insert}
+          onCopy={copy}
+        />
+      )}
 
       {/* zone ④ — the student's own answers, each one insertable */}
       {report.answers && (

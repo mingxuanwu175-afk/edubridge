@@ -66,6 +66,16 @@ describe("task registry and teacher packs", () => {
     expect(all).not.toMatch(/stock images|real photo|real quotation/i);
   });
 
+  it("a board any teacher pack covers declares both teacher-mode lines (C21, C22), in both languages", () => {
+    // Without them the footer would say "official only" beside blue ticks.
+    for (const p of Object.values(packs)) {
+      const d = getContentPack(p.criterion_id)!.criterion.display;
+      for (const k of ["provenance_teacher_en", "provenance_teacher_zh", "based_on_teacher_en", "based_on_teacher_zh"] as const) {
+        expect(d[k], `${p.criterion_id}.${k}`).toBeTruthy();
+      }
+    }
+  });
+
   it("no id, name or string in the teacher layer carries a real teacher name — only neutral ids", () => {
     expect(registry.schools.map((s) => s.id)).toEqual(["xcl"]);
     expect(registry.schools[0].tasks.map((t) => t.id)).toEqual(["xcl-g9-lighting"]);

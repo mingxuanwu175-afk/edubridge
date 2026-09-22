@@ -47,8 +47,10 @@
     "gap_picker_hint": "The recommended checkpoint is a priority, not an order. Working on a different part of your draft? Pick that one instead.",
     "skip_link": "Set this checkpoint aside for now",
     "all_done_title": "Nothing left to answer",
-    "all_done_body": "Every checkpoint is shown in your draft. Open the Summary for the closing view, or run a Final scan after your next edit.",
-    "in_answer_label": "Your answer should include:"
+    "all_done_body": "Every checkpoint is confirmed, from your draft or from your answers. An answer is in your draft only once you insert it: open the Summary for the closing view, or run a Final scan after your next edit.",
+    "in_answer_label": "Your answer should include:",
+    "all_done_set_aside_title": "No more questions for now",
+    "all_done_set_aside_body": "Every checkpoint you haven't set aside is confirmed, from your draft or from your answers. An answer is in your draft only once you insert it: open the Summary for the closing view, or run a Final scan after your next edit."
   },
   "confirmation": {
     "continue_button": "Back to the checklist"
@@ -127,5 +129,38 @@
   "footer": {
     "about_standards_label": "About the standards",
     "session_note": "Nothing you paste here is stored on a server. Your session lives in this browser tab and is gone when you close it."
+  },
+  "selector": {
+    "collapsed": "Checking against the official MYP Design criteria",
+    "expand": "Choose my school or teacher",
+    "official_heading": "Official criteria",
+    "official_item": "MYP Design assessment criteria, always on",
+    "school_heading": "School",
+    "teacher_heading": "Teacher",
+    "choose_school_first": "Choose a school first",
+    "teacher_none": "Official criteria, no teacher notes",
+    "change": "Change",
+    "chip_official": "Official criteria",
+    "chip_template": "Official criteria | {school} | {task}",
+    "no_pack": "Your teacher's task notes don't cover this part, so this check uses the official criteria only.",
+    "done": "Done"
+  },
+  "teacher": {
+    "heading": "Your teacher also asked for",
+    "check_yourself": "Check this yourself",
+    "failed": "Your teacher's extra requirements couldn't be checked this time. The green ticks come from a separate check.",
+    "too_short": "This is too short to check your teacher's extra requirements.",
+    "checking": "Checking your teacher's requirements…",
+    "whole_piece": "The whole piece",
+    "legend_green": "Green tick: confirmed against the official criteria, as this tool reads them.",
+    "legend_blue_tick": "Blue tick: something your teacher asked for, confirmed.",
+    "legend_blue_ring": "Blue ring: not confirmed yet.",
+    "legend_dashed": "Dashed box: the tool can't see this, so check it yourself.",
+    "all_clear_insert": "Your teacher asked for more. Blue ticks are confirmed, blue rings are not confirmed yet, and dashed boxes are for you to check.",
+    "answer_button": "Answer this",
+    "answer_not_confirmed": "This answer hasn't confirmed it yet.",
+    "answer_exhausted": "No more questions on this one for now. Adding it to your draft and scanning again still works.",
+    "answer_failed": "This answer couldn't be checked this time.",
+    "answer_submit": "Check this answer"
   }
 }

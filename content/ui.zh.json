@@ -47,8 +47,10 @@
     "gap_picker_hint": "推荐的检查点是优先项，不是规定顺序。想先弄草稿的别的部分？直接选那一个。",
     "skip_link": "先把这个检查点放一放",
     "all_done_title": "没有要回答的了",
-    "all_done_body": "每个检查点都已经在你的草稿里成立。打开总结看收尾视图，或者改完草稿后再扫一次。",
-    "in_answer_label": "回答里说清："
+    "all_done_body": "每个检查点都已确认，有的来自草稿，有的来自你的回答。回答要插入之后才在草稿里：打开总结看收尾视图，或者改完草稿后再扫一次。",
+    "in_answer_label": "回答里说清：",
+    "all_done_set_aside_title": "暂时没有要问的问题了",
+    "all_done_set_aside_body": "除了你先放一边的，其余检查点都已确认，有的来自草稿，有的来自你的回答。回答要插入之后才在草稿里：打开总结看收尾视图，或者改完草稿后再扫一次。"
   },
   "confirmation": {
     "continue_button": "回到清单"
@@ -127,5 +129,38 @@
   "footer": {
     "about_standards_label": "关于标准",
     "session_note": "你粘贴的内容不会存储到任何服务器。会话只存在于这个浏览器标签页里，关闭即消失。"
+  },
+  "selector": {
+    "collapsed": "按官方 MYP Design 标准检查",
+    "expand": "选我的学校或老师",
+    "official_heading": "官方标准",
+    "official_item": "MYP Design 评估标准，始终使用",
+    "school_heading": "学校",
+    "teacher_heading": "老师",
+    "choose_school_first": "先选学校",
+    "teacher_none": "官方标准，不加老师要求",
+    "change": "换",
+    "chip_official": "官方标准",
+    "chip_template": "官方标准｜{school}｜{task}",
+    "no_pack": "你老师的任务说明没有覆盖这一部分，本次只按官方标准检查。",
+    "done": "完成"
+  },
+  "teacher": {
+    "heading": "你老师另外要求的",
+    "check_yourself": "需要你自己核对",
+    "failed": "你老师另外要求的这次没能检查。绿勾来自另一次单独的检查。",
+    "too_short": "这段太短，没法检查你老师另外要求的。",
+    "checking": "正在检查你老师的要求……",
+    "whole_piece": "整份作业",
+    "legend_green": "绿勾：按本工具对官方标准的解读，已确认。",
+    "legend_blue_tick": "蓝勾：你老师要求的一项，已确认。",
+    "legend_blue_ring": "蓝圈：还没能确认。",
+    "legend_dashed": "虚线框：机器看不见，需要你自己核对。",
+    "all_clear_insert": "你老师另外还有要求。蓝勾已确认，蓝圈还没能确认，虚线框需要你自己核对。",
+    "answer_button": "回答这一项",
+    "answer_not_confirmed": "这条回答还没能确认这一项。",
+    "answer_exhausted": "这一项先问到这里。把它写进草稿再扫一次，照样有效。",
+    "answer_failed": "这条回答这次没能检查。",
+    "answer_submit": "检查这条回答"
   }
 }

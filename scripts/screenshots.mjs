@@ -29,6 +29,7 @@ const APP = process.env.APP_URL || "http://localhost:3000/";
 const PORT = 9333;
 const PROFILE = join(HERE, ".chrome-profile");
 const KEY = "edubridge.quickcheck.v4"; // must track the hook's storage key
+const SELECTION_KEY = "edubridge.selection.v1"; // round 4: must track SELECTION_KEY in the hook
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -173,6 +174,9 @@ let priorScript = null;
 
 for (const shot of SHOTS) {
   const blob = readFileSync(join(STATES, `${shot.state}.json`), "utf8");
+  // Round 4: a teacher state carries its selection beside it, <state>.selection.json.
+  const selPath = join(STATES, `${shot.state}.selection.json`);
+  const selection = existsSync(selPath) ? readFileSync(selPath, "utf8").trim() : null;
 
   // Seed storage BEFORE any page script runs. Setting it on the live document
   // and reloading looks equivalent but races the navigation — when this was
@@ -187,6 +191,7 @@ for (const shot of SHOTS) {
   }
   const seed = `
     sessionStorage.setItem(${JSON.stringify(KEY)}, ${JSON.stringify(blob)});
+    ${selection ? `sessionStorage.setItem(${JSON.stringify(SELECTION_KEY)}, ${JSON.stringify(selection)});` : ""}
     // The Next dev-tools badge is not part of the product.
     addEventListener('DOMContentLoaded', () => {
       const s = document.createElement('style');

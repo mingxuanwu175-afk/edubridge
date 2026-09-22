@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { ChecklistRowVM } from "@/lib/types";
 
 interface Props {
@@ -9,6 +10,8 @@ interface Props {
   active: boolean;
   revealDelayMs?: number;
   onPick?: (pointId: string) => void;
+  /** round 4: the teacher requirements on this row, rendered after the skipped block; never counted */
+  teacher?: ReactNode;
 }
 
 function StatusGlyph({ status }: { status: ChecklistRowVM["status"] }) {
@@ -70,6 +73,7 @@ export function ChecklistRow({
   active,
   revealDelayMs = 0,
   onPick,
+  teacher,
 }: Props) {
   const satisfied = row.status === "satisfied";
   const skipped = row.status === "skipped";
@@ -149,6 +153,7 @@ export function ChecklistRow({
               {skippedAction}
             </button>
           )}
+          {teacher}
         </div>
       </div>
     </li>

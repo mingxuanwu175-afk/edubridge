@@ -93,7 +93,15 @@ export function buildSubmitReport(
     { questionId: string; text: string; span?: string | null; at: string }[]
   > = {},
   /** board copy the page assembled (round 4): the all-clear line in parts */
-  board: { allClear?: { lead: string; sep: string; close: string } | null } = {}
+  board: {
+    allClear?: { lead: string; sep: string; close: string } | null;
+    /**
+     * C24, only when a teacher pack is in force AND its judgment has finished:
+     * it goes between the lead and the close. Teacher items never decide
+     * whether the line shows — only the official rows do.
+     */
+    teacherInsert?: string | null;
+  } = {}
 ): SubmitReport {
   const toRow = (row: ChecklistRowVM): SubmitRow => {
     const status = statuses[row.pointId] ?? row.status;
@@ -192,7 +200,9 @@ export function buildSubmitReport(
       : null,
     allClear:
       open.length === 0 && board.allClear
-        ? board.allClear.lead + board.allClear.sep + board.allClear.close
+        ? board.teacherInsert
+          ? board.allClear.lead + board.allClear.sep + board.teacherInsert + board.allClear.sep + board.allClear.close
+          : board.allClear.lead + board.allClear.sep + board.allClear.close
         : null,
     answers,
   };

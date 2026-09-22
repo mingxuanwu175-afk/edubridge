@@ -1,0 +1,23 @@
+{
+  "_note": "Approved COPY changes that a recorded view model carries. scripts/recording-compare.mjs --declared applies each to the base (exact counts), recomputes the section hashes, and then requires byte identity. Only a copy string may appear here; a judgment change never can.",
+  "changes": [
+    {
+      "why": "C20 replaces display.provenance_en (round 4, order §14, approved copy): the view model carries it",
+      "from": "\"provenance\": \"Strand wording: MYP Design Criterion A (Inquiring and Analysing), strand i. Deliverable structure follows the Grade 10 PCUP Criterion A brief.\"",
+      "to": "\"provenance\": \"Strand wording: official MYP Design assessment criteria, Criterion A, strand i. The five checkpoints follow one school's Criterion A brief.\"",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      }
+    },
+    {
+      "why": "C20 replaces display.provenance_zh (round 4, order §14, approved copy): the view model carries it",
+      "from": "\"provenance\": \"条目依据官方 MYP Design 评估标准 A 与你学校的任务说明整理。\"",
+      "to": "\"provenance\": \"条目依据官方 MYP Design 评估标准 A 第 i 项；五个检查点的拆分参照了一所学校的 Criterion A 任务说明。\"",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      }
+    }
+  ]
+}
