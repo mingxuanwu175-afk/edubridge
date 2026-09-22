@@ -184,15 +184,18 @@ export interface AnswerExchange {
   text: string;
 }
 
-export async function callAnswerJudgment(
-  criterion: Criterion,
+/**
+ * The answer path's user message, assembled from exactly the arguments the
+ * judgment call receives. Extracted verbatim from callAnswerJudgment (round 4,
+ * B1) so the route, the FA battle and the recording can all see the same bytes;
+ * zero behaviour change, proven by the B0 recording.
+ */
+export function buildAnswerUserPrompt(
   checkpoint: Checkpoint,
   exchanges: AnswerExchange[],
   draftText: string,
   frame: ProjectFrame | null
-): Promise<AnswerVerdict> {
-  const client = getAnthropicClient();
-
+): string {
   // The frame block is omitted entirely when there is none to give, rather
   // than sent as nulls: a prompt that shows empty frame slots invites the
   // model to guess one, and a guessed frame is exactly what the host refuses
@@ -223,7 +226,6 @@ ${e.text}
     })
     .join("\n\n");
 
-  const subIds = (checkpoint.sub_elements ?? []).map((se) => se.id);
   const subBlock = buildAnswerSubBlock(checkpoint);
 
   const userPrompt = `target_checkpoint: ${checkpoint.id}
@@ -236,6 +238,20 @@ draft_context (background only — spans must NOT come from here):
 """
 ${draftText}
 """`;
+  return userPrompt;
+}
+
+export async function callAnswerJudgment(
+  criterion: Criterion,
+  checkpoint: Checkpoint,
+  exchanges: AnswerExchange[],
+  draftText: string,
+  frame: ProjectFrame | null
+): Promise<AnswerVerdict> {
+  const client = getAnthropicClient();
+
+  const subIds = (checkpoint.sub_elements ?? []).map((se) => se.id);
+  const userPrompt = buildAnswerUserPrompt(checkpoint, exchanges, draftText, frame);
 
   // Same lessons as the scan path (see lib/ai/analyze.ts): create() + our own
   // per-block parsing so an empty sibling text block cannot poison a good

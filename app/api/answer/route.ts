@@ -15,7 +15,7 @@ import { selectTarget, stopReason, type GenerationAttempt } from "@/lib/orchestr
 import { sentenceContaining } from "@/lib/carry";
 import { callAnswerJudgment, type AnswerExchange } from "@/lib/ai/answer";
 import { applyAnswerGates } from "@/lib/answer-merge";
-import { composeSubElementRevise, resolveAnswerRevise } from "@/lib/answer-copy";
+import { selectAnswerRevise } from "@/lib/answer-copy";
 import { typeLabelsFor } from "@/lib/maptypes";
 import { mergeStates } from "@/lib/subdisplay";
 
@@ -318,52 +318,23 @@ export async function POST(req: Request) {
   // Invariant 8 on the answer path: a recorded cause routes to copy that says
   // what was actually detected, instead of the per-checkpoint absence claim
   // (which a fired gate makes false). Resolution lives in lib/answer-copy.ts.
-  const reviseFor = (l: "en" | "zh"): string => {
-    if (degraded) return getUiCopy(l).revise.degraded_body;
-    // S2-J2: questioning stopped for this checkpoint this round. One sentence
-    // covers both stop reasons — the student has no use for which internal
-    // budget ran out, and both readings of it are true.
-    if (stopped) return getUiCopy(l).revise.stopped;
-    // S2-J3: when the answers landed one half and left another open, say so.
-    // That is strictly more informative than any cause sentence and it is the
-    // fix for the loop the product owner hit — being told nothing was found
-    // right after supplying a count.
-    // 修二: every half is lit on the board and the checkpoint still is not
-    // satisfied. That is not silence and it is not a single missing element —
-    // it is exactly what elements_unlinked describes: each part was found, and
-    // they were not confirmed as joined into one. Evidence is the case that
-    // exposed it: an article that is checkable but argues the benefit, plus a
-    // sighting that shows the problem but is hard to check, are two halves of
-    // two different tickets. The verdict was right to withhold; the display
-    // going mute about it was the defect.
-    if (allLitOnBoard) {
-      const unlinked =
-        pack.feedback.rationale[l].by_cause?.[`${pointId}.elements_unlinked`];
-      if (unlinked) return unlinked;
-    }
-
-    // A real cause is still the sharpest thing we can say, so it leads.
-    const keyed = resolveAnswerRevise(pack.feedback, l, pointId, cause);
-    if (cause && keyed.text) return keyed.text;
-
-    const partial = composeSubElementRevise(
-      getUiCopy(l).revise,
-      (cp.sub_elements ?? []).map((se) => ({
+  const reviseFor = (l: "en" | "zh"): string =>
+    selectAnswerRevise({
+      feedback: pack.feedback,
+      revise: getUiCopy(l).revise,
+      lang: l,
+      pointId,
+      cause,
+      degraded,
+      stopped,
+      allLitOnBoard,
+      subElements: (cp.sub_elements ?? []).map((se) => ({
         id: se.id,
         label: l === "zh" ? se.label_zh : se.label_en,
       })),
-      subElements,
-      boardPresent
-    );
-    if (partial) return partial;
-
-    // Last resort: the per-checkpoint sentence, which describes the WHOLE
-    // checkpoint and is therefore only honest when we know nothing about its
-    // halves — an L1 lock, a degraded scan, a checkpoint with no sub-elements.
-    // With half-level data in hand it would name halves the board is already
-    // showing lit, which is the defect this ordering exists to prevent.
-    return keyed.text || getUiCopy(l).revise.generic_body;
-  };
+      states: subElements,
+      boardPresent,
+    }).text;
 
   const nextFor = (l: "en" | "zh") => ({
     priority: nextCp

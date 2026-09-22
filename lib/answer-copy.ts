@@ -190,3 +190,95 @@ export function resolveAnswerRevise(
   }
   return { key: `by_cause.${entry.key}`, text, contradicts: false };
 }
+
+/** Which branch of the selection produced the sentence. */
+export type AnswerReviseSource =
+  | "degraded"
+  | "stopped"
+  | "elements_unlinked"
+  | "cause"
+  | "sub-element partial"
+  | "per-checkpoint"
+  | "generic";
+
+export interface SelectedAnswerRevise {
+  text: string;
+  from: AnswerReviseSource;
+  /** the copy key the sentence resolved through, when it has one */
+  key: string | null;
+  /** true when a recorded cause had no truthful sentence (invariant 8) */
+  contradicts: boolean;
+}
+
+/**
+ * The ONE ordering of the answer path's revise sentence — extracted verbatim
+ * from the /api/answer route (round 4, B1) so the route and the FA battle can
+ * no longer disagree. Until this extraction the FA runner composed the partial
+ * sentence ahead of the cause copy, so FA-1/FA-3/FA-5 reports showed a
+ * sentence the student never saw.
+ *
+ * Order: degraded → stopped → all halves lit but unconfirmed → the cause's own
+ * sentence → partial credit → the per-checkpoint sentence.
+ */
+export function selectAnswerRevise(input: {
+  feedback: FeedbackPack;
+  revise: {
+    degraded_body: string;
+    stopped: string;
+    generic_body: string;
+    sub_element_partial: string;
+    sub_element_open_only: string;
+    sub_element_join: string;
+  };
+  lang: Lang;
+  pointId: string;
+  cause: DowngradeCause | null;
+  degraded: boolean;
+  stopped: boolean;
+  allLitOnBoard: boolean;
+  /** the checkpoint's sub-elements, labels already in `lang` */
+  subElements: readonly { id: string; label: string }[];
+  states: Record<string, "present" | "absent" | "unclear">;
+  boardPresent: ReadonlySet<string>;
+}): SelectedAnswerRevise {
+  const { feedback, revise, lang, pointId, cause } = input;
+  if (input.degraded) return { text: revise.degraded_body, from: "degraded", key: null, contradicts: false };
+  // S2-J2: questioning stopped for this checkpoint this round. One sentence
+  // covers both stop reasons — the student has no use for which internal
+  // budget ran out, and both readings of it are true.
+  if (input.stopped) return { text: revise.stopped, from: "stopped", key: null, contradicts: false };
+  // S2-J3: when the answers landed one half and left another open, say so.
+  // That is strictly more informative than any cause sentence and it is the
+  // fix for the loop the product owner hit — being told nothing was found
+  // right after supplying a count.
+  // 修二: every half is lit on the board and the checkpoint still is not
+  // satisfied. That is not silence and it is not a single missing element —
+  // it is exactly what elements_unlinked describes: each part was found, and
+  // they were not confirmed as joined into one. Evidence is the case that
+  // exposed it: an article that is checkable but argues the benefit, plus a
+  // sighting that shows the problem but is hard to check, are two halves of
+  // two different tickets. The verdict was right to withhold; the display
+  // going mute about it was the defect.
+  if (input.allLitOnBoard) {
+    const unlinked = feedback.rationale[lang].by_cause?.[`${pointId}.elements_unlinked`];
+    if (unlinked) {
+      return { text: unlinked, from: "elements_unlinked", key: `by_cause.${pointId}.elements_unlinked`, contradicts: false };
+    }
+  }
+
+  // A real cause is still the sharpest thing we can say, so it leads.
+  const keyed = resolveAnswerRevise(feedback, lang, pointId, cause);
+  if (cause && keyed.text) return { text: keyed.text, from: "cause", key: keyed.key, contradicts: keyed.contradicts };
+
+  const partial = composeSubElementRevise(revise, input.subElements, input.states, input.boardPresent);
+  if (partial) return { text: partial, from: "sub-element partial", key: null, contradicts: false };
+
+  // Last resort: the per-checkpoint sentence, which describes the WHOLE
+  // checkpoint and is therefore only honest when we know nothing about its
+  // halves — an L1 lock, a degraded scan, a checkpoint with no sub-elements.
+  // With half-level data in hand it would name halves the board is already
+  // showing lit, which is the defect this ordering exists to prevent.
+  return keyed.text
+    ? { text: keyed.text, from: "per-checkpoint", key: keyed.key, contradicts: keyed.contradicts }
+    : { text: revise.generic_body, from: "generic", key: null, contradicts: keyed.contradicts };
+}
