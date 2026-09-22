@@ -4,7 +4,11 @@ import { join } from "node:path";
 import { getContentPack } from "@/content/registry";
 import { runQuickScan } from "@/lib/pipeline";
 import { selectPriority } from "@/lib/priority";
-import { clearVerdictCache } from "@/lib/ai/cache";
+import { clearVerdictCache, getCachedVerdict, verdictCacheKey } from "@/lib/ai/cache";
+import { analysisModel } from "@/lib/ai/client";
+import { analysisEffort } from "@/lib/ai/effort";
+import { isMockForced } from "@/lib/env";
+import type { AiVerdict } from "@/lib/ai/schema";
 import type { AnalysisResult, DowngradeCause, Verdict } from "@/lib/types";
 import { FIXTURES, expectationAllows, type Fixture } from "./fixtures/student-samples";
 import forbiddenKeys from "./forbidden_copy_keys.json";
@@ -78,15 +82,37 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
       const TOTAL = FIXTURES.length * POINTS.length; // 85
       const PASS_LINE = 77;
 
+      // Round 4, B2. With MOCK_MODE=1 the pipeline answers from canned
+      // verdicts, and nothing in a result says so: an offline "battle" scores
+      // 55/85 with 7 FP-gate and 11 hard-gate failures, and the report would
+      // stamp the real model's name on them. Refuse before the first call.
+      if (isMockForced()) {
+        throw new Error(
+          "MOCK_MODE=1 is set — refusing to run the paid battle: its results would be canned verdicts filed under a real model"
+        );
+      }
+      const model = analysisModel();
+      const effort = analysisEffort();
+      const startedAt = Date.now();
+
       const runs: FixtureRun[][] = [];
+      // The model's own verdict for every call, kept so a later refactor can
+      // replay them through merge/copy and prove the host side byte-identical
+      // (round 4 step 3). Read back from the J3 verdict cache, where the
+      // pipeline stores the raw verdict before merging; null = no call made
+      // (the low-information path).
+      const rawVerdicts: Array<Record<string, AiVerdict | null>> = [];
       try {
         for (let runIdx = 0; runIdx < RUNS; runIdx++) {
           // Each run must be an independent judgment — the J3① verdict cache
           // would otherwise replay run 1 and fake perfect determinism.
           clearVerdictCache();
           const runResults: FixtureRun[] = [];
+          const runRaw: Record<string, AiVerdict | null> = {};
+          rawVerdicts.push(runRaw);
           for (const f of FIXTURES) {
             const result = await runQuickScan({ pack, text: f.text });
+            runRaw[f.id] = getCachedVerdict(verdictCacheKey(pack.criterion, f.text)) ?? null;
             if (result.degraded) {
               throw new Error(
                 `${f.id} run ${runIdx + 1}: pipeline degraded — API/key problem, regression aborted`
@@ -108,8 +134,11 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
           JSON.stringify(
             {
               aborted: String(err instanceof Error ? err.message : err),
+              model,
+              effort,
               completedRuns: runs.length,
               runs,
+              rawVerdicts,
             },
             null,
             2
@@ -369,7 +398,12 @@ describe.runIf(enabled)("J7 regression battle (real pipeline)", () => {
       const dir = join(process.cwd(), "test", "results");
       mkdirSync(dir, { recursive: true });
       const reportPath = join(dir, `regression-${stamp}.json`);
-      writeFileSync(reportPath, JSON.stringify({ gates, confusion, runs }, null, 2));
+      const durationMs = Date.now() - startedAt;
+      writeFileSync(
+        reportPath,
+        JSON.stringify({ model, effort, durationMs, gates, confusion, runs, rawVerdicts }, null, 2)
+      );
+      console.log(`model ${model} · effort ${effort} · ${Math.round(durationMs / 1000)}s`);
       console.log(`\nregression report: ${reportPath}`);
       console.log(JSON.stringify(gates, null, 2));
 

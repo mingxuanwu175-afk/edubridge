@@ -84,6 +84,7 @@ import { POST as answerPOST } from "@/app/api/answer/route";
 import type { AnalysisResult, PointStatus, PreviousAssessment } from "@/lib/types";
 import { FIXTURES } from "./fixtures/student-samples";
 import { ANSWER_FIXTURES_ALL, FA_DRAFT, FA_FRAME } from "./fixtures/answer-samples";
+import { BOUNDARY_INPUTS } from "./fixtures/boundary-inputs";
 
 const RECORDING_PATH = "test/recording/a1-recording.txt";
 const FIXED_NOW = "2026-09-22T00:00:00.000Z";
@@ -348,28 +349,7 @@ function scanRecipe(id: string, text: string): Recipe {
   }
 }
 
-const BOUNDARY: Array<{ id: string; text: string }> = [
-  {
-    id: "B-zh",
-    text: "我想做一个台灯。我的同学晚上在宿舍的书桌上写作业，房间的灯太暗，她看不清课本上的字，所以经常眼睛很累。",
-  },
-  {
-    id: "B-negation-only",
-    text: Array.from({ length: 30 }, (_, i) => ["no", "not", "never", "without", "nothing"][i % 5]).join(" "),
-  },
-  {
-    id: "B-nouns-only",
-    text: Array.from({ length: 30 }, (_, i) => ["desk", "lamp", "bedroom", "student", "book", "light"][i % 6]).join(" "),
-  },
-  { id: "B-digits-only", text: Array.from({ length: 30 }, (_, i) => String((i * 7) % 100)).join(" ") },
-  { id: "B-url-only", text: "https://example.com/lighting-survey-results" },
-  { id: "B-empty", text: "" },
-  {
-    id: "B-24-words",
-    text:
-      "My sister studies at her desk every night and the ceiling light is too dim so she strains her eyes while reading her textbook pages.",
-  },
-];
+const BOUNDARY = BOUNDARY_INPUTS;
 
 // ─────────────────────────── answer recipes ─────────────────────────
 type AVerdict = {

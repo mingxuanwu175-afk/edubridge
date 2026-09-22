@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
 import criterionA1 from "@/content/criteria/A1.json";
 import questionsA1 from "@/content/questions/A1.json";
 import feedbackA1 from "@/content/feedback/A1.json";
 import uiCopy from "@/content/ui.json";
 import uiCopyZh from "@/content/ui.zh.json";
+import roundStart from "./redlines-baseline.json";
 
 /**
  * The red-line linter (CLAUDE.md red line 1+2, A1_judgment_design §4).
@@ -60,6 +63,58 @@ for (const cp of criterionA1.checkpoints) {
   ] as const) {
     entries.push({ path: `criteria.${cp.id}.${field}`, value: cp[field] });
   }
+  // Rendered next to every dot, never scanned until round 4.
+  for (const se of cp.sub_elements ?? []) {
+    entries.push({ path: `criteria.${cp.id}.sub_elements.${se.id}.label_en`, value: se.label_en });
+    entries.push({ path: `criteria.${cp.id}.sub_elements.${se.id}.label_zh`, value: se.label_zh });
+  }
+}
+
+// ---- round-4 scope: keys added or changed since the round started ---------
+//
+// Some rules land with round 4 and must not convict copy approved before it
+// (the five Chinese confirmations carry inter-character spaces and were
+// signed off as written). So they apply ONLY to keys whose path is absent
+// from, or whose value differs from, the snapshot taken when the round began:
+// test/redlines-baseline.json, path → sha256(value). A moved key is a new
+// path, so a string relocated into another pack is re-checked.
+// Regenerate the snapshot only at the start of a round:
+//   WRITE_REDLINES_BASELINE=1 npx vitest run test/redlines.test.ts
+
+const sha = (v: string) => createHash("sha256").update(v, "utf8").digest("hex");
+if (process.env.WRITE_REDLINES_BASELINE === "1") {
+  writeFileSync(
+    "test/redlines-baseline.json",
+    JSON.stringify(Object.fromEntries(entries.map((e) => [e.path, sha(e.value)])), null, 2) + "\n",
+    "utf8"
+  );
+}
+const ROUND_START = roundStart as Record<string, string>;
+const isNewThisRound = (e: Entry) => ROUND_START[e.path] !== sha(e.value);
+
+const isZhPath = (path: string) => /(^|\.)zh(\.|$|\[)|_zh($|\.)/.test(path);
+
+/** Rules that bind round-4 keys only. Returns the names of those broken. */
+function roundFourViolations(path: string, value: string): string[] {
+  const broken: string[] = [];
+  // Year-band ruling (product owner, 2026-09-22): the official layer is the
+  // union of Year 1/3/5 and the interface never says which year. Kept apart
+  // from the "Grade 10" allowance above, which is about assessment grades.
+  if (/year\s*\d/i.test(value)) broken.push("year band (Year N)");
+  if (/year\s+(one|two|three|four|five)\b/i.test(value)) broken.push("year band (Year one…)");
+  if (/MYP\s*\d/i.test(value)) broken.push("year band (MYP N)");
+  if (/第[一二三四五1-5]年/.test(value)) broken.push("year band (第N年)");
+  // DESIGN_LAWS §7: no new counts — "{n} of 5 checkpoints" is the one
+  // grandfathered quantity. A lone total is not a count of progress.
+  if (/(\{\w+\}|\d+)\s*(of|out of|\/|／)\s*(\{\w+\}|\d+)/i.test(value)) broken.push("count template (X of Y)");
+  if (/(\{\w+\}|\d+|几)\s*(项|个|条)?\s*(里|中)\s*(的)?\s*(\{\w+\}|\d+|几)/.test(value)) {
+    broken.push("count template (几项里几项)");
+  }
+  if (isZhPath(path)) {
+    if (/[\u4e00-\u9fff]\s+[\u4e00-\u9fff]/.test(value)) broken.push("space between Chinese characters");
+    if (/\b(checkpoints?|summary|summaries)\b/i.test(value)) broken.push("bare English checkpoint/summary in Chinese");
+  }
+  return broken;
 }
 
 // ---- banned vocabulary ----------------------------------------------------
@@ -128,6 +183,29 @@ const BANNED_ZH = [
 // from the no-emoji tone rule.
 const ALLOWED_GLYPHS = /[✅⏭✓]/g;
 
+// "Bare" = one question, no alternative, opened by a yes/no auxiliary.
+// Multi-question and alternative stems are detected structurally (how many
+// "?"; the presence of "or") rather than by looking for question words —
+// "take into account when designing" contains "when" and is not a second
+// question. The two exclusions are deliberate; do not trim them to make the
+// check match more.
+//
+// Round 4: until now the \b in these patterns were raw 0x08 bytes (8942621),
+// so "or" matched inside "for"/"your"/"work" and excluded almost every stem —
+// the check had never run. With real word boundaries it matches exactly one
+// stem, A1.persona.q10, which passes on its ①② clause.
+function isBareYesNo(stem: string): boolean {
+  return (
+    /^(Does|Is|Are|Do|Did|Can|Will|Have|Has|Was|Were|Would|Should|Could)\b/i.test(stem) &&
+    !/\bor\b/i.test(stem) &&
+    (stem.match(/\?/g) ?? []).length <= 1
+  );
+}
+const WH = /\b(what|who|whom|whose|where|when|why|how|which)\b/i;
+function clauseDemandsContent(clause: string): boolean {
+  return WH.test(clause) || /[①②]/.test(clause);
+}
+
 describe("red lines over all content JSON", () => {
   it("collected a sane number of strings (guard against path drift)", () => {
     expect(entries.length).toBeGreaterThan(150);
@@ -176,7 +254,6 @@ describe("red lines over all content JSON", () => {
     // owner line by line, and where any future question must go too (copy is
     // ask-first). Tests assert what a test can assert; people assert what only
     // a person can. Same family as pinning the rule instead of the wording.
-    const WH = /(what|who|whom|whose|where|when|why|how|which)/i;
     for (const [setName, set] of Object.entries(questionsA1.sets)) {
       for (const q of set) {
         // 1. Both parts present, both languages. This IS the structural
@@ -220,20 +297,51 @@ describe("red lines over all content JSON", () => {
         // words — "take into account when designing" contains "when" and is
         // not a second question, and a heuristic that reads it as one makes
         // this pin fire on nothing at all, which was the first version's bug.
-        const bareYesNo =
-          /^(Does|Is|Are|Do|Did|Can|Will|Have|Has|Was|Were|Would|Should|Could)/i.test(
-            q.en
-          ) &&
-          !/or/i.test(q.en) &&
-          (q.en.match(/\?/g) ?? []).length <= 1;
-        if (bareYesNo) {
+        if (isBareYesNo(q.en)) {
           expect(
-            WH.test(q.in_answer_en) || /[①②]/.test(q.in_answer_en),
+            clauseDemandsContent(q.in_answer_en),
             `${setName}/${q.id}: bare yes/no stem whose clause does not demand content`
           ).toBe(true);
         }
       }
     }
+  });
+
+  it("the bare yes/no check matches exactly A1.persona.q10, and bites on a synthetic one", () => {
+    const matched = Object.values(questionsA1.sets)
+      .flat()
+      .filter((q) => isBareYesNo(q.en))
+      .map((q) => q.id);
+    expect(matched).toEqual(["A1.persona.q10"]);
+    // the proof it can fail: a yes/no stem whose clause asks for nothing
+    expect(isBareYesNo("Does your user have a problem?")).toBe(true);
+    expect(clauseDemandsContent("say yes or no.")).toBe(false);
+    // and the two exclusions still hold
+    expect(isBareYesNo("Is it the desk or the lamp?")).toBe(false);
+    expect(isBareYesNo("Is it dark? Is it cold?")).toBe(false);
+  });
+
+  it("round-4 rules hold on every key added or changed this round", () => {
+    for (const e of entries.filter(isNewThisRound)) {
+      expect(roundFourViolations(e.path, e.value), `${e.path}: ${e.value}`).toEqual([]);
+    }
+  });
+
+  it("round-4 rules bite, and stay off what they must allow", () => {
+    expect(roundFourViolations("ui.x", "for Year 5 students")).toContain("year band (Year N)");
+    expect(roundFourViolations("ui.x", "in year three")).toContain("year band (Year one…)");
+    expect(roundFourViolations("ui.x", "MYP 3 criteria")).toContain("year band (MYP N)");
+    expect(roundFourViolations("ui.zh.x", "第三年的标准")).toContain("year band (第N年)");
+    expect(roundFourViolations("ui.x", "{done} of {total} requirements")).toContain("count template (X of Y)");
+    expect(roundFourViolations("ui.zh.x", "{total}项里{done}项")).toContain("count template (几项里几项)");
+    expect(roundFourViolations("ui.zh.x", "老师 要求")).toContain("space between Chinese characters");
+    expect(roundFourViolations("ui.zh.x", "打开 summary 看")).toContain("bare English checkpoint/summary in Chinese");
+    expect(roundFourViolations("ui.x", "G9 Design (lighting project)")).toEqual([]);
+    expect(roundFourViolations("ui.x", "Checking {total} checkpoints")).toEqual([]);
+    expect(roundFourViolations("ui.x", "Official criteria | School | Task")).toEqual([]);
+    // scope: a key the snapshot has never seen is in scope
+    expect(isNewThisRound({ path: "ui.brand_new_key", value: "x" })).toBe(true);
+    expect(isNewThisRound({ path: entries[0].path, value: entries[0].value + " changed" })).toBe(true);
   });
 
   it("no user-facing string renders internal state names", () => {

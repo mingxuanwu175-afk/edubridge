@@ -39,12 +39,18 @@ const CHROME_CANDIDATES = [
   "/usr/bin/chromium",
 ].filter(Boolean);
 
-const SHOTS = [
-  { state: "01_carry_kept", out: "j3-carry-kept.png" },
-  { state: "02_downgrade", out: "j3-visible-downgrade.png" },
-  { state: "03_summary", out: "summary.png" },
-  { state: "04_zh", out: "zh-state.png" },
-];
+// SHOT_STATES=a,b,c renders those archived states instead (file = state name).
+// Round 4 needed it: the four README states predate S2-J1 and crash the current
+// ChecklistRow (their row view models have no subElements), so the baseline is
+// rendered from states captured on the current code with ?mock=1.
+const SHOTS = process.env.SHOT_STATES
+  ? process.env.SHOT_STATES.split(",").map((state) => ({ state, out: state + ".png" }))
+  : [
+      { state: "01_carry_kept", out: "j3-carry-kept.png" },
+      { state: "02_downgrade", out: "j3-visible-downgrade.png" },
+      { state: "03_summary", out: "summary.png" },
+      { state: "04_zh", out: "zh-state.png" },
+    ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -139,11 +145,23 @@ const { sessionId } = await c.send("Target.attachToTarget", {
 });
 await c.send("Page.enable", {}, sessionId);
 await c.send("Runtime.enable", {}, sessionId);
+// SHOT_DPR=1 halves the pixel density (the round-4 baseline archive).
+// SHOT_VIEWPORT=390x844 renders at phone width (mobile metrics); SHOT_SCHEME=dark
+// emulates prefers-color-scheme. Added for the round-4 baseline (zh, en,
+// mobile, dark) so step 7 compares against the same states, same pixels.
+const [vw, vh] = (process.env.SHOT_VIEWPORT || "1280x1000").split("x").map(Number);
 await c.send(
   "Emulation.setDeviceMetricsOverride",
-  { width: 1280, height: 1000, deviceScaleFactor: 2, mobile: false },
+  { width: vw, height: vh, deviceScaleFactor: Number(process.env.SHOT_DPR || 2), mobile: vw < 768 },
   sessionId
 );
+if (process.env.SHOT_SCHEME === "dark") {
+  await c.send(
+    "Emulation.setEmulatedMedia",
+    { features: [{ name: "prefers-color-scheme", value: "dark" }] },
+    sessionId
+  );
+}
 
 let priorScript = null;
 
@@ -180,7 +198,9 @@ for (const shot of SHOTS) {
     sessionId,
     // Wait for the CHECKLIST, not merely for text. The empty input screen
     // clears any naive length threshold, which is how the bad shots passed.
-    `!!document.body.innerText.match(/checkpoints complete|个完成，共|Summary|YOUR DRAFT AS A MAP/)`,
+    // A state the app cannot render lands on the error boundary; say so
+    // instead of timing out on it (that is how the stale states hid).
+    `(() => { if (document.body.innerText.includes("Something broke on our side")) throw new Error("error boundary"); return !!document.body.innerText.match(/checkpoints complete|个完成，共|个，共|Summary|总结|YOUR DRAFT AS A MAP|Every checkpoint|每个检查点|Back to the checklist/); })()`,
     `${shot.state} content`
   );
   await sleep(1800); // entrance transitions + webfont swap

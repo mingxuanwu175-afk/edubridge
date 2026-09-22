@@ -56,13 +56,14 @@ describe("what reaches the model", () => {
         "===== ANSWER SYSTEM PROMPT + PER-CHECKPOINT SUB BLOCKS =====",
         answerPrompt,
         "",
-        "===== ANSWER JSON SCHEMA =====",
-        JSON.stringify(
-          buildAnswerJsonSchema(subElements.map((s) => s.id)),
-          null,
-          2
-        ),
-        "",
+        // One schema per checkpoint, the shape production sends: each answer
+        // call carries only the target checkpoint's own sub-element ids. The
+        // dump used to show one map of all ten, a request never made.
+        ...pack.criterion.checkpoints.flatMap((c) => [
+          `===== ANSWER JSON SCHEMA — ${c.id} =====`,
+          JSON.stringify(buildAnswerJsonSchema((c.sub_elements ?? []).map((s) => s.id)), null, 2),
+          "",
+        ]),
       ].join("\n"),
       "utf8"
     );

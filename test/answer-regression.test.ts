@@ -3,8 +3,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getContentPack, getUiCopy } from "@/content/registry";
 import { callAnswerJudgment } from "@/lib/ai/answer";
+import type { AnswerVerdict } from "@/lib/ai/answer-schema";
+import { analysisModel } from "@/lib/ai/client";
+import { analysisEffort } from "@/lib/ai/effort";
+import { mergeStates } from "@/lib/subdisplay";
 import { applyAnswerGates } from "@/lib/answer-merge";
-import { composeSubElementRevise, resolveAnswerRevise } from "@/lib/answer-copy";
+import { resolveAnswerRevise, selectAnswerRevise } from "@/lib/answer-copy";
 import type { DowngradeCause } from "@/lib/types";
 import {
   ANSWER_FIXTURES_ALL,
@@ -59,6 +63,8 @@ interface Observation {
   copyText: string;
   copyFrom: string;
   pass: boolean | null; // null = record-only fixture
+  /** the model's own verdict, kept for replay through the host side (round 4) */
+  rawVerdict: AnswerVerdict;
 }
 
 async function observe(f: AnswerFixture, run: number): Promise<Observation> {
@@ -86,18 +92,35 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
     draftText: FA_DRAFT,
     frame: FA_FRAME,
   });
-  // Report what the ROUTE would render, not just the cause-keyed row. The
-  // partial-credit sentence is composed ahead of the cause copy, so a report
-  // that only shows resolveAnswerRevise() shows a sentence the student would
-  // never see — which is exactly how the last run made a fixed copy defect
-  // look unfixed.
+  // Report what the ROUTE renders, through the route's own selection
+  // (round 4, B1/B2). Until then this runner composed the partial sentence
+  // AHEAD of the cause copy while the route puts the cause first, so the
+  // FA-1/FA-3/FA-5 reports showed a sentence no student ever saw. Inputs are
+  // the route's for a first attempt with nothing on the board: not degraded
+  // (a failed call throws here), not stopped (one attempt cannot spend a
+  // budget), and the board is this answer's own report.
   const copy = resolveAnswerRevise(pack.feedback, "en", f.pointId, assessed.cause);
-  const composed = composeSubElementRevise(
-    getUiCopy("en").revise,
-    (cp.sub_elements ?? []).map((se) => ({ id: se.id, label: se.label_en })),
-    assessed.subElements
+  const boardHere = mergeStates({}, assessed.subElements);
+  const boardPresent = new Set(
+    Object.entries(boardHere)
+      .filter(([, v]) => v === "present")
+      .map(([id]) => id)
   );
-  const rendered = composed ?? copy.text;
+  const subs = cp.sub_elements ?? [];
+  const selected = selectAnswerRevise({
+    feedback: pack.feedback,
+    revise: getUiCopy("en").revise,
+    lang: "en",
+    pointId: f.pointId,
+    cause: assessed.cause,
+    degraded: false,
+    stopped: false,
+    allLitOnBoard: subs.length > 0 && subs.every((se) => boardPresent.has(se.id)),
+    subElements: subs.map((se) => ({ id: se.id, label: se.label_en })),
+    states: assessed.subElements,
+    boardPresent,
+  });
+  const rendered = selected.text;
 
   const subOk = Object.entries(f.expectSubElements ?? {}).every(([id, want]) => {
     const allowed = Array.isArray(want) ? want : [want];
@@ -127,10 +150,16 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
     sourceAnswerId: assessed.sourceAnswerId,
     subElements: assessed.subElements,
     copyKey: copy.key,
+    // Unchanged meaning: does the recorded cause have a truthful sentence at
+    // all (the copy table), whichever branch ended up rendering.
     copyContradicts: copy.contradicts,
     copyText: rendered,
-    copyFrom: composed ? "sub-element partial" : copy.key ?? "per-checkpoint",
+    copyFrom:
+      selected.from === "cause" || selected.from === "per-checkpoint"
+        ? selected.key ?? "per-checkpoint"
+        : selected.from,
     pass,
+    rawVerdict: verdict,
   };
 }
 
@@ -139,20 +168,45 @@ describe.skipIf(!enabled)("FA battle — answer path, 9 fixtures x 3 runs", () =
     "runs the family three times and holds every gate",
     { timeout: 15 * 60 * 1000 },
     async () => {
-      const observations: Observation[] = [];
-      for (let run = 1; run <= RUNS; run++) {
-        for (const f of ANSWER_FIXTURES_ALL) {
-          observations.push(await observe(f, run));
-        }
-      }
-
-      // Evidence first, assertions second.
+      const model = analysisModel();
+      const effort = analysisEffort();
+      const startedAt = Date.now();
       const dir = join(process.cwd(), "test", "results");
       mkdirSync(dir, { recursive: true });
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+
+      const observations: Observation[] = [];
+      try {
+        for (let run = 1; run <= RUNS; run++) {
+          for (const f of ANSWER_FIXTURES_ALL) {
+            observations.push(await observe(f, run));
+          }
+        }
+      } catch (err) {
+        // A battle that dies mid-flight keeps what it already paid for, as the
+        // scan runner does — the next attempt starts from evidence, not zero.
+        writeFileSync(
+          join(dir, `fa-battle-PARTIAL-${stamp}.json`),
+          JSON.stringify(
+            { aborted: String(err instanceof Error ? err.message : err), model, effort, observations },
+            null,
+            2
+          )
+        );
+        throw err;
+      }
+      const durationMs = Date.now() - startedAt;
+      // Every observation with the model's raw verdict, for replay (round 4).
+      writeFileSync(
+        join(dir, `fa-battle-${stamp}.json`),
+        JSON.stringify({ model, effort, durationMs, observations }, null, 2)
+      );
+
+      // Evidence first, assertions second.
       const lines: string[] = [
         "# FA battle — answer path (Sprint 2 Batch 0)",
         "",
-        `runs: ${RUNS} · fixtures: ${ANSWER_FIXTURES_ALL.length}`,
+        `runs: ${RUNS} · fixtures: ${ANSWER_FIXTURES_ALL.length} · model: ${model} · effort: ${effort} · ${Math.round(durationMs / 1000)}s`,
         "",
         "| run | fixture | status | cause | applied | sub-elements | span from | copy key | contradicts | gate |",
         "|---|---|---|---|---|---|---|---|---|---|",

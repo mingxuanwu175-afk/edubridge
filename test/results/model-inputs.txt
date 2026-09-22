@@ -805,7 +805,7 @@ sub_element ids for this checkpoint:
   sub:evidence.supports_problem
 
 
-===== ANSWER JSON SCHEMA =====
+===== ANSWER JSON SCHEMA — persona =====
 {
   "type": "object",
   "additionalProperties": false,
@@ -866,7 +866,64 @@ sub_element ids for this checkpoint:
             "absent",
             "unclear"
           ]
-        },
+        }
+      }
+    },
+    "evidence_span": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
+
+===== ANSWER JSON SCHEMA — problem =====
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "reason_code",
+    "frame_link",
+    "evidence_role",
+    "sub_elements",
+    "evidence_span"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "satisfied",
+        "missing"
+      ]
+    },
+    "reason_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "frame_link": {
+      "type": "string",
+      "enum": [
+        "same",
+        "different",
+        "unclear"
+      ]
+    },
+    "evidence_role": {
+      "type": "string",
+      "enum": [
+        "problem_exists",
+        "supports_justification",
+        "unclear"
+      ]
+    },
+    "sub_elements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
         "sub:problem.stated_deficiency": {
           "type": "string",
           "enum": [
@@ -882,7 +939,64 @@ sub_element ids for this checkpoint:
             "absent",
             "unclear"
           ]
-        },
+        }
+      }
+    },
+    "evidence_span": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
+
+===== ANSWER JSON SCHEMA — context =====
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "reason_code",
+    "frame_link",
+    "evidence_role",
+    "sub_elements",
+    "evidence_span"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "satisfied",
+        "missing"
+      ]
+    },
+    "reason_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "frame_link": {
+      "type": "string",
+      "enum": [
+        "same",
+        "different",
+        "unclear"
+      ]
+    },
+    "evidence_role": {
+      "type": "string",
+      "enum": [
+        "problem_exists",
+        "supports_justification",
+        "unclear"
+      ]
+    },
+    "sub_elements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
         "sub:context.place": {
           "type": "string",
           "enum": [
@@ -898,7 +1012,64 @@ sub_element ids for this checkpoint:
             "absent",
             "unclear"
           ]
-        },
+        }
+      }
+    },
+    "evidence_span": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
+
+===== ANSWER JSON SCHEMA — justification =====
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "reason_code",
+    "frame_link",
+    "evidence_role",
+    "sub_elements",
+    "evidence_span"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "satisfied",
+        "missing"
+      ]
+    },
+    "reason_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "frame_link": {
+      "type": "string",
+      "enum": [
+        "same",
+        "different",
+        "unclear"
+      ]
+    },
+    "evidence_role": {
+      "type": "string",
+      "enum": [
+        "problem_exists",
+        "supports_justification",
+        "unclear"
+      ]
+    },
+    "sub_elements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
         "sub:justification.consequence": {
           "type": "string",
           "enum": [
@@ -914,7 +1085,64 @@ sub_element ids for this checkpoint:
             "absent",
             "unclear"
           ]
-        },
+        }
+      }
+    },
+    "evidence_span": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
+
+===== ANSWER JSON SCHEMA — evidence =====
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "reason_code",
+    "frame_link",
+    "evidence_role",
+    "sub_elements",
+    "evidence_span"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "satisfied",
+        "missing"
+      ]
+    },
+    "reason_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "frame_link": {
+      "type": "string",
+      "enum": [
+        "same",
+        "different",
+        "unclear"
+      ]
+    },
+    "evidence_role": {
+      "type": "string",
+      "enum": [
+        "problem_exists",
+        "supports_justification",
+        "unclear"
+      ]
+    },
+    "sub_elements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
         "sub:evidence.checkable_source": {
           "type": "string",
           "enum": [
