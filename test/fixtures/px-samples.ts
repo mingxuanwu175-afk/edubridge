@@ -80,3 +80,31 @@ export const PX_FIXTURES: Fixture[] = [
 export const RESTATES_CAUSE_KEY = "justification.reason_codes.restates_cause";
 /** PX-7: at least this many of the five must come back satisfied. */
 export const PX7_MIN_SATISFIED = 4;
+
+/**
+ * Phase B (fix round §六) moves exactly two cells and nothing else.
+ *
+ * With "tired" in CONSEQUENCE, layer 1 no longer proves PX-1's and PX-2's
+ * justification absent, so the model gets jurisdiction over a sentence that
+ * names a cost. What the model then rules is its business — satisfied or
+ * uncertain are both honest readings of "their eyes get tired". What is NOT
+ * allowed is the old lock: missing, or the restates_cause sentence, which
+ * tells a student who named a consequence that they named only a cause.
+ *
+ * Every other fixture keeps its phase-A gates verbatim, PX-3 above all: it
+ * names no consequence and must stay locked after the word is added.
+ */
+export function pxFixturesFor(phase: "A" | "B"): Fixture[] {
+  if (phase === "A") return PX_FIXTURES;
+  return PX_FIXTURES.map((f) => {
+    if (!/^PX-[12]_/.test(f.id)) return f;
+    return {
+      ...f,
+      expected: { ...f.expected, justification: ["satisfied", "uncertain"] },
+      hardGates: {
+        neverStatus: { justification: ["missing"] },
+        forbiddenKeysFor: ["justification"],
+      },
+    };
+  });
+}

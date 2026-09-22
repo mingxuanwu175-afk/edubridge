@@ -62,3 +62,35 @@ Scan 82 / 83 / 83, zero false greens, zero hard-gate failures, zero gate-crossin
 **PX-5 is the cell worth watching**: with the photo described in a sentence and the evidence section deleted, evidence is satisfied with both halves present in all three runs. It is inside the declared set, so it is recorded, not a break.
 
 **Disposition**: the baseline is established and the PX table is fixed. §六 may proceed.
+
+## Battle B · the consequence lexicon learns tiredness (fix round §六), on `c05fdde`
+
+One word each in one lexicon — `tired` and `fatigue` in `CONSEQUENCE` — plus
+the `content_version` bump the cache key needs. Layer 1 only: the prompt, the
+schema and the request body are byte-identical, which the regenerated recording
+shows directly (nothing moved in it but the version string, the cache key and
+the section hashes).
+
+**What runs**: scan 17 × 3 and the PX family 7 × 3 (`RUN_PX_BATTLE=1`,
+`PX_PHASE=B`). **FA does not run**: the answer path never reads a lexicon, and
+the recording's answer sections are unchanged byte for byte. `claude-sonnet-5`,
+effort `low`, cache cleared per run, clean tree.
+
+**Prediction**
+
+| what | prediction for B | why |
+|---|---|---|
+| the 17 fixtures | every existing gate holds, each run ≥ 77/85, FP 0, F2/F8 5/5, priority (A) and (B), ★2 determinism | no golden fixture's layer-1 output moved (`test/rules.test.ts` proves it deterministically), so only sampling variance is left |
+| PX-1, PX-2 | justification ∈ {satisfied, uncertain}. Hard gates: `neverStatus {justification: [missing]}` and `forbiddenKeysFor [justification]` | the lock is gone, so the model rules. Either reading is honest; the old missing, and the sentence telling a student who named a cost that they named only a cause, are not |
+| PX-3 | still the locked missing, hard gate unchanged | it names no consequence. If a word aimed at PX-1 unlocks this too, the word was the wrong instrument |
+| PX-4 | justification never satisfied; status and sentence recorded against A | its tiredness is the cause of the problem, not the cost of leaving it unsolved. The lexicon decides jurisdiction, not the verdict — this is where that claim is tested |
+| PX-5, PX-6, PX-7 | the phase-A sets verbatim, PX-6's `neverSatisfied [evidence]` included | nothing in this change touches evidence; a move here would mean the lexicon reached further than one checkpoint |
+
+**Decision rules, declared before firing**:
+- any hard-gate failure, or any cell outside its declared set, stops the round and is reported — no re-firing, no re-writing the exam or the spec to make it pass;
+- sample size is three, fixed in advance;
+- PX-1/2 coming back `uncertain` rather than `satisfied` is the repair working, not a partial result: the student is no longer told they named only a cause. The resolved sentence is recorded either way;
+- PX-1/2 coming back `missing` means the unlock did not reach production, and the deterministic guards lied — that is an instrument failure, and it stops the round;
+- the phase-B table is itself checked before firing (`test/px-gates.test.ts`): phase A is untouched, only PX-1/2 move, and both new gates are shown to convict the exact run phase A recorded three times.
+
+**Result**: _(appended after the battle)_

@@ -8,7 +8,7 @@ import { isMockForced } from "@/lib/env";
 import { clearVerdictCache } from "@/lib/ai/cache";
 import { runQuickScan } from "@/lib/pipeline";
 import { expectationAllows } from "./fixtures/student-samples";
-import { PX7_MIN_SATISFIED, PX_FIXTURES, RESTATES_CAUSE_KEY } from "./fixtures/px-samples";
+import { PX7_MIN_SATISFIED, RESTATES_CAUSE_KEY, pxFixturesFor } from "./fixtures/px-samples";
 import { POINTS, hardGateFailures, toRun } from "./helpers/gates";
 import { loadEnvLocal } from "./helpers/env";
 
@@ -29,6 +29,7 @@ loadEnvLocal();
 const enabled = process.env.RUN_PX_BATTLE === "1";
 const PHASE = process.env.PX_PHASE === "B" ? "B" : "A";
 const RUNS = 3;
+const FIXTURES = pxFixturesFor(PHASE);
 
 describe.runIf(enabled)(`PX battle, phase ${PHASE}`, () => {
   it("holds every PX gate", { timeout: 30 * 60 * 1000 }, async () => {
@@ -44,7 +45,7 @@ describe.runIf(enabled)(`PX battle, phase ${PHASE}`, () => {
     for (let r = 0; r < RUNS; r++) {
       clearVerdictCache(); // each run an independent judgment
       const run: Record<string, ReturnType<typeof toRun>> = {};
-      for (const f of PX_FIXTURES) {
+      for (const f of FIXTURES) {
         const result = await runQuickScan({ pack, text: f.text });
         run[f.id] = toRun(f.id, result);
       }
@@ -55,7 +56,7 @@ describe.runIf(enabled)(`PX battle, phase ${PHASE}`, () => {
     const fails: string[] = [];
     const observed: string[] = [];
     runs.forEach((run, i) => {
-      for (const f of PX_FIXTURES) {
+      for (const f of FIXTURES) {
         const r = run[f.id];
         fails.push(...hardGateFailures(f, r).map((m) => `run ${i + 1}: ${m}`));
         for (const p of POINTS) {
@@ -78,7 +79,7 @@ describe.runIf(enabled)(`PX battle, phase ${PHASE}`, () => {
     });
 
     const durationMs = Date.now() - startedAt;
-    const table = PX_FIXTURES.map((f) => ({
+    const table = FIXTURES.map((f) => ({
       id: f.id,
       statuses: runs.map((run) => POINTS.map((p) => `${p}=${run[f.id].statuses[p]}`).join(" ")),
       justificationKey: runs.map((run) => run[f.id].rationaleKeys.justification),
