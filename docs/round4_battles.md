@@ -157,3 +157,26 @@ and the FP gate, zero gate-crossing flips, F15 identical ×3, the three-run aver
   byte-identical → stop and report.
 
 **Result**: _(appended after the battle)_
+
+**Result (fired 2026-09-22 17:57 SGT, after the prediction commit 49cd26c) — BRANCH A: every gate green.**
+
+Scan — `claude-sonnet-5`, effort `low`, 451 s; `test/results/regression-2026-09-22T10-05-14-464Z.json` (raw verdicts included).
+
+| run | points | FP gate | hard gates | F2 / F8 | priority (A) | priority (B) |
+|---|---|---|---|---|---|---|
+| 1 | 82/85 | 0 | 0 | 5/5 / 5/5 | clean (17/17) | 8/8 in scope |
+| 2 | 84/85 | 0 | 0 | 5/5 / 5/5 | clean (17/17) | 9/9 in scope |
+| 3 | 83/85 | 0 | 0 | 5/5 / 5/5 | clean (17/17) | 8/8 in scope |
+
+- Average 83.00 ≥ 80.67. Gate-crossing flips: **0**. F15 identical ×3. F10.evidence satisfied / satisfied / satisfied.
+- In-set flips (legal under ★2), 4: `F3_selfrating_persona.context: uncertain/satisfied/satisfied`;
+  `F3_selfrating_persona.evidence: uncertain/missing/missing`; `F7_sourced_but_faceless.evidence: satisfied/satisfied/uncertain`;
+  `F8_second_language.evidence: uncertain/uncertain/satisfied`.
+
+FA — 70 s; `test/results/fa-battle-2026-09-22T10-05-35-300Z.json`: 9/9 ×3, every fixture identical across the
+three runs (FA-1/FA-5 missing · artifact_reference, FA-3 missing · coherence_mismatch, FA-2/FA-7/FA-9
+satisfied, FA-4/FA-6/FA-8 missing). This also supplies battle 2's unfired FA half.
+
+**Disposition (branch A, as ruled)**: battle 2's F10.evidence miss is recorded as sampling variance —
+1 miss in the 15 runs of the current code so far (82/81/83, the 32ca035 confirmation, battles 1–3).
+Step 3 is accepted; the round continues to step 4. No further battle for step 3.
