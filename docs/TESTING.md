@@ -20,12 +20,29 @@ $env:RUN_REGRESSION="1"; npx vitest run test/regression.test.ts
 
 Authoritative gates: `docs/V1_SPRINT1_SPEC.md` J7 — 17 fixtures / 85 verdict
 points, ≥77/85 on each of 3 runs, every hard gate independently green
-(F1-F10 legacy set intact: FP-satisfied = 0 on F1/F3/F5/F6/F7, F2/F8 exact,
+(F1-F10 legacy set intact: FP-satisfied = 0 on F1/F3/F5/F6/F7/F10 — the code's
+`FP_GATE`, F10 admitted by S2-J4 on 2026-08-08 — F2/F8 exact,
 F9 J/E never satisfied, F10 E satisfied; new-fixture hard gates per the J7
 table; new fixtures' expected_priority is recorded, not gated). Determinism per
 the ★2 protocol: flips legal only within expectation sets or adjacent non-hard
 tiers; a gate-crossing flip in any run fails everything. Reports land in
 `test/results/`.
+
+The answer path has its own battle under the same discipline — FA family,
+9 fixtures ×3, one full run:
+
+```powershell
+$env:RUN_ANSWER_BATTLE="1"; npx vitest run test/answer-regression.test.ts
+```
+
+Gates, every run independently: each gated fixture matches status AND cause;
+FA-1/FA-3/FA-5 never satisfied; the FA-9 withdraw-and-rewrite tripwire; FA-6's
+declared sub-element floor, with its sentence from the partial-credit branch;
+no rendered sentence contradicts the cause it was chosen for.
+
+After a paid run in PowerShell, clear the variable (`Remove-Item Env:RUN_REGRESSION`,
+`Remove-Item Env:RUN_ANSWER_BATTLE`): `$env:` persists for the whole terminal session,
+and the next `npm test` would otherwise fire another battle.
 
 ### The priority gate (reformed 2026-08-08, architect ruling)
 

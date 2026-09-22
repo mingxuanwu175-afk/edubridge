@@ -26,7 +26,7 @@ model (the degraded banner carried the incident; judgment was never faked).
 npm install
 npm run dev        # http://localhost:3000
 npm test           # offline suite (content, rules, logic, red lines, submit)
-$env:RUN_REGRESSION="1"; npx vitest run test/regression.test.ts   # paid 10-fixture regression
+$env:RUN_REGRESSION="1"; npx vitest run test/regression.test.ts   # paid scan battle: 17 fixtures ×3 (answer path: RUN_ANSWER_BATTLE=1 … test/answer-regression.test.ts, 9 ×3)
 ```
 
 `.env.local` needs `ANTHROPIC_API_KEY` for the real pipeline; without it the app runs degraded by design.

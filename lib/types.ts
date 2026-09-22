@@ -147,16 +147,14 @@ export const SubElementSchema = z.object({
   label_en: z.string(),
   label_zh: z.string(),
   /**
-   * The DEFINITION, shipped verbatim into both prompts (S2-J1 fix, 2026-08-08):
-   * the model was previously handed bare ids and had to guess a sub-element's
-   * meaning from its slug, which is how a bare count failed to register as a
-   * checkable source. Content pack stays the single source of truth — the
-   * prompt builders assemble, they never re-describe.
+   * The DEFINITION of a half — and NOT a judgment input. It was shipped into
+   * both prompts once (S2-J1, 2026-08-08) and measured: it did not move the
+   * cell it was aimed at and collapsed evidence toward "missing", because the
+   * model read the definitions as criteria. Reverted the same day. Two pins in
+   * test/prompt-dump.test.ts keep it out of both prompts; reintroducing it is
+   * a judgment change and needs the full battle (CLAUDE.md).
    *
-   * Consequence to remember: this field is now a JUDGMENT INPUT. Editing it is
-   * a prompt change and triggers the full battle.
-   *
-   * It is still never RENDERED. `label_*` is the only student-facing string;
+   * It is never RENDERED either. `label_*` is the only student-facing string;
    * a definition on screen would be a menu of content directions (red line 3).
    */
   note: z.string().optional(),

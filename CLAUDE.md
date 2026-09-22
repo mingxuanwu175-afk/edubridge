@@ -87,7 +87,8 @@ History, never current state: `docs/TECH_SPEC.md` (demo-era architecture; the in
 ## Testing requirements
 
 - Every `lib/` function gets a vitest unit test. Components: test the reducer, not pixels.
-- **Fixture regression is mandatory after any change to prompt/lexicon/model/merge/schema — as ONE full battle, never single-fixture reruns** (17 fixtures / 85 verdict points, gates per `docs/V1_SPRINT1_SPEC.md` J7 + `docs/TESTING.md`): every run ≥77/85 ×3; zero false-positive `satisfied` on F1/F3/F5/F6/F7; F2/F8 exact 5/5; F9 justification/evidence never `satisfied`; F10 evidence `satisfied`; priority 10/10 scoped to F1-F10; per-fixture hard gates incl. F11's `forbidden_copy_keys` assertion, F13 coherence causes, F14/F15 zero-coherence, FE-R2 tripwires; determinism per the ★2 protocol (set/adjacent flips legal, gate-crossing flips fatal; F15 must be ×3 identical).
+- **Fixture regression is mandatory after any change to prompt/lexicon/model/merge/schema — as ONE full battle, never single-fixture reruns** (17 fixtures / 85 verdict points, gates per `docs/V1_SPRINT1_SPEC.md` J7 + `docs/TESTING.md`): every run ≥77/85 ×3; zero false-positive `satisfied` on F1/F3/F5/F6/F7/F10 (`FP_GATE` in `test/helpers/gates.ts`); F2/F8 exact 5/5; F9 justification/evidence never `satisfied`; F10 evidence `satisfied`; priority per the 2026-08-08 reform — (A) on all 17 fixtures every run, the reported priority equals `priorityOf(observed statuses)` (a break is a bug, never a sample), and (B) only where every cell of an F1-F10 fixture lands inside its declared expectation set must the priority equal the expected one; per-fixture hard gates incl. F11's `forbidden_copy_keys` assertion, F13 coherence causes, F14/F15 zero-coherence, FE-R2 tripwires; determinism per the ★2 protocol (set/adjacent flips legal, gate-crossing flips fatal; F15 must be ×3 identical). Command: `RUN_REGRESSION=1 npx vitest run test/regression.test.ts`.
+- **The FA battle is the answer path's equivalent, same discipline** (9 fixtures ×3, one full run, never a single fixture to green): `RUN_ANSWER_BATTLE=1 npx vitest run test/answer-regression.test.ts`. Gates, every run independently: each gated fixture matches status AND cause; FA-1/FA-3/FA-5 never `satisfied`; the FA-9 withdraw-and-rewrite tripwire (a protected prompt sentence must not refuse it); FA-6's declared sub-element floor, and its sentence comes from the partial-credit branch, never an absence claim; no rendered sentence contradicts the cause it was chosen for.
 - **An inertness argument does not exempt a change from the battle — it may only defer it.**
   When a merge/prompt/schema edit is claimed not to affect judgment (e.g. an added output
   field computed from an already-derived value, cache key and prompt untouched), the battle
@@ -153,7 +154,7 @@ History, never current state: `docs/TECH_SPEC.md` (demo-era architecture; the in
 
 ## Env
 
-`.env.local`: `ANTHROPIC_API_KEY` (never commit; `.env.example` documents), `ANALYSIS_MODEL` (default claude-sonnet-5), `MOCK_MODE`. Vercel: same vars + `maxDuration=30` in both API routes.
+`.env.local`: `ANTHROPIC_API_KEY` (never commit; `.env.example` documents), `ANALYSIS_MODEL` (default claude-sonnet-5), `MOCK_MODE`. Vercel: same vars + `maxDuration=30` in every API route (`/api/analyze`, `/api/answer`, and `/api/teacher` added in round 4).
 
 ## Commits
 
