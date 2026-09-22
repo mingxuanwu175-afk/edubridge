@@ -21,6 +21,7 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
   - **The Evidence question's "what to include"** names what other people can check.
   - **The Chinese persona is no longer a 他**: 36 lines across the question bank, the feedback pack and the teacher pack. 他们 (other people), 他人 and 其他 are a different word and stay — a guard over every student-visible Chinese string proves it, and bites on a planted 他的年龄.
   - Four of the declarations are rendered sentences: their new form is PREDICTED from the old one plus the declared templates and labels, never copied out of the regenerated file.
+- **Step 3 — "a quantified claim was detected" fired on any digit.** A tester whose only numbers were an age and a grade was told the tool had found a quantified claim with nothing behind it. The flag now recognises statistical shapes only: a percentage, an N of M, or a fraction. The recording cannot see this fix — no scenario in it changes — so the unit test is the whole evidence, and it is written to fail against the old rule.
 ### ROUND 4 — judgment layer parameterised; official and teacher layers (2026-09-22 →, in progress)
 
 - **Step 0 — housekeeping.** The architect's 09-22 doc pass committed as written. The

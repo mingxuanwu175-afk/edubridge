@@ -167,7 +167,7 @@ describe("scan-path membership, probed on every checkpoint", () => {
     const withVariant = PIDS.filter((id) =>
       resolveRationale(pack.feedback, "en", {
         pointId: id, status: "missing", anchorStatus: null, reasonCode: null, cause: null,
-        coldStart: true, coldStartReasonCode: M.coldStartVariant.reasonCode, textHasNumerals: false,
+        coldStart: true, coldStartReasonCode: M.coldStartVariant.reasonCode, textHasQuantifiedClaim: false,
       }).key?.endsWith(`.if_${M.coldStartVariant.reasonCode}`)
     );
     expect(withVariant).toEqual([M.coldStartVariant.target]);

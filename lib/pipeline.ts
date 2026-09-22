@@ -13,7 +13,7 @@ import { runMockScan } from "./mock";
 import { carriedPointIds } from "./carry";
 import {
   anchorStatusFor,
-  hasNumerals,
+  hasQuantifiedClaim,
   resolveRationale,
   type Lang,
 } from "./copy";
@@ -157,7 +157,7 @@ function rulesOnlyResult(
   }
 
   const coldStart = ordered.every((cp) => statuses[cp.id] === "missing");
-  const numerals = hasNumerals(input.text);
+  const numerals = hasQuantifiedClaim(input.text);
   const variant = pack.criterion.judgment_rules.cold_start_variant;
   const coldStartReason = variant
     ? rules.points.find((p) => p.pointId === variant.source_checkpoint)?.reasonCode ?? null
@@ -175,7 +175,7 @@ function rulesOnlyResult(
       cause: null,
       coldStart,
       coldStartReasonCode: coldStartReason,
-      textHasNumerals: numerals,
+      textHasQuantifiedClaim: numerals,
     });
     const prev = carried.has(cp.id) ? prevById.get(cp.id) : undefined;
     return {
@@ -229,7 +229,7 @@ function lastResortResult(input: ScanInput, lang: Lang): AnalysisResult {
       cause: null,
       coldStart: true,
       coldStartReasonCode: null,
-      textHasNumerals: false,
+      textHasQuantifiedClaim: false,
     });
     return {
       pointId: cp.id,

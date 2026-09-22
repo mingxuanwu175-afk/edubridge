@@ -29,8 +29,8 @@ export interface RationaleContext {
   /** reason code carried by the problem checkpoint (cold-start persona variant) */
   /** reason code of the pack's cold_start_variant source checkpoint, if any */
   coldStartReasonCode: string | null;
-  /** whether the student text contains numerals (quantified-unsourced variant) */
-  textHasNumerals: boolean;
+  /** whether the student text carries a statistic (quantified-unsourced variant) */
+  textHasQuantifiedClaim: boolean;
 }
 
 export interface ResolvedRationale {
@@ -95,7 +95,7 @@ export function resolveRationale(
     const base = `${ctx.pointId}.reason_codes.${ctx.reasonCode}`;
     if (typeof rc === "string") return { key: base, text: rc };
     if (rc && typeof rc === "object") {
-      return ctx.textHasNumerals
+      return ctx.textHasQuantifiedClaim
         ? { key: `${base}.quantified`, text: rc.quantified }
         : { key: `${base}.default`, text: rc.default };
     }
@@ -180,6 +180,19 @@ export function anchorStatusFor(
   return statuses[cp.anchor] ?? "missing";
 }
 
-export function hasNumerals(text: string): boolean {
-  return /\d/.test(text);
+/**
+ * Does the text carry a STATISTICAL claim — a percentage, an N of M, or a
+ * fraction? (fix round §四.)
+ *
+ * It used to be "does the text contain a digit". A persona tester whose only
+ * numbers were "Age: 14" and "grade 9" was told a quantified claim had been
+ * found with nothing behind it — about a claim they never made. An age is not
+ * a statistic. The flag feeds the same copy variant as before; only what
+ * counts as quantified has changed.
+ */
+export function hasQuantifiedClaim(text: string): boolean {
+  const percentage = /\d+(?:\.\d+)?\s*%/;
+  const nOfM = /\b\d+\s*(?:out\s+of|of)\s*\d+\b/i;
+  const fraction = /\b\d+\s*\/\s*\d+\b/;
+  return percentage.test(text) || nOfM.test(text) || fraction.test(text);
 }

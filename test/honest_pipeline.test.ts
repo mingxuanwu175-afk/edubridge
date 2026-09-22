@@ -546,7 +546,7 @@ describe("cause-first copy resolution", () => {
       cause: "anchor_unconfirmed",
       coldStart: false,
       coldStartReasonCode: null,
-      textHasNumerals: false,
+      textHasQuantifiedClaim: false,
     });
     expect(resolved.key).toBe("by_cause.justification.anchor_unconfirmed");
   });

@@ -175,7 +175,7 @@ describe("selectRationale", () => {
     reasonCode: null as string | null,
     coldStart: false,
     coldStartReasonCode: null as string | null,
-    textHasNumerals: false,
+    textHasQuantifiedClaim: false,
   };
 
   it("cold start persona uses the neutral default without build intent", () => {
@@ -199,14 +199,14 @@ describe("selectRationale", () => {
     expect(text).toContain("names something to be made");
   });
 
-  it("unsourced_claim branches on numerals (addendum §4)", () => {
+  it("unsourced_claim branches on whether the text carries a statistic (addendum §4; fix round §四)", () => {
     const quantified = selectRationale(pack.feedback, "en", {
       ...base,
       pointId: "evidence",
       status: "uncertain",
       anchorStatus: "satisfied",
       reasonCode: "unsourced_claim",
-      textHasNumerals: true,
+      textHasQuantifiedClaim: true,
     });
     expect(quantified).toContain("quantified claim");
     const plain = selectRationale(pack.feedback, "en", {

@@ -5,7 +5,7 @@ import { matchAny } from "./rules/signals";
 import type { AiVerdict } from "./ai/schema";
 import {
   anchorStatusFor,
-  hasNumerals,
+  hasQuantifiedClaim,
   resolveRationale,
   type Lang,
 } from "./copy";
@@ -424,7 +424,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   }
 
   const coldStart = ordered.every((cp) => statuses[cp.id] === "missing");
-  const numerals = hasNumerals(studentText);
+  const numerals = hasQuantifiedClaim(studentText);
   const variant = jr.cold_start_variant;
   const coldStartReason = variant ? working[variant.source_checkpoint]?.reasonCode ?? null : null;
 
@@ -441,7 +441,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       cause: isCarryOrSkip ? null : w.cause,
       coldStart,
       coldStartReasonCode: coldStartReason,
-      textHasNumerals: numerals,
+      textHasQuantifiedClaim: numerals,
     });
     // Carried points RETAIN their earned quote and sentence anchor (J3②) —
     // the judgment transports, not just the checkmark.

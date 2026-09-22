@@ -1,7 +1,7 @@
 import type { ContentPack } from "@/content/registry";
 import {
   anchorStatusFor,
-  hasNumerals,
+  hasQuantifiedClaim,
   resolveRationale,
   type Lang,
 } from "./copy";
@@ -96,7 +96,7 @@ export function runMockScan(
   const coldStart = criterion.checkpoints.every(
     (cp) => statuses[cp.id] === "missing"
   );
-  const numerals = hasNumerals(text);
+  const numerals = hasQuantifiedClaim(text);
 
   const assessments: PointAssessment[] = criterion.checkpoints
     .slice()
@@ -114,7 +114,7 @@ export function runMockScan(
         coldStartReasonCode: criterion.judgment_rules.cold_start_variant
           ? reasonCodes[criterion.judgment_rules.cold_start_variant.source_checkpoint] ?? null
           : null,
-        textHasNumerals: numerals,
+        textHasQuantifiedClaim: numerals,
       });
       const quote = status === "satisfied" ? quotes[cp.id] ?? null : null;
       return {
