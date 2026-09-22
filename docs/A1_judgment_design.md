@@ -1,3 +1,5 @@
+> ⚠ **题库真相已迁移**：题目以 `docs/sprint2_question_rewrite_master.md`（v1.3.0 联合终稿）与 `content/questions/A1.json` 为准，**本文题目部分严禁再作粘贴源**；规则词表与判定设计部分仍为有效出处。
+
 I have what I need. The teacher deck is decisive on the naming question — let me note the key finding before laying out the design.
 
 **Ground-truth confirmed from `Gr10 PCUP Project 25-26 Criterion A - Copy.pptx`:** slides 5–24 are titled **"Criterion A1 – Identify a need"** in the teacher's own hand. Slide 41 is **"Criterion A4 – Design Brief"**. Slides 21–24 make "Problem Statement" the A1 deliverable. Slide 31 carries the four rubric strands verbatim. So the naming caveat is not a judgment call — the teacher's material already settles it.

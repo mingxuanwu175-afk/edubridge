@@ -1,5 +1,7 @@
 # A2 判定设计（2026-08-13 · 架构师 · 待产品负责人审考点）
 
+> ⛔ **作废（2026-09-22）**：2026-08-13 的早期草稿（3 格 × 2 点），已被推翻，**不得作为任何依据**。A2 现行设计按产品负责人要求暂不落盘；已定裁定见 `docs/ROADMAP_V2.md` §0，点数法则见 `docs/DESIGN_LAWS.md` §二推论 A，两层与年段见 §六。
+
 > A2 = MYP Design Criterion A strand ii："identify and prioritize the primary and secondary research
 > needed to develop a solution to the problem"。band 阶梯：3-4 指出部分调研 → 5-6 一手二手都指出 →
 > 7-8 指出且**分主次**。本文只定考点与机制；题目在考点批准后按 ROADMAP_V2 流水线联合撰写。

@@ -1,5 +1,7 @@
 # 开工 Prompt（新会话第一条消息，工作目录 = C:\Users\明轩\edubridge）
 
+> 📁 **历史档案**（2026-08-05 demo 冲刺的第一条开工令）。勿作现状依据。现状入口：`docs/ROADMAP_V2.md` §0。
+
 ---
 
 你要在这个仓库里构建 EduBridge demo——一个 IB MYP Design 作业的 checkpoint 诊断工具（A1 criterion + Quick Check 循环）。所有需求、架构、内容数据、时间表都已经写好在文档里，你的任务是**执行**，不是重新设计。截止时间：2026-08-06 20:00。

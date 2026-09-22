@@ -1,5 +1,7 @@
 # EduBridge Tech Spec / Architecture Doc — Demo (A1 Quick Check)
 
+> ⚠ **半过时**：demo 时期的架构说明。架构不变量以 `CLAUDE.md` 为准；Sprint 1/2 之后的现状见两份 sprint spec 与 CHANGELOG。全面重写排在 A2 试点之后。
+
 > 配套文档：`PRD_ADDENDUM_V1.6.md`（需求）、`A1_judgment_design.md`（A1 全部内容数据：A1.json / 问题库 / 文案 / prompt / fixtures，可直接粘贴）、`source_rubrics/`（官方与教师 rubric 原文）、`EXECUTION_PLAN.md`（时序）。
 > 技术栈定案：Next.js (App Router, TypeScript, Tailwind) 全栈单仓库 + Vercel。无数据库（sessionStorage）。
 

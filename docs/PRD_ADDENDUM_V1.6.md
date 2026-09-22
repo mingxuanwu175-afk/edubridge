@@ -1,5 +1,7 @@
 # EduBridge PRD 增补 V1.6 — 整体产品修订 + Demo PRD
 
+> ⚠ **Part 2（Demo PRD）为历史**；总路线以 `docs/ROADMAP_V2.md` 为准。Part 1 的 R8（扩展顺序 A1→B2→B3）已被产品负责人推翻。
+
 > 本文档是对 `EduBridge_PRD_V1.5` 的增量修订，不替代原文。结构：Part 1 = 整体产品PRD修订清单；Part 2 = Demo PRD（独立部分）；Part 3 = 开放决策。
 > 修订依据（2026-08-05 新证据）：官方《MYP Design Guide 2015》criterion A-D 全部年级评分表（`docs/source_rubrics/myp_design_guide_2015_criteria.md`）；XCL教师 B2 任务评分表 OCR（`docs/source_rubrics/xcl_teacher_rubric_and_exemplars.md`）；Haorui(7-8) vs Steve(3-4) B3 对比分析（`docs/student_work_notes/b3_contrast_haorui_vs_steve.md`）；G9 学生作业图像记录（`docs/student_work_notes/g9_student_work_images.md`）；Ronald / the G9 lamp student (real, consented) 访谈逐字稿（`docs/interviews/`）。
 

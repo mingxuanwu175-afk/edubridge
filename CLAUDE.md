@@ -2,7 +2,8 @@
 
 EduBridge: an explainable checkpoint-diagnosis tool for IB MYP Design coursework. Students paste their draft; the system shows which rubric checkpoints are satisfied/missing (with a verbatim quote from THEIR OWN text as evidence), asks one guiding question at a time, and never writes content for them.
 
-Docs map (read before large tasks): `docs/PRD_ADDENDUM_V1.6.md` (requirements, supersedes conflicting parts of the original PRD) · `docs/TECH_SPEC.md` (architecture) · `docs/A1_judgment_design.md` (all A1 content data: criterion JSON, question bank, copy strings, system prompt, fixtures — paste from here, do not re-invent) · `docs/EXECUTION_PLAN.md` (build order) · `docs/source_rubrics/` (official + teacher rubric verbatim) · `docs/interviews/` (user research transcripts).
+Docs map (read before large tasks, in this order): `docs/ROADMAP_V2.md` (current status and settled rulings in §0, the route, the model ledger, the registered queue) · `docs/DESIGN_LAWS.md` (the product owner's design rulings: how things must be designed) · `docs/V1_SPRINT1_SPEC.md`, `docs/V1_SPRINT2_SPEC.md` (ruling archives with their reasons) · `docs/sprint2_question_rewrite_master.md` (question bank v1.3.0, the only source for question text) · `docs/TESTING.md` (battle rules) · `docs/source_rubrics/` (official + teacher rubric verbatim) · `docs/interviews/` (user research, local only).
+History, never current state: `docs/TECH_SPEC.md` (demo-era architecture; the invariants now live in this file) · `docs/PRD_ADDENDUM_V1.6.md` (Part 2 is the demo PRD) · `docs/A1_judgment_design.md` (lexicons and judgment design still valid; its question section is void) · `docs/EXECUTION_PLAN.md` · `docs/KICKOFF_PROMPT.md`. Void: `docs/A2_judgment_design.md` (superseded early draft; do not use).
 
 ## 项目红线 (HARD — never violate, never "temporarily" bypass)
 
