@@ -545,7 +545,7 @@ describe("cause-first copy resolution", () => {
       reasonCode: "restates_cause",
       cause: "anchor_unconfirmed",
       coldStart: false,
-      problemReasonCode: null,
+      coldStartReasonCode: null,
       textHasNumerals: false,
     });
     expect(resolved.key).toBe("by_cause.justification.anchor_unconfirmed");

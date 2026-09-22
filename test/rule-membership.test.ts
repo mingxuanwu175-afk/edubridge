@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getContentPack } from "@/content/registry";
 import { runRules } from "@/lib/rules/engine";
 import { mergeVerdicts } from "@/lib/merge";
-import { applyAnswerGates, ANSWER_REASON_CODES, COHERENCE_SCOPE } from "@/lib/answer-merge";
+import { applyAnswerGates } from "@/lib/answer-merge";
 import { resolveRationale } from "@/lib/copy";
 import { selectPriority } from "@/lib/priority";
 import { runMockScan } from "@/lib/mock";
@@ -26,6 +26,8 @@ import { A1_RULE_MEMBERSHIP as M } from "./helpers/a1-rule-membership";
  */
 
 const pack = getContentPack("A1")!;
+const JR = pack.criterion.judgment_rules;
+const ANSWER_REASON_CODES = JR.answer_reason_codes ?? {};
 const PIDS = pack.criterion.checkpoints
   .slice()
   .sort((a, b) => a.order - b.order)
@@ -165,7 +167,7 @@ describe("scan-path membership, probed on every checkpoint", () => {
     const withVariant = PIDS.filter((id) =>
       resolveRationale(pack.feedback, "en", {
         pointId: id, status: "missing", anchorStatus: null, reasonCode: null, cause: null,
-        coldStart: true, problemReasonCode: M.coldStartVariant.reasonCode, textHasNumerals: false,
+        coldStart: true, coldStartReasonCode: M.coldStartVariant.reasonCode, textHasNumerals: false,
       }).key?.endsWith(`.if_${M.coldStartVariant.reasonCode}`)
     );
     expect(withVariant).toEqual([M.coldStartVariant.target]);
@@ -212,7 +214,7 @@ describe("answer-path membership", () => {
   });
 
   it("coherence caps exactly the pinned checkpoints, probed through the gates", () => {
-    expect([...COHERENCE_SCOPE]).toEqual(M.coherenceScopeAnswer);
+    expect(JR.coherence_scope_answer).toEqual(M.coherenceScopeAnswer);
     const draft = EN;
     const frame = { userSpan: S[0], problemSpan: S[1], draftHash: draftHash(draft) };
     const capped = PIDS.filter((x) =>
@@ -222,8 +224,41 @@ describe("answer-path membership", () => {
         answers: [{ id: "current", text: "these are the answer words" }],
         draftText: draft,
         frame,
+        rules: JR,
       }).cause === "coherence_mismatch"
     );
     expect(sorted(capped)).toEqual(sorted(M.coherenceScopeAnswer));
+  });
+});
+
+describe("after step 3: A1's declarations equal the pinned membership, item for item", () => {
+  it("every rule's checkpoints", () => {
+    expect((JR.distinct_span ?? []).map((d) => [d.dependent, d.base, d.reason_code])).toEqual(M.distinctPairs);
+    expect(JR.coherence_scope_scan).toEqual(M.coherenceScopeScan);
+    expect(JR.coherence_scope_answer).toEqual(M.coherenceScopeAnswer);
+    expect(JR.artifact_policy).toEqual(M.artifactPolicy);
+    expect(JR.anchor_gate).toEqual(M.anchorGate);
+    expect(JR.dual_role).toEqual({ checkpoint: M.dualRole.checkpoint, disqualifying_role: M.dualRole.disqualifyingRole });
+    expect(JR.label_domain).toEqual(M.labelDomain);
+    expect(JR.cold_start_variant).toEqual({
+      source_checkpoint: M.coldStartVariant.sourceCheckpoint,
+      reason_code: M.coldStartVariant.reasonCode,
+      target: M.coldStartVariant.target,
+    });
+    expect(JR.priority_exception).toEqual(M.priorityException);
+    expect(JR.evidence_strictness_key).toEqual({ checkpoint: M.cacheStrictnessCheckpoint });
+    expect(Object.fromEntries(Object.entries(JR.answer_reason_codes ?? {}).map(([k, v]) => [k, [...v].sort()]))).toEqual(M.answerReasonCodes);
+  });
+
+  it("the scan allow-list the pack implies is the pinned one", () => {
+    const implied = Object.fromEntries(
+      pack.criterion.checkpoints.map((c) => {
+        const codes = new Set<string>(c.layer1.anti_signals.map((a) => a.reason_code).filter(Boolean) as string[]);
+        for (const x of JR.scan_extra_reason_codes?.[c.id] ?? []) codes.add(x);
+        if (JR.artifact_policy?.includes(c.id)) codes.add("artifact_reference");
+        return [c.id, [...codes].sort()];
+      })
+    );
+    expect(implied).toEqual(M.scanAllowedReasonCodes);
   });
 });

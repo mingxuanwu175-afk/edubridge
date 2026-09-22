@@ -89,8 +89,14 @@ export function ChecklistRow({
   //
   // Display only: this picks between two sentences the server already wrote.
   // It moves no status, and a satisfied row never reaches it.
+  // Round 4: elements_unlinked needs at least two halves. The client never
+  // sees the declared count, only the reported dots — but the server ships
+  // rationaleAllLit ONLY for a checkpoint with two or more, so its presence
+  // is the guard here.
   const allLit =
-    row.subElements.length > 0 && row.subElements.every((s) => s.present);
+    row.rationaleAllLit !== null &&
+    row.subElements.length > 0 &&
+    row.subElements.every((s) => s.present);
   const rowRationale =
     !satisfied && allLit && row.rationaleAllLit ? row.rationaleAllLit : row.rationale;
 

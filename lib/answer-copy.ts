@@ -62,7 +62,7 @@ export const ANSWER_COPY_TABLE: Record<
       note:
         "Names where a difficulty sits inside a DRAFT's persona list — a claim " +
         "about a structure a single answer does not have. Enforced by its " +
-        "absence from ANSWER_REASON_CODES, not merely declared here.",
+        "absence from the pack's answer_reason_codes, not merely declared here.",
     },
   },
   context: {
@@ -259,7 +259,8 @@ export function selectAnswerRevise(input: {
   // sighting that shows the problem but is hard to check, are two halves of
   // two different tickets. The verdict was right to withhold; the display
   // going mute about it was the defect.
-  if (input.allLitOnBoard) {
+  // Round 4: at least two halves, or there is no join to have failed.
+  if (input.allLitOnBoard && input.subElements.length >= 2) {
     const unlinked = feedback.rationale[lang].by_cause?.[`${pointId}.elements_unlinked`];
     if (unlinked) {
       return { text: unlinked, from: "elements_unlinked", key: `by_cause.${pointId}.elements_unlinked`, contradicts: false };

@@ -158,8 +158,10 @@ function rulesOnlyResult(
 
   const coldStart = ordered.every((cp) => statuses[cp.id] === "missing");
   const numerals = hasNumerals(input.text);
-  const problemReason =
-    rules.points.find((p) => p.pointId === "problem")?.reasonCode ?? null;
+  const variant = pack.criterion.judgment_rules.cold_start_variant;
+  const coldStartReason = variant
+    ? rules.points.find((p) => p.pointId === variant.source_checkpoint)?.reasonCode ?? null
+    : null;
 
   const assessments: PointAssessment[] = ordered.map((cp) => {
     const l1 = rules.points.find((p) => p.pointId === cp.id);
@@ -172,7 +174,7 @@ function rulesOnlyResult(
       reasonCode: l1?.reasonCode ?? null,
       cause: null,
       coldStart,
-      problemReasonCode: problemReason,
+      coldStartReasonCode: coldStartReason,
       textHasNumerals: numerals,
     });
     const prev = carried.has(cp.id) ? prevById.get(cp.id) : undefined;
@@ -226,7 +228,7 @@ function lastResortResult(input: ScanInput, lang: Lang): AnalysisResult {
       reasonCode: null,
       cause: null,
       coldStart: true,
-      problemReasonCode: null,
+      coldStartReasonCode: null,
       textHasNumerals: false,
     });
     return {

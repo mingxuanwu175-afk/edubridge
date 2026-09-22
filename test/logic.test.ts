@@ -174,7 +174,7 @@ describe("selectRationale", () => {
     anchorStatus: null as PointStatus | null,
     reasonCode: null as string | null,
     coldStart: false,
-    problemReasonCode: null as string | null,
+    coldStartReasonCode: null as string | null,
     textHasNumerals: false,
   };
 
@@ -194,7 +194,7 @@ describe("selectRationale", () => {
       pointId: "persona",
       status: "missing",
       coldStart: true,
-      problemReasonCode: "solution_as_problem",
+      coldStartReasonCode: "solution_as_problem",
     });
     expect(text).toContain("names something to be made");
   });

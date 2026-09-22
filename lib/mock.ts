@@ -117,7 +117,9 @@ export function runMockScan(
         reasonCode,
         cause: null,
         coldStart,
-        problemReasonCode: reasonCodes["problem"] ?? null,
+        coldStartReasonCode: criterion.judgment_rules.cold_start_variant
+          ? reasonCodes[criterion.judgment_rules.cold_start_variant.source_checkpoint] ?? null
+          : null,
         textHasNumerals: numerals,
       });
       const quote = status === "satisfied" ? quotes[cp.id] ?? null : null;

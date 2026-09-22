@@ -43,12 +43,14 @@ function allowedReasonCodes(pack: ContentPack, pointId: string): Set<string> {
     cp?.layer1.anti_signals
       .map((a) => a.reason_code)
       .filter((r): r is string => Boolean(r)) ?? [];
-  // restates_problem is produced by the L2b distinct-span gate and by the
-  // model itself; it has copy but no L1 anti-signal on some checkpoints.
-  if (pointId === "justification") fromAntiSignals.push("restates_problem");
+  const rules = pack.criterion.judgment_rules;
+  // Codes the pack admits beyond its anti-signals. A1: restates_problem on
+  // justification — produced by the L2b distinct-span gate and by the model
+  // itself; it has copy but no L1 anti-signal on some checkpoints.
+  fromAntiSignals.push(...(rules.scan_extra_reason_codes?.[pointId] ?? []));
   // J3③: the model may flag an unverifiable external-material mention on the
-  // two checkpoints the artifact policy covers; merge converts it to a cause.
-  if (pointId === "context" || pointId === "evidence") {
+  // checkpoints the artifact policy covers; merge converts it to a cause.
+  if (rules.artifact_policy?.includes(pointId)) {
     fromAntiSignals.push("artifact_reference");
   }
   return new Set(fromAntiSignals);
@@ -80,11 +82,15 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     (input.previousAssessments ?? []).map((p) => [p.pointId, p])
   );
 
+  // Which checkpoints each rule below covers is the pack's declaration
+  // (round 4); the rules, and the order they run in, are this file's.
+  const jr = criterion.judgment_rules;
+  const veto = jr.consequence_veto;
+
   // Deterministic fact used to veto contradicted explanations below.
-  const consequencePresent = matchAny(
-    normalizeText(studentText),
-    criterion.lexicons.CONSEQUENCE ?? []
-  );
+  const consequencePresent = veto
+    ? matchAny(normalizeText(studentText), criterion.lexicons[veto.lexicon] ?? [])
+    : false;
 
   interface Working {
     status: Verdict;
@@ -176,7 +182,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     // correct status with a false explanation is a defect, so the
     // contradicted code is dropped and honest cause-based copy takes over.
     if (
-      cp.id === "justification" &&
+      cp.id === veto?.checkpoint &&
       (reasonCode === "restates_cause" || reasonCode === "restates_problem") &&
       consequencePresent
     ) {
@@ -209,7 +215,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     // by construction. Downstream, the anchor gate only fires on satisfied,
     // and coherence overwriting model_uncertain is the established, correct
     // precedence — a sharper truth wins.
-    if (cp.id === "justification" && status === "missing" && consequencePresent) {
+    if (cp.id === veto?.checkpoint && status === "missing" && consequencePresent) {
       status = "uncertain";
       source = "ai_downgraded";
       span = null;
@@ -233,10 +239,13 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     // does not fire: the sentence says the elements were DETECTED, and unclear
     // is precisely what "detected" is not, so firing there would assert
     // something the trigger condition does not guarantee.
+    // Round 4: needs at least two halves. With one, "every part was found,
+    // not joined" describes nothing — a single element has no join.
     if (
       status === "uncertain" &&
       cause === null &&
       reasonCode === null &&
+      (cp.sub_elements ?? []).length >= 2 &&
       allSubElementsPresent(cp, subElements)
     ) {
       cause = "elements_unlinked";
@@ -259,8 +268,9 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   // L1-locked evidence stays untouched: the lock proved there are no source
   // markers at all, so a model role claim of "a source was detected" would be
   // asserting something the pipeline disproved.
-  const ev = working["evidence"];
-  if (ev && ev.source !== "rules" && ai.evidence_role === "supports_justification") {
+  const dual = jr.dual_role;
+  const ev = dual ? working[dual.checkpoint] : undefined;
+  if (dual && ev && ev.source !== "rules" && ai.evidence_role === dual.disqualifying_role) {
     if (ev.status === "satisfied") {
       ev.status = "uncertain";
       ev.source = "ai_downgraded";
@@ -288,10 +298,9 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   // two checkpoints. Cause `duplicate_span` (ruling D): justification keeps
   // its restates_problem reason copy (accurate for this gate); context has a
   // dedicated by_cause row — before J1 it downgraded with no explanation path.
-  const distinctPairs: Array<[string, string, string | null]> = [
-    ["justification", "problem", "restates_problem"],
-    ["context", "persona", null],
-  ];
+  const distinctPairs: Array<[string, string, string | null]> = (jr.distinct_span ?? []).map(
+    (d) => [d.dependent, d.base, d.reason_code]
+  );
   for (const [dependent, base, code] of distinctPairs) {
     const d = working[dependent];
     const b = working[base];
@@ -314,7 +323,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   // satisfied problem verdict — the card notes it, a statement was not made.
   // Deliberately narrow: "Problem Statement:" is a template heading, never a
   // card field, and stays untouched (F4).
-  const prob = working["problem"];
+  const prob = jr.label_domain ? working[jr.label_domain.checkpoint] : undefined;
   if (prob?.status === "satisfied" && prob.span) {
     const labelRe = /\b(?:common\s+)?problems?\s*:|frustrations?\s*:/gi;
     const norm = normText;
@@ -343,11 +352,12 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
   // Justification ONLY — evidence and context may stand alone by design
   // (F7 requires evidence satisfied with persona missing; F10 requires
   // context satisfied with persona uncertain).
-  const just = working["justification"];
-  if (just?.status === "satisfied") {
-    const problemEffective = carried.has("problem")
+  const gate = jr.anchor_gate;
+  const just = gate ? working[gate.checkpoint] : undefined;
+  if (gate && just?.status === "satisfied") {
+    const problemEffective = carried.has(gate.anchor)
       ? "satisfied"
-      : working["problem"]?.status;
+      : working[gate.anchor]?.status;
     if (problemEffective !== "satisfied") {
       just.status = "uncertain";
       just.source = "ai_downgraded";
@@ -377,7 +387,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     ai.project_frame.problem_span !== null &&
     normText.includes(normalizeForSpan(ai.project_frame.problem_span));
   if (frameSpansOk) {
-    for (const id of ["context", "evidence", "justification"] as const) {
+    for (const id of jr.coherence_scope_scan ?? []) {
       const w = working[id];
       const link = ai.verdicts.find((v) => v.checkpoint_id === id)?.frame_link;
       if (!w || link !== "different" || w.status === "missing") continue;
@@ -415,7 +425,8 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
 
   const coldStart = ordered.every((cp) => statuses[cp.id] === "missing");
   const numerals = hasNumerals(studentText);
-  const problemReason = working["problem"]?.reasonCode ?? null;
+  const variant = jr.cold_start_variant;
+  const coldStartReason = variant ? working[variant.source_checkpoint]?.reasonCode ?? null : null;
 
   const assessments: PointAssessment[] = ordered.map((cp) => {
     const w = working[cp.id];
@@ -429,7 +440,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       reasonCode: w.reasonCode,
       cause: isCarryOrSkip ? null : w.cause,
       coldStart,
-      problemReasonCode: problemReason,
+      coldStartReasonCode: coldStartReason,
       textHasNumerals: numerals,
     });
     // Carried points RETAIN their earned quote and sentence anchor (J3②) —

@@ -107,6 +107,7 @@ export async function POST(req: Request) {
         answers: exchanges.map((e) => ({ id: e.id, text: e.text })),
         draftText,
         frame: parsed.data.projectFrame ?? null,
+        rules: pack.criterion.judgment_rules,
       });
       status = assessed.status;
       span = assessed.span;

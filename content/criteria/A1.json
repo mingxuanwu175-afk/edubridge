@@ -465,6 +465,30 @@
       ]
     }
   },
+  "judgment_rules": {
+    "artifact_policy": ["context", "evidence"],
+    "consequence_veto": { "checkpoint": "justification", "lexicon": "CONSEQUENCE" },
+    "distinct_span": [
+      { "dependent": "justification", "base": "problem", "reason_code": "restates_problem" },
+      { "dependent": "context", "base": "persona", "reason_code": null }
+    ],
+    "label_domain": { "checkpoint": "problem" },
+    "anchor_gate": { "checkpoint": "justification", "anchor": "problem" },
+    "coherence_scope_scan": ["context", "evidence", "justification"],
+    "coherence_scope_answer": ["context", "evidence", "justification"],
+    "dual_role": { "checkpoint": "evidence", "disqualifying_role": "supports_justification" },
+    "cold_start_variant": { "source_checkpoint": "problem", "reason_code": "solution_as_problem", "target": "persona" },
+    "priority_exception": { "checkpoint": "problem" },
+    "evidence_strictness_key": { "checkpoint": "evidence" },
+    "scan_extra_reason_codes": { "justification": ["restates_problem"] },
+    "answer_reason_codes": {
+      "persona": ["universal_audience", "no_distinguishing_attribute"],
+      "problem": ["solution_as_problem", "attribute_wish"],
+      "context": ["no_situation", "artifact_reference"],
+      "justification": ["restates_problem", "restates_cause"],
+      "evidence": ["self_rating", "unsourced_claim", "artifact_reference"]
+    }
+  },
   "checkpoints": [
     {
       "id": "persona",

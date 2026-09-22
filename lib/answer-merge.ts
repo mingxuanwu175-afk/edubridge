@@ -1,7 +1,7 @@
 import type { AnswerVerdict } from "./ai/answer-schema";
 import { frameIsUsable } from "./frame";
 import { normalizeForSpan } from "./rules/normalize";
-import type { DowngradeCause, ProjectFrame } from "./types";
+import type { DowngradeCause, JudgmentRules, ProjectFrame } from "./types";
 
 /**
  * Layer 2b for the ANSWER path (Sprint 2 Batch 0).
@@ -48,31 +48,19 @@ export const ANSWER_CAUSE_PRIORITY: DowngradeCause[] = [
   "model_uncertain",
 ];
 
-/**
- * Which reason codes each checkpoint may carry, mirroring the scan prompt's
- * per-checkpoint lists. A code outside its list is discarded rather than
- * trusted — structured output cannot express per-item conditional enums, so
- * this validation has to live here.
+/*
+ * Which reason codes each checkpoint may carry, and which checkpoints the
+ * coherence cap covers, are the pack's declarations since round 4
+ * (judgment_rules.answer_reason_codes / coherence_scope_answer). A code outside
+ * its checkpoint's list is discarded rather than trusted — structured output
+ * cannot express per-item conditional enums, so this validation lives here.
+ *
+ * A1's problem list deliberately OMITS label_domain, unlike the scan path. It
+ * means "the difficulty sits inside a list of persona details" — a claim about
+ * the structure of a draft, which an answer to one question does not have. The
+ * copy table declares it unreachable, and that omission is what makes the
+ * declaration true rather than merely asserted.
  */
-export const ANSWER_REASON_CODES: Record<string, ReadonlySet<string>> = {
-  persona: new Set(["universal_audience", "no_distinguishing_attribute"]),
-  // label_domain is deliberately ABSENT, unlike the scan path. It means "the
-  // difficulty sits inside a list of persona details" — a claim about the
-  // structure of a draft, which an answer to one question does not have. The
-  // copy table declares it unreachable, and this omission is what makes that
-  // declaration true rather than merely asserted.
-  problem: new Set(["solution_as_problem", "attribute_wish"]),
-  context: new Set(["no_situation", "artifact_reference"]),
-  justification: new Set(["restates_problem", "restates_cause"]),
-  evidence: new Set(["self_rating", "unsourced_claim", "artifact_reference"]),
-};
-
-/** Coherence caps these three only — see the circularity note below. */
-export const COHERENCE_SCOPE: ReadonlySet<string> = new Set([
-  "context",
-  "evidence",
-  "justification",
-]);
 
 /**
  * Every (checkpoint, cause) pair this module can actually produce, DERIVED from
@@ -83,20 +71,21 @@ export const COHERENCE_SCOPE: ReadonlySet<string> = new Set([
  * quietly receiving a sentence that contradicts the verdict.
  */
 export function reachableAnswerCauses(
-  checkpointIds: readonly string[]
+  checkpointIds: readonly string[],
+  rules: JudgmentRules
 ): Array<{ pointId: string; cause: DowngradeCause }> {
   const out: Array<{ pointId: string; cause: DowngradeCause }> = [];
   for (const pointId of checkpointIds) {
     // Gate 1 applies everywhere: any checkpoint can be claimed satisfied with
     // a span that is not in the answer.
     out.push({ pointId, cause: "span_verification_failed" });
-    if (COHERENCE_SCOPE.has(pointId)) {
+    if ((rules.coherence_scope_answer ?? []).includes(pointId)) {
       out.push({ pointId, cause: "coherence_mismatch" });
     }
-    if (ANSWER_REASON_CODES[pointId]?.has("artifact_reference")) {
+    if (rules.answer_reason_codes?.[pointId]?.includes("artifact_reference")) {
       out.push({ pointId, cause: "artifact_reference" });
     }
-    if (pointId === "evidence") {
+    if (rules.dual_role?.checkpoint === pointId) {
       out.push({ pointId, cause: "benefit_source_only" });
     }
   }
@@ -124,6 +113,8 @@ export interface AnswerGateInput {
   draftText: string;
   /** frame from the scan this answer continues; null when degraded or absent */
   frame: ProjectFrame | null;
+  /** the pack's judgment_rules: which checkpoints each gate below covers */
+  rules: JudgmentRules;
 }
 
 export interface AnswerAssessment {
@@ -156,7 +147,7 @@ export interface AnswerAssessment {
  * ruling. Collect-then-rank makes the priority explicit and testable.
  */
 export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
-  const { checkpointId, ai, answers, draftText, frame } = input;
+  const { checkpointId, ai, answers, draftText, frame, rules } = input;
 
   const applied: DowngradeCause[] = [];
   // A gate that "vetoes" forbids satisfied outright. A gate that only explains
@@ -183,7 +174,7 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   // Reason code, validated against this checkpoint's list.
   const reasonCode =
     ai.reason_code !== null &&
-    ANSWER_REASON_CODES[checkpointId]?.has(ai.reason_code)
+    (rules.answer_reason_codes?.[checkpointId] ?? []).includes(ai.reason_code)
       ? ai.reason_code
       : null;
 
@@ -197,7 +188,7 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   // frame the answer would be measured against a project description that no
   // longer exists.
   if (
-    COHERENCE_SCOPE.has(checkpointId) &&
+    (rules.coherence_scope_answer ?? []).includes(checkpointId) &&
     ai.frame_link === "different" &&
     frameIsUsable(frame, draftText)
   ) {
@@ -223,7 +214,7 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
 
   // ── Gate 5 · evidence dual role (role1_required, as on the scan path) ────
   // A source that only speaks to why solving matters cannot carry evidence.
-  if (checkpointId === "evidence" && ai.evidence_role === "supports_justification") {
+  if (rules.dual_role?.checkpoint === checkpointId && ai.evidence_role === rules.dual_role.disqualifying_role) {
     applied.push("benefit_source_only");
     veto = true;
   }

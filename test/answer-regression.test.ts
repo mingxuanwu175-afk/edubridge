@@ -91,6 +91,7 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
     })),
     draftText: FA_DRAFT,
     frame: FA_FRAME,
+    rules: pack.criterion.judgment_rules,
   });
   // Report what the ROUTE renders, through the route's own selection
   // (round 4, B1/B2). Until then this runner composed the partial sentence

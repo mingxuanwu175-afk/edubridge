@@ -65,6 +65,12 @@ interface FamilyResult {
 interface RuleFamily {
   /** the lexicons this family reads — a content test asserts each exists */
   lexicons: readonly string[];
+  /**
+   * The one lexicon whose miss IS this family's absence proof, where there is
+   * exactly one. A pack's consequence_veto must use it, or "the rules locked
+   * it" and "the lexicon matched" stop being mutually exclusive (J1.8-b).
+   */
+  absenceLexicon?: string;
   run: (text: NormalizedText, lex: Lexicons) => FamilyResult;
 }
 
@@ -153,6 +159,7 @@ export const RULE_FAMILIES: Record<string, RuleFamily> = {
   },
   justification: {
     lexicons: ["CONSEQUENCE", "CONSEQUENCE_DECOYS_EXCLUDED"],
+    absenceLexicon: "CONSEQUENCE",
     run: (text, lex) => {
       let absent = false;
       let score = 0;

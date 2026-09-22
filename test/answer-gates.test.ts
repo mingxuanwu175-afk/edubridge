@@ -43,6 +43,7 @@ function gate(over: Partial<AnswerVerdict>, opts: Partial<{ pointId: string; ans
     answers: [{ id: "current", text: opts.answer ?? ANSWER }],
     draftText: opts.draft ?? FA_DRAFT,
     frame: opts.frame === undefined ? FA_FRAME : opts.frame,
+    rules: pack.criterion.judgment_rules,
   });
 }
 
@@ -221,7 +222,7 @@ describe("applyAnswerGates", () => {
 
 describe("answer copy table completeness (build gate)", () => {
   const ids = pack.criterion.checkpoints.map((c) => c.id);
-  const reachable = reachableAnswerCauses(ids);
+  const reachable = reachableAnswerCauses(ids, pack.criterion.judgment_rules);
 
   it("covers every reachable (checkpoint, cause) pair with an explicit key", () => {
     const missing = reachable
@@ -355,6 +356,7 @@ describe("S2-J3 per-answer span verification (增补 A)", () => {
       answers,
       draftText: FA_DRAFT,
       frame: FA_FRAME,
+      rules: pack.criterion.judgment_rules,
     });
 
   it("accepts a span found whole inside one answer, and names which", () => {
@@ -397,6 +399,7 @@ describe("S2-J3 per-answer span verification (增补 A)", () => {
       answers: [A1],
       draftText: FA_DRAFT,
       frame: FA_FRAME,
+      rules: pack.criterion.judgment_rules,
     });
     expect(r.status).toBe("missing");
     expect(r.subElements["sub:evidence.checkable_source"]).toBe("present");

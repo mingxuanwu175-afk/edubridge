@@ -190,6 +190,65 @@ export const CheckpointSchema = z.object({
 });
 export type Checkpoint = z.infer<typeof CheckpointSchema>;
 
+/**
+ * WHICH CHECKPOINTS EACH JUDGMENT RULE APPLIES TO (round 4, step 3).
+ *
+ * The rules themselves stay in code — lib/merge.ts, lib/answer-merge.ts,
+ * lib/priority.ts, lib/copy.ts, lib/ai/cache.ts — and so does their order of
+ * evaluation: the order of the blocks in merge IS the cause priority, and no
+ * JSON array order can change it. A pack only says, per rule, which of ITS
+ * checkpoints the rule covers. The set of rule types is closed: `.strict()`
+ * refuses a pack that names a rule the code does not have.
+ *
+ * Every field is optional: a pack that declares nothing gets no rule at all
+ * (the X1 synthetic board proves that). Never derive membership from `anchor`
+ * — every gate covers a proper subset of the anchored checkpoints.
+ */
+export const JudgmentRulesSchema = z
+  .object({
+    /** J3③: artifact_reference is admitted as a reason code, and becomes a cause */
+    artifact_policy: z.array(z.string()).optional(),
+    /**
+     * J1.8 / J1.8-b: on this checkpoint a restates_* code, or a bare missing,
+     * is refuted by a hit in this lexicon. Must be the lexicon that checkpoint's
+     * layer-1 family proves absence with, or lock and hit stop being exclusive.
+     */
+    consequence_veto: z.object({ checkpoint: z.string(), lexicon: z.string() }).optional(),
+    /** L2b: identical words cannot satisfy both; the dependent is downgraded */
+    distinct_span: z
+      .array(z.object({ dependent: z.string(), base: z.string(), reason_code: z.string().nullable() }))
+      .optional(),
+    /** a difficulty quoted from a persona-card field cannot satisfy this checkpoint */
+    label_domain: z.object({ checkpoint: z.string() }).optional(),
+    /** stakes cannot be satisfied while their anchor is not (a carried anchor counts) */
+    anchor_gate: z.object({ checkpoint: z.string(), anchor: z.string() }).optional(),
+    /** J4 coherence caps, scan path */
+    coherence_scope_scan: z.array(z.string()).optional(),
+    /** J4 coherence caps, answer path — declared separately on purpose */
+    coherence_scope_answer: z.array(z.string()).optional(),
+    /** role1_required: a source of the disqualifying role cannot satisfy this checkpoint */
+    dual_role: z
+      .object({ checkpoint: z.string(), disqualifying_role: z.literal("supports_justification") })
+      .optional(),
+    /**
+     * cold start: `target`'s cold_start copy has a variant keyed if_<reason_code>,
+     * selected when `source_checkpoint` carries that reason code.
+     */
+    cold_start_variant: z
+      .object({ source_checkpoint: z.string(), reason_code: z.string(), target: z.string() })
+      .optional(),
+    /** subject-first phase: this checkpoint jumps ahead when missing and the root is not */
+    priority_exception: z.object({ checkpoint: z.string() }).optional(),
+    /** whose evidence_strictness is an ingredient of the scan cache key */
+    evidence_strictness_key: z.object({ checkpoint: z.string() }).optional(),
+    /** scan path: model codes admitted beyond the checkpoint's anti-signal codes */
+    scan_extra_reason_codes: z.record(z.string(), z.array(z.string())).optional(),
+    /** answer path: the only codes each checkpoint may carry */
+    answer_reason_codes: z.record(z.string(), z.array(z.string())).optional(),
+  })
+  .strict();
+export type JudgmentRules = z.infer<typeof JudgmentRulesSchema>;
+
 export const CriterionSchema = z.object({
   criterion_id: z.string(),
   schema_version: z.string(),
@@ -243,6 +302,8 @@ export const CriterionSchema = z.object({
     )
     .optional(),
   checkpoints: z.array(CheckpointSchema),
+  // Round 4: which checkpoints each judgment rule covers (see above).
+  judgment_rules: JudgmentRulesSchema.default({}),
   // Per-school/task calibration data (Content Pack task layer). Shape varies
   // per pack; judgment code never depends on it structurally.
   task_layer: z.record(z.string(), z.unknown()).optional(),

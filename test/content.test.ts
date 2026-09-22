@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getContentPack, listCriterionIds } from "@/content/registry";
 import { RULE_FAMILIES } from "@/lib/rules/engine";
+import { CriterionSchema, JudgmentRulesSchema } from "@/lib/types";
 
 /**
  * Content integrity: the registry zod-parses every JSON at import, so simply
@@ -40,6 +41,49 @@ describe("content registry", () => {
         }
       }
     }
+  });
+
+  // Round 4: judgment rules name their checkpoints in the pack. The set of
+  // rule types is closed in code; a pack cannot invent one.
+  it("a pack naming an unknown judgment rule is refused", () => {
+    const raw = structuredClone(pack.criterion) as Record<string, unknown>;
+    raw.judgment_rules = { ...(raw.judgment_rules as object), made_up_rule: ["persona"] };
+    expect(CriterionSchema.safeParse(raw).success).toBe(false);
+    expect(Object.keys(JudgmentRulesSchema.shape).length).toBe(13);
+  });
+
+  it("every checkpoint a judgment rule names exists in its pack", () => {
+    for (const id of listCriterionIds()) {
+      const crit = getContentPack(id)!.criterion;
+      const ids = new Set(crit.checkpoints.map((c) => c.id));
+      const jr = crit.judgment_rules;
+      const named = [
+        ...(jr.artifact_policy ?? []),
+        ...(jr.coherence_scope_scan ?? []),
+        ...(jr.coherence_scope_answer ?? []),
+        ...(jr.distinct_span ?? []).flatMap((d) => [d.dependent, d.base]),
+        ...[jr.consequence_veto?.checkpoint, jr.label_domain?.checkpoint, jr.anchor_gate?.checkpoint, jr.anchor_gate?.anchor,
+            jr.dual_role?.checkpoint, jr.cold_start_variant?.source_checkpoint, jr.cold_start_variant?.target,
+            jr.priority_exception?.checkpoint, jr.evidence_strictness_key?.checkpoint].filter((x): x is string => Boolean(x)),
+        ...Object.keys(jr.scan_extra_reason_codes ?? {}),
+        ...Object.keys(jr.answer_reason_codes ?? {}),
+      ];
+      for (const n of named) expect(ids.has(n), `${id}: judgment_rules names unknown checkpoint ${n}`).toBe(true);
+    }
+  });
+
+  it("the J1.8 veto reads the same lexicon its checkpoint proves absence with", () => {
+    // Otherwise "layer 1 locked it" and "the lexicon matched" stop being
+    // mutually exclusive, and J1.8-b could lift a proven absence.
+    for (const id of listCriterionIds()) {
+      const crit = getContentPack(id)!.criterion;
+      const veto = crit.judgment_rules.consequence_veto;
+      if (!veto) continue;
+      const family = crit.checkpoints.find((c) => c.id === veto.checkpoint)?.layer1.family;
+      expect(family, `${id}: veto checkpoint needs a family`).toBeDefined();
+      expect(RULE_FAMILIES[family!].absenceLexicon).toBe(veto.lexicon);
+    }
+    expect(pack.criterion.judgment_rules.consequence_veto).toEqual({ checkpoint: "justification", lexicon: "CONSEQUENCE" });
   });
 
   it("A1: each checkpoint keeps its own family and its absence proof", () => {

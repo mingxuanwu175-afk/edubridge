@@ -27,7 +27,8 @@ export interface RationaleContext {
   /** true when every checkpoint in the scan came back missing */
   coldStart: boolean;
   /** reason code carried by the problem checkpoint (cold-start persona variant) */
-  problemReasonCode: string | null;
+  /** reason code of the pack's cold_start_variant source checkpoint, if any */
+  coldStartReasonCode: string | null;
   /** whether the student text contains numerals (quantified-unsourced variant) */
   textHasNumerals: boolean;
 }
@@ -54,18 +55,20 @@ export function resolveRationale(
   if (ctx.coldStart) {
     const coldStart = pack.cold_start as Record<
       string,
-      string | { default: string; if_solution_as_problem: string } | undefined
+      string | ({ default: string } & Record<string, string>) | undefined
     >;
     const entry = coldStart[ctx.pointId];
     if (typeof entry === "string") {
       return { key: `cold_start.${ctx.pointId}`, text: entry };
     }
     if (entry && typeof entry === "object") {
-      return ctx.problemReasonCode === "solution_as_problem"
-        ? {
-            key: `cold_start.${ctx.pointId}.if_solution_as_problem`,
-            text: entry.if_solution_as_problem,
-          }
+      // The variant is the pack's own key, if_<reason code carried by the
+      // cold_start_variant's source checkpoint> (A1: if_solution_as_problem,
+      // read from problem). No such key → the default sentence.
+      const variantKey = ctx.coldStartReasonCode ? `if_${ctx.coldStartReasonCode}` : null;
+      const variantText = variantKey ? entry[variantKey] : undefined;
+      return typeof variantText === "string"
+        ? { key: `cold_start.${ctx.pointId}.${variantKey}`, text: variantText }
         : { key: `cold_start.${ctx.pointId}.default`, text: entry.default };
     }
   }

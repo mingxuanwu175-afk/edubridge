@@ -41,7 +41,9 @@ export function selectPriority(
 
   // 2. Subject-first phase.
   if (statuses[root.id] !== "satisfied" && statuses[root.id] !== "skipped") {
-    const problem = canonical.find((c) => c.id === "problem");
+    // The pack's priority_exception (A1: problem) may jump ahead of the root.
+    const exceptionId = criterion.judgment_rules.priority_exception?.checkpoint;
+    const problem = exceptionId ? canonical.find((c) => c.id === exceptionId) : undefined;
     if (
       problem &&
       statuses[problem.id] === "missing" &&

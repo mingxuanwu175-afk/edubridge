@@ -133,9 +133,12 @@ export function buildScanViewModel(
       // benefit_source_only). Pre-resolved here because the client is
       // criterion-blind; it only ever CHOOSES between two server-written
       // strings, and choosing is not composing.
+      // Round 4: only a checkpoint with at least two halves has a join to
+      // describe; with one, the sentence would be about nothing.
       rationaleAllLit:
-        pack.feedback.rationale[lang].by_cause?.[`${cp.id}.elements_unlinked`] ??
-        null,
+        (cp.sub_elements ?? []).length >= 2
+          ? pack.feedback.rationale[lang].by_cause?.[`${cp.id}.elements_unlinked`] ?? null
+          : null,
       evidenceQuote: a?.evidenceQuote ?? null,
       // S2-P3: derived HERE, server-side, because the client is criterion-blind
       // and the classifier reads the pack's SOURCE_MARKER lexicon. It runs off

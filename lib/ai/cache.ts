@@ -48,8 +48,9 @@ function keyNormalize(text: string): string {
 
 export function verdictCacheKey(criterion: Criterion, studentText: string): string {
   const evidenceStrictness =
-    criterion.checkpoints.find((c) => c.id === "evidence")?.evidence_strictness
-      ?.v1_setting ?? "none";
+    criterion.checkpoints.find(
+      (c) => c.id === criterion.judgment_rules.evidence_strictness_key?.checkpoint
+    )?.evidence_strictness?.v1_setting ?? "none";
   const rolePolicy =
     (criterion.task_layer?.["evidence_role_policy"] as string | undefined) ?? "none";
   return sha256(

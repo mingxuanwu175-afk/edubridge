@@ -113,6 +113,7 @@ describe("step-3 replay of the baseline battle's raw verdicts", () => {
         answers: [...priors, { id: "current", text: f.answer }],
         draftText: FA_DRAFT,
         frame: FA_FRAME,
+        rules: pack.criterion.judgment_rules,
       });
       const board = mergeStates({}, assessed.subElements);
       const boardPresent = new Set(Object.entries(board).filter(([, v]) => v === "present").map(([id]) => id));
