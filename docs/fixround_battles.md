@@ -152,3 +152,109 @@ claim nothing specific.
 
 **Disposition**: stopped, pending the product owner's ruling. Not pushed, not
 deployed.
+
+**Ruling (architect, 2026-09-24): broken — the root cause is a merge-layer
+defect, not sampling variance; step 5 is excluded because the model's inputs
+are byte-identical.** F13's gate is not changed: this time it caught a real bug.
+
+The attribution above was wrong, and how it went wrong is worth keeping. The
+three facts were true. The inference was not: fact 2 traced `elements_unlinked`
+to the line that assigns it and stopped there, without asking whether anything
+later was supposed to replace it. The coherence section was, and could not: its
+overwrite list was hand-written (null / `benefit_source_only` /
+`model_uncertain`) and never gained `elements_unlinked` when that cause joined
+`DOWNGRADE_CAUSE_PRIORITY` on 2026-08-08. Run 2's raw verdict says
+`frame_link: "different"` on context, both halves present — the model saw the
+very thing F13 exists to catch, and merge dropped it. Calling the outcome
+"variance" was reading the cell's instability as the explanation, when the
+instability was the symptom.
+
+## Step 6 · the coherence overwrite set is derived from the priority table, on `83543d9`
+
+The section now overwrites null and every cause the table ranks below
+`coherence_mismatch`; the hand-written list is gone. The only member this adds
+is `elements_unlinked`. Reproduced first with the real code (battle B run 2's
+recorded F13 verdict through `mergeVerdicts` and through `runQuickScan` from the
+verdict cache — statuses, causes and copy keys identical to the record); pins
+in `test/coherence-priority.test.ts`, each shown failing against the old code
+first.
+
+**Prediction for the recording and the replay: no cell changes, so both
+regenerate byte-identical to `c05fdde`.**
+
+How it was computed, in memory, before either file was regenerated for this
+commit: `mergeVerdicts` was wrapped so that every call the two instruments make
+ran through both the pre-fix merge (a verbatim copy of `lib/merge.ts` at
+`692da06`) and the fixed one, on the identical input.
+
+- 140 calls — 96 from the replay, 44 from the recording; no difference in any
+  cell and none outside the assessments.
+- Twelve cells carried `elements_unlinked` under the old merge: recording F7
+  problem and F8 context, replay runs 2 and 3 F3 problem and F8 evidence, each
+  in en and zh. Their `frame_link`s are `unclear` or `same` — none `different`,
+  so none meets the defect's condition.
+- The harness was shown to bite before its silence was believed: given battle
+  B run 2's F13 verdict, it reports exactly one changed cell — context,
+  `elements_unlinked` → `coherence_mismatch`, status unchanged, and only
+  `cause`, `rationaleKey` and `rationale` differ.
+
+So neither instrument contains the defect's cell. The recording's coverage
+claim — every merge rule fires at least once — held rule by rule; what it never
+contained was this interaction between two rules. That is recorded as a
+finding, not repaired here.
+
+Disclosure: both instruments regenerate their files whenever they run. They ran
+twice between the fix and this commit — once inside the full suite, once inside
+the harness — and both times the files were restored with `git checkout`
+without being read.
+
+**What the fix would have done to every archived battle.** All six battles that
+kept their raw verdicts (18 runs, 288 fixture-runs with a model verdict) were
+put through the old and the fixed merge and scored with the production gates
+(`toRun`, `hardGateFailures`, `globalCopyKeyFailures`, `fpSatisfiedFailures`):
+
+- cells changed: **1** — battle B run 2, F13 context, `elements_unlinked` →
+  `coherence_mismatch` (`frame_link` different);
+- statuses changed: **0**;
+- gate outcomes changed: **1** — the same fixture-run, from the recorded
+  failure to none. The old side reproduces battle B's recorded failure message
+  word for word.
+
+The risk worth naming: the fix removes a mask. F14 and F15 carry zero-coherence
+gates, so a cell where `elements_unlinked` had been hiding a model
+`frame_link: different` would now show `coherence_mismatch` and break them. In
+288 archived fixture-runs that never happened.
+
+## Battle C · after the coherence fix, on `83543d9`
+
+**What runs**: scan 17 × 3 with every standard gate, F13's unchanged; the PX
+family 7 × 3 on the phase-B table (`PX_PHASE=B`). `claude-sonnet-5`, effort
+`low`, cache cleared per run, clean tree.
+
+**FA does not run.** The answer path never reaches `lib/merge.ts`: only
+`lib/pipeline.ts` imports it, and only `/api/analyze` imports the pipeline.
+`/api/answer` goes through `applyAnswerGates` in `lib/answer-merge.ts`, which
+collects every applicable cause and picks one with its own table
+(`ANSWER_CAUSE_PRIORITY.find`) — no overwrite guard for a list to be
+missing from — and no answer gate produces `elements_unlinked`. The measured
+backing is the prediction above: the recording's and the replay's answer
+sections regenerate byte-identical.
+
+**Prediction**
+
+| what | prediction for C | why |
+|---|---|---|
+| the 17 fixtures | every standard gate holds in all three runs: ≥ 77/85, FP 0, F2/F8 5/5, priority (A) and (B), ★2 determinism, every per-fixture hard gate | the fix cannot move a status; it changes a cause only where the model returns uncertain, both halves present, no reason code and `frame_link: different` on context, evidence or justification |
+| F13 context | the cause is in its unchanged set in every run; when the model reports `frame_link: different` with both halves present, it reads `coherence_mismatch` | what battle B run 2 should have shown |
+| F14, F15 | zero coherence, as always | the mask risk above; 0 of 288 archived fixture-runs |
+| PX family | the phase-B sets, verbatim | nothing about the PX cells depends on this interaction |
+
+**Decision rules, declared before firing**:
+- any hard-gate failure, or any cell outside its declared set, stops the round
+  and is reported — no re-firing, no editing the exam, the spec or a gate;
+- sample size three, fixed in advance;
+- the recording and the replay are regenerated after this commit and compared
+  with `scripts/recording-compare.mjs c05fdde`; anything but IDENTICAL for both
+  stops the round, because the prediction said no cell moves.
+
+**Result**: _(appended after the battle)_
