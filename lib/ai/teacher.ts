@@ -6,15 +6,19 @@ import { draftHash } from "@/lib/frame";
 import { normalizeForSpan, normalizeText } from "@/lib/rules/normalize";
 import {
   TEACHER_ANSWER_SCHEMA_VERSION,
+  TEACHER_HINT_SCHEMA_VERSION,
   TEACHER_SCHEMA_VERSION,
   TeacherAnswerVerdictSchema,
+  TeacherHintSchema,
   buildTeacherAnswerJsonSchema,
+  buildTeacherHintJsonSchema,
   buildTeacherJsonSchema,
   buildTeacherVerdictSchema,
   machineItems,
   type TeacherAnswerVerdict,
   type TeacherVerdict,
 } from "./teacher-schema";
+import { HINT_OPENERS, checkTeacherHint, maskForLog, type HintLang } from "@/lib/teacher-hint-guard";
 
 /**
  * THE TEACHER CALL (round 4, step 5) — a separate, independent judgment of one
@@ -130,6 +134,7 @@ export function teacherCacheKey(pack: TeacherPack, text: string): string {
 export function clearTeacherCache(): void {
   cache.clear();
   answerCache.clear();
+  hintCache.clear();
 }
 
 function remember(key: string, value: TeacherCheck): void {
@@ -281,6 +286,11 @@ export interface TeacherAnswerCheck {
   /** a met whose span failed the verbatim check against the ANSWER */
   downgraded: number;
   raw: TeacherAnswerVerdict | null;
+  /**
+   * T1: set by the route after the verdict, never by this call — the guarded
+   * hint line for a judged not_met, else null. It is read by no judgment.
+   */
+  hint?: string | null;
 }
 
 /** The machine-judgeable item with this id, or null — the route answers 400 on null. */
@@ -473,5 +483,175 @@ export async function runTeacherAnswerCheck(input: {
   } catch (err) {
     console.warn("[teacher] answer call failed:", err instanceof Error ? `${err.name}: ${err.message}` : String(err));
     return none;
+  }
+}
+
+// ═══ T1: the hint after a failed teacher answer ═══
+//
+// Red line 1 opens here for the first time: until now the model's only free
+// text was evidenceQuote, and it had to be the student's own words. So this is
+// a SECOND call, made by the route only after the answer call returned a
+// judged not_met, and it is held apart from the verdict twice over:
+//   1. it cannot reach the verdict — the answer call's prompt, schema, cache
+//      key and status rule are untouched (pinned in test/prompt-dump.test.ts),
+//      and nothing this call returns is read by any judgment;
+//   2. it cannot see what it must not leak — no judge criteria, no survey, no
+//      written responses, no draft. Only the requirement as the student saw it
+//      (stem and "what to include", in the student's language) and the answer.
+// Every line it writes passes lib/teacher-hint-guard.ts or is thrown away.
+
+const HINT_MAX_TOKENS = 300;
+const HINT_TIMEOUT_MS = 8_000;
+
+const HINT_LANGUAGE: Record<HintLang, string> = {
+  zh: `Write the line in Chinese, no more than 40 characters, as one sentence ending with "。". Start it with "${HINT_OPENERS.zh[0]}" or "${HINT_OPENERS.zh[1]}". Use plain words a Grade 9 student would use. Do not start with "请" or "对于", and use no English.`,
+  en: `Write the line in English, no more than 30 words, as one sentence ending with a full stop. Start it with "${HINT_OPENERS.en[0]}". Use plain, common words for a Grade 9 student who may speak English as a second language, and no idioms.`,
+};
+
+/** The hint call's system prompt. Takes no pack: nothing of the judge block may reach it. */
+export function buildTeacherHintSystemPrompt(lang: HintLang): string {
+  return `A student answered one question about one of their teacher's requirements. The answer was checked and did not meet the requirement. You write one line telling the student which part of the requirement is not yet in their answer.
+
+You are given only the requirement as the student saw it (its question and what the answer should include) and the student's answer.
+
+Describe the requirement itself, using the requirement's own words. If you cannot tell which part is missing, say in one line what the requirement asks for.
+
+Never:
+- mention, quote or restate anything the student wrote;
+- give an example, a sample answer, a topic or any direction for what to write;
+- praise, judge or comment on the student;
+- ask a question;
+- use numbers.
+
+${HINT_LANGUAGE[lang]}
+
+Output one JSON object and nothing else: {"line": "..."}`;
+}
+
+export function buildTeacherHintUserPrompt(stem: string, inAnswer: string, answer: string): string {
+  return `the question:
+"""
+${stem}
+"""
+
+what the answer should include:
+"""
+${inAnswer}
+"""
+
+the student's answer:
+"""
+${answer}
+"""`;
+}
+
+/** The requirement in the student's language, from the pack by item id — never from the client. */
+function hintRequirement(pack: TeacherPack, itemId: string, lang: HintLang): { stem: string; inAnswer: string } | null {
+  const q = answerableItem(pack, itemId)?.question;
+  if (!q) return null;
+  return lang === "zh" ? { stem: q.zh, inAnswer: q.in_answer_zh } : { stem: q.en, inAnswer: q.in_answer_en };
+}
+
+const hintCache = new Map<string, string>();
+
+/**
+ * Key: the mode, the item, the normalised answer, the language, the pack's
+ * identity and version, the hint schema version, the hash of everything the
+ * call is told (system prompt, stem, clause — so a display-only edit to the
+ * question moves it), the model and the effort. Its own map: it never shares
+ * an entry with either judgment cache.
+ */
+export function teacherHintCacheKey(pack: TeacherPack, itemId: string, answer: string, lang: HintLang): string {
+  const req = hintRequirement(pack, itemId, lang);
+  return sha256(
+    [
+      "hint",
+      itemId,
+      draftHash(answer),
+      lang,
+      pack.task_id,
+      pack.criterion_id,
+      pack.version,
+      TEACHER_HINT_SCHEMA_VERSION,
+      sha256([buildTeacherHintSystemPrompt(lang), req?.stem ?? "", req?.inAnswer ?? ""].join("\0")),
+      analysisModel(),
+      analysisEffort(),
+    ].join("\0")
+  );
+}
+
+/**
+ * One line for a judged not_met, or null. NEVER rejects and never throws: a
+ * timeout, an API error, broken JSON, a missing field or a line the guard
+ * refuses all come back null, and the student sees the fixed sentence. Only a
+ * line that passed the guard is cached.
+ */
+export async function runTeacherHint(input: {
+  pack: TeacherPack;
+  itemId: string;
+  answer: string;
+  lang: HintLang;
+  signal?: AbortSignal;
+}): Promise<string | null> {
+  const { pack, itemId, answer, lang } = input;
+  const tag = [`${pack.task_id}/${pack.criterion_id}@${pack.version}`, `item=${slugOf(itemId)}`, `lang=${lang}`];
+  try {
+    const req = hintRequirement(pack, itemId, lang);
+    if (!req || answer.trim().length === 0) return null;
+
+    const key = teacherHintCacheKey(pack, itemId, answer, lang);
+    const hit = hintCache.get(key);
+    if (hit !== undefined) return hit;
+
+    const response = await getAnthropicClient().messages.create(
+      {
+        model: analysisModel(),
+        max_tokens: HINT_MAX_TOKENS,
+        system: [{ type: "text" as const, text: buildTeacherHintSystemPrompt(lang) }],
+        output_config: {
+          effort: analysisEffort(),
+          format: { type: "json_schema" as const, schema: buildTeacherHintJsonSchema() },
+        },
+        messages: [{ role: "user" as const, content: buildTeacherHintUserPrompt(req.stem, req.inAnswer, answer) }],
+      },
+      { signal: input.signal, timeout: HINT_TIMEOUT_MS, maxRetries: 0 }
+    );
+    for (const block of response.content) {
+      if (block.type !== "text" || block.text.trim().length === 0) continue;
+      const parsed = TeacherHintSchema.safeParse(safeJson(block.text));
+      if (!parsed.success) continue;
+      const verdict = checkTeacherHint({
+        line: parsed.data.line,
+        lang,
+        answer,
+        stem: req.stem,
+        inAnswer: req.inAnswer,
+        survey: pack.judge.survey,
+        writtenResponses: pack.judge.written_responses,
+      });
+      if (!verdict.ok) {
+        // The reason and the line, for the walkthrough to count misses — with
+        // every echoed student word masked, so the log carries none of them.
+        console.warn(
+          "[teacher] hint rejected",
+          ...tag,
+          `checks=${verdict.failures.map((f) => `${f.check}(${f.detail})`).join(",")}`,
+          `line=${JSON.stringify(maskForLog(parsed.data.line, verdict.echoed))}`
+        );
+        return null;
+      }
+      console.info("[teacher] hint", ...tag, `chars=${Array.from(verdict.line!).length}`);
+      if (hintCache.size >= MAX_ENTRIES) {
+        const oldest = hintCache.keys().next().value;
+        if (oldest !== undefined) hintCache.delete(oldest);
+      }
+      hintCache.set(key, verdict.line!);
+      return verdict.line!;
+    }
+    console.warn("[teacher] hint: no text block validated:", ...tag, `stop_reason=${response.stop_reason}`);
+    return null;
+  } catch (err) {
+    console.warn("[teacher] hint call failed:", ...tag, err instanceof Error ? `${err.name}: ${err.message}` : String(err));
+    return null;
   }
 }

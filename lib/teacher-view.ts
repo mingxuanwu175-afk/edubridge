@@ -79,6 +79,11 @@ export interface TeacherSlice {
   answerFailed: string | null;
   /** the item whose last answer did not confirm it (C31) */
   answerNotConfirmed: string | null;
+  /**
+   * T1: the one line the server wrote for that not-confirmed answer, with the
+   * language it was written in. null when the server sent none.
+   */
+  answerHint: { itemId: string; text: string; lang: "en" | "zh" } | null;
 }
 
 export const initialTeacher: TeacherSlice = {
@@ -95,6 +100,7 @@ export const initialTeacher: TeacherSlice = {
   answerPending: null,
   answerFailed: null,
   answerNotConfirmed: null,
+  answerHint: null,
 };
 
 /** Unconfirmed answers allowed per item per scan generation (§9.6). */
@@ -357,4 +363,25 @@ export function selectorRow(
     chip: showLine ? null : chipText(selection, catalog, copy),
     button: hasTeacher ? copy.change : copy.expand,
   };
+}
+
+/**
+ * T1 step 4 — the sentence under a teacher question after the last try:
+ *   a failed request     → the fixed "could not be checked" sentence (C33)
+ *   not confirmed + hint → the hint, if it was written in the language on screen
+ *   not confirmed        → the fixed "not confirmed" sentence (C31)
+ *   anything else        → nothing
+ * A hint in the other language is not shown: after a language switch the fixed
+ * sentence speaks the student's language, and the hint would not.
+ */
+export function teacherAnswerNotice(
+  teacher: Pick<TeacherSlice, "answerFailed" | "answerNotConfirmed" | "answerHint">,
+  itemId: string,
+  lang: "en" | "zh",
+  copy: { answer_failed: string; answer_not_confirmed: string }
+): string | null {
+  if (teacher.answerFailed === itemId) return copy.answer_failed;
+  if (teacher.answerNotConfirmed !== itemId) return null;
+  const h = teacher.answerHint;
+  return h && h.itemId === itemId && h.lang === lang ? h.text : copy.answer_not_confirmed;
 }

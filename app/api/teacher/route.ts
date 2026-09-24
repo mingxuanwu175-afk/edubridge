@@ -4,7 +4,7 @@ import { getTeacherPack } from "@/content/tasks/loader";
 import { TeacherRequestSchema, type TeacherResponse } from "@/lib/types";
 import { isMockForced } from "@/lib/env";
 import { truncateInput } from "@/lib/limits";
-import { answerableItem, runTeacherAnswerCheck, runTeacherCheck } from "@/lib/ai/teacher";
+import { answerableItem, runTeacherAnswerCheck, runTeacherCheck, runTeacherHint, type TeacherAnswerCheck } from "@/lib/ai/teacher";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
@@ -56,7 +56,7 @@ export async function POST(req: Request) {
     if (!answerableItem(pack, itemId)) {
       return NextResponse.json({ error: "unknown item" }, { status: 400 });
     }
-    const check = await runTeacherAnswerCheck({
+    const verdict = await runTeacherAnswerCheck({
       pack,
       itemId,
       answer,
@@ -64,7 +64,18 @@ export async function POST(req: Request) {
       mock,
       signal: req.signal,
     });
-    const reply: TeacherResponse = { state: check.state, items: check.item ? [check.item] : [] };
+    // T1: only a real judgment of not met earns a hint, and only AFTER the
+    // verdict exists — the hint call can neither see nor move it. met, mock and
+    // unavailable make no second call. A null hint (failed, refused by the
+    // guard) leaves the fixed sentence in place; the verdict is the same either way.
+    const check: TeacherAnswerCheck = {
+      ...verdict,
+      hint:
+        verdict.state === "judged" && verdict.item?.status === "not_met"
+          ? await runTeacherHint({ pack, itemId, answer, lang: parsed.data.lang ?? "en", signal: req.signal })
+          : null,
+    };
+    const reply: TeacherResponse = { state: check.state, items: check.item ? [check.item] : [], hint: check.hint ?? null };
     return NextResponse.json(reply);
   }
 

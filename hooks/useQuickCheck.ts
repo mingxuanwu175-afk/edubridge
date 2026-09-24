@@ -232,7 +232,7 @@ export type Action =
   | { type: "TEACHER_OK"; seq: number; taskId: string; response: TeacherResponse }
   | { type: "TEACHER_FAIL"; seq: number }
   | { type: "TEACHER_ANSWER_START"; seq: number; itemId: string }
-  | { type: "TEACHER_ANSWER_OK"; seq: number; itemId: string; text: string; response: TeacherResponse }
+  | { type: "TEACHER_ANSWER_OK"; seq: number; itemId: string; text: string; response: TeacherResponse; lang?: Lang }
   | { type: "TEACHER_ANSWER_FAIL"; seq: number; itemId: string };
 
 /** Monotonic upgrade: satisfied never silently reverts. */
@@ -397,6 +397,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           answerPending: null,
           answerFailed: null,
           answerNotConfirmed: null,
+          answerHint: null,
         },
       };
     }
@@ -751,6 +752,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           answerPending: action.itemId,
           answerFailed: null,
           answerNotConfirmed: null,
+          answerHint: null,
         },
       };
 
@@ -787,6 +789,8 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           ...t,
           answerPending: null,
           answerNotConfirmed: action.itemId,
+          // T1: the server's line for this miss, if it wrote one that passed its guard
+          answerHint: r.hint ? { itemId: action.itemId, text: r.hint, lang: action.lang ?? "en" } : null,
           answers: { ...t.answers, [action.itemId]: log },
           failedThisGen: { ...t.failedThisGen, [action.itemId]: (t.failedThisGen[action.itemId] ?? 0) + 1 },
         },
@@ -1146,19 +1150,21 @@ export function useQuickCheck(
             answer,
             scannedText: teacher.scannedText,
             mock: new URLSearchParams(window.location.search).has("mock"),
+            // T1: picks the stem the hint call reads — never a judgment input
+            lang: state.lang,
           }),
           signal: controller.signal,
         });
         if (!res.ok) throw new Error(`teacher answer failed (${res.status})`);
         const response = (await res.json()) as TeacherResponse;
-        dispatch({ type: "TEACHER_ANSWER_OK", seq, itemId, text: answer, response });
+        dispatch({ type: "TEACHER_ANSWER_OK", seq, itemId, text: answer, response, lang: state.lang });
       } catch {
         dispatch({ type: "TEACHER_ANSWER_FAIL", seq, itemId });
       } finally {
         clearTimeout(timer);
       }
     },
-    [criterionId, state.teacher]
+    [criterionId, state.teacher, state.lang]
   );
 
   const reset = useCallback(() => {

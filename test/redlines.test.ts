@@ -8,6 +8,7 @@ import uiCopy from "@/content/ui.json";
 import uiCopyZh from "@/content/ui.zh.json";
 import roundStart from "./redlines-baseline.json";
 import { getTaskRegistry, listTeacherPacks } from "@/content/tasks/loader";
+import { ALLOWED_GLYPHS, BANNED_EN_PATTERNS, BANNED_EN_SUBSTRINGS, BANNED_ZH } from "@/lib/redlines";
 
 /**
  * The red-line linter (CLAUDE.md red line 1+2, A1_judgment_design §4).
@@ -158,69 +159,8 @@ function roundFourViolations(path: string, value: string): string[] {
 
 // ---- banned vocabulary ----------------------------------------------------
 
-// Union of CLAUDE.md and A1_judgment_design §4 lists.
-const BANNED_EN_SUBSTRINGS = [
-  "you can",
-  "you could",
-  "you should",
-  "you might",
-  "suggest", // also catches suggestion/suggested
-  "for example",
-  "e.g.",
-  "such as",
-  "like this",
-  "try ",
-  "try writing",
-  "improve to",
-  "well done",
-  "good job",
-  "great work",
-];
-
-// Score language as word-boundary regexes. "checkpoint(s)" is product
-// vocabulary and is stripped before the scan so "points" inside it cannot
-// false-positive.
-const BANNED_EN_PATTERNS: Array<[string, RegExp]> = [
-  ["score(s)", /\bscores?\b/i],
-  ["mark(s)", /\bmarks?\b/i],
-  ["point(s)", /\bpoints?\b/i],
-  // "Grade 10" (year group) is legitimate; assessment "grade(d/s)" is not.
-  ["grade(s/d)", /\bgraded?s?\b(?!\s*\d)/i],
-  ["level N", /\blevel\s/i],
-  ["band N", /\bband\s/i],
-  ["X/N fraction", /\b\d+\s*\/\s*\d+\b/],
-  // P3: the numerator/denominator ban includes SPELLED forms ("three of the
-  // five"). Totality phrasing ("all five checkpoints") is not a fraction and
-  // stays legal.
-  [
-    "spelled X of Y",
-    /\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:out\s+)?of\s+(?:the\s+)?(one|two|three|four|five|six|seven|eight|nine|ten|checkpoints)\b/i,
-  ],
-];
-
-// Note: bare "可以" is NOT banned — the addendum §4 evidence copy ("评审者可以
-// 核实") is authored product voice explicitly declared red-line-checked; the
-// suggestion pattern the rule targets is "你可以". CLAUDE.md's own list agrees.
-const BANNED_ZH = [
-  "建议",
-  "例如",
-  "比如",
-  "譬如",
-  "你可以",
-  "不妨",
-  "分数",
-  "得分",
-  "评分",
-  "等级",
-  "做得好",
-  "很棒",
-  "不错",
-  "加油",
-];
-
-// Product-specified glyphs allowed in copy (checklist iconography), exempt
-// from the no-emoji tone rule.
-const ALLOWED_GLYPHS = /[✅⏭✓]/g;
+// The lists live in lib/redlines.ts (T1 step 2): the teacher hint guard applies
+// the same ones to the one line a model writes, so the two can never disagree.
 
 // "Bare" = one question, no alternative, opened by a yes/no auxiliary.
 // Multi-question and alternative stems are detected structurally (how many

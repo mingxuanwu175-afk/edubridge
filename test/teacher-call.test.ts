@@ -259,7 +259,7 @@ describe("answer mode through the real route", () => {
     reply = () => ({ status: "met", evidence_span: "Mia" });
     const { status, json } = await ask();
     expect(status).toBe(200);
-    expect(json).toEqual({ state: "judged", items: [{ itemId: NAME, status: "met", evidence: "Mia" }] });
+    expect(json).toEqual({ state: "judged", items: [{ itemId: NAME, status: "met", evidence: "Mia" }], hint: null });
     expect(calls).toHaveLength(1);
   });
 
@@ -273,10 +273,10 @@ describe("answer mode through the real route", () => {
 
   it("unclear folds into not_met; a corrupt status degrades to unavailable, never an invented verdict", async () => {
     reply = () => ({ status: "unclear", evidence_span: null });
-    expect((await ask()).json).toEqual({ state: "judged", items: [{ itemId: NAME, status: "not_met", evidence: null }] });
+    expect((await ask()).json).toEqual({ state: "judged", items: [{ itemId: NAME, status: "not_met", evidence: null }], hint: null });
     clearTeacherCache();
     reply = () => ({ status: "maybe", evidence_span: null });
-    expect((await ask()).json).toEqual({ state: "unavailable", items: [] });
+    expect((await ask()).json).toEqual({ state: "unavailable", items: [], hint: null });
   });
 
   it("invalid requests get 400, like the draft mode: the image item, an unknown item, an empty answer, missing fields", async () => {
@@ -301,8 +301,8 @@ describe("answer mode through the real route", () => {
     const a = await ask({ mock: true, itemId: TASKS, answer: "  A light she can move.  " });
     const b = await ask({ mock: true, itemId: TASKS, answer: "  A light she can move.  " });
     expect(a.json).toEqual(b.json);
-    expect(a.json).toEqual({ state: "mock", items: [{ itemId: TASKS, status: "met", evidence: "A light she can move." }] });
-    expect((await ask({ mock: true })).json).toEqual({ state: "mock", items: [{ itemId: NAME, status: "not_met", evidence: null }] });
+    expect(a.json).toEqual({ state: "mock", items: [{ itemId: TASKS, status: "met", evidence: "A light she can move." }], hint: null });
+    expect((await ask({ mock: true })).json).toEqual({ state: "mock", items: [{ itemId: NAME, status: "not_met", evidence: null }], hint: null });
     process.env.MOCK_MODE = "1";
     expect((await ask()).json.state).toBe("mock");
     expect(calls).toHaveLength(0);
@@ -324,7 +324,7 @@ describe("answer mode through the real route", () => {
     reply = () => {
       throw new Error("503");
     };
-    expect((await ask()).json).toEqual({ state: "unavailable", items: [] });
+    expect((await ask()).json).toEqual({ state: "unavailable", items: [], hint: null });
     reply = () => ({ status: "met", evidence_span: "Mia" });
     expect((await ask()).json.state).toBe("judged");
     expect(calls).toHaveLength(2);

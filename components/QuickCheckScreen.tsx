@@ -131,6 +131,7 @@ export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
     <TeacherItems
       items={items}
       teacher={state.teacher}
+      lang={state.lang}
       copy={ui.teacher}
       noPack={ui.selector.no_pack}
       answerCaption={ui.checklist.evidence_prefix_answer}

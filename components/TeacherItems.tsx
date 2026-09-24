@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { UiCopy } from "@/lib/types";
 import {
+  teacherAnswerNotice,
   teacherAnswersLeft,
   teacherAskable,
   teacherBlockView,
@@ -25,6 +26,7 @@ import { ownQuoteMarks } from "@/lib/quotes";
 export function TeacherItems({
   items,
   teacher,
+  lang,
   copy,
   noPack,
   answerCaption,
@@ -34,6 +36,8 @@ export function TeacherItems({
 }: {
   items: TeacherItemVM[];
   teacher: TeacherSlice;
+  /** T1: a hint is shown only in the language it was written in */
+  lang: "en" | "zh";
   copy: UiCopy["teacher"];
   /** C12, for the server's no_pack backstop */
   noPack: string;
@@ -110,13 +114,7 @@ export function TeacherItems({
                           placeholder={answerPlaceholder}
                           submitLabel={copy.answer_submit}
                           busy={answering}
-                          notice={
-                            teacher.answerFailed === item.id
-                              ? copy.answer_failed
-                              : teacher.answerNotConfirmed === item.id
-                                ? copy.answer_not_confirmed
-                                : null
-                          }
+                          notice={teacherAnswerNotice(teacher, item.id, lang, copy)}
                           onSubmit={(text) => onSubmitAnswer(item.id, text)}
                         />
                       )}

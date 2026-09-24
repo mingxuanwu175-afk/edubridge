@@ -520,6 +520,8 @@ export const TeacherAnswerRequestSchema = z.object({
   answer: z.string().refine((a) => a.trim().length > 0),
   scannedText: z.string(),
   mock: z.boolean().optional(),
+  /** T1: the language the student reads — picks the stem and clause the hint call sees. Never a judgment input. */
+  lang: z.enum(["en", "zh"]).optional(),
 });
 
 export const TeacherRequestSchema = z.union([TeacherAnswerRequestSchema, TeacherDraftRequestSchema]);
@@ -539,6 +541,13 @@ export const TeacherResponseSchema = z.object({
       evidence: z.string().nullable(),
     })
   ),
+  /**
+   * T1: answer mode only, and only for a judged not_met — one line saying what
+   * this requirement still needs, written by a separate call after the verdict
+   * and passed through lib/teacher-hint-guard.ts. null when there is none, it
+   * failed, or the guard threw it away; the fixed sentence shows instead.
+   */
+  hint: z.string().nullable().optional(),
 });
 export type TeacherResponse = z.infer<typeof TeacherResponseSchema>;
 

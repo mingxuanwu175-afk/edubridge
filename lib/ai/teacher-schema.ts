@@ -85,3 +85,24 @@ export const TeacherAnswerVerdictSchema = z.object({
   evidence_span: z.string().nullable(),
 });
 export type TeacherAnswerVerdict = z.infer<typeof TeacherAnswerVerdictSchema>;
+
+// ── T1: the hint after a failed answer — its own call, its own shape ──
+
+// A hint-cache-key ingredient: bump when this shape changes.
+export const TEACHER_HINT_SCHEMA_VERSION = "1";
+
+/**
+ * The hint call's whole output obligation: one line of text and nothing else.
+ * It carries no status and no evidence — the verdict was already reached by
+ * the answer call, and this call is never asked for one.
+ */
+export function buildTeacherHintJsonSchema(): Record<string, unknown> {
+  return {
+    type: "object",
+    additionalProperties: false,
+    required: ["line"],
+    properties: { line: { type: "string" } },
+  };
+}
+
+export const TeacherHintSchema = z.object({ line: z.string() });
