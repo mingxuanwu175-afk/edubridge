@@ -1,6 +1,12 @@
-# 中文文案批次（产品负责人逐批放行，执行者逐字落地）
+# 中文文案批次（执行者逐字落地的唯一来源）
 
-规矩：每批先由架构师按 `edubridge-copy-zh` 起草，产品负责人看过说"可以"才标**已批**；执行者只落地标了已批的，逐字取用，撞红线或与代码行为不符就停手上报。每批落地时把 `declared-changes` 登记上。
+**状态标记**
+- **已批**：产品负责人逐字看过说"可以"。
+- **已授权落地，上线后统一审**：产品负责人 2026-09-25 裁定「你写完 所有写完上线后我统一看 就按照现在的改后的来写」——按第一批放行的口径写完就落地，他上线后一次看完。
+- 两种都逐字取用；撞红线或与代码行为不符就停手上报。每批一笔提交，`declared-changes` 登记。全部批次都已过 `lib/redlines.ts` 的 `redlineHits()`（架构师用临时 instrument 跑过，每次塞一个禁词确认它会咬，跑完已删）。
+- 英文版：所有批次的英文由架构师另出一份 `copy_batches_en.md`，中文先落。
+
+---
 
 ## 第一批 · 老师层界面（`content/ui.zh.json` › `teacher`）——**已批 2026-09-25**
 
@@ -22,8 +28,163 @@
 | `all_clear_insert_confirmed` | 老师的要求都确认了。虚线框的你自己核对。 |
 | `all_clear_insert_answers` | 老师的要求都确认了，有几项只在你的回答里，把回答插进草稿。虚线框的你自己核对。 |
 
-落地注意：`too_short` 里的 25 与 `criteria.detection_policy.short_input_bypass.token_threshold` 对应，门槛改了这句要跟着改——加一条测试钉住两者一致。英文版不动，等中文全部定完再做。
+落地注意：`too_short` 里的 25 与 `criteria.detection_policy.short_input_bypass.token_threshold` 对应，加一条测试钉住两者一致。
 
-## 第二批 · 选择器、答完之后、总结页、出处——**待批**
+---
 
-（草稿在架构师手上，产品负责人放行后抄进来。）
+## 第二批 · 选择器、答完之后、总结页、出处——**已授权落地，上线后统一审**
+
+`content/ui.zh.json`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `selector.official_item` | MYP Design 评估标准（一直开着，不用选） |
+| `selector.choose_school_first` | 先选学校，再选老师 |
+| `selector.teacher_none` | 不选老师，只按官方标准检查 |
+| `selector.no_pack` | 这位老师在这一部分没有额外要求，这次只按官方标准检查。 |
+| `fixnext.all_done_body` | 检查点都确认了。 |
+| `fixnext.all_done_answers_note` | 有几个是靠回答确认的，回答还不在草稿里。打开总结，点「插入草稿」，再点「{scan}」。 |
+| `fixnext.all_done_teacher_title` | 官方的题问完了，老师的要求还有题 |
+| `submit.draft_hint` | 在这里改草稿，改完重新扫描。「插入草稿」把回答原样另起一段，放在你光标那一行的下面；没点过框就放在最后。 |
+| `submit.answers_pending_template` | {names}：靠回答确认的，草稿里还没有。把回答插进草稿，再扫描一次。 |
+| `submit.draft_too_long` | 草稿超过 4,000 个字符了。只扫描前 4,000 个，后面的不检查，插在末尾的回答也不检查。 |
+| `submit.copy_failed` | 这个浏览器复制不了。自己选中文字复制。 |
+| `submit.stronger_template` | 交之前还想改的话，先补 {name}。 |
+| `checklist.delta_downgraded_prefix` | 上次确认了、这次没确认的： |
+
+`content/criteria/A1.json` › `display`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `subtitle_zh` | 为一个特定的使用者或人群，说明并论证为什么需要解决某个问题。 |
+| `provenance_zh` | 检查点的措辞译自官方 MYP Design 评估标准 A 的第一条。 |
+| `provenance_teacher_zh` | 绿勾看官方标准（这个工具的判断），蓝勾看你老师的要求。 |
+| `based_on_teacher_zh` | 依据官方 MYP Design 评估标准 A，加上你老师的要求。 |
+
+老师包 `content/tasks/xcl/g9-lighting/A1.json`，quote 一条（产品负责人 2026-09-25 裁定「补」，字由架构师按他的路数写）：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `items[quote].label_zh` | 引用一两句使用者说的话（加引号或标明是使用者说的），意思要来自老师提供的学生调查结果中大家自己写的回答。 |
+| `items[quote].question.in_answer_zh` | 同上 |
+
+不动：`selector` 其余 11 键、老师显示名（老师包不拆，不动）、`fixnext.all_done_title`、`all_done_set_aside_*`、`fix_button_template`、`submit.english_reminder`、`checklist.start_over_note`、`based_on_zh`。
+
+---
+
+## 第三批 · 诚信框、状态词、"为什么重要"、全绿收尾、确认语——**已授权落地，上线后统一审**
+
+`content/ui.zh.json`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `integrity.body` | 这个工具不替你想点子，也不替你写。它找出作业里缺的部分，一次问你一个问题，让你自己想清楚。作业里的每一句都要来自你自己的回答。 |
+| `input.genre_note` | Problem Statement、persona、design brief，贴哪种都行，都算 Criterion A 的作业。 |
+
+`content/criteria/A1.json`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `internal_states.display_label_zh.uncertain` | 完成了一部分 |
+| `internal_states.display_label_zh.missing` | 还没找到 |
+| `checkpoints[persona].why_it_matters_zh` | 先定下使用者是谁，后面的问题、情境、证据才知道是在说谁。 |
+| `checkpoints[problem].why_it_matters_zh` | 问题写清楚了，设计才知道要解决什么。 |
+| `checkpoints[context].why_it_matters_zh` | 后面做出来的东西要放回问题发生的场合去试，所以要写清在哪儿、什么时候。 |
+| `checkpoints[justification].why_it_matters_zh` | 光说有这个问题不够，还要说清它为什么值得解决。 |
+
+不动：`display_label_zh.satisfied`（已完成）、`checkpoints[evidence].why_it_matters_zh`、`integrity.positioning`。
+
+`content/feedback/A1.json`（确认语三行：第一行格式照旧 `✅  名称 已完成`，注意"已达成"改成"已完成"，和状态词一致；`⏎` 表示换行）：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `all_clear.zh.lead` | 五个检查点都确认了，每一项在草稿里都有对应的话。 |
+| `confirmation.zh.persona` | ✅  用户画像 已完成⏎你写出了使用者是谁，还有使用者的特征。⏎标准要使用者写得具体，因为后面每个设计决定都要对着这个人来做。 |
+| `confirmation.zh.problem` | ✅  问题陈述 已完成⏎你写出了现在哪件事出了问题，也写出了这事落在使用者身上。⏎标准要先有问题再有方案，而且问题是使用者的，不是你的。 |
+| `confirmation.zh.context` | ✅  使用情境 已完成⏎你写出了问题发生的场合：在哪儿，或者什么时候。⏎后面做出来的东西要放回这个场合去试，所以标准要这一格。 |
+| `confirmation.zh.justification` | ✅  必要性论证 已完成⏎你写出了这个问题不解决会付出的代价，而且这些代价确实是这个问题造成的。⏎标准要的不只是"有这个问题"，还有"它为什么值得解决"。 |
+| `confirmation.zh.evidence` | ✅  支持性证据 已完成⏎你拿出了别人能核实的来源，而且它显示问题正在发生。⏎光说有需求不算，拿出证据才算。 |
+
+不动：`all_clear.zh.close`。
+
+---
+
+## 第四批 · 判定理由 47 句 ＋ 总结页感知线 5 句——**已授权落地，上线后统一审**
+
+写法：只说这次扫描检测到了什么、没能确认什么；不断言学生写了或没写什么；不是问句。10 句现在走不到的（`*.uncertain.anchor_*`、`restates_problem`）按既有裁定保留原文不动。
+
+`content/feedback/A1.json` › `rationale.zh`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `by_cause.justification.anchor_missing` | 检测到了为什么值得解决的说法，但没找到它说的是哪个问题。 |
+| `by_cause.justification.anchor_unconfirmed` | 检测到了为什么值得解决的说法，但它说的那个问题还没确认。 |
+| `by_cause.persona.model_uncertain` | 提到了可能是使用者的人，但这次扫描没能确认是一个具体的人或人群。 |
+| `by_cause.problem.model_uncertain` | 检测到了一个困难，但这次扫描没能确认是哪件事出了问题、发生在谁身上。 |
+| `by_cause.context.model_uncertain` | 检测到了一个场合，但这次扫描没能确认它就是问题发生的场合。 |
+| `by_cause.evidence.model_uncertain` | 检测到了可能算证据的东西，但这次扫描没能确认它显示问题正在发生。 |
+| `by_cause.justification.model_uncertain` | 检测到了为什么值得解决的说法，但光凭这段文字没能确认。 |
+| `by_cause.*.span_verification_failed` | 这次判断引用的那句话在你的文字里没找到，这一项按没确认算。 |
+| `by_cause.problem.label_domain` | 困难只出现在人物卡的列表里，列表外没找到单独的问题陈述。 |
+| `by_cause.evidence.benefit_source_only` | 检测到了一个来源，但它说的是为什么值得解决，不是问题正在发生。 |
+| `by_cause.evidence.artifact_reference` | 文字里提到了照片或附件，但照片本身不在扫描的文字里，没法核实。 |
+| `by_cause.context.artifact_reference` | 场合是用照片或附件说明的，但照片本身不在扫描的文字里，没法核实。 |
+| `by_cause.context.coherence_mismatch` | 检测到了一个场合，但它说的不是文中那个问题。 |
+| `by_cause.evidence.coherence_mismatch` | 检测到了一个来源，但它说的不是文中那个问题。 |
+| `by_cause.justification.coherence_mismatch` | 检测到了一个后果，但它不是文中那个问题引出来的。 |
+| `by_cause.context.duplicate_span` | 说场合的那句话和介绍使用者的是同一句，没有单独写出使用的时刻。 |
+| `by_cause.justification.duplicate_span` | 说理由的那句话和陈述问题的是同一句，没有单独写出为什么值得解决。 |
+| `by_cause.answer.evidence.artifact_reference` | 回答里提到了照片或附件，这里只能读文字，没法核实。 |
+| `by_cause.answer.context.artifact_reference` | 回答里的场合是用照片或附件说明的，这里只能读文字，没法核实。 |
+| `by_cause.answer.shared.span_verification_failed` | 这次判断引用的那句话在你这条回答里没找到，这一项按没确认算。 |
+| `by_cause.persona.elements_unlinked` | 分别检测到了一个人和一个特征，但这次扫描没能确认说的是同一个使用者。 |
+| `by_cause.problem.elements_unlinked` | 分别检测到了一个困难和一个使用者，但这次扫描没能确认这个困难是这个使用者的。 |
+| `by_cause.context.elements_unlinked` | 分别检测到了地点和时间，但这次扫描没能确认是同一个使用的时刻。 |
+| `by_cause.justification.elements_unlinked` | 分别检测到了一个后果和那个问题，但这次扫描没能确认后果是这个问题引出来的。 |
+| `by_cause.evidence.elements_unlinked` | 分别检测到了一个来源和那个问题，但这次扫描没能确认这个来源显示了问题正在发生。 |
+| `cold_start.persona.default` | 没检测到具体的使用者。文字里还没写出这是为谁做的。 |
+| `cold_start.persona.if_solution_as_problem` | 没检测到具体的使用者。检测到了要做什么东西，没检测到谁会用它。 |
+| `cold_start.problem` | 没检测到问题是什么，也没检测到现在谁遇到了什么状况。 |
+| `cold_start.context` | 没检测到问题发生的场合，也没检测到在哪儿、什么时候。 |
+| `cold_start.justification` | 没检测到问题为什么重要的说法，也没检测到不解决会怎样。 |
+| `cold_start.evidence` | 没检测到数据、观察或别人的话。 |
+| `persona.missing.anchor_na` | 没检测到具体的使用者，也就是这是为谁做的。 |
+| `problem.missing.anchor_satisfied` | 检测到了使用者是谁，但没检测到使用者现在遇到的困难是什么。 |
+| `problem.missing.anchor_unsatisfied` | 没检测到问题是什么，也没检测到具体的使用者。 |
+| `problem.reason_codes.solution_as_problem` | 检测到了要做什么产品，没检测到在它之前现在出了什么问题。 |
+| `problem.reason_codes.attribute_wish` | 检测到了希望产品有什么特性，没检测到这个特性要解决的困难。 |
+| `context.missing.anchor_satisfied` | 检测到了使用者是谁，但没检测到问题在什么场合发生。 |
+| `context.missing.anchor_unsatisfied` | 没检测到问题发生的场合，也没检测到具体的使用者。 |
+| `context.reason_codes.context_is_persona_attribute` | 检测到了一个地点，但它写成了使用者的一个特点，不是问题发生的那个时候。 |
+| `justification.missing.anchor_satisfied` | 检测到了问题是什么，但没检测到不解决会怎样。 |
+| `justification.missing.anchor_unsatisfied` | 没检测到问题为什么值得解决，也没检测到说清楚的问题。 |
+| `justification.reason_codes.restates_cause` | 检测到了问题为什么会发生的解释，但这次扫描没能确认不解决会怎样。 |
+| `evidence.missing.anchor_satisfied` | 检测到了问题是什么，但没检测到观察、数据或别人的话。 |
+| `evidence.missing.anchor_unsatisfied` | 没检测到数据或观察，也没检测到说清楚的问题。 |
+| `evidence.reason_codes.self_rating` | 检测到了数字，但它们说的是喜欢什么，不是问题多常发生、多严重。 |
+| `evidence.reason_codes.unsourced_claim.default` | 检测到了"影响很多人"这类说法，但没检测到这个数是怎么来的。 |
+| `evidence.reason_codes.unsourced_claim.quantified` | 检测到了带数字的说法，但没检测到数字的来源。 |
+
+`content/feedback/A1.json` › `submit_perception.zh`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `persona` | 这个设计是为谁做的，草稿里还没落定。 |
+| `problem` | 现在出了什么问题，草稿里还没写清。 |
+| `context` | 问题在哪儿、什么时候发生，草稿里还没写清。 |
+| `justification` | 这个问题不解决会怎样，草稿里还没写清。 |
+| `evidence` | 别人能核实的证据，草稿里还没确认。 |
+
+落地注意：这批不进判定提示词（`test/prompt-dump.test.ts` 钉子不得变），进录像；`test/forbidden_copy_keys.json` 若钉着旧句的键，按新句重钉，不许为了过测试改字。
+
+---
+
+## 第五批 · 题库 E1-1 的"回答里说清"——**已授权落地，上线后统一审**
+
+修复轮改过的 17 处里唯一不是代词替换的一处（其余 16 处按修复轮二第 8 项恢复 master 原文）。
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `content/questions/A1.json` › `A1.evidence.q01.in_answer_zh` | 一样别人能核实的东西——问过或观察过的人数（几个人、其中几个遇到这个问题）、某个说得出是谁的人的原话、查到的资料和数据。 |
+
+E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说清不进判定 → 不跑战役；`prompt-dump` 钉子不得变。
