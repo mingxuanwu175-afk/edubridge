@@ -13,14 +13,27 @@ import { selectPriority } from "./priority";
 import { carriedPointIds, sentenceContaining } from "./carry";
 import { draftHash } from "./frame";
 import { allSubElementsPresent } from "./subelements";
-import type {
-  AnalysisResult,
-  DowngradeCause,
-  PointAssessment,
-  PointStatus,
-  PreviousAssessment,
-  Verdict,
+import {
+  DOWNGRADE_CAUSE_PRIORITY,
+  type AnalysisResult,
+  type DowngradeCause,
+  type PointAssessment,
+  type PointStatus,
+  type PreviousAssessment,
+  type Verdict,
 } from "./types";
+
+/**
+ * What the coherence section may overwrite: null, and every cause the priority
+ * table ranks below coherence_mismatch. Derived, never listed by hand — the
+ * hand-written list this replaces missed elements_unlinked when that cause
+ * joined the table (2026-08-08), and battle B's F13 found it on 2026-09-23: a
+ * context the model placed in a different project kept "a place and an
+ * occasion were each detected", and the frame_link it reported was dropped.
+ */
+const COHERENCE_MAY_OVERWRITE: ReadonlySet<DowngradeCause> = new Set(
+  DOWNGRADE_CAUSE_PRIORITY.slice(DOWNGRADE_CAUSE_PRIORITY.indexOf("coherence_mismatch") + 1)
+);
 
 /**
  * Layer 2b + merge policy (TECH_SPEC §1, architecture invariants 2/3):
@@ -396,13 +409,9 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
         w.source = "ai_downgraded";
         w.span = null;
       }
-      // coherence outranks benefit_source_only and model_uncertain, never
-      // the factual gates above it
-      if (
-        w.cause === null ||
-        w.cause === "benefit_source_only" ||
-        w.cause === "model_uncertain"
-      ) {
+      // coherence outranks everything the table puts below it, never the
+      // factual gates above it
+      if (w.cause === null || COHERENCE_MAY_OVERWRITE.has(w.cause)) {
         w.cause = "coherence_mismatch";
       }
     }
