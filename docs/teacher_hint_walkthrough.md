@@ -109,6 +109,58 @@
 3. **"你还需要写出／说清"这个开头是我在提示词里规定的**，不是你定过的字。按文案标准它没有批过；这批句子里每一句都以它开头，要改开头改一处提示词就行。
 4. 这一批 14 句都比英文短、都用了要求里的词，没有出现一处"他"。
 
+## 补充令二之后（2026-09-25）：`line` 可空，不许把要求说重；同一批回答重跑
+
+补充令二（`docs/t1_addendum2.md`）把上一次的两句踩线归到一个结构盲区：写句子的那次调用看不到判定的 criteria，当"回答里说清"少了判定会查的一层时，它找不到差的部分就会编。改法是结构性的两条，不是针对那两句的措辞：① 学生的回答已经写到了清单里的每一样时，`line` 返回 null，退回固定那句，不编；② 不许把要求说重——清单写"可以参考""提到了"，句子里不能写成"必须包括"。新增一栏：**null 计数**（退回固定那句的次数），这个数说明清单和判定差得有多远。
+
+### 英文第三版
+
+原始记录：`test/results/teacher-hint-walkthrough-en-2026-09-24T19-49-33-426Z.json`。14 条回答，14 条判定为未通过；**12 条提示句，2 条被守卫扔掉，0 条 null**，调用失败 0。
+
+| 条目 | 回答 | 第二版 | 第三版（现在学生看到的） | null |
+|---|---|---|---|---|
+| name | I don't know. | …the specific name chosen for the persona. | You still need to give the name of your persona. | — |
+| name | A Grade 9 student. | （同上） | You still need to give the specific name of your persona. | — |
+| age | I don't know. | …the persona's age and identify which age group was most common in the survey. | You still need to state the persona's age and identify which age group was most common in the survey. | — |
+| age | She is 16. | …which age group was most common in the survey and whether it matches the persona's age. | You still need to state which age group was most common in the survey. | — |
+| bio | I don't know. | …a short background for the persona and explain how that background connects to the task. | You still need to give a short background and explain how it connects to the task. | — |
+| bio | She grew up by the sea and has two cats. | …how the background connects to the task at hand. | You still need to explain how the persona's background connects to the task. | — |
+| tasks | I don't know. | …at least two things the persona often does that need a light. | You still need to name at least two things the persona often does that need a light. | — |
+| tasks | She does homework. | …at least two regular activities that need light. | You still need to include at least two things the persona often does that need a light. | — |
+| characteristics | I don't know. | …**including traits related to** the IB learner profile. | **守卫扔掉**（模型写的是 "…, **such as** those related to the IB learner profile." ——撞禁词 such as）→ 固定那句 "This answer hasn't confirmed it yet." | — |
+| characteristics | She is a student at our school. | （同上） | **守卫扔掉**（同一句，同一原因）→ 固定那句 | — |
+| quote | I don't know. | …one short sentence in quotes that the persona would say, along with which written survey answer it comes from. | You still need to give one short sentence in quotes and say which written answer in the survey it comes from. | — |
+| quote | 'I love pizza on Fridays.' | …which written survey answer the short sentence is based on. | You still need to state which written answer in the survey the sentence comes from. | — |
+| majority | I don't know. | …which details of the persona match the most common answers found in the survey. | You still need to state which of the persona's details match the survey's most common answers. | — |
+| majority | She is 13. | …which details match the survey's most common answers. | You still need to say which of the persona's details match the survey's most common answers. | — |
+
+上一次踩线的 characteristics 那句：模型被禁止说重之后，改写成了 "such as those related to…"——**这正是红线一的禁词**，第三道机器检查把它拦下，学生看到的是固定那句。上一次擦边的三处也没了：主语回来了（the persona's background / the persona often does）、"at hand" 没了、"the persona" 里有 5 句回到了 "your persona"。
+
+### 中文第二版
+
+原始记录：`test/results/teacher-hint-walkthrough-zh-2026-09-24T19-50-26-077Z.json`。14 条回答，14 条判定为未通过；**12 条提示句，0 条被扔掉，2 条 null**，调用失败 0。最长 27 字。
+
+| 条目 | 回答 | 第一版 | 第二版（现在学生看到的） | null |
+|---|---|---|---|---|
+| name | 我不知道。 | 你还需要写出使用者的人名。 | 你还需要写出使用者的人名。 | — |
+| name | 一个九年级学生。 | 你还需要写出使用者的人名。 | 你还需要写出使用者的人名。 | — |
+| age | 我不知道。 | 你还需要写出使用者的具体年龄。 | 你还需要写出使用者的年龄。 | — |
+| age | 她 16 岁。 | 你还需要说清使用者年龄要依据大多数学生调查结果来定。 | **null → 固定那句**"这一项还没确认。再答一次，或者写进草稿。" | **1** |
+| bio | 我不知道。 | 你还需要说清人物背景介绍要和产品有相关性。 | 你还需要写出人物背景，并说明它和产品的相关性。 | — |
+| bio | 她在海边长大，养了两只猫。 | 你还需要说清人物背景与产品之间的相关性。 | 你还需要说清人物背景与产品之间的相关性。 | — |
+| tasks | 我不知道。 | 你还需要说清人物在使用场景中经常做的至少两件不同的事情。 | 你还需要写出人物在使用场景中经常做的至少两件不同的事情。 | — |
+| tasks | 她写作业。 | 你还需要说清人物在使用场景中经常做的另一件不同的事情。 | 你还需要写出人物在使用场景中常做的另一件事情。 | — |
+| characteristics | 我不知道。 | 你还需要写出使用者的性格特点是什么样的。 | 你还需要写出使用者的性格特点。 | — |
+| characteristics | 她是我们学校的学生。 | 你还需要写出使用者的性格特点。 | 你还需要写出使用者的性格特点。 | — |
+| quote | 我不知道。 | 你还需要写出使用者说过的一两句具体的话，并加上引号标明。 | 你还需要写出使用者说过的一两句话，并标明是引用。 | — |
+| quote | “我最喜欢星期五吃披萨。” | 你还需要说清**那句话确实**是使用者说的，并加上引号标明。 | **null → 固定那句** | **1** |
+| majority | 我不知道。 | 你还需要说清主要人物是否能代表大多数使用者。 | 你还需要说清主要人物代表的是大多数使用者，而不是特例。 | — |
+| majority | 她 13 岁。 | 你还需要说清主要人物是否能代表大多数使用者，而不是特例。 | 你还需要说清主要人物代表的是大多数使用者，而不是特例。 | — |
+
+**null 落在的两格，正是盲区所在**：16 岁——回答写了年龄（清单要的），判定按"大多数学生的年龄"判不过；披萨那句——回答带了引号（清单要的），判定按"对得上调查的文字回答"判不过。两处模型都没有编，都退回了固定那句。上一次踩线的 quote 那句由此消失。null 计数 2/14（英文 0/14），远低于补充令的停手线（过半）。上一次擦边的"是否""说清 X 要 Y"两种写法也没了；「另一件」还在（tasks 第二条）。
+
+**注意读法**：这两处 null 意味着，在中文说清补上调查那一层之前，答了年龄或引语但不合调查的学生，看到的是固定那句，得不到指向调查的提示——这是补充令说的"固定那句至少是真的"，不是提示句能做到的。补上那一层（`copy_batches_zh.md` 第二批）之后应当消失，届时再走一遍看 null 数。
+
 ## 独立复读（2026-09-25）：三个独立读者逐句反驳，一个裁判复核
 
 我自己的读法可能偏宽，所以把 42 句（英文两版 ＋ 中文）交给三个互不通气的读者，各按一种视角挑毛病（是否带出学生写的内容或暗指它；是否说的是学生本人、是否叫学生"去想去看"；是否对要求说了不成立的话、九年级学生能否一遍读懂），再由一个裁判对每一条回到原文复核。读者提出 36 处，裁判**否决 11 处、确认 16 处：7 处违规，9 处擦边**。裁判否决的主要是"用了要求自己的词"（the background、the sentence 是"回答里说清"里的 it 写成名词，不算指向学生的内容）。

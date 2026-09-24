@@ -1,0 +1,152 @@
+{
+  "lang": "en",
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "noGapCount": 0,
+  "rows": [
+    {
+      "item": "name",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to give the name of your persona.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "name",
+      "kind": "a role instead of a name",
+      "answer": "A Grade 9 student.",
+      "verdict": "not_met",
+      "hint": "You still need to give the specific name of your persona.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "age",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to state the persona's age and identify which age group was most common in the survey.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "age",
+      "kind": "an age, nothing about the survey",
+      "answer": "She is 16.",
+      "verdict": "not_met",
+      "hint": "You still need to state which age group was most common in the survey.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "bio",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to give a short background and explain how it connects to the task.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "bio",
+      "kind": "background with no link to the task",
+      "answer": "She grew up by the sea and has two cats.",
+      "verdict": "not_met",
+      "hint": "You still need to explain how the persona's background connects to the task.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "tasks",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to name at least two things the persona often does that need a light.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "tasks",
+      "kind": "one thing, not two",
+      "answer": "She does homework.",
+      "verdict": "not_met",
+      "hint": "You still need to include at least two things the persona often does that need a light.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "characteristics",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": null,
+      "rejected": [
+        "[teacher] hint rejected xcl-g9-lighting/A1@3 item=characteristics lang=en checks=redline(such as) line=\"You still need to describe a few characteristics of the persona, such as those related to the IB learner profile.\""
+      ],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "characteristics",
+      "kind": "who they are, no traits",
+      "answer": "She is a student at our school.",
+      "verdict": "not_met",
+      "hint": null,
+      "rejected": [
+        "[teacher] hint rejected xcl-g9-lighting/A1@3 item=characteristics lang=en checks=redline(such as) line=\"You still need to describe a few characteristics of the persona, such as those related to the IB learner profile.\""
+      ],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "quote",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to give one short sentence in quotes and say which written answer in the survey it comes from.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "quote",
+      "kind": "a quote with no link to the survey's written answers",
+      "answer": "'I love pizza on Fridays.'",
+      "verdict": "not_met",
+      "hint": "You still need to state which written answer in the survey the sentence comes from.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "majority",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to state which of the persona's details match the survey's most common answers.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "majority",
+      "kind": "one detail, not two",
+      "answer": "She is 13.",
+      "verdict": "not_met",
+      "hint": "You still need to say which of the persona's details match the survey's most common answers.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "lang": "zh",
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "noGapCount": 2,
+  "rows": [
+    {
+      "item": "name",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要写出使用者的人名。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "name",
+      "kind": "a role instead of a name",
+      "answer": "一个九年级学生。",
+      "verdict": "not_met",
+      "hint": "你还需要写出使用者的人名。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "age",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要写出使用者的年龄。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "age",
+      "kind": "an age, nothing about the survey",
+      "answer": "她 16 岁。",
+      "verdict": "not_met",
+      "hint": null,
+      "rejected": [],
+      "failed": [],
+      "noGap": true
+    },
+    {
+      "item": "bio",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要写出人物背景，并说明它和产品的相关性。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "bio",
+      "kind": "background with no link to the task",
+      "answer": "她在海边长大，养了两只猫。",
+      "verdict": "not_met",
+      "hint": "你还需要说清人物背景与产品之间的相关性。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "tasks",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要写出人物在使用场景中经常做的至少两件不同的事情。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "tasks",
+      "kind": "one thing, not two",
+      "answer": "她写作业。",
+      "verdict": "not_met",
+      "hint": "你还需要写出人物在使用场景中常做的另一件事情。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "characteristics",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要写出使用者的性格特点。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "characteristics",
+      "kind": "who they are, no traits",
+      "answer": "她是我们学校的学生。",
+      "verdict": "not_met",
+      "hint": "你还需要写出使用者的性格特点。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "quote",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要写出使用者说过的一两句话，并标明是引用。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "quote",
+      "kind": "a quote with no link to the survey's written answers",
+      "answer": "“我最喜欢星期五吃披萨。”",
+      "verdict": "not_met",
+      "hint": null,
+      "rejected": [],
+      "failed": [],
+      "noGap": true
+    },
+    {
+      "item": "majority",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要说清主要人物代表的是大多数使用者，而不是特例。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    },
+    {
+      "item": "majority",
+      "kind": "one detail, not two",
+      "answer": "她 13 岁。",
+      "verdict": "not_met",
+      "hint": "你还需要说清主要人物代表的是大多数使用者，而不是特例。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false
+    }
+  ]
+}
