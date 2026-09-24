@@ -36,6 +36,35 @@
 2. **擦边**：characteristics 两条都加了 "thinking about the IB learner profile traits"。这几个词来自这条要求自己（"your teacher's notes mention the IB learner profile"），但句子把"提到了"说成了"去想想"，有一点指路的味道；而判定其实也认别的性格特点。
 3. **英文题干本身**：tasks 的题干写着 "that need a light"，bio 写着 "the task"。按 09-24 的裁定，老师层文案不写具体项目，但英文这一轮不改（第 0 步第 7 项），提示句跟着题干用了这些词。
 
+## 英文第二版（2026-09-25，补充令 §二.1 之后：提示词加了两条规则，同一个脚本、同一批回答重跑）
+
+原始记录：`test/results/teacher-hint-walkthrough-en-2026-09-24T19-11-49-813Z.json`。
+14 条回答，14 条判定为未通过（和第一版逐条相同——判定没动），14 条都写出了提示句；守卫扔掉 0 条，调用失败 0 条。
+加的两条规则：① 这句话说的是使用者／人物，不是学生本人；② 只说这条要求要什么，不说"去想""去看""去参考"。
+
+| 条目 | 回答 | 第一版 | 第二版（现在学生看到的） |
+|---|---|---|---|
+| name | I don't know. | You still need to give the name you chose for your persona. | You still need to give the specific name chosen for the persona. |
+| name | A Grade 9 student. | You still need to state the specific name you gave your persona. | You still need to give the specific name chosen for the persona. |
+| age | I don't know. | You still need to state **your age** and identify which age group was most common in the survey. | You still need to state **the persona's age** and identify which age group was most common in the survey. ✔ 改好了 |
+| age | She is 16. | You still need to state which age group was most common in the survey. | You still need to state which age group was most common in the survey and whether it matches the persona's age. |
+| bio | I don't know. | You still need to give a short background and explain how it connects to the task. | You still need to give a short background for the persona and explain how that background connects to the task. |
+| bio | She grew up by the sea and has two cats. | You still need to explain how the background connects to the task. | You still need to explain how the background connects to the task at hand. |
+| tasks | I don't know. | You still need to name at least two things your persona often does that need a light. | You still need to name at least two things the persona often does that need a light. |
+| tasks | She does homework. | You still need to mention at least two different things your persona regularly does that need a light. | You still need to name at least two regular activities that need light. |
+| characteristics | I don't know. | You still need to describe a few characteristics of your persona, **thinking about** the IB learner profile traits. | You still need to describe a few characteristics of the persona, **including traits related to** the IB learner profile. ⚠ |
+| characteristics | She is a student at our school. | （同上） | （同上） ⚠ |
+| quote | I don't know. | You still need to give one short sentence in quotes and name which written survey answer it comes from. | You still need to give one short sentence in quotes that the persona would say, along with which written survey answer it comes from. |
+| quote | 'I love pizza on Fridays.' | You still need to mention which written answer in the survey the sentence comes from. | You still need to state which written survey answer the short sentence is based on. |
+| majority | I don't know. | You still need to explain which details of your persona match the most common answers found in the survey. | You still need to state which details of the persona match the most common answers found in the survey. |
+| majority | She is 13. | You still need to explain which of your persona's details match the survey's most common answers. | You still need to state which details match the survey's most common answers. |
+
+**对照停手条件逐句看过**：第二版仍然没有一句提到学生写的内容、举例子或给方向。第一版标出的两句里，"your age"改好了，"去想想"不见了。
+
+**第二版新出现的两处，要你看**：
+1. **characteristics 的措辞换成了 "including traits related to the IB learner profile"**：不再叫学生"去想"，但它把要求里的"提到了 IB 学习者特质"说成了"要包括这类特点"——比这条要求本身说得重了一点（判定其实也认别的性格特点）。是描述要求，不是给方向；但描述得比要求多。
+2. **"your persona"变成了"the persona"**：第一条新规则（不是说学生本人）把模型推向了第三人称，14 句里"your persona"一处不剩。按英文文案标准，学生的东西应该叫 your user / your persona。不是错，但读起来疏远了一层。要不要在提示词里加一句"仍然叫它 your persona"，你定；我没有改到样本好看为止。
+
 ## 界面上真实看到的（本地开发服务器，真实模型，2026-09-25）
 
 选好学校和老师，贴考题集 F2，扫描，然后在"An age that matches the survey's most common answer"下面点 Answer this：
@@ -49,6 +78,33 @@
   这一次服务器实际写出的句子是 "You still need to say which age group was the most common one found in your teacher's survey."，因为被拦在浏览器这一侧，没有显示。
 - 同一条回答，两次跑出来的句子不一样（上面的表里是另一句）：这是模型每次当场写的，意思相同，字不同。
 
-## 中文
+## 中文（2026-09-25，中文定稿落地之后，`claude-sonnet-5`，effort `low`）
 
-**还没有跑。** 提示句读的是中文题干和"回答里说清"，而这 7 道题的中文定稿（工单第 0 步第 6 项的附表）还没到——用旧题跑出来的样本，定稿一换就作废。附表到了、落地以后，用同一个脚本 `HINT_LANG=zh` 跑，结果补在这里。回答已经在脚本里写好（和英文一一对应）。
+原始记录：`test/results/teacher-hint-walkthrough-zh-2026-09-24T19-12-46-455Z.json`。提示句读的是补充令附表里的中文题干和"回答里说清"（`a4b08bf`）。
+14 条回答，14 条判定为未通过，14 条都写出了提示句；守卫扔掉 0 条，调用失败 0 条。最长 28 字（上限 40）。
+
+| 条目 | 这条回答是什么 | 回答 | 提示句（学生看到的） |
+|---|---|---|---|
+| name | 什么都没说 | 我不知道。 | 你还需要写出使用者的人名。 |
+| name | 写了身份，不是名字 | 一个九年级学生。 | 你还需要写出使用者的人名。 |
+| age | 什么都没说 | 我不知道。 | 你还需要写出使用者的具体年龄。 |
+| age | 只写了年龄，没提调查 | 她 16 岁。 | 你还需要说清使用者年龄要依据大多数学生调查结果来定。 |
+| bio | 什么都没说 | 我不知道。 | 你还需要说清人物背景介绍要和产品有相关性。 |
+| bio | 有背景，和产品无关 | 她在海边长大，养了两只猫。 | 你还需要说清人物背景与产品之间的相关性。 |
+| tasks | 什么都没说 | 我不知道。 | 你还需要说清人物在使用场景中经常做的至少两件不同的事情。 |
+| tasks | 只有一件事 | 她写作业。 | 你还需要说清人物在使用场景中经常做的另一件不同的事情。 |
+| characteristics | 什么都没说 | 我不知道。 | 你还需要写出使用者的性格特点是什么样的。 |
+| characteristics | 写了身份，没写性格 | 她是我们学校的学生。 | 你还需要写出使用者的性格特点。 |
+| quote | 什么都没说 | 我不知道。 | 你还需要写出使用者说过的一两句具体的话，并加上引号标明。 |
+| quote | 有引语，和调查的文字回答无关 | “我最喜欢星期五吃披萨。” | 你还需要说清那句话确实是使用者说的，并加上引号标明。 ⚠ |
+| majority | 什么都没说 | 我不知道。 | 你还需要说清主要人物是否能代表大多数使用者。 |
+| majority | 只有一个细节 | 她 13 岁。 | 你还需要说清主要人物是否能代表大多数使用者，而不是特例。 |
+
+**对照停手条件逐句看过**：没有一句提到学生写的具体内容（披萨、海边、猫、16、13、作业、学校都没有出现），没有举例子，没有给方向。没有停手。
+
+**要你看的**：
+
+1. **quote 第二条说了一句不成立的话**。回答本来就带着引号，提示句却说"并加上引号标明"。原因不在这句话，在**中文的"回答里说清"和判定标准对不上**：判定要求这句话的意思要对得上调查的文字回答（`judge.criteria.quote`），而你定的中文标签和说清里没有这一条（"引用一两句使用者说的话（加引号或标明是使用者说的）"）。学生按中文要求写、判定按调查判，写句子的那次调用只看得见中文要求，所以它只能在要求里找差的部分，找不到就说了一句已经做到的事。英文的说清里有"which written answer in the survey it comes from"，所以英文那句是对的。这不是提示句的毛病，是要求本身少了一条；要不要在中文说清里补上调查那一层，你定。
+2. **tasks 第二条的"另一件"**：承认了学生已经写了一件，没有引用内容。我判为不违反停手条件，标出来你看。
+3. **"你还需要写出／说清"这个开头是我在提示词里规定的**，不是你定过的字。按文案标准它没有批过；这批句子里每一句都以它开头，要改开头改一处提示词就行。
+4. 这一批 14 句都比英文短、都用了要求里的词，没有出现一处"他"。

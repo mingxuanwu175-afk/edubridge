@@ -1,0 +1,133 @@
+{
+  "lang": "zh",
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "rows": [
+    {
+      "item": "name",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要写出使用者的人名。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "name",
+      "kind": "a role instead of a name",
+      "answer": "一个九年级学生。",
+      "verdict": "not_met",
+      "hint": "你还需要写出使用者的人名。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "age",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要写出使用者的具体年龄。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "age",
+      "kind": "an age, nothing about the survey",
+      "answer": "她 16 岁。",
+      "verdict": "not_met",
+      "hint": "你还需要说清使用者年龄要依据大多数学生调查结果来定。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "bio",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要说清人物背景介绍要和产品有相关性。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "bio",
+      "kind": "background with no link to the task",
+      "answer": "她在海边长大，养了两只猫。",
+      "verdict": "not_met",
+      "hint": "你还需要说清人物背景与产品之间的相关性。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "tasks",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要说清人物在使用场景中经常做的至少两件不同的事情。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "tasks",
+      "kind": "one thing, not two",
+      "answer": "她写作业。",
+      "verdict": "not_met",
+      "hint": "你还需要说清人物在使用场景中经常做的另一件不同的事情。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "characteristics",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要写出使用者的性格特点是什么样的。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "characteristics",
+      "kind": "who they are, no traits",
+      "answer": "她是我们学校的学生。",
+      "verdict": "not_met",
+      "hint": "你还需要写出使用者的性格特点。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "quote",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要写出使用者说过的一两句具体的话，并加上引号标明。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "quote",
+      "kind": "a quote with no link to the survey's written answers",
+      "answer": "“我最喜欢星期五吃披萨。”",
+      "verdict": "not_met",
+      "hint": "你还需要说清那句话确实是使用者说的，并加上引号标明。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "majority",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "你还需要说清主要人物是否能代表大多数使用者。",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "majority",
+      "kind": "one detail, not two",
+      "answer": "她 13 岁。",
+      "verdict": "not_met",
+      "hint": "你还需要说清主要人物是否能代表大多数使用者，而不是特例。",
+      "rejected": [],
+      "failed": []
+    }
+  ]
+}
