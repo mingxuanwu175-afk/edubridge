@@ -1,0 +1,19 @@
+{
+  "_note": "The base the recording and the replay are compared against. Regenerate first (npx vitest run test/recording.test.ts test/replay.test.ts), then byte-compare each file with the blob at this commit: node scripts/recording-compare.mjs <base> and node scripts/recording-compare.mjs <base> test/recording/a1-replay.txt. Never git diff: core.autocrlf=true with no .gitattributes hides CR changes, and after a regeneration git may list the files as modified with no content difference. A new base is set only by its own commit, after the battle that accepted the judgment it records.",
+  "base": "83543d9",
+  "set": "2026-09-24, after fix-round battle C (a2e2967) accepted",
+  "why_this_commit": "The first commit carrying both fix-round judgment changes: step 5's content_version 2026-09-23 (c05fdde) and step 6's coherence overwrite set (83543d9). The two files at 83543d9 are byte-identical to those at c05fdde - step 6 was predicted to move no recorded cell (bfd115a) and moved none.",
+  "verified": "Regenerated on a2e2967 (battle C's result commit, judgment code identical to 83543d9) and compared: IDENTICAL against 83543d9 and against c05fdde, for both files; MISMATCH against 05245b1 without declarations, as it must be.",
+  "void": [
+    {
+      "base": "05245b1",
+      "was": "round-4 close, the fix round's starting base",
+      "why": "step 5 changed content_version, which rewrites the cache_key section and every contentVersion field - not declarable by design (fix-round order section 6, the one exception to stop condition 1)",
+      "what_differs_from_it": "recording: cache_key, scan.results, scan.viewmodels, answer.replies; replay: all three sections. Unchanged across the whole round: header, meta, prompts, layer1, scan.requests, answer.requests, coverage."
+    }
+  ],
+  "records_kept": {
+    "test/recording/declared-changes.json": "round 4's declared copy changes; voided as a base by the fix-round order, kept as the record of that comparison",
+    "test/recording/declared-changes-fixround.json": "fix-round step 2's 23 declared copy replacements against 05245b1 (216 in the recording, 503 in the replay); kept as the record of that comparison"
+  }
+}
