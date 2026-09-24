@@ -1,0 +1,133 @@
+{
+  "lang": "en",
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "rows": [
+    {
+      "item": "name",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to give the name you chose for your persona.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "name",
+      "kind": "a role instead of a name",
+      "answer": "A Grade 9 student.",
+      "verdict": "not_met",
+      "hint": "You still need to state the specific name you gave your persona.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "age",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to state your age and identify which age group was most common in the survey.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "age",
+      "kind": "an age, nothing about the survey",
+      "answer": "She is 16.",
+      "verdict": "not_met",
+      "hint": "You still need to state which age group was most common in the survey.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "bio",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to give a short background and explain how it connects to the task.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "bio",
+      "kind": "background with no link to the task",
+      "answer": "She grew up by the sea and has two cats.",
+      "verdict": "not_met",
+      "hint": "You still need to explain how the background connects to the task.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "tasks",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to name at least two things your persona often does that need a light.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "tasks",
+      "kind": "one thing, not two",
+      "answer": "She does homework.",
+      "verdict": "not_met",
+      "hint": "You still need to mention at least two different things your persona regularly does that need a light.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "characteristics",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to describe a few characteristics of your persona, thinking about the IB learner profile traits.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "characteristics",
+      "kind": "who they are, no traits",
+      "answer": "She is a student at our school.",
+      "verdict": "not_met",
+      "hint": "You still need to describe a few characteristics of your persona, thinking about the IB learner profile traits.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "quote",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to give one short sentence in quotes and name which written survey answer it comes from.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "quote",
+      "kind": "a quote with no link to the survey's written answers",
+      "answer": "'I love pizza on Fridays.'",
+      "verdict": "not_met",
+      "hint": "You still need to mention which written answer in the survey the sentence comes from.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "majority",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "You still need to explain which details of your persona match the most common answers found in the survey.",
+      "rejected": [],
+      "failed": []
+    },
+    {
+      "item": "majority",
+      "kind": "one detail, not two",
+      "answer": "She is 13.",
+      "verdict": "not_met",
+      "hint": "You still need to explain which of your persona's details match the survey's most common answers.",
+      "rejected": [],
+      "failed": []
+    }
+  ]
+}
