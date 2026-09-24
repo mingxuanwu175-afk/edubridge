@@ -268,6 +268,10 @@ already 3/3) and forbidden on TF-2/5.
 courseware. **The correction was made after the result was seen, so battle 4 does
 not count as a pass.**
 
+> **Void since 2026-09-25**: the goals item itself was withdrawn (it nearly duplicates
+> the official persona question P2-4, which owns it; docs/DESIGN_LAWS.md §6), so this
+> correction went with it. The record above stays as it happened.
+
 **Unchanged**: every case text, the teacher brief (the pack is untouched), the runner
 and its gates, and every other cell of battle 4's table. The only diff to
 `test/fixtures/teacher-samples.ts` is TF-3's `must`/`either` arrays plus a comment

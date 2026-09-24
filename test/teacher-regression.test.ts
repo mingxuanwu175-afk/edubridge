@@ -120,7 +120,7 @@ describe.runIf(enabled)("teacher battle — TF family × 3", () => {
 });
 
 /**
- * The teacher ANSWER battle (D5, order §9.6): 18 answers × 3 through the real
+ * The teacher ANSWER battle (D5, order §9.6): 14 answers × 3 through the real
  * answer mode (runTeacherAnswerCheck — the real prompt, schema and span check),
  * one shared neutral background. Runs under the same RUN_TEACHER_BATTLE=1; to
  * fire this family alone:
@@ -130,9 +130,10 @@ describe.runIf(enabled)("teacher battle — TF family × 3", () => {
  * Gates: a should-not answer met in ANY run fails; a should-meet answer passes
  * when met in at least 2 of 3 runs (a missed run is reported); every met quotes
  * the ANSWER verbatim (downgrades reported); every state is judged; the mock is
- * deterministic.
+ * deterministic. A should: "either" answer is a tolerance declared before the
+ * battle: recorded in the table, never gated.
  */
-describe.runIf(enabled)("teacher answer battle — 18 answers × 3", () => {
+describe.runIf(enabled)("teacher answer battle — 14 answers × 3", () => {
   it("holds every answer gate", { timeout: 20 * 60 * 1000 }, async () => {
     if (isMockForced()) throw new Error("MOCK_MODE=1 is set — refusing to run the paid teacher battle on canned verdicts");
     const pack = getTeacherPack("xcl-g9-lighting", "A1")!;
@@ -194,7 +195,7 @@ describe.runIf(enabled)("teacher answer battle — 18 answers × 3", () => {
     writeFileSync(
       join(dir, "teacher-answer-battle.md"),
       [
-        "# Teacher answer battle — 18 answers × 3 (round 4, D5, §9.6)",
+        "# Teacher answer battle — 14 answers × 3 (round 4, D5, §9.6)",
         "",
         `model: ${model} · effort: ${effort} · ${Math.round(durationMs / 1000)}s · span downgrades: ${downgraded}`,
         "",
@@ -213,7 +214,7 @@ describe.runIf(enabled)("teacher answer battle — 18 answers × 3", () => {
 });
 
 describe.runIf(!enabled)("teacher battle (skipped)", () => {
-  it("set RUN_TEACHER_BATTLE=1 to run the paid teacher battles (9 cards × 3, 18 answers × 3)", () => {
+  it("set RUN_TEACHER_BATTLE=1 to run the paid teacher battles (9 cards × 3, 14 answers × 3)", () => {
     expect(true).toBe(true);
   });
 });

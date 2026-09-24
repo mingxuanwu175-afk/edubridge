@@ -354,9 +354,9 @@ describe("the chrome: only the display block of a teacher pack crosses to the br
     for (const s of judgeStrings) expect(vm.includes(JSON.stringify(s).slice(1, -1))).toBe(false);
   });
 
-  it("the catalog carries the pack's items for this board: nine with a question, the image with none", () => {
+  it("the catalog carries the pack's items for this board: seven with a question, the image with none", () => {
     const items = buildTeacherCatalog("A1", "zh").items[TASK];
-    expect(items).toHaveLength(10);
+    expect(items).toHaveLength(8);
     expect(items.filter((i) => i.question).map((i) => i.id)).toEqual(MACHINE);
     expect(items.find((i) => !i.machine)!.question).toBeNull();
     expect(items[0].question!.text).toBe(teacherPack.display.items[0].question!.zh);

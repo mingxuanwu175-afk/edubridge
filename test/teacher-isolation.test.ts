@@ -162,7 +162,7 @@ describe("route level: the real /api/answer, from a session holding teacher answ
   it("the official request carries the official run and nothing of the teacher layer", async () => {
     const s = sessionWithTeacherAnswers();
     // the session really does hold teacher answers, lit and unlit
-    expect(Object.keys(s.teacher.answers)).toHaveLength(9);
+    expect(Object.keys(s.teacher.answers)).toHaveLength(7);
     expect(Object.keys(s.teacher.litByAnswer).length).toBeGreaterThan(0);
 
     const body = officialAnswerBody(s, "A1", false);

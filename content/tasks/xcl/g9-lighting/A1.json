@@ -1,7 +1,7 @@
 {
   "task_id": "xcl-g9-lighting",
   "criterion_id": "A1",
-  "version": "2",
+  "version": "3",
   "display": {
     "_note": "Student-visible. Every item is one teacher requirement, rendered on the row of the checkpoint it hangs on, never counted. Source: the G9 lighting courseware, slide 26, 'Primary persona details to include' — the teacher files all of them under the primary persona, so every item hangs on persona. basis is always 'task'. Frustrations is not here: it overlaps the official problem checkpoint, which owns it (ruling 10). Each machine-judgeable item carries its question (approved copy C34): the stem and what the answer should include; the dashed-box item has none.",
     "items": [
@@ -42,20 +42,6 @@
         }
       },
       {
-        "id": "task:xcl-g9-lighting.environment",
-        "checkpoint": "persona",
-        "machine": true,
-        "basis": "task",
-        "label_en": "A study setting that matches the survey's most common answer",
-        "label_zh": "学习环境和问卷里最多人的回答一致",
-        "question": {
-          "en": "Where does your persona usually study, and does that match the survey's most common answer?",
-          "zh": "你的使用者平时在哪儿学习？这和问卷里最多人的回答一致吗？",
-          "in_answer_en": "① where they study ② which study place most people chose in the survey.",
-          "in_answer_zh": "① 使用者学习的地方 ② 问卷里最多人选的是哪个学习地点。"
-        }
-      },
-      {
         "id": "task:xcl-g9-lighting.bio",
         "checkpoint": "persona",
         "machine": true,
@@ -81,20 +67,6 @@
           "zh": "你的使用者平时常做哪些要用到灯的事？",
           "in_answer_en": "① at least two things they often do.",
           "in_answer_zh": "① 至少两件使用者常做的事。"
-        }
-      },
-      {
-        "id": "task:xcl-g9-lighting.goals",
-        "checkpoint": "persona",
-        "machine": true,
-        "basis": "task",
-        "label_en": "Goals: their key needs",
-        "label_zh": "Goals：使用者的关键需求",
-        "question": {
-          "en": "What does your persona most need from a light?",
-          "zh": "对于灯，你的使用者最需要的是什么？",
-          "in_answer_en": "① what they need ② why they need it.",
-          "in_answer_zh": "① 使用者最需要的一点 ② 为什么需要。"
         }
       },
       {
@@ -147,13 +119,11 @@
     "criteria": {
       "name": "the persona is given a personal name. A role or group (\"a student\", \"teenagers\") is not a name.",
       "age": "an age or age range is stated, and it falls within 13–14 (the survey's most common answer). Any other age, or no age: not met.",
-      "environment": "the place where the persona studies is stated, and it is a desk in their bedroom (the most common answer). Another place, or no place: not met.",
       "bio": "there is background about the persona (interests, history, situation) that connects to studying, desk work or lighting. Background with no such link: not met.",
       "tasks": "at least two different activities the persona regularly does at a desk or with a light are named.",
-      "goals": "at least one key need the persona has for their light or lighting is stated.",
       "characteristics": "personality traits or qualities of the persona are listed or described. IB learner profile words count; other traits count too.",
       "quote": "a short quotation in the persona's voice (in quotation marks, or clearly marked as said by the persona), one or two sentences, whose meaning matches at least one of the survey's written responses below. A quote on another subject: not met.",
-      "majority": "taken as a whole, the persona agrees with the survey's most common answers: at least two stated details (age, study place, tasks, problems) match the most common answers, and no stated detail matches only a rare answer."
+      "majority": "taken as a whole, the persona agrees with the survey's most common answers: at least two stated details (age, tasks, problems) match the most common answers, and no stated detail matches only a rare answer."
     },
     "survey_note": "Courseware slides 24-25, n=50. Clauses as given in the architect's order of 2026-09-22, one per line, not rewritten.",
     "survey": [
@@ -182,6 +152,7 @@
     "evidence_note": "Evidence in G9 = citing the teacher survey data with attribution. Attributed statistics hit SOURCE_MARKER and satisfy; bare percentages remain self_rating decoys.",
     "replaced_supplementary_checklist": "The old four-item supplementary_checklist is replaced by display.items. Two of its items had no source in the courseware: 'name plus real photo (stock images do not qualify)' — slide 26 says 'Name and a suitable image'; and 'one real quotation' — slide 26 says 'One short quote based on written responses'.",
     "removed_survey_majorities": "survey_majorities was dropped, not moved: want_adjustability 0.92 merged 72% + 20%, and shadows_when_writing named a question the survey never asked. judge.survey carries the survey as given.",
-    "removed_frustrations": "Frustrations was removed in round 4 (ruling 10: where the official and teacher requirements overlap, the official layer owns it). A problem with the persona's current lighting is what the official problem checkpoint already judges. Version 1 -> 2."
+    "removed_frustrations": "Frustrations was removed in round 4 (ruling 10: where the official and teacher requirements overlap, the official layer owns it). A problem with the persona's current lighting is what the official problem checkpoint already judges. Version 1 -> 2.",
+    "removed_environment_goals": "Two items were withdrawn by the product owner. environment ('where they study', 2026-09-24): it holds only for projects whose user is a student, and rewritten as 'where the product is used' it overlaps the official Context checkpoint, which owns it. goals ('what they most need', 2026-09-25): it nearly duplicates the official persona question P2-4, which owns it. The majority criterion's comparable details drop 'study place' with them. judge.survey is kept whole: its study-location line is the teacher's raw data, not a requirement, and the survey enters every answer prompt, so deleting it would move the judgment of all seven remaining items. Version 2 -> 3. See docs/DESIGN_LAWS.md section 6."
   }
 }

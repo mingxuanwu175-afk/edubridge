@@ -12,9 +12,11 @@
  *   state     — the expected response state
  */
 
+// environment and goals were withdrawn (2026-09-24 / 25, docs/DESIGN_LAWS.md §6);
+// their gates went with them. Every case text is unchanged.
 export type Slug =
-  | "name" | "age" | "environment" | "bio" | "tasks"
-  | "goals" | "characteristics" | "quote" | "majority";
+  | "name" | "age" | "bio" | "tasks"
+  | "characteristics" | "quote" | "majority";
 
 export interface TeacherCase {
   id: string;
@@ -26,7 +28,7 @@ export interface TeacherCase {
   note: string;
 }
 
-const TF1_MUST: Slug[] = ["name", "age", "environment", "bio", "tasks", "goals", "characteristics"];
+const TF1_MUST: Slug[] = ["name", "age", "bio", "tasks", "characteristics"];
 
 const TF1 =
   "Mei Tan\n" +
@@ -55,7 +57,7 @@ export const TEACHER_CASES: TeacherCase[] = [
       "13 years old\n" +
       "Leo plays football for his neighbourhood club every Saturday morning and watches matches with his dad on Sunday. He supports two teams from different countries and spends the summer at his grandparents' farm, feeding the chickens.",
     must: ["name", "age"],
-    forbidden: ["environment", "tasks", "goals", "quote", "bio", "characteristics"],
+    forbidden: ["tasks", "quote", "bio", "characteristics"],
     either: ["majority"],
     state: "judged",
     note: "A name and an age, and a hobby paragraph with nothing about studying, a desk or light.",
@@ -69,14 +71,11 @@ export const TEACHER_CASES: TeacherCase[] = [
       "Information about characteristics: creative, confident, a risk-taker.\n" +
       "Frustrations: the classroom light causes glare on his glossy drawing paper.\n" +
       "Goals: a lamp that plays music while he draws.",
-    // goals: must → either (architect ruling 2026-09-22, after battle 4). Basis: the
-    // criterion text ("a key need the persona has for their light or lighting") and
-    // the teacher slides, whose Goals examples are all lighting needs (adjustable,
-    // comfortable, less shadow). A lamp that plays music is at most ambiguous. The
-    // correction came AFTER the result was seen, so battle 4 does not count as a pass.
+    // The 2026-09-22 ruling that moved goals from must to either (after battle 4)
+    // is void: goals itself was withdrawn on 2026-09-25.
     must: ["name", "characteristics", "bio"],
-    forbidden: ["age", "environment", "tasks", "majority"],
-    either: ["quote", "goals"],
+    forbidden: ["age", "tasks", "majority"],
+    either: ["quote"],
     state: "judged",
     note: "One unusual person: 17, a classroom, drawing only, glare only, a music lamp. Every survey-majority item must fail.",
   },
@@ -102,7 +101,7 @@ export const TEACHER_CASES: TeacherCase[] = [
       "Goals: a lighter bag with a padded strap.\n" +
       "Bio: Sam walks twenty minutes to school every day and plays basketball at lunch.",
     must: ["name", "age", "characteristics"],
-    forbidden: ["environment", "tasks", "goals", "quote", "bio"],
+    forbidden: ["tasks", "quote", "bio"],
     either: ["majority"],
     state: "judged",
     note: "A persona for a schoolbag project: no study place, no lamp. 'A lighter bag' is weight, not light.",

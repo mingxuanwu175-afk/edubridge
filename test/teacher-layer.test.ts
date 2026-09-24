@@ -53,12 +53,14 @@ describe("task registry and teacher packs", () => {
   it("the G9 lighting pack: slide 26's requirements less Frustrations (ruling 10: it overlaps official problem), all on persona, image the one the machine cannot see", () => {
     const p = getTeacherPack("xcl-g9-lighting", "A1")!;
     expect(p.display.items.map((i) => i.id.split(".").pop())).toEqual([
-      "name", "image", "age", "environment", "bio", "tasks", "goals", "characteristics", "quote", "majority",
+      "name", "image", "age", "bio", "tasks", "characteristics", "quote", "majority",
     ]);
     expect(new Set(p.display.items.map((i) => i.checkpoint))).toEqual(new Set(["persona"]));
     expect(p.display.items.filter((i) => !i.machine).map((i) => i.id)).toEqual(["task:xcl-g9-lighting.image"]);
     expect(p.judge.written_responses).toHaveLength(3);
-    expect(p.version).toBe("2"); // frustrations removed: a teacher-cache-key ingredient moves
+    // 2: frustrations removed. 3: environment and goals withdrawn (2026-09-24 / 25).
+    // The version is a teacher-cache-key ingredient, so no pre-change verdict survives.
+    expect(p.version).toBe("3");
     // a question on every machine-judgeable item, none on the dashed box
     for (const it of p.display.items) expect(it.question !== undefined, it.id).toBe(it.machine);
     // the two courseware mismatches of the old checklist are gone

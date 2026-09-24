@@ -74,7 +74,7 @@ describe("the teacher schema and prompt are the teacher's own", () => {
   it("one required property per machine-judgeable item; the image is not asked about", () => {
     const s = buildTeacherJsonSchema(PACK) as { required: string[]; properties: Record<string, { properties: Record<string, unknown>; required: string[] }> };
     expect(s.required).toEqual(MACHINE);
-    expect(MACHINE).toHaveLength(9);
+    expect(MACHINE).toHaveLength(7);
     expect(s.required).not.toContain("task:xcl-g9-lighting.image");
     for (const id of MACHINE) {
       expect(Object.keys(s.properties[id].properties)).toEqual(["status", "evidence_span"]); // span last
@@ -138,7 +138,7 @@ describe("the real /api/teacher route, every state", () => {
       verdict({
         "task:xcl-g9-lighting.name": { status: "met", evidence_span: "Name: Lin" },
         "task:xcl-g9-lighting.age": { status: "met", evidence_span: "Age: 15" }, // not in the text
-        "task:xcl-g9-lighting.environment": { status: "met", evidence_span: "the desk in her bedroom" },
+        "task:xcl-g9-lighting.tasks": { status: "met", evidence_span: "She reads and writes her history notes there" },
         "task:xcl-g9-lighting.quote": { status: "unclear", evidence_span: null },
       });
     const { json } = await post({ criterionId: "A1", teacherTaskId: "xcl-g9-lighting", text: CARD });
@@ -146,7 +146,7 @@ describe("the real /api/teacher route, every state", () => {
     const by = Object.fromEntries(json.items.map((i) => [i.itemId, i]));
     expect(by["task:xcl-g9-lighting.name"]).toEqual({ itemId: "task:xcl-g9-lighting.name", status: "met", evidence: "Name: Lin" });
     expect(by["task:xcl-g9-lighting.age"]).toEqual({ itemId: "task:xcl-g9-lighting.age", status: "not_met", evidence: null });
-    expect(by["task:xcl-g9-lighting.environment"].status).toBe("met");
+    expect(by["task:xcl-g9-lighting.tasks"].status).toBe("met");
     expect(by["task:xcl-g9-lighting.quote"].status).toBe("not_met");
     expect(json.items.map((i) => i.itemId)).not.toContain("task:xcl-g9-lighting.image");
     // it writes nothing official
@@ -210,7 +210,7 @@ describe("the real /api/teacher route, every state", () => {
 // ═══ D5: the answer mode ═══
 
 const NAME = "task:xcl-g9-lighting.name";
-const GOALS = "task:xcl-g9-lighting.goals";
+const TASKS = "task:xcl-g9-lighting.tasks";
 const SCANNED =
   "Many lamps are hard to adjust, so the light often ends up in the wrong place. " +
   "This project looks at why that happens and what a better lamp would need to change.";
@@ -228,10 +228,10 @@ describe("answer mode: its own prompt and schema", () => {
   });
 
   it("the prompt carries this item's criterion only, the survey, and the answer-only evidence rule", () => {
-    const p = buildTeacherAnswerSystemPrompt(PACK, GOALS);
+    const p = buildTeacherAnswerSystemPrompt(PACK, TASKS);
     expect(p.startsWith(PACK.judge.brief_en)).toBe(true);
-    expect(p).toContain(`${GOALS}: ${PACK.judge.criteria.goals}`);
-    for (const [slug, c] of Object.entries(PACK.judge.criteria)) if (slug !== "goals") expect(p.includes(c), slug).toBe(false);
+    expect(p).toContain(`${TASKS}: ${PACK.judge.criteria.tasks}`);
+    for (const [slug, c] of Object.entries(PACK.judge.criteria)) if (slug !== "tasks") expect(p.includes(c), slug).toBe(false);
     for (const l of PACK.judge.survey) expect(p).toContain(l);
     for (const r of PACK.judge.written_responses) expect(p).toContain(r);
     expect(p).toContain("evidence may come only from the answer, never from the draft");
@@ -242,13 +242,13 @@ describe("answer mode: its own prompt and schema", () => {
 
   it("the stem comes from the pack by item id, in English; the include clause and a client-sent question never reach the model", async () => {
     reply = () => ({ status: "met", evidence_span: "Mia" });
-    await ask({ question: "INJECTED QUESTION", itemId: GOALS, answer: "A light she can move." });
+    await ask({ question: "INJECTED QUESTION", itemId: TASKS, answer: "A light she can move." });
     const user = (calls[0].params.messages as Array<{ content: string }>)[0].content;
-    const q = item(GOALS).question!;
+    const q = item(TASKS).question!;
     expect(user).toContain(q.en);
     for (const s of [q.in_answer_en, q.in_answer_zh, q.zh, "INJECTED QUESTION"]) expect(user.includes(s), s).toBe(false);
     expect(user).toContain(SCANNED);
-    expect((calls[0].params.system as Array<{ text: string }>)[0].text).toBe(buildTeacherAnswerSystemPrompt(PACK, GOALS));
+    expect((calls[0].params.system as Array<{ text: string }>)[0].text).toBe(buildTeacherAnswerSystemPrompt(PACK, TASKS));
     expect(calls[0].opts?.timeout).toBe(15000);
     expect(calls[0].opts?.maxRetries).toBe(0);
   });
@@ -265,9 +265,9 @@ describe("answer mode through the real route", () => {
 
   it("evidence must come from the answer: a span found only in the scanned text is refused and counted", async () => {
     reply = () => ({ status: "met", evidence_span: "hard to adjust" }); // in SCANNED, not in the answer
-    const r = await runTeacherAnswerCheck({ pack: PACK, itemId: GOALS, answer: "She needs a lamp.", scannedText: SCANNED });
+    const r = await runTeacherAnswerCheck({ pack: PACK, itemId: TASKS, answer: "She needs a lamp.", scannedText: SCANNED });
     expect(r.state).toBe("judged");
-    expect(r.item).toEqual({ itemId: GOALS, status: "not_met", evidence: null });
+    expect(r.item).toEqual({ itemId: TASKS, status: "not_met", evidence: null });
     expect(r.downgraded).toBe(1);
   });
 
@@ -283,6 +283,8 @@ describe("answer mode through the real route", () => {
     reply = () => ({ status: "met", evidence_span: "Mia" });
     expect((await ask({ itemId: "task:xcl-g9-lighting.image" })).status).toBe(400); // dashed box: nothing to judge by
     expect((await ask({ itemId: "task:xcl-g9-lighting.frustrations" })).status).toBe(400); // removed
+    expect((await ask({ itemId: "task:xcl-g9-lighting.environment" })).status).toBe(400); // withdrawn 2026-09-24
+    expect((await ask({ itemId: "task:xcl-g9-lighting.goals" })).status).toBe(400); // withdrawn 2026-09-25
     expect((await ask({ itemId: "persona" })).status).toBe(400); // an official id is not a teacher item
     expect((await ask({ answer: "   \n " })).status).toBe(400);
     expect((await ask({ scannedText: undefined })).status).toBe(400);
@@ -296,10 +298,10 @@ describe("answer mode through the real route", () => {
   });
 
   it("mock: deterministic and offline; three words or more is met quoting the answer, fewer is not", async () => {
-    const a = await ask({ mock: true, itemId: GOALS, answer: "  A light she can move.  " });
-    const b = await ask({ mock: true, itemId: GOALS, answer: "  A light she can move.  " });
+    const a = await ask({ mock: true, itemId: TASKS, answer: "  A light she can move.  " });
+    const b = await ask({ mock: true, itemId: TASKS, answer: "  A light she can move.  " });
     expect(a.json).toEqual(b.json);
-    expect(a.json).toEqual({ state: "mock", items: [{ itemId: GOALS, status: "met", evidence: "A light she can move." }] });
+    expect(a.json).toEqual({ state: "mock", items: [{ itemId: TASKS, status: "met", evidence: "A light she can move." }] });
     expect((await ask({ mock: true })).json).toEqual({ state: "mock", items: [{ itemId: NAME, status: "not_met", evidence: null }] });
     process.env.MOCK_MODE = "1";
     expect((await ask()).json.state).toBe("mock");
@@ -349,17 +351,17 @@ describe("the teacher logs carry ids, statuses and counts — never student text
       vi.spyOn(console, m).mockImplementation((...args: unknown[]) => void logged.push(args.map(String).join(" ")))
     );
     try {
-      const answer = "She studies at the desk in her bedroom.";
-      reply = () => verdict({ "task:xcl-g9-lighting.environment": { status: "met", evidence_span: "the desk in her bedroom" } });
+      const answer = "She reads and writes her history notes at her desk.";
+      reply = () => verdict({ "task:xcl-g9-lighting.tasks": { status: "met", evidence_span: "She reads and writes her history notes there" } });
       await post({ criterionId: "A1", teacherTaskId: "xcl-g9-lighting", text: CARD });
-      reply = () => ({ status: "met", evidence_span: "the desk in her bedroom" });
-      await ask({ itemId: "task:xcl-g9-lighting.environment", answer });
+      reply = () => ({ status: "met", evidence_span: "reads and writes her history notes" });
+      await ask({ itemId: "task:xcl-g9-lighting.tasks", answer });
       clearTeacherCache();
       reply = () => {
         throw new Error("503");
       };
       await post({ criterionId: "A1", teacherTaskId: "xcl-g9-lighting", text: CARD });
-      await ask({ itemId: "task:xcl-g9-lighting.environment", answer });
+      await ask({ itemId: "task:xcl-g9-lighting.tasks", answer });
       expect(logged.some((l) => l.startsWith("[teacher] judged"))).toBe(true); // the guard reaches real log lines
       expect(logged.some((l) => l.startsWith("[teacher] answer judged"))).toBe(true);
       expect(logged.some((l) => l.startsWith("[teacher] answer call failed"))).toBe(true);

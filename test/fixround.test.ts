@@ -201,15 +201,15 @@ describe("F5 — counted apart, never merged into the official bar", () => {
     let s = run(scanned(), { type: "TEACHER_SET_TASK", taskId: TASK });
     const seq = s.teacher.seq + 1;
     s = run(s, { type: "TEACHER_START", seq }, { type: "TEACHER_OK", seq, taskId: TASK, response: judgedTeacher([MACHINE[0], MACHINE[1]]) });
-    expect(teacherProgress(ITEMS, s.teacher)).toEqual({ met: 2, total: 9 });
-    expect(ITEMS).toHaveLength(10); // the dashed box is not in the total
+    expect(teacherProgress(ITEMS, s.teacher)).toEqual({ met: 2, total: 7 });
+    expect(ITEMS).toHaveLength(8); // the dashed box is not in the total
     const aseq = s.teacher.answerSeq + 1;
     s = run(
       s,
       { type: "TEACHER_ANSWER_START", seq: aseq, itemId: MACHINE[2] },
       { type: "TEACHER_ANSWER_OK", seq: aseq, itemId: MACHINE[2], text: "Curious and organised.", response: { state: "judged", items: [{ itemId: MACHINE[2], status: "met", evidence: "Curious" }] } }
     );
-    expect(teacherProgress(ITEMS, s.teacher)).toEqual({ met: 3, total: 9 });
+    expect(teacherProgress(ITEMS, s.teacher)).toEqual({ met: 3, total: 7 });
     const official = { satisfied: s.views!.en.satisfiedCount, total: s.views!.en.totalCount };
     s = run(s, { type: "SCAN_START", seq: 2, text: DRAFT }, { type: "SCAN_OK", seq: 2, response: response(DRAFT) });
     expect(teacherProgress(ITEMS, s.teacher)).toBeNull();
@@ -226,8 +226,8 @@ describe("F5 — counted apart, never merged into the official bar", () => {
     const zhItems = buildTeacherCatalog("A1", "zh").items[TASK];
     const t = slice({ items: { [MACHINE[0]]: "met" }, failedThisGen: { [MACHINE[1]]: 3 } });
     expect(teacherProgress(zhItems, t)).toEqual(teacherProgress(ITEMS, t));
-    expect(teacherProgress(ITEMS, t)).toEqual({ met: 1, total: 9 });
-    expect(fillTemplate(en.teacher.progress_template, { met: 1, total: 9 })).toBe("1 of 9 teacher requirements this tool can check");
+    expect(teacherProgress(ITEMS, t)).toEqual({ met: 1, total: 7 });
+    expect(fillTemplate(en.teacher.progress_template, { met: 1, total: 7 })).toBe("1 of 7 teacher requirements this tool can check");
   });
 });
 
