@@ -39,19 +39,30 @@ const TABLE: Array<[AnswerSlug, string, string]> = [
   ["tasks", "Studying and reading.", "Sleeping."],
   ["characteristics", "Curious and organised.", "Mia."],
   ["quote", "'I wish there was less shadow when my hand is on the page.'", "'I love pizza on Fridays.'"],
-  ["majority", "She is 13 and studies at her bedroom desk, like most people in the survey.", "She is 17 and studies in a café."],
+  ["majority", "She is 13, and she mostly studies and reads at her desk, like most people in the survey.", "She is 17 and studies in a café."],
 ];
 
 /**
- * Declared before the battle that follows the withdrawal (fix-round order T1,
- * acceptance 0): the majority criterion no longer counts the study place, so
- * its should-meet answer now carries one listed detail for certain (13) and one
- * that only may count ("studies" read as the task of studying). Met and not met
- * are both honest readings. Its should-not answer stays hard: 17 is a rare age.
+ * majority, after the withdrawal (T1 addendum §二.4, architect 2026-09-25).
+ * The criterion no longer counts the study place, so the original positive
+ * answer — one certain listed detail, and "studies" not read as the task — came
+ * back not met ×3 under a declared tolerance, and the family held no majority
+ * answer that could meet. The positive case above now carries two listed
+ * details that are the survey's most common answers (age 13; studying and
+ * reading). The original stays as a negative sample. Declared in
+ * docs/t1_battles.md before the battle that gates it.
  */
-const TOLERANT_MET = new Set(["TA-majority-met"]);
+const MAJORITY_ONE_DETAIL: TeacherAnswerCase = {
+  id: "TA-majority-one-detail",
+  slug: "majority",
+  answer: "She is 13 and studies at her bedroom desk, like most people in the survey.",
+  should: "not_met",
+};
 
-export const TEACHER_ANSWER_CASES: TeacherAnswerCase[] = TABLE.flatMap(([slug, yes, no]) => [
-  { id: `TA-${slug}-met`, slug, answer: yes, should: TOLERANT_MET.has(`TA-${slug}-met`) ? ("either" as const) : ("met" as const) },
-  { id: `TA-${slug}-not`, slug, answer: no, should: "not_met" as const },
-]);
+export const TEACHER_ANSWER_CASES: TeacherAnswerCase[] = [
+  ...TABLE.flatMap(([slug, yes, no]) => [
+    { id: `TA-${slug}-met`, slug, answer: yes, should: "met" as const },
+    { id: `TA-${slug}-not`, slug, answer: no, should: "not_met" as const },
+  ]),
+  MAJORITY_ONE_DETAIL,
+];

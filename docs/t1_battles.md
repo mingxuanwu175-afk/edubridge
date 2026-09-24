@@ -105,3 +105,37 @@ change to the exam, and it is not the builder's to make after seeing a result.
 **Disposition**: acceptance 0 met. Step 0's judgment side is done; its item 6 (the
 Chinese question text) is display-only — neither teacher call reads Chinese text — and
 waits for the order's missing appendix.
+
+## Answer family · a positive majority answer that can meet (T1 addendum §二.4)
+
+**Why**: after the withdrawal, `TA-majority-met` ("She is 13 and studies at her
+bedroom desk, like most people in the survey.") came back not met ×3 — one certain
+listed detail, and "studies" not read as the task. The family then held no majority
+answer that could meet: its positive case tested nothing it could pass. The architect
+ruled (2026-09-25): add a new positive answer with **two** details that match the
+most common answers — age and tasks; keep the old one as a negative sample; write
+the answers and their expectations here and commit them **before** running; re-run
+the answer family only.
+
+**The cases** (`test/fixtures/teacher-answer-samples.ts`):
+
+| id | answer | should | why |
+|---|---|---|---|
+| `TA-majority-met` (new) | "She is 13, and she mostly studies and reads at her desk, like most people in the survey." | met (≥ 2 of 3) | two listed details that are the most common answers: age 13 (13–14, 72%), tasks studying and reading (80%, 64%) |
+| `TA-majority-one-detail` (the old positive) | "She is 13 and studies at her bedroom desk, like most people in the survey." | **not met** in every run | one certain detail; the study place no longer counts. Ruled a negative sample after its 0/3 was seen, so this is a gate set after a result — declared here, before the battle it gates |
+| `TA-majority-not` (unchanged) | "She is 17 and studies in a café." | not met in every run | a rare age |
+
+**Prediction**: the new positive answer met in all three runs; the other two not met in
+all three; every other cell of the answer family identical to the last run
+(`teacher-answer-battle-2026-09-24T18-35-31-091Z.json`, where every cell was
+identical across runs). The TF family does not run: it is green on this code and the
+addendum says not to touch it.
+
+**Decision rules, declared before firing**: any runner gate failure stops the round
+and is reported — no re-firing, no editing an answer or a gate. In particular, the
+old positive coming back met in any run is a break and is reported as one: the
+criterion's own wording supports the negative reading ("at least two stated details"),
+but a model reading "studies" as the task would meet it, and the exam would then be
+wrong in the other direction. Sample size three.
+
+**Result**: _(appended after the battle)_
