@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { getContentPack, getUiCopy } from "@/content/registry";
-import { getTeacherPack } from "@/content/tasks/loader";
 import { runMockScan } from "@/lib/mock";
 import { buildScanViewModel, fillTemplate } from "@/lib/viewmodel";
 import { buildTeacherCatalog } from "@/lib/chrome";
@@ -31,7 +30,6 @@ import { clearSession, initialState, reducer, type Action, type QuickCheckState 
  */
 
 const pack = getContentPack("A1")!;
-const teacherPack = getTeacherPack("xcl-g9-lighting", "A1")!;
 const en = getUiCopy("en");
 const zh = getUiCopy("zh");
 const TASK = "xcl-g9-lighting";
