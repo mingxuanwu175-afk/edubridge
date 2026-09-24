@@ -28,8 +28,10 @@ import {
  * table ranks below coherence_mismatch. Derived, never listed by hand — the
  * hand-written list this replaces missed elements_unlinked when that cause
  * joined the table (2026-08-08), and battle B's F13 found it on 2026-09-23: a
- * context the model placed in a different project kept "a place and an
- * occasion were each detected", and the frame_link it reported was dropped.
+ * context the model placed in a different project kept elements_unlinked as
+ * its cause, so the frame_link it reported reached neither the gate nor
+ * question targeting. (What the row SAYS is decided later and separately: with
+ * every half lit, ChecklistRow shows the all-lit sentence whatever the cause.)
  */
 const COHERENCE_MAY_OVERWRITE: ReadonlySet<DowngradeCause> = new Set(
   DOWNGRADE_CAUSE_PRIORITY.slice(DOWNGRADE_CAUSE_PRIORITY.indexOf("coherence_mismatch") + 1)

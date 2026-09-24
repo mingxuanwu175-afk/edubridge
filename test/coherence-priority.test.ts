@@ -19,10 +19,17 @@ import { FIXTURES } from "./fixtures/student-samples";
  * / model_uncertain) while the table's own comment claimed that "execution
  * order in merge enforces" the ranking. elements_unlinked joined the table on
  * 2026-08-08 and never joined the list, so a context the model had placed in
- * a DIFFERENT project kept the sentence "a place and an occasion were each
- * detected…" and the frame_link the model reported was dropped. Battle B,
- * run 2, F13 — the first time in 33 runs, because in the other eleven runs
- * with both halves present duplicate_span got there first.
+ * a DIFFERENT project kept elements_unlinked as its cause, and the frame_link
+ * the model reported reached neither the gate nor question targeting. Battle
+ * B, run 2, F13 — the first of 33 runs in which the model itself returned that
+ * context uncertain with both halves present. elements_unlinked needs exactly
+ * that, so no earlier run could have shown it.
+ *
+ * These pins cover the recorded cause. What the row SAYS is decided later, in
+ * ChecklistRow: with every half lit it shows the all-lit sentence whatever the
+ * cause. On this verdict the fix changes the question the student is asked
+ * (A1.context.q01 → A1.context.q02, which targets coherence_mismatch), not
+ * the row's sentence.
  *
  * Every pin here drives the real merge. The expected cause is derived from the
  * table by rank alone, never from the code under test.
