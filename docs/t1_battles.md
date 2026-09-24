@@ -138,4 +138,24 @@ criterion's own wording supports the negative reading ("at least two stated deta
 but a model reading "studies" as the task would meet it, and the exam would then be
 wrong in the other direction. Sample size three.
 
-**Result**: _(appended after the battle)_
+**Result (fired 2026-09-25 03:13 SGT, after the prediction commit `09cabc5`) — EVERY GATE GREEN, exactly as predicted.**
+
+`claude-sonnet-5`, effort `low`, 83 s. Result:
+`test/results/teacher-answer-battle-2026-09-24T19-13-13-437Z.json` (and the `.md`
+table beside it). Transcribed, not recomputed. Zero failures, zero missed
+should-meets, zero downgrades.
+
+| id | runs 1-2-3 | prediction |
+|---|---|---|
+| `TA-majority-met` (new, two details) | M M M | met — held |
+| `TA-majority-one-detail` (the old positive, now a negative sample) | · · · | not met — held |
+| `TA-majority-not` | · · · | not met — held |
+| the other twelve | identical to the last run, cell for cell | held |
+
+The family again holds a majority answer that meets, and the gate the ruling set on
+the old answer did not bite. Both were declared before firing; neither was touched
+after. The TF family did not run, as the addendum directs.
+
+**Disposition**: accepted. T1's judgment side is closed: the answer judgment is
+pinned unchanged, the teacher battle after the withdrawal is green, and the answer
+family is whole again.

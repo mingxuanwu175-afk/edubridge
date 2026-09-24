@@ -1,6 +1,6 @@
-# Teacher answer battle — 14 answers × 3 (round 4, D5, §9.6)
+# Teacher answer battle — 15 answers × 3 (round 4, D5, §9.6)
 
-model: claude-sonnet-5 · effort: low · 92s · span downgrades: 0
+model: claude-sonnet-5 · effort: low · 83s · span downgrades: 0
 
 M = met in that run, · = not met.
 
@@ -18,8 +18,9 @@ M = met in that run, · = not met.
 | TA-characteristics-not | not_met | ··· | judged/judged/judged |
 | TA-quote-met | met | MMM | judged/judged/judged |
 | TA-quote-not | not_met | ··· | judged/judged/judged |
-| TA-majority-met | either | ··· | judged/judged/judged |
+| TA-majority-met | met | MMM | judged/judged/judged |
 | TA-majority-not | not_met | ··· | judged/judged/judged |
+| TA-majority-one-detail | not_met | ··· | judged/judged/judged |
 
 Missed (still passing, 2/3): none
 Failures: none
