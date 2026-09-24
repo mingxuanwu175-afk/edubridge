@@ -311,3 +311,46 @@ byte-for-byte battle B's record. Registered, not repaired mid-round.
 
 **Disposition**: battle C accepted. Step 6 closes. The re-baseline follows as its
 own commit.
+
+## Correction · what step 6 changes on screen (found by the closing-report fact-check, 2026-09-24)
+
+Step 6's commit message, and the comments that went with it, said a context the
+model placed in a different project "kept 'a place and an occasion were each
+detected'" — implying the repair changes that sentence. It does not. Measured
+by running battle B run 2's F13 verdict through the old and the fixed merge,
+the real `buildScanViewModel`, and the real `ChecklistRow` rendered to markup:
+
+| F13 context | old merge | fixed merge |
+|---|---|---|
+| recorded cause | `elements_unlinked` | `coherence_mismatch` |
+| guiding question | `A1.context.q01` | `A1.context.q02` — the question that targets `coherence_mismatch` |
+| the row's sentence | "A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use." | **the same sentence** |
+
+The row holds both strings: `rationale` (now the coherence sentence) and
+`rationaleAllLit`. `ChecklistRow` shows the second whenever the row is not
+satisfied and every half is lit — whatever the cause — and `elements_unlinked`
+can only ever arise with every half lit. So on the scan board, every cell this
+repair touches renders exactly what it rendered before. The repair reaches the
+student through the question, not the sentence. The answer path has the same
+order (`selectAnswerRevise`: all halves lit on the board comes before the
+cause's own sentence), so an off-frame answer with every half lit is told
+"each part was found" rather than that it belongs to a different matter.
+
+This is the defect CLAUDE.md names in its instrument rules — a report built on
+the recorded key while the screen renders another sentence first — and pin (a)
+fell into it: it checks `rationaleKey`, not what renders. Both display orders
+are product decisions (the all-lit sentence was introduced on purpose,
+`5711f83`), so they are reported for a ruling and not changed. The comments were
+corrected in `5bad7bf`.
+
+**A correction to the ruling's fact 3, too.** "The other eleven both-present
+runs were caught first by `duplicate_span`" describes a race that cannot
+happen: `elements_unlinked` fires only when the model itself returns uncertain;
+`duplicate_span` fires only on a row still satisfied. Six of the eleven kept
+their raw verdicts, and in all six — and in battle C's two more — the model had
+returned context satisfied with `frame_link: "same"`; for the five without raw
+verdicts, a `duplicate_span` cause is itself proof the model said satisfied.
+Battle B run 2 was the
+first run in which the model returned that context uncertain with both halves
+present — the first run that could show the defect at all. The conclusion of
+the ruling is untouched.
