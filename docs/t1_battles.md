@@ -74,4 +74,34 @@ task of studying). `TA-majority-not` stays hard: 17 is a rare age.
 - majority is judged only by its declared sets above;
 - sample size three, fixed in advance.
 
-**Result**: _(appended after the battle)_
+**Result (fired 2026-09-25 02:33 SGT, after the prediction commit `c20baa3`) — EVERY GATE GREEN, and every declared set held.**
+
+`claude-sonnet-5`, effort `low`. TF family 97 s, answer family 92 s. Results:
+`test/results/teacher-battle-2026-09-24T18-33-53-809Z.json`,
+`test/results/teacher-answer-battle-2026-09-24T18-35-31-091Z.json` (and the two `.md`
+tables beside them). Transcribed, not recomputed.
+
+- **TF family**: zero failures, zero missed musts, zero span downgrades; TF-1..8
+  judged ×3, TF-9 low_information ×3 with no call; the mock deterministic.
+- **Answer family**: zero failures, zero missed should-meets, zero downgrades.
+
+**Against battle 8, cell by cell** (the rule declared above): for the six untouched
+items, **zero side changes and zero single-run deviations** — every cell of every TF
+card and every answer is identical to battle 8 in all three runs. Majority in the draft
+mode is identical too, on every card, exactly as predicted.
+
+**The one cell that moved** is the one whose tolerance was declared before firing:
+`TA-majority-met`, not met ×3 (battle 8: met ×3). Its answer — "She is 13 and studies
+at her bedroom desk, like most people in the survey." — now carries one listed
+detail for certain (13), and the model did not count "studies" as the task of studying
+in any run. That is the criterion change doing what it says: the study place no
+longer counts. `TA-majority-not` stayed not met ×3.
+
+A consequence worth registering, not repairing here: the answer family no longer
+holds any majority answer that meets. Its positive case now tests nothing it can
+pass, so the next round should give it an answer with two listed details — that is a
+change to the exam, and it is not the builder's to make after seeing a result.
+
+**Disposition**: acceptance 0 met. Step 0's judgment side is done; its item 6 (the
+Chinese question text) is display-only — neither teacher call reads Chinese text — and
+waits for the order's missing appendix.
