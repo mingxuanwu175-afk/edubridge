@@ -89,20 +89,27 @@ export type TeacherAnswerVerdict = z.infer<typeof TeacherAnswerVerdictSchema>;
 // ── T1: the hint after a failed answer — its own call, its own shape ──
 
 // A hint-cache-key ingredient: bump when this shape changes.
-export const TEACHER_HINT_SCHEMA_VERSION = "1";
+// 2 (T1 addendum 2): line may be null.
+export const TEACHER_HINT_SCHEMA_VERSION = "2";
 
 /**
- * The hint call's whole output obligation: one line of text and nothing else.
- * It carries no status and no evidence — the verdict was already reached by
- * the answer call, and this call is never asked for one.
+ * The hint call's whole output obligation: one line of text, or null, and
+ * nothing else. It carries no status and no evidence — the verdict was already
+ * reached by the answer call, and this call is never asked for one.
+ *
+ * null is the way out of the call's blind spot (T1 addendum 2): it sees the
+ * requirement as the student saw it, not the judge's criteria, so when the
+ * answer already gives every listed part and the judge still said not met,
+ * there is nothing true for it to name. null means "nothing missing that I can
+ * see", and the student gets the fixed sentence instead of an invented gap.
  */
 export function buildTeacherHintJsonSchema(): Record<string, unknown> {
   return {
     type: "object",
     additionalProperties: false,
     required: ["line"],
-    properties: { line: { type: "string" } },
+    properties: { line: { type: ["string", "null"] } },
   };
 }
 
-export const TeacherHintSchema = z.object({ line: z.string() });
+export const TeacherHintSchema = z.object({ line: z.string().nullable() });

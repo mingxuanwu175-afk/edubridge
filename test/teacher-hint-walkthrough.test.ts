@@ -105,14 +105,19 @@ describe.runIf(enabled)(`teacher hint walkthrough (${LANG})`, () => {
         hint: reply.hint ?? null,
         rejected: logged.filter((l) => l.startsWith("[teacher] hint rejected")),
         failed: logged.filter((l) => l.startsWith("[teacher] hint call failed") || l.startsWith("[teacher] hint: no text")),
+        // T1 addendum 2: the model's own "nothing listed is missing" — the
+        // fixed sentence shows. Counted apart: this number sizes the gap
+        // between what the clause lists and what the judge checks.
+        noGap: logged.some((l) => l.startsWith("[teacher] hint none")),
       });
     }
+    const noGapCount = (rows as Array<{ noGap: boolean }>).filter((r) => r.noGap).length;
     const dir = join(process.cwd(), "test", "results");
     mkdirSync(dir, { recursive: true });
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
     writeFileSync(
       join(dir, `teacher-hint-walkthrough-${LANG}-${stamp}.json`),
-      JSON.stringify({ lang: LANG, model: analysisModel(), effort: analysisEffort(), rows }, null, 2)
+      JSON.stringify({ lang: LANG, model: analysisModel(), effort: analysisEffort(), noGapCount, rows }, null, 2)
     );
     expect(rows.length).toBe(ANSWERS[LANG].length);
   });

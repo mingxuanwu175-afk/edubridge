@@ -41,7 +41,7 @@ import {
   runTeacherHint,
   teacherHintCacheKey,
 } from "@/lib/ai/teacher";
-import { buildTeacherHintJsonSchema } from "@/lib/ai/teacher-schema";
+import { TEACHER_HINT_SCHEMA_VERSION, buildTeacherHintJsonSchema } from "@/lib/ai/teacher-schema";
 import { HINT_OPENERS, checkTeacherHint, maskForLog, type HintGuardInput } from "@/lib/teacher-hint-guard";
 import { initialTeacher, teacherAnswerNotice } from "@/lib/teacher-view";
 import { initialState, reducer, type QuickCheckState } from "@/hooks/useQuickCheck";
@@ -184,7 +184,7 @@ describe("the hint call sees only the requirement and the answer", () => {
   });
 
   it("its output obligation is one line and nothing else; 8 s, no retry; the prompt forbids content", () => {
-    expect(buildTeacherHintJsonSchema()).toEqual({ type: "object", additionalProperties: false, required: ["line"], properties: { line: { type: "string" } } });
+    expect(buildTeacherHintJsonSchema()).toEqual({ type: "object", additionalProperties: false, required: ["line"], properties: { line: { type: ["string", "null"] } } });
     for (const lang of ["en", "zh"] as const) {
       const p = buildTeacherHintSystemPrompt(lang);
       expect(p).toContain("Never:");
@@ -194,6 +194,9 @@ describe("the hint call sees only the requirement and the answer", () => {
       // T1 addendum §二.1: the two rules the first English walkthrough earned
       expect(p).toContain("never about the student themselves");
       expect(p).toContain("tell the student to think about, look at, refer to or consider anything");
+      // T1 addendum 2: the way out of the blind spot, and no overstating
+      expect(p).toContain('return null for "line"');
+      expect(p).toContain("Use only the strength of the requirement's own words");
       expect(p).toContain(HINT_OPENERS[lang][0]);
     }
   });
@@ -380,5 +383,46 @@ describe("the reducer and the notice", () => {
     expect(teacherAnswerNotice(next.teacher, AGE, "en", ui)).toBeNull();
     // one more unconfirmed try used, as before T1
     expect(s.teacher.failedThisGen[AGE]).toBe(1);
+  });
+});
+
+// ═══ T1 addendum 2 · the model's own null: nothing listed is missing ═══
+
+describe("line: null — the blind spot answered honestly", () => {
+  it("is not a refusal: no rejection is logged, the fixed sentence shows, the verdict is untouched", async () => {
+    const logged: string[] = [];
+    const spies = (["info", "warn"] as const).map((m) => vi.spyOn(console, m).mockImplementation((...args: unknown[]) => void logged.push(args.map(String).join(" "))));
+    try {
+      judge = () => ({ status: "not_met", evidence_span: null });
+      hint = () => ({ line: null });
+      const { json } = await ask();
+      expect(json).toEqual({ state: "judged", items: [{ itemId: AGE, status: "not_met", evidence: null }], hint: null });
+      expect(logged.some((l) => l.startsWith("[teacher] hint none"))).toBe(true);
+      expect(logged.some((l) => l.startsWith("[teacher] hint rejected"))).toBe(false);
+      const t = { ...initialTeacher, answerNotConfirmed: AGE, answerHint: null };
+      expect(teacherAnswerNotice(t, AGE, "en", getUiCopy("en").teacher)).toBe(getUiCopy("en").teacher.answer_not_confirmed);
+    } finally {
+      for (const s of spies) s.mockRestore();
+    }
+  });
+
+  it("is the model's answer, so it is cached like a line; a refusal still is not", async () => {
+    const run = () => runTeacherHint({ pack: PACK, itemId: AGE, answer: "She is a student.", lang: "en" });
+    hint = () => ({ line: null });
+    expect(await run()).toBeNull();
+    hint = () => ({ line: GOOD_EN });
+    expect(await run()).toBeNull(); // the cached null, no second call
+    expect(calls).toHaveLength(1);
+    clearTeacherCache();
+    calls.length = 0;
+    hint = () => ({ line: "You still need to say?" }); // refused by the guard
+    expect(await run()).toBeNull();
+    hint = () => ({ line: GOOD_EN });
+    expect(await run()).toBe(GOOD_EN); // a refusal was not cached: it asked again
+    expect(calls).toHaveLength(2);
+  });
+
+  it("the schema version moved with the shape, so no pre-change hint is served", () => {
+    expect(TEACHER_HINT_SCHEMA_VERSION).toBe("2");
   });
 });

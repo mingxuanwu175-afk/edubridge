@@ -516,6 +516,8 @@ You are given only the requirement as the student saw it (its question and what 
 
 Describe the requirement itself, using the requirement's own words. If you cannot tell which part is missing, say in one line what the requirement asks for.
 
+If the answer already gives every part of what the answer should include, return null for "line". Do not invent something missing.
+
 Never:
 - mention, quote or restate anything the student wrote;
 - give an example, a sample answer, a topic or any direction for what to write;
@@ -523,11 +525,12 @@ Never:
 - ask a question;
 - use numbers;
 - write as if the requirement were about the student: it is about the persona, the user the student is describing, never about the student themselves;
-- tell the student to think about, look at, refer to or consider anything: say only what the requirement asks for.
+- tell the student to think about, look at, refer to or consider anything: say only what the requirement asks for;
+- say more than the requirement says: what it calls something to refer to, or something mentioned, must not become something required or included. Use only the strength of the requirement's own words.
 
 ${HINT_LANGUAGE[lang]}
 
-Output one JSON object and nothing else: {"line": "..."}`;
+Output one JSON object and nothing else: {"line": "..."} — or {"line": null} when nothing listed is missing.`;
 }
 
 export function buildTeacherHintUserPrompt(stem: string, inAnswer: string, answer: string): string {
@@ -554,7 +557,9 @@ function hintRequirement(pack: TeacherPack, itemId: string, lang: HintLang): { s
   return lang === "zh" ? { stem: q.zh, inAnswer: q.in_answer_zh } : { stem: q.en, inAnswer: q.in_answer_en };
 }
 
-const hintCache = new Map<string, string>();
+// A null entry is the model's own answer ("nothing listed is missing"), cached
+// like a line; a failed or refused call is never entered.
+const hintCache = new Map<string, string | null>();
 
 /**
  * Key: the mode, the item, the normalised answer, the language, the pack's
@@ -582,11 +587,20 @@ export function teacherHintCacheKey(pack: TeacherPack, itemId: string, answer: s
   );
 }
 
+function rememberHint(key: string, value: string | null): void {
+  if (hintCache.size >= MAX_ENTRIES) {
+    const oldest = hintCache.keys().next().value;
+    if (oldest !== undefined) hintCache.delete(oldest);
+  }
+  hintCache.set(key, value);
+}
+
 /**
  * One line for a judged not_met, or null. NEVER rejects and never throws: a
  * timeout, an API error, broken JSON, a missing field or a line the guard
- * refuses all come back null, and the student sees the fixed sentence. Only a
- * line that passed the guard is cached.
+ * refuses all come back null, and the student sees the fixed sentence. So does
+ * the model's own null ("nothing listed is missing"). Only a guarded line or
+ * that null is cached.
  */
 export async function runTeacherHint(input: {
   pack: TeacherPack;
@@ -602,8 +616,7 @@ export async function runTeacherHint(input: {
     if (!req || answer.trim().length === 0) return null;
 
     const key = teacherHintCacheKey(pack, itemId, answer, lang);
-    const hit = hintCache.get(key);
-    if (hit !== undefined) return hit;
+    if (hintCache.has(key)) return hintCache.get(key) ?? null;
 
     const response = await getAnthropicClient().messages.create(
       {
@@ -622,6 +635,14 @@ export async function runTeacherHint(input: {
       if (block.type !== "text" || block.text.trim().length === 0) continue;
       const parsed = TeacherHintSchema.safeParse(safeJson(block.text));
       if (!parsed.success) continue;
+      if (parsed.data.line === null) {
+        // The blind spot, answered honestly: every listed part is there and the
+        // judge still said not met. The fixed sentence shows; the count of these
+        // is what the walkthrough uses to size the gap between clause and judge.
+        console.info("[teacher] hint none", ...tag);
+        rememberHint(key, null);
+        return null;
+      }
       const verdict = checkTeacherHint({
         line: parsed.data.line,
         lang,
@@ -643,11 +664,7 @@ export async function runTeacherHint(input: {
         return null;
       }
       console.info("[teacher] hint", ...tag, `chars=${Array.from(verdict.line!).length}`);
-      if (hintCache.size >= MAX_ENTRIES) {
-        const oldest = hintCache.keys().next().value;
-        if (oldest !== undefined) hintCache.delete(oldest);
-      }
-      hintCache.set(key, verdict.line!);
+      rememberHint(key, verdict.line!);
       return verdict.line!;
     }
     console.warn("[teacher] hint: no text block validated:", ...tag, `stop_reason=${response.stop_reason}`);
