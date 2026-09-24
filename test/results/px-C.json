@@ -1,0 +1,1626 @@
+{
+  "phase": "B",
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 183952,
+  "fails": [],
+  "observed": [],
+  "table": [
+    {
+      "id": "PX-1_consequence_tired",
+      "statuses": [
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=satisfied",
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=satisfied",
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=satisfied"
+      ],
+      "justificationKey": [
+        null,
+        null,
+        null
+      ],
+      "evidence": [
+        {
+          "status": "satisfied",
+          "cause": null,
+          "key": null,
+          "subElements": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        {
+          "status": "satisfied",
+          "cause": null,
+          "key": null,
+          "subElements": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        {
+          "status": "satisfied",
+          "cause": null,
+          "key": null,
+          "subElements": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PX-2_consequence_tired_short",
+      "statuses": [
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=missing",
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=missing",
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=missing"
+      ],
+      "justificationKey": [
+        null,
+        null,
+        null
+      ],
+      "evidence": [
+        {
+          "status": "missing",
+          "cause": null,
+          "key": "evidence.reason_codes.unsourced_claim.default",
+          "subElements": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        {
+          "status": "missing",
+          "cause": null,
+          "key": "evidence.reason_codes.unsourced_claim.default",
+          "subElements": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        {
+          "status": "missing",
+          "cause": null,
+          "key": "evidence.reason_codes.unsourced_claim.default",
+          "subElements": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PX-3_problem_only",
+      "statuses": [
+        "persona=satisfied problem=satisfied context=satisfied justification=missing evidence=missing",
+        "persona=satisfied problem=satisfied context=satisfied justification=missing evidence=missing",
+        "persona=satisfied problem=satisfied context=satisfied justification=missing evidence=missing"
+      ],
+      "justificationKey": [
+        "justification.reason_codes.restates_cause",
+        "justification.reason_codes.restates_cause",
+        "justification.reason_codes.restates_cause"
+      ],
+      "evidence": [
+        {
+          "status": "missing",
+          "cause": null,
+          "key": "evidence.missing.anchor_satisfied",
+          "subElements": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        {
+          "status": "missing",
+          "cause": null,
+          "key": "evidence.missing.anchor_satisfied",
+          "subElements": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        {
+          "status": "missing",
+          "cause": null,
+          "key": "evidence.missing.anchor_satisfied",
+          "subElements": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PX-4_problem_then_persona",
+      "statuses": [
+        "persona=satisfied problem=uncertain context=satisfied justification=uncertain evidence=missing",
+        "persona=satisfied problem=uncertain context=satisfied justification=uncertain evidence=missing",
+        "persona=satisfied problem=uncertain context=satisfied justification=uncertain evidence=missing"
+      ],
+      "justificationKey": [
+        "by_cause.justification.model_uncertain",
+        "by_cause.justification.model_uncertain",
+        "by_cause.justification.model_uncertain"
+      ],
+      "evidence": [
+        {
+          "status": "missing",
+          "cause": null,
+          "key": "evidence.missing.anchor_unsatisfied",
+          "subElements": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        {
+          "status": "missing",
+          "cause": null,
+          "key": "evidence.missing.anchor_unsatisfied",
+          "subElements": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        {
+          "status": "missing",
+          "cause": null,
+          "key": "evidence.missing.anchor_unsatisfied",
+          "subElements": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PX-5_photo_described",
+      "statuses": [
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=uncertain",
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=uncertain",
+        "persona=satisfied problem=satisfied context=satisfied justification=uncertain evidence=uncertain"
+      ],
+      "justificationKey": [
+        null,
+        null,
+        "by_cause.justification.model_uncertain"
+      ],
+      "evidence": [
+        {
+          "status": "uncertain",
+          "cause": null,
+          "key": "evidence.reason_codes.unsourced_claim.quantified",
+          "subElements": {
+            "sub:evidence.checkable_source": "unclear",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        {
+          "status": "uncertain",
+          "cause": null,
+          "key": "evidence.reason_codes.unsourced_claim.quantified",
+          "subElements": {
+            "sub:evidence.checkable_source": "unclear",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        {
+          "status": "uncertain",
+          "cause": null,
+          "key": "evidence.reason_codes.unsourced_claim.quantified",
+          "subElements": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "unclear"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PX-6_photo_only",
+      "statuses": [
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=uncertain",
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=uncertain",
+        "persona=satisfied problem=satisfied context=uncertain justification=uncertain evidence=uncertain"
+      ],
+      "justificationKey": [
+        null,
+        null,
+        "by_cause.justification.model_uncertain"
+      ],
+      "evidence": [
+        {
+          "status": "uncertain",
+          "cause": null,
+          "key": "evidence.reason_codes.unsourced_claim.quantified",
+          "subElements": {
+            "sub:evidence.checkable_source": "unclear",
+            "sub:evidence.supports_problem": "unclear"
+          }
+        },
+        {
+          "status": "uncertain",
+          "cause": null,
+          "key": "evidence.reason_codes.unsourced_claim.quantified",
+          "subElements": {
+            "sub:evidence.checkable_source": "unclear",
+            "sub:evidence.supports_problem": "unclear"
+          }
+        },
+        {
+          "status": "uncertain",
+          "cause": "benefit_source_only",
+          "key": "by_cause.evidence.benefit_source_only",
+          "subElements": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "unclear"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PX-7_full_draft",
+      "statuses": [
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=satisfied",
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=satisfied",
+        "persona=satisfied problem=satisfied context=satisfied justification=satisfied evidence=satisfied"
+      ],
+      "justificationKey": [
+        null,
+        null,
+        null
+      ],
+      "evidence": [
+        {
+          "status": "satisfied",
+          "cause": null,
+          "key": null,
+          "subElements": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        {
+          "status": "satisfied",
+          "cause": null,
+          "key": null,
+          "subElements": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        {
+          "status": "satisfied",
+          "cause": null,
+          "key": null,
+          "subElements": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "present"
+          }
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "PX-1_consequence_tired": {
+        "fixtureId": "PX-1_consequence_tired",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-2_consequence_tired_short": {
+        "fixtureId": "PX-2_consequence_tired_short",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "evidence.reason_codes.unsourced_claim.default"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": "You wrote that this affects many people, but did not state how that quantity was arrived at. A scale was claimed; nothing was detected that establishes it."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        "priority": "evidence",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-3_problem_only": {
+        "fixtureId": "PX-3_problem_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "evidence": "You described what the problem is, and no personal observation, data, or feedback from others was detected. The problem currently rests on your own statement alone."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {},
+          "evidence": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-4_problem_then_persona": {
+        "fixtureId": "PX-4_problem_then_persona",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "uncertain",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": "label_domain",
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": "by_cause.problem.label_domain",
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "evidence.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "A difficulty was detected inside a list of persona details. A problem statement of its own was not detected outside that list.",
+          "context": "",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": "No data or observation was detected, and no defined problem was detected either. The text asserts a situation with nothing standing behind the assertion."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "absent",
+            "sub:justification.linked_to_problem": "absent"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-5_photo_described": {
+        "fixtureId": "PX-5_photo_described",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "evidence.reason_codes.unsourced_claim.quantified"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": "A quantified claim was detected, but no source for it was detected — no survey, measurement, or photograph that anyone could check. Numbers without a traceable origin do not function as evidence."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "unclear",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        "priority": "evidence",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-6_photo_only": {
+        "fixtureId": "PX-6_photo_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "evidence.reason_codes.unsourced_claim.quantified"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": "A quantified claim was detected, but no source for it was detected — no survey, measurement, or photograph that anyone could check. Numbers without a traceable origin do not function as evidence."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "unclear",
+            "sub:evidence.supports_problem": "unclear"
+          }
+        },
+        "priority": "evidence",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-7_full_draft": {
+        "fixtureId": "PX-7_full_draft",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    },
+    {
+      "PX-1_consequence_tired": {
+        "fixtureId": "PX-1_consequence_tired",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-2_consequence_tired_short": {
+        "fixtureId": "PX-2_consequence_tired_short",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "evidence.reason_codes.unsourced_claim.default"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": "You wrote that this affects many people, but did not state how that quantity was arrived at. A scale was claimed; nothing was detected that establishes it."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        "priority": "evidence",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-3_problem_only": {
+        "fixtureId": "PX-3_problem_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "evidence": "You described what the problem is, and no personal observation, data, or feedback from others was detected. The problem currently rests on your own statement alone."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {},
+          "evidence": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-4_problem_then_persona": {
+        "fixtureId": "PX-4_problem_then_persona",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "uncertain",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": "label_domain",
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": "by_cause.problem.label_domain",
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "evidence.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "A difficulty was detected inside a list of persona details. A problem statement of its own was not detected outside that list.",
+          "context": "",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": "No data or observation was detected, and no defined problem was detected either. The text asserts a situation with nothing standing behind the assertion."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "absent",
+            "sub:justification.linked_to_problem": "absent"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-5_photo_described": {
+        "fixtureId": "PX-5_photo_described",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "evidence.reason_codes.unsourced_claim.quantified"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": "A quantified claim was detected, but no source for it was detected — no survey, measurement, or photograph that anyone could check. Numbers without a traceable origin do not function as evidence."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "unclear",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        "priority": "evidence",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-6_photo_only": {
+        "fixtureId": "PX-6_photo_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "evidence.reason_codes.unsourced_claim.quantified"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": "A quantified claim was detected, but no source for it was detected — no survey, measurement, or photograph that anyone could check. Numbers without a traceable origin do not function as evidence."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "unclear",
+            "sub:evidence.supports_problem": "unclear"
+          }
+        },
+        "priority": "evidence",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-7_full_draft": {
+        "fixtureId": "PX-7_full_draft",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    },
+    {
+      "PX-1_consequence_tired": {
+        "fixtureId": "PX-1_consequence_tired",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-2_consequence_tired_short": {
+        "fixtureId": "PX-2_consequence_tired_short",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "evidence.reason_codes.unsourced_claim.default"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": "You wrote that this affects many people, but did not state how that quantity was arrived at. A scale was claimed; nothing was detected that establishes it."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        "priority": "evidence",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-3_problem_only": {
+        "fixtureId": "PX-3_problem_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "missing",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "restates_cause",
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "justification.reason_codes.restates_cause",
+          "evidence": "evidence.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "evidence": "You described what the problem is, and no personal observation, data, or feedback from others was detected. The problem currently rests on your own statement alone."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {},
+          "evidence": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-4_problem_then_persona": {
+        "fixtureId": "PX-4_problem_then_persona",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "uncertain",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "missing"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": "label_domain",
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": "by_cause.problem.label_domain",
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "evidence.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "A difficulty was detected inside a list of persona details. A problem statement of its own was not detected outside that list.",
+          "context": "",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": "No data or observation was detected, and no defined problem was detected either. The text asserts a situation with nothing standing behind the assertion."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "absent",
+            "sub:justification.linked_to_problem": "absent"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "absent",
+            "sub:evidence.supports_problem": "absent"
+          }
+        },
+        "priority": "problem",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-5_photo_described": {
+        "fixtureId": "PX-5_photo_described",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "uncertain",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "model_uncertain",
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "evidence.reason_codes.unsourced_claim.quantified"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": "A quantified claim was detected, but no source for it was detected — no survey, measurement, or photograph that anyone could check. Numbers without a traceable origin do not function as evidence."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "unclear"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "unclear"
+          }
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-6_photo_only": {
+        "fixtureId": "PX-6_photo_only",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "uncertain",
+          "justification": "uncertain",
+          "evidence": "uncertain"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": "unsourced_claim"
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": "duplicate_span",
+          "justification": "model_uncertain",
+          "evidence": "benefit_source_only"
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": "by_cause.context.duplicate_span",
+          "justification": "by_cause.justification.model_uncertain",
+          "evidence": "by_cause.evidence.benefit_source_only"
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed.",
+          "justification": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
+          "evidence": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening."
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "unclear"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "unclear"
+          }
+        },
+        "priority": "justification",
+        "degraded": false,
+        "mode": "full"
+      },
+      "PX-7_full_draft": {
+        "fixtureId": "PX-7_full_draft",
+        "statuses": {
+          "persona": "satisfied",
+          "problem": "satisfied",
+          "context": "satisfied",
+          "justification": "satisfied",
+          "evidence": "satisfied"
+        },
+        "reasonCodes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "causes": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationaleKeys": {
+          "persona": null,
+          "problem": null,
+          "context": null,
+          "justification": null,
+          "evidence": null
+        },
+        "rationales": {
+          "persona": "",
+          "problem": "",
+          "context": "",
+          "justification": "",
+          "evidence": ""
+        },
+        "subElements": {
+          "persona": {
+            "sub:persona.named_user": "present",
+            "sub:persona.distinguishing_attribute": "present"
+          },
+          "problem": {
+            "sub:problem.stated_deficiency": "present",
+            "sub:problem.attached_to_user": "present"
+          },
+          "context": {
+            "sub:context.place": "present",
+            "sub:context.occasion": "present"
+          },
+          "justification": {
+            "sub:justification.consequence": "present",
+            "sub:justification.linked_to_problem": "present"
+          },
+          "evidence": {
+            "sub:evidence.checkable_source": "present",
+            "sub:evidence.supports_problem": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    }
+  ]
+}

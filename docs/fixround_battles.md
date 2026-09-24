@@ -257,4 +257,57 @@ sections regenerate byte-identical.
   with `scripts/recording-compare.mjs c05fdde`; anything but IDENTICAL for both
   stops the round, because the prediction said no cell moves.
 
-**Result**: _(appended after the battle)_
+**Result (fired 2026-09-24 08:42 SGT, after the prediction commit `bfd115a`) — EVERY GATE GREEN, every declared set held, and the recording prediction held.**
+
+**The recording and the replay**, regenerated after the prediction commit:
+`recording-compare.mjs c05fdde` reports **IDENTICAL** (`Buffer.compare = 0`)
+for both — 1 123 524 and 1 433 847 bytes. No cell moved, as predicted, and the
+answer sections with them. (Git then listed both files as modified with no
+content difference — `git diff --quiet` passes; it is the autocrlf blind spot
+the compare script exists to get around. Nothing was added; the checkout form
+was restored.)
+
+`claude-sonnet-5`, effort `low`. Scan 383 s, PX 184 s. Results:
+`test/results/regression-2026-09-24T00-49-13-864Z.json`, `test/results/px-C.json`.
+Transcribed, not recomputed.
+
+**Scan**: 82 / 83 / 83 (gate ≥ 77), zero false greens, F2 and F8 exact 5/5 in all
+three runs, priority (A) clean 17/17 and (B) 8/8 in scope in all three, **zero
+hard-gate failures**, zero gate-crossing flips. F14 and F15: zero coherence
+cells in every run.
+
+**F13 context**: `duplicate_span / duplicate_span / model_uncertain` — all in its
+unchanged set. **What this battle does not show**: in all three runs the model
+reported F13's context with `frame_link: "same"`, so the repaired path never
+fired live here. The evidence that the repair works is pin (a), which runs
+battle B's actual verdict through the real merge and the real scan; what
+battle C shows is that the repair broke nothing.
+
+**PX, zero failures, zero cells outside a declared set:**
+
+| # | battle C | against battle B |
+|---|---|---|
+| PX-1 | justification satisfied ×3 | same |
+| PX-2 | justification satisfied ×3 | same |
+| PX-3 | missing + `restates_cause` ×3 | same — the negative control holds |
+| PX-4 | justification uncertain ×3, `by_cause.justification.model_uncertain` | same |
+| PX-5 | evidence **uncertain ×3**, `unsourced_claim.quantified`; justification uncertain in run 3 (`model_uncertain`) | B had evidence satisfied ×3 |
+| PX-6 | evidence uncertain ×3 (never satisfied — the J2 gate holds); run 3 also context `duplicate_span`, justification `model_uncertain`, evidence `benefit_source_only` | B had context and justification satisfied ×3 |
+| PX-7 | all five satisfied ×3 | same |
+
+PX-5 and PX-6 moved inside their declared sets, and not by the repair: none of
+the moved cells carries `coherence_mismatch`, so the coherence section did not
+act on any of them. Their causes are the model's own reason codes and the other
+gates. PX-5 is the cell the phase-A entry called worth watching: with the photo
+described in words and the evidence section gone, three runs of A and three of
+B read it as evidence, three runs of C read its percentages as an unsourced
+statistic. Both readings are inside the set declared before battle A.
+
+**An instrument defect found on the way**: the PX runner names its output by
+table phase, so battle C — fired on the phase-B table — wrote over battle B's
+committed `px-B.json`. Its output was moved to `px-C.json` and battle B's file
+restored from git before anything was read or committed; `px-B.json` is
+byte-for-byte battle B's record. Registered, not repaired mid-round.
+
+**Disposition**: battle C accepted. Step 6 closes. The re-baseline follows as its
+own commit.
