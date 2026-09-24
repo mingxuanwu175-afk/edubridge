@@ -521,7 +521,9 @@ Never:
 - give an example, a sample answer, a topic or any direction for what to write;
 - praise, judge or comment on the student;
 - ask a question;
-- use numbers.
+- use numbers;
+- write as if the requirement were about the student: it is about the persona, the user the student is describing, never about the student themselves;
+- tell the student to think about, look at, refer to or consider anything: say only what the requirement asks for.
 
 ${HINT_LANGUAGE[lang]}
 

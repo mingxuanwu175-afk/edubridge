@@ -191,6 +191,9 @@ describe("the hint call sees only the requirement and the answer", () => {
       expect(p).toContain("give an example");
       expect(p).toContain("mention, quote or restate anything the student wrote");
       expect(p).toContain("ask a question");
+      // T1 addendum §二.1: the two rules the first English walkthrough earned
+      expect(p).toContain("never about the student themselves");
+      expect(p).toContain("tell the student to think about, look at, refer to or consider anything");
       expect(p).toContain(HINT_OPENERS[lang][0]);
     }
   });

@@ -16,11 +16,13 @@ import { redlineHits } from "./redlines";
  *   5. no data: no digit, and no three consecutive words of the survey or its
  *      written responses (the hint call never sees them; checked anyway)
  *
- * Two readings the order leaves open, taken here and reported, not hidden:
+ * Two readings the order left open, taken here and approved by the architect on
+ * 2026-09-25 (T1 addendum §二.2):
  * - Check 4 exempts common English function words (that, with, their…) and the
  *   fixed openers the prompt asks the model to start with. Taken literally, any
- *   4-letter word shared with the answer would reject almost every English line.
- *   A content word the student wrote is never exempt.
+ *   4-letter word shared with the answer would reject almost every English line —
+ *   a guard that also stops good lines. A content word the student wrote is
+ *   never exempt.
  * - Check 5 reads "any segment" of the survey as any three consecutive words.
  */
 
@@ -59,7 +61,7 @@ export const MAX_HINT_ZH_CHARS = 40;
 export const MAX_HINT_EN_WORDS = 30;
 
 // English function words of 4+ letters. Sharing one of these with the answer is
-// not echoing the student.
+// not echoing the student. The exemption and this list: architect, 2026-09-25.
 const EN_FUNCTION_WORDS = new Set([
   "that", "this", "these", "those", "with", "without", "have", "having", "they", "them", "their", "theirs",
   "there", "then", "than", "what", "when", "where", "which", "while", "whom", "whose", "your", "yours",
@@ -142,6 +144,8 @@ export function checkTeacherHint(input: HintGuardInput): HintGuardResult {
  * The line as it may be logged: every echoed student word replaced, so a log can
  * say what went wrong without carrying what the student wrote (the teacher logs
  * never carry student text — round-4 addendum, pinned in test/teacher-call.test.ts).
+ * The work order asked for the rejected line as written; the earlier rule wins,
+ * and the order's sentence is read this way (architect, 2026-09-25, T1 addendum §二.3).
  */
 export function maskForLog(line: string, echoed: string[]): string {
   // Chinese trigrams overlap ("卧室书", "室书桌"), so mark every character any
