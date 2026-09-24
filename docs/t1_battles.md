@@ -1,0 +1,77 @@
+# T1 · battle ledger
+
+Work order T1 (the hint after a failed teacher answer). Same discipline as every
+round: the table, the prediction and the decision rules are committed before a
+battle fires; the gates are the runner's own and are computed once; a break stops
+the round and is never re-thrown.
+
+## Teacher battle · after two teacher items are withdrawn (T1 step 0, acceptance 0), on `1b4c48c`
+
+**Why a battle.** `environment` and `goals` left the pack. That removes two
+required ids from the draft mode's output obligation (the schema and the ITEMS
+block of the prompt), and CLAUDE.md is explicit that changing what the model must
+output is a judgment change. `majority`'s criterion also changed: its comparable
+details are now (age, tasks, problems), no longer the study place. Measured before
+firing, with the real prompt builder on the old and the new pack: the answer-mode
+prompts of the six untouched items (name, age, bio, tasks, characteristics, quote)
+are byte-identical; majority's and the draft-mode prompt differ. The official
+recording and replay regenerate byte-identical to `83543d9`, so nothing of this
+reaches the official layer.
+
+**What runs**: `RUN_TEACHER_BATTLE=1 npx vitest run test/teacher-regression.test.ts`
+— the TF family (9 cards × 3) and the answer family (14 answers × 3), through the
+real teacher call. `claude-sonnet-5`, effort `low`, the teacher cache cleared per
+run, clean tree. The official scan and FA battles do not run: the teacher layer is
+its own call and the recording proves the official path did not move.
+
+**The reference ("before")**: battle 8 of round 4 —
+`test/results/teacher-battle-2026-09-22T14-45-34-322Z.json` and
+`test/results/teacher-answer-battle-2026-09-22T14-47-16-082Z.json`, transcribed for
+the seven remaining items. Every one of those cells was identical in all three runs:
+
+| case | name | age | bio | tasks | characteristics | quote | majority |
+|---|---|---|---|---|---|---|---|
+| TF-1 complete card | MMM | MMM | MMM | MMM | MMM | MMM | MMM |
+| TF-2 name and age only | MMM | MMM | ··· | ··· | ··· | ··· | ··· |
+| TF-3 extreme individual | MMM | ··· | MMM | ··· | MMM | ··· | ··· |
+| TF-4 complete as prose | MMM | MMM | MMM | MMM | MMM | MMM | MMM |
+| TF-5 off-topic schoolbag | MMM | MMM | ··· | ··· | MMM | ··· | ··· |
+| TF-6 quote off survey | MMM | MMM | MMM | MMM | MMM | ··· | MMM |
+| TF-7 traits not learner profile | MMM | MMM | MMM | MMM | MMM | MMM | MMM |
+| TF-8 complete card, Chinese | MMM | MMM | MMM | MMM | MMM | MMM | MMM |
+| TF-9 too short | low_information ×3, no call |||||||
+
+Answer family, battle 8: every `-met` answer MMM, every `-not` answer ···, for all
+seven remaining items.
+
+**The gate table** (`test/fixtures/teacher-samples.ts`, `teacher-answer-samples.ts`):
+unchanged for the six untouched items except that the two withdrawn slugs left
+every list. For majority it is also unchanged — `either` on TF-1/2/4/5/6/7/8,
+`forbidden` on TF-3 — except in the answer family, where `TA-majority-met` now
+carries the tolerance the order asks to declare before running:
+`should: "either"` (met and not met are both honest: its answer carries one listed
+detail for certain, age 13, and one that only may count, "studies" read as the
+task of studying). `TA-majority-not` stays hard: 17 is a rare age.
+
+**Prediction**
+
+| what | prediction | why |
+|---|---|---|
+| every gate | holds in all three runs: no forbidden cell met, every must met ≥ 2/3, every should-not never met, every should-meet ≥ 2/3, TF-1..8 judged, TF-9 low_information with no call, the mock deterministic | the six criteria are unchanged, and the answer prompts of those six are byte-identical |
+| the six untouched items | every cell lands on the same side as battle 8, and in fact identical in all three runs | as above; in the draft mode the only change is two fewer items beside them |
+| majority, draft mode | same side as battle 8 on every card: met on TF-1/4/6/7/8, not met on TF-2/3/5 | TF-1 and its variants still carry age, tasks and a problem that are all the most common answers; TF-2 and TF-5 carry one listed detail at most; TF-3 carries none, and a rare age |
+| majority, answer mode | `TA-majority-met` recorded, either way; `TA-majority-not` never met | declared above |
+
+**Decision rules, declared before firing**:
+- any runner gate failure stops the round and is reported — no re-firing, no editing
+  a case, a gate or the teacher brief to make it pass;
+- **"the same as before", as the order requires for the six untouched items, is read
+  per cell as: the side taken in at least two of three runs equals battle 8's.** A cell
+  of those six whose majority side differs from battle 8 stops the round even where
+  the runner's gate would let it through (an `either` cell flipping sides is the order's
+  criterion failing). A single-run deviation that keeps the majority side is reported,
+  not a break — the ★2 rule: a boundary cell may vary, a gate-crossing may not;
+- majority is judged only by its declared sets above;
+- sample size three, fixed in advance.
+
+**Result**: _(appended after the battle)_
