@@ -3,7 +3,7 @@
   "criterion_id": "A1",
   "version": "3",
   "display": {
-    "_note": "Student-visible. Every item is one teacher requirement, rendered on the row of the checkpoint it hangs on, never counted. Source: the G9 lighting courseware, slide 26, 'Primary persona details to include' — the teacher files all of them under the primary persona, so every item hangs on persona. basis is always 'task'. Frustrations is not here: it overlaps the official problem checkpoint, which owns it (ruling 10). Each machine-judgeable item carries its question (approved copy C34): the stem and what the answer should include; the dashed-box item has none.",
+    "_note": "Student-visible. Every item is one teacher requirement, rendered on the row of the checkpoint it hangs on, never counted. Source: the G9 lighting courseware, slide 26, 'Primary persona details to include' — the teacher files all of them under the primary persona, so every item hangs on persona. basis is always 'task'. Frustrations is not here: it overlaps the official problem checkpoint, which owns it (ruling 10). Each machine-judgeable item carries its question: the stem and what the answer should include; the dashed-box item has none. Provenance of the Chinese copy (T1 addendum, 2026-09-25): label_zh is the product owner's own wording of 2026-09-24, verbatim; question.zh is the architect's, which the product owner pasted back and released on 2026-09-25 — released, not written by him; in_answer_zh is the label with a full stop. The English was never approved word for word by the product owner (C30–C34 were not) and waits for its own pass.",
     "items": [
       {
         "id": "task:xcl-g9-lighting.name",
@@ -11,12 +11,12 @@
         "machine": true,
         "basis": "task",
         "label_en": "A name for your persona",
-        "label_zh": "给使用者起的名字",
+        "label_zh": "使用者的人名（自己取一个）",
         "question": {
           "en": "What is your persona's name?",
           "zh": "你的使用者叫什么名字？",
           "in_answer_en": "① the name you gave them.",
-          "in_answer_zh": "① 你给使用者起的名字。"
+          "in_answer_zh": "使用者的人名（自己取一个）。"
         }
       },
       {
@@ -25,7 +25,7 @@
         "machine": false,
         "basis": "task",
         "label_en": "A suitable image of your persona",
-        "label_zh": "一张合适的使用者图片"
+        "label_zh": "使用者的人物照片"
       },
       {
         "id": "task:xcl-g9-lighting.age",
@@ -33,12 +33,12 @@
         "machine": true,
         "basis": "task",
         "label_en": "An age that matches the survey's most common answer",
-        "label_zh": "年龄和问卷里最多人的回答一致",
+        "label_zh": "使用者的年龄，按照老师提供的学生调查结果中大多数学生的年龄来",
         "question": {
           "en": "How old is your persona, and does that match the most common age in your teacher's survey?",
-          "zh": "你的使用者多大？这个年龄和老师问卷里最多人的回答一致吗？",
+          "zh": "你的使用者多大？",
           "in_answer_en": "① their age ② which age group was most common in the survey.",
-          "in_answer_zh": "① 使用者的年龄 ② 问卷里人数最多的是哪个年龄段。"
+          "in_answer_zh": "使用者的年龄，按照老师提供的学生调查结果中大多数学生的年龄来。"
         }
       },
       {
@@ -47,12 +47,12 @@
         "machine": true,
         "basis": "task",
         "label_en": "A short background (Bio) linked to the task",
-        "label_zh": "一段和任务有关的背景介绍（Bio）",
+        "label_zh": "人物的背景介绍（Bio(背景/兴趣/跟任务有关的历史)），需要跟你的产品有相关性。",
         "question": {
           "en": "Tell me about your persona's background. What in their interests or history connects to this task?",
-          "zh": "说说你的使用者的背景：兴趣或经历里，有什么和这个任务有关？",
+          "zh": "人物的背景是什么样的？",
           "in_answer_en": "① a short background ② how it connects to the task.",
-          "in_answer_zh": "① 一段背景 ② 它和这个任务有什么关系。"
+          "in_answer_zh": "人物的背景介绍（Bio(背景/兴趣/跟任务有关的历史)），需要跟你的产品有相关性。"
         }
       },
       {
@@ -61,12 +61,12 @@
         "machine": true,
         "basis": "task",
         "label_en": "The range of tasks they regularly do",
-        "label_zh": "使用者平时常做的各种事",
+        "label_zh": "人物在你的产品的使用场景中经常会做的事情（至少两件不同的）",
         "question": {
           "en": "What different things does your persona regularly do that need a light?",
-          "zh": "你的使用者平时常做哪些要用到灯的事？",
+          "zh": "人物平时经常会做哪些事情？",
           "in_answer_en": "① at least two things they often do.",
-          "in_answer_zh": "① 至少两件使用者常做的事。"
+          "in_answer_zh": "人物在你的产品的使用场景中经常会做的事情（至少两件不同的）。"
         }
       },
       {
@@ -75,12 +75,12 @@
         "machine": true,
         "basis": "task",
         "label_en": "Characteristics (your teacher's notes mention the IB learner profile)",
-        "label_zh": "性格特点（老师的任务说明里提到了 IB 学习者特质）",
+        "label_zh": "使用者的性格特点，可以参考IB学习者特质（can be based on IB learner profiles)",
         "question": {
           "en": "What kind of person is your persona?",
           "zh": "你的使用者是个什么样的人？",
           "in_answer_en": "① a few of their characteristics (your teacher's notes mention the IB learner profile).",
-          "in_answer_zh": "① 使用者的几个性格特点（老师的任务说明里提到了 IB 学习者特质）。"
+          "in_answer_zh": "使用者的性格特点，可以参考IB学习者特质（can be based on IB learner profiles)。"
         }
       },
       {
@@ -89,12 +89,12 @@
         "machine": true,
         "basis": "task",
         "label_en": "One short quote based on the survey's written answers",
-        "label_zh": "一句根据问卷文字回答写的简短引语",
+        "label_zh": "引用一两句使用者说的话（加引号或标明是使用者说的）",
         "question": {
           "en": "If your persona said one short sentence, what would it be? Base it on the survey's written answers.",
-          "zh": "如果你的使用者说一句话，会说什么？这句话要根据问卷里的文字回答来写。",
+          "zh": "你的使用者会说什么话？",
           "in_answer_en": "① one short sentence, in quotes ② which written answer in the survey it comes from.",
-          "in_answer_zh": "① 使用者说的一句话，加上引号 ② 它对应问卷里哪一条文字回答。"
+          "in_answer_zh": "引用一两句使用者说的话（加引号或标明是使用者说的）。"
         }
       },
       {
@@ -103,12 +103,12 @@
         "machine": true,
         "basis": "task",
         "label_en": "A persona built from the survey's most common answers, not one unusual person",
-        "label_zh": "由问卷里最常见的回答拼成的使用者，不写极端个例",
+        "label_zh": "主要人物要代表大多数使用者，不能写成一个特例。",
         "question": {
           "en": "Does your persona stand for most of the people in the survey, or only a few?",
-          "zh": "你的使用者代表的是问卷里的大多数人，还是少数人？",
+          "zh": "你的主要人物代表的是哪些使用者？",
           "in_answer_en": "① which of their details match the survey's most common answers.",
-          "in_answer_zh": "① 使用者的哪些细节和问卷里最常见的回答一致。"
+          "in_answer_zh": "主要人物要代表大多数使用者，不能写成一个特例。"
         }
       }
     ]
