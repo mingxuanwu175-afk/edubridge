@@ -6,6 +6,10 @@ import { buildSystemPrompt } from "@/lib/ai/prompt";
 import { buildVerdictJsonSchema } from "@/lib/ai/schema";
 import { buildAnswerSubBlock, buildAnswerSystemPrompt } from "@/lib/ai/answer";
 import { buildAnswerJsonSchema } from "@/lib/ai/answer-schema";
+import { createHash } from "node:crypto";
+import { getTeacherPack } from "@/content/tasks/loader";
+import { buildTeacherAnswerSystemPrompt, buildTeacherAnswerUserPrompt, teacherAnswerCacheKey } from "@/lib/ai/teacher";
+import { buildTeacherAnswerJsonSchema } from "@/lib/ai/teacher-schema";
 
 /**
  * What actually reaches the model — dumped from the REAL builders, never
@@ -106,5 +110,59 @@ describe("what reaches the model", () => {
       }
     }
     expect(leaked, "sub-element definitions leaked into a prompt").toEqual([]);
+  });
+});
+
+/**
+ * T1 acceptance 1: the teacher ANSWER judgment does not move when the hint is
+ * added. The hint is a second call made after the verdict, and the order rests
+ * "no battle for the hint" on this: the judge's system prompt, its user prompt,
+ * its schema and its cache key are byte-identical before and after T1 steps
+ * 1–4. Pinned at 1b4c48c (step 0 landed, steps 1–4 not yet written), from the
+ * real builders. Item 6 of step 0 (the Chinese question text) cannot move any
+ * of these: the judge reads the English stem only and the key does not carry
+ * display text.
+ */
+describe("T1 pin: the teacher answer judgment, byte for byte", () => {
+  const PINS: Record<string, { system: string; key: string }> = {
+    "task:xcl-g9-lighting.name": { system: "c808409e7141cd5b05fcb9d7d0732d1641021e342e7481c16998079c095609dd", key: "66cdce4475ebc442190cf1a9fa273b5a778f7e3ae94d87cfb9b6dda553bd7df2" },
+    "task:xcl-g9-lighting.age": { system: "377cb18fe9e25c13abce5efdb26acb364cb9275db42445cd6283c5eef6249e14", key: "a8378f40a2ea8a6b96fd7383affa624b664ae979128227dca969114c002a3616" },
+    "task:xcl-g9-lighting.bio": { system: "e219ceb64450cf9eb4a7565a257f89b103e7e6e7f9df743685189f3436d38f64", key: "dd5b930c6992cb3268a5807642e5d2fcf6fdcc7bdd605e23c5d98509fb2ff6b7" },
+    "task:xcl-g9-lighting.tasks": { system: "9aa5bab08a43f306776fd048fe39177a6355f9f82f589ebb76a0644bcfc40843", key: "ca33ce7d8c4ec33f7e8d4994677e23de021240bf4be3c214e91b6bea82c83d5c" },
+    "task:xcl-g9-lighting.characteristics": { system: "0e81ded3c07b25da04c3a19dcee2b04d17292c104b8f35d4a9388a755dcb3e23", key: "804b5759ad26f896c623da2b093b1dba75208d0aed30dd9509234dadeba78736" },
+    "task:xcl-g9-lighting.quote": { system: "f372592f9fe5b2928b236e2f8a6f9c5806b3c9d8477c6c3929d13c94f31de12c", key: "059ed104f6e759dcf55f2da00f14d5a92c4b6cd311f185861213c65c583757f6" },
+    "task:xcl-g9-lighting.majority": { system: "fa8f4aa6f7f0c918f2bb2d15abcebc953a35bcb96381910579ac97a2743b0b5d", key: "5ea4b5000af1f886d7b22a9b3b2b7824d40c58fde9c56c4825a87f876c6cb833" },
+  };
+  const USER = "2deebb0fe34d03561fc9e4e1832e15a6ec2a692223d2fcccc71274897c4fdd12";
+  const SCHEMA = "8636f58cb74b72721fb348fbe06a75df442e60680a5d358854ea111c3af4d126";
+
+  const sha = (s: string) => createHash("sha256").update(s, "utf8").digest("hex");
+  const teacher = getTeacherPack("xcl-g9-lighting", "A1")!;
+  const pinEnv = () => {
+    process.env.ANALYSIS_MODEL = "claude-sonnet-5";
+    delete process.env.ANALYSIS_EFFORT;
+  };
+
+  it("every machine item's system prompt and cache key, the user prompt and the schema", () => {
+    pinEnv();
+    const ids = teacher.display.items.filter((i) => i.machine).map((i) => i.id);
+    expect(ids).toEqual(Object.keys(PINS));
+    for (const id of ids) {
+      expect(sha(buildTeacherAnswerSystemPrompt(teacher, id)), `${id} system prompt`).toBe(PINS[id].system);
+      expect(teacherAnswerCacheKey(teacher, id, "PIN ANSWER", "PIN DRAFT"), `${id} cache key`).toBe(PINS[id].key);
+    }
+    expect(sha(buildTeacherAnswerUserPrompt("PIN STEM", "PIN ANSWER", "PIN DRAFT"))).toBe(USER);
+    expect(sha(JSON.stringify(buildTeacherAnswerJsonSchema()))).toBe(SCHEMA);
+  });
+
+  it("the pin bites: a one-word change to a criterion, or another model, moves it", () => {
+    pinEnv();
+    const id = "task:xcl-g9-lighting.tasks";
+    const edited = { ...teacher, judge: { ...teacher.judge, criteria: { ...teacher.judge.criteria, tasks: teacher.judge.criteria.tasks + " " } } };
+    expect(sha(buildTeacherAnswerSystemPrompt(edited, id))).not.toBe(PINS[id].system);
+    expect(teacherAnswerCacheKey(edited, id, "PIN ANSWER", "PIN DRAFT")).not.toBe(PINS[id].key);
+    process.env.ANALYSIS_MODEL = "another-model";
+    expect(teacherAnswerCacheKey(teacher, id, "PIN ANSWER", "PIN DRAFT")).not.toBe(PINS[id].key);
+    pinEnv();
   });
 });
