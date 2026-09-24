@@ -61,6 +61,7 @@ History, never current state: `docs/TECH_SPEC.md` (demo-era architecture; the in
 - Naming: `checkpoint` in all UI-facing strings (never "scoring point"/"评分点"). Internal ids namespaced (`A1.persona`), stable, never renumbered.
 - User-facing strings live in `content/*.json` — never hardcoded in `.tsx`. Comments explain WHY, not what. Chinese comments fine; user-facing copy goes through content JSON + redlines test.
 - Copy tone: specific, plain, no emoji, no AI-flavored filler, no generic praise ("Great job!"). Confirmation copy = ① what the student did right ② why the rubric cares.
+- Student-facing copy (ZH and EN) follows the user-level skills `edubridge-copy-zh` and `edubridge-copy-en`, the product owner's copy standard distilled from every revision (2026-09-24). Copy counts as approved only when the product owner has OK'd that exact wording; a work order may say "approved" only if it can cite that message.
 - Match existing file organization (see TECH_SPEC §9). One component per file. No new top-level directories without asking.
 
 ## AI autonomy （Claude 可以自主决定 vs 必须先问）
