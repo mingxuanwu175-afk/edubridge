@@ -162,3 +162,48 @@ once inside the prediction harness; the files were restored with `git checkout`
 without being read. The cell-diff script's bite test wrote the committed replay
 blob, with one value altered by hand, over the working file, and it was restored
 the same way.
+
+**Result (fired 2026-09-25 09:07 SGT, after the prediction commit `73520d9`) — EVERY GATE GREEN, every declared set held, and the recording prediction held.**
+
+**The recording and the replay**, regenerated after the prediction commit and
+compared cell by cell with `83543d9`: exactly the twelve predicted values moved
+— recording 4 (F13 en/zh, `rows.2` and `rows.4`), replay 8 (run 1 F9 `rows.3`;
+runs 1–3 F13 `rows.4`; en/zh), each from its sentence to `null` — and nothing
+else. `recording-compare.mjs` names one differing section per file
+(`scan.viewmodels` and `scan`); the prompts, requests, cache keys, layer 1,
+scan results, answer sections and coverage are byte-identical. The files were
+then restored for the battle; the re-baseline follows as its own commit.
+
+`claude-sonnet-5`, effort `low`. Scan 434 s, FA 58 s. Results:
+`test/results/regression-2026-09-25T01-14-40-246Z.json`,
+`test/results/fa-battle-2026-09-25T01-07-28-463Z.json`. Transcribed, not
+recomputed.
+
+**Scan**: 80 / 81 / 82 (gate ≥ 77), zero false greens, F2 and F8 exact 5/5 in
+all three runs, priority (A) clean 17/17 in all three and (B) 7/7, 7/7, 8/8 in
+scope, **zero hard-gate failures**, zero gate-crossing flips (five legal set
+flips). F13 evidence `coherence_mismatch` ×3; F13 context satisfied, then
+`model_uncertain` ×2 — inside its set; FE_R2 evidence `benefit_source_only`
+×3; F14 and F15 zero coherence.
+
+**FA**: 27 / 27 pass, zero contradicting sentences, zero floor breaches. Every
+status, cause and sentence branch is identical to fix-round battle A's; five
+sub-element readings on record-only or partial fixtures moved between
+`unclear`, `absent` and `present`.
+
+**What this battle shows about each item.** The pre-change host side, run on
+this battle's own raw verdicts, reproduces its record exactly (48 scan
+fixture-runs, 27 FA observations) and differs from the current one in:
+- **item 2: nothing.** None of its four situations occurred, so the new rule
+  never fired live; the evidence that it works is the pins in
+  `test/cause-override.test.ts`, each run against the old code first. What the
+  battle shows is that it broke nothing.
+- **item 1: one row.** Run 1, F7 evidence came back `coherence_mismatch` with
+  both dots lit. Before, that row read "A source and the problem were each
+  detected, but this scan could not confirm the source shows that problem
+  occurring."; now it reads "A source was detected, but it concerns a different
+  matter from the problem stated in your text." (zh likewise). Its question was
+  already the coherence-targeted one and did not change.
+
+**Disposition**: battle accepted. Items 1 and 2 close. Not pushed, not
+deployed.
