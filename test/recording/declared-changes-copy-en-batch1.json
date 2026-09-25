@@ -1,0 +1,78 @@
+{
+  "_note": "Fix round 2, item 10: docs/copy_batches_en.md \"Batch 1\", landed word for word (authorised to land, reviewed after launch — product owner, 2026-09-25). A field with no count occurs in neither recording; that is checked, not assumed.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "en copy Batch 1: ui.json failed",
+      "count": {},
+      "from": "\"Your teacher's extra requirements couldn't be checked this time. The green ticks come from a separate check.\"",
+      "to": "\"Your teacher's requirements couldn't be checked this time; the green ticks aren't affected. Scan again.\""
+    },
+    {
+      "why": "en copy Batch 1: ui.json too_short",
+      "count": {},
+      "from": "\"This is too short to check your teacher's extra requirements.\"",
+      "to": "\"Your draft is under 25 words, so your teacher's requirements weren't checked yet. Write more, then scan again.\""
+    },
+    {
+      "why": "en copy Batch 1: ui.json legend_green",
+      "count": {},
+      "from": "\"Green tick: confirmed against the official criteria, as this tool reads them.\"",
+      "to": "\"Green tick: an official-criteria requirement, confirmed (this tool's judgment, not your teacher's).\""
+    },
+    {
+      "why": "en copy Batch 1: ui.json legend_blue_tick",
+      "count": {},
+      "from": "\"Blue tick: something your teacher asked for, confirmed.\"",
+      "to": "\"Blue tick: a teacher requirement, confirmed.\""
+    },
+    {
+      "why": "en copy Batch 1: ui.json legend_blue_ring",
+      "count": {},
+      "from": "\"Blue ring: not confirmed yet.\"",
+      "to": "\"Blue ring: a teacher requirement, not confirmed yet.\""
+    },
+    {
+      "why": "en copy Batch 1: ui.json legend_dashed",
+      "count": {},
+      "from": "\"Dashed box: the tool can't see this, so check it yourself.\"",
+      "to": "\"Dashed box: this tool can't see this kind of requirement (pictures), so check it yourself.\""
+    },
+    {
+      "why": "en copy Batch 1: ui.json all_clear_insert",
+      "count": {},
+      "from": "\"Your teacher asked for more. Blue ticks are confirmed, blue rings are not confirmed yet, and dashed boxes are for you to check.\"",
+      "to": "\"Some of your teacher's requirements aren't confirmed yet: blue rings aren't confirmed, and dashed boxes are for you to check.\""
+    },
+    {
+      "why": "en copy Batch 1: ui.json answer_not_confirmed",
+      "count": {},
+      "from": "\"This answer hasn't confirmed it yet.\"",
+      "to": "\"This one isn't confirmed yet. Answer again, or put it in your draft.\""
+    },
+    {
+      "why": "en copy Batch 1: ui.json answer_exhausted",
+      "count": {},
+      "from": "\"No more questions on this one for now. Adding it to your draft and scanning again still works.\"",
+      "to": "\"No more questions on this one this round. Put it in your draft and scan again — it still counts.\""
+    },
+    {
+      "why": "en copy Batch 1: ui.json answer_failed",
+      "count": {},
+      "from": "\"This answer couldn't be checked this time.\"",
+      "to": "\"The check didn't go through. Send it again.\""
+    },
+    {
+      "why": "en copy Batch 1: ui.json progress_template",
+      "count": {},
+      "from": "\"{met} of {total} teacher requirements this tool can check\"",
+      "to": "\"{met} of {total} teacher requirements confirmed (dashed boxes not counted)\""
+    },
+    {
+      "why": "en copy Batch 1: ui.json all_clear_insert_confirmed",
+      "count": {},
+      "from": "\"Your teacher asked for more, and everything this tool can check is confirmed. Dashed boxes are for you to check.\"",
+      "to": "\"All your teacher's requirements are confirmed. Dashed boxes are for you to check.\""
+    }
+  ]
+}

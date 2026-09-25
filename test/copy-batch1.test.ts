@@ -18,4 +18,10 @@ describe("the teacher too-short line names the real threshold", () => {
     expect(line).toContain(`${threshold} 个字`);
     expect(line).toContain(`${threshold} 个词`);
   });
+
+  it("the English line names it too (copy batch 1, English)", () => {
+    const line = getUiCopy("en").teacher.too_short;
+    expect((line.match(/\d+/g) ?? []).map(Number)).toEqual([threshold]);
+    expect(line).toContain(`${threshold} words`);
+  });
 });

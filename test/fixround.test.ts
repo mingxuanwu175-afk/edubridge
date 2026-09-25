@@ -227,7 +227,7 @@ describe("F5 — counted apart, never merged into the official bar", () => {
     const t = slice({ items: { [MACHINE[0]]: "met" }, failedThisGen: { [MACHINE[1]]: 3 } });
     expect(teacherProgress(zhItems, t)).toEqual(teacherProgress(ITEMS, t));
     expect(teacherProgress(ITEMS, t)).toEqual({ met: 1, total: 7 });
-    expect(fillTemplate(en.teacher.progress_template, { met: 1, total: 7 })).toBe("1 of 7 teacher requirements this tool can check");
+    expect(fillTemplate(en.teacher.progress_template, { met: 1, total: 7 })).toBe("1 of 7 teacher requirements confirmed (dashed boxes not counted)");
   });
 });
 
