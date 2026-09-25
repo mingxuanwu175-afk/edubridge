@@ -87,20 +87,27 @@ for (const name of new Set([...so.keys(), ...sn.keys()])) {
   if (bo.join("\n") === bn.join("\n")) continue;
   const ro = records(bo);
   const rn = records(bn);
-  if (!ro || !rn || ro.length !== rn.length) {
-    const i = bo.findIndex((l, k) => l !== bn[k]);
-    console.log(`[${name}] not comparable record by record; first differing body line ${i + 1}`);
-    changed++;
-    continue;
+  const before = changed;
+  if (ro && rn && ro.length === rn.length) {
+    ro.forEach((r, i) => {
+      const out = [];
+      diff(r, rn[i], "", out);
+      for (const d of out) {
+        changed++;
+        const s = (v) => { const t = JSON.stringify(v); return t === undefined ? "undefined" : t.length > 140 ? `${t.slice(0, 137)}...` : t; };
+        console.log(`[${name}] #${i} ${label(r)} ${d.path}: ${s(d.a)} -> ${s(d.b)}`);
+      }
+    });
   }
-  ro.forEach((r, i) => {
-    const out = [];
-    diff(r, rn[i], "", out);
-    for (const d of out) {
-      changed++;
-      const s = (v) => { const t = JSON.stringify(v); return t === undefined ? "undefined" : t.length > 140 ? `${t.slice(0, 137)}...` : t; };
-      console.log(`[${name}] #${i} ${label(r)} ${d.path}: ${s(d.a)} -> ${s(d.b)}`);
-    }
-  });
+  // The body differs but no record-level value was listed: a section that is
+  // not made of JSON records (coverage), or records that do not line up. Never
+  // stay silent about a section that changed — list the lines instead.
+  if (changed === before) {
+    const inNew = new Set(bn);
+    const inOld = new Set(bo);
+    for (const l of bo) if (!inNew.has(l)) { changed++; console.log(`[${name}] line only in base: ${l}`); }
+    for (const l of bn) if (!inOld.has(l)) { changed++; console.log(`[${name}] line only in working file: ${l}`); }
+    if (changed === before) { changed++; console.log(`[${name}] same lines, different order`); }
+  }
 }
 console.log(`${changed} changed value(s) in ${PATH} against ${base}`);

@@ -253,3 +253,34 @@ The marker must bite: with the coherence guard reverted to fix round 1's
 original hand-written list (null, `benefit_source_only`, `model_uncertain`),
 the recording test must fail naming `coherence over elements_unlinked` as a
 rule it failed to exercise.
+
+**Result (regenerated after the declaration commit `0267332`).** The cell
+comparison against `d9a2f30` lists 28 values, every one of them declared:
+seven per record in `scan.results` (F11 en, zh — the aim, the frame, and
+context's cause, key, sentence and two halves) and seven per record in
+`scan.viewmodels` (context's two halves, sentence, `rationaleAllLit` and the
+three question fields, `A1.context.q01` → `A1.context.q02`). The replay is
+byte-identical, and so are the prompts, requests, cache keys, layer 1 and both
+answer sections.
+
+The coverage section changed in exactly the three declared lines — but my
+declaration of their ORDER was wrong. I wrote that
+`cause:context.coherence_mismatch` would move up and the new marker would
+follow it; the recording sorts its coverage lines by rule name
+(`test/recording.test.ts`, where `coverageLines` is built), which I had not
+read, so nothing moved and the new line sits in its alphabetical place. The
+content was predicted correctly; the order was an assumption about the world
+that I did not go and look at.
+
+That same section also exposed a hole in `scripts/recording-cells.mjs`: the
+coverage body is not made of JSON records, so the script found none on either
+side and printed nothing for a section that had changed. It now falls back to
+listing the lines whenever a section differs and no record-level value was
+listed, and it reported the coverage lines above that way.
+
+**The marker bites**: with the coherence guard reverted to the original
+hand-written list, the recording test fails with exactly one rule it failed to
+exercise, `coherence over elements_unlinked`. Restored, and the recording
+regenerated to the 28 declared values again.
+
+**Disposition**: item 3 closes. The recording is re-baselined in this commit.

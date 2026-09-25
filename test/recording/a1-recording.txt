@@ -8644,7 +8644,7 @@ sha256: 015313fdcaabfc37b9e217b775626ff9648265a4e4dc96d2599da4a7695b4f61
 }
 
 == scan.results (runQuickScan output, en then zh) ==
-sha256: 3cf29a5b56d20506ab042c29db66e025b6beb53d5690e07356e72ff3387e5c6a
+sha256: 4d831e8c4caacad3356e1e698cd33757e362466fdadbea6cd394fe99b056905c
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -10372,7 +10372,7 @@ sha256: 3cf29a5b56d20506ab042c29db66e025b6beb53d5690e07356e72ff3387e5c6a
 {
   "input": "F11_narrative_consequence",
   "lang": "en",
-  "aim": "J1.8 veto of restates_cause",
+  "aim": "J1.8 veto of restates_cause; coherence over elements_unlinked on context (verified frame)",
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
@@ -10411,13 +10411,16 @@ sha256: 3cf29a5b56d20506ab042c29db66e025b6beb53d5690e07356e72ff3387e5c6a
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+        "rationale": "A situation was detected, but it describes a different matter from the problem stated in your text.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
-        "cause": "model_uncertain",
-        "rationaleKey": "by_cause.context.model_uncertain",
-        "subElements": {}
+        "cause": "coherence_mismatch",
+        "rationaleKey": "by_cause.context.coherence_mismatch",
+        "subElements": {
+          "sub:context.place": "present",
+          "sub:context.occasion": "present"
+        }
       },
       {
         "pointId": "justification",
@@ -10450,14 +10453,18 @@ sha256: 3cf29a5b56d20506ab042c29db66e025b6beb53d5690e07356e72ff3387e5c6a
     "totalCount": 5,
     "priorityPointId": "justification",
     "nextQuestionId": null,
-    "projectFrame": null,
+    "projectFrame": {
+      "userSpan": "Students in my class carry very heavy bags",
+      "problemSpan": "One time I weigh Chen Hao bag on the scale in science room and it is almost 9 kg",
+      "draftHash": "3cd729800612292e7334734181a5cee69f15151f48cafae1dbb4cbff0fed92f5"
+    },
     "analyzedAt": "2026-09-22T00:00:00.000Z"
   }
 }
 {
   "input": "F11_narrative_consequence",
   "lang": "zh",
-  "aim": "J1.8 veto of restates_cause",
+  "aim": "J1.8 veto of restates_cause; coherence over elements_unlinked on context (verified frame)",
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
@@ -10496,13 +10503,16 @@ sha256: 3cf29a5b56d20506ab042c29db66e025b6beb53d5690e07356e72ff3387e5c6a
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "检测到了一个情境，但这次扫描没能确认它就是困难出现的那个场合。",
+        "rationale": "检测到了一个情境，但它描述的与你文中陈述的问题不是同一件事。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
-        "cause": "model_uncertain",
-        "rationaleKey": "by_cause.context.model_uncertain",
-        "subElements": {}
+        "cause": "coherence_mismatch",
+        "rationaleKey": "by_cause.context.coherence_mismatch",
+        "subElements": {
+          "sub:context.place": "present",
+          "sub:context.occasion": "present"
+        }
       },
       {
         "pointId": "justification",
@@ -10535,7 +10545,11 @@ sha256: 3cf29a5b56d20506ab042c29db66e025b6beb53d5690e07356e72ff3387e5c6a
     "totalCount": 5,
     "priorityPointId": "justification",
     "nextQuestionId": null,
-    "projectFrame": null,
+    "projectFrame": {
+      "userSpan": "Students in my class carry very heavy bags",
+      "problemSpan": "One time I weigh Chen Hao bag on the scale in science room and it is almost 9 kg",
+      "draftHash": "3cd729800612292e7334734181a5cee69f15151f48cafae1dbb4cbff0fed92f5"
+    },
     "analyzedAt": "2026-09-22T00:00:00.000Z"
   }
 }
@@ -13283,7 +13297,7 @@ sha256: 3cf29a5b56d20506ab042c29db66e025b6beb53d5690e07356e72ff3387e5c6a
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: 8bc221d09f774ed14ff1b943dd7067f7ab827e922252f6b2a0b5b365bb26ba34
+sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -16448,18 +16462,29 @@ sha256: 8bc221d09f774ed14ff1b943dd7067f7ab827e922252f6b2a0b5b365bb26ba34
         "description": "The moment the difficulty appears — where the user is, what they are doing, and how often it happens.",
         "status": "uncertain",
         "statusLabel": "Partly there",
-        "subElements": [],
-        "rationale": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
-        "rationaleAllLit": "A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use.",
+        "subElements": [
+          {
+            "id": "sub:context.place",
+            "label": "where it happens",
+            "present": true
+          },
+          {
+            "id": "sub:context.occasion",
+            "label": "when it happens",
+            "present": true
+          }
+        ],
+        "rationale": "A situation was detected, but it describes a different matter from the problem stated in your text.",
+        "rationaleAllLit": null,
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
         "why": "The specification is later tested against the conditions where the difficulty appears.",
         "estimatedMinutes": 1,
         "question": {
-          "id": "A1.context.q01",
-          "text": "Context means the setting where your user runs into the problem. Where does this problem usually happen?",
-          "inAnswer": "① the specific place ② what that place is usually like at the time."
+          "id": "A1.context.q02",
+          "text": "What is your user usually doing when this problem comes up?",
+          "inAnswer": "the activity they are in the middle of when the problem comes up."
         }
       },
       {
@@ -16593,18 +16618,29 @@ sha256: 8bc221d09f774ed14ff1b943dd7067f7ab827e922252f6b2a0b5b365bb26ba34
         "description": "困难出现的那个时刻——使用者身处何地、正在做什么、这种情况多久出现一次。",
         "status": "uncertain",
         "statusLabel": "部分达成",
-        "subElements": [],
-        "rationale": "检测到了一个情境，但这次扫描没能确认它就是困难出现的那个场合。",
-        "rationaleAllLit": "分别检测到了地点和时机，但这次扫描无法确认它们描述的是同一个使用时刻。",
+        "subElements": [
+          {
+            "id": "sub:context.place",
+            "label": "在哪儿发生",
+            "present": true
+          },
+          {
+            "id": "sub:context.occasion",
+            "label": "什么时候发生",
+            "present": true
+          }
+        ],
+        "rationale": "检测到了一个情境，但它描述的与你文中陈述的问题不是同一件事。",
+        "rationaleAllLit": null,
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
         "why": "后续的设计规格要放回困难发生的条件里去检验。",
         "estimatedMinutes": 1,
         "question": {
-          "id": "A1.context.q01",
-          "text": "Context（情境）说的是你的使用者遇到你需要解决的问题的场合。这个问题一般发生在什么地方？",
-          "inAnswer": "① 具体的地点 ② 那个地方当时一般是什么状况。"
+          "id": "A1.context.q02",
+          "text": "这个问题一般是趁你的使用者干什么的时候冒出来的？",
+          "inAnswer": "问题冒出来时，使用者正在做的那件事。"
         }
       },
       {
@@ -27018,7 +27054,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
 }
 
 == coverage (merge rule  <-  where it fired) ==
-sha256: 00181a6279db9e723d13d5e9e9833e5aad53bde2f74462bf706d39d489dd400d
+sha256: c2ff50cd9aaff8e7f078bf10cd2bf7be1cf2482fe16b711f9eff17efa4519506
 answer copy:all lit, unconfirmed  <-  X-all-lit
 answer copy:cause-keyed  <-  FA-1_artifact_on_frame, FA-3_artifact_off_frame, FA-5_artifact_on_frame_variant, FA-1_artifact_on_frame (no frame), FA-3_artifact_off_frame (no frame), FA-5_artifact_on_frame_variant (no frame), X-dual-role
 answer copy:degraded  <-  X-degraded
@@ -27035,10 +27071,10 @@ carry  <-  X-carry-and-skip.persona
 cause:benefit_source_only  <-  F10_survey_attribution.evidence, FE_R2_role2_only.evidence, FE_BOTH_dual_role.evidence
 cause:coherence_mismatch  <-  F13_three_topic_platter.evidence
 cause:context.artifact_reference  <-  F14_same_project_facets.context
-cause:context.coherence_mismatch  <-  F13_three_topic_platter.context
+cause:context.coherence_mismatch  <-  F11_narrative_consequence.context, F13_three_topic_platter.context
 cause:context.duplicate_span  <-  F15_long_text.context
 cause:context.elements_unlinked  <-  F8_second_language.context
-cause:context.model_uncertain  <-  F3_selfrating_persona.context, F11_narrative_consequence.context
+cause:context.model_uncertain  <-  F3_selfrating_persona.context
 cause:context.span_verification_failed  <-  F2_causal_trap.context
 cause:elements_unlinked  <-  F7_sourced_but_faceless.problem
 cause:justification.anchor_missing  <-  F6_stakes_without_problem.justification
@@ -27048,6 +27084,7 @@ cause:justification.model_uncertain  <-  F7_sourced_but_faceless.justification, 
 cause:label_domain  <-  F3_selfrating_persona.problem
 cause:model_uncertain  <-  F8_second_language.persona, F9_real_lowband_A.evidence, F10_survey_attribution.persona, FE_R1_role1_only.persona, FE_R2_role2_only.problem, B-negation-only.problem, B-digits-only.evidence
 cause:span_verification_failed  <-  F2_causal_trap.problem, F4_full_pass.persona
+coherence over elements_unlinked  <-  F11_narrative_consequence.context
 cold_start.persona.default@full  <-  F5_cause_not_stake, B-nouns-only
 cold_start.persona.default@low_information  <-  B-url-only, B-empty
 cold_start.persona.if_solution_as_problem@full  <-  B-zh
