@@ -119,47 +119,47 @@
     },
     "zh": {
       "by_cause": {
-        "justification.anchor_missing": "检测到了「为什么值得解决」的论证，但这段文字里没有它所论证的那个问题。",
-        "justification.anchor_unconfirmed": "检测到了「为什么值得解决」的论证，但它所论证的那个问题在这段文字里还没有被确认。",
-        "persona.model_uncertain": "检测到了疑似使用者的提及，但这次扫描没能确认那是一个具体的人或人群。",
-        "problem.model_uncertain": "检测到了一个困难，但这次扫描没能确认失效的是什么、发生在谁身上。",
-        "context.model_uncertain": "检测到了一个情境，但这次扫描没能确认它就是困难出现的那个场合。",
+        "justification.anchor_missing": "检测到了为什么值得解决的说法，但没找到它说的是哪个问题。",
+        "justification.anchor_unconfirmed": "检测到了为什么值得解决的说法，但它说的那个问题还没确认。",
+        "persona.model_uncertain": "提到了可能是使用者的人，但这次扫描没能确认是一个具体的人或人群。",
+        "problem.model_uncertain": "检测到了一个困难，但这次扫描没能确认是哪件事出了问题、发生在谁身上。",
+        "context.model_uncertain": "检测到了一个场合，但这次扫描没能确认它就是问题发生的场合。",
         "evidence.model_uncertain": "检测到了可能的支撑材料，但这次扫描没能确认它是「这个问题正在发生」的证据。",
-        "justification.model_uncertain": "检测到了「为什么值得解决」的论证，但仅凭这段文字还无法确认。",
-        "*.span_verification_failed": "本次判断所依据的句子没有在你的文字里找到，此项按「未确认」处理。",
+        "justification.model_uncertain": "检测到了为什么值得解决的说法，但光凭这段文字没能确认。",
+        "*.span_verification_failed": "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
         "problem.label_domain": "在 persona 卡的列表里检测到了一个困难；在列表之外没有检测到一条独立的问题陈述。",
-        "evidence.benefit_source_only": "检测到了一个来源，但它支撑的是「为什么值得解决」，这里没有把它读作「这个问题正在发生」的证明。",
-        "evidence.artifact_reference": "检测到了对照片或附件的引用，但它本身不在这次扫描的文字里，这里无法核实它的内容。",
-        "context.artifact_reference": "情境指向了一张照片或附件，但它本身不在这次扫描的文字里，这里无法核实它的内容。",
-        "context.coherence_mismatch": "检测到了一个情境，但它描述的与你文中陈述的问题不是同一件事。",
-        "evidence.coherence_mismatch": "检测到了一个来源，但它讲的不是你文中陈述的那个问题。",
-        "justification.coherence_mismatch": "检测到了一个后果，但它源自的并不是你文中陈述的那个问题。",
+        "evidence.benefit_source_only": "检测到了一个来源，但它说的是为什么值得解决，不是问题正在发生。",
+        "evidence.artifact_reference": "文字里提到了照片或附件，但照片本身不在扫描的文字里，没法核实。",
+        "context.artifact_reference": "场合是用照片或附件说明的，但照片本身不在扫描的文字里，没法核实。",
+        "context.coherence_mismatch": "检测到了一个场合，但它说的不是文中那个问题。",
+        "evidence.coherence_mismatch": "检测到了一个来源，但它说的不是文中那个问题。",
+        "justification.coherence_mismatch": "检测到了一个后果，但它不是文中那个问题引出来的。",
         "context.duplicate_span": "承载情境的这段话，和描述使用者的是同一段话；一个独立的使用时刻还没有被确认。",
         "justification.duplicate_span": "承载理由的这段话，和陈述问题的是同一段话；「为什么值得解决」还没有被单独确认。",
         "_status_answer_path": "以下三行是答题路径专用变体（Sprint 2 Batch 0）。它们替代的扫描路径行含有路径专属指称（「这次扫描的文字」），在学生答完题之后并不为真。由 lib/answer-copy.ts 的 ANSWER_COPY_TABLE 显式引用，无任何继承。",
-        "answer.evidence.artifact_reference": "检测到了对照片或附件的引用，但这里只能读取文字，因此无法核实该物本身。",
-        "answer.context.artifact_reference": "情境指向了一张照片或附件，但这里只能读取文字，因此无法核实该物本身。",
-        "answer.shared.span_verification_failed": "本次判断所依据的句子没有在你这条回答里找到，此项按「未确认」处理。",
-        "persona.elements_unlinked": "分别检测到了一个人和一个区分性细节，但这次扫描无法确认它们描述的是同一个使用者。",
-        "problem.elements_unlinked": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
-        "context.elements_unlinked": "分别检测到了地点和时机，但这次扫描无法确认它们描述的是同一个使用时刻。",
-        "justification.elements_unlinked": "分别检测到了一项后果和那个问题，但这次扫描无法确认该后果由那个问题引出。",
-        "evidence.elements_unlinked": "分别检测到了一个来源和那个问题，但这次扫描无法确认该来源显示了那个问题正在发生。"
+        "answer.evidence.artifact_reference": "回答里提到了照片或附件，这里只能读文字，没法核实。",
+        "answer.context.artifact_reference": "回答里的场合是用照片或附件说明的，这里只能读文字，没法核实。",
+        "answer.shared.span_verification_failed": "这次判断引用的那句话在你这条回答里没找到，这一项按没确认算。",
+        "persona.elements_unlinked": "分别检测到了一个人和一个特征，但这次扫描没能确认说的是同一个使用者。",
+        "problem.elements_unlinked": "分别检测到了一个困难和一个使用者，但这次扫描没能确认这个困难是这个使用者的。",
+        "context.elements_unlinked": "分别检测到了地点和时间，但这次扫描没能确认是同一个使用的时刻。",
+        "justification.elements_unlinked": "分别检测到了一个后果和那个问题，但这次扫描没能确认后果是这个问题引出来的。",
+        "evidence.elements_unlinked": "分别检测到了一个来源和那个问题，但这次扫描没能确认这个来源显示了问题正在发生。"
       },
       "cold_start": {
         "_when": "五项全部 missing 时触发，覆盖其他 rationale。当 problem 的 reason_code 为 solution_as_problem 时 persona 使用 if_solution_as_problem 变体（addendum v1.2 §7）。",
         "persona": {
-          "default": "未检测到具体使用者的描述。文字里还没有出现会使用这个方案的具体人群。",
-          "if_solution_as_problem": "未检测到对具体使用者的描述。你写下的内容说明了要做什么东西，未说明谁会使用它。"
+          "default": "没检测到具体的使用者。文字里还没写出这是为谁做的。",
+          "if_solution_as_problem": "没检测到具体的使用者。检测到了要做什么东西，没检测到谁会用它。"
         },
-        "problem": "未检测到对问题的定义。文本表达了要动手做什么，未说明此刻谁那里出了什么状况。",
-        "context": "未检测到对使用场景的描述。目前还没有任何人被放进一个具体情境中。",
-        "justification": "未检测到对问题重要性的说明。文本中没有任何内容指出什么正处在风险之中。",
-        "evidence": "未检测到数据或观察。在你自己的陈述之外，没有任何东西支撑你写下的内容。"
+        "problem": "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
+        "context": "没检测到问题发生的场合，也没检测到在哪儿、什么时候。",
+        "justification": "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
+        "evidence": "没检测到数据、观察或别人的话。"
       },
       "persona": {
         "missing": {
-          "anchor_na": "未检测到对具体使用者的描述。你写下的内容说明了要做什么东西，未说明谁会使用它。"
+          "anchor_na": "没检测到具体的使用者，也就是这是为谁做的。"
         },
         "uncertain": {
           "anchor_na": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。",
@@ -168,8 +168,8 @@
       },
       "problem": {
         "missing": {
-          "anchor_satisfied": "你描述了使用者是谁，未说明他们此刻遇到的具体困难。文本识别出了一个人，未识别出这个人当前处境中什么正在失效。",
-          "anchor_unsatisfied": "未检测到对问题的定义，也未检测到具体的使用者。文本说明了要做什么，未说明谁正面对什么样的失效。"
+          "anchor_satisfied": "检测到了使用者是谁，但没检测到使用者现在遇到的困难是什么。",
+          "anchor_unsatisfied": "没检测到问题是什么，也没检测到具体的使用者。"
         },
         "uncertain": {
           "anchor_satisfied": "你描述了使用者是谁，并指向了某种困难，未说明究竟是什么失效了，以及它在哪个时刻失效。",
@@ -177,14 +177,14 @@
           "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         },
         "reason_codes": {
-          "solution_as_problem": "你描述了打算做出什么，未描述在它出现之前什么正在失效。文本给出了一件产品，未给出这件产品所要回应的困难。",
-          "attribute_wish": "你描述了希望方案具备的某种特性，未描述这种特性所要化解的困难。检测到了期望的属性，未检测到未被满足的需求。"
+          "solution_as_problem": "检测到了要做什么产品，没检测到在它之前现在出了什么问题。",
+          "attribute_wish": "检测到了希望产品有什么特性，没检测到这个特性要解决的困难。"
         }
       },
       "context": {
         "missing": {
-          "anchor_satisfied": "你描述了使用者是谁，未说明他们在什么具体情境下遇到这个问题。",
-          "anchor_unsatisfied": "未检测到对使用场景的描述，也未检测到具体的使用者。文本没有把任何人放进任何地方。"
+          "anchor_satisfied": "检测到了使用者是谁，但没检测到问题在什么场合发生。",
+          "anchor_unsatisfied": "没检测到问题发生的场合，也没检测到具体的使用者。"
         },
         "uncertain": {
           "anchor_satisfied": "你描述了使用者是谁以及事情发生在哪里，未描述困难出现的那一刻他们正在做什么，也未说明这种情况出现的频率。",
@@ -192,13 +192,13 @@
           "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         },
         "reason_codes": {
-          "context_is_persona_attribute": "你把周围环境列成了关于使用者的一项事实，未把它描述成困难发生的那个时刻。检测到了地点，未检测到时机。"
+          "context_is_persona_attribute": "检测到了一个地点，但它写成了使用者的一个特点，不是问题发生的那个时候。"
         }
       },
       "justification": {
         "missing": {
-          "anchor_satisfied": "你描述了问题是什么；这次扫描没有检测到「放着不解决会怎样」的说明。",
-          "anchor_unsatisfied": "未检测到对问题重要性的说明，也未检测到被定义清楚的问题。文本未指出什么正处在风险之中。"
+          "anchor_satisfied": "检测到了问题是什么，但没检测到不解决会怎样。",
+          "anchor_unsatisfied": "没检测到问题为什么值得解决，也没检测到说清楚的问题。"
         },
         "uncertain": {
           "anchor_satisfied": "你描述了问题是什么，并表示它很重要；由此会引出什么——使用者会失去什么、拖得越久什么会越糟——这次扫描还没有确认到。",
@@ -207,14 +207,14 @@
         },
         "reason_codes": {
           "_status_restates_problem": "unreachable_by_construction_2026-08-07 — 见 en 包同名键的说明；保留而非删除。",
-          "restates_cause": "这段文字被读作在解释问题为什么会存在，而不是它为什么值得解决。这次扫描找到了情况的成因，没有找到它的后果。",
+          "restates_cause": "检测到了问题为什么会发生的解释，但这次扫描没能确认不解决会怎样。",
           "restates_problem": "这里的第二句被读作问题的另一种说法——由它引出什么，这次扫描还没有检测到。"
         }
       },
       "evidence": {
         "missing": {
-          "anchor_satisfied": "你描述了问题是什么，未检测到任何个人观察、数据或他人的反馈。这个问题目前只依靠你自己的陈述成立。",
-          "anchor_unsatisfied": "未检测到数据或观察，也未检测到被定义清楚的问题。文本断言了一种情况，这个断言背后空无一物。"
+          "anchor_satisfied": "检测到了问题是什么，但没检测到观察、数据或别人的话。",
+          "anchor_unsatisfied": "没检测到数据或观察，也没检测到说清楚的问题。"
         },
         "uncertain": {
           "anchor_satisfied": "你提到了自己对这个问题的经历，未提到你之外任何遇到过或确认过它的人。",
@@ -222,10 +222,10 @@
           "_status": "unreachable_by_construction_2026-08-07 — 见 en 包同名键说明；保留而非删除。"
         },
         "reason_codes": {
-          "self_rating": "在你写下的内容中检测到了数字，它们描述的是偏好，而不是问题本身。这些数值记录了使用者想要什么，未记录困难发生的频率或严重程度。",
+          "self_rating": "检测到了数字，但它们说的是喜欢什么，不是问题多常发生、多严重。",
           "unsourced_claim": {
-            "default": "你写到这件事影响了很多人，未说明这个数量是怎么得出来的。规模被声称了，未检测到任何能确立它的东西。",
-            "quantified": "检测到量化表述，但未检测到它的来源——没有评审者可以核实的问卷、测量或照片。无法追溯来源的数字不构成证据。"
+            "default": "检测到了\"影响很多人\"这类说法，但没检测到这个数是怎么来的。",
+            "quantified": "检测到了带数字的说法，但没检测到数字的来源。"
           }
         }
       }
@@ -258,11 +258,11 @@
       "evidence": "So far the need rests on your statement alone; nothing counted, observed, or reported by others stands behind it yet."
     },
     "zh": {
-      "persona": "这个设计为谁而做，在页面上还没有落定——后面的每个决定都没有可以追溯回去的人。",
-      "problem": "草稿目前立足于一个要做什么的计划；这个计划所回应的失效还没有被展示出来。",
-      "context": "困难在何时何地出现还没有写进来，设计将要经受的真实条件因此仍是空白。",
-      "justification": "这个问题的代价——放着不解决会失去什么——还没有被展示出来。",
-      "evidence": "到目前为止，这个需求只靠你自己的陈述支撑；没有任何被计数、被观察或由他人转述的内容站在它背后。"
+      "persona": "这个设计是为谁做的，草稿里还没落定。",
+      "problem": "现在出了什么问题，草稿里还没写清。",
+      "context": "问题在哪儿、什么时候发生，草稿里还没写清。",
+      "justification": "这个问题不解决会怎样，草稿里还没写清。",
+      "evidence": "别人能核实的证据，草稿里还没确认。"
     }
   },
   "confirmation": {

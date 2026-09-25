@@ -426,3 +426,15 @@ the wording, registered for a later round:
   time");
 - the model can report a half present while ruling the row uncertain, and the
   cause sentences then name that solid half as unconfirmed.
+
+**Batch 4 and two keys that shared one sentence.** In the Chinese pack,
+`cold_start.persona.if_solution_as_problem` and `persona.missing.anchor_na`
+carried the same old sentence; batch 4 gives them different new ones. A string
+swap cannot tell their occurrences apart (the view-model rows carry no key), so
+the string-level comparison stopped with a count of zero for the second one —
+the first replacement had already taken both. `scripts/recording-cells.mjs`
+gained a `--declared` mode: every changed value must be a declared replacement,
+every count exact, and an entry may name the rationale key it belongs to, read
+from the same scan's assessment for a row that does not carry it. Batch 4
+passed it on both files (445 and 747 changed values, all declared); with the two
+keys swapped it fails on exactly those two entries.

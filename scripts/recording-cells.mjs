@@ -13,13 +13,29 @@
  * bytes (see recording-compare.mjs for why). Prints one line per changed value
  * and a count; exit 0 either way — the verdict is the comparison with the
  * prediction, not this script's.
+ *
+ *   node scripts/recording-cells.mjs <base> [path] --declared <changes.json>
+ *
+ * --declared: every changed value must be one declared replacement (`from` →
+ * `to`, JSON literals, as in recording-compare.mjs), and each replacement must
+ * account for exactly its declared count in this file. An entry may also name
+ * a `rationaleKey`: it then matches only a rationale whose row resolved that
+ * key. That is for two keys that share one old sentence but get different new
+ * ones (copy batch 4 of fix round 2) — a string swap cannot tell their
+ * occurrences apart, and the view model rows do not carry the key, so a row's
+ * key is read from the same scan's assessment for that checkpoint. Exit 1 on
+ * any undeclared change or count mismatch.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
-const [base, PATH = "test/recording/a1-recording.txt"] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const di = argv.indexOf("--declared");
+const DECLARED = di >= 0 ? argv[di + 1] : null;
+if (di >= 0) argv.splice(di, 2);
+const [base, PATH = "test/recording/a1-recording.txt"] = argv;
 if (!base) {
-  console.error("usage: node scripts/recording-cells.mjs <base-commit> [path]");
+  console.error("usage: node scripts/recording-cells.mjs <base-commit> [path] [--declared <changes.json>]");
   process.exit(2);
 }
 const oldText = execFileSync("git", ["show", `${base}:${PATH}`], { maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
@@ -68,18 +84,47 @@ function label(r) {
   return ["run", "fixture", "input", "id", "lang"].filter((k) => k in r).map((k) => `${k}=${r[k]}`).join(" ");
 }
 
-function diff(a, b, path, out) {
+function diff(a, b, path, out, parent = null) {
   if (JSON.stringify(a) === JSON.stringify(b)) return;
   if (a && b && typeof a === "object" && typeof b === "object" && Array.isArray(a) === Array.isArray(b)) {
-    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) diff(a[k], b[k], `${path}.${k}`, out);
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) diff(a[k], b[k], `${path}.${k}`, out, b);
     return;
   }
-  out.push({ path, a, b });
+  out.push({ path, a, b, parent });
 }
 
 const so = sections(oldText);
 const sn = sections(newText);
 let changed = 0;
+
+// --declared bookkeeping
+const declared = DECLARED ? JSON.parse(readFileSync(DECLARED, "utf8")).changes : null;
+const hits = declared ? declared.map(() => 0) : null;
+const undeclared = [];
+const resultsByInput = new Map(); // recording: "input|lang" -> assessments, from the working file
+if (declared) {
+  for (const [name, body] of sn) {
+    if (!name.startsWith("scan.results")) continue;
+    for (const r of records(body) ?? []) resultsByInput.set(`${r.input}|${r.lang}`, r.result?.assessments ?? []);
+  }
+}
+/** The rationale key a changed value was resolved through, when it is a rationale. */
+function keyFor(record, d) {
+  if (d.parent && typeof d.parent === "object" && "rationaleKey" in d.parent && /\.rationale$/.test(d.path)) return d.parent.rationaleKey;
+  const row = /\.rows\.(\d+)\.rationale$/.exec(d.path);
+  if (!row) return null;
+  const pointId = record.vm?.rows?.[Number(row[1])]?.pointId;
+  const assessments = record.result?.assessments ?? resultsByInput.get(`${record.input}|${record.lang}`) ?? [];
+  return assessments.find((a) => a.pointId === pointId)?.rationaleKey ?? null;
+}
+function account(name, i, record, d) {
+  const from = JSON.stringify(d.a);
+  const to = JSON.stringify(d.b);
+  const key = keyFor(record, d);
+  const idx = declared.findIndex((e) => e.from === from && e.to === to && (!e.rationaleKey || e.rationaleKey === key));
+  if (idx >= 0) hits[idx]++;
+  else undeclared.push(`[${name}] #${i} ${label(record)} ${d.path} (key ${key}): ${from.slice(0, 80)} -> ${to.slice(0, 80)}`);
+}
 for (const name of new Set([...so.keys(), ...sn.keys()])) {
   const bo = so.get(name);
   const bn = sn.get(name);
@@ -94,6 +139,7 @@ for (const name of new Set([...so.keys(), ...sn.keys()])) {
       diff(r, rn[i], "", out);
       for (const d of out) {
         changed++;
+        if (declared) { account(name, i, rn[i], d); continue; }
         const s = (v) => { const t = JSON.stringify(v); return t === undefined ? "undefined" : t.length > 140 ? `${t.slice(0, 137)}...` : t; };
         console.log(`[${name}] #${i} ${label(r)} ${d.path}: ${s(d.a)} -> ${s(d.b)}`);
       }
@@ -105,9 +151,20 @@ for (const name of new Set([...so.keys(), ...sn.keys()])) {
   if (changed === before) {
     const inNew = new Set(bn);
     const inOld = new Set(bo);
-    for (const l of bo) if (!inNew.has(l)) { changed++; console.log(`[${name}] line only in base: ${l}`); }
-    for (const l of bn) if (!inOld.has(l)) { changed++; console.log(`[${name}] line only in working file: ${l}`); }
-    if (changed === before) { changed++; console.log(`[${name}] same lines, different order`); }
+    const say = (m) => { changed++; if (declared) undeclared.push(m); else console.log(m); };
+    for (const l of bo) if (!inNew.has(l)) say(`[${name}] line only in base: ${l}`);
+    for (const l of bn) if (!inOld.has(l)) say(`[${name}] line only in working file: ${l}`);
+    if (changed === before) say(`[${name}] same lines, different order`);
   }
+}
+if (declared) {
+  let bad = undeclared.length;
+  for (const m of undeclared) console.log(`UNDECLARED ${m}`);
+  declared.forEach((e, k) => {
+    const want = e.count?.[PATH] ?? 0;
+    if (hits[k] !== want) { bad++; console.log(`COUNT ${hits[k]} (declared ${want}) · ${e.why}`); }
+  });
+  console.log(bad === 0 ? `DECLARED OK · ${changed} changed value(s), every one declared, every count exact` : `DECLARED MISMATCH · ${bad} problem(s)`);
+  process.exit(bad === 0 ? 0 : 1);
 }
 console.log(`${changed} changed value(s) in ${PATH} against ${base}`);
