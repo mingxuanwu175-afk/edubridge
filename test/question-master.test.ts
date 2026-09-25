@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { getContentPack } from "@/content/registry";
+
+/**
+ * The question bank is the master, word for word (fix round 2, item 8).
+ *
+ * docs/sprint2_question_rewrite_master.md is the only source of question text,
+ * and its head note says the builder may not rewrite a single word. Nothing
+ * checked that, so fix round 1's pronoun pass changed sixteen approved Chinese
+ * fields and no test noticed; item 8 restored them. This compares all four
+ * text fields of every question with its master entry.
+ *
+ * One declared exception: E1-1's "should include", in both languages. It was
+ * changed because the judge does not honour "a count you made" (persona test
+ * C3); changing it back would reissue that promise, so it waits for the
+ * product owner in the copy list (group 10). An exception is a key with a
+ * reason, never a pattern.
+ */
+
+const EXCEPTIONS: Record<string, string> = {
+  "E1-1.in_answer_zh": "awaiting the product owner (copy list group 10)",
+  "E1-1.in_answer_en": "awaiting the product owner (copy list group 10)",
+};
+
+interface MasterEntry { label: string; zh: string; in_answer_zh: string; en: string; in_answer_en: string }
+
+function parseMaster(text: string): MasterEntry[] {
+  const re = /\*\*([A-Z]\d-\d)【[^】]*】\*\*[^\n]*\n- ZH：(.*)\n {2}- 回答里说清：(.*)\n- EN：(.*)\n {2}- Your answer should include: (.*)/g;
+  return [...text.replace(/\r\n/g, "\n").matchAll(re)].map((m) => ({
+    label: m[1], zh: m[2].trim(), in_answer_zh: m[3].trim(), en: m[4].trim(), in_answer_en: m[5].trim(),
+  }));
+}
+
+type Q = { id: string; zh: string; en: string; in_answer_zh: string; in_answer_en: string };
+const FIELDS = ["zh", "in_answer_zh", "en", "in_answer_en"] as const;
+
+/** Every field that differs from its master entry, minus the declared exceptions. */
+function departures(bank: Q[], master: MasterEntry[]): string[] {
+  const out: string[] = [];
+  for (const q of bank) {
+    // match on either stem, so a question whose one stem was edited still finds its entry
+    const m = master.find((e) => e.zh === q.zh) ?? master.find((e) => e.en === q.en);
+    if (!m) { out.push(`${q.id}: no master entry`); continue; }
+    for (const f of FIELDS) {
+      if (q[f] !== m[f] && !(`${m.label}.${f}` in EXCEPTIONS)) out.push(`${m.label} ${q.id}.${f}`);
+    }
+  }
+  return out;
+}
+
+const master = parseMaster(readFileSync("docs/sprint2_question_rewrite_master.md", "utf8"));
+const bank = Object.values(getContentPack("A1")!.questions.sets).flat() as Q[];
+
+describe("the question bank is the master", () => {
+  it("the master parses to its declared 34 questions, and the bank has the same 34", () => {
+    expect(master.length).toBe(34);
+    expect(new Set(master.map((e) => e.label)).size).toBe(34);
+    expect(bank.length).toBe(34);
+  });
+
+  it("every text field of every question equals its master entry, except the declared ones", () => {
+    expect(departures(bank, master)).toEqual([]);
+  });
+
+  it("each declared exception still departs — an exception that no longer applies is removed, not kept", () => {
+    for (const key of Object.keys(EXCEPTIONS)) {
+      const [label, field] = key.split(".") as [string, (typeof FIELDS)[number]];
+      const m = master.find((e) => e.label === label)!;
+      const q = bank.find((x) => x.zh === m.zh || x.en === m.en)!;
+      expect(q[field], key).not.toBe(m[field]);
+    }
+  });
+
+  it("it bites: one changed character anywhere is named", () => {
+    const tampered = bank.map((q) => (q.id === bank[5].id ? { ...q, in_answer_zh: `${q.in_answer_zh}。` } : q));
+    expect(departures(tampered, master)).toHaveLength(departures(bank, master).length + 1);
+  });
+});

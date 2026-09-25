@@ -44,9 +44,9 @@
       {
         "id": "A1.persona.q02",
         "en": "Pretend I've never met your user. Introduce them to me.",
-        "zh": "假设我完全不认识你的使用者，把这个人介绍给我。",
+        "zh": "假设我完全不认识你的使用者，把他介绍给我。",
         "in_answer_en": "their age, their role or job, their everyday habits, and any physical or practical difficulties they have.",
-        "in_answer_zh": "使用者的年龄、身份或工作、平时的习惯、身体或生活上的不便。",
+        "in_answer_zh": "他的年龄、身份或工作、平时的习惯、身体或生活上的不便。",
         "primary_target": "sub:persona.distinguishing_attribute",
         "targets": [
           "sub:persona.distinguishing_attribute",
@@ -68,9 +68,9 @@
       {
         "id": "A1.persona.q04",
         "en": "Think about the moments when your user will actually use your product. Where are they, and what are they doing at the time?",
-        "zh": "想一想使用者真的会用到你的产品的时候。那些时候使用者在哪儿、正在干什么？",
+        "zh": "想一想使用者真的会用到你的产品的时候。那些时候他在哪儿、正在干什么？",
         "in_answer_en": "① when and where ② what they're in the middle of doing.",
-        "in_answer_zh": "① 什么时候、在哪 ② 使用者当时手上的事。",
+        "in_answer_zh": "① 什么时候、在哪 ② 他当时手上的事。",
         "primary_target": "sub:persona.distinguishing_attribute",
         "targets": [
           "sub:persona.distinguishing_attribute"
@@ -79,9 +79,9 @@
       {
         "id": "A1.persona.q06",
         "en": "Which feature of your product do you think your user will care about most? And why would that be the one?",
-        "zh": "你觉得你的使用者会最看重你的产品的哪个特点？为什么最看重的会是这一点？",
+        "zh": "你觉得你的使用者会最看重你的产品的哪个特点？为什么他最看重的会是这一点？",
         "in_answer_en": "① which feature that is ② why — what about them makes that the one they care about most.",
-        "in_answer_zh": "① 最看重的特点是什么 ② 为什么——使用者是个什么样的人，才会最看重这一点。",
+        "in_answer_zh": "① 他最看重的特点是什么 ② 为什么——他是个什么样的人，才会最看重这一点。",
         "primary_target": "sub:persona.distinguishing_attribute",
         "targets": [
           "sub:persona.distinguishing_attribute"
@@ -90,9 +90,9 @@
       {
         "id": "A1.persona.q07",
         "en": "What is it about your user that makes them need your product more than other people do?",
-        "zh": "你的使用者身上，有哪一点让这个人比别人更需要你的产品？",
+        "zh": "你的使用者身上，有哪一点让他比别人更需要你的产品？",
         "in_answer_en": "① what that thing is ② why it makes your product especially necessary for them.",
-        "in_answer_zh": "① 那一点是什么 ② 为什么有了这一点，使用者就特别需要。",
+        "in_answer_zh": "① 那一点是什么 ② 为什么有了这一点，他就特别需要。",
         "primary_target": "sub:persona.distinguishing_attribute",
         "targets": [
           "sub:persona.distinguishing_attribute",
@@ -145,7 +145,7 @@
         "en": "Your product doesn't exist yet. So how is your user dealing with the problem right now?",
         "zh": "现在你的产品还没有做出来，那么你的使用者现在是怎么应付你要解决的问题的呢？",
         "in_answer_en": "① what they use or do now ② where that approach falls short.",
-        "in_answer_zh": "① 使用者现在用什么、或者怎么做 ② 这个办法差在哪儿。",
+        "in_answer_zh": "① 他现在用什么、或者怎么做 ② 这个办法差在哪儿。",
         "primary_target": "sub:problem.attached_to_user",
         "targets": [
           "sub:problem.attached_to_user"
@@ -154,7 +154,7 @@
       {
         "id": "A1.problem.q03",
         "en": "Of all the difficulties your user faces, what is the most frustrating or hardest part for them?",
-        "zh": "使用者遇到的困难中，最烦恼最难的部分是什么？",
+        "zh": "使用者遇到的困难中，对他来说最烦恼最难的部分是什么？",
         "in_answer_en": "① what that hardest part is ② what makes it hard.",
         "in_answer_zh": "① 最难的那部分是什么 ② 难在哪。",
         "primary_target": "sub:problem.attached_to_user",
@@ -167,7 +167,7 @@
         "en": "Does everyone run into this problem, or does your user run into it especially often?",
         "zh": "这个问题是所有人都会遇到，还是你的使用者碰上得特别多？",
         "in_answer_en": "how your user runs into it more than other people, or is more strongly affected by it.",
-        "in_answer_zh": "使用者比别人碰上得多、或者受影响更大在哪。",
+        "in_answer_zh": "他比别人碰上得多、或者受影响更大在哪。",
         "primary_target": "sub:problem.attached_to_user",
         "targets": [
           "sub:problem.attached_to_user",
@@ -204,7 +204,7 @@
         "en": "If I were standing right next to your user when the problem happened, what kind of scene would I probably see?",
         "zh": "如果问题发生时我正好站在你的使用者旁边，我大概会看到一个什么样的场面？",
         "in_answer_en": "the scene — the place, the things around, and what's going on. Focus on the situation, not the person.",
-        "in_answer_zh": "写场面——地方、周围的东西、正在发生的事，不是介绍使用者这个人。",
+        "in_answer_zh": "写场面——地方、周围的东西、正在发生的事，不是介绍他这个人。",
         "primary_target": "sub:context.place",
         "targets": [
           "sub:context.place",
@@ -228,7 +228,7 @@
         "en": "What is your user usually doing when this problem comes up?",
         "zh": "这个问题一般是趁你的使用者干什么的时候冒出来的？",
         "in_answer_en": "the activity they are in the middle of when the problem comes up.",
-        "in_answer_zh": "问题冒出来时，使用者正在做的那件事。",
+        "in_answer_zh": "问题冒出来时，他正在做的那件事。",
         "primary_target": "sub:context.occasion",
         "targets": [
           "sub:context.occasion",
@@ -255,7 +255,7 @@
         "en": "Justification means explaining why the problem your product addresses is worth solving. If this problem never gets solved, what will it cost your user?",
         "zh": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
         "in_answer_en": "the cost they will pay — time, energy, mood, money, health, or something else. Note that this is about the consequences of the problem — not the problem itself, and not how it started in the first place.",
-        "in_answer_zh": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。",
+        "in_answer_zh": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。",
         "primary_target": "sub:justification.consequence",
         "targets": [
           "sub:justification.consequence",
@@ -387,9 +387,9 @@
       {
         "id": "A1.evidence.q02",
         "en": "Has anyone mentioned this problem to you? Who was it? What were their exact words?",
-        "zh": "有人跟你说起过这个问题吗？是谁说的？原话是怎么说的？",
+        "zh": "有人跟你说起过这个问题吗？是谁说的？他原话是怎么说的？",
         "in_answer_en": "① who it was ② their exact words ③ roughly how often they bring it up to you.",
-        "in_answer_zh": "① 是谁 ② 那个人的原话 ③ 那个人大概多经常跟你提起。",
+        "in_answer_zh": "① 是谁 ② 他的原话 ③ 他大概多经常跟你提起。",
         "primary_target": "sub:evidence.supports_problem",
         "targets": [
           "sub:evidence.supports_problem",

@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { getContentPack, getUiCopy } from "@/content/registry";
-import { getTaskRegistry, listTeacherPacks } from "@/content/tasks/loader";
 import { composeSubElementRevise } from "@/lib/answer-copy";
 
 /**
- * The fix round's step 2 (§三): copy that reaches the recording. Two guards
- * the order asks for by name — what the English "still open" sentences may
- * say, and which Chinese third person may be used for the persona.
+ * The fix round's step 2 (§三): copy that reaches the recording. The order
+ * asked for two guards by name — what the English "still open" sentences may
+ * say, and which Chinese third person may be used for the persona. The second
+ * is retired; see the note below.
  */
 
 const pack = getContentPack("A1")!;
@@ -51,42 +51,13 @@ describe("the English sub-element sentences say what is open, not what the answe
   });
 });
 
-describe("the Chinese persona is not a 他", () => {
-  // The singular 他 for the persona: 他们 (plural, other people), 他人 (other
-  // people) and 其他 are a different word and stay.
-  const SINGULAR_HE = /(?<!其)他(?![人们])/;
-
-  /** Every Chinese string a student can see, official packs and teacher packs alike. */
-  const studentFacing: [string, string][] = [];
-  const walk = (node: unknown, path: string) => {
-    if (typeof node === "string") {
-      if (/zh/.test(path)) studentFacing.push([path, node]);
-    } else if (Array.isArray(node)) node.forEach((v, i) => walk(v, `${path}[${i}]`));
-    else if (node && typeof node === "object") {
-      for (const [k, v] of Object.entries(node)) {
-        if (k === "judge" || k === "notes" || k === "_note" || k.startsWith("_")) continue; // model-only or documentation
-        walk(v, `${path}.${k}`);
-      }
-    }
-  };
-  walk(pack.criterion.display, "criteria.display");
-  walk(pack.criterion.checkpoints, "criteria.checkpoints");
-  walk(pack.feedback, "feedback");
-  walk(pack.questions, "questions");
-  for (const [key, tp] of Object.entries(listTeacherPacks())) walk(tp.display, `tasks.${key}.display`);
-  walk(getTaskRegistry().schools, "tasks.registry");
-
-  it("no student-visible Chinese string uses the singular 他 for the persona", () => {
-    const hits = studentFacing.filter(([, v]) => SINGULAR_HE.test(v)).map(([p, v]) => `${p}: ${v.slice(0, 40)}`);
-    expect(hits).toEqual([]);
-    expect(studentFacing.length).toBeGreaterThan(100); // the guard reaches a real corpus
-  });
-
-  it("it bites, and it leaves the words that are not that 他 alone", () => {
-    expect(SINGULAR_HE.test("① 他的年龄 ② 问卷里人数最多的是哪个年龄段。")).toBe(true);
-    expect(SINGULAR_HE.test("他们怎么受的影响")).toBe(false);
-    expect(SINGULAR_HE.test("他人的反馈")).toBe(false);
-    expect(SINGULAR_HE.test("其他人")).toBe(false);
-    expect(SINGULAR_HE.test("使用者的年龄")).toBe(false);
-  });
-});
+/*
+ * The second guard, "the Chinese persona is not a 他", is retired (fix round 2,
+ * item 8). Step 2's pronoun pass replaced 他 in approved question and feedback
+ * copy that the product owner never saw; item 8 restores that copy, and whether
+ * 他 should stand for a persona who may be a girl (persona test C5) is the
+ * product owner's open ruling, not this file's. A guard asserting either answer
+ * would be deciding it. When the ruling comes, the guard comes back in its
+ * direction. The question bank is now held to the master word for word instead
+ * (test/question-master.test.ts).
+ */

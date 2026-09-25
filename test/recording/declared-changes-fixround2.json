@@ -1,0 +1,182 @@
+{
+  "_note": "Fix round 2, item 8: approved copy that fix round 1's step 2 changed without review, restored. Question fields go back to docs/sprint2_question_rewrite_master.md, feedback fields to the parent of cc27172. E1-1's 'should include' is deliberately not restored (it awaits the product owner, copy list group 10). A field with no count occurs in neither recording; that is checked, not assumed.",
+  "base": "7fd10f6",
+  "changes": [
+    {
+      "why": "restore: questions/A1.json sets.persona[3].zh (P2-1) to the master",
+      "count": {
+        "test/recording/a1-replay.txt": 7
+      },
+      "from": "\"假设我完全不认识你的使用者，把这个人介绍给我。\"",
+      "to": "\"假设我完全不认识你的使用者，把他介绍给我。\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.persona[3].in_answer_zh (P2-1) to the master",
+      "count": {
+        "test/recording/a1-replay.txt": 7
+      },
+      "from": "\"使用者的年龄、身份或工作、平时的习惯、身体或生活上的不便。\"",
+      "to": "\"他的年龄、身份或工作、平时的习惯、身体或生活上的不便。\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.persona[5].zh (P2-3) to the master",
+      "count": {},
+      "from": "\"想一想使用者真的会用到你的产品的时候。那些时候使用者在哪儿、正在干什么？\"",
+      "to": "\"想一想使用者真的会用到你的产品的时候。那些时候他在哪儿、正在干什么？\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.persona[5].in_answer_zh (P2-3) to the master",
+      "count": {},
+      "from": "\"① 什么时候、在哪 ② 使用者当时手上的事。\"",
+      "to": "\"① 什么时候、在哪 ② 他当时手上的事。\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.persona[6].zh (P2-4) to the master",
+      "count": {},
+      "from": "\"你觉得你的使用者会最看重你的产品的哪个特点？为什么最看重的会是这一点？\"",
+      "to": "\"你觉得你的使用者会最看重你的产品的哪个特点？为什么他最看重的会是这一点？\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.persona[6].in_answer_zh (P2-4) to the master",
+      "count": {},
+      "from": "\"① 最看重的特点是什么 ② 为什么——使用者是个什么样的人，才会最看重这一点。\"",
+      "to": "\"① 他最看重的特点是什么 ② 为什么——他是个什么样的人，才会最看重这一点。\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.persona[7].zh (P2-5) to the master",
+      "count": {},
+      "from": "\"你的使用者身上，有哪一点让这个人比别人更需要你的产品？\"",
+      "to": "\"你的使用者身上，有哪一点让他比别人更需要你的产品？\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.persona[7].in_answer_zh (P2-5) to the master",
+      "count": {},
+      "from": "\"① 那一点是什么 ② 为什么有了这一点，使用者就特别需要。\"",
+      "to": "\"① 那一点是什么 ② 为什么有了这一点，他就特别需要。\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.problem[3].in_answer_zh (B2-1) to the master",
+      "count": {
+        "test/recording/a1-recording.txt": 1,
+        "test/recording/a1-replay.txt": 8
+      },
+      "from": "\"① 使用者现在用什么、或者怎么做 ② 这个办法差在哪儿。\"",
+      "to": "\"① 他现在用什么、或者怎么做 ② 这个办法差在哪儿。\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.problem[4].zh (B2-2) to the master",
+      "count": {},
+      "from": "\"使用者遇到的困难中，最烦恼最难的部分是什么？\"",
+      "to": "\"使用者遇到的困难中，对他来说最烦恼最难的部分是什么？\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.problem[5].in_answer_zh (B2-3) to the master",
+      "count": {},
+      "from": "\"使用者比别人碰上得多、或者受影响更大在哪。\"",
+      "to": "\"他比别人碰上得多、或者受影响更大在哪。\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.context[2].in_answer_zh (C1-3) to the master",
+      "count": {},
+      "from": "\"写场面——地方、周围的东西、正在发生的事，不是介绍使用者这个人。\"",
+      "to": "\"写场面——地方、周围的东西、正在发生的事，不是介绍他这个人。\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.context[4].in_answer_zh (C2-2) to the master",
+      "count": {
+        "test/recording/a1-recording.txt": 1
+      },
+      "from": "\"问题冒出来时，使用者正在做的那件事。\"",
+      "to": "\"问题冒出来时，他正在做的那件事。\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.justification[0].in_answer_zh (J1-1) to the master",
+      "count": {
+        "test/recording/a1-recording.txt": 48,
+        "test/recording/a1-replay.txt": 81
+      },
+      "from": "\"使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。\"",
+      "to": "\"他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.evidence[4].zh (E2-1) to the master",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 10
+      },
+      "from": "\"有人跟你说起过这个问题吗？是谁说的？原话是怎么说的？\"",
+      "to": "\"有人跟你说起过这个问题吗？是谁说的？他原话是怎么说的？\""
+    },
+    {
+      "why": "restore: questions/A1.json sets.evidence[4].in_answer_zh (E2-1) to the master",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 10
+      },
+      "from": "\"① 是谁 ② 那个人的原话 ③ 那个人大概多经常跟你提起。\"",
+      "to": "\"① 是谁 ② 他的原话 ③ 他大概多经常跟你提起。\""
+    },
+    {
+      "why": "restore: feedback/A1.json rationale.zh.by_cause.problem.elements_unlinked to cc27172^",
+      "count": {
+        "test/recording/a1-recording.txt": 29,
+        "test/recording/a1-replay.txt": 55
+      },
+      "from": "\"分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。\"",
+      "to": "\"分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。\""
+    },
+    {
+      "why": "restore: feedback/A1.json rationale.zh.persona.uncertain.anchor_na to cc27172^",
+      "count": {
+        "test/recording/a1-recording.txt": 4
+      },
+      "from": "\"你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者使用者所面对的某种限制。\"",
+      "to": "\"你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。\""
+    },
+    {
+      "why": "restore: feedback/A1.json rationale.zh.problem.missing.anchor_satisfied to cc27172^",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"你描述了使用者是谁，未说明使用者此刻遇到的具体困难。文本识别出了一个人，未识别出这个人当前处境中什么正在失效。\"",
+      "to": "\"你描述了使用者是谁，未说明他们此刻遇到的具体困难。文本识别出了一个人，未识别出这个人当前处境中什么正在失效。\""
+    },
+    {
+      "why": "restore: feedback/A1.json rationale.zh.context.missing.anchor_satisfied to cc27172^",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"你描述了使用者是谁，未说明使用者在什么具体情境下遇到这个问题。\"",
+      "to": "\"你描述了使用者是谁，未说明他们在什么具体情境下遇到这个问题。\""
+    },
+    {
+      "why": "restore: feedback/A1.json rationale.zh.context.uncertain.anchor_satisfied to cc27172^",
+      "count": {},
+      "from": "\"你描述了使用者是谁以及事情发生在哪里，未描述困难出现的那一刻使用者正在做什么，也未说明这种情况出现的频率。\"",
+      "to": "\"你描述了使用者是谁以及事情发生在哪里，未描述困难出现的那一刻他们正在做什么，也未说明这种情况出现的频率。\""
+    },
+    {
+      "why": "restore: feedback/A1.json revise.zh.persona to cc27172^",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"已读取你的回答，其中还没能确认使用者是谁，或者一条把使用者和别人区分开的特征。该检查点保持未完成。\"",
+      "to": "\"已读取你的回答，其中还没能确认使用者是谁，或者一条把他和别人区分开的特征。该检查点保持未完成。\""
+    },
+    {
+      "why": "restore: feedback/A1.json confirmation.zh.persona to cc27172^",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 3
+      },
+      "from": "\"✅  用户画像 已达成\\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\\n这对应 A1 条目中的「特定客户或目标受众」——这条标准要求一个足够明确的使用者，明确到后续每一个设计决定都能追溯回这个人身上。\"",
+      "to": "\"✅  用户画像 已达成\\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\\n这对应 A1 条目中的「特定客户或目标受众」——这条标准要求一个足够明确的使用者，明确到后续每一个设计决定都能追溯回他身上。\""
+    },
+    {
+      "why": "restore: feedback/A1.json confirmation.zh.context to cc27172^",
+      "count": {},
+      "from": "\"✅  使用情境 已达成\\n你把使用者放进了一个具体时刻——使用者身在何处、正在做什么、困难在何时浮现。\\n这对应 A1 中说明需求的情境部分——这条标准要求问题发生在真实条件之下，因为后续的设计规格正是要放回这些条件里去检验。\"",
+      "to": "\"✅  使用情境 已达成\\n你把使用者放进了一个具体时刻——他身在何处、正在做什么、困难在何时浮现。\\n这对应 A1 中说明需求的情境部分——这条标准要求问题发生在真实条件之下，因为后续的设计规格正是要放回这些条件里去检验。\""
+    }
+  ]
+}

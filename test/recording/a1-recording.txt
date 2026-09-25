@@ -8644,7 +8644,7 @@ sha256: 015313fdcaabfc37b9e217b775626ff9648265a4e4dc96d2599da4a7695b4f61
 }
 
 == scan.results (runQuickScan output, en then zh) ==
-sha256: 4d831e8c4caacad3356e1e698cd33757e362466fdadbea6cd394fe99b056905c
+sha256: 41b4135d9ce8a139e654e354dca3c74cac299081dbb72fa4cfe3585a0c9336e0
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -9615,7 +9615,7 @@ sha256: 4d831e8c4caacad3356e1e698cd33757e362466fdadbea6cd394fe99b056905c
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "你描述了使用者是谁，未说明使用者此刻遇到的具体困难。文本识别出了一个人，未识别出这个人当前处境中什么正在失效。",
+        "rationale": "你描述了使用者是谁，未说明他们此刻遇到的具体困难。文本识别出了一个人，未识别出这个人当前处境中什么正在失效。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -9628,7 +9628,7 @@ sha256: 4d831e8c4caacad3356e1e698cd33757e362466fdadbea6cd394fe99b056905c
         "status": "missing",
         "confidence": null,
         "source": "ai",
-        "rationale": "你描述了使用者是谁，未说明使用者在什么具体情境下遇到这个问题。",
+        "rationale": "你描述了使用者是谁，未说明他们在什么具体情境下遇到这个问题。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -9791,7 +9791,7 @@ sha256: 4d831e8c4caacad3356e1e698cd33757e362466fdadbea6cd394fe99b056905c
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationale": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -13056,7 +13056,7 @@ sha256: 4d831e8c4caacad3356e1e698cd33757e362466fdadbea6cd394fe99b056905c
         "status": "uncertain",
         "confidence": null,
         "source": "fallback",
-        "rationale": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者使用者所面对的某种限制。",
+        "rationale": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -13226,7 +13226,7 @@ sha256: 4d831e8c4caacad3356e1e698cd33757e362466fdadbea6cd394fe99b056905c
         "status": "uncertain",
         "confidence": null,
         "source": "fallback",
-        "rationale": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者使用者所面对的某种限制。",
+        "rationale": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -13297,7 +13297,7 @@ sha256: 4d831e8c4caacad3356e1e698cd33757e362466fdadbea6cd394fe99b056905c
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
+sha256: b38d37bc93f70512f5b18b37e89e7d7d6dbd9b4b09ad2c93507aeaac2fab8313
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -13502,7 +13502,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "尚未出现",
         "subElements": [],
         "rationale": "未检测到对问题的定义。文本表达了要动手做什么，未说明此刻谁那里出了什么状况。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -13553,7 +13553,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -13804,7 +13804,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "部分达成",
         "subElements": [],
         "rationale": "本次判断所依据的句子没有在你的文字里找到，此项按「未确认」处理。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -13855,7 +13855,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -14117,7 +14117,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "部分达成",
         "subElements": [],
         "rationale": "在 persona 卡的列表里检测到了一个困难；在列表之外没有检测到一条独立的问题陈述。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -14179,7 +14179,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -14426,7 +14426,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": "Problem Statement: the existing desk lamp has a fixed angle",
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -14469,7 +14469,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -14724,7 +14724,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "尚未出现",
         "subElements": [],
         "rationale": "未检测到对问题的定义。文本表达了要动手做什么，未说明此刻谁那里出了什么状况。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -14775,7 +14775,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -15025,8 +15025,8 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "status": "missing",
         "statusLabel": "尚未出现",
         "subElements": [],
-        "rationale": "你描述了使用者是谁，未说明使用者此刻遇到的具体困难。文本识别出了一个人，未识别出这个人当前处境中什么正在失效。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationale": "你描述了使用者是谁，未说明他们此刻遇到的具体困难。文本识别出了一个人，未识别出这个人当前处境中什么正在失效。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -15046,7 +15046,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "status": "missing",
         "statusLabel": "尚未出现",
         "subElements": [],
-        "rationale": "你描述了使用者是谁，未说明使用者在什么具体情境下遇到这个问题。",
+        "rationale": "你描述了使用者是谁，未说明他们在什么具体情境下遇到这个问题。",
         "rationaleAllLit": "分别检测到了地点和时机，但这次扫描无法确认它们描述的是同一个使用时刻。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -15077,7 +15077,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -15364,8 +15364,8 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
             "present": true
           }
         ],
-        "rationale": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationale": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -15693,7 +15693,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "尚未出现",
         "subElements": [],
         "rationale": "未检测到对问题的定义，也未检测到具体的使用者。文本说明了要做什么，未说明谁正面对什么样的失效。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -15755,7 +15755,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -15998,7 +15998,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": "The lighting in the house is insufficient, so there's no way to make use of the evening time for study",
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -16041,7 +16041,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -16078,7 +16078,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
       "id": "A1.justification.q01",
       "pointId": "justification",
       "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-      "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+      "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
     },
     "submitPerception": {
       "persona": "这个设计为谁而做，在页面上还没有落定——后面的每个决定都没有可以追溯回去的人。",
@@ -16298,7 +16298,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "尚未出现",
         "subElements": [],
         "rationale": "未检测到对问题的定义，也未检测到具体的使用者。文本说明了要做什么，未说明谁正面对什么样的失效。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -16347,7 +16347,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -16603,7 +16603,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": "One time I weigh Chen Hao bag on the scale in science room and it is almost 9 kg",
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -16640,7 +16640,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.context.q02",
           "text": "这个问题一般是趁你的使用者干什么的时候冒出来的？",
-          "inAnswer": "问题冒出来时，使用者正在做的那件事。"
+          "inAnswer": "问题冒出来时，他正在做的那件事。"
         }
       },
       {
@@ -16661,7 +16661,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -16696,7 +16696,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
       "id": "A1.justification.q01",
       "pointId": "justification",
       "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-      "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+      "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
     },
     "submitPerception": {
       "persona": "这个设计为谁而做，在页面上还没有落定——后面的每个决定都没有可以追溯回去的人。",
@@ -16906,7 +16906,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": "In the school library, students queue for seats at lunchtime",
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -16953,7 +16953,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -16990,7 +16990,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
       "id": "A1.justification.q01",
       "pointId": "justification",
       "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-      "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+      "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
     },
     "submitPerception": {
       "persona": "这个设计为谁而做，在页面上还没有落定——后面的每个决定都没有可以追溯回去的人。",
@@ -17192,7 +17192,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": "His schoolbag weighs about nine kilograms on the science-room scale",
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -17480,7 +17480,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": "Students in my dorm study at their desks after dinner",
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -17523,7 +17523,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -17802,7 +17802,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
           }
         ],
         "rationale": "检测到了一个困难，但这次扫描没能确认失效的是什么、发生在谁身上。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -17811,7 +17811,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.problem.q04",
           "text": "现在你的产品还没有做出来，那么你的使用者现在是怎么应付你要解决的问题的呢？",
-          "inAnswer": "① 使用者现在用什么、或者怎么做 ② 这个办法差在哪儿。"
+          "inAnswer": "① 他现在用什么、或者怎么做 ② 这个办法差在哪儿。"
         }
       },
       {
@@ -17853,7 +17853,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -18096,7 +18096,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": "The desks have no lamps, so after sunset it is hard to read handouts and take notes",
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -18378,7 +18378,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": "He is fourteen years old and lives in a flat about fifteen minutes' walk from the bus stop, so every school day starts and ends with that walk plus the bus ride",
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -18676,7 +18676,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "尚未出现",
         "subElements": [],
         "rationale": "未检测到对问题的定义。文本表达了要动手做什么，未说明此刻谁那里出了什么状况。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -18727,7 +18727,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -18986,7 +18986,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "部分达成",
         "subElements": [],
         "rationale": "检测到了一个困难，但这次扫描没能确认失效的是什么、发生在谁身上。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -19037,7 +19037,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -19296,7 +19296,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "尚未出现",
         "subElements": [],
         "rationale": "未检测到对问题的定义。文本表达了要动手做什么，未说明此刻谁那里出了什么状况。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -19347,7 +19347,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -19606,7 +19606,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "尚未出现",
         "subElements": [],
         "rationale": "未检测到对问题的定义，也未检测到具体的使用者。文本说明了要做什么，未说明谁正面对什么样的失效。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -19657,7 +19657,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -19916,7 +19916,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "尚未出现",
         "subElements": [],
         "rationale": "未检测到对问题的定义。文本表达了要动手做什么，未说明此刻谁那里出了什么状况。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -19967,7 +19967,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -20226,7 +20226,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "尚未出现",
         "subElements": [],
         "rationale": "未检测到对问题的定义。文本表达了要动手做什么，未说明此刻谁那里出了什么状况。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -20277,7 +20277,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -20536,7 +20536,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "尚未出现",
         "subElements": [],
         "rationale": "未检测到对问题的定义，也未检测到具体的使用者。文本说明了要做什么，未说明谁正面对什么样的失效。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -20587,7 +20587,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -20816,7 +20816,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": "Problem Statement: the existing desk lamp has a fixed angle",
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -20859,7 +20859,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -21082,7 +21082,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "status": "uncertain",
         "statusLabel": "部分达成",
         "subElements": [],
-        "rationale": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者使用者所面对的某种限制。",
+        "rationale": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。",
         "rationaleAllLit": "分别检测到了一个人和一个区分性细节，但这次扫描无法确认它们描述的是同一个使用者。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -21104,7 +21104,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "部分达成",
         "subElements": [],
         "rationale": "你提到了某种不顺利的情况，文本未说清这件事发生在谁身上。检测到了困难，未检测到与之对应的人。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -21155,7 +21155,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -21392,7 +21392,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "status": "uncertain",
         "statusLabel": "部分达成",
         "subElements": [],
-        "rationale": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者使用者所面对的某种限制。",
+        "rationale": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。",
         "rationaleAllLit": "分别检测到了一个人和一个区分性细节，但这次扫描无法确认它们描述的是同一个使用者。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -21414,7 +21414,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "statusLabel": "部分达成",
         "subElements": [],
         "rationale": "你描述了打算做出什么，未描述在它出现之前什么正在失效。文本给出了一件产品，未给出这件产品所要回应的困难。",
-        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了这位使用者的困难。",
+        "rationaleAllLit": "分别检测到了一处困难和一位使用者，但这次扫描无法确认这处困难被写成了他的困难。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -21465,7 +21465,7 @@ sha256: 0e48665e8087bdc8ac6a7c0a47adac27cdbd7f120c1baa5a026536a870e7946f
         "question": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       },
       {
@@ -23802,7 +23802,7 @@ sha256: afc376106f2111a9bfcb9b72ae2f924adcec727e859ba36ddddf4954e9d903cd
 }
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
+sha256: 1ee2c9ea9b122751d9b4a22254663e39e05594c77f27f9ce93b13b2d06293b09
 {
   "scenario": "FA-1_artifact_on_frame",
   "request": {
@@ -23884,7 +23884,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q04",
@@ -24088,7 +24088,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       }
     },
@@ -24210,7 +24210,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q04",
@@ -24333,7 +24333,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q04",
@@ -24456,7 +24456,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q04",
@@ -24604,12 +24604,12 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q02",
-          "text": "有人跟你说起过这个问题吗？是谁说的？原话是怎么说的？",
-          "inAnswer": "① 是谁 ② 那个人的原话 ③ 那个人大概多经常跟你提起。"
+          "text": "有人跟你说起过这个问题吗？是谁说的？他原话是怎么说的？",
+          "inAnswer": "① 是谁 ② 他的原话 ③ 他大概多经常跟你提起。"
         }
       }
     },
@@ -24810,7 +24810,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       }
     },
@@ -24881,7 +24881,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
     "confirmation": null,
     "revisePrompt": {
       "en": "Your answer was read, and it has not yet confirmed who the user is, or something about them that sets them apart. The checkpoint stays open.",
-      "zh": "已读取你的回答，其中还没能确认使用者是谁，或者一条把使用者和别人区分开的特征。该检查点保持未完成。"
+      "zh": "已读取你的回答，其中还没能确认使用者是谁，或者一条把他和别人区分开的特征。该检查点保持未完成。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -24932,7 +24932,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q01",
@@ -25028,7 +25028,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
     "stopped": false,
     "confirmation": {
       "en": "✅  User Persona satisfied\nYou have moved from naming a group to describing a particular person, with attributes that constrain what gets made.\nThis corresponds to the \"specified client or target audience\" in the A1 strand — the criterion asks for a user defined tightly enough that every later design decision can be traced back to them.",
-      "zh": "✅  用户画像 已达成\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\n这对应 A1 条目中的「特定客户或目标受众」——这条标准要求一个足够明确的使用者，明确到后续每一个设计决定都能追溯回这个人身上。"
+      "zh": "✅  用户画像 已达成\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\n这对应 A1 条目中的「特定客户或目标受众」——这条标准要求一个足够明确的使用者，明确到后续每一个设计决定都能追溯回他身上。"
     },
     "revisePrompt": null,
     "degraded": false,
@@ -25127,7 +25127,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q01",
@@ -25250,7 +25250,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q04",
@@ -25450,7 +25450,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       }
     },
@@ -25568,7 +25568,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q04",
@@ -25687,7 +25687,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q04",
@@ -25806,7 +25806,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q04",
@@ -25950,12 +25950,12 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q02",
-          "text": "有人跟你说起过这个问题吗？是谁说的？原话是怎么说的？",
-          "inAnswer": "① 是谁 ② 那个人的原话 ③ 那个人大概多经常跟你提起。"
+          "text": "有人跟你说起过这个问题吗？是谁说的？他原话是怎么说的？",
+          "inAnswer": "① 是谁 ② 他的原话 ③ 他大概多经常跟你提起。"
         }
       }
     },
@@ -26152,7 +26152,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         }
       }
     },
@@ -26219,7 +26219,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
     "confirmation": null,
     "revisePrompt": {
       "en": "Your answer was read, and it has not yet confirmed who the user is, or something about them that sets them apart. The checkpoint stays open.",
-      "zh": "已读取你的回答，其中还没能确认使用者是谁，或者一条把使用者和别人区分开的特征。该检查点保持未完成。"
+      "zh": "已读取你的回答，其中还没能确认使用者是谁，或者一条把他和别人区分开的特征。该检查点保持未完成。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -26270,7 +26270,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q01",
@@ -26362,7 +26362,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
     "stopped": false,
     "confirmation": {
       "en": "✅  User Persona satisfied\nYou have moved from naming a group to describing a particular person, with attributes that constrain what gets made.\nThis corresponds to the \"specified client or target audience\" in the A1 strand — the criterion asks for a user defined tightly enough that every later design decision can be traced back to them.",
-      "zh": "✅  用户画像 已达成\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\n这对应 A1 条目中的「特定客户或目标受众」——这条标准要求一个足够明确的使用者，明确到后续每一个设计决定都能追溯回这个人身上。"
+      "zh": "✅  用户画像 已达成\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\n这对应 A1 条目中的「特定客户或目标受众」——这条标准要求一个足够明确的使用者，明确到后续每一个设计决定都能追溯回他身上。"
     },
     "revisePrompt": null,
     "degraded": false,
@@ -26461,7 +26461,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q01",
@@ -26587,7 +26587,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q04",
@@ -26740,7 +26740,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q04",
@@ -26903,7 +26903,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q01",
@@ -27010,7 +27010,7 @@ sha256: e19fa169d14ff7609835f7c46241a3156bfba7209ab2860579093f7dc68d3ea1
         "justification": {
           "id": "A1.justification.q01",
           "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
-          "inAnswer": "使用者会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
         },
         "evidence": {
           "id": "A1.evidence.q04",

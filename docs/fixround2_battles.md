@@ -284,3 +284,43 @@ exercise, `coherence over elements_unlinked`. Restored, and the recording
 regenerated to the 28 declared values again.
 
 **Disposition**: item 3 closes. The recording is re-baselined in this commit.
+
+## Item 8 · approved copy restored (no battle)
+
+Chinese is not a judgment input, so no battle runs; the checks are the red
+lines, the recordings against their declared changes, and the prompt-dump pins.
+
+**Questions** (`content/questions/A1.json`): all four text fields of all 34
+questions were compared with `docs/sprint2_question_rewrite_master.md`. Exactly
+17 Chinese fields differed, as the order said; the 16 pronoun replacements
+(P2-1, P2-3, P2-4, P2-5 stem and should-include; B2-1, B2-3, C1-3, C2-2, J1-1
+should-include; B2-2 stem; E2-1 stem and should-include) are restored to the
+master. **The stop condition did not trigger**: for every one of the 16, the
+text before the fix round (`cc27172^`) equals the master. E1-1's should-include
+is left as it is, in both languages, as ordered. After the restore the bank
+equals the master in every field of every question except those two.
+
+**Feedback** (`content/feedback/A1.json`): step 2 changed eight Chinese
+fields, all the same substitution of 他 / 他们 by 使用者 / 这个人. The fix
+round's declared list names six of them — it lists only strings the recordings
+carry. The two it does not name, `rationale.zh.context.uncertain.anchor_satisfied`
+and `confirmation.zh.context`, are the same batch, so all eight are restored to
+`cc27172^`; the six were checked against their declared originals and matched,
+and the file is now identical to its pre-fix-round content. **Flagged for the
+product owner**: if only the declared six were meant, the other two go back.
+
+**Recordings**: regenerated and compared with `7fd10f6` through
+`test/recording/declared-changes-fixround2.json` (24 entries, each registered as
+a restore, each count checked against the base, and a field with no count
+checked to occur nowhere): both files IDENTICAL once the declared restores are
+applied. The prompt-dump pins pass unchanged.
+
+**Two guards changed.** Fix round 1's guard "the Chinese persona is not a 他"
+(`test/fixround-copy.test.ts`) is retired: it asserted one answer to the
+question the order leaves open — whether 他 may stand for a persona who may be
+a girl (persona test C5) — and could only fail against restored copy. In its
+place, `test/question-master.test.ts` holds the question bank to the master word
+for word, with E1-1's should-include as the one declared exception, keyed and
+reasoned. Nothing checked this before, which is how sixteen approved fields
+could change unnoticed; run against the pre-restore bank it names exactly those
+sixteen.
