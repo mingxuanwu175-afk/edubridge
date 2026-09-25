@@ -1,0 +1,197 @@
+# English copy batches (the builder's single source; land verbatim)
+
+Status: **authorised to land, reviewed after launch** — the product owner's 2026-09-25 ruling covers English too ("如果有语言需要就去蒸馏我的中文和之前的英文"; "你写完 所有写完上线后我统一看"). Written by the architect against `edubridge-copy-en` (the product owner's own English from 2026-08-11: contractions, common words, one idea per sentence, "your user" / "your product", *Focus on…, not…*). Every string below passed `lib/redlines.ts` `redlineHits()` (architect's temporary instrument; a bait line with `such as` and `quotation marks` was caught, then the instrument was deleted). Land Chinese first, then this; each batch one commit, `declared-changes` registered; prompt-dump pins must not move (none of this is judgment input). Stop and report on any red-line hit or any string that contradicts what the code does.
+
+Terms: 使用者 → **your user** (the official questions' own term; the teacher labels drop "persona"); 这个工具 → **this tool**; 老师的要求 → **your teacher's requirements**; 老师提供的学生调查结果 → **the survey results from your teacher**; 已完成 → **Complete**; 确认 → **confirmed**.
+
+---
+
+## Teacher pack (`content/tasks/xcl/g9-lighting/A1.json`) — mirrors the Chinese finals in `t1_addendum.md` §一 and the quote clause in `copy_batches_zh.md` batch 2
+
+| item | `label_en` | `question.en` | `question.in_answer_en` |
+|---|---|---|---|
+| name | Your user's name (make one up) | What's your user's name? | your user's name (make one up). |
+| image | A picture of your user | — | — |
+| age | Your user's age, based on the age most students gave in the survey results from your teacher | How old is your user? | your user's age, based on the age most students gave in the survey results from your teacher. |
+| bio | Your user's background (Bio: background, interests, history related to the task), which has to connect to your product. | What's your user's background? | your user's background (Bio: background, interests, history related to the task), which has to connect to your product. |
+| tasks | Things your user often does where they'd use your product (at least two different ones) | What things does your user often do? | things your user often does where they'd use your product (at least two different ones). |
+| characteristics | Your user's personality traits (can be based on the IB learner profile) | What kind of person is your user? | your user's personality traits (can be based on the IB learner profile). |
+| quote | One or two sentences your user would say (in quotes, or clearly your user's words), with the meaning taken from the answers people wrote in their own words in the survey results from your teacher. | What would your user say? | one or two sentences your user would say (in quotes, or clearly your user's words), with the meaning taken from the answers people wrote in their own words in the survey results from your teacher. |
+| majority | Your main user has to stand for most users, not one unusual case. | Which users does your main user stand for? | your main user has to stand for most users, not one unusual case. |
+
+Note: the hint prompt (T1) reads `question.en` / `in_answer_en`; re-run the English walkthrough after landing these, since the stems changed.
+
+---
+
+## Batch 1 · `content/ui.json` › `teacher`
+
+Unchanged: `heading`, `check_yourself`, `checking`, `whole_piece`, `answer_button`, `answer_submit`.
+
+| key | new text (verbatim) |
+|---|---|
+| `failed` | Your teacher's requirements couldn't be checked this time; the green ticks aren't affected. Scan again. |
+| `too_short` | Your draft is under 25 words, so your teacher's requirements weren't checked yet. Write more, then scan again. |
+| `legend_green` | Green tick: an official-criteria requirement, confirmed (this tool's judgment, not your teacher's). |
+| `legend_blue_tick` | Blue tick: a teacher requirement, confirmed. |
+| `legend_blue_ring` | Blue ring: a teacher requirement, not confirmed yet. |
+| `legend_dashed` | Dashed box: this tool can't see this kind of requirement (pictures), so check it yourself. |
+| `all_clear_insert` | Some of your teacher's requirements aren't confirmed yet: blue rings aren't confirmed, and dashed boxes are for you to check. |
+| `answer_not_confirmed` | This one isn't confirmed yet. Answer again, or put it in your draft. |
+| `answer_exhausted` | No more questions on this one this round. Put it in your draft and scan again — it still counts. |
+| `answer_failed` | The check didn't go through. Send it again. |
+| `progress_template` | {met} of {total} teacher requirements confirmed (dashed boxes not counted) |
+| `all_clear_insert_confirmed` | All your teacher's requirements are confirmed. Dashed boxes are for you to check. |
+| `all_clear_insert_answers` | All your teacher's requirements are confirmed; a few are only in your answers, so insert those into your draft. Dashed boxes are for you to check. |
+
+`too_short`: 25 must track `criteria.detection_policy.short_input_bypass.token_threshold` (same pin as the Chinese).
+
+---
+
+## Batch 2 · selector, after-answers, Summary, provenance
+
+`content/ui.json`:
+
+| key | new text (verbatim) |
+|---|---|
+| `selector.official_item` | MYP Design assessment criteria (always on, nothing to choose) |
+| `selector.choose_school_first` | Choose a school first, then a teacher |
+| `selector.teacher_none` | No teacher — official criteria only |
+| `selector.no_pack` | This teacher has no extra requirements for this part, so this check uses the official criteria only. |
+| `fixnext.all_done_answers_note` | A few were confirmed from your answers, and those answers aren't in your draft yet. Open the Summary, press “Insert into draft”, then press “{scan}”. |
+| `fixnext.all_done_teacher_title` | The official questions are done; your teacher's requirements still have questions |
+| `submit.draft_hint` | Edit your draft here, then scan again. “Insert into draft” adds your answer word for word as its own paragraph, below the line your cursor is in; if you haven't clicked in the box, it goes at the end. |
+| `submit.answers_pending_template` | {names}: confirmed from your answers, not in your draft yet. Insert those answers into your draft, then scan again. |
+| `submit.draft_too_long` | Your draft is over 4,000 characters. Only the first 4,000 are scanned; the rest isn't checked, and neither are answers inserted at the end. |
+| `submit.copy_failed` | Copying doesn't work in this browser. Select the text and copy it yourself. |
+| `submit.stronger_template` | If you want to change anything before handing it in, start with {name}. |
+| `checklist.delta_downgraded_prefix` | Confirmed last time, not confirmed by this scan: |
+
+Unchanged: `fixnext.all_done_body` (already "Every checkpoint is confirmed."), the other `selector` keys, `fixnext.all_done_title`, `all_done_set_aside_*`, `fix_button_template`, `submit.english_reminder`, `checklist.start_over_note`.
+
+`content/criteria/A1.json` › `display`:
+
+| key | new text (verbatim) |
+|---|---|
+| `provenance_en` | Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand. |
+| `provenance_teacher_en` | Green ticks go by the official criteria (this tool's judgment). Blue ticks go by your teacher's requirements. |
+| `based_on_teacher_en` | Based on the official MYP Design assessment criteria, Criterion A, plus your teacher's requirements. |
+
+Unchanged: `subtitle_en` (the official strand text, verbatim — never rewrite), `based_on_en`.
+
+---
+
+## Batch 3 · integrity box, status labels, "why it matters", all-clear, confirmations
+
+`content/ui.json`:
+
+| key | new text (verbatim) |
+|---|---|
+| `integrity.body` | This tool doesn't come up with ideas for you, and it doesn't write for you. It finds what's missing in your work and asks you one question at a time, so you work it out yourself. Every line of your assignment has to come from your own answers. |
+| `input.genre_note` | A problem statement, a persona or a design brief — any of them is fine, and all of them count as Criterion A work. |
+
+`content/criteria/A1.json`:
+
+| key | new text (verbatim) |
+|---|---|
+| `internal_states.display_label_en.uncertain` | Partly complete |
+| `internal_states.display_label_en.missing` | Not found yet |
+| `checkpoints[persona].why_it_matters_en` | Settle who your user is first; then the problem, the context and the evidence all have someone they're about. |
+| `checkpoints[problem].why_it_matters_en` | Once the problem is clear, the design knows what it has to solve. |
+| `checkpoints[context].why_it_matters_en` | Whatever you make gets tested back in the place where the problem happens, so write down where and when. |
+| `checkpoints[justification].why_it_matters_en` | Saying the problem exists isn't enough; it has to be clear why it's worth solving. |
+| `checkpoints[evidence].why_it_matters_en` | Saying there's a need and showing evidence of it are two different things to a reader. |
+
+Unchanged: `display_label_en.satisfied` ("Complete"), `integrity.positioning`.
+
+`content/feedback/A1.json` (confirmation = three lines; line 1 keeps the `✅  Name complete` shape — note **"satisfied" → "complete"**, matching the status label; `⏎` = newline):
+
+| key | new text (verbatim) |
+|---|---|
+| `all_clear.en.lead` | All five checkpoints are confirmed, and each one has words in your draft behind it. |
+| `confirmation.en.persona` | ✅  User Persona complete⏎You've written who your user is and what they're like.⏎The criterion wants a specific user because every later design decision has to be made for that person. |
+| `confirmation.en.problem` | ✅  Problem Statement complete⏎You've written what's going wrong right now, and that it happens to your user.⏎The criterion wants the problem before the solution, and it has to be your user's problem, not yours. |
+| `confirmation.en.context` | ✅  Context complete⏎You've written the setting where the problem happens: where, or when.⏎Whatever you make gets tested back in that setting, which is why the criterion asks for it. |
+| `confirmation.en.justification` | ✅  Justification complete⏎You've written what your user pays while the problem stays unsolved, and that those costs really come from this problem.⏎The criterion wants more than “this problem exists” — it wants “this is why it's worth solving”. |
+| `confirmation.en.evidence` | ✅  Evidence complete⏎You've given a source other people can check, and it shows the problem happening.⏎Saying there's a need doesn't count; showing evidence does. |
+
+Unchanged: `all_clear.en.close`.
+
+---
+
+## Batch 4 · rationale (47) + Summary perception lines (5)
+
+Rule: only what this scan detected and couldn't confirm; never a claim about what the student wrote; never a question. The 10 unreachable rows (`*.uncertain.anchor_*`, `restates_problem`) stay as they are, per the standing ruling.
+
+`content/feedback/A1.json` › `rationale.en`:
+
+| key | new text (verbatim) |
+|---|---|
+| `by_cause.justification.anchor_missing` | A reason why it's worth solving was detected, but the problem it argues for wasn't found. |
+| `by_cause.justification.anchor_unconfirmed` | A reason why it's worth solving was detected, but the problem it argues for isn't confirmed yet. |
+| `by_cause.persona.model_uncertain` | Someone who might be the user was mentioned, but this scan couldn't confirm a specific person or group. |
+| `by_cause.problem.model_uncertain` | A difficulty was detected, but this scan couldn't confirm what's going wrong, or for whom. |
+| `by_cause.context.model_uncertain` | A setting was detected, but this scan couldn't confirm it's the setting where the problem happens. |
+| `by_cause.evidence.model_uncertain` | Something that might be evidence was detected, but this scan couldn't confirm it shows the problem happening. |
+| `by_cause.justification.model_uncertain` | A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it. |
+| `by_cause.*.span_verification_failed` | The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed. |
+| `by_cause.problem.label_domain` | The difficulty only appears in the persona card's list; no separate problem statement was found outside it. |
+| `by_cause.evidence.benefit_source_only` | A source was detected, but it speaks to why the problem is worth solving, not to the problem happening. |
+| `by_cause.evidence.artifact_reference` | The text refers to a photo or attachment, but the photo itself isn't in the scanned text, so it can't be checked. |
+| `by_cause.context.artifact_reference` | The setting is shown through a photo or attachment, but the photo itself isn't in the scanned text, so it can't be checked. |
+| `by_cause.context.coherence_mismatch` | A setting was detected, but it's about a different problem from the one in your text. |
+| `by_cause.evidence.coherence_mismatch` | A source was detected, but it's about a different problem from the one in your text. |
+| `by_cause.justification.coherence_mismatch` | A consequence was detected, but it doesn't follow from the problem in your text. |
+| `by_cause.context.duplicate_span` | The sentence about the setting is the same one that introduces the user; no separate moment of use was written. |
+| `by_cause.justification.duplicate_span` | The sentence about the reason is the same one that states the problem; why it's worth solving wasn't written separately. |
+| `by_cause.answer.evidence.artifact_reference` | The answer refers to a photo or attachment, and only text can be read here, so it can't be checked. |
+| `by_cause.answer.context.artifact_reference` | The answer shows the setting through a photo or attachment, and only text can be read here, so it can't be checked. |
+| `by_cause.answer.shared.span_verification_failed` | The sentence this judgment quoted wasn't found in your answer, so this one counts as not confirmed. |
+| `by_cause.persona.elements_unlinked` | A person and a detail were each detected, but this scan couldn't confirm they're about the same user. |
+| `by_cause.problem.elements_unlinked` | A difficulty and a user were each detected, but this scan couldn't confirm the difficulty is this user's. |
+| `by_cause.context.elements_unlinked` | A place and a time were each detected, but this scan couldn't confirm they're the same moment of use. |
+| `by_cause.justification.elements_unlinked` | A consequence and the problem were each detected, but this scan couldn't confirm the consequence comes from that problem. |
+| `by_cause.evidence.elements_unlinked` | A source and the problem were each detected, but this scan couldn't confirm the source shows that problem happening. |
+| `cold_start.persona.default` | No specific user was detected. The text doesn't yet say who this is for. |
+| `cold_start.persona.if_solution_as_problem` | No specific user was detected. Something to be made was detected, but not who would use it. |
+| `cold_start.problem` | No problem was detected, and nothing about who is running into what right now. |
+| `cold_start.context` | No setting for the problem was detected — nothing about where or when. |
+| `cold_start.justification` | Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved. |
+| `cold_start.evidence` | No data, observations or other people's words were detected. |
+| `persona.missing.anchor_na` | No specific user was detected — no one this is for. |
+| `problem.missing.anchor_satisfied` | Who the user is was detected, but not what difficulty they're running into right now. |
+| `problem.missing.anchor_unsatisfied` | No problem was detected, and no specific user either. |
+| `problem.reason_codes.solution_as_problem` | Something to be made was detected, but not what's going wrong right now, before it exists. |
+| `problem.reason_codes.attribute_wish` | A feature the product should have was detected, but not the difficulty that feature would solve. |
+| `context.missing.anchor_satisfied` | Who the user is was detected, but not the setting where the problem happens. |
+| `context.missing.anchor_unsatisfied` | No setting for the problem was detected, and no specific user either. |
+| `context.reason_codes.context_is_persona_attribute` | A place was detected, but it's written as a fact about the user, not as the moment the problem happens. |
+| `justification.missing.anchor_satisfied` | The problem was detected, but not what happens if it stays unsolved. |
+| `justification.missing.anchor_unsatisfied` | Nothing about why the problem is worth solving was detected, and no clearly stated problem either. |
+| `justification.reason_codes.restates_cause` | An explanation of why the problem happens was detected, but this scan couldn't confirm what happens if it stays unsolved. |
+| `evidence.missing.anchor_satisfied` | The problem was detected, but no observations, data or other people's words. |
+| `evidence.missing.anchor_unsatisfied` | No data or observations were detected, and no clearly stated problem either. |
+| `evidence.reason_codes.self_rating` | Numbers were detected, but they say what people like, not how often or how badly the problem happens. |
+| `evidence.reason_codes.unsourced_claim.default` | A claim that many people are affected was detected, but not where that number comes from. |
+| `evidence.reason_codes.unsourced_claim.quantified` | A claim with numbers in it was detected, but not where the numbers come from. |
+
+`content/feedback/A1.json` › `submit_perception.en`:
+
+| key | new text (verbatim) |
+|---|---|
+| `persona` | Who this design is for isn't settled in the draft yet. |
+| `problem` | What's going wrong right now isn't clear in the draft yet. |
+| `context` | Where and when the problem happens isn't clear in the draft yet. |
+| `justification` | What happens if this problem stays unsolved isn't clear in the draft yet. |
+| `evidence` | Evidence other people can check isn't confirmed in the draft yet. |
+
+Landing note: `test/forbidden_copy_keys.json` may pin old sentences by key — re-pin to the new sentences; never alter a sentence to pass a test.
+
+---
+
+## Batch 5 · question bank E1-1 "what to include"
+
+| key | new text (verbatim) |
+|---|---|
+| `content/questions/A1.json` › `A1.evidence.q01.in_answer_en` | one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up. |
+
+Not judgment input (the clause never reaches the model); prompt-dump pins must not move.
