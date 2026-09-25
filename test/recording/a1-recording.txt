@@ -13283,7 +13283,7 @@ sha256: 3cf29a5b56d20506ab042c29db66e025b6beb53d5690e07356e72ff3387e5c6a
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: 0d456aa7fb22100b4c54ffbb94538060af8f868bf8f155c1b3d89e0edd71e1b1
+sha256: 8bc221d09f774ed14ff1b943dd7067f7ab827e922252f6b2a0b5b365bb26ba34
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -16740,7 +16740,7 @@ sha256: 0d456aa7fb22100b4c54ffbb94538060af8f868bf8f155c1b3d89e0edd71e1b1
         "statusLabel": "Partly there",
         "subElements": [],
         "rationale": "A situation was detected, but it describes a different matter from the problem stated in your text.",
-        "rationaleAllLit": "A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use.",
+        "rationaleAllLit": null,
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -16782,7 +16782,7 @@ sha256: 0d456aa7fb22100b4c54ffbb94538060af8f868bf8f155c1b3d89e0edd71e1b1
         "statusLabel": "Partly there",
         "subElements": [],
         "rationale": "A source was detected, but it concerns a different matter from the problem stated in your text.",
-        "rationaleAllLit": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
+        "rationaleAllLit": null,
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -16887,7 +16887,7 @@ sha256: 0d456aa7fb22100b4c54ffbb94538060af8f868bf8f155c1b3d89e0edd71e1b1
         "statusLabel": "部分达成",
         "subElements": [],
         "rationale": "检测到了一个情境，但它描述的与你文中陈述的问题不是同一件事。",
-        "rationaleAllLit": "分别检测到了地点和时机，但这次扫描无法确认它们描述的是同一个使用时刻。",
+        "rationaleAllLit": null,
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -16929,7 +16929,7 @@ sha256: 0d456aa7fb22100b4c54ffbb94538060af8f868bf8f155c1b3d89e0edd71e1b1
         "statusLabel": "部分达成",
         "subElements": [],
         "rationale": "检测到了一个来源，但它讲的不是你文中陈述的那个问题。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但这次扫描无法确认该来源显示了那个问题正在发生。",
+        "rationaleAllLit": null,
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
