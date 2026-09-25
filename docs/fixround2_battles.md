@@ -1,0 +1,164 @@
+# Fix round 2 · battle ledger
+
+Same discipline as fix round 1 (`docs/fixround_battles.md`): the prediction and
+the decision rules are committed before a battle fires; the gates are the
+production ones in `test/helpers/gates.ts` and the FA runner, computed once; a
+break stops the round and is never re-fired.
+
+## Items 1 and 2 · one battle, on `bf5608d`
+
+**What changed** (`docs/fixround2_order.md`):
+
+- **Item 1** (`0b99d5c`), display only. On the scan board a row whose cause is
+  `coherence_mismatch` no longer carries the all-lit sentence
+  (`rationaleAllLit` is null for it), so with every dot lit it shows its own
+  coherence sentence instead of "each part was found". On the answer path
+  `selectAnswerRevise` puts a coherence cause's own sentence ahead of the
+  all-lit one.
+- **Item 2** (`bf5608d`). Every cause write in `lib/merge.ts` asks one rule,
+  `mayOverwrite()` in `lib/cause-priority.ts`, derived from
+  `DOWNGRADE_CAUSE_PRIORITY` and nothing else. The answer path's cause is
+  picked by `pickAnswerCause()` over a typed table: a cause outside the table
+  is a compile error, and at run time it throws (the route degrades) instead
+  of silently becoming null. The false comment above the priority table is
+  corrected.
+- Neither item touches the prompt, the schema, the request body, the cache
+  key, a lexicon or any status. `test/prompt-dump.test.ts` is green unchanged.
+
+**Where item 2 changes behaviour** (the fix-round-1 audit's sites; line numbers
+at `692da06`). No status changes anywhere; a cause changes, and with it the
+recorded `rationale` and `rationaleKey`, in four reachable situations and one
+latent one. Each needs the row to be neither carried nor skipped (assembly
+nulls the cause there).
+
+| site | situation | cause before → after | what the student sees change |
+|---|---|---|---|
+| L293 | evidence uncertain, both halves present, no reason code, evidence role disqualifying, no coherence finding on the row | `elements_unlinked` → `benefit_source_only` | the row sentence does not change (every dot is lit, so the row shows the all-lit sentence either way). The guiding question can: it becomes the first unasked of `A1.evidence.q04` / `q03` (the two that target `benefit_source_only`), where it used to be the first unasked of the whole set — `q01` → `q04` on a fresh board, `q05` → `q03` once `q01` and `q04` are asked, unchanged when `q04` is already next or both are asked. The same label now reaches the answer route |
+| L289 | evidence missing from the model with reason code `artifact_reference`, evidence role disqualifying, no layer-1 reason code on evidence, no coherence finding | `benefit_source_only` → `artifact_reference` (status uncertain either way) | with the dots not all lit, the row sentence: "A source was detected, but it supports why solving this matters …" → "A reference to a photo or attachment was detected, but the item itself is not in the scanned text, so it cannot be checked here." With every dot lit, the all-lit sentence either way. The question does not change (it targets the reason code, the same before and after) |
+| L289 with coherence | the same, plus a verified frame and evidence `frame_link: different` | `coherence_mismatch` → `artifact_reference` | the row stops saying the source concerns a different matter: it shows the artifact sentence, or with every dot lit the all-lit sentence (item 1 exempts only a coherence row from that). The question does not change |
+| L251 | justification missing from the model, a consequence word present, both halves present, no reason code, no coherence finding | `model_uncertain` → `elements_unlinked` | nothing: the row shows the all-lit sentence either way, and no A1 question targets either cause |
+| L233 | a pack whose justification may carry `artifact_reference` (A1's may not) | `model_uncertain` → `artifact_reference` | not reachable with A1 |
+
+**The fourth row was not in the plan.** An adversarial review (three
+independent readers and a referee, each running the real merge, view model and
+row renderer on the old and the new code — the referee over 31 104 generated
+A1 inputs, one reader over 1 070 400) found it; I had listed three transitions.
+The old code reached `coherence_mismatch` there only because the unguarded
+missing-branch write replaced `artifact_reference` with a cause coherence was
+allowed to overwrite. The scan-path table ranks `artifact_reference` (a
+factual gate) above `coherence_mismatch`, the uncertain sibling of the same
+situation already ended at `artifact_reference`, and the order says every
+override goes through the table — so the new behaviour is the table's. What it
+costs on screen is written above: that row no longer says "a different
+matter". It occurs in none of the 336 archived fixture-runs. **For the product
+owner to note; not changed.**
+
+**Invariant 8, site by site.** No sentence the student sees after this change
+asserts something the pipeline did not detect that it did not already assert
+before. Three weaknesses the review found are older than this change and are
+registered, not fixed here:
+- the all-lit sentence for justification says "a consequence and the problem
+  were each detected"; the two halves it rests on are a consequence and its
+  link to the problem, so on a draft where layer 1 has proved the problem
+  absent it claims more than was found. It rendered in exactly the same cases
+  before this change; what moved is only the recorded key in the J1.8-b case;
+- the `evidence.benefit_source_only` sentence says the source "was not read here
+  as showing that the problem itself is happening", which contradicts the
+  L293 trigger's own "shows the problem" half. It never renders there (every
+  dot is lit), but it is now the recorded rationale and steers the question;
+- the `artifact_reference` sentence rests on the model's flag alone — merge
+  checks only that the code is admissible for the checkpoint, not that the text
+  mentions a photo. Same standard as before.
+
+### Prediction
+
+**1. The recording and the replay.** Computed in memory before either file was
+regenerated for this commit: the four changed host-side functions were wrapped
+so that every call the two instruments make ran through the pre-change modules
+(verbatim copies of `lib/merge.ts`, `lib/viewmodel.ts`, `lib/answer-merge.ts`
+and `lib/answer-copy.ts` at `ce7f3b8`) and the current ones on the identical
+input. It ran on the item-2 code before the review's comment corrections and
+the strengthened source pin went in; those changed no executable line, and the
+full suite, including every behavioural pin, is green on `bf5608d`.
+
+- `mergeVerdicts`: 140 calls (44 recording, 96 replay) — **no difference**.
+- `applyAnswerGates`: 75 calls — no difference. `selectAnswerRevise`: 122 calls
+  — no difference.
+- `buildScanViewModel`: 156 calls, **10 differ, and in one field only**:
+  `rationaleAllLit` goes to null on a row whose cause is `coherence_mismatch`.
+  What the row renders (`checklistRowRationale`) differs in **none** of the
+  156, because none of those rows has every dot lit.
+
+So the cell comparison against the committed baseline
+(`node scripts/recording-cells.mjs 83543d9 <path>`) must list exactly these and
+nothing else:
+
+| file | section | records | path | value |
+|---|---|---|---|---|
+| recording | `scan.viewmodels (buildScanViewModel)` | `input=F13_three_topic_platter`, en and zh | `.vm.rows.2.rationaleAllLit`, `.vm.rows.4.rationaleAllLit` | sentence → `null` (4 values) |
+| replay | `scan (…)` | `run=1 fixture=F9_real_lowband_A`, en and zh | `.vm.rows.3.rationaleAllLit` | sentence → `null` (2 values) |
+| replay | `scan (…)` | `run=1`, `2`, `3` `fixture=F13_three_topic_platter`, en and zh | `.vm.rows.4.rationaleAllLit` | sentence → `null` (6 values) |
+
+Twelve values in all; every other byte of both files is unchanged, the answer
+and route sections included. `scripts/recording-cells.mjs` is new with this
+commit; it was shown to bite on a hand-altered copy of the replay (one
+`rationaleAllLit` set to null → exactly that one value listed) before its output
+is relied on.
+
+The harness was shown to bite before its silence was believed: given battle
+B run 2's F13 verdict it reports the context row's rendered sentence changing
+from the all-lit sentence to the coherence sentence; given a coherence cause
+with every half lit it reports the answer sentence changing; given the L293
+situation through the real merge it reports evidence's cause changing from
+`elements_unlinked` to `benefit_source_only` and no status changing.
+
+**2. Every archived battle.** All seven scan battles that kept raw verdicts
+(21 runs, 336 fixture-runs with a model verdict) and all four FA battles (108
+observations) were put through the pre-change and the current host side. Scan
+runs were scored with the production gate functions (`toRun`,
+`hardGateFailures`, `globalCopyKeyFailures`, `fpSatisfiedFailures`); FA gates
+read status, cause, sub-elements, the sentence's branch and `contradicts`, so
+an observation whose inputs do not move cannot move its gate.
+
+| | scan (336 fixture-runs) | FA (108 observations) |
+|---|---|---|
+| statuses changed | 0 | 0 |
+| causes, reason codes, copy keys, sub-elements, priority changed | 0 | 0 |
+| gate outcomes changed | 0 | 0 (no gate input moved) |
+| guiding question changed | 0 | — |
+| sentence the student sees changed | **2** — battle B run 2, F13 context, en and zh: "A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use." → "A situation was detected, but it describes a different matter from the problem stated in your text." | 0 |
+| `rationaleAllLit` field changed | 30 cells (F13 evidence 21, F7 evidence 5, F9 justification 3, F13 context 1), each en and zh; only the F13 context cell above has every dot lit | — |
+
+None of the four item-2 situations occurs in any archived run. The harness
+reproduces the record: the pre-change side matches 335 of the 336 recorded
+fixture-runs field for field; the one exception is battle B run 2's F13, the
+cell the coherence fix (`83543d9`) changed after that battle. On FA, the latest
+battle reproduces exactly in every field; the three earlier ones differ only in
+the text of the partial-credit sentences (FA-4, FA-6, FA-8), whose copy changed
+at `cc27172`, after them.
+
+**3. The battle.** Scan 17 × 3 and FA 9 × 3, `claude-sonnet-5`, effort `low`,
+cache cleared per run, clean tree.
+
+| what | prediction | why |
+|---|---|---|
+| the 17 fixtures | every standard gate holds in all three runs: ≥ 77/85, FP 0, F2/F8 5/5, priority (A) and (B), ★2 determinism, every per-fixture hard gate | neither item can move a status; item 2 moves a cause only in the four situations above, which no archived run contains |
+| FE_R2 evidence (`mustCause benefit_source_only`) | holds | the L293 situation used to be able to break it (it would have kept `elements_unlinked`); now it cannot. The L289 situation could break it only if the model read a photo or attachment into the Ortiz article — 0 of 21 archived runs |
+| F13 evidence (`mustCause coherence_mismatch`), F13 context (cause set) | hold | the "L289 with coherence" row would turn F13 evidence to `artifact_reference` — it needs the model to return it missing with a photo or attachment reading of the cafeteria survey and the benefit role, 0 of 21 archived runs |
+| F14, F15 | zero coherence, as always | the coherence overwrite set is unchanged |
+| FA 9 × 3 | every gate holds; each gated fixture matches status and cause | the answer path's verdicts and causes are unchanged for every input the gates can produce (exhaustive over all 64 subsets of its table, and 0 of 108 archived observations) |
+| what renders differently | item 1: a coherence row or answer with every half lit — on the scan board, F13 context when the model returns it uncertain with both halves and `frame_link: different` (1 of 21 archived runs). Item 2: the sentences and questions in the table above, in situations no archived run contains | the two items |
+
+**Decision rules, declared before firing**:
+- any hard-gate failure, or any cell outside its declared set, stops the round
+  and is reported — no re-firing, no editing the exam, the spec or a gate;
+- sample size three, fixed in advance;
+- the recording and the replay are regenerated after this commit and compared
+  cell by cell with `83543d9`; any value other than the twelve above, or any of
+  the twelve missing, stops the round.
+
+Disclosure: both instruments regenerate their files whenever they run. They ran
+once inside the prediction harness; the files were restored with `git checkout`
+without being read. The cell-diff script's bite test wrote the committed replay
+blob, with one value altered by hand, over the working file, and it was restored
+the same way.
