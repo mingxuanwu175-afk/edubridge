@@ -61,8 +61,9 @@ describe("buildSubmitReport (pure client, zero AI)", () => {
     // Round 4: all_clear moved into the A1 feedback pack, split so a teacher
     // line can sit before its closing sentence. With no teacher it must still
     // be the original sentence, word for word.
+    // The English lead is copy batch 3 of fix round 2 (docs/copy_batches_en.md).
     expect(report.allClear).toBe(
-      "All five checkpoints are covered. Each of them now has something standing behind it. Read your draft once more, then hand it in."
+      "All five checkpoints are confirmed, and each one has words in your draft behind it. Read your draft once more, then hand it in."
     );
     // The Chinese lead is copy batch 3 of fix round 2 (docs/copy_batches_zh.md).
     const zh = pack.feedback.all_clear!.zh;

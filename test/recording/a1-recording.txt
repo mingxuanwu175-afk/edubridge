@@ -13297,7 +13297,7 @@ sha256: 6f2673a6d3042f267bfbc0ae5a825b4522d6ccd81661741ba754e40f7013eaee
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
+sha256: 52600baf4b27b6ce5f12fd15d7d20facfd84f74fe4eedc49c08ec90f75990822
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -13312,7 +13312,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -13330,7 +13330,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -13351,7 +13351,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -13372,7 +13372,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -13393,7 +13393,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -13414,7 +13414,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -13428,7 +13428,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -13622,7 +13622,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -13640,7 +13640,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Many students are experiencing struggles to find a suitable desk lamp to do tasks on their desks like studying, drawing and using screens/technology because most desk lamps are only designed to be a brief light source when sleeping",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -13650,14 +13650,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Problem Statement",
         "description": "What is failing in the current situation for that user, stated as a deficiency in what exists now rather than as an intention to build something.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The sentence this judgment relied on was not found in your text, so this checkpoint is held as not confirmed.",
         "rationaleAllLit": "A difficulty and a user were each detected, but this scan could not confirm the difficulty is stated as theirs.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -13671,14 +13671,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Context",
         "description": "The moment the difficulty appears — where the user is, what they are doing, and how often it happens.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The sentence this judgment relied on was not found in your text, so this checkpoint is held as not confirmed.",
         "rationaleAllLit": "A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -13699,7 +13699,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -13720,7 +13720,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -13734,7 +13734,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "problem",
       "name": "Problem Statement",
-      "why": "Until a difficulty is stated, the design has nothing to respond to.",
+      "why": "Once the problem is clear, the design knows what it has to solve.",
       "estimatedMinutes": 2
     },
     "question": {
@@ -13924,7 +13924,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -13942,7 +13942,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Name: Daniel",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -13952,14 +13952,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Problem Statement",
         "description": "What is failing in the current situation for that user, stated as a deficiency in what exists now rather than as an intention to build something.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A difficulty was detected inside a list of persona details. A problem statement of its own was not detected outside that list.",
         "rationaleAllLit": "A difficulty and a user were each detected, but this scan could not confirm the difficulty is stated as theirs.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -13973,7 +13973,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Context",
         "description": "The moment the difficulty appears — where the user is, what they are doing, and how often it happens.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [
           {
             "id": "sub:context.place",
@@ -13991,7 +13991,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q03",
@@ -14012,7 +14012,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -14026,14 +14026,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Evidence",
         "description": "Something outside your own assertion that shows the need is real — what was observed, counted, quoted, or sourced.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Numbers were detected in what you wrote, and they describe a preference rather than the problem. The figures record what the user wants, and do not record how often or how badly the difficulty occurs.",
         "rationaleAllLit": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -14047,7 +14047,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "problem",
       "name": "Problem Statement",
-      "why": "Until a difficulty is stated, the design has nothing to respond to.",
+      "why": "Once the problem is clear, the design knows what it has to solve.",
       "estimatedMinutes": 2
     },
     "question": {
@@ -14248,7 +14248,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -14259,14 +14259,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "User Persona",
         "description": "A specific person or group who will use the solution, described closely enough that later design decisions can be traced back to them.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The sentence this judgment relied on was not found in your text, so this checkpoint is held as not confirmed.",
         "rationaleAllLit": "A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -14287,7 +14287,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Problem Statement: the existing desk lamp has a fixed angle",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -14304,7 +14304,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "When users write, hand movement blocks the light source and creates shadows on the paper, reducing the clarity of reading and writing",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -14314,14 +14314,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Justification",
         "description": "Why the problem is worth solving — what follows from it, and what gets worse if it stays.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The words carrying the reason are the same words that state the problem, so why it matters was not confirmed on its own.",
         "rationaleAllLit": "A consequence and the problem were each detected, but this scan could not confirm the consequence follows from that problem.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -14342,7 +14342,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Justification: writing in shadowed conditions for a long time can accelerate eye fatigue and affect study efficiency and visual health",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": null
       }
@@ -14352,7 +14352,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -14534,7 +14534,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -14552,7 +14552,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -14573,7 +14573,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -14594,7 +14594,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -14615,7 +14615,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -14636,7 +14636,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -14650,7 +14650,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -14844,7 +14844,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -14862,7 +14862,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "This really matters",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -14879,7 +14879,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -14900,7 +14900,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -14914,14 +14914,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Justification",
         "description": "Why the problem is worth solving — what follows from it, and what gets worse if it stays.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Reasoning about why solving this matters was detected, but the problem it argues for is not stated in this text.",
         "rationaleAllLit": "A consequence and the problem were each detected, but this scan could not confirm the consequence follows from that problem.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -14942,7 +14942,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -14956,7 +14956,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "problem",
       "name": "Problem Statement",
-      "why": "Until a difficulty is stated, the design has nothing to respond to.",
+      "why": "Once the problem is clear, the design knows what it has to solve.",
       "estimatedMinutes": 2
     },
     "question": {
@@ -15146,7 +15146,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -15164,7 +15164,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -15178,7 +15178,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Problem Statement",
         "description": "What is failing in the current situation for that user, stated as a deficiency in what exists now rather than as an intention to build something.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -15196,7 +15196,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -15217,7 +15217,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -15231,7 +15231,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Justification",
         "description": "Why the problem is worth solving — what follows from it, and what gets worse if it stays.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [
           {
             "id": "sub:justification.consequence",
@@ -15249,7 +15249,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q06",
@@ -15270,7 +15270,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "People often work in poor lighting without noticing",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": null
       }
@@ -15280,7 +15280,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -15492,7 +15492,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -15503,14 +15503,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "User Persona",
         "description": "A specific person or group who will use the solution, described closely enough that later design decisions can be traced back to them.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
         "rationaleAllLit": "A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -15531,7 +15531,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -15545,7 +15545,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Context",
         "description": "The moment the difficulty appears — where the user is, what they are doing, and how often it happens.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [
           {
             "id": "sub:context.place",
@@ -15563,7 +15563,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -15577,14 +15577,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Justification",
         "description": "Why the problem is worth solving — what follows from it, and what gets worse if it stays.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
         "rationaleAllLit": "A consequence and the problem were each detected, but this scan could not confirm the consequence follows from that problem.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -15605,7 +15605,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -15619,7 +15619,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "problem",
       "name": "Problem Statement",
-      "why": "Until a difficulty is stated, the design has nothing to respond to.",
+      "why": "Once the problem is clear, the design knows what it has to solve.",
       "estimatedMinutes": 2
     },
     "question": {
@@ -15824,7 +15824,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -15842,7 +15842,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Ethan Walker is a 15 year old student studying in local schools in Singapore",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -15859,7 +15859,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "The lighting in the house is insufficient, so there's no way to make use of the evening time for study",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -15876,7 +15876,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Generally, there was little visibility after the afternoon",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -15886,14 +15886,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Justification",
         "description": "Why the problem is worth solving — what follows from it, and what gets worse if it stays.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
         "rationaleAllLit": "A consequence and the problem were each detected, but this scan could not confirm the consequence follows from that problem.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -15907,14 +15907,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Evidence",
         "description": "Something outside your own assertion that shows the need is real — what was observed, counted, quoted, or sourced.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Possible support was detected, but this scan could not confirm it as evidence that the problem is happening.",
         "rationaleAllLit": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -15928,7 +15928,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "justification",
       "name": "Justification",
-      "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+      "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
       "estimatedMinutes": 2
     },
     "question": {
@@ -16110,7 +16110,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -16121,14 +16121,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "User Persona",
         "description": "A specific person or group who will use the solution, described closely enough that later design decisions can be traced back to them.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
         "rationaleAllLit": "A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -16149,7 +16149,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -16172,7 +16172,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
           "survey"
         ],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -16189,7 +16189,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -16203,14 +16203,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Evidence",
         "description": "Something outside your own assertion that shows the need is real — what was observed, counted, quoted, or sourced.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening.",
         "rationaleAllLit": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -16224,7 +16224,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "problem",
       "name": "Problem Statement",
-      "why": "Until a difficulty is stated, the design has nothing to respond to.",
+      "why": "Once the problem is clear, the design knows what it has to solve.",
       "estimatedMinutes": 2
     },
     "question": {
@@ -16416,7 +16416,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -16434,7 +16434,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Students in my class carry very heavy bags",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -16451,7 +16451,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "One time I weigh Chen Hao bag on the scale in science room and it is almost 9 kg",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -16461,7 +16461,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Context",
         "description": "The moment the difficulty appears — where the user is, what they are doing, and how often it happens.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [
           {
             "id": "sub:context.place",
@@ -16479,7 +16479,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q02",
@@ -16493,14 +16493,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Justification",
         "description": "Why the problem is worth solving — what follows from it, and what gets worse if it stays.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
         "rationaleAllLit": "A consequence and the problem were each detected, but this scan could not confirm the consequence follows from that problem.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -16523,7 +16523,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
           "quote"
         ],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": null
       }
@@ -16533,7 +16533,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "justification",
       "name": "Justification",
-      "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+      "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
       "estimatedMinutes": 2
     },
     "question": {
@@ -16728,7 +16728,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -16746,7 +16746,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "My mom's desk is covered with pens and tools she needs for paperwork, and her containers cannot hold them all",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -16763,7 +16763,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "In the school library, students queue for seats at lunchtime",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -16773,14 +16773,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Context",
         "description": "The moment the difficulty appears — where the user is, what they are doing, and how often it happens.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A situation was detected, but it describes a different matter from the problem stated in your text.",
         "rationaleAllLit": null,
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -16801,7 +16801,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -16815,14 +16815,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Evidence",
         "description": "Something outside your own assertion that shows the need is real — what was observed, counted, quoted, or sourced.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A source was detected, but it concerns a different matter from the problem stated in your text.",
         "rationaleAllLit": null,
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -16836,7 +16836,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "justification",
       "name": "Justification",
-      "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+      "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
       "estimatedMinutes": 2
     },
     "question": {
@@ -17022,7 +17022,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -17040,7 +17040,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Chen Hao is a Grade 9 student who walks fifteen minutes to the bus every morning",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -17057,7 +17057,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "His schoolbag weighs about nine kilograms on the science-room scale",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -17067,14 +17067,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Context",
         "description": "The moment the difficulty appears — where the user is, what they are doing, and how often it happens.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A photo or attachment was pointed to as the setting, but the item itself is not in the scanned text, so it cannot be checked here.",
         "rationaleAllLit": "A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -17095,7 +17095,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Because the bag is so heavy, his shoulder hurts in PE and the doctor found a strain",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -17112,7 +17112,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "If nothing changes he will have to stop playing basketball this season",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": null
       }
@@ -17122,7 +17122,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "context",
       "name": "Context",
-      "why": "The specification is later tested against the conditions where the difficulty appears.",
+      "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -17300,7 +17300,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -17311,14 +17311,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "User Persona",
         "description": "A specific person or group who will use the solution, described closely enough that later design decisions can be traced back to them.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
         "rationaleAllLit": "A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -17339,7 +17339,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Students in my dorm study at their desks after dinner",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -17356,7 +17356,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "The desks have no lamps, so after sunset it is hard to read handouts and take notes",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -17373,7 +17373,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -17396,7 +17396,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
           "observation"
         ],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": null
       }
@@ -17406,7 +17406,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -17590,7 +17590,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -17608,7 +17608,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -17622,7 +17622,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Problem Statement",
         "description": "What is failing in the current situation for that user, stated as a deficiency in what exists now rather than as an intention to build something.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -17640,7 +17640,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q04",
@@ -17661,7 +17661,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -17675,14 +17675,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Justification",
         "description": "Why the problem is worth solving — what follows from it, and what gets worse if it stays.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Reasoning about why solving this matters was detected, but the problem it argues for was not confirmed in this text.",
         "rationaleAllLit": "A consequence and the problem were each detected, but this scan could not confirm the consequence follows from that problem.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -17696,14 +17696,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Evidence",
         "description": "Something outside your own assertion that shows the need is real — what was observed, counted, quoted, or sourced.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening.",
         "rationaleAllLit": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -17717,7 +17717,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -17922,7 +17922,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -17940,7 +17940,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Students in my dorm study at their desks after dinner",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -17957,7 +17957,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "The desks have no lamps, so after sunset it is hard to read handouts and take notes",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -17976,7 +17976,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
           "survey"
         ],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -17995,7 +17995,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
           "observation"
         ],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -18005,14 +18005,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Evidence",
         "description": "Something outside your own assertion that shows the need is real — what was observed, counted, quoted, or sourced.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening.",
         "rationaleAllLit": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -18026,7 +18026,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "evidence",
       "name": "Evidence",
-      "why": "A need that is demonstrated reads differently from a need that is claimed.",
+      "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
       "estimatedMinutes": 2
     },
     "question": {
@@ -18208,7 +18208,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -18226,7 +18226,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Chen Hao is a Grade 9 student at our school",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -18243,7 +18243,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "He is fourteen years old and lives in a flat about fifteen minutes' walk from the bus stop, so every school day starts and ends with that walk plus the bus ride",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -18253,14 +18253,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Context",
         "description": "The moment the difficulty appears — where the user is, what they are doing, and how often it happens.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed.",
         "rationaleAllLit": "A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -18281,7 +18281,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "He carries one schoolbag for everything: six textbooks on a normal day, three exercise books, a pencil case, a water bottle, and on Tuesdays and Thursdays his PE kit as well, because there is nowhere at school to leave it overnight",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -18298,7 +18298,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "His desk-mate Li Wen carries a similar load in the same kind of bag",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": null
       }
@@ -18308,7 +18308,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "context",
       "name": "Context",
-      "why": "The specification is later tested against the conditions where the difficulty appears.",
+      "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -18486,7 +18486,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -18504,7 +18504,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -18525,7 +18525,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -18546,7 +18546,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -18567,7 +18567,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -18588,7 +18588,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -18602,7 +18602,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -18796,7 +18796,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -18814,7 +18814,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -18828,14 +18828,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Problem Statement",
         "description": "What is failing in the current situation for that user, stated as a deficiency in what exists now rather than as an intention to build something.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A difficulty was detected, but this scan could not confirm what fails, or for whom.",
         "rationaleAllLit": "A difficulty and a user were each detected, but this scan could not confirm the difficulty is stated as theirs.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -18856,7 +18856,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -18877,7 +18877,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -18898,7 +18898,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -18912,7 +18912,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -19106,7 +19106,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -19124,7 +19124,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -19145,7 +19145,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -19166,7 +19166,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -19187,7 +19187,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -19208,7 +19208,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -19222,7 +19222,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -19416,7 +19416,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -19434,7 +19434,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -19455,7 +19455,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -19476,7 +19476,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -19497,7 +19497,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -19511,14 +19511,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Evidence",
         "description": "Something outside your own assertion that shows the need is real — what was observed, counted, quoted, or sourced.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Possible support was detected, but this scan could not confirm it as evidence that the problem is happening.",
         "rationaleAllLit": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -19532,7 +19532,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -19726,7 +19726,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -19744,7 +19744,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -19765,7 +19765,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -19786,7 +19786,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -19807,7 +19807,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -19828,7 +19828,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -19842,7 +19842,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -20036,7 +20036,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -20054,7 +20054,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -20075,7 +20075,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -20096,7 +20096,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -20117,7 +20117,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -20138,7 +20138,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -20152,7 +20152,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -20346,7 +20346,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -20364,7 +20364,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -20385,7 +20385,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -20406,7 +20406,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -20420,14 +20420,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Justification",
         "description": "Why the problem is worth solving — what follows from it, and what gets worse if it stays.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
         "rationaleAllLit": "A consequence and the problem were each detected, but this scan could not confirm the consequence follows from that problem.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -20448,7 +20448,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -20462,7 +20462,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -20656,7 +20656,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": false,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -20674,7 +20674,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "User Persona: high school students who do homework at home at night and need to use a desk lamp for long study tasks",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -20691,7 +20691,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Problem Statement: the existing desk lamp has a fixed angle",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -20708,7 +20708,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "When users write, hand movement blocks the light source and creates shadows on the paper, reducing the clarity of reading and writing",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -20725,7 +20725,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -20746,7 +20746,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "evidenceQuote": "Justification: writing in shadowed conditions for a long time can accelerate eye fatigue and affect study efficiency and visual health",
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": null
       }
@@ -20914,7 +20914,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": true,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -20925,14 +20925,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "User Persona",
         "description": "A specific person or group who will use the solution, described closely enough that later design decisions can be traced back to them.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "You named who this is for, but did not describe anything that separates this person from anyone else — an age, a role, a daily routine, or a limitation they live with.",
         "rationaleAllLit": "A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -20946,14 +20946,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Problem Statement",
         "description": "What is failing in the current situation for that user, stated as a deficiency in what exists now rather than as an intention to build something.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "You referred to something that is not working, and the text does not make clear who experiences it. A difficulty was detected with no person attached to it.",
         "rationaleAllLit": "A difficulty and a user were each detected, but this scan could not confirm the difficulty is stated as theirs.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -20967,14 +20967,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Context",
         "description": "The moment the difficulty appears — where the user is, what they are doing, and how often it happens.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A setting was detected, and the person inside that setting was not. The text describes a place without describing who is in it.",
         "rationaleAllLit": "A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -20988,14 +20988,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Justification",
         "description": "Why the problem is worth solving — what follows from it, and what gets worse if it stays.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Language about impact was detected with no defined problem behind it. The text says something matters, and does not say what the something is.",
         "rationaleAllLit": "A consequence and the problem were each detected, but this scan could not confirm the consequence follows from that problem.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -21009,14 +21009,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Evidence",
         "description": "Something outside your own assertion that shows the need is real — what was observed, counted, quoted, or sourced.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Something resembling a source was detected, and the problem it supports was never stated.",
         "rationaleAllLit": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -21030,7 +21030,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -21224,7 +21224,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "degraded": true,
     "statusLabels": {
       "satisfied": "Complete",
-      "uncertain": "Partly there",
+      "uncertain": "Partly complete",
       "missing": "Not yet",
       "skipped": "Skipped"
     },
@@ -21235,14 +21235,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "User Persona",
         "description": "A specific person or group who will use the solution, described closely enough that later design decisions can be traced back to them.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "You named who this is for, but did not describe anything that separates this person from anyone else — an age, a role, a daily routine, or a limitation they live with.",
         "rationaleAllLit": "A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.persona.q01",
@@ -21256,14 +21256,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Problem Statement",
         "description": "What is failing in the current situation for that user, stated as a deficiency in what exists now rather than as an intention to build something.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "You described what you intend to build, but did not describe what is failing without it. The text names a product, and does not name a difficulty that product would answer.",
         "rationaleAllLit": "A difficulty and a user were each detected, but this scan could not confirm the difficulty is stated as theirs.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "Until a difficulty is stated, the design has nothing to respond to.",
+        "why": "Once the problem is clear, the design knows what it has to solve.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.problem.q01",
@@ -21277,14 +21277,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Context",
         "description": "The moment the difficulty appears — where the user is, what they are doing, and how often it happens.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A setting was detected, and the person inside that setting was not. The text describes a place without describing who is in it.",
         "rationaleAllLit": "A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "The specification is later tested against the conditions where the difficulty appears.",
+        "why": "Whatever you make gets tested back in the place where the problem happens, so write down where and when.",
         "estimatedMinutes": 1,
         "question": {
           "id": "A1.context.q01",
@@ -21298,14 +21298,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Justification",
         "description": "Why the problem is worth solving — what follows from it, and what gets worse if it stays.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Language about impact was detected with no defined problem behind it. The text says something matters, and does not say what the something is.",
         "rationaleAllLit": "A consequence and the problem were each detected, but this scan could not confirm the consequence follows from that problem.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "This checkpoint is about whether you understand why the problem matters, not only that it exists.",
+        "why": "Saying the problem exists isn't enough; it has to be clear why it's worth solving.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.justification.q01",
@@ -21319,14 +21319,14 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
         "name": "Evidence",
         "description": "Something outside your own assertion that shows the need is real — what was observed, counted, quoted, or sourced.",
         "status": "uncertain",
-        "statusLabel": "Partly there",
+        "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Something resembling a source was detected, and the problem it supports was never stated.",
         "rationaleAllLit": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": {
           "id": "A1.evidence.q01",
@@ -21340,7 +21340,7 @@ sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
     "priority": {
       "pointId": "persona",
       "name": "User Persona",
-      "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+      "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
       "estimatedMinutes": 1
     },
     "question": {
@@ -23802,7 +23802,7 @@ sha256: afc376106f2111a9bfcb9b72ae2f924adcec727e859ba36ddddf4954e9d903cd
 }
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
+sha256: b452ee25eb24011b969d1ddae0235f2bd3b184fe42323b1ede7e4e124c8f6e52
 {
   "scenario": "FA-1_artifact_on_frame",
   "request": {
@@ -23899,7 +23899,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -23979,7 +23979,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
     "nextTargetSubId": "sub:persona.named_user",
     "stopped": false,
     "confirmation": {
-      "en": "✅  Evidence satisfied\nYou are now supporting the need with something beyond your own assertion — what was observed, counted, or reported by other people.\nThis corresponds to the \"justify\" half of the A1 strand — a need that is demonstrated rather than claimed, which is why primary observation and sourced figures are treated as the strongest support at this stage.",
+      "en": "✅  Evidence complete\nYou've given a source other people can check, and it shows the problem happening.\nSaying there's a need doesn't count; showing evidence does.",
       "zh": "✅  支持性证据 已完成\n你拿出了别人能核实的来源，而且它显示问题正在发生。\n光说有需求不算，拿出证据才算。"
     },
     "revisePrompt": null,
@@ -24011,7 +24011,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "typeLabels": [
           "observation"
         ],
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -24102,7 +24102,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -24225,7 +24225,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -24348,7 +24348,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -24471,7 +24471,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -24619,7 +24619,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -24705,7 +24705,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
     "nextTargetSubId": "sub:persona.named_user",
     "stopped": false,
     "confirmation": {
-      "en": "✅  Evidence satisfied\nYou are now supporting the need with something beyond your own assertion — what was observed, counted, or reported by other people.\nThis corresponds to the \"justify\" half of the A1 strand — a need that is demonstrated rather than claimed, which is why primary observation and sourced figures are treated as the strongest support at this stage.",
+      "en": "✅  Evidence complete\nYou've given a source other people can check, and it shows the problem happening.\nSaying there's a need doesn't count; showing evidence does.",
       "zh": "✅  支持性证据 已完成\n你拿出了别人能核实的来源，而且它显示问题正在发生。\n光说有需求不算，拿出证据才算。"
     },
     "revisePrompt": null,
@@ -24735,7 +24735,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "evidenceQuote": "3",
         "evidenceSource": "answer",
         "typeLabels": [],
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -24824,7 +24824,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -24947,7 +24947,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -25027,7 +25027,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
     "nextTargetSubId": "sub:problem.stated_deficiency",
     "stopped": false,
     "confirmation": {
-      "en": "✅  User Persona satisfied\nYou have moved from naming a group to describing a particular person, with attributes that constrain what gets made.\nThis corresponds to the \"specified client or target audience\" in the A1 strand — the criterion asks for a user defined tightly enough that every later design decision can be traced back to them.",
+      "en": "✅  User Persona complete\nYou've written who your user is and what they're like.\nThe criterion wants a specific user because every later design decision has to be made for that person.",
       "zh": "✅  用户画像 已完成\n你写出了使用者是谁，还有使用者的特征。\n标准要使用者写得具体，因为后面每个设计决定都要对着这个人来做。"
     },
     "revisePrompt": null,
@@ -25057,7 +25057,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "evidenceQuote": "my mom",
         "evidenceSource": "answer",
         "typeLabels": [],
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -25146,7 +25146,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "problem",
           "name": "Problem Statement",
-          "why": "Until a difficulty is stated, the design has nothing to respond to.",
+          "why": "Once the problem is clear, the design knows what it has to solve.",
           "estimatedMinutes": 2
         },
         "question": {
@@ -25265,7 +25265,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -25341,7 +25341,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
     "nextTargetSubId": "sub:persona.named_user",
     "stopped": false,
     "confirmation": {
-      "en": "✅  Evidence satisfied\nYou are now supporting the need with something beyond your own assertion — what was observed, counted, or reported by other people.\nThis corresponds to the \"justify\" half of the A1 strand — a need that is demonstrated rather than claimed, which is why primary observation and sourced figures are treated as the strongest support at this stage.",
+      "en": "✅  Evidence complete\nYou've given a source other people can check, and it shows the problem happening.\nSaying there's a need doesn't count; showing evidence does.",
       "zh": "✅  支持性证据 已完成\n你拿出了别人能核实的来源，而且它显示问题正在发生。\n光说有需求不算，拿出证据才算。"
     },
     "revisePrompt": null,
@@ -25373,7 +25373,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "typeLabels": [
           "observation"
         ],
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -25464,7 +25464,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -25583,7 +25583,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -25702,7 +25702,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -25821,7 +25821,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -25965,7 +25965,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -26047,7 +26047,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
     "nextTargetSubId": "sub:persona.named_user",
     "stopped": false,
     "confirmation": {
-      "en": "✅  Evidence satisfied\nYou are now supporting the need with something beyond your own assertion — what was observed, counted, or reported by other people.\nThis corresponds to the \"justify\" half of the A1 strand — a need that is demonstrated rather than claimed, which is why primary observation and sourced figures are treated as the strongest support at this stage.",
+      "en": "✅  Evidence complete\nYou've given a source other people can check, and it shows the problem happening.\nSaying there's a need doesn't count; showing evidence does.",
       "zh": "✅  支持性证据 已完成\n你拿出了别人能核实的来源，而且它显示问题正在发生。\n光说有需求不算，拿出证据才算。"
     },
     "revisePrompt": null,
@@ -26077,7 +26077,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "evidenceQuote": "3",
         "evidenceSource": "answer",
         "typeLabels": [],
-        "why": "A need that is demonstrated reads differently from a need that is claimed.",
+        "why": "Saying there's a need and showing evidence of it are two different things to a reader.",
         "estimatedMinutes": 2,
         "question": null
       },
@@ -26166,7 +26166,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -26285,7 +26285,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -26361,7 +26361,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
     "nextTargetSubId": "sub:problem.stated_deficiency",
     "stopped": false,
     "confirmation": {
-      "en": "✅  User Persona satisfied\nYou have moved from naming a group to describing a particular person, with attributes that constrain what gets made.\nThis corresponds to the \"specified client or target audience\" in the A1 strand — the criterion asks for a user defined tightly enough that every later design decision can be traced back to them.",
+      "en": "✅  User Persona complete\nYou've written who your user is and what they're like.\nThe criterion wants a specific user because every later design decision has to be made for that person.",
       "zh": "✅  用户画像 已完成\n你写出了使用者是谁，还有使用者的特征。\n标准要使用者写得具体，因为后面每个设计决定都要对着这个人来做。"
     },
     "revisePrompt": null,
@@ -26391,7 +26391,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "evidenceQuote": "my mom",
         "evidenceSource": "answer",
         "typeLabels": [],
-        "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+        "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
         "estimatedMinutes": 1,
         "question": null
       },
@@ -26480,7 +26480,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "problem",
           "name": "Problem Statement",
-          "why": "Until a difficulty is stated, the design has nothing to respond to.",
+          "why": "Once the problem is clear, the design knows what it has to solve.",
           "estimatedMinutes": 2
         },
         "question": {
@@ -26602,7 +26602,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -26755,7 +26755,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {
@@ -26918,7 +26918,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": null
@@ -27025,7 +27025,7 @@ sha256: 57b3972bca559aa646abcf172cc426acde283beb17b2ecfe02ac4467c61014df
         "priority": {
           "pointId": "persona",
           "name": "User Persona",
-          "why": "Without a specific user, the problem, the context, and the evidence have no one to belong to.",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
           "estimatedMinutes": 1
         },
         "question": {

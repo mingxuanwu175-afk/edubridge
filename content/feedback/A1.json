@@ -267,11 +267,11 @@
   },
   "confirmation": {
     "en": {
-      "persona": "✅  User Persona satisfied\nYou have moved from naming a group to describing a particular person, with attributes that constrain what gets made.\nThis corresponds to the \"specified client or target audience\" in the A1 strand — the criterion asks for a user defined tightly enough that every later design decision can be traced back to them.",
-      "problem": "✅  Problem Statement satisfied\nYou are now stating what fails in the situation as it exists, rather than stating what you intend to build.\nThis corresponds to the \"need for a solution\" in A1 — the criterion asks to see that the need exists before the solution does, and that the need belongs to the user rather than to the designer.",
-      "context": "✅  Context satisfied\nYou have placed the user inside a specific moment — where they are, what they are doing, and when the difficulty appears.\nThis corresponds to the situational half of explaining the need in A1 — the criterion asks for a problem that occurs under real conditions, because those conditions are what the design specification will later be tested against.",
+      "persona": "✅  User Persona complete\nYou've written who your user is and what they're like.\nThe criterion wants a specific user because every later design decision has to be made for that person.",
+      "problem": "✅  Problem Statement complete\nYou've written what's going wrong right now, and that it happens to your user.\nThe criterion wants the problem before the solution, and it has to be your user's problem, not yours.",
+      "context": "✅  Context complete\nYou've written the setting where the problem happens: where, or when.\nWhatever you make gets tested back in that setting, which is why the criterion asks for it.",
       "justification": "✅  Justification satisfied\nYou are now not only describing the problem, but explaining why it is worth solving.\nThis corresponds to the \"judgment of problem importance,\" the part A1 cares most about — showing that you understand not only \"there is this problem,\" but \"why this problem matters.\"",
-      "evidence": "✅  Evidence satisfied\nYou are now supporting the need with something beyond your own assertion — what was observed, counted, or reported by other people.\nThis corresponds to the \"justify\" half of the A1 strand — a need that is demonstrated rather than claimed, which is why primary observation and sourced figures are treated as the strongest support at this stage."
+      "evidence": "✅  Evidence complete\nYou've given a source other people can check, and it shows the problem happening.\nSaying there's a need doesn't count; showing evidence does."
     },
     "zh": {
       "persona": "✅  用户画像 已完成\n你写出了使用者是谁，还有使用者的特征。\n标准要使用者写得具体，因为后面每个设计决定都要对着这个人来做。",
@@ -334,7 +334,7 @@
   },
   "all_clear": {
     "en": {
-      "lead": "All five checkpoints are covered. Each of them now has something standing behind it.",
+      "lead": "All five checkpoints are confirmed, and each one has words in your draft behind it.",
       "sep": " ",
       "close": "Read your draft once more, then hand it in."
     },

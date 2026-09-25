@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "integrity": {
     "title": "Academic integrity",
-    "body": "This tool does not generate original ideas or content. It helps you identify gaps in your work and develop your own thinking through structured questions. All content in your assignment must come from your own responses.",
+    "body": "This tool doesn't come up with ideas for you, and it doesn't write for you. It finds what's missing in your work and asks you one question at a time, so you work it out yourself. Every line of your assignment has to come from your own answers.",
     "positioning": "It only asks questions. It never writes for you. Use it, close it, submit your own work."
   },
   "input": {
@@ -12,7 +12,7 @@
     "scan_button": "Scan my draft",
     "char_limit_note": "Reads the first 4,000 characters.",
     "truncation_notice": "Your paste went past 4,000 characters, so only the first 4,000 were scanned. Scan one section at a time to get a read on all of it.",
-    "genre_note": "Any of these is fine — it all counts as Criterion A writing.",
+    "genre_note": "A problem statement, a persona or a design brief — any of them is fine, and all of them count as Criterion A work.",
     "no_upload_note": "Paste the text from your slides or document — there is nothing to upload."
   },
   "scanning": {

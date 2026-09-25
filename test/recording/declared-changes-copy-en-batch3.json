@@ -1,0 +1,108 @@
+{
+  "_note": "Fix round 2, item 10: docs/copy_batches_en.md \"Batch 3\", landed word for word (authorised to land, reviewed after launch — product owner, 2026-09-25). A field with no count occurs in neither recording; that is checked, not assumed.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "en copy Batch 3: ui.json integrity.body",
+      "count": {},
+      "from": "\"This tool does not generate original ideas or content. It helps you identify gaps in your work and develop your own thinking through structured questions. All content in your assignment must come from your own responses.\"",
+      "to": "\"This tool doesn't come up with ideas for you, and it doesn't write for you. It finds what's missing in your work and asks you one question at a time, so you work it out yourself. Every line of your assignment has to come from your own answers.\""
+    },
+    {
+      "why": "en copy Batch 3: ui.json input.genre_note",
+      "count": {},
+      "from": "\"Any of these is fine — it all counts as Criterion A writing.\"",
+      "to": "\"A problem statement, a persona or a design brief — any of them is fine, and all of them count as Criterion A work.\""
+    },
+    {
+      "why": "en copy Batch 3: criteria/A1.json internal_states.display_label_en.uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 68,
+        "test/recording/a1-replay.txt": 104
+      },
+      "from": "\"Partly there\"",
+      "to": "\"Partly complete\""
+    },
+    {
+      "why": "en copy Batch 3: criteria/A1.json checkpoints[persona].why_it_matters_en",
+      "count": {
+        "test/recording/a1-recording.txt": 64,
+        "test/recording/a1-replay.txt": 87
+      },
+      "from": "\"Without a specific user, the problem, the context, and the evidence have no one to belong to.\"",
+      "to": "\"Settle who your user is first; then the problem, the context and the evidence all have someone they're about.\""
+    },
+    {
+      "why": "en copy Batch 3: criteria/A1.json checkpoints[problem].why_it_matters_en",
+      "count": {
+        "test/recording/a1-recording.txt": 34,
+        "test/recording/a1-replay.txt": 60
+      },
+      "from": "\"Until a difficulty is stated, the design has nothing to respond to.\"",
+      "to": "\"Once the problem is clear, the design knows what it has to solve.\""
+    },
+    {
+      "why": "en copy Batch 3: criteria/A1.json checkpoints[context].why_it_matters_en",
+      "count": {
+        "test/recording/a1-recording.txt": 29,
+        "test/recording/a1-replay.txt": 52
+      },
+      "from": "\"The specification is later tested against the conditions where the difficulty appears.\"",
+      "to": "\"Whatever you make gets tested back in the place where the problem happens, so write down where and when.\""
+    },
+    {
+      "why": "en copy Batch 3: criteria/A1.json checkpoints[justification].why_it_matters_en",
+      "count": {
+        "test/recording/a1-recording.txt": 30,
+        "test/recording/a1-replay.txt": 72
+      },
+      "from": "\"This checkpoint is about whether you understand why the problem matters, not only that it exists.\"",
+      "to": "\"Saying the problem exists isn't enough; it has to be clear why it's worth solving.\""
+    },
+    {
+      "why": "en copy Batch 3: criteria/A1.json checkpoints[evidence].why_it_matters_en",
+      "count": {
+        "test/recording/a1-recording.txt": 32,
+        "test/recording/a1-replay.txt": 60
+      },
+      "from": "\"A need that is demonstrated reads differently from a need that is claimed.\"",
+      "to": "\"Saying there's a need and showing evidence of it are two different things to a reader.\""
+    },
+    {
+      "why": "en copy Batch 3: feedback/A1.json all_clear.en.lead",
+      "count": {},
+      "from": "\"All five checkpoints are covered. Each of them now has something standing behind it.\"",
+      "to": "\"All five checkpoints are confirmed, and each one has words in your draft behind it.\""
+    },
+    {
+      "why": "en copy Batch 3: feedback/A1.json confirmation.en.persona",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 3
+      },
+      "from": "\"✅  User Persona satisfied\\nYou have moved from naming a group to describing a particular person, with attributes that constrain what gets made.\\nThis corresponds to the \\\"specified client or target audience\\\" in the A1 strand — the criterion asks for a user defined tightly enough that every later design decision can be traced back to them.\"",
+      "to": "\"✅  User Persona complete\\nYou've written who your user is and what they're like.\\nThe criterion wants a specific user because every later design decision has to be made for that person.\""
+    },
+    {
+      "why": "en copy Batch 3: feedback/A1.json confirmation.en.problem",
+      "count": {},
+      "from": "\"✅  Problem Statement satisfied\\nYou are now stating what fails in the situation as it exists, rather than stating what you intend to build.\\nThis corresponds to the \\\"need for a solution\\\" in A1 — the criterion asks to see that the need exists before the solution does, and that the need belongs to the user rather than to the designer.\"",
+      "to": "\"✅  Problem Statement complete\\nYou've written what's going wrong right now, and that it happens to your user.\\nThe criterion wants the problem before the solution, and it has to be your user's problem, not yours.\""
+    },
+    {
+      "why": "en copy Batch 3: feedback/A1.json confirmation.en.context",
+      "count": {},
+      "from": "\"✅  Context satisfied\\nYou have placed the user inside a specific moment — where they are, what they are doing, and when the difficulty appears.\\nThis corresponds to the situational half of explaining the need in A1 — the criterion asks for a problem that occurs under real conditions, because those conditions are what the design specification will later be tested against.\"",
+      "to": "\"✅  Context complete\\nYou've written the setting where the problem happens: where, or when.\\nWhatever you make gets tested back in that setting, which is why the criterion asks for it.\""
+    },
+    {
+      "why": "en copy Batch 3: feedback/A1.json confirmation.en.evidence",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"✅  Evidence satisfied\\nYou are now supporting the need with something beyond your own assertion — what was observed, counted, or reported by other people.\\nThis corresponds to the \\\"justify\\\" half of the A1 strand — a need that is demonstrated rather than claimed, which is why primary observation and sourced figures are treated as the strongest support at this stage.\"",
+      "to": "\"✅  Evidence complete\\nYou've given a source other people can check, and it shows the problem happening.\\nSaying there's a need doesn't count; showing evidence does.\""
+    }
+  ]
+}
