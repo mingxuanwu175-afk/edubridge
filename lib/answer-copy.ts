@@ -169,8 +169,9 @@ export interface SelectedAnswerRevise {
  * sentence ahead of the cause copy, so FA-1/FA-3/FA-5 reports showed a
  * sentence the student never saw.
  *
- * Order: degraded → stopped → all halves lit but unconfirmed → the cause's own
- * sentence → partial credit → the per-checkpoint sentence.
+ * Order: degraded → stopped → a coherence mismatch's own sentence (fix round 2)
+ * → all halves lit but unconfirmed → the cause's own sentence → partial credit
+ * → the per-checkpoint sentence.
  */
 export function selectAnswerRevise(input: {
   feedback: FeedbackPack;
@@ -212,6 +213,16 @@ export function selectAnswerRevise(input: {
   // two different tickets. The verdict was right to withhold; the display
   // going mute about it was the defect.
   // Round 4: at least two halves, or there is no join to have failed.
+  // Fix round 2, item 1 (product owner, 2026-09-24): except over a
+  // coherence_mismatch — an answer that belongs to a different matter is told
+  // so. The sharper truth wins, and it asserts no absence, so the lit dots
+  // still agree with it.
+  if (cause === "coherence_mismatch") {
+    const coherent = resolveAnswerRevise(feedback, lang, pointId, cause);
+    if (coherent.text && coherent.key) {
+      return { text: coherent.text, from: "cause", key: coherent.key, contradicts: coherent.contradicts };
+    }
+  }
   if (input.allLitOnBoard && input.subElements.length >= 2) {
     const unlinked = feedback.rationale[lang].by_cause?.[`${pointId}.elements_unlinked`];
     if (unlinked) {

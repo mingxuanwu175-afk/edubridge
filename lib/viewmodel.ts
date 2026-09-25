@@ -135,8 +135,12 @@ export function buildScanViewModel(
       // strings, and choosing is not composing.
       // Round 4: only a checkpoint with at least two halves has a join to
       // describe; with one, the sentence would be about nothing.
+      // Fix round 2, item 1 (product owner, 2026-09-24): never over a
+      // coherence_mismatch. "Each part was found" is true of such a row, but the
+      // sharper truth is that it belongs to a different matter — and that
+      // sentence asserts no absence, so it cannot contradict the lit dots.
       rationaleAllLit:
-        (cp.sub_elements ?? []).length >= 2
+        (cp.sub_elements ?? []).length >= 2 && a?.cause !== "coherence_mismatch"
           ? pack.feedback.rationale[lang].by_cause?.[`${cp.id}.elements_unlinked`] ?? null
           : null,
       evidenceQuote: a?.evidenceQuote ?? null,
