@@ -21,7 +21,6 @@ export interface OfficialAnswerInputs {
   knownStatuses: Record<string, PointStatus>;
   targetLabels: Record<string, string>;
   projectFrame: ProjectFrame | null;
-  attemptsThisGen: Record<string, number>;
   /** the official (question, answer) run for this checkpoint in this generation */
   priorAnswers: { questionId: string; text: string }[];
   generationAttempts: {
@@ -49,7 +48,6 @@ export function buildOfficialAnswerBody(i: OfficialAnswerInputs): AnswerRequest 
     knownStatuses: i.knownStatuses,
     targetLabels: i.targetLabels,
     projectFrame: i.projectFrame,
-    attemptsThisGen: i.attemptsThisGen,
     priorAnswers: i.priorAnswers,
     generationAttempts: i.generationAttempts,
     targetSubId: i.targetSubId,

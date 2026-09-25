@@ -146,7 +146,6 @@ export function resolveAnswerRevise(
 /** Which branch of the selection produced the sentence. */
 export type AnswerReviseSource =
   | "degraded"
-  | "stopped"
   | "elements_unlinked"
   | "cause"
   | "sub-element partial"
@@ -169,15 +168,20 @@ export interface SelectedAnswerRevise {
  * sentence ahead of the cause copy, so FA-1/FA-3/FA-5 reports showed a
  * sentence the student never saw.
  *
- * Order: degraded → stopped → a coherence mismatch's own sentence (fix round 2)
- * → all halves lit but unconfirmed → the cause's own sentence → partial credit
- * → the per-checkpoint sentence.
+ * Order: degraded → a coherence mismatch's own sentence (fix round 2) → all
+ * halves lit but unconfirmed → the cause's own sentence → partial credit → the
+ * per-checkpoint sentence.
+ *
+ * There is no "stopped" branch any more (fix round 2, item 9; product owner,
+ * 2026-09-25). It returned the stop sentence in place of the reason, so the
+ * attempt that stopped the questioning never said what it had found. The
+ * sentence here is always this attempt's reason; when the server stops, the
+ * client's parked card shows it and then says the questioning has stopped.
  */
 export function selectAnswerRevise(input: {
   feedback: FeedbackPack;
   revise: {
     degraded_body: string;
-    stopped: string;
     generic_body: string;
     sub_element_partial: string;
     sub_element_open_only: string;
@@ -187,7 +191,6 @@ export function selectAnswerRevise(input: {
   pointId: string;
   cause: DowngradeCause | null;
   degraded: boolean;
-  stopped: boolean;
   allLitOnBoard: boolean;
   /** the checkpoint's sub-elements, labels already in `lang` */
   subElements: readonly { id: string; label: string }[];
@@ -196,10 +199,6 @@ export function selectAnswerRevise(input: {
 }): SelectedAnswerRevise {
   const { feedback, revise, lang, pointId, cause } = input;
   if (input.degraded) return { text: revise.degraded_body, from: "degraded", key: null, contradicts: false };
-  // S2-J2: questioning stopped for this checkpoint this round. One sentence
-  // covers both stop reasons — the student has no use for which internal
-  // budget ran out, and both readings of it are true.
-  if (input.stopped) return { text: revise.stopped, from: "stopped", key: null, contradicts: false };
   // S2-J3: when the answers landed one half and left another open, say so.
   // That is strictly more informative than any cause sentence and it is the
   // fix for the loop the product owner hit — being told nothing was found

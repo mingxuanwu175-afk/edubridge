@@ -128,7 +128,6 @@ describe("step-3 replay of the baseline battle's raw verdicts", () => {
             pointId: f.pointId,
             cause: assessed.cause,
             degraded: false,
-            stopped: false,
             allLitOnBoard: subs.length > 0 && subs.every((se) => boardPresent.has(se.id)),
             subElements: subs.map((se) => ({ id: se.id, label: lang === "zh" ? se.label_zh : se.label_en })),
             states: assessed.subElements,

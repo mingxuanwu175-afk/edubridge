@@ -324,3 +324,43 @@ for word, with E1-1's should-include as the one declared exception, keyed and
 reasoned. Nothing checked this before, which is how sixteen approved fields
 could change unnoticed; run against the pre-restore bank it names exactly those
 sixteen.
+
+## Item 9 · the server decides when questioning stops (no battle)
+
+Product owner, 2026-09-25: every half has three questions, so every half gets
+three tries. The client parked a checkpoint after three failed answers on it
+(`attemptsThisGen`), which always fired before the server's per-half budget or
+its fuse (three dead answers in a row) could, so the server's rule never ran.
+
+- The client parks only on the server's `stopped` (`parkedPointIds`, derived
+  from `stoppedThisGen`). `attemptsThisGen` is gone: its one other use was a
+  request field the server never reads. (The route's request schema still
+  accepts the optional field; the order says not to touch schemas, so it stays,
+  unread.)
+- `selectAnswerRevise` has no stop branch any more: it returned the stop
+  sentence in place of the reason. The sentence is always this attempt's
+  reason; the stopping attempt's sentence is kept per checkpoint
+  (`stopRevise`), and the parked card shows it, then "This one may need to be
+  worked out in your draft…". The fuse stays.
+- `ui.revise.stopped` no longer renders anywhere. It is left in the content
+  JSON (removing approved copy is the product owner's call) and flagged.
+- Prompt, schema and cache key untouched; `test/prompt-dump.test.ts` passes
+  unchanged.
+
+`test/stop-by-server.test.ts` drives the client's own body builder, the real
+`/api/answer` route (model replies queued per call) and the real reducer:
+after a half lights up, the fourth question is asked; three dead answers still
+stop it (fuse), and the card keeps that attempt's reason. Both halves were shown
+to bite: with the client's three-strikes parking restored the first fails, with
+the stop sentence substituted for the reason the second fails. In the browser
+(mock mode, three short answers): the parked card shows the reason, then the
+stop sentence; the stored session has no `attemptsThisGen`.
+
+**Declared before regenerating the recording**: one reply in it is stopped,
+`answer.replies` #20 (`X-stopped`: persona, cause null, both halves reported
+absent). Exactly two values move — `.reply.revisePrompt.en`, from the stop
+sentence to "Still open after this answer: who the user is and what the user
+is like.", and `.reply.revisePrompt.zh`, to
+"这条回答还没能确认：使用者是谁、使用者的特征。" (the partial-credit branch's
+still-open form, computed from the templates and labels). The replay stays
+byte-identical: every call in it is a first attempt, never stopped.

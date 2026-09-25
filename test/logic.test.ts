@@ -10,6 +10,7 @@ import {
 import { runMockScan } from "@/lib/mock";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import {
+  parkedPointIds,
   reducer,
   initialState,
   type QuickCheckState,
@@ -395,7 +396,7 @@ describe("useQuickCheck reducer", () => {
     expect(s.delta!.downgraded).toContain("justification");
   });
 
-  it("failed attempts count per generation and reset on the next scan (P5)", () => {
+  it("only the server parks a checkpoint; three failed answers alone do not (fix round 2, item 9)", () => {
     let s: QuickCheckState = { ...initialState, draft: longDraft };
     s = reducer(s, { type: "SCAN_START", seq: 1 });
     s = reducer(s, { type: "SCAN_OK", seq: 1, response: scanResponse(longDraft) });
@@ -428,11 +429,25 @@ describe("useQuickCheck reducer", () => {
         answerText: `attempt ${i}`,
       });
     }
-    expect(s.attemptsThisGen.justification).toBe(3);
-    // a fresh scan opens a new generation
+    // three misses the server did not stop: still asking, nothing parked
+    expect(parkedPointIds(s).has("justification")).toBe(false);
+    expect(s.stopRevise).toEqual({});
+    // the server stops it: parked, and the stopping attempt's reason is kept
+    s = { ...s, activePointId: "justification" };
+    s = reducer(s, { type: "ANSWER_START", seq: 13 });
+    s = reducer(s, {
+      type: "ANSWER_OK",
+      seq: 13,
+      response: { ...failResponse, stopped: true, revisePrompt: { en: "the reason", zh: "原因" } },
+      answerText: "attempt 3",
+    });
+    expect(parkedPointIds(s).has("justification")).toBe(true);
+    expect(s.stopRevise.justification).toEqual({ en: "the reason", zh: "原因" });
+    // a fresh scan opens a new generation: nothing parked, no stop reason kept
     s = reducer(s, { type: "SCAN_START", seq: 20 });
     s = reducer(s, { type: "SCAN_OK", seq: 20, response: scanResponse(longDraft) });
-    expect(s.attemptsThisGen).toEqual({});
+    expect(parkedPointIds(s).size).toBe(0);
+    expect(s.stopRevise).toEqual({});
   });
 
   it("re-scan of edited text may downgrade scan-derived marks, visibly", () => {

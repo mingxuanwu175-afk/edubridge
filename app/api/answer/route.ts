@@ -327,7 +327,6 @@ export async function POST(req: Request) {
       pointId,
       cause,
       degraded,
-      stopped,
       allLitOnBoard,
       subElements: (cp.sub_elements ?? []).map((se) => ({
         id: se.id,

@@ -98,18 +98,10 @@ export interface QuickCheckState {
   // re-verifies it against the draft hash before asserting anything.
   projectFrame: ProjectFrame | null;
   /**
-   * P5: FAILED attempts per point in the current generation (an explicit scan
-   * starts a new generation and resets this). Separate from the ladder's
-   * timesTargeted on purpose: parking must not reset question sharpness.
-   * 3 failures → the point is parked (derived, never a PointStatus).
-   */
-  attemptsThisGen: Record<string, number>;
-  /**
    * S2-J3: the (question, answer) run per checkpoint for THIS generation,
-   * relayed so the server judges the replies together. Reset on every scan for
-   * the same reason attemptsThisGen is — a new generation is a new account,
-   * and carrying old fragments into it would credit work the student has since
-   * edited away.
+   * relayed so the server judges the replies together. Reset on every scan —
+   * a new generation is a new account, and carrying old fragments into it
+   * would credit work the student has since edited away.
    */
   answersThisGen: Record<string, { questionId: string; text: string }[]>;
   /**
@@ -126,8 +118,21 @@ export interface QuickCheckState {
   }[];
   /** which sub-element the question now on screen is aimed at */
   activeTargetSubId: string | null;
-  /** checkpoints whose questioning stopped for this generation */
+  /**
+   * Checkpoints whose questioning the SERVER stopped for this generation — its
+   * per-half budget or its fuse (lib/orchestration.ts). This alone parks a
+   * checkpoint (fix round 2, item 9; product owner, 2026-09-25). The client
+   * used to park on its own count of three failed answers per checkpoint,
+   * which always fired first, so the server's rule never ran: a student who
+   * had just lit a half was still sent away on the fourth try.
+   */
   stoppedThisGen: string[];
+  /**
+   * The reason sentence of the attempt that stopped each checkpoint, shown on
+   * its parked card before the stop sentence. Kept per checkpoint, because the
+   * card can be revisited after other answers have replaced revisePrompt.
+   */
+  stopRevise: Record<string, Bilingual<string>>;
   questionHistory: QuestionHistory;
   /**
    * Which checkpoint the Fix Next card is on. Stored as an ID, not as
@@ -189,11 +194,11 @@ export const initialState: QuickCheckState = {
   carryAnchors: {},
   targetLabels: {},
   projectFrame: null,
-  attemptsThisGen: {},
   answersThisGen: {},
   generationAttempts: [],
   activeTargetSubId: null,
   stoppedThisGen: [],
+  stopRevise: {},
   questionHistory: { askedIds: [], timesTargeted: {} },
   activePointId: null,
   answerDraft: "",
@@ -364,12 +369,13 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         carryAnchors,
         targetLabels,
         projectFrame: result.projectFrame ?? null,
-        // a fresh scan opens a new generation: parked points get 3 new tries
-        attemptsThisGen: {},
+        // a fresh scan opens a new generation: the server's budget and fuse
+        // start over, so nothing stays parked
         answersThisGen: {},
         generationAttempts: [],
         activeTargetSubId: null,
         stoppedThisGen: [],
+        stopRevise: {},
         boardSubElements: board,
         insertedAnswers: [],
         activePointId: view.priority?.pointId ?? null,
@@ -537,6 +543,11 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       const stoppedThisGen = r.stopped
         ? [...new Set([...state.stoppedThisGen, r.pointId])]
         : state.stoppedThisGen;
+      // A snapshot saved before fix round 2 has no stopRevise.
+      const stopRevise =
+        r.stopped && r.revisePrompt
+          ? { ...(state.stopRevise ?? {}), [r.pointId]: r.revisePrompt }
+          : state.stopRevise ?? {};
 
       if (r.status === "satisfied") {
         const statuses = {
@@ -580,10 +591,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         boardSubElements: nextBoard,
         activeTargetSubId,
         stoppedThisGen,
-        attemptsThisGen: {
-          ...state.attemptsThisGen,
-          [r.pointId]: (state.attemptsThisGen[r.pointId] ?? 0) + 1,
-        },
+        stopRevise,
         answersThisGen: {
           ...state.answersThisGen,
           [r.pointId]: [
@@ -818,6 +826,14 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
 }
 
 /**
+ * Checkpoints parked in this generation: stopped by the server and still not
+ * satisfied. Derived, never a PointStatus.
+ */
+export function parkedPointIds(state: QuickCheckState): Set<string> {
+  return new Set(state.stoppedThisGen.filter((id) => state.statuses[id] !== "satisfied"));
+}
+
+/**
  * The official /api/answer body for the checkpoint now in focus — the exact
  * function submitAnswer sends. It reads official fields only and hands them to
  * buildOfficialAnswerBody, whose input type cannot carry the teacher block.
@@ -834,7 +850,6 @@ export function officialAnswerBody(state: QuickCheckState, criterionId: string, 
     knownStatuses: state.statuses,
     targetLabels: state.targetLabels,
     projectFrame: state.projectFrame,
-    attemptsThisGen: state.attemptsThisGen,
     priorAnswers: state.answersThisGen[pointId] ?? [],
     generationAttempts: state.generationAttempts,
     targetSubId: state.activeTargetSubId,

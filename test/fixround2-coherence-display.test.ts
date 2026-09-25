@@ -68,7 +68,6 @@ describe("item 1 · the answer feedback: the same order", () => {
       feedback: pack.feedback,
       revise: {
         degraded_body: "D",
-        stopped: "S",
         generic_body: "G",
         sub_element_partial: "P {landed} {open}",
         sub_element_open_only: "O {open}",
@@ -78,7 +77,6 @@ describe("item 1 · the answer feedback: the same order", () => {
       pointId: "context",
       cause,
       degraded: false,
-      stopped: false,
       allLitOnBoard: true,
       subElements: [
         { id: "sub:context.place", label: "where" },
@@ -98,7 +96,7 @@ describe("item 1 · the answer feedback: the same order", () => {
     });
   }
 
-  it("any other cause with every half lit keeps 'each part was found'; degraded and stopped still come first", () => {
+  it("any other cause with every half lit keeps 'each part was found'; degraded still comes first", () => {
     expect(base("en", "artifact_reference").from).toBe("elements_unlinked");
     expect(base("en", null).from).toBe("elements_unlinked");
     expect(revise).toBeDefined();

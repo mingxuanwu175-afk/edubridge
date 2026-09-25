@@ -227,7 +227,8 @@ describe("stop semantics", () => {
     ];
     expect(stopReason(persona, bothOpen, fuse)).toBe("fuse");
     expect(stopReason(persona, bothOpen, budget)).toBe("budget");
-    // ...and the student sees one sentence true of both (see ui.revise.stopped)
+    // ...and the student sees one sentence true of both (ui.parked.body, after
+    // the stopping attempt's own reason — fix round 2, item 9)
   });
 });
 

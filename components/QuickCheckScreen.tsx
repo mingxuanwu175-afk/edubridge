@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { UiCopy } from "@/lib/types";
-import { useQuickCheck } from "@/hooks/useQuickCheck";
+import { parkedPointIds, useQuickCheck } from "@/hooks/useQuickCheck";
 import { useTeacherSelection } from "@/hooks/useTeacherSelection";
 import {
   activeTeacher,
@@ -174,15 +174,15 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
   // fired from it. A scan fired from the Summary keeps the workbench.
   const inScan = isEntryScreen(state.phase, state.scanOrigin);
 
-  // P5: three failed attempts on a point in this generation parks it — a
-  // DERIVED state, never a PointStatus. A fresh scan opens a new generation.
-  const parkedIds = new Set(
-    Object.entries(state.attemptsThisGen)
-      .filter(([id, n]) => n >= 3 && state.statuses[id] !== "satisfied")
-      .map(([id]) => id)
-  );
+  // The server stopped questioning this point for this generation (fix
+  // round 2, item 9) — a DERIVED state, never a PointStatus. A fresh scan
+  // opens a new generation.
+  const parkedIds = parkedPointIds(state);
   const activeParked =
     active.priority !== null && parkedIds.has(active.priority.pointId);
+  // what the stopping attempt found, said before the stop itself
+  const parkedReason =
+    active.priority !== null ? state.stopRevise?.[active.priority.pointId]?.[state.lang] ?? null : null;
   // P5: five session-wide attempts float the Summary entry up to a primary action.
   const totalAttempts = Object.values(state.answers).reduce((s, a) => s + a.length, 0);
 
@@ -377,6 +377,11 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 <p className="font-semibold text-neutral-900 dark:text-neutral-100">
                   {active.priority.name}
                 </p>
+                {parkedReason && (
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                    {parkedReason}
+                  </p>
+                )}
                 <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
                   {ui.parked.body}
                 </p>

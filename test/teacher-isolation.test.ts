@@ -135,7 +135,6 @@ describe("structural: the official body cannot be handed the teacher block", () 
       knownStatuses: {},
       targetLabels: {},
       projectFrame: null,
-      attemptsThisGen: {},
       priorAnswers: [],
       generationAttempts: [],
       targetSubId: null,

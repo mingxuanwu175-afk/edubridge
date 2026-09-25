@@ -98,8 +98,7 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
   // AHEAD of the cause copy while the route puts the cause first, so the
   // FA-1/FA-3/FA-5 reports showed a sentence no student ever saw. Inputs are
   // the route's for a first attempt with nothing on the board: not degraded
-  // (a failed call throws here), not stopped (one attempt cannot spend a
-  // budget), and the board is this answer's own report.
+  // (a failed call throws here), and the board is this answer's own report.
   const copy = resolveAnswerRevise(pack.feedback, "en", f.pointId, assessed.cause);
   const boardHere = mergeStates({}, assessed.subElements);
   const boardPresent = new Set(
@@ -115,7 +114,6 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
     pointId: f.pointId,
     cause: assessed.cause,
     degraded: false,
-    stopped: false,
     allLitOnBoard: subs.length > 0 && subs.every((se) => boardPresent.has(se.id)),
     subElements: subs.map((se) => ({ id: se.id, label: se.label_en })),
     states: assessed.subElements,
