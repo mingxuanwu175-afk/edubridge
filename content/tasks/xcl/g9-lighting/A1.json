@@ -10,12 +10,12 @@
         "checkpoint": "persona",
         "machine": true,
         "basis": "task",
-        "label_en": "A name for your persona",
+        "label_en": "Your user's name (make one up)",
         "label_zh": "使用者的人名（自己取一个）",
         "question": {
           "en": "What is your persona's name?",
           "zh": "你的使用者叫什么名字？",
-          "in_answer_en": "① the name you gave them.",
+          "in_answer_en": "your user's name (make one up).",
           "in_answer_zh": "使用者的人名（自己取一个）。"
         }
       },
@@ -24,7 +24,7 @@
         "checkpoint": "persona",
         "machine": false,
         "basis": "task",
-        "label_en": "A suitable image of your persona",
+        "label_en": "A picture of your user",
         "label_zh": "使用者的人物照片"
       },
       {
@@ -32,12 +32,12 @@
         "checkpoint": "persona",
         "machine": true,
         "basis": "task",
-        "label_en": "An age that matches the survey's most common answer",
+        "label_en": "Your user's age, based on the age most students gave in the survey results from your teacher",
         "label_zh": "使用者的年龄，按照老师提供的学生调查结果中大多数学生的年龄来",
         "question": {
           "en": "How old is your persona, and does that match the most common age in your teacher's survey?",
           "zh": "你的使用者多大？",
-          "in_answer_en": "① their age ② which age group was most common in the survey.",
+          "in_answer_en": "your user's age, based on the age most students gave in the survey results from your teacher.",
           "in_answer_zh": "使用者的年龄，按照老师提供的学生调查结果中大多数学生的年龄来。"
         }
       },
@@ -46,12 +46,12 @@
         "checkpoint": "persona",
         "machine": true,
         "basis": "task",
-        "label_en": "A short background (Bio) linked to the task",
+        "label_en": "Your user's background (Bio: background, interests, history related to the task), which has to connect to your product.",
         "label_zh": "人物的背景介绍（Bio(背景/兴趣/跟任务有关的历史)），需要跟你的产品有相关性。",
         "question": {
           "en": "Tell me about your persona's background. What in their interests or history connects to this task?",
           "zh": "人物的背景是什么样的？",
-          "in_answer_en": "① a short background ② how it connects to the task.",
+          "in_answer_en": "your user's background (Bio: background, interests, history related to the task), which has to connect to your product.",
           "in_answer_zh": "人物的背景介绍（Bio(背景/兴趣/跟任务有关的历史)），需要跟你的产品有相关性。"
         }
       },
@@ -60,12 +60,12 @@
         "checkpoint": "persona",
         "machine": true,
         "basis": "task",
-        "label_en": "The range of tasks they regularly do",
+        "label_en": "Things your user often does where they'd use your product (at least two different ones)",
         "label_zh": "人物在你的产品的使用场景中经常会做的事情（至少两件不同的）",
         "question": {
           "en": "What different things does your persona regularly do that need a light?",
           "zh": "人物平时经常会做哪些事情？",
-          "in_answer_en": "① at least two things they often do.",
+          "in_answer_en": "things your user often does where they'd use your product (at least two different ones).",
           "in_answer_zh": "人物在你的产品的使用场景中经常会做的事情（至少两件不同的）。"
         }
       },
@@ -74,12 +74,12 @@
         "checkpoint": "persona",
         "machine": true,
         "basis": "task",
-        "label_en": "Characteristics (your teacher's notes mention the IB learner profile)",
+        "label_en": "Your user's personality traits (can be based on the IB learner profile)",
         "label_zh": "使用者的性格特点，可以参考IB学习者特质（can be based on IB learner profiles)",
         "question": {
           "en": "What kind of person is your persona?",
           "zh": "你的使用者是个什么样的人？",
-          "in_answer_en": "① a few of their characteristics (your teacher's notes mention the IB learner profile).",
+          "in_answer_en": "your user's personality traits (can be based on the IB learner profile).",
           "in_answer_zh": "使用者的性格特点，可以参考IB学习者特质（can be based on IB learner profiles)。"
         }
       },
@@ -88,12 +88,12 @@
         "checkpoint": "persona",
         "machine": true,
         "basis": "task",
-        "label_en": "One short quote based on the survey's written answers",
+        "label_en": "One or two sentences your user would say (in quotes, or clearly your user's words), with the meaning taken from the answers people wrote in their own words in the survey results from your teacher.",
         "label_zh": "引用一两句使用者说的话（加引号或标明是使用者说的），意思要来自老师提供的学生调查结果中大家自己写的回答。",
         "question": {
           "en": "If your persona said one short sentence, what would it be? Base it on the survey's written answers.",
           "zh": "你的使用者会说什么话？",
-          "in_answer_en": "① one short sentence, in quotes ② which written answer in the survey it comes from.",
+          "in_answer_en": "one or two sentences your user would say (in quotes, or clearly your user's words), with the meaning taken from the answers people wrote in their own words in the survey results from your teacher.",
           "in_answer_zh": "引用一两句使用者说的话（加引号或标明是使用者说的），意思要来自老师提供的学生调查结果中大家自己写的回答。"
         }
       },
@@ -102,12 +102,12 @@
         "checkpoint": "persona",
         "machine": true,
         "basis": "task",
-        "label_en": "A persona built from the survey's most common answers, not one unusual person",
+        "label_en": "Your main user has to stand for most users, not one unusual case.",
         "label_zh": "主要人物要代表大多数使用者，不能写成一个特例。",
         "question": {
           "en": "Does your persona stand for most of the people in the survey, or only a few?",
           "zh": "你的主要人物代表的是哪些使用者？",
-          "in_answer_en": "① which of their details match the survey's most common answers.",
+          "in_answer_en": "your main user has to stand for most users, not one unusual case.",
           "in_answer_zh": "主要人物要代表大多数使用者，不能写成一个特例。"
         }
       }
