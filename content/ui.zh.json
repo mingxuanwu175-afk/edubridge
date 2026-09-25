@@ -27,7 +27,7 @@
     "progress_template": "已完成 {satisfied} 个，共 {total} 个检查点",
     "delta_newly_complete_prefix": "本次新完成：",
     "delta_remaining_template": "还剩 {count} 个",
-    "delta_downgraded_prefix": "这次重扫后不再确认：",
+    "delta_downgraded_prefix": "上次确认了、这次没确认的：",
     "evidence_prefix": "来自你的草稿：",
     "evidence_prefix_answer": "来自你的回答：",
     "skipped_label": "已跳过",
@@ -47,12 +47,12 @@
     "gap_picker_hint": "推荐的检查点是优先项，不是规定顺序。想先弄草稿的别的部分？直接选那一个。",
     "skip_link": "先把这个检查点放一放",
     "all_done_title": "没有要回答的了",
-    "all_done_body": "每个检查点都已确认。",
+    "all_done_body": "检查点都确认了。",
     "in_answer_label": "回答里说清：",
     "all_done_set_aside_title": "暂时没有要问的问题了",
     "all_done_set_aside_body": "除了你先放一边的，其余检查点都已确认。",
     "all_done_answers_note": "其中有的来自你的回答。回答要插入之后才在草稿里：打开总结，插入回答，再点「{scan}」。",
-    "all_done_teacher_title": "你老师的要求还有题要答"
+    "all_done_teacher_title": "官方的题问完了，老师的要求还有题"
   },
   "confirmation": {
     "continue_button": "回到清单"
@@ -89,7 +89,7 @@
     "map_heading": "草稿的结构图",
     "open_heading": "还没有着落的部分",
     "skipped_note": "你选择先把这一格放在一边。",
-    "stronger_template": "想在提交前更扎实：{name} 是先要补的那个缺口。",
+    "stronger_template": "交之前还想改的话，先补 {name}。",
     "answers_heading": "本次会话中你的回答",
     "answers_note": "这是你在这次里自己写下的话，一字未改。高亮的部分是让检查点通过的那一句。",
     "copy_button": "复制全部文本",
@@ -111,9 +111,9 @@
     "entry_note": "你的回答、草稿的结构图，以及还没完成的部分。",
     "answers_pending_template": "{names}：已从你的回答确认，还没从草稿里确认。把这些回答放进草稿后，再扫描一次。",
     "names_join": "、",
-    "draft_too_long": "你的草稿超过了 4,000 个字符。扫描只读前 4,000 个，后面的内容不会被检查——包括插在末尾的回答。",
+    "draft_too_long": "草稿超过 4,000 个字符了。只扫描前 4,000 个，后面的不检查，插在末尾的回答也不检查。",
     "english_reminder": "这条回答是中文，你的草稿是英文。交之前记得自己把它写成英文。",
-    "copy_failed": "这个浏览器没能复制。请自己选中文字复制。"
+    "copy_failed": "这个浏览器复制不了。自己选中文字复制。"
   },
   "skip_dialog": {
     "title_template": "跳过 {name}？",
@@ -141,15 +141,15 @@
     "collapsed": "按官方 MYP Design 标准检查",
     "expand": "选我的学校或老师",
     "official_heading": "官方标准",
-    "official_item": "MYP Design 评估标准，始终使用",
+    "official_item": "MYP Design 评估标准（一直开着，不用选）",
     "school_heading": "学校",
     "teacher_heading": "老师",
-    "choose_school_first": "先选学校",
-    "teacher_none": "官方标准，不加老师要求",
+    "choose_school_first": "先选学校，再选老师",
+    "teacher_none": "不选老师，只按官方标准检查",
     "change": "换",
     "chip_official": "官方标准",
     "chip_template": "官方标准｜{school}｜{task}",
-    "no_pack": "你老师的任务说明没有覆盖这一部分，本次只按官方标准检查。",
+    "no_pack": "这位老师在这一部分没有额外要求，这次只按官方标准检查。",
     "done": "完成",
     "not_listed": "我的学校不在列表里"
   },

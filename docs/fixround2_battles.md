@@ -369,3 +369,60 @@ byte-identical: every call in it is a first attempt, never stopped.
 comparison against `d6c3811` lists exactly the two declared values, with the
 declared text; the replay is byte-identical. Item 9 closes; the recording is
 re-baselined in this commit.
+
+## Item 10 · copy batches 2–5 (zh) and the English batches
+
+Product owner, in the conversation, 2026-09-25: "你写完 所有写完上线后我统一看" is
+his, so batches 2–5 land from `docs/copy_batches_zh.md` and the English from
+`docs/copy_batches_en.md`, word for word; the teacher pack's seven English
+stems are judgment input and go in their own commit with a prediction and the
+teacher answer battle.
+
+**Every line was checked against the code before landing** — the batches' own
+stop rule is "a red-line hit or a string that contradicts what the code does".
+Seven independent readers took one group of lines each and traced, with
+file:line, every situation in which each string renders; a referee re-checked
+every flagged line and tried to refute it. 206 lines were read. The referee
+upheld 64 at "a student would be told something false" and 12 as imprecise but
+never false; 18 flags were refuted.
+
+Of the 64, **45 make a claim the string they replace already made** in the same
+situation — the new wording neither adds nor removes the falsehood. They are
+landed (landing them changes nothing about what is true), and the code-level
+causes are registered below. **19 are new**: the old string was true where the
+new one is not. Those are not landed and not edited; the old string stays until
+the architect rewrites them. With one more line whose added "only" is new (the
+English label-domain line, filed as pre-existing by its reader), 20 are held:
+
+| lang | key | what the new string gets wrong |
+|---|---|---|
+| zh, en | `fixnext.all_done_answers_note` | says the answers are not in the draft; the flag behind it never reads the draft, so it stays after the student inserts them |
+| zh, en | `submit.answers_pending_template` | the same, on the Summary, right under the box the answer was just inserted into |
+| zh, en | `submit.draft_hint` | "if you haven't clicked the box" — the code's switch is any click, keystroke or arrow key; the old "worked in the box" was exact |
+| zh | `display.provenance_zh` | says the checkpoints' wording is translated from strand i; only the criterion line is, the checkpoints are the tool's own breakdown |
+| zh, en | `by_cause.evidence.model_uncertain` | names the solid "shows the problem happening" half as unconfirmed and drops the open one (checkability) |
+| zh, en | `by_cause.problem.label_domain` | "only appears in the persona card's list" — the gate checks where the quoted span first occurs, inside any "Problem:" / "Frustrations:" field, card or not |
+| zh, en | `by_cause.context.duplicate_span`, `by_cause.justification.duplicate_span` | "was not written separately" — the gate compares two quoted spans and never looks at the rest of the draft; the old "was not confirmed" was true |
+| en | `teacher.all_clear_insert_answers` | "a few are only in your answers" — still said after they are inserted (see the note on its Chinese twin below) |
+| en | `internal_states.display_label_en.missing` | "Not found yet" claims a search; in the short-draft mode no search runs. The old "Not yet" claimed nothing |
+| en | `confirmation.en.justification` | "what your user pays" — an answer about the cost to someone else can satisfy the checkpoint |
+| en | `by_cause.context.coherence_mismatch`, `by_cause.evidence.coherence_mismatch` | "it's about a different problem" — on the answer path the flag also fires for a different person or place with the same problem; the old "a different matter" held |
+
+**Already live, and the same fault**: the Chinese twin of the held English
+all-clear line, `teacher.all_clear_insert_answers` in batch 1 ("有几项只在你的回答里"),
+landed and was deployed with batch 1, which the product owner approved word for
+word. It is reported, not reverted: approved copy is his to change.
+
+**What the 45 pre-existing lines have in common** — defects in the code, not in
+the wording, registered for a later round:
+- the short-draft (low_information) path forces every row to missing without
+  any presence judgment, so every "not detected" sentence it resolves (cold
+  start, `*.missing.*`) can deny what is on the page;
+- the all-lit display swap checks only the halves that were reported, and on the
+  answer path it says "this scan" where no scan ran;
+- several layer-1 reason codes fire on words that do not mean what their
+  sentence says (`attribute_wish` on "a modern apartment", `restates_cause` on
+  "so dark that", `self_rating` without a digit, `unsourced_claim` on "a lot of
+  time");
+- the model can report a half present while ruling the row uncertain, and the
+  cause sentences then name that solid half as unconfirmed.

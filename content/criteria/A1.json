@@ -12,7 +12,7 @@
     "label_en": "A1 · Identify a Need",
     "label_zh": "A1 · 识别需求",
     "subtitle_en": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
-    "subtitle_zh": "为特定客户或目标受众，说明并论证解决某一问题的必要性。",
+    "subtitle_zh": "为一个特定的使用者或人群，说明并论证为什么需要解决某个问题。",
     "artifact_en": "Problem Statement",
     "artifact_zh": "问题陈述",
     "unit_noun_en": "checkpoint",
@@ -22,9 +22,9 @@
     "based_on_en": "Based on the official MYP Design assessment criteria, Criterion A.",
     "based_on_zh": "依据官方 MYP Design 评估标准 A。",
     "provenance_teacher_en": "Green ticks follow the official criteria as this tool reads them. Blue ticks follow your teacher's task notes.",
-    "provenance_teacher_zh": "绿勾依据本工具对官方标准的解读，蓝勾依据你老师的任务说明。",
+    "provenance_teacher_zh": "绿勾看官方标准（这个工具的判断），蓝勾看你老师的要求。",
     "based_on_teacher_en": "Based on the official MYP Design assessment criteria, Criterion A, plus your teacher's task notes.",
-    "based_on_teacher_zh": "依据官方 MYP Design 评估标准 A，以及你老师的任务说明。"
+    "based_on_teacher_zh": "依据官方 MYP Design 评估标准 A，加上你老师的要求。"
   },
   "naming_policy": {
     "forbidden_display_strings": [

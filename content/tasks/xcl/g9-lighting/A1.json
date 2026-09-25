@@ -89,12 +89,12 @@
         "machine": true,
         "basis": "task",
         "label_en": "One short quote based on the survey's written answers",
-        "label_zh": "引用一两句使用者说的话（加引号或标明是使用者说的）",
+        "label_zh": "引用一两句使用者说的话（加引号或标明是使用者说的），意思要来自老师提供的学生调查结果中大家自己写的回答。",
         "question": {
           "en": "If your persona said one short sentence, what would it be? Base it on the survey's written answers.",
           "zh": "你的使用者会说什么话？",
           "in_answer_en": "① one short sentence, in quotes ② which written answer in the survey it comes from.",
-          "in_answer_zh": "引用一两句使用者说的话（加引号或标明是使用者说的）。"
+          "in_answer_zh": "引用一两句使用者说的话（加引号或标明是使用者说的），意思要来自老师提供的学生调查结果中大家自己写的回答。"
         }
       },
       {

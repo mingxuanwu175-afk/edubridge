@@ -1,0 +1,99 @@
+{
+  "_note": "Fix round 2, item 10: docs/copy_batches_zh.md \"第二批\", landed word for word (authorised to land, reviewed after launch — product owner, 2026-09-25). A field with no count occurs in neither recording; that is checked, not assumed.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "zh copy 第二批: ui.zh.json selector.official_item",
+      "count": {},
+      "from": "\"MYP Design 评估标准，始终使用\"",
+      "to": "\"MYP Design 评估标准（一直开着，不用选）\""
+    },
+    {
+      "why": "zh copy 第二批: ui.zh.json selector.choose_school_first",
+      "count": {},
+      "from": "\"先选学校\"",
+      "to": "\"先选学校，再选老师\""
+    },
+    {
+      "why": "zh copy 第二批: ui.zh.json selector.teacher_none",
+      "count": {},
+      "from": "\"官方标准，不加老师要求\"",
+      "to": "\"不选老师，只按官方标准检查\""
+    },
+    {
+      "why": "zh copy 第二批: ui.zh.json selector.no_pack",
+      "count": {},
+      "from": "\"你老师的任务说明没有覆盖这一部分，本次只按官方标准检查。\"",
+      "to": "\"这位老师在这一部分没有额外要求，这次只按官方标准检查。\""
+    },
+    {
+      "why": "zh copy 第二批: ui.zh.json fixnext.all_done_body",
+      "count": {},
+      "from": "\"每个检查点都已确认。\"",
+      "to": "\"检查点都确认了。\""
+    },
+    {
+      "why": "zh copy 第二批: ui.zh.json fixnext.all_done_teacher_title",
+      "count": {},
+      "from": "\"你老师的要求还有题要答\"",
+      "to": "\"官方的题问完了，老师的要求还有题\""
+    },
+    {
+      "why": "zh copy 第二批: ui.zh.json submit.draft_too_long",
+      "count": {},
+      "from": "\"你的草稿超过了 4,000 个字符。扫描只读前 4,000 个，后面的内容不会被检查——包括插在末尾的回答。\"",
+      "to": "\"草稿超过 4,000 个字符了。只扫描前 4,000 个，后面的不检查，插在末尾的回答也不检查。\""
+    },
+    {
+      "why": "zh copy 第二批: ui.zh.json submit.copy_failed",
+      "count": {},
+      "from": "\"这个浏览器没能复制。请自己选中文字复制。\"",
+      "to": "\"这个浏览器复制不了。自己选中文字复制。\""
+    },
+    {
+      "why": "zh copy 第二批: ui.zh.json submit.stronger_template",
+      "count": {},
+      "from": "\"想在提交前更扎实：{name} 是先要补的那个缺口。\"",
+      "to": "\"交之前还想改的话，先补 {name}。\""
+    },
+    {
+      "why": "zh copy 第二批: ui.zh.json checklist.delta_downgraded_prefix",
+      "count": {},
+      "from": "\"这次重扫后不再确认：\"",
+      "to": "\"上次确认了、这次没确认的：\""
+    },
+    {
+      "why": "zh copy 第二批: criteria/A1.json subtitle_zh",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      },
+      "from": "\"为特定客户或目标受众，说明并论证解决某一问题的必要性。\"",
+      "to": "\"为一个特定的使用者或人群，说明并论证为什么需要解决某个问题。\""
+    },
+    {
+      "why": "zh copy 第二批: criteria/A1.json provenance_teacher_zh",
+      "count": {},
+      "from": "\"绿勾依据本工具对官方标准的解读，蓝勾依据你老师的任务说明。\"",
+      "to": "\"绿勾看官方标准（这个工具的判断），蓝勾看你老师的要求。\""
+    },
+    {
+      "why": "zh copy 第二批: criteria/A1.json based_on_teacher_zh",
+      "count": {},
+      "from": "\"依据官方 MYP Design 评估标准 A，以及你老师的任务说明。\"",
+      "to": "\"依据官方 MYP Design 评估标准 A，加上你老师的要求。\""
+    },
+    {
+      "why": "zh copy 第二批: tasks/xcl/g9-lighting/A1.json items[quote].label_zh",
+      "count": {},
+      "from": "\"引用一两句使用者说的话（加引号或标明是使用者说的）\"",
+      "to": "\"引用一两句使用者说的话（加引号或标明是使用者说的），意思要来自老师提供的学生调查结果中大家自己写的回答。\""
+    },
+    {
+      "why": "zh copy 第二批: tasks/xcl/g9-lighting/A1.json items[quote].question.in_answer_zh",
+      "count": {},
+      "from": "\"引用一两句使用者说的话（加引号或标明是使用者说的）。\"",
+      "to": "\"引用一两句使用者说的话（加引号或标明是使用者说的），意思要来自老师提供的学生调查结果中大家自己写的回答。\""
+    }
+  ]
+}
