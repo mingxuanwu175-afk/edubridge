@@ -1,0 +1,15 @@
+{
+  "_note": "Fix round 2, item 10: docs/copy_batches_zh.md \"第五批\", landed word for word (authorised to land, reviewed after launch — product owner, 2026-09-25). A field with no count occurs in neither recording; that is checked, not assumed.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "zh copy 第五批: questions/A1.json A1.evidence.q01.in_answer_zh",
+      "count": {
+        "test/recording/a1-recording.txt": 26,
+        "test/recording/a1-replay.txt": 29
+      },
+      "from": "\"一样别人能核实的东西——你问过或观察过多少人、其中多少人遇到这个问题，一位你说得出是谁的人的原话，或者查到的资料和数据。\"",
+      "to": "\"一样别人能核实的东西——问过或观察过的人数（几个人、其中几个遇到这个问题）、某个说得出是谁的人的原话、查到的资料和数据。\""
+    }
+  ]
+}
