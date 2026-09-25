@@ -207,3 +207,49 @@ fixture-runs, 27 FA observations) and differs from the current one in:
 
 **Disposition**: battle accepted. Items 1 and 2 close. Not pushed, not
 deployed.
+
+## Item 3 · the recording learns the pair battle B found (no battle)
+
+Every merge rule fires at least once in the recording; the pair that broke
+battle B — the model returning a row uncertain with every half present and no
+code, which writes `elements_unlinked`, AND a different frame, which coherence
+must then be allowed to replace — never met in it. F11's recipe now carries it
+on context, with a verified frame (`user_span` and `problem_span` are its first
+two sentences), and a new required coverage marker, `coherence over
+elements_unlinked`, is derived from the outputs: the model's reply meets the
+`elements_unlinked` trigger exactly, reports `frame_link: different`, and the
+result says `coherence_mismatch`. F11 context was an incidental plain
+`uncertain` before, so no existing case is lost; its other rows keep their
+`frame_link: unclear` and are untouched. A recipe change is a change to the
+instrument's input, not to judgment code, so no battle runs.
+
+**Declared before regenerating** (cell comparison against `d9a2f30`, the
+re-baseline):
+
+| section | records | path | from → to |
+|---|---|---|---|
+| `scan.results` | F11 en, zh | `.aim` | the old aim → the new one |
+| `scan.results` | F11 en, zh | `.result.projectFrame` | `null` → the verified frame (its two spans and the draft hash) |
+| `scan.results` | F11 en, zh | `.result.assessments.2.cause` | `model_uncertain` → `coherence_mismatch` |
+| `scan.results` | F11 en, zh | `.result.assessments.2.rationaleKey` | `by_cause.context.model_uncertain` → `by_cause.context.coherence_mismatch` |
+| `scan.results` | F11 en, zh | `.result.assessments.2.rationale` | the model-uncertain sentence → the coherence sentence |
+| `scan.results` | F11 en, zh | `.result.assessments.2.subElements.sub:context.place`, `.sub:context.occasion` | absent → `"present"` |
+| `scan.viewmodels` | F11 en, zh | `.vm.rows.2.subElements.0`, `.1` | absent → the two lit halves |
+| `scan.viewmodels` | F11 en, zh | `.vm.rows.2.rationale` | the model-uncertain sentence → the coherence sentence |
+| `scan.viewmodels` | F11 en, zh | `.vm.rows.2.rationaleAllLit` | the all-lit sentence → `null` (item 1) |
+| `scan.viewmodels` | F11 en, zh | `.vm.rows.2.question.id`, `.text`, `.inAnswer` | `A1.context.q01` → `A1.context.q02`, the question that targets `coherence_mismatch` |
+
+Status, priority and the headline question do not move (F11's priority is
+justification). The request sections, cache keys, layer 1 and every answer
+section stay byte-identical: the reply does not enter the request, and no answer
+scenario uses F11. The `coverage` section is not made of JSON records and is
+declared by line: `cause:context.coherence_mismatch` gains
+`F11_narrative_consequence.context` and, first covered at F11 now rather than
+F13, moves up to F11's place in the order; `coherence over elements_unlinked
+<-  F11_narrative_consequence.context` appears directly after it;
+`cause:context.model_uncertain` loses F11. Nothing else.
+
+The marker must bite: with the coherence guard reverted to fix round 1's
+original hand-written list (null, `benefit_source_only`, `model_uncertain`),
+the recording test must fail naming `coherence over elements_unlinked` as a
+rule it failed to exercise.

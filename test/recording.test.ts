@@ -26,6 +26,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
  * that coverage from the OUTPUTS — a recipe that silently stopped triggering
  * its rule would otherwise leave a recording that proves less than it claims.
  *
+ * Every rule firing once is not every pair of rules meeting once. Battle B's
+ * F13 defect was an interaction — coherence could not replace the
+ * elements_unlinked another gate had written — and this file never contained
+ * it (fix round 1, step 6). Fix round 2 item 3 adds that pair
+ * (F11's context), with its own coverage marker derived from the outputs.
+ *
  * Entry-point signatures are frozen for the round: anything new is optional,
  * with a default that leaves A1's output unchanged.
  *
@@ -261,11 +267,14 @@ function scanRecipe(id: string, text: string): Recipe {
       };
     case "F11_narrative_consequence":
       return {
-        aim: "J1.8 veto of restates_cause",
+        aim: "J1.8 veto of restates_cause; coherence over elements_unlinked on context (verified frame)",
+        frame: { user_span: s[0], problem_span: s[1] },
         cells: {
           persona: { v: "satisfied", span: s[0] },
           problem: { v: "satisfied", span: s[1] },
-          context: { v: "uncertain" },
+          // every half present, no code: elements_unlinked is written first,
+          // and the coherence section must be allowed to replace it
+          context: { v: "uncertain", fl: "different", sub: allPresent("context") },
           justification: { v: "uncertain", rc: "restates_cause" },
           evidence: { v: "satisfied", span: s[s.length - 1] },
         },
@@ -501,6 +510,20 @@ function scanCoverage(id: string, recipe: Recipe, res: AnalysisResult, l1: Retur
       cover("J1.8-b", where);
     }
     if (a.pointId === "evidence" && a.cause === "benefit_source_only") cover(`dual role (${m.verdict})`, where);
+    // The pair battle B's F13 found: the model's reply meets the
+    // elements_unlinked trigger exactly (uncertain, no code, every half
+    // present) AND reports a different frame — the output must be coherence.
+    const halves = subIds(a.pointId);
+    if (
+      m.verdict === "uncertain" &&
+      m.frame_link === "different" &&
+      !m.reason_code &&
+      halves.length >= 2 &&
+      halves.every((h) => m.sub_elements[h] === "present") &&
+      a.cause === "coherence_mismatch"
+    ) {
+      cover("coherence over elements_unlinked", where);
+    }
   }
 }
 
@@ -812,6 +835,7 @@ describe("B0 recording", () => {
       "cause:justification.anchor_missing",
       "cause:justification.anchor_unconfirmed",
       "cause:context.coherence_mismatch",
+      "coherence over elements_unlinked",
       "carry",
       "skip",
       "low_information",
