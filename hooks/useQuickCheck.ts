@@ -14,6 +14,7 @@ import type {
 import { mergeStates, mergeSubElementRows } from "@/lib/subdisplay";
 import { buildOfficialAnswerBody } from "@/lib/answer-request";
 import { initialTeacher, type TeacherSlice } from "@/lib/teacher-view";
+import { TEACHER_ANSWER_CLIENT_TIMEOUT_MS } from "@/lib/teacher-timing";
 
 /**
  * Front-end state machine (TECH_SPEC §6).
@@ -1137,7 +1138,7 @@ export function useQuickCheck(
       const seq = teacher.answerSeq + 1;
       dispatch({ type: "TEACHER_ANSWER_START", seq, itemId });
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 20000);
+      const timer = setTimeout(() => controller.abort(), TEACHER_ANSWER_CLIENT_TIMEOUT_MS); // T1 addendum 3: the server replies inside this (lib/teacher-timing.ts)
       try {
         const res = await fetch("/api/teacher", {
           method: "POST",

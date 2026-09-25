@@ -66,6 +66,14 @@ const ANSWERS: Record<"en" | "zh", Array<[string, string, string]>> = {
   ],
 };
 
+function timing(logged: string[]): { untilVerdictMs: number | null; hintCall: string | null } {
+  const line = logged.find((l) => l.startsWith("[teacher] answer timing"));
+  if (!line) return { untilVerdictMs: null, hintCall: null };
+  const v = line.match(/until-verdict=(\d+)ms/);
+  const h = line.match(/hint=(\S+)/);
+  return { untilVerdictMs: v ? Number(v[1]) : null, hintCall: h ? h[1] : null };
+}
+
 describe.runIf(enabled)(`teacher hint walkthrough (${LANG})`, () => {
   it("records every hint, kept and thrown away", { timeout: 20 * 60 * 1000 }, async () => {
     if (isMockForced()) throw new Error("MOCK_MODE=1 is set — the walkthrough needs the real model");
@@ -109,6 +117,10 @@ describe.runIf(enabled)(`teacher hint walkthrough (${LANG})`, () => {
         // fixed sentence shows. Counted apart: this number sizes the gap
         // between what the clause lists and what the judge checks.
         noGap: logged.some((l) => l.startsWith("[teacher] hint none")),
+        // T1 addendum 3: both calls' times, from the route's own timing line —
+        // "until-verdict" from request entry to verdict; the hint as
+        // "<took>/<budget>", "skipped" (too little time left) or "none" (no call due)
+        ...timing(logged),
       });
     }
     const noGapCount = (rows as Array<{ noGap: boolean }>).filter((r) => r.noGap).length;

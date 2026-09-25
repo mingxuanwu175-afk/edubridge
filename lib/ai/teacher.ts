@@ -501,7 +501,9 @@ export async function runTeacherAnswerCheck(input: {
 // Every line it writes passes lib/teacher-hint-guard.ts or is thrown away.
 
 const HINT_MAX_TOKENS = 300;
-const HINT_TIMEOUT_MS = 8_000;
+// The hint call's own ceiling. The route may give it less — never more — so the
+// answer request replies before the browser gives up (lib/teacher-timing.ts).
+export const HINT_TIMEOUT_MS = 8_000;
 
 const HINT_LANGUAGE: Record<HintLang, string> = {
   zh: `Write the line in Chinese, no more than 40 characters, as one sentence ending with "。". Start it with "${HINT_OPENERS.zh[0]}" or "${HINT_OPENERS.zh[1]}". Use plain words a Grade 9 student would use. Do not start with "请" or "对于", and use no English.`,
@@ -608,6 +610,8 @@ export async function runTeacherHint(input: {
   answer: string;
   lang: HintLang;
   signal?: AbortSignal;
+  /** T1 addendum 3: what is left before the answer request's deadline; capped at HINT_TIMEOUT_MS */
+  timeoutMs?: number;
 }): Promise<string | null> {
   const { pack, itemId, answer, lang } = input;
   const tag = [`${pack.task_id}/${pack.criterion_id}@${pack.version}`, `item=${slugOf(itemId)}`, `lang=${lang}`];
@@ -629,7 +633,7 @@ export async function runTeacherHint(input: {
         },
         messages: [{ role: "user" as const, content: buildTeacherHintUserPrompt(req.stem, req.inAnswer, answer) }],
       },
-      { signal: input.signal, timeout: HINT_TIMEOUT_MS, maxRetries: 0 }
+      { signal: input.signal, timeout: Math.min(input.timeoutMs ?? HINT_TIMEOUT_MS, HINT_TIMEOUT_MS), maxRetries: 0 }
     );
     for (const block of response.content) {
       if (block.type !== "text" || block.text.trim().length === 0) continue;

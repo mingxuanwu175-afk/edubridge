@@ -4,7 +4,8 @@ import { getTeacherPack } from "@/content/tasks/loader";
 import { TeacherRequestSchema, type TeacherResponse } from "@/lib/types";
 import { isMockForced } from "@/lib/env";
 import { truncateInput } from "@/lib/limits";
-import { answerableItem, runTeacherAnswerCheck, runTeacherCheck, runTeacherHint, type TeacherAnswerCheck } from "@/lib/ai/teacher";
+import { HINT_TIMEOUT_MS, answerableItem, runTeacherAnswerCheck, runTeacherCheck, runTeacherHint, type TeacherAnswerCheck } from "@/lib/ai/teacher";
+import { TEACHER_ANSWER_DEADLINE_MS, hintBudgetMs } from "@/lib/teacher-timing";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
@@ -28,6 +29,9 @@ export const runtime = "nodejs";
  * not a machine-judgeable item of the pack, and an empty answer.
  */
 export async function POST(req: Request) {
+  // T1 addendum 3: the answer request's clock starts at entry, so its deadline
+  // counts everything the browser is waiting through.
+  const started = Date.now();
   let body: unknown;
   try {
     body = await req.json();
@@ -64,17 +68,29 @@ export async function POST(req: Request) {
       mock,
       signal: req.signal,
     });
+    const judgeMs = Date.now() - started;
     // T1: only a real judgment of not met earns a hint, and only AFTER the
     // verdict exists — the hint call can neither see nor move it. met, mock and
     // unavailable make no second call. A null hint (failed, refused by the
     // guard) leaves the fixed sentence in place; the verdict is the same either way.
-    const check: TeacherAnswerCheck = {
-      ...verdict,
-      hint:
-        verdict.state === "judged" && verdict.item?.status === "not_met"
-          ? await runTeacherHint({ pack, itemId, answer, lang: parsed.data.lang ?? "en", signal: req.signal })
-          : null,
-    };
+    // T1 addendum 3: and only inside what is left before the deadline, so a slow
+    // verdict still reaches the browser as a verdict. Too little left: no call.
+    let hint: string | null = null;
+    let hintNote = "none";
+    if (verdict.state === "judged" && verdict.item?.status === "not_met") {
+      const budget = hintBudgetMs(started + TEACHER_ANSWER_DEADLINE_MS, Date.now(), HINT_TIMEOUT_MS);
+      if (budget === null) {
+        hintNote = "skipped";
+      } else {
+        const t = Date.now();
+        hint = await runTeacherHint({ pack, itemId, answer, lang: parsed.data.lang ?? "en", signal: req.signal, timeoutMs: budget });
+        hintNote = `${Date.now() - t}ms/${budget}ms`;
+      }
+    }
+    // Times only — ids and milliseconds, never the answer. This is the line that
+    // shows whether the judgment itself runs long enough to crowd the hint out.
+    console.info("[teacher] answer timing", `item=${itemId.slice(itemId.lastIndexOf(".") + 1)}`, `until-verdict=${judgeMs}ms`, `hint=${hintNote}`);
+    const check: TeacherAnswerCheck = { ...verdict, hint };
     const reply: TeacherResponse = { state: check.state, items: check.item ? [check.item] : [], hint: check.hint ?? null };
     return NextResponse.json(reply);
   }
