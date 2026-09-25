@@ -2,7 +2,7 @@
   "version": "1.0.0-zh-draft",
   "integrity": {
     "title": "学术诚信",
-    "body": "这个工具不生成任何原创想法或内容。它帮你找出作业里的缺口，并通过结构化的问题推进你自己的思考。作业中的全部内容都必须来自你自己的回答。",
+    "body": "这个工具不替你想点子，也不替你写。它找出作业里缺的部分，一次问你一个问题，让你自己想清楚。作业里的每一句都要来自你自己的回答。",
     "positioning": "它只提问，不代写。用完就关，交你自己的作业。"
   },
   "input": {
@@ -12,7 +12,7 @@
     "scan_button": "扫描我的草稿",
     "char_limit_note": "读取前 4,000 个字符。",
     "truncation_notice": "粘贴内容超过了 4,000 字符，本次只扫描了前 4,000 个。分段扫描，才能把整篇都看一遍。",
-    "genre_note": "以上哪种都行——都算 Criterion A 的写作。",
+    "genre_note": "Problem Statement、persona、design brief，贴哪种都行，都算 Criterion A 的作业。",
     "no_upload_note": "把 PPT 或文档里的文字复制进来就行——不需要上传文件。"
   },
   "scanning": {

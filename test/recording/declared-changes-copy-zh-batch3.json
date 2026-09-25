@@ -1,0 +1,114 @@
+{
+  "_note": "Fix round 2, item 10: docs/copy_batches_zh.md \"第三批\", landed word for word (authorised to land, reviewed after launch — product owner, 2026-09-25). A field with no count occurs in neither recording; that is checked, not assumed.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "zh copy 第三批: ui.zh.json integrity.body",
+      "count": {},
+      "from": "\"这个工具不生成任何原创想法或内容。它帮你找出作业里的缺口，并通过结构化的问题推进你自己的思考。作业中的全部内容都必须来自你自己的回答。\"",
+      "to": "\"这个工具不替你想点子，也不替你写。它找出作业里缺的部分，一次问你一个问题，让你自己想清楚。作业里的每一句都要来自你自己的回答。\""
+    },
+    {
+      "why": "zh copy 第三批: ui.zh.json input.genre_note",
+      "count": {},
+      "from": "\"以上哪种都行——都算 Criterion A 的写作。\"",
+      "to": "\"Problem Statement、persona、design brief，贴哪种都行，都算 Criterion A 的作业。\""
+    },
+    {
+      "why": "zh copy 第三批: criteria/A1.json internal_states.display_label_zh.uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 68,
+        "test/recording/a1-replay.txt": 104
+      },
+      "from": "\"部分达成\"",
+      "to": "\"完成了一部分\""
+    },
+    {
+      "why": "zh copy 第三批: criteria/A1.json internal_states.display_label_zh.missing",
+      "count": {
+        "test/recording/a1-recording.txt": 85,
+        "test/recording/a1-replay.txt": 108
+      },
+      "from": "\"尚未出现\"",
+      "to": "\"还没找到\""
+    },
+    {
+      "why": "zh copy 第三批: criteria/A1.json checkpoints[persona].why_it_matters_zh",
+      "count": {
+        "test/recording/a1-recording.txt": 64,
+        "test/recording/a1-replay.txt": 87
+      },
+      "from": "\"没有具体的使用者，问题、情境和证据都没有归属的人。\"",
+      "to": "\"先定下使用者是谁，后面的问题、情境、证据才知道是在说谁。\""
+    },
+    {
+      "why": "zh copy 第三批: criteria/A1.json checkpoints[problem].why_it_matters_zh",
+      "count": {
+        "test/recording/a1-recording.txt": 34,
+        "test/recording/a1-replay.txt": 60
+      },
+      "from": "\"在困难被写清楚之前，设计没有要回应的对象。\"",
+      "to": "\"问题写清楚了，设计才知道要解决什么。\""
+    },
+    {
+      "why": "zh copy 第三批: criteria/A1.json checkpoints[context].why_it_matters_zh",
+      "count": {
+        "test/recording/a1-recording.txt": 29,
+        "test/recording/a1-replay.txt": 52
+      },
+      "from": "\"后续的设计规格要放回困难发生的条件里去检验。\"",
+      "to": "\"后面做出来的东西要放回问题发生的场合去试，所以要写清在哪儿、什么时候。\""
+    },
+    {
+      "why": "zh copy 第三批: criteria/A1.json checkpoints[justification].why_it_matters_zh",
+      "count": {
+        "test/recording/a1-recording.txt": 30,
+        "test/recording/a1-replay.txt": 72
+      },
+      "from": "\"这一项看的是你是否理解问题为什么重要，而不只是它存在。\"",
+      "to": "\"光说有这个问题不够，还要说清它为什么值得解决。\""
+    },
+    {
+      "why": "zh copy 第三批: feedback/A1.json all_clear.zh.lead",
+      "count": {},
+      "from": "\"五个检查点都有着落了。每一项背后现在都有支撑。\"",
+      "to": "\"五个检查点都确认了，每一项在草稿里都有对应的话。\""
+    },
+    {
+      "why": "zh copy 第三批: feedback/A1.json confirmation.zh.persona",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 3
+      },
+      "from": "\"✅  用户画像 已达成\\n你已经从点出一个群体，走到了描述一个具体的人，并给出了会约束成品形态的特征。\\n这对应 A1 条目中的「特定客户或目标受众」——这条标准要求一个足够明确的使用者，明确到后续每一个设计决定都能追溯回他身上。\"",
+      "to": "\"✅  用户画像 已完成\\n你写出了使用者是谁，还有使用者的特征。\\n标准要使用者写得具体，因为后面每个设计决定都要对着这个人来做。\""
+    },
+    {
+      "why": "zh copy 第三批: feedback/A1.json confirmation.zh.problem",
+      "count": {},
+      "from": "\"✅  问题陈述 已达成\\n你现在陈述的是现有处境中什么正在失效，而不是你打算做出什么。\\n这对应 A1 中的「解决问题的必要性」——这条标准要求需求先于方案存在，并且这个需求属于使用者，而不属于设计者。\"",
+      "to": "\"✅  问题陈述 已完成\\n你写出了现在哪件事出了问题，也写出了这事落在使用者身上。\\n标准要先有问题再有方案，而且问题是使用者的，不是你的。\""
+    },
+    {
+      "why": "zh copy 第三批: feedback/A1.json confirmation.zh.context",
+      "count": {},
+      "from": "\"✅  使用情境 已达成\\n你把使用者放进了一个具体时刻——他身在何处、正在做什么、困难在何时浮现。\\n这对应 A1 中说明需求的情境部分——这条标准要求问题发生在真实条件之下，因为后续的设计规格正是要放回这些条件里去检验。\"",
+      "to": "\"✅  使用情境 已完成\\n你写出了问题发生的场合：在哪儿，或者什么时候。\\n后面做出来的东西要放回这个场合去试，所以标准要这一格。\""
+    },
+    {
+      "why": "zh copy 第三批: feedback/A1.json confirmation.zh.justification",
+      "count": {},
+      "from": "\"✅  必要性论证 已达成\\n你现在不只是在描述问题，而是在说明它为什么值得被解决。\\n这对应 A1 中分量最重的「对问题重要性的判断」——展示出你理解的不只是「存在这个问题」，还有「这个问题为什么重要」。\"",
+      "to": "\"✅  必要性论证 已完成\\n你写出了这个问题不解决会付出的代价，而且这些代价确实是这个问题造成的。\\n标准要的不只是\\\"有这个问题\\\"，还有\\\"它为什么值得解决\\\"。\""
+    },
+    {
+      "why": "zh copy 第三批: feedback/A1.json confirmation.zh.evidence",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"✅  支持性证据 已达成\\n你现在用自己断言之外的东西支撑这个需求——被观察到的、被计数的，或者由他人转述的内容。\\n这对应 A1 条目中「论证」的那一半——一个被展示出来的需求，而不是一个被宣称的需求，这也是一手观察和有出处的数字在这个阶段被看作最有力支撑的原因。\"",
+      "to": "\"✅  支持性证据 已完成\\n你拿出了别人能核实的来源，而且它显示问题正在发生。\\n光说有需求不算，拿出证据才算。\""
+    }
+  ]
+}

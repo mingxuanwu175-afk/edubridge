@@ -64,8 +64,9 @@ describe("buildSubmitReport (pure client, zero AI)", () => {
     expect(report.allClear).toBe(
       "All five checkpoints are covered. Each of them now has something standing behind it. Read your draft once more, then hand it in."
     );
+    // The Chinese lead is copy batch 3 of fix round 2 (docs/copy_batches_zh.md).
     const zh = pack.feedback.all_clear!.zh;
-    expect(zh.lead + zh.sep + zh.close).toBe("五个检查点都有着落了。每一项背后现在都有支撑。自己再通读一遍，然后交上去。");
+    expect(zh.lead + zh.sep + zh.close).toBe("五个检查点都确认了，每一项在草稿里都有对应的话。自己再通读一遍，然后交上去。");
     // and a board that ships no all-clear line gets none, rather than a borrowed one
     expect(buildSubmitReport(view, ui, statuses, null).allClear).toBeNull();
     expect(report.open).toHaveLength(0);
