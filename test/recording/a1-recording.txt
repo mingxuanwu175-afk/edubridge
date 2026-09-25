@@ -23802,7 +23802,7 @@ sha256: afc376106f2111a9bfcb9b72ae2f924adcec727e859ba36ddddf4954e9d903cd
 }
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: 1ee2c9ea9b122751d9b4a22254663e39e05594c77f27f9ce93b13b2d06293b09
+sha256: ef61b9c965551b26ed40d44be712efbde51409f704554f61d15dab9a7d09fd6f
 {
   "scenario": "FA-1_artifact_on_frame",
   "request": {
@@ -26851,8 +26851,8 @@ sha256: 1ee2c9ea9b122751d9b4a22254663e39e05594c77f27f9ce93b13b2d06293b09
     "stopped": true,
     "confirmation": null,
     "revisePrompt": {
-      "en": "That is as far as the questions go for this checkpoint this round. It stays open — edit your draft and scan again to pick it up from the new text.",
-      "zh": "这一格本轮的提问先到这里。缺口仍然开着——改完草稿再扫一次，会从新的文字继续。"
+      "en": "Still open after this answer: who the user is and what the user is like.",
+      "zh": "这条回答还没能确认：使用者是谁、使用者的特征。"
     },
     "degraded": false,
     "updatedRow": null,

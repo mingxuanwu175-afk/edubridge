@@ -364,3 +364,8 @@ is like.", and `.reply.revisePrompt.zh`, to
 "这条回答还没能确认：使用者是谁、使用者的特征。" (the partial-credit branch's
 still-open form, computed from the templates and labels). The replay stays
 byte-identical: every call in it is a first attempt, never stopped.
+
+**Result (regenerated after the declaration commit `a9d6133`).** The cell
+comparison against `d6c3811` lists exactly the two declared values, with the
+declared text; the replay is byte-identical. Item 9 closes; the recording is
+re-baselined in this commit.
