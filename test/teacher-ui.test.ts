@@ -389,7 +389,8 @@ describe("the chrome: only the display block of a teacher pack crosses to the br
         expect(line).not.toContain("一所学校");
       }
     }
-    expect(buildChrome(pack, "en").provenance.startsWith("Strand wording: official MYP Design")).toBe(true);
+    // English provenance: copy batch 2 of fix round 2 (docs/copy_batches_en.md), the content ruling 1 asks for
+    expect(buildChrome(pack, "en").provenance.startsWith("Checkpoint wording comes from the official MYP Design")).toBe(true);
   });
 });
 

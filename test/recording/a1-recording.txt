@@ -13297,7 +13297,7 @@ sha256: 6f2673a6d3042f267bfbc0ae5a825b4522d6ccd81661741ba754e40f7013eaee
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
+sha256: 090f7ab1969057212913327debfdff15ac0d20057c7d8f8126068709674071ea
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -13307,7 +13307,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -13617,7 +13617,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -13919,7 +13919,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -14243,7 +14243,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -14529,7 +14529,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -14839,7 +14839,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -15141,7 +15141,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -15487,7 +15487,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -15819,7 +15819,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16105,7 +16105,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16411,7 +16411,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16723,7 +16723,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17017,7 +17017,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17295,7 +17295,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17585,7 +17585,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17917,7 +17917,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -18203,7 +18203,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -18481,7 +18481,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -18791,7 +18791,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -19101,7 +19101,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -19411,7 +19411,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -19721,7 +19721,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -20031,7 +20031,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -20341,7 +20341,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -20651,7 +20651,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -20909,7 +20909,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": true,
     "statusLabels": {
@@ -21219,7 +21219,7 @@ sha256: 60637d6416ed8986a7e3e24bee37ffedcbfbae7a5bc06094b40f72b3266fe249
     "subtitle": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
     "artifact": "Problem Statement",
     "unitNoun": "checkpoint",
-    "provenance": "Strand wording: official MYP Design assessment criteria, Criterion A, strand i.",
+    "provenance": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
     "mode": "full",
     "degraded": true,
     "statusLabels": {

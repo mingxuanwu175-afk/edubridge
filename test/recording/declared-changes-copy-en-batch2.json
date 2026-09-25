@@ -1,0 +1,81 @@
+{
+  "_note": "Fix round 2, item 10: docs/copy_batches_en.md \"Batch 2\", landed word for word (authorised to land, reviewed after launch — product owner, 2026-09-25). A field with no count occurs in neither recording; that is checked, not assumed.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "en copy Batch 2: ui.json selector.official_item",
+      "count": {},
+      "from": "\"MYP Design assessment criteria, always on\"",
+      "to": "\"MYP Design assessment criteria (always on, nothing to choose)\""
+    },
+    {
+      "why": "en copy Batch 2: ui.json selector.choose_school_first",
+      "count": {},
+      "from": "\"Choose a school first\"",
+      "to": "\"Choose a school first, then a teacher\""
+    },
+    {
+      "why": "en copy Batch 2: ui.json selector.teacher_none",
+      "count": {},
+      "from": "\"Official criteria, no teacher notes\"",
+      "to": "\"No teacher — official criteria only\""
+    },
+    {
+      "why": "en copy Batch 2: ui.json selector.no_pack",
+      "count": {},
+      "from": "\"Your teacher's task notes don't cover this part, so this check uses the official criteria only.\"",
+      "to": "\"This teacher has no extra requirements for this part, so this check uses the official criteria only.\""
+    },
+    {
+      "why": "en copy Batch 2: ui.json fixnext.all_done_teacher_title",
+      "count": {},
+      "from": "\"Your teacher's requirements still have questions to answer\"",
+      "to": "\"The official questions are done; your teacher's requirements still have questions\""
+    },
+    {
+      "why": "en copy Batch 2: ui.json submit.draft_too_long",
+      "count": {},
+      "from": "\"Your draft is over 4,000 characters. A scan reads only the first 4,000, so anything after that is not checked — including answers inserted at the end.\"",
+      "to": "\"Your draft is over 4,000 characters. Only the first 4,000 are scanned; the rest isn't checked, and neither are answers inserted at the end.\""
+    },
+    {
+      "why": "en copy Batch 2: ui.json submit.copy_failed",
+      "count": {},
+      "from": "\"Copying didn't work in this browser. Select the text and copy it yourself.\"",
+      "to": "\"Copying doesn't work in this browser. Select the text and copy it yourself.\""
+    },
+    {
+      "why": "en copy Batch 2: ui.json submit.stronger_template",
+      "count": {},
+      "from": "\"If you want it stronger before submitting: {name} is the gap to work on first.\"",
+      "to": "\"If you want to change anything before handing it in, start with {name}.\""
+    },
+    {
+      "why": "en copy Batch 2: ui.json checklist.delta_downgraded_prefix",
+      "count": {},
+      "from": "\"No longer confirmed after this re-scan:\"",
+      "to": "\"Confirmed last time, not confirmed by this scan:\""
+    },
+    {
+      "why": "en copy Batch 2: criteria/A1.json provenance_en",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      },
+      "from": "\"Strand wording: official MYP Design assessment criteria, Criterion A, strand i.\"",
+      "to": "\"Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.\""
+    },
+    {
+      "why": "en copy Batch 2: criteria/A1.json provenance_teacher_en",
+      "count": {},
+      "from": "\"Green ticks follow the official criteria as this tool reads them. Blue ticks follow your teacher's task notes.\"",
+      "to": "\"Green ticks go by the official criteria (this tool's judgment). Blue ticks go by your teacher's requirements.\""
+    },
+    {
+      "why": "en copy Batch 2: criteria/A1.json based_on_teacher_en",
+      "count": {},
+      "from": "\"Based on the official MYP Design assessment criteria, Criterion A, plus your teacher's task notes.\"",
+      "to": "\"Based on the official MYP Design assessment criteria, Criterion A, plus your teacher's requirements.\""
+    }
+  ]
+}

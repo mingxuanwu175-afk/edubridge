@@ -27,7 +27,7 @@
     "progress_template": "{satisfied} of {total} checkpoints complete",
     "delta_newly_complete_prefix": "Newly complete:",
     "delta_remaining_template": "{count} remaining",
-    "delta_downgraded_prefix": "No longer confirmed after this re-scan:",
+    "delta_downgraded_prefix": "Confirmed last time, not confirmed by this scan:",
     "evidence_prefix": "From your text:",
     "evidence_prefix_answer": "From your answer:",
     "skipped_label": "Skipped",
@@ -52,7 +52,7 @@
     "all_done_set_aside_title": "No more questions for now",
     "all_done_set_aside_body": "Every checkpoint you haven't set aside is confirmed.",
     "all_done_answers_note": "Some of them are confirmed from your answers. An answer is in your draft only once you insert it: open the Summary, insert it, then press “{scan}”.",
-    "all_done_teacher_title": "Your teacher's requirements still have questions to answer"
+    "all_done_teacher_title": "The official questions are done; your teacher's requirements still have questions"
   },
   "confirmation": {
     "continue_button": "Back to the checklist"
@@ -89,7 +89,7 @@
     "map_heading": "Your draft as a map",
     "open_heading": "What is still open",
     "skipped_note": "You chose to set this one aside.",
-    "stronger_template": "If you want it stronger before submitting: {name} is the gap to work on first.",
+    "stronger_template": "If you want to change anything before handing it in, start with {name}.",
     "answers_heading": "Your answers from this session",
     "answers_note": "Your own words from this session, exactly as you typed them. The highlighted part is what carried the checkpoint.",
     "copy_button": "Copy all as text",
@@ -111,9 +111,9 @@
     "entry_note": "Your answers, your draft as a map, and what is still open.",
     "answers_pending_template": "{names}: confirmed from your answers, not yet from your draft. Once those answers are in your draft, scan it again.",
     "names_join": ", ",
-    "draft_too_long": "Your draft is over 4,000 characters. A scan reads only the first 4,000, so anything after that is not checked — including answers inserted at the end.",
+    "draft_too_long": "Your draft is over 4,000 characters. Only the first 4,000 are scanned; the rest isn't checked, and neither are answers inserted at the end.",
     "english_reminder": "This answer is in Chinese and your draft is in English. Put it into English yourself before you hand it in.",
-    "copy_failed": "Copying didn't work in this browser. Select the text and copy it yourself."
+    "copy_failed": "Copying doesn't work in this browser. Select the text and copy it yourself."
   },
   "skip_dialog": {
     "title_template": "Skip {name}?",
@@ -141,15 +141,15 @@
     "collapsed": "Checking against the official MYP Design criteria",
     "expand": "Choose my school or teacher",
     "official_heading": "Official criteria",
-    "official_item": "MYP Design assessment criteria, always on",
+    "official_item": "MYP Design assessment criteria (always on, nothing to choose)",
     "school_heading": "School",
     "teacher_heading": "Teacher",
-    "choose_school_first": "Choose a school first",
-    "teacher_none": "Official criteria, no teacher notes",
+    "choose_school_first": "Choose a school first, then a teacher",
+    "teacher_none": "No teacher — official criteria only",
     "change": "Change",
     "chip_official": "Official criteria",
     "chip_template": "Official criteria | {school} | {task}",
-    "no_pack": "Your teacher's task notes don't cover this part, so this check uses the official criteria only.",
+    "no_pack": "This teacher has no extra requirements for this part, so this check uses the official criteria only.",
     "done": "Done",
     "not_listed": "My school isn't listed"
   },
