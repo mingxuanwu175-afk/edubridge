@@ -11,6 +11,7 @@ import { expectationAllows } from "./fixtures/student-samples";
 import { PX7_MIN_SATISFIED, RESTATES_CAUSE_KEY, pxFixturesFor } from "./fixtures/px-samples";
 import { POINTS, hardGateFailures, toRun } from "./helpers/gates";
 import { loadEnvLocal } from "./helpers/env";
+import { pxResultName } from "./helpers/battle-files";
 
 /**
  * The PX battle (fix round §五). Paid, so gated like the others:
@@ -90,9 +91,11 @@ describe.runIf(enabled)(`PX battle, phase ${PHASE}`, () => {
         subElements: run[f.id].subElements.evidence,
       })),
     }));
+    // One file per firing (fix round 2, item 5); "wx" refuses to overwrite.
     writeFileSync(
-      join(dir, `px-${PHASE}.json`),
-      JSON.stringify({ phase: PHASE, model, effort, durationMs, fails, observed, table, runs }, null, 2)
+      join(dir, pxResultName(PHASE, new Date(startedAt))),
+      JSON.stringify({ phase: PHASE, model, effort, durationMs, fails, observed, table, runs }, null, 2),
+      { flag: "wx" }
     );
     expect(fails).toEqual([]);
   });
