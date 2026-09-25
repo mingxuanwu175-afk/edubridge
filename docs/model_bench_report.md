@@ -1337,6 +1337,7 @@ DashScope 端点，`json_schema` + strict 送真实 schema，`enable_thinking:fa
 1. **GLM-5.2 不是硬门零失败**——它三轮都在 `F10.evidence` 上给 uncertain，与第七列同一格同一方向。
    前文"glm-5.2 是唯一在两族门上三轮全过的候选"**撤回**。按生产门，**没有任何候选三轮全过硬门族**。
 2. Terra / Luna 各多出 `F13.evidence` 的 `mustCause` 失守（cause 给了 elements_unlinked，须为 coherence_mismatch）。
+   （修复轮二补记）这两格可能是修复轮一查出的合并层缺陷的产物：当时一致性段不许覆盖 `elements_unlinked`（`83543d9` 修复），模型若对 evidence 报了 `frame_link: different`，修复后的合并会记 `coherence_mismatch`；评测库每格只存状态、cause、原始判定和原始引文，没有存 `frame_link`，从库里无法判定。
 
 更正后的分野不变、反而更清楚：**假 satisfied 零次的只有 glm-5.2 与 qwen-max-nothink 两列**，二者失守的都是
 同一格、同一保守方向。"与 GLM 并列"因此是精确的，不是修辞。
