@@ -438,3 +438,55 @@ every count exact, and an entry may name the rationale key it belongs to, read
 from the same scan's assessment for a row that does not carry it. Batch 4
 passed it on both files (445 and 747 changed values, all declared); with the two
 keys swapped it fails on exactly those two entries.
+
+## The teacher answer battle · the seven English stems, on `6750481`
+
+**What changed**: the teacher answer judge reads the item's English stem in its
+user message (`lib/ai/teacher.ts`, `buildTeacherAnswerUserPrompt(item.question.en, …)`),
+for every interface language. The seven stems were rewritten
+(`docs/copy_batches_en.md`, teacher pack). They are shorter, and three no longer
+carry a condition the old ones did: age and quote no longer mention the
+survey, tasks no longer says "that need a light", majority no longer asks
+whether the persona stands for most of the people in the survey. Those
+conditions still stand in the judge block (`judge.criteria`, `judge.survey`),
+which the system prompt carries and which did not move — the seven system
+prompts are byte-identical. The pack version went 3 → 4 because the answer
+cache key carries the version and not the stem. Labels and the what-to-include
+clauses (`111dab2`) never reach the judge.
+
+**What runs**: the answer family only, 15 answers × 3
+(`RUN_TEACHER_BATTLE=1 npx vitest run test/teacher-regression.test.ts -t "answer battle"`),
+`claude-sonnet-5`, effort `low`. The TF (draft) family does not run: its judge
+reads only the judge block, whose prompts did not move; its cache keys moved
+with the version, which serves nothing stale.
+
+**Prediction**: every cell where the last run put it
+(`teacher-answer-battle-2026-09-24T19-13-13-437Z.json`, every cell identical
+across its three runs):
+
+| cases | last run | prediction |
+|---|---|---|
+| the seven `*-met` (name, age, bio, tasks, characteristics, quote, majority) | M M M | met in all three |
+| the seven `*-not` | · · · | never met |
+| `TA-majority-one-detail` | · · · | never met |
+
+Where the new stems could plausibly move a reading, named in advance so a move
+there is recognised rather than explained afterwards — **no gate is widened for
+them**: majority ("Which users does your main user stand for?" invites a
+group answer, while the criterion counts at least two matching details; the
+one-detail negative is the cell most exposed); tasks (the stem no longer
+narrows to desk or light activities, the criterion still does); age and quote
+(the stems no longer point at the survey, the criterion still measures against
+it).
+
+**Decision rules, declared before firing**: the runner's gates unchanged —
+a should-not answer met in any run fails; a should-meet answer passes with at
+least two of three (a single miss is reported); every met quotes the answer
+verbatim; the mock state is deterministic. Any failure stops the round and is
+reported: no re-firing, no editing an answer, a stem or a gate. Sample size
+three.
+
+**After the battle** (whatever its result, if it is green): the English hint
+walkthrough is re-run, since the hint reads the new stems and clauses; the
+Chinese one too, since batch 2 gave the quote item's clause the survey layer the
+hint had been missing. Both are read by independent readers for the T1 rules.
