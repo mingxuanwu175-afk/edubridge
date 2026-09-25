@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { FIXTURES } from "../../test/fixtures/student-samples";
 import { fpSatisfiedFailures, hardGateFailures, type FixtureRun } from "../../test/helpers/gates";
+import type { DowngradeCause, Verdict } from "../../lib/types";
 
 /**
  * Re-gate every persisted scan store with the PRODUCTION gate code. No model
@@ -32,15 +33,23 @@ const STORES: [string, string][] = [
 ];
 const POINTS = ["persona", "problem", "context", "justification", "evidence"];
 
+/** One line of a scan store, as the bench runners persist it. */
+interface StoreRecord {
+  key: string;
+  settled?: boolean;
+  call: { run: number; fixture: string };
+  cells?: Array<{ point: string; status: Verdict; cause: DowngradeCause | null }>;
+}
+
 describe("re-gate persisted stores with production gate code", () => {
   it("prints per-run hard-gate and FP failures", () => {
     const out: string[] = [];
     for (const [label, tag] of STORES) {
       const p = `test/results/${tag}.jsonl`;
       if (!existsSync(p)) { out.push(`${label}: no store`); continue; }
-      const lines = readFileSync(p, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((r) => r.settled !== false);
+      const lines = readFileSync(p, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l) as StoreRecord).filter((r) => r.settled !== false);
       // keep-last per key; contamination is disclosed separately in the report
-      const byKey = new Map<string, any>();
+      const byKey = new Map<string, StoreRecord>();
       for (const r of lines) byKey.set(r.key, r);
       const recs = [...byKey.values()];
       out.push(`\n## ${label}  (${recs.length} keys)`);
@@ -50,10 +59,10 @@ describe("re-gate persisted stores with production gate code", () => {
         for (const f of FIXTURES) {
           const rec = recs.find((r) => r.call.run === run && r.call.fixture === f.id);
           if (!rec || !rec.cells?.length) continue;
-          const statuses: Record<string, any> = {};
-          const causes: Record<string, any> = {};
+          const statuses: Record<string, Verdict> = {};
+          const causes: Record<string, DowngradeCause | null> = {};
           for (const p of POINTS) {
-            const c = rec.cells.find((x: any) => x.point === p);
+            const c = rec.cells.find((x) => x.point === p);
             statuses[p] = c?.status ?? "missing";
             causes[p] = c?.cause ?? null;
           }
