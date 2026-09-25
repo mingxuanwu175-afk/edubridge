@@ -186,7 +186,10 @@ describe("selectRationale", () => {
       status: "missing",
       coldStart: true,
     });
-    expect(text).toContain("Nothing in the text yet names a person");
+    // the branch, not the words (copy batch 4 rewrote the words)
+    const cs = pack.feedback.rationale.en.cold_start.persona as Record<string, string>;
+    expect(text).toBe(cs.default);
+    expect(text).not.toBe(cs.if_solution_as_problem);
   });
 
   it("cold start persona switches to the build-intent variant on solution_as_problem", () => {
@@ -197,7 +200,9 @@ describe("selectRationale", () => {
       coldStart: true,
       coldStartReasonCode: "solution_as_problem",
     });
-    expect(text).toContain("names something to be made");
+    const cs = pack.feedback.rationale.en.cold_start.persona as Record<string, string>;
+    expect(text).toBe(cs.if_solution_as_problem);
+    expect(text).not.toBe(cs.default);
   });
 
   it("unsourced_claim branches on whether the text carries a statistic (addendum §4; fix round §四)", () => {
@@ -209,7 +214,8 @@ describe("selectRationale", () => {
       reasonCode: "unsourced_claim",
       textHasQuantifiedClaim: true,
     });
-    expect(quantified).toContain("quantified claim");
+    const uc = pack.feedback.rationale.en.evidence.reason_codes!.unsourced_claim as { default: string; quantified: string };
+    expect(quantified).toBe(uc.quantified);
     const plain = selectRationale(pack.feedback, "en", {
       ...base,
       pointId: "evidence",
@@ -217,7 +223,8 @@ describe("selectRationale", () => {
       anchorStatus: "satisfied",
       reasonCode: "unsourced_claim",
     });
-    expect(plain).toContain("affects many people");
+    expect(plain).toBe(uc.default);
+    expect(uc.default).not.toBe(uc.quantified);
   });
 
   it("anchor branch picks the right string", () => {
@@ -227,14 +234,16 @@ describe("selectRationale", () => {
       status: "missing",
       anchorStatus: "satisfied",
     });
-    expect(sat).toContain("You described what the problem is");
+    const jm = pack.feedback.rationale.en.justification.missing;
+    expect(sat).toBe(jm.anchor_satisfied);
     const unsat = selectRationale(pack.feedback, "en", {
       ...base,
       pointId: "justification",
       status: "missing",
       anchorStatus: "missing",
     });
-    expect(unsat).toContain("no defined problem was detected");
+    expect(unsat).toBe(jm.anchor_unsatisfied);
+    expect(jm.anchor_satisfied).not.toBe(jm.anchor_unsatisfied);
   });
 
   it("every resolvable rationale key resolves in BOTH languages (W1)", () => {

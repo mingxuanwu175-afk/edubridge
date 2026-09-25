@@ -1,0 +1,396 @@
+{
+  "_note": "Fix round 2, item 10: docs/copy_batches_en.md \"Batch 4\", landed word for word (authorised to land, reviewed after launch — product owner, 2026-09-25). A field with no count occurs in neither recording; that is checked, not assumed. Keys that share one old sentence carry rationaleKey and are checked cell by cell (scripts/recording-cells.mjs --declared).",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.justification.anchor_missing",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"Reasoning about why solving this matters was detected, but the problem it argues for is not stated in this text.\"",
+      "to": "\"A reason why it's worth solving was detected, but the problem it argues for wasn't found.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.justification.anchor_unconfirmed",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"Reasoning about why solving this matters was detected, but the problem it argues for was not confirmed in this text.\"",
+      "to": "\"A reason why it's worth solving was detected, but the problem it argues for isn't confirmed yet.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.persona.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 12
+      },
+      "from": "\"A possible user was mentioned, but this scan could not confirm a particular person or group.\"",
+      "to": "\"Someone who might be the user was mentioned, but this scan couldn't confirm a specific person or group.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.problem.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 14
+      },
+      "from": "\"A difficulty was detected, but this scan could not confirm what fails, or for whom.\"",
+      "to": "\"A difficulty was detected, but this scan couldn't confirm what's going wrong, or for whom.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.context.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 22
+      },
+      "from": "\"A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.\"",
+      "to": "\"A setting was detected, but this scan couldn't confirm it's the setting where the problem happens.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.justification.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 10,
+        "test/recording/a1-replay.txt": 28
+      },
+      "from": "\"Reasoning about why this matters was detected, but could not be confirmed from the text alone.\"",
+      "to": "\"A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.*.span_verification_failed",
+      "count": {
+        "test/recording/a1-recording.txt": 6
+      },
+      "from": "\"The sentence this judgment relied on was not found in your text, so this checkpoint is held as not confirmed.\"",
+      "to": "\"The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.evidence.benefit_source_only",
+      "count": {
+        "test/recording/a1-recording.txt": 7,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening.\"",
+      "to": "\"A source was detected, but it speaks to why the problem is worth solving, not to the problem happening.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.evidence.artifact_reference",
+      "count": {},
+      "from": "\"A reference to a photo or attachment was detected, but the item itself is not in the scanned text, so it cannot be checked here.\"",
+      "to": "\"The text refers to a photo or attachment, but the photo itself isn't in the scanned text, so it can't be checked.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.context.artifact_reference",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"A photo or attachment was pointed to as the setting, but the item itself is not in the scanned text, so it cannot be checked here.\"",
+      "to": "\"The setting is shown through a photo or attachment, but the photo itself isn't in the scanned text, so it can't be checked.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.justification.coherence_mismatch",
+      "count": {
+        "test/recording/a1-replay.txt": 2
+      },
+      "from": "\"A consequence was detected, but it follows from a different matter from the problem stated in your text.\"",
+      "to": "\"A consequence was detected, but it doesn't follow from the problem in your text.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.answer.evidence.artifact_reference",
+      "count": {
+        "test/recording/a1-recording.txt": 3,
+        "test/recording/a1-replay.txt": 12
+      },
+      "from": "\"A reference to a photo or attachment was detected, but only text can be read here, so the item itself cannot be checked.\"",
+      "to": "\"The answer refers to a photo or attachment, and only text can be read here, so it can't be checked.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.answer.context.artifact_reference",
+      "count": {},
+      "from": "\"A photo or attachment was pointed to as the setting, but only text can be read here, so the item itself cannot be checked.\"",
+      "to": "\"The answer shows the setting through a photo or attachment, and only text can be read here, so it can't be checked.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.answer.shared.span_verification_failed",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"The sentence this judgment relied on was not found in this answer, so the checkpoint is held as not confirmed.\"",
+      "to": "\"The sentence this judgment quoted wasn't found in your answer, so this one counts as not confirmed.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.persona.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 54
+      },
+      "from": "\"A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.\"",
+      "to": "\"A person and a detail were each detected, but this scan couldn't confirm they're about the same user.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.problem.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 29,
+        "test/recording/a1-replay.txt": 55
+      },
+      "from": "\"A difficulty and a user were each detected, but this scan could not confirm the difficulty is stated as theirs.\"",
+      "to": "\"A difficulty and a user were each detected, but this scan couldn't confirm the difficulty is this user's.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.context.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      },
+      "from": "\"A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use.\"",
+      "to": "\"A place and a time were each detected, but this scan couldn't confirm they're the same moment of use.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.justification.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 50
+      },
+      "from": "\"A consequence and the problem were each detected, but this scan could not confirm the consequence follows from that problem.\"",
+      "to": "\"A consequence and the problem were each detected, but this scan couldn't confirm the consequence comes from that problem.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json by_cause.evidence.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 58
+      },
+      "from": "\"A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring.\"",
+      "to": "\"A source and the problem were each detected, but this scan couldn't confirm the source shows that problem happening.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json cold_start.persona.default",
+      "count": {
+        "test/recording/a1-recording.txt": 8
+      },
+      "from": "\"No description of a specific user was detected. Nothing in the text yet names a person or group who would use a solution.\"",
+      "to": "\"No specific user was detected. The text doesn't yet say who this is for.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json cold_start.persona.if_solution_as_problem",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it.\"",
+      "to": "\"No specific user was detected. Something to be made was detected, but not who would use it.\"",
+      "rationaleKey": "cold_start.persona.if_solution_as_problem"
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json cold_start.problem",
+      "count": {
+        "test/recording/a1-recording.txt": 12,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"No definition of the problem was detected. The text states an intention to build, and does not state what is going wrong for anyone right now.\"",
+      "to": "\"No problem was detected, and nothing about who is running into what right now.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json cold_start.context",
+      "count": {
+        "test/recording/a1-recording.txt": 12,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"No description of the usage scenario was detected. Nobody has been placed in a situation yet.\"",
+      "to": "\"No setting for the problem was detected — nothing about where or when.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json cold_start.justification",
+      "count": {
+        "test/recording/a1-recording.txt": 12,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"No explanation of the problem's importance was detected. Nothing in the text states what is at stake.\"",
+      "to": "\"Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json cold_start.evidence",
+      "count": {
+        "test/recording/a1-recording.txt": 12,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"No data or observation was detected. Nothing outside your own statement stands behind what you wrote.\"",
+      "to": "\"No data, observations or other people's words were detected.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json persona.missing.anchor_na",
+      "count": {
+        "test/recording/a1-recording.txt": 10,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it.\"",
+      "to": "\"No specific user was detected — no one this is for.\"",
+      "rationaleKey": "persona.missing.anchor_na"
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json problem.missing.anchor_satisfied",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"You described who the user is, but did not state what is going wrong for them right now. The text identifies a person, and does not identify a difficulty in their current situation.\"",
+      "to": "\"Who the user is was detected, but not what difficulty they're running into right now.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json problem.missing.anchor_unsatisfied",
+      "count": {
+        "test/recording/a1-recording.txt": 8,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"No definition of the problem was detected, and no specific user was detected either. The text says what would be made, and does not say who is facing what failure.\"",
+      "to": "\"No problem was detected, and no specific user either.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json problem.reason_codes.solution_as_problem",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"You described what you intend to build, but did not describe what is failing without it. The text names a product, and does not name a difficulty that product would answer.\"",
+      "to": "\"Something to be made was detected, but not what's going wrong right now, before it exists.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json problem.reason_codes.attribute_wish",
+      "count": {},
+      "from": "\"You described a quality you want the solution to have, but did not describe the difficulty that quality would resolve. A desired property was detected; an unmet need was not.\"",
+      "to": "\"A feature the product should have was detected, but not the difficulty that feature would solve.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json context.missing.anchor_satisfied",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"You described who the user is, but did not explain the specific situation in which they encounter this problem.\"",
+      "to": "\"Who the user is was detected, but not the setting where the problem happens.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json context.missing.anchor_unsatisfied",
+      "count": {
+        "test/recording/a1-recording.txt": 10,
+        "test/recording/a1-replay.txt": 8
+      },
+      "from": "\"No description of the usage scenario was detected, and no specific user was detected either. The text does not place anyone anywhere.\"",
+      "to": "\"No setting for the problem was detected, and no specific user either.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json context.reason_codes.context_is_persona_attribute",
+      "count": {},
+      "from": "\"You listed the surroundings as a fact about the user, but did not describe them as the moment the difficulty happens. A place was detected; an occasion was not.\"",
+      "to": "\"A place was detected, but it's written as a fact about the user, not as the moment the problem happens.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json justification.missing.anchor_satisfied",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"You described what the problem is; what happens if it stays unsolved was not detected in this scan.\"",
+      "to": "\"The problem was detected, but not what happens if it stays unsolved.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json justification.missing.anchor_unsatisfied",
+      "count": {
+        "test/recording/a1-recording.txt": 8,
+        "test/recording/a1-replay.txt": 12
+      },
+      "from": "\"No explanation of the problem's importance was detected, and no defined problem was detected either. The text does not state what is at stake.\"",
+      "to": "\"Nothing about why the problem is worth solving was detected, and no clearly stated problem either.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json justification.reason_codes.restates_cause",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 18
+      },
+      "from": "\"What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.\"",
+      "to": "\"An explanation of why the problem happens was detected, but this scan couldn't confirm what happens if it stays unsolved.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json evidence.missing.anchor_satisfied",
+      "count": {
+        "test/recording/a1-replay.txt": 12
+      },
+      "from": "\"You described what the problem is, and no personal observation, data, or feedback from others was detected. The problem currently rests on your own statement alone.\"",
+      "to": "\"The problem was detected, but no observations, data or other people's words.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json evidence.missing.anchor_unsatisfied",
+      "count": {
+        "test/recording/a1-recording.txt": 8,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"No data or observation was detected, and no defined problem was detected either. The text asserts a situation with nothing standing behind the assertion.\"",
+      "to": "\"No data or observations were detected, and no clearly stated problem either.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json evidence.reason_codes.self_rating",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"Numbers were detected in what you wrote, and they describe a preference rather than the problem. The figures record what the user wants, and do not record how often or how badly the difficulty occurs.\"",
+      "to": "\"Numbers were detected, but they say what people like, not how often or how badly the problem happens.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json evidence.reason_codes.unsourced_claim.default",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 6
+      },
+      "from": "\"You wrote that this affects many people, but did not state how that quantity was arrived at. A scale was claimed; nothing was detected that establishes it.\"",
+      "to": "\"A claim that many people are affected was detected, but not where that number comes from.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json evidence.reason_codes.unsourced_claim.quantified",
+      "count": {},
+      "from": "\"A quantified claim was detected, but no source for it was detected — no survey, measurement, or photograph that anyone could check. Numbers without a traceable origin do not function as evidence.\"",
+      "to": "\"A claim with numbers in it was detected, but not where the numbers come from.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json persona",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      },
+      "from": "\"Who this design serves is not yet settled on the page — later decisions have no one they can be traced back to.\"",
+      "to": "\"Who this design is for isn't settled in the draft yet.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json problem",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      },
+      "from": "\"The draft leans on a plan to make something; the failure that plan answers is not yet shown.\"",
+      "to": "\"What's going wrong right now isn't clear in the draft yet.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json context",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      },
+      "from": "\"When and where the difficulty appears is not yet on the page, so the conditions the design must survive are unstated.\"",
+      "to": "\"Where and when the problem happens isn't clear in the draft yet.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json justification",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      },
+      "from": "\"What this problem costs — what is lost while it stays unsolved — is not yet shown.\"",
+      "to": "\"What happens if this problem stays unsolved isn't clear in the draft yet.\""
+    },
+    {
+      "why": "en copy Batch 4: feedback/A1.json evidence",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      },
+      "from": "\"So far the need rests on your statement alone; nothing counted, observed, or reported by others stands behind it yet.\"",
+      "to": "\"Evidence other people can check isn't confirmed in the draft yet.\""
+    }
+  ]
+}

@@ -5,48 +5,48 @@
     "en": {
       "by_cause": {
         "_when": "J1 honest-explanation pipeline: selected when merge recorded a downgrade cause. Spec-final wording (V1_SPRINT1_SPEC J1.6) except context.duplicate_span, builder-drafted for the pre-existing distinct-span gate (pause-3 review).",
-        "justification.anchor_missing": "Reasoning about why solving this matters was detected, but the problem it argues for is not stated in this text.",
-        "justification.anchor_unconfirmed": "Reasoning about why solving this matters was detected, but the problem it argues for was not confirmed in this text.",
+        "justification.anchor_missing": "A reason why it's worth solving was detected, but the problem it argues for wasn't found.",
+        "justification.anchor_unconfirmed": "A reason why it's worth solving was detected, but the problem it argues for isn't confirmed yet.",
         "_status_model_uncertain": "The four rows below were added 2026-08-07 after the J7 battle measured 403 model_uncertain verdicts, 271 of which fell through to anchor-keyed copy that asserts a specific absence. In one case F8 evidence was told the writer had referred to nobody outside themselves, while their uncle and three neighbours sat on the page. J1 had given only justification a model_uncertain row; the other four checkpoints were a spec omission. Each row asserts ONLY what the trigger actually guarantees: something of the right kind was mentioned, and this scan could not confirm it.",
-        "persona.model_uncertain": "A possible user was mentioned, but this scan could not confirm a particular person or group.",
-        "problem.model_uncertain": "A difficulty was detected, but this scan could not confirm what fails, or for whom.",
-        "context.model_uncertain": "A situation was detected, but this scan could not confirm it as the occasion when the difficulty appears.",
+        "persona.model_uncertain": "Someone who might be the user was mentioned, but this scan couldn't confirm a specific person or group.",
+        "problem.model_uncertain": "A difficulty was detected, but this scan couldn't confirm what's going wrong, or for whom.",
+        "context.model_uncertain": "A setting was detected, but this scan couldn't confirm it's the setting where the problem happens.",
         "evidence.model_uncertain": "Possible support was detected, but this scan could not confirm it as evidence that the problem is happening.",
-        "justification.model_uncertain": "Reasoning about why this matters was detected, but could not be confirmed from the text alone.",
-        "*.span_verification_failed": "The sentence this judgment relied on was not found in your text, so this checkpoint is held as not confirmed.",
+        "justification.model_uncertain": "A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.",
+        "*.span_verification_failed": "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
         "problem.label_domain": "A difficulty was detected inside a list of persona details. A problem statement of its own was not detected outside that list.",
-        "evidence.benefit_source_only": "A source was detected, but it supports why solving this matters — it was not read here as showing that the problem itself is happening.",
-        "evidence.artifact_reference": "A reference to a photo or attachment was detected, but the item itself is not in the scanned text, so it cannot be checked here.",
-        "context.artifact_reference": "A photo or attachment was pointed to as the setting, but the item itself is not in the scanned text, so it cannot be checked here.",
+        "evidence.benefit_source_only": "A source was detected, but it speaks to why the problem is worth solving, not to the problem happening.",
+        "evidence.artifact_reference": "The text refers to a photo or attachment, but the photo itself isn't in the scanned text, so it can't be checked.",
+        "context.artifact_reference": "The setting is shown through a photo or attachment, but the photo itself isn't in the scanned text, so it can't be checked.",
         "context.coherence_mismatch": "A situation was detected, but it describes a different matter from the problem stated in your text.",
         "evidence.coherence_mismatch": "A source was detected, but it concerns a different matter from the problem stated in your text.",
-        "justification.coherence_mismatch": "A consequence was detected, but it follows from a different matter from the problem stated in your text.",
+        "justification.coherence_mismatch": "A consequence was detected, but it doesn't follow from the problem in your text.",
         "context.duplicate_span": "The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed.",
         "justification.duplicate_span": "The words carrying the reason are the same words that state the problem, so why it matters was not confirmed on its own.",
         "_status_answer_path": "The three rows below are ANSWER-PATH variants (Sprint 2 Batch 0). The scan-path rows they replace contain path-specific deixis ('the scanned text') that is untrue after a student answers a question. Referenced explicitly from ANSWER_COPY_TABLE in lib/answer-copy.ts; nothing inherits them.",
-        "answer.evidence.artifact_reference": "A reference to a photo or attachment was detected, but only text can be read here, so the item itself cannot be checked.",
-        "answer.context.artifact_reference": "A photo or attachment was pointed to as the setting, but only text can be read here, so the item itself cannot be checked.",
-        "answer.shared.span_verification_failed": "The sentence this judgment relied on was not found in this answer, so the checkpoint is held as not confirmed.",
-        "persona.elements_unlinked": "A person and a distinguishing detail were each detected, but this scan could not confirm they describe one user.",
-        "problem.elements_unlinked": "A difficulty and a user were each detected, but this scan could not confirm the difficulty is stated as theirs.",
-        "context.elements_unlinked": "A place and an occasion were each detected, but this scan could not confirm they describe the same moment of use.",
-        "justification.elements_unlinked": "A consequence and the problem were each detected, but this scan could not confirm the consequence follows from that problem.",
-        "evidence.elements_unlinked": "A source and the problem were each detected, but this scan could not confirm the source shows that problem occurring."
+        "answer.evidence.artifact_reference": "The answer refers to a photo or attachment, and only text can be read here, so it can't be checked.",
+        "answer.context.artifact_reference": "The answer shows the setting through a photo or attachment, and only text can be read here, so it can't be checked.",
+        "answer.shared.span_verification_failed": "The sentence this judgment quoted wasn't found in your answer, so this one counts as not confirmed.",
+        "persona.elements_unlinked": "A person and a detail were each detected, but this scan couldn't confirm they're about the same user.",
+        "problem.elements_unlinked": "A difficulty and a user were each detected, but this scan couldn't confirm the difficulty is this user's.",
+        "context.elements_unlinked": "A place and a time were each detected, but this scan couldn't confirm they're the same moment of use.",
+        "justification.elements_unlinked": "A consequence and the problem were each detected, but this scan couldn't confirm the consequence comes from that problem.",
+        "evidence.elements_unlinked": "A source and the problem were each detected, but this scan couldn't confirm the source shows that problem happening."
       },
       "cold_start": {
         "_when": "all five checkpoints missing; overrides all other rationale. persona uses the if_solution_as_problem variant when the problem checkpoint carries reason_code solution_as_problem (addendum v1.2 §7).",
         "persona": {
-          "default": "No description of a specific user was detected. Nothing in the text yet names a person or group who would use a solution.",
-          "if_solution_as_problem": "No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it."
+          "default": "No specific user was detected. The text doesn't yet say who this is for.",
+          "if_solution_as_problem": "No specific user was detected. Something to be made was detected, but not who would use it."
         },
-        "problem": "No definition of the problem was detected. The text states an intention to build, and does not state what is going wrong for anyone right now.",
-        "context": "No description of the usage scenario was detected. Nobody has been placed in a situation yet.",
-        "justification": "No explanation of the problem's importance was detected. Nothing in the text states what is at stake.",
-        "evidence": "No data or observation was detected. Nothing outside your own statement stands behind what you wrote."
+        "problem": "No problem was detected, and nothing about who is running into what right now.",
+        "context": "No setting for the problem was detected — nothing about where or when.",
+        "justification": "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
+        "evidence": "No data, observations or other people's words were detected."
       },
       "persona": {
         "missing": {
-          "anchor_na": "No description of a specific user was detected. What you wrote names something to be made, and does not name a person who would use it."
+          "anchor_na": "No specific user was detected — no one this is for."
         },
         "uncertain": {
           "anchor_na": "You named who this is for, but did not describe anything that separates this person from anyone else — an age, a role, a daily routine, or a limitation they live with.",
@@ -55,8 +55,8 @@
       },
       "problem": {
         "missing": {
-          "anchor_satisfied": "You described who the user is, but did not state what is going wrong for them right now. The text identifies a person, and does not identify a difficulty in their current situation.",
-          "anchor_unsatisfied": "No definition of the problem was detected, and no specific user was detected either. The text says what would be made, and does not say who is facing what failure."
+          "anchor_satisfied": "Who the user is was detected, but not what difficulty they're running into right now.",
+          "anchor_unsatisfied": "No problem was detected, and no specific user either."
         },
         "uncertain": {
           "anchor_satisfied": "You described who the user is and pointed at a difficulty, but did not state what specifically fails, or at what moment it fails.",
@@ -64,14 +64,14 @@
           "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         },
         "reason_codes": {
-          "solution_as_problem": "You described what you intend to build, but did not describe what is failing without it. The text names a product, and does not name a difficulty that product would answer.",
-          "attribute_wish": "You described a quality you want the solution to have, but did not describe the difficulty that quality would resolve. A desired property was detected; an unmet need was not."
+          "solution_as_problem": "Something to be made was detected, but not what's going wrong right now, before it exists.",
+          "attribute_wish": "A feature the product should have was detected, but not the difficulty that feature would solve."
         }
       },
       "context": {
         "missing": {
-          "anchor_satisfied": "You described who the user is, but did not explain the specific situation in which they encounter this problem.",
-          "anchor_unsatisfied": "No description of the usage scenario was detected, and no specific user was detected either. The text does not place anyone anywhere."
+          "anchor_satisfied": "Who the user is was detected, but not the setting where the problem happens.",
+          "anchor_unsatisfied": "No setting for the problem was detected, and no specific user either."
         },
         "uncertain": {
           "anchor_satisfied": "You described who the user is and where this happens, but did not describe what they are doing at the moment the difficulty appears, or how often it appears.",
@@ -79,13 +79,13 @@
           "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         },
         "reason_codes": {
-          "context_is_persona_attribute": "You listed the surroundings as a fact about the user, but did not describe them as the moment the difficulty happens. A place was detected; an occasion was not."
+          "context_is_persona_attribute": "A place was detected, but it's written as a fact about the user, not as the moment the problem happens."
         }
       },
       "justification": {
         "missing": {
-          "anchor_satisfied": "You described what the problem is; what happens if it stays unsolved was not detected in this scan.",
-          "anchor_unsatisfied": "No explanation of the problem's importance was detected, and no defined problem was detected either. The text does not state what is at stake."
+          "anchor_satisfied": "The problem was detected, but not what happens if it stays unsolved.",
+          "anchor_unsatisfied": "Nothing about why the problem is worth solving was detected, and no clearly stated problem either."
         },
         "uncertain": {
           "anchor_satisfied": "You described what the problem is and stated that it matters; what follows from it — what the user loses, or what gets worse the longer it continues — was not confirmed in this scan.",
@@ -94,14 +94,14 @@
         },
         "reason_codes": {
           "_status_restates_problem": "unreachable_by_construction_2026-08-07 — kept on purpose. Unreachability is a property of the current gate topology (J1.8 veto with a consequence token, L1 absence lock without one, cause-first copy on the distinct-span path), not of this sentence. Any future change to the lexicon or the veto's scope could revive the route, and an already-audited honest string catching it beats falling back to generic copy. test/honest_pipeline.test.ts pins the unreachability exhaustively, so a topology change turns the test red and forces a conscious re-ruling.",
-          "restates_cause": "What you wrote was read as explaining why the problem exists, rather than why it is worth solving. This scan found the origin of the situation, and did not find its consequences.",
+          "restates_cause": "An explanation of why the problem happens was detected, but this scan couldn't confirm what happens if it stays unsolved.",
           "restates_problem": "The second statement here was read as the problem in different words — nothing was detected yet about what comes of it."
         }
       },
       "evidence": {
         "missing": {
-          "anchor_satisfied": "You described what the problem is, and no personal observation, data, or feedback from others was detected. The problem currently rests on your own statement alone.",
-          "anchor_unsatisfied": "No data or observation was detected, and no defined problem was detected either. The text asserts a situation with nothing standing behind the assertion."
+          "anchor_satisfied": "The problem was detected, but no observations, data or other people's words.",
+          "anchor_unsatisfied": "No data or observations were detected, and no clearly stated problem either."
         },
         "uncertain": {
           "anchor_satisfied": "You referred to your own experience of this problem, but did not refer to anyone outside yourself who has met it or confirmed it.",
@@ -109,10 +109,10 @@
           "_status": "unreachable_by_construction_2026-08-07 — since every uncertain verdict now carries a cause (a specific gate, or model_uncertain as the floor) and cause-keyed copy is resolved first, this branch is no longer reachable. Kept, not deleted: unreachability is a property of the gate topology, not of these sentences, and test/honest_pipeline.test.ts pins it so a topology change turns red instead of silently reviving copy that asserts a specific absence."
         },
         "reason_codes": {
-          "self_rating": "Numbers were detected in what you wrote, and they describe a preference rather than the problem. The figures record what the user wants, and do not record how often or how badly the difficulty occurs.",
+          "self_rating": "Numbers were detected, but they say what people like, not how often or how badly the problem happens.",
           "unsourced_claim": {
-            "default": "You wrote that this affects many people, but did not state how that quantity was arrived at. A scale was claimed; nothing was detected that establishes it.",
-            "quantified": "A quantified claim was detected, but no source for it was detected — no survey, measurement, or photograph that anyone could check. Numbers without a traceable origin do not function as evidence."
+            "default": "A claim that many people are affected was detected, but not where that number comes from.",
+            "quantified": "A claim with numbers in it was detected, but not where the numbers come from."
           }
         }
       }
@@ -251,11 +251,11 @@
   "submit_perception": {
     "_shape": "the reader-perspective translation for the submit read (PRD V1.5 §4.6): what the draft leaves unshown while this gap stays open. Varied sentence openings on purpose (Batch 0 de-homogenization); never predicts outcomes.",
     "en": {
-      "persona": "Who this design serves is not yet settled on the page — later decisions have no one they can be traced back to.",
-      "problem": "The draft leans on a plan to make something; the failure that plan answers is not yet shown.",
-      "context": "When and where the difficulty appears is not yet on the page, so the conditions the design must survive are unstated.",
-      "justification": "What this problem costs — what is lost while it stays unsolved — is not yet shown.",
-      "evidence": "So far the need rests on your statement alone; nothing counted, observed, or reported by others stands behind it yet."
+      "persona": "Who this design is for isn't settled in the draft yet.",
+      "problem": "What's going wrong right now isn't clear in the draft yet.",
+      "context": "Where and when the problem happens isn't clear in the draft yet.",
+      "justification": "What happens if this problem stays unsolved isn't clear in the draft yet.",
+      "evidence": "Evidence other people can check isn't confirmed in the draft yet."
     },
     "zh": {
       "persona": "这个设计是为谁做的，草稿里还没落定。",

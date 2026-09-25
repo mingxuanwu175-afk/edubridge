@@ -36,8 +36,10 @@ describe("a quantified claim is a statistic, not a digit", () => {
       coldStartReasonCode: null,
       cause: null,
     });
-    expect(text).not.toContain("quantified claim");
-    expect(text).toContain("affects many people");
+    // the branch, not the words (copy batch 4 rewrote the words)
+    const uc = pack.feedback.rationale.en.evidence.reason_codes!.unsourced_claim as { default: string; quantified: string };
+    expect(text).toBe(uc.default);
+    expect(text).not.toBe(uc.quantified);
   });
 
   it("a real statistic with no source still is one", () => {
@@ -52,7 +54,9 @@ describe("a quantified claim is a statistic, not a digit", () => {
       coldStartReasonCode: null,
       cause: null,
     });
-    expect(text).toContain("quantified claim");
+    const uc = pack.feedback.rationale.en.evidence.reason_codes!.unsourced_claim as { default: string; quantified: string };
+    expect(text).toBe(uc.quantified);
+    expect(text).not.toBe(uc.default);
   });
 
   it("the shapes it knows, and the ones it does not", () => {
