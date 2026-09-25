@@ -32,21 +32,51 @@ import type { DowngradeCause, JudgmentRules, ProjectFrame } from "./types";
  *
  * Measured consequence of NOT doing this: with the scan path's order ported
  * verbatim, artifact_reference is a factual-gate cause and coherence only
- * overwrites null / benefit_source_only / model_uncertain (merge.ts:326-330),
+ * overwrites the causes ranked below it (lib/cause-priority.ts mayOverwrite),
  * so an off-frame photo answer resolves to artifact_reference every time. The
  * "different subject" reading is unreachable by construction, not by sampling.
  * ─────────────────────────────────────────────────────────────────────────
  */
 
 /** Answer-path order. Deliberately NOT lib/types.ts DOWNGRADE_CAUSE_PRIORITY. */
-export const ANSWER_CAUSE_PRIORITY: DowngradeCause[] = [
+export const ANSWER_CAUSE_PRIORITY = [
   "span_verification_failed",
   "coherence_mismatch",
   "artifact_reference",
   "label_domain",
   "benefit_source_only",
   "model_uncertain",
-];
+] as const satisfies readonly DowngradeCause[];
+
+/**
+ * A cause this path can rank. A gate below can only record one of these: a
+ * cause outside the table is a type error, not a runtime surprise.
+ */
+export type AnswerCause = (typeof ANSWER_CAUSE_PRIORITY)[number];
+
+const ANSWER_RANK = new Map<DowngradeCause, number>(ANSWER_CAUSE_PRIORITY.map((c, i) => [c, i]));
+
+/**
+ * The one cause to report: the highest-ranked of those that applied, or null
+ * when none did (a plain miss).
+ *
+ * Fix round 2, item 2: this replaced `ANSWER_CAUSE_PRIORITY.find(...) ?? null`,
+ * under which a recorded cause the table did not name came out as null — and a
+ * null cause is rendered by the null-cause sentences (all halves lit, partial
+ * credit, the per-checkpoint absence claim), none of which names the cause
+ * that actually applied: the false-explanation shape invariant 8 forbids. The
+ * type above now refuses such a cause at compile time; if one still arrives at
+ * run time, this throws, and the route degrades honestly instead.
+ */
+export function pickAnswerCause(applied: readonly AnswerCause[]): AnswerCause | null {
+  let best: AnswerCause | null = null;
+  for (const c of applied) {
+    const r = ANSWER_RANK.get(c);
+    if (r === undefined) throw new Error(`cause "${c}" is not in ANSWER_CAUSE_PRIORITY`);
+    if (best === null || r < ANSWER_RANK.get(best)!) best = c;
+  }
+  return best;
+}
 
 /*
  * Which reason codes each checkpoint may carry, and which checkpoints the
@@ -130,26 +160,27 @@ export interface AnswerAssessment {
   /** sub-element states the answers now supply; never gates anything */
   subElements: Record<string, "present" | "absent" | "unclear">;
   /** the true reason it did not carry, or null for a plain miss */
-  cause: DowngradeCause | null;
+  cause: AnswerCause | null;
   /** every cause that applied, before priority resolution — for battle reports */
-  applied: DowngradeCause[];
+  applied: AnswerCause[];
 }
 
 /**
  * Apply the answer-path gates and resolve one honest cause.
  *
  * Causes are COLLECTED first and resolved by priority afterwards, rather than
- * assigned by evaluation order. The scan path can rely on ordering because its
- * gates only fire on still-satisfied verdicts; here a gate must be able to
- * explain a verdict the model already called "missing" (an off-frame answer is
- * usually reported missing anyway — it still deserves the coherence reading
- * rather than a generic absence claim), so ordering alone would not encode the
- * ruling. Collect-then-rank makes the priority explicit and testable.
+ * assigned by evaluation order. A gate here must be able to explain a verdict
+ * the model already called "missing" (an off-frame answer is usually reported
+ * missing anyway — it still deserves the coherence reading rather than a
+ * generic absence claim), so ordering alone would not encode the ruling.
+ * Collect-then-rank makes the priority explicit and testable. (The scan path
+ * once claimed it could rely on ordering; it could not, and since fix round 2
+ * every cause write there asks lib/cause-priority.ts instead.)
  */
 export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   const { checkpointId, ai, answers, draftText, frame, rules } = input;
 
-  const applied: DowngradeCause[] = [];
+  const applied: AnswerCause[] = [];
   // A gate that "vetoes" forbids satisfied outright. A gate that only explains
   // attaches its cause without touching a verdict the model already reached.
   let veto = false;
@@ -230,10 +261,7 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   const status: "satisfied" | "missing" =
     ai.verdict === "satisfied" && !veto && spanOk ? "satisfied" : "missing";
 
-  const cause =
-    status === "satisfied"
-      ? null
-      : (ANSWER_CAUSE_PRIORITY.find((c) => applied.includes(c)) ?? null);
+  const cause = status === "satisfied" ? null : pickAnswerCause(applied);
 
   return {
     status,

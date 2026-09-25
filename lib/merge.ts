@@ -13,8 +13,8 @@ import { selectPriority } from "./priority";
 import { carriedPointIds, sentenceContaining } from "./carry";
 import { draftHash } from "./frame";
 import { allSubElementsPresent } from "./subelements";
+import { mayOverwrite } from "./cause-priority";
 import {
-  DOWNGRADE_CAUSE_PRIORITY,
   type AnalysisResult,
   type DowngradeCause,
   type PointAssessment,
@@ -22,20 +22,6 @@ import {
   type PreviousAssessment,
   type Verdict,
 } from "./types";
-
-/**
- * What the coherence section may overwrite: null, and every cause the priority
- * table ranks below coherence_mismatch. Derived, never listed by hand — the
- * hand-written list this replaces missed elements_unlinked when that cause
- * joined the table (2026-08-08), and battle B's F13 found it on 2026-09-23: a
- * context the model placed in a different project kept elements_unlinked as
- * its cause, so the frame_link it reported reached neither the gate nor
- * question targeting. (What the row SAYS is decided later and separately: with
- * every half lit, ChecklistRow shows the all-lit sentence whatever the cause.)
- */
-const COHERENCE_MAY_OVERWRITE: ReadonlySet<DowngradeCause> = new Set(
-  DOWNGRADE_CAUSE_PRIORITY.slice(DOWNGRADE_CAUSE_PRIORITY.indexOf("coherence_mismatch") + 1)
-);
 
 /**
  * Layer 2b + merge policy (TECH_SPEC §1, architecture invariants 2/3):
@@ -114,9 +100,10 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     span: string | null;
     /** S2-J1: descriptive only — no gate below reads this */
     subElements: Record<string, "present" | "absent" | "unclear">;
-    // J1: the true cause, written exactly once by the first gate that fires
-    // (gates only act on still-satisfied verdicts, so later gates cannot
-    // overwrite an earlier, higher-priority cause).
+    // J1: the true cause. Several gates can apply to one row, and some act on
+    // rows that are not satisfied, so execution order alone does not rank
+    // them: every write asks mayOverwrite() (lib/cause-priority.ts), which
+    // lets a cause replace only what DOWNGRADE_CAUSE_PRIORITY ranks below it.
     cause: DowngradeCause | null;
   }
   const working: Record<string, Working> = {};
@@ -156,7 +143,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
         status = "uncertain";
         source = "ai_downgraded";
         span = null;
-        cause = "span_verification_failed";
+        if (mayOverwrite(cause, "span_verification_failed")) cause = "span_verification_failed";
       }
     } else {
       span = null;
@@ -234,7 +221,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       status = "uncertain";
       source = "ai_downgraded";
       span = null;
-      cause = "model_uncertain";
+      if (mayOverwrite(cause, "model_uncertain")) cause = "model_uncertain";
     }
 
     // J3③: an unverifiable photo/attachment mention flagged by the model
@@ -243,7 +230,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     if (
       status !== "satisfied" &&
       reasonCode === "artifact_reference" &&
-      cause === null
+      mayOverwrite(cause, "artifact_reference")
     ) {
       cause = "artifact_reference";
     }
@@ -258,7 +245,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     // not joined" describes nothing — a single element has no join.
     if (
       status === "uncertain" &&
-      cause === null &&
+      mayOverwrite(cause, "elements_unlinked") &&
       reasonCode === null &&
       (cp.sub_elements ?? []).length >= 2 &&
       allSubElementsPresent(cp, subElements)
@@ -269,7 +256,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     // Native model uncertainty with no sharper explanation available: record
     // it as such rather than letting anchor-keyed copy assert un-detected
     // specifics. Lowest-priority cause; never set where a reason code exists.
-    if (status === "uncertain" && cause === null && reasonCode === null) {
+    if (status === "uncertain" && mayOverwrite(cause, "model_uncertain") && reasonCode === null) {
       cause = "model_uncertain";
     }
 
@@ -290,7 +277,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       ev.status = "uncertain";
       ev.source = "ai_downgraded";
       ev.span = null;
-      ev.cause = "benefit_source_only";
+      if (mayOverwrite(ev.cause, "benefit_source_only")) ev.cause = "benefit_source_only";
     } else if (ev.status === "missing") {
       // SELF-CONTRADICTION RECONCILIATION (J7 battle round 8). The model has
       // asserted two incompatible things about the same text: evidence_role
@@ -300,11 +287,15 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       // absolutely); it is refusing to let "does not satisfy" masquerade as
       // "does not exist". Telling a student "no source detected" while their
       // cited article sits on the page is the exact failure FE-R2 guards.
+      // The status reconciles toward the detection claim either way; the cause
+      // does not replace a stronger one — a missing row can already carry
+      // artifact_reference, which the table ranks above (audit L289).
       ev.status = "uncertain";
-      ev.cause = "benefit_source_only";
-    } else if (ev.cause === null || ev.cause === "model_uncertain") {
+      if (mayOverwrite(ev.cause, "benefit_source_only")) ev.cause = "benefit_source_only";
+    } else if (mayOverwrite(ev.cause, "benefit_source_only")) {
       // The honest WHY for a role-2-only source, at any non-satisfied status.
-      // Never overrides a higher-priority factual cause (span failure).
+      // Never over a stronger cause (span failure, artifact); over the weaker
+      // elements_unlinked and model_uncertain, yes (audit L293).
       ev.cause = "benefit_source_only";
     }
   }
@@ -328,7 +319,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       d.status = "uncertain";
       d.source = "ai_downgraded";
       d.span = null;
-      d.cause = "duplicate_span";
+      if (mayOverwrite(d.cause, "duplicate_span")) d.cause = "duplicate_span";
       if (code) d.reasonCode = code;
     }
   }
@@ -355,7 +346,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
         prob.status = "uncertain";
         prob.source = "ai_downgraded";
         prob.span = null;
-        prob.cause = "label_domain";
+        if (mayOverwrite(prob.cause, "label_domain")) prob.cause = "label_domain";
         break;
       }
     }
@@ -379,8 +370,11 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       just.span = null;
       // J1.3: the cause states the anchor's REAL status — the reasoning was
       // detected; what failed is the problem beneath it.
-      just.cause =
-        problemEffective === "missing" ? "anchor_missing" : "anchor_unconfirmed";
+      if (problemEffective === "missing") {
+        if (mayOverwrite(just.cause, "anchor_missing")) just.cause = "anchor_missing";
+      } else if (mayOverwrite(just.cause, "anchor_unconfirmed")) {
+        just.cause = "anchor_unconfirmed";
+      }
     }
   }
 
@@ -412,8 +406,10 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
         w.span = null;
       }
       // coherence outranks everything the table puts below it, never the
-      // factual gates above it
-      if (w.cause === null || COHERENCE_MAY_OVERWRITE.has(w.cause)) {
+      // factual gates above it. Its hand-written list once missed
+      // elements_unlinked (battle B's F13, fixed in fix round 1); the rule now
+      // derives from the table for every gate, not just this one.
+      if (mayOverwrite(w.cause, "coherence_mismatch")) {
         w.cause = "coherence_mismatch";
       }
     }

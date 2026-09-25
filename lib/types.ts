@@ -60,8 +60,14 @@ export type DowngradeCause = z.infer<typeof DowngradeCauseSchema>;
 
 // Priority when several could apply (factual gates > semantic classification >
 // model uncertainty; unverifiable outranks semantic). Execution order in merge
-// enforces this: each gate only fires on still-satisfied verdicts, so the
-// first applicable cause wins and later ones cannot overwrite it.
+// does NOT enforce this, and this comment used to claim it did: several gates
+// act on rows that are not satisfied, so a later gate can meet a cause an
+// earlier one wrote. Every cause write in merge asks mayOverwrite()
+// (lib/cause-priority.ts), derived from this table alone.
+// Still open, and unreachable with A1: a gate that acts only on satisfied rows
+// does not run at all once an earlier gate has lowered the row, even an earlier
+// gate ranked below it (fix round 1 closing report §九, the unscheduled list,
+// item 7: the execution-order inversions).
 export const DOWNGRADE_CAUSE_PRIORITY: DowngradeCause[] = [
   "span_verification_failed",
   "artifact_reference",
@@ -211,8 +217,9 @@ export type Checkpoint = z.infer<typeof CheckpointSchema>;
  *
  * The rules themselves stay in code — lib/merge.ts, lib/answer-merge.ts,
  * lib/priority.ts, lib/copy.ts, lib/ai/cache.ts — and so does their order of
- * evaluation: the order of the blocks in merge IS the cause priority, and no
- * JSON array order can change it. A pack only says, per rule, which of ITS
+ * evaluation and the cause priority (DOWNGRADE_CAUSE_PRIORITY, applied through
+ * lib/cause-priority.ts); no JSON array order can change either. A pack only
+ * says, per rule, which of ITS
  * checkpoints the rule covers. The set of rule types is closed: `.strict()`
  * refuses a pack that names a rule the code does not have.
  *
