@@ -1,6 +1,6 @@
 # English copy batches (the builder's single source; land verbatim)
 
-Status: **authorised to land, reviewed after launch** — the product owner's 2026-09-25 ruling covers English too ("如果有语言需要就去蒸馏我的中文和之前的英文"; "你写完 所有写完上线后我统一看"). Written by the architect against `edubridge-copy-en` (the product owner's own English from 2026-08-11: contractions, common words, one idea per sentence, "your user" / "your product", *Focus on…, not…*). Every string below passed `lib/redlines.ts` `redlineHits()` (architect's temporary instrument; a bait line with `such as` and `quotation marks` was caught, then the instrument was deleted). Land Chinese first, then this; each batch one commit, `declared-changes` registered; prompt-dump pins must not move (none of this is judgment input). Stop and report on any red-line hit or any string that contradicts what the code does.
+Status: **authorised to land, reviewed after launch** — the product owner's 2026-09-25 ruling covers English too ("如果有语言需要就去蒸馏我的中文和之前的英文"; "你写完 所有写完上线后我统一看"). Written by the architect against `edubridge-copy-en` (the product owner's own English from 2026-08-11: contractions, common words, one idea per sentence, "your user" / "your product", *Focus on…, not…*). Every string below passed `lib/redlines.ts` `redlineHits()` (architect's temporary instrument; a bait line with `such as` and `quotation marks` was caught, then the instrument was deleted). Land Chinese first, then this; each batch one commit, `declared-changes` registered; prompt-dump pins must not move — **except** the 7 teacher-pack `question.en` stems, which ARE teacher-answer judgment input (see the correction under the teacher-pack table: own commit, prediction first, teacher answer battle). Stop and report on any red-line hit or any string that contradicts what the code does.
 
 Terms: 使用者 → **your user** (the official questions' own term; the teacher labels drop "persona"); 这个工具 → **this tool**; 老师的要求 → **your teacher's requirements**; 老师提供的学生调查结果 → **the survey results from your teacher**; 已完成 → **Complete**; 确认 → **confirmed**.
 
@@ -19,7 +19,13 @@ Terms: 使用者 → **your user** (the official questions' own term; the teache
 | quote | One or two sentences your user would say (in quotes, or clearly your user's words), with the meaning taken from the answers people wrote in their own words in the survey results from your teacher. | What would your user say? | one or two sentences your user would say (in quotes, or clearly your user's words), with the meaning taken from the answers people wrote in their own words in the survey results from your teacher. |
 | majority | Your main user has to stand for most users, not one unusual case. | Which users does your main user stand for? | your main user has to stand for most users, not one unusual case. |
 
-Note: the hint prompt (T1) reads `question.en` / `in_answer_en`; re-run the English walkthrough after landing these, since the stems changed.
+**Judgment input — correction 2026-09-25 (the builder caught it; the architect had written "not judgment input").** The teacher answer judge reads `question.en` for every UI language (`lib/ai/teacher.ts:454`, `buildTeacherAnswerUserPrompt(item.question!.en, …)`). So the 7 new stems are a **teacher-answer judgment change**:
+- land the 7 `question.en` stems in their own commit, bump the pack version so no verdict cached under the old stems is served;
+- the teacher-answer pins in `test/prompt-dump.test.ts` move for those 7 items — expected; re-pin them in that commit, with the battle as the evidence;
+- commit the prediction first (every cell lands where the last teacher battle put it; any declared tolerance set written down **before** firing), then run the teacher **answer** family ×3. The scan family reads only `judge.criteria`, so it does not move and is not rerun;
+- breach → stop and report.
+
+Not judgment inputs: `label_en` (renders only through `lib/chrome.ts`) and `in_answer_en` (read only by the hint call). After landing, re-run the English hint walkthrough, since the hint reads the stem too.
 
 ---
 
