@@ -490,3 +490,21 @@ three.
 walkthrough is re-run, since the hint reads the new stems and clauses; the
 Chinese one too, since batch 2 gave the quote item's clause the survey layer the
 hint had been missing. Both are read by independent readers for the T1 rules.
+
+**Result (fired 2026-09-25, after the prediction commit `81f59c1`) — EVERY GATE GREEN, exactly as predicted.**
+
+`claude-sonnet-5`, effort `low`, 74 s. Result:
+`test/results/teacher-answer-battle-2026-09-25T03-04-41-583Z.json` (and the
+`.md` table beside it). Transcribed, not recomputed: zero failures, zero missed
+should-meets, zero span downgrades.
+
+| cases | runs 1-2-3 | prediction |
+|---|---|---|
+| the seven `*-met` | M M M, every one | held |
+| the seven `*-not` | · · ·, every one | held |
+| `TA-majority-one-detail` | · · · | held |
+
+Every one of the 15 cells is identical to the last run, including the four
+named in advance as exposed (majority, tasks, age, quote): the criteria in the
+system prompt carry the conditions the old stems repeated. **Disposition**:
+accepted. The stems stand.
