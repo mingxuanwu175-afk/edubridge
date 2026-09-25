@@ -1,0 +1,15 @@
+{
+  "_note": "Fix round 2, item 10: docs/copy_batches_en.md \"Batch 5\", landed word for word (authorised to land, reviewed after launch — product owner, 2026-09-25). A field with no count occurs in neither recording; that is checked, not assumed.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "en copy Batch 5: questions/A1.json A1.evidence.q01.in_answer_en",
+      "count": {
+        "test/recording/a1-recording.txt": 26,
+        "test/recording/a1-replay.txt": 29
+      },
+      "from": "\"one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up.\"",
+      "to": "\"one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up.\""
+    }
+  ]
+}

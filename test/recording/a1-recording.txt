@@ -13297,7 +13297,7 @@ sha256: 7c4cb4a7906842cc7af34559f7cba2de43b24a2ff2c03ae5b960683174096b24
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
+sha256: a1c3029d8b2d968db0e04ecb48db03e5d95b5d75c865e234970e434fc60fbeb4
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -13419,7 +13419,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -13725,7 +13725,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -14038,7 +14038,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -14641,7 +14641,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -14947,7 +14947,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -15610,7 +15610,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -15919,7 +15919,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -16215,7 +16215,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -16827,7 +16827,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -17708,7 +17708,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -18017,7 +18017,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -18033,7 +18033,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
       "id": "A1.evidence.q01",
       "pointId": "evidence",
       "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-      "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+      "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
     },
     "submitPerception": {
       "persona": "Who this design is for isn't settled in the draft yet.",
@@ -18593,7 +18593,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -18903,7 +18903,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -19213,7 +19213,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -19523,7 +19523,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -19833,7 +19833,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -20143,7 +20143,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -20453,7 +20453,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -21021,7 +21021,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -21331,7 +21331,7 @@ sha256: 9b45ad01a86e2236574569dd00735cfea80b467d72c527bab5b47fdf37509d37
         "question": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       }
     ],
@@ -23802,7 +23802,7 @@ sha256: afc376106f2111a9bfcb9b72ae2f924adcec727e859ba36ddddf4954e9d903cd
 }
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: 99fd0bf4a3474380150a1a0474a18f2001f2a6b9ff707d30501998f1c2d72d71
+sha256: eb4c218d48fdcb7cd992433a60da66a5943b258c37aa8a109401024fa8e7a869
 {
   "scenario": "FA-1_artifact_on_frame",
   "request": {
@@ -24910,7 +24910,7 @@ sha256: 99fd0bf4a3474380150a1a0474a18f2001f2a6b9ff707d30501998f1c2d72d71
         "evidence": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       },
       "zh": {
@@ -25110,7 +25110,7 @@ sha256: 99fd0bf4a3474380150a1a0474a18f2001f2a6b9ff707d30501998f1c2d72d71
         "evidence": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       },
       "zh": {
@@ -26248,7 +26248,7 @@ sha256: 99fd0bf4a3474380150a1a0474a18f2001f2a6b9ff707d30501998f1c2d72d71
         "evidence": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       },
       "zh": {
@@ -26444,7 +26444,7 @@ sha256: 99fd0bf4a3474380150a1a0474a18f2001f2a6b9ff707d30501998f1c2d72d71
         "evidence": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       },
       "zh": {
@@ -26881,7 +26881,7 @@ sha256: 99fd0bf4a3474380150a1a0474a18f2001f2a6b9ff707d30501998f1c2d72d71
         "evidence": {
           "id": "A1.evidence.q01",
           "text": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
-          "inAnswer": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up."
+          "inAnswer": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up."
         }
       },
       "zh": {

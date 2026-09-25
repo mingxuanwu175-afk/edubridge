@@ -339,7 +339,7 @@
         "id": "A1.evidence.q01",
         "en": "Evidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?",
         "zh": "Evidence（证据）是你用来向别人证明你的产品需求是真实的东西。你怎么知道你要解决的这个问题是真实存在的？",
-        "in_answer_en": "one thing other people can check — how many people you asked or observed and how many of them have this problem, a named person's exact words about it, or facts and data you looked up.",
+        "in_answer_en": "one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up.",
         "in_answer_zh": "一样别人能核实的东西——问过或观察过的人数（几个人、其中几个遇到这个问题）、某个说得出是谁的人的原话、查到的资料和数据。",
         "primary_target": "sub:evidence.checkable_source",
         "targets": [
