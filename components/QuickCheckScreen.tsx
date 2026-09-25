@@ -58,6 +58,8 @@ export interface ChromeCopy {
 
 interface Props {
   criterionId: string;
+  /** the pack's content_version, opaque here: it only keys the scan cache */
+  contentVersion: string;
   /** initial language; after mount the reducer owns it (W1) */
   lang: "en" | "zh";
   /** every server-rendered chrome string, in BOTH languages, so the toggle
@@ -65,12 +67,16 @@ interface Props {
   chrome: Record<"en" | "zh", ChromeCopy>;
 }
 
-export function QuickCheckScreen({ criterionId, lang, chrome }: Props) {
-  const { state, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(criterionId, {
-    scanFailed: chrome[lang].ui.errors.scan_failed,
-    answerFailed: chrome[lang].ui.errors.answer_failed,
-    lang,
-  });
+export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: Props) {
+  const { state, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(
+    criterionId,
+    {
+      scanFailed: chrome[lang].ui.errors.scan_failed,
+      answerFailed: chrome[lang].ui.errors.answer_failed,
+      lang,
+    },
+    contentVersion
+  );
   const {
     title,
     subtitle,

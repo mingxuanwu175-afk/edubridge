@@ -15,6 +15,7 @@ import { mergeStates, mergeSubElementRows } from "@/lib/subdisplay";
 import { buildOfficialAnswerBody } from "@/lib/answer-request";
 import { initialTeacher, type TeacherSlice } from "@/lib/teacher-view";
 import { TEACHER_ANSWER_CLIENT_TIMEOUT_MS } from "@/lib/teacher-timing";
+import { scanCacheKey } from "@/lib/scan-cache";
 
 /**
  * Front-end state machine (TECH_SPEC §6).
@@ -982,7 +983,10 @@ export function useQuickCheck(
   // Error copy comes from content/ui.json via the component — user-facing
   // strings never live in this file (CLAUDE.md code style). `lang` is the
   // page's initial language; after mount the reducer owns it (W1).
-  errorCopy: { scanFailed: string; answerFailed: string; lang?: Lang }
+  errorCopy: { scanFailed: string; answerFailed: string; lang?: Lang },
+  // The pack's content_version as the page was rendered: part of the scan
+  // cache key, so a deploy that changes it can never replay an old response.
+  contentVersion: string
 ) {
   const [state, dispatch] = useReducer(reducer, {
     ...initialState,
@@ -1031,8 +1035,9 @@ export function useQuickCheck(
       };
 
       // J3① client layer: identical full request state replays the identical
-      // response — same text, same judgment, zero latency, zero tokens.
-      const cacheKey = JSON.stringify(body);
+      // response — same text, same judgment, zero latency, zero tokens —
+      // under the same content version only (fix round 2, item 4).
+      const cacheKey = scanCacheKey(contentVersion, body);
       const hit = cachedScan(cacheKey);
       if (hit) {
         dispatch({ type: "SCAN_OK", seq, response: hit });
@@ -1055,7 +1060,7 @@ export function useQuickCheck(
     } catch {
       dispatch({ type: "SCAN_FAIL", seq, error: errorCopy.scanFailed });
     }
-  }, [criterionId, state.draft, state.statuses, state.carryAnchors, state.skipped, state.questionHistory, state.lang, errorCopy.scanFailed]);
+  }, [criterionId, contentVersion, state.draft, state.statuses, state.carryAnchors, state.skipped, state.questionHistory, state.lang, errorCopy.scanFailed]);
 
   const submitAnswer = useCallback(async () => {
     const active = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);

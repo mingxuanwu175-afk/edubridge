@@ -26,6 +26,7 @@ export default async function Home({
   return (
     <QuickCheckScreen
       criterionId={pack.criterion.criterion_id}
+      contentVersion={pack.criterion.content_version}
       lang={lang}
       chrome={{ en: buildChrome(pack, "en"), zh: buildChrome(pack, "zh") }}
     />
