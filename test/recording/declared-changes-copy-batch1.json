@@ -1,0 +1,84 @@
+{
+  "_note": "Fix round 2, item 10: copy batch 1 of docs/copy_batches_zh.md, approved word for word by the product owner on 2026-09-25. A field with no count occurs in neither recording; that is checked, not assumed.",
+  "base": "fde1fd1",
+  "changes": [
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.failed",
+      "count": {},
+      "from": "\"你老师另外要求的这次没能检查。绿勾来自另一次单独的检查。\"",
+      "to": "\"老师的要求这次没能检查，绿勾不受影响。再扫描一次。\""
+    },
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.too_short",
+      "count": {},
+      "from": "\"这段太短，没法检查你老师另外要求的。\"",
+      "to": "\"草稿不够 25 个字（英文 25 个词），还没检查老师的要求。写够了再扫描一次。\""
+    },
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.legend_green",
+      "count": {},
+      "from": "\"绿勾：按本工具对官方标准的解读，已确认。\"",
+      "to": "\"绿勾：官方标准的要求，已确认（是这个工具的判断，不是老师的）。\""
+    },
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.legend_blue_tick",
+      "count": {},
+      "from": "\"蓝勾：你老师要求的一项，已确认。\"",
+      "to": "\"蓝勾：老师的要求，已确认。\""
+    },
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.legend_blue_ring",
+      "count": {},
+      "from": "\"蓝圈：还没能确认。\"",
+      "to": "\"蓝圈：老师的要求，还没确认。\""
+    },
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.legend_dashed",
+      "count": {},
+      "from": "\"虚线框：机器看不见，需要你自己核对。\"",
+      "to": "\"虚线框：这个工具看不到的要求（图片这一类），你自己核对。\""
+    },
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.all_clear_insert",
+      "count": {},
+      "from": "\"你老师另外还有要求。蓝勾已确认，蓝圈还没能确认，虚线框需要你自己核对。\"",
+      "to": "\"老师的要求还有没确认的：蓝圈的还没确认，虚线框的你自己核对。\""
+    },
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.answer_not_confirmed",
+      "count": {},
+      "from": "\"这条回答还没能确认这一项。\"",
+      "to": "\"这一项还没确认。再答一次，或者写进草稿。\""
+    },
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.answer_exhausted",
+      "count": {},
+      "from": "\"这一项先问到这里。把它写进草稿再扫一次，照样有效。\"",
+      "to": "\"这一项这轮不再问了。写进草稿再扫描一次，照样能确认。\""
+    },
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.answer_failed",
+      "count": {},
+      "from": "\"这条回答这次没能检查。\"",
+      "to": "\"这次没检查成。再提交一次。\""
+    },
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.progress_template",
+      "count": {},
+      "from": "\"已确认 {met} 项，共 {total} 项机器能查的老师要求\"",
+      "to": "\"已确认 {met} 项，共 {total} 项老师要求（虚线框的不算）\""
+    },
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.all_clear_insert_confirmed",
+      "count": {},
+      "from": "\"你老师另外还有要求，机器能查的都已确认。虚线框需要你自己核对。\"",
+      "to": "\"老师的要求都确认了。虚线框的你自己核对。\""
+    },
+    {
+      "why": "copy batch 1 (已批 2026-09-25): ui.zh.json teacher.all_clear_insert_answers",
+      "count": {},
+      "from": "\"你老师另外还有要求。机器能查的都已确认，其中有的只来自你的回答，也要插入草稿。虚线框需要你自己核对。\"",
+      "to": "\"老师的要求都确认了，有几项只在你的回答里，把回答插进草稿。虚线框的你自己核对。\""
+    }
+  ]
+}
