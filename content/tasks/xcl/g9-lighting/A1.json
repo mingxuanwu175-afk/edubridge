@@ -16,7 +16,13 @@
           "en": "What's your user's name?",
           "zh": "你的使用者叫什么名字？",
           "in_answer_en": "your user's name (make one up).",
-          "in_answer_zh": "使用者的人名（自己取一个）。"
+          "in_answer_zh": "使用者的人名（自己取一个）。",
+          "in_answer_parts_en": [
+            "your user's name (make one up)"
+          ],
+          "in_answer_parts_zh": [
+            "使用者的人名（自己取一个）"
+          ]
         }
       },
       {
@@ -38,7 +44,15 @@
           "en": "How old is your user?",
           "zh": "你的使用者多大？",
           "in_answer_en": "your user's age (their year at school counts too), based on the age most students gave in the survey results from your teacher.",
-          "in_answer_zh": "使用者的年龄（写年级也算），按照老师提供的学生调查结果中大多数学生的年龄来。"
+          "in_answer_zh": "使用者的年龄（写年级也算），按照老师提供的学生调查结果中大多数学生的年龄来。",
+          "in_answer_parts_en": [
+            "your user's age (their year at school counts too)",
+            "based on the age most students gave in the survey results from your teacher"
+          ],
+          "in_answer_parts_zh": [
+            "使用者的年龄（写年级也算）",
+            "按照老师提供的学生调查结果中大多数学生的年龄来"
+          ]
         }
       },
       {
@@ -52,7 +66,15 @@
           "en": "What's your user's background?",
           "zh": "人物的背景是什么样的？",
           "in_answer_en": "your user's background (Bio: background, interests, history related to the task), which has to connect to your product.",
-          "in_answer_zh": "人物的背景介绍（Bio(背景/兴趣/跟任务有关的历史)），需要跟你的产品有相关性。"
+          "in_answer_zh": "人物的背景介绍（Bio(背景/兴趣/跟任务有关的历史)），需要跟你的产品有相关性。",
+          "in_answer_parts_en": [
+            "your user's background (Bio: background, interests, history related to the task)",
+            "has to connect to your product"
+          ],
+          "in_answer_parts_zh": [
+            "人物的背景介绍（Bio(背景/兴趣/跟任务有关的历史)）",
+            "需要跟你的产品有相关性"
+          ]
         }
       },
       {
@@ -66,7 +88,15 @@
           "en": "What things does your user often do?",
           "zh": "人物平时经常会做哪些事情？",
           "in_answer_en": "things your user often does where they'd use your product (at least two different ones).",
-          "in_answer_zh": "人物在你的产品的使用场景中经常会做的事情（至少两件不同的）。"
+          "in_answer_zh": "人物在你的产品的使用场景中经常会做的事情（至少两件不同的）。",
+          "in_answer_parts_en": [
+            "things your user often does where they'd use your product",
+            "at least two different ones"
+          ],
+          "in_answer_parts_zh": [
+            "人物在你的产品的使用场景中经常会做的事情",
+            "至少两件不同的"
+          ]
         }
       },
       {
@@ -80,7 +110,13 @@
           "en": "What kind of person is your user?",
           "zh": "你的使用者是个什么样的人？",
           "in_answer_en": "your user's personality traits (can be based on the IB learner profile).",
-          "in_answer_zh": "使用者的性格特点，可以参考IB学习者特质（can be based on IB learner profiles)。"
+          "in_answer_zh": "使用者的性格特点，可以参考IB学习者特质（can be based on IB learner profiles)。",
+          "in_answer_parts_en": [
+            "your user's personality traits"
+          ],
+          "in_answer_parts_zh": [
+            "使用者的性格特点"
+          ]
         }
       },
       {
@@ -94,7 +130,17 @@
           "en": "What would your user say?",
           "zh": "你的使用者会说什么话？",
           "in_answer_en": "one or two sentences your user would say (in quotes, or clearly your user's words), with the meaning taken from the answers people wrote in their own words in the survey results from your teacher.",
-          "in_answer_zh": "引用一两句使用者说的话（加引号或标明是使用者说的），意思要来自老师提供的学生调查结果中大家自己写的回答。"
+          "in_answer_zh": "引用一两句使用者说的话（加引号或标明是使用者说的），意思要来自老师提供的学生调查结果中大家自己写的回答。",
+          "in_answer_parts_en": [
+            "one or two sentences your user would say",
+            "in quotes, or clearly your user's words",
+            "with the meaning taken from the answers people wrote in their own words in the survey results from your teacher"
+          ],
+          "in_answer_parts_zh": [
+            "引用一两句使用者说的话",
+            "加引号或标明是使用者说的",
+            "意思要来自老师提供的学生调查结果中大家自己写的回答"
+          ]
         }
       },
       {
@@ -108,7 +154,13 @@
           "en": "Which users does your main user stand for?",
           "zh": "你的主要人物代表的是哪些使用者？",
           "in_answer_en": "your main user has to stand for most users, not one unusual case.",
-          "in_answer_zh": "主要人物要代表大多数使用者，不能写成一个特例。"
+          "in_answer_zh": "主要人物要代表大多数使用者，不能写成一个特例。",
+          "in_answer_parts_en": [
+            "your main user has to stand for most users, not one unusual case"
+          ],
+          "in_answer_parts_zh": [
+            "主要人物要代表大多数使用者，不能写成一个特例"
+          ]
         }
       }
     ]

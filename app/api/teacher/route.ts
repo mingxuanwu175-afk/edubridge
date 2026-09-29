@@ -71,8 +71,10 @@ export async function POST(req: Request) {
     const judgeMs = Date.now() - started;
     // T1: only a real judgment of not met earns a hint, and only AFTER the
     // verdict exists — the hint call can neither see nor move it. met, mock and
-    // unavailable make no second call. A null hint (failed, refused by the
-    // guard) leaves the fixed sentence in place; the verdict is the same either way.
+    // unavailable make no second call. A null hint (no part named, a failed
+    // call, a broken reply) leaves the fixed sentence in place; the verdict is
+    // the same either way. Since T1 addendum 4 the hint is the product owner's
+    // own words for the missing parts, in a fixed frame.
     // T1 addendum 3: and only inside what is left before the deadline, so a slow
     // verdict still reaches the browser as a verdict. Too little left: no call.
     let hint: string | null = null;

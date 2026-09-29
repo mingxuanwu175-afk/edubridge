@@ -80,8 +80,9 @@ export interface TeacherSlice {
   /** the item whose last answer did not confirm it (C31) */
   answerNotConfirmed: string | null;
   /**
-   * T1: the one line the server wrote for that not-confirmed answer, with the
-   * language it was written in. null when the server sent none.
+   * T1: the server's line for that not-confirmed answer — since T1 addendum 4,
+   * the missing parts in the product owner's own words, in a fixed frame — with
+   * the language it is in. null when the server sent none.
    */
   answerHint: { itemId: string; text: string; lang: "en" | "zh" } | null;
 }

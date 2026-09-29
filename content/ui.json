@@ -172,6 +172,9 @@
     "answer_submit": "Check this answer",
     "progress_template": "{met} of {total} teacher requirements confirmed (dashed boxes not counted)",
     "all_clear_insert_confirmed": "All your teacher's requirements are confirmed. Dashed boxes are for you to check.",
-    "all_clear_insert_answers": "Your teacher asked for more. Everything this tool can check is confirmed, some of it only from your answers: insert those into your draft too. Dashed boxes are for you to check."
+    "all_clear_insert_answers": "Your teacher asked for more. Everything this tool can check is confirmed, some of it only from your answers: insert those into your draft too. Dashed boxes are for you to check.",
+    "hint_template": "Still missing: {parts}. Answer again, or put it in your draft.",
+    "hint_part": "“{part}”",
+    "hint_join": "; "
   }
 }

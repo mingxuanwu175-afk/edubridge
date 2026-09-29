@@ -84,6 +84,11 @@ for (const [key, tp] of Object.entries(listTeacherPacks())) {
       for (const k of ["en", "zh", "in_answer_en", "in_answer_zh"] as const) {
         entries.push({ path: `tasks.${key}.items[${i}].question.${k}`, value: it.question[k] });
       }
+      // T1 addendum 4: the parts the hint shows, one entry each — a piece of a
+      // clause can make a word-boundary hit the whole clause does not
+      for (const k of ["in_answer_parts_en", "in_answer_parts_zh"] as const) {
+        it.question[k].forEach((part, j) => entries.push({ path: `tasks.${key}.items[${i}].question.${k}[${j}]`, value: part }));
+      }
     }
   });
 }
@@ -305,6 +310,9 @@ describe("red lines over all content JSON", () => {
     const scanned = entries.filter((e) => /^tasks\..+\.question\.(en|zh|in_answer_en|in_answer_zh)$/.test(e.path));
     expect(machine.length).toBeGreaterThan(0);
     expect(scanned).toHaveLength(machine.length * 4);
+    // and every part the hint can show
+    const parts = entries.filter((e) => /^tasks\..+\.question\.in_answer_parts_(en|zh)\[\d+\]$/.test(e.path));
+    expect(parts).toHaveLength(machine.reduce((n, i) => n + i.question!.in_answer_parts_en.length + i.question!.in_answer_parts_zh.length, 0));
   });
 
   it("round-4 rules hold on every key added or changed this round", () => {

@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { POST } from "@/app/api/teacher/route";
 import { clearTeacherCache } from "@/lib/ai/teacher";
+import { getTeacherPack } from "@/content/tasks/loader";
 import { analysisModel } from "@/lib/ai/client";
 import { analysisEffort } from "@/lib/ai/effort";
 import { isMockForced } from "@/lib/env";
@@ -18,10 +19,11 @@ import { loadEnvLocal } from "./helpers/env";
  * Every machine-judgeable teacher item, at least two answers each — one that
  * says nothing the item asks for, one that gives part of it — through the REAL
  * /api/teacher route and the real model. Records the verdict, the hint the
- * student would see (or none), and every line the guard threw away with its
- * reason, captured from the route's own log (echoed words arrive masked).
- * The lines are not written in advance by anyone: this file's output is the
- * only way the product owner can read them, so it is kept whole.
+ * student would see (or none) and, since T1 addendum 4, which of the product
+ * owner's parts the call named (ids from the route's own log, words from the
+ * pack), how many returned ids named nothing, and every reply that named
+ * nothing it was given. The file is kept whole: it is how the product owner
+ * reads what students will see.
  *
  * The answers are constructed; no person in them is real.
  */
@@ -65,6 +67,18 @@ const ANSWERS: Record<"en" | "zh", Array<[string, string, string]>> = {
     ["majority", "one detail, not two", "她 13 岁。"],
   ],
 };
+
+/** T1 addendum 4: which parts the call named (ids from the route's own log line), and their words from the pack. */
+function named(logged: string[], slug: string): { parts: string[]; partWords: string[]; dropped: number | null } {
+  // the call's own result line: "[teacher] hint <tag> parts=…", "… hint none …" or "… hint unusable …"
+  const line = logged.find((l) => /^\[teacher\] hint (none |unusable )?[^ ]+@/.test(l));
+  const m = line?.match(/parts=(\S+)/);
+  const ids = m && m[1] !== "-" ? m[1].split(",") : [];
+  const d = line?.match(/dropped=(\d+)/);
+  const q = getTeacherPack("xcl-g9-lighting", "A1")!.display.items.find((i) => i.id === `task:xcl-g9-lighting.${slug}`)!.question!;
+  const parts = LANG === "zh" ? q.in_answer_parts_zh : q.in_answer_parts_en;
+  return { parts: ids, partWords: ids.map((id) => parts[Number(id.slice(1)) - 1]), dropped: d ? Number(d[1]) : null };
+}
 
 function timing(logged: string[]): { untilVerdictMs: number | null; hintCall: string | null } {
   const line = logged.find((l) => l.startsWith("[teacher] answer timing"));
@@ -113,10 +127,13 @@ describe.runIf(enabled)(`teacher hint walkthrough (${LANG})`, () => {
         hint: reply.hint ?? null,
         rejected: logged.filter((l) => l.startsWith("[teacher] hint rejected")),
         failed: logged.filter((l) => l.startsWith("[teacher] hint call failed") || l.startsWith("[teacher] hint: no text")),
-        // T1 addendum 2: the model's own "nothing listed is missing" — the
-        // fixed sentence shows. Counted apart: this number sizes the gap
-        // between what the clause lists and what the judge checks.
+        // The model's own empty list — "I can't name a part" — the fixed
+        // sentence shows. T1 addendum 4: more than half of these stops the
+        // round. A reply naming nothing it was given is not one of them.
         noGap: logged.some((l) => l.startsWith("[teacher] hint none")),
+        unusable: logged.some((l) => l.startsWith("[teacher] hint unusable")),
+        // T1 addendum 4: which parts it named, their words, ids it dropped
+        ...named(logged, slug),
         // T1 addendum 3: both calls' times, from the route's own timing line —
         // "until-verdict" from request entry to verdict; the hint as
         // "<took>/<budget>", "skipped" (too little time left) or "none" (no call due)
@@ -124,12 +141,13 @@ describe.runIf(enabled)(`teacher hint walkthrough (${LANG})`, () => {
       });
     }
     const noGapCount = (rows as Array<{ noGap: boolean }>).filter((r) => r.noGap).length;
+    const unusableCount = (rows as Array<{ unusable: boolean }>).filter((r) => r.unusable).length;
     const dir = join(process.cwd(), "test", "results");
     mkdirSync(dir, { recursive: true });
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
     writeFileSync(
       join(dir, `teacher-hint-walkthrough-${LANG}-${stamp}.json`),
-      JSON.stringify({ lang: LANG, model: analysisModel(), effort: analysisEffort(), noGapCount, rows }, null, 2)
+      JSON.stringify({ lang: LANG, model: analysisModel(), effort: analysisEffort(), noGapCount, unusableCount, rows }, null, 2)
     );
     expect(rows.length).toBe(ANSWERS[LANG].length);
   });

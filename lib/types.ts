@@ -441,7 +441,22 @@ export const TeacherItemSchema = z.object({
    * The answer goes only to the separate teacher call — never an official one.
    */
   question: z
-    .object({ en: z.string(), zh: z.string(), in_answer_en: z.string(), in_answer_zh: z.string() })
+    .object({
+      en: z.string(),
+      zh: z.string(),
+      in_answer_en: z.string(),
+      in_answer_zh: z.string(),
+      /**
+       * T1 addendum 4: the parts of "what to include" the hint may name as
+       * still missing, in the product owner's own split. Each is a verbatim
+       * substring of the clause in the same language, in the clause's order,
+       * none overlapping; optional parts ("can be based on…") are never listed,
+       * so they can never be called missing. The hint shows these words and
+       * nothing else.
+       */
+      in_answer_parts_en: z.array(z.string().min(1)).min(1),
+      in_answer_parts_zh: z.array(z.string().min(1)).min(1),
+    })
     .strict()
     .optional(),
 }).superRefine((it, ctx) => {
@@ -450,6 +465,24 @@ export const TeacherItemSchema = z.object({
       code: z.ZodIssueCode.custom,
       message: `${it.id}: a machine-judgeable item needs a question, and a dashed-box item must not have one`,
     });
+  }
+  if (!it.question) return;
+  for (const lang of ["en", "zh"] as const) {
+    const clause = it.question[`in_answer_${lang}`];
+    // searching from just past the previous part makes a part that is out of
+    // order or overlaps its neighbour not found at all
+    let from = 0;
+    for (const part of it.question[`in_answer_parts_${lang}`]) {
+      const at = /[\p{L}\p{N}]/u.test(part) ? clause.indexOf(part, from) : -1;
+      if (at < 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: `${it.id}: in_answer_parts_${lang} must be words, verbatim, in order and not overlapping — "${part}"`,
+        });
+        break;
+      }
+      from = at + part.length;
+    }
   }
 });
 export type TeacherItem = z.infer<typeof TeacherItemSchema>;
@@ -549,10 +582,11 @@ export const TeacherResponseSchema = z.object({
     })
   ),
   /**
-   * T1: answer mode only, and only for a judged not_met — one line saying what
-   * this requirement still needs, written by a separate call after the verdict
-   * and passed through lib/teacher-hint-guard.ts. null when there is none, it
-   * failed, or the guard threw it away; the fixed sentence shows instead.
+   * T1: answer mode only, and only for a judged not_met — which parts of this
+   * requirement are still missing, named by a separate call after the verdict
+   * and shown as the product owner's own words in a fixed frame (T1 addendum
+   * 4, lib/teacher-hint-parts.ts). null when it named none, it failed, or the
+   * rendered line hit a red line; the fixed sentence shows instead.
    */
   hint: z.string().nullable().optional(),
 });
@@ -871,6 +905,13 @@ export const UiCopySchema = z.object({
     answer_not_confirmed: z.string(),
     answer_exhausted: z.string(),
     answer_failed: z.string(),
+    /**
+     * T1 addendum 4: the hint's fixed frame. The only words the hint shows are
+     * this frame and the product owner's own parts of "what to include".
+     */
+    hint_template: z.string().includes("{parts}"),
+    hint_part: z.string().includes("{part}"),
+    hint_join: z.string().min(1),
     /** approved 2026-09-22: the official card's submit text is a {name}/{minutes} template */
     answer_submit: z.string(),
   }),

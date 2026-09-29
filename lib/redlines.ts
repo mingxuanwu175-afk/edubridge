@@ -1,10 +1,11 @@
 /**
  * The red-line vocabulary (CLAUDE.md red lines 1 and 2, A1_judgment_design §4),
  * shared by the two places that must agree on it: `test/redlines.test.ts`, which
- * gates every string in every content JSON, and the teacher hint guard
- * (`lib/teacher-hint-guard.ts`), which checks the one line of student-facing text
- * a model writes. One list, so the model's line can never pass a word the build
- * would refuse in authored copy. Moved here verbatim from the test (T1 step 2).
+ * gates every string in every content JSON, and the teacher hint
+ * (`lib/teacher-hint-parts.ts`), which checks the rendered line once more before
+ * it is shown. One list, so the hint can never show a word the build would
+ * refuse in authored copy. Moved here verbatim from the test (T1 step 2); since
+ * T1 addendum 4 the hint is the product owner's own words in a fixed frame.
  */
 
 // Union of CLAUDE.md and A1_judgment_design §4 lists.

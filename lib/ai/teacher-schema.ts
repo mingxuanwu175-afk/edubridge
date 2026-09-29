@@ -90,26 +90,26 @@ export type TeacherAnswerVerdict = z.infer<typeof TeacherAnswerVerdictSchema>;
 
 // A hint-cache-key ingredient: bump when this shape changes.
 // 2 (T1 addendum 2): line may be null.
-export const TEACHER_HINT_SCHEMA_VERSION = "2";
+// 3 (T1 addendum 4): no line at all — the ids of the missing parts.
+export const TEACHER_HINT_SCHEMA_VERSION = "3";
 
 /**
- * The hint call's whole output obligation: one line of text, or null, and
- * nothing else. It carries no status and no evidence — the verdict was already
- * reached by the answer call, and this call is never asked for one.
- *
- * null is the way out of the call's blind spot (T1 addendum 2): it sees the
- * requirement as the student saw it, not the judge's criteria, so when the
- * answer already gives every listed part and the judge still said not met,
- * there is nothing true for it to name. null means "nothing missing that I can
- * see", and the student gets the fixed sentence instead of an invented gap.
+ * The hint call's whole output obligation: the ids of the parts of "what to
+ * include" the answer does not yet contain, and nothing else — no free text, no
+ * status, no evidence. The verdict was reached by the answer call; the words the
+ * student sees are the product owner's parts in a fixed frame
+ * (lib/teacher-hint-parts.ts). An empty list is the honest "I can't name one":
+ * the student gets the fixed sentence. The ids are plain strings on purpose —
+ * the SDK does not enforce enums on the wire, so the host drops any id it does
+ * not know rather than trusting a declared set.
  */
 export function buildTeacherHintJsonSchema(): Record<string, unknown> {
   return {
     type: "object",
     additionalProperties: false,
-    required: ["line"],
-    properties: { line: { type: ["string", "null"] } },
+    required: ["missing"],
+    properties: { missing: { type: "array", items: { type: "string" } } },
   };
 }
 
-export const TeacherHintSchema = z.object({ line: z.string().nullable() });
+export const TeacherHintSchema = z.object({ missing: z.array(z.unknown()) });

@@ -172,6 +172,9 @@
     "answer_submit": "检查这条回答",
     "progress_template": "已确认 {met} 项，共 {total} 项老师要求（虚线框的不算）",
     "all_clear_insert_confirmed": "老师的要求都确认了。虚线框的你自己核对。",
-    "all_clear_insert_answers": "老师的要求都确认了，有几项只在你的回答里，把回答插进草稿。虚线框的你自己核对。"
+    "all_clear_insert_answers": "老师的要求都确认了，有几项只在你的回答里，把回答插进草稿。虚线框的你自己核对。",
+    "hint_template": "还差：{parts}。再答一次，或者写进草稿。",
+    "hint_part": "「{part}」",
+    "hint_join": "、"
   }
 }

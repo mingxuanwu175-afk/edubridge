@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
  * wait. Offline, on a fake clock: the Anthropic client is the only mock, and
  * each mocked call moves the clock by how long it "takes". The hint call
  * honours the timeout it is given the way the SDK does: past it, the call
- * fails. The real route, judge, hint and guard run.
+ * fails. The real route, judge and hint (with its parts and frame) run.
  */
 
 type Opts = { timeout?: number } | undefined;
@@ -15,7 +15,7 @@ let judgeTakes = 0;
 let judgeSays: "met" | "not_met" = "not_met";
 let hintTakes = 0;
 const isHint = (params: Record<string, unknown>) =>
-  JSON.stringify((params.output_config as { format?: { schema?: unknown } })?.format?.schema ?? {}).includes('"line"');
+  JSON.stringify((params.output_config as { format?: { schema?: unknown } })?.format?.schema ?? {}).includes('"missing"');
 
 vi.mock("@/lib/ai/client", async (importOriginal) => {
   const orig = await importOriginal<typeof import("@/lib/ai/client")>();
@@ -37,7 +37,7 @@ vi.mock("@/lib/ai/client", async (importOriginal) => {
             throw new Error("Request timed out.");
           }
           vi.setSystemTime(Date.now() + hintTakes);
-          return { content: [{ type: "text", text: JSON.stringify({ line: "You still need to state the persona's age." }) }], stop_reason: "end_turn", usage: { output_tokens: 1 } };
+          return { content: [{ type: "text", text: JSON.stringify({ missing: ["p2"] }) }], stop_reason: "end_turn", usage: { output_tokens: 1 } };
         },
       },
     }),
@@ -46,6 +46,9 @@ vi.mock("@/lib/ai/client", async (importOriginal) => {
 
 import { POST } from "@/app/api/teacher/route";
 import { HINT_TIMEOUT_MS, clearTeacherCache } from "@/lib/ai/teacher";
+import { renderHint } from "@/lib/teacher-hint-parts";
+import { getUiCopy } from "@/content/registry";
+import { getTeacherPack } from "@/content/tasks/loader";
 import {
   HINT_MIN_BUDGET_MS,
   TEACHER_ANSWER_CLIENT_TIMEOUT_MS,
@@ -71,6 +74,8 @@ async function answer() {
   return { json, elapsed: Date.now() - started };
 }
 const hintCalls = () => calls.filter((c) => c.kind === "hint");
+// what the mocked hint names (p2) looks like on screen: the frame and the pack's own part
+const SHOWN = renderHint(getUiCopy("en").teacher, [getTeacherPack("xcl-g9-lighting", "A1")!.display.items.find((i) => i.id === "task:xcl-g9-lighting.age")!.question!.in_answer_parts_en[1]]).text;
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
@@ -108,7 +113,7 @@ describe("the answer request replies before the browser gives up", () => {
     judgeTakes = 14_000;
     hintTakes = 1_000;
     const { json, elapsed } = await answer();
-    expect(json.hint).toBe("You still need to state the persona's age.");
+    expect(json.hint).toBe(SHOWN);
     expect(elapsed).toBe(15_000);
   });
 
@@ -117,7 +122,7 @@ describe("the answer request replies before the browser gives up", () => {
     hintTakes = 1_000;
     const { json } = await answer();
     expect(hintCalls()[0].timeout).toBe(HINT_TIMEOUT_MS);
-    expect(json.hint).toBe("You still need to state the persona's age.");
+    expect(json.hint).toBe(SHOWN);
   });
 
   it("3 · a 16 s judgment: no hint call at all, hint null, the verdict intact", async () => {

@@ -799,7 +799,8 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           ...t,
           answerPending: null,
           answerNotConfirmed: action.itemId,
-          // T1: the server's line for this miss, if it wrote one that passed its guard
+          // T1: what the server says is still missing for this miss (the product
+          // owner's own parts in a fixed frame, T1 addendum 4), if it named any
           answerHint: r.hint ? { itemId: action.itemId, text: r.hint, lang: action.lang ?? "en" } : null,
           answers: { ...t.answers, [action.itemId]: log },
           failedThisGen: { ...t.failedThisGen, [action.itemId]: (t.failedThisGen[action.itemId] ?? 0) + 1 },
