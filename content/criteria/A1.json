@@ -1,7 +1,7 @@
 {
   "criterion_id": "A1",
   "schema_version": "1.0.0",
-  "content_version": "2026-09-23",
+  "content_version": "2026-09-29",
   "applied_addenda": [
     "A1_addendum_G9_and_fixtures v1.1 (G9 task layer)",
     "A1_addendum_G9_and_fixtures v1.2 (evidence default -> teacher)",
@@ -721,7 +721,7 @@
           },
           {
             "id": "attribute_wish",
-            "rule": "regex:\\b(eco-friendly|sustainable|cheap|beautiful|modern|smart|portable)\\b AND NOT match_any(DEFICIENCY)",
+            "rule": "a want/need/make verb within six words before (eco-friendly|sustainable|cheap|beautiful|modern|smart|portable) AND NOT match_any(DEFICIENCY) — a wished-for product feature, not an attribute of something else ('a modern apartment'); fix round 4 item 6",
             "note": "A desired attribute names a solution property, not a failure."
           }
         ]
@@ -869,7 +869,7 @@
         "anti_signals": [
           {
             "id": "causal_origin",
-            "rule": "match_any(CONSEQUENCE_DECOYS_EXCLUDED) AND NOT match_any(CONSEQUENCE)",
+            "rule": "a CONSEQUENCE_DECOYS_EXCLUDED connective used causally AND NOT match_any(CONSEQUENCE) — 'so' only as a clause conjunction (not 'so that', 'so dark that', 'So,', 'so far'), 'since' not followed by a time; explains why the problem happens; fix round 4 item 6",
             "reason_code": "restates_cause",
             "note": "The real student design brief (G9, consented) trips exactly this: '...because most desk lamps are only designed to be a brief light source.' A causal clause, zero justification."
           },
@@ -958,13 +958,13 @@
         "anti_signals": [
           {
             "id": "self_rating_number",
-            "rule": "match_any(SELF_RATING_DECOY)",
+            "rule": "match_any(SELF_RATING_DECOY) AND a digit in the same sentence — a numeric self-rating; fix round 4 item 6",
             "reason_code": "self_rating",
             "note": "The G9 lamp persona page (real student, consented) contains 'Importance of adjustability: 90%'. A number, but a preference declaration, not evidence the problem occurs."
           },
           {
             "id": "unsourced_generality",
-            "rule": "regex:\\b(many|most|a lot of|everyone knows|很多|大多数)\\b AND NOT match_any(SOURCE_MARKER)",
+            "rule": "(many|most|a lot of|lots of) with a HUMAN_NOUN within the next three words, or 'everyone knows', or (很多|大多数) with a person-noun within four characters; AND NOT match_any(SOURCE_MARKER) — an unsourced quantity or generality claim about people ('a lot of time' is not); fix round 4 item 6",
             "reason_code": "unsourced_claim"
           }
         ]

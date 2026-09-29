@@ -1044,10 +1044,10 @@ sha256: 7bd87a7c3a8cd06b75f5562425d3d3d60f0939849cc14dd479f91ebd99364950
 }
 
 == cache_key (verdictCacheKey, model/effort pinned) ==
-sha256: 54547e3e7f08fa101f786b0899062468c640deb08e5a56a65f1097f213afebc7
+sha256: 6c662b5cd6e043b83d28f3b012e20d9d16cfbbf570e9393a77369ae49a045ff6
 {
   "text": "My grandmother cannot read her medicine labels at night.",
-  "key": "8ebac715366617cd9826a774eed6f891951a4978ae350e32848c7c616354d8da"
+  "key": "35526847c46bffdef1bde2d488c91e8da5518d1695966c6b323766f93e3fdc79"
 }
 
 == scan.requests (verbatim messages.create params) ==
@@ -8644,7 +8644,7 @@ sha256: 015313fdcaabfc37b9e217b775626ff9648265a4e4dc96d2599da4a7695b4f61
 }
 
 == scan.results (runQuickScan output, en then zh) ==
-sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
+sha256: e78a459675baa3cab0f451811cba6c9401b7315044a4d83c0a5cdeef21a1af52
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -8652,7 +8652,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "low_information",
     "degraded": false,
     "assessments": [
@@ -8737,7 +8737,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "low_information",
     "degraded": false,
     "assessments": [
@@ -8822,7 +8822,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -8907,7 +8907,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -8992,7 +8992,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -9080,7 +9080,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -9168,7 +9168,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -9253,7 +9253,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -9338,7 +9338,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -9423,7 +9423,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -9508,7 +9508,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -9593,7 +9593,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -9678,7 +9678,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -9769,7 +9769,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -9860,7 +9860,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -9948,7 +9948,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -10036,7 +10036,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -10121,7 +10121,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -10206,7 +10206,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -10291,7 +10291,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -10376,7 +10376,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -10468,7 +10468,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -10560,7 +10560,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -10649,7 +10649,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -10738,7 +10738,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -10827,7 +10827,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -10916,7 +10916,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -11001,7 +11001,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -11086,7 +11086,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -11174,7 +11174,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -11262,7 +11262,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -11347,7 +11347,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -11432,7 +11432,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -11517,7 +11517,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -11602,7 +11602,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -11687,7 +11687,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -11772,7 +11772,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -11857,7 +11857,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -11942,7 +11942,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -12027,7 +12027,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -12112,7 +12112,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -12197,7 +12197,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -12282,7 +12282,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "low_information",
     "degraded": false,
     "assessments": [
@@ -12367,7 +12367,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "low_information",
     "degraded": false,
     "assessments": [
@@ -12452,7 +12452,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "low_information",
     "degraded": false,
     "assessments": [
@@ -12537,7 +12537,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "low_information",
     "degraded": false,
     "assessments": [
@@ -12622,7 +12622,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -12707,7 +12707,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -12792,7 +12792,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -12877,7 +12877,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": false,
     "assessments": [
@@ -12962,7 +12962,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": true,
     "assessments": [
@@ -13047,7 +13047,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": true,
     "assessments": [
@@ -13132,7 +13132,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": true,
     "assessments": [
@@ -13217,7 +13217,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
   "result": {
     "resultVersion": 1,
     "criterionId": "A1",
-    "contentVersion": "2026-09-23",
+    "contentVersion": "2026-09-29",
     "mode": "full",
     "degraded": true,
     "assessments": [
@@ -28600,7 +28600,7 @@ sha256: afc376106f2111a9bfcb9b72ae2f924adcec727e859ba36ddddf4954e9d903cd
 }
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: 02178fcce3955b53b3610a882410b96ba7319f62f1c74cc6ce947363270b817d
+sha256: 53dd17a1121fd687565e4df9dcd3ee36ec67fcb3712d5914a75dfa50a0ef49f0
 {
   "scenario": "FA-1_artifact_on_frame",
   "request": {
@@ -28899,7 +28899,7 @@ sha256: 02178fcce3955b53b3610a882410b96ba7319f62f1c74cc6ce947363270b817d
     "carryAnchor": {
       "evidenceQuote": "I watched six people in my form class pack up after last lesson on Tuesday",
       "evidenceSentence": "I watched six people in my form class pack up after last lesson on Tuesday, and four of them had to empty the whole desk to find their worksheet.",
-      "contentVersion": "2026-09-23"
+      "contentVersion": "2026-09-29"
     },
     "next": {
       "en": {
@@ -29627,7 +29627,7 @@ sha256: 02178fcce3955b53b3610a882410b96ba7319f62f1c74cc6ce947363270b817d
     "carryAnchor": {
       "evidenceQuote": "3",
       "evidenceSentence": "3",
-      "contentVersion": "2026-09-23"
+      "contentVersion": "2026-09-29"
     },
     "next": {
       "en": {
@@ -29955,7 +29955,7 @@ sha256: 02178fcce3955b53b3610a882410b96ba7319f62f1c74cc6ce947363270b817d
     "carryAnchor": {
       "evidenceQuote": "my mom",
       "evidenceSentence": "my mom, she's 45 and works from home",
-      "contentVersion": "2026-09-23"
+      "contentVersion": "2026-09-29"
     },
     "next": {
       "en": {
@@ -30279,7 +30279,7 @@ sha256: 02178fcce3955b53b3610a882410b96ba7319f62f1c74cc6ce947363270b817d
     "carryAnchor": {
       "evidenceQuote": "I watched six people in my form class pack up after last lesson on Tuesday",
       "evidenceSentence": "I watched six people in my form class pack up after last lesson on Tuesday, and four of them had to empty the whole desk to find their worksheet.",
-      "contentVersion": "2026-09-23"
+      "contentVersion": "2026-09-29"
     },
     "next": {
       "en": {
@@ -30987,7 +30987,7 @@ sha256: 02178fcce3955b53b3610a882410b96ba7319f62f1c74cc6ce947363270b817d
     "carryAnchor": {
       "evidenceQuote": "3",
       "evidenceSentence": "3",
-      "contentVersion": "2026-09-23"
+      "contentVersion": "2026-09-29"
     },
     "next": {
       "en": {
@@ -31307,7 +31307,7 @@ sha256: 02178fcce3955b53b3610a882410b96ba7319f62f1c74cc6ce947363270b817d
     "carryAnchor": {
       "evidenceQuote": "my mom",
       "evidenceSentence": "my mom, she's 45 and works from home",
-      "contentVersion": "2026-09-23"
+      "contentVersion": "2026-09-29"
     },
     "next": {
       "en": {

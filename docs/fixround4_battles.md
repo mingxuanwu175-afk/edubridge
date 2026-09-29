@@ -139,3 +139,57 @@ A defect found on the way: `test/subdisplay.test.ts` checked the row choice thro
 - Scan: 56 and 40 of 480 row sentences change. Every one is a `model_uncertain` row with one of two halves lit, now showing the partial sentence.
 - No case of item 4's shape occurs: in the controls the model always reported both halves.
 - FA: 0 of 54 answer sentences change each time. FA-6's partial sentence is unaffected.
+
+## Item 6 · four layer-1 reason codes fire only on what their sentence says
+
+**The change** (`lib/rules/signals.ts`, `lib/rules/engine.ts`). Each code keeps its lexicon and gains only the condition its sentence asserts:
+- `attribute_wish` fires when a want/need/make verb comes within six words before the attribute word: a wished-for product feature. "Lives in a modern apartment" describes something else.
+- `restates_cause` fires on a connective that gives the problem's cause:
+  - "so" counts only as a clause conjunction (after a comma, a semicolon, "and", or at the start of a sentence). It does not count in "so that", "so dark that", a discourse "So," or "so far / on / much / many";
+  - "since" counts unless a time follows within three words ("since 2020", "since last year").
+- `self_rating` fires on a self-rating word only when a number is in the same sentence.
+- `unsourced_claim` fires on "many / most / a lot of / lots of" only when a person-noun follows within three words, or on "everyone knows"; in Chinese, on 很多／大多数 with a person-noun within four characters. "A lot of time", "the most important thing" and 很多时间 no longer fire.
+
+The pack's rule descriptions are updated to match (documentation only, never interpreted). `content_version` moves to 2026-09-29 in the same change, following the precedent that a lexicon change bumps the version the same day, so no cache can serve a verdict merged under the old rules.
+
+**Tests** (`test/rules-narrowing.test.ts`):
+- The four instances the order names, plus six other non-causal and non-claim uses, must not fire. All ten fired on the old rules.
+- Twelve true firings still fire, English and Chinese, and all twelve also fire on the old rules.
+- Every scan fixture's layer-1 codes are pinned to what the old engine gave:
+  - F1 `solution_as_problem`;
+  - F2 `restates_cause` and `unsourced_claim`;
+  - F3 `self_rating`;
+  - F5 and FE_R1 `restates_cause`;
+  - nothing else.
+
+The recordings move only by the version stamp (60 and 111 values) and the pinned cache key (`declared-changes-fr4-item6.json`, exact). No reason code, rationale or shown sentence moves in any recorded scenario.
+
+**Not narrowed, registered:** a "because" that explains something other than the problem ("I chose Tom because he is my neighbour") still fires `restates_cause`, and so does "X, so Y" where Y is an effect rather than a cause. Neither can be separated from a true firing lexically: F2, F5 and FE_R1 are true firings of the same shapes. Narrowing further would mean changing a rule to turn cells green.
+
+### Prediction (written before firing)
+
+**What cannot move.** Three things fix this before any call is made:
+1. The request the model receives is byte-for-byte what it was:
+   - reason codes are not in the prompt;
+   - the priors come from scores, which did not change;
+   - the prompt dump and every recorded request are unchanged.
+2. Layer 1's output on all 17 fixture texts is identical (pinned).
+3. The two 2026-09-29 control battles' raw verdicts were re-merged under the new rules: 480 cells, and every status, cause, reason code, rationale key and priority equals what each battle recorded. **0 differ.**
+
+The answer path never runs layer 1. **So no cell moves because of item 6, on either path.**
+
+**The run.** Scan ×3 (`test/regression.test.ts`) then FA ×3 (`test/answer-regression.test.ts`), each once:
+- production configuration: `claude-sonnet-5`, effort low, `ANALYSIS_MODEL` unset;
+- through `scripts/bench/anthropic.vitest.config.ts`, which meters every call;
+- on this commit, with a clean judgment tree;
+- outputs under `test/results/fixround4/`;
+- read by `scripts/bench/fixround4-check.mjs`.
+
+**Predictions.**
+1. **Zero degraded.** Both runners complete.
+2. **FA: every observation inside the control column.** The column is the union of `fa-battle-2026-09-29T07-59-15-444Z.json` and `…T09-01-46-538Z.json`; all nine fixtures are single-valued in it. Every FA gate is green, and FA-6 still renders the partial-credit sentence. Replaying both controls through the new answer copy changed 0 of 108 sentences.
+3. **Scan: every cell inside the control column**, the union of `regression-2026-09-29T07-50-48-851Z.json` and `…T09-01-44-799Z.json` (per-cell sets in `test/results/fixround4/prediction-sets.json`).
+   - **Estimate: 0 to 3 of 255 cell-runs outside it, from sampling variance.** Against the union of the two battles before it, each of the last eight September Sonnet 5 battles landed 3, 1, 1, 0, 0, 3, 3 and 1 outside.
+   - **Attribution, declared now:** an out-of-set cell counts against item 6 only if the battle's own record shows a layer-1 reason code departing from the pinned table (`layer1Departures`, computed from the record). That check finds 0 on both controls, and it catches a wrong pin when one is planted.
+   - The battle's own gates are expected green: ≥77/85, FP 0, F2/F8, hard gates, priority, ★2 flips. **If a gate breaks, the run stops and is reported, never re-run.**
+4. **Display (not gated):** the rows this battle shows move as items 4–5 predict. Against the controls, 40–56 of 480 row sentences took the partial sentence, all on `model_uncertain` rows with one half lit.

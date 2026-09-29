@@ -1,0 +1,18 @@
+{
+  "_note": "Fix round 4, item 6: four layer-1 reason codes narrowed; content_version 2026-09-23 -> 2026-09-29 in the same change so no cache can serve a verdict merged under the old rules. Predicted from the design: no recording or replay text trips any of the four codes differently, so the only movement is the version string wherever a result or carry anchor records it, and the pinned cache key that hashes it. The kinds of change were predicted before listing; the counts were read from the listing (this is a version stamp, not a judgment cell).",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "content_version bump on every recorded result and carry anchor",
+      "from": "\"2026-09-23\"",
+      "to": "\"2026-09-29\"",
+      "count": { "test/recording/a1-recording.txt": 60, "test/recording/a1-replay.txt": 111 }
+    },
+    {
+      "why": "the pinned verdict cache key hashes content_version",
+      "from": "\"8ebac715366617cd9826a774eed6f891951a4978ae350e32848c7c616354d8da\"",
+      "to": "\"35526847c46bffdef1bde2d488c91e8da5518d1695966c6b323766f93e3fdc79\"",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    }
+  ]
+}

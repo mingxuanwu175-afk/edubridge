@@ -1,10 +1,14 @@
 import type { Criterion, Prior } from "@/lib/types";
 import { normalizeText, type NormalizedText } from "./normalize";
 import {
+  causalConnective,
   matchAny,
   numeralNearLexicon,
+  quantifiesPeople,
+  selfRatingWithNumber,
   testRegex,
   testRegexRaw,
+  wishedAttribute,
   windowMatch,
 } from "./signals";
 
@@ -122,10 +126,9 @@ export const RULE_FAMILIES: Record<string, RuleFamily> = {
         /我想做|我要设计/.test(text.norm)
       ) {
         reasonCode = "solution_as_problem";
-      } else if (
-        testRegex(text, "\\b(eco-friendly|sustainable|cheap|beautiful|modern|smart|portable)\\b") &&
-        !deficiency
-      ) {
+      } else if (wishedAttribute(text) && !deficiency) {
+        // fix round 4, item 6: a WISHED-FOR feature only ("wants a lamp that is
+        // portable"), not an attribute of something else ("a modern apartment")
         reasonCode = "attribute_wish";
       }
       return { absent, score, reasonCode };
@@ -179,7 +182,9 @@ export const RULE_FAMILIES: Record<string, RuleFamily> = {
         )
       )
         score += 1;
-      if (matchAny(text, lex.CONSEQUENCE_DECOYS_EXCLUDED) && !consequence) {
+      // fix round 4, item 6: a connective that gives the problem's CAUSE — not
+      // "so dark that" (degree), "so that" (purpose), "So," or "since 2020"
+      if (causalConnective(text, lex.CONSEQUENCE_DECOYS_EXCLUDED) && !consequence) {
         reasonCode = "restates_cause";
       }
       return { absent, score, reasonCode };
@@ -209,14 +214,11 @@ export const RULE_FAMILIES: Record<string, RuleFamily> = {
         /(同学|老师).{0,40}(说|表示)/.test(text.norm)
       )
         score += 2;
-      if (matchAny(text, lex.SELF_RATING_DECOY)) {
+      // fix round 4, item 6: a self-rating WITH a number, and a quantity or
+      // generality claim about PEOPLE ("many students", not "a lot of time")
+      if (selfRatingWithNumber(text, lex.SELF_RATING_DECOY)) {
         reasonCode = "self_rating";
-      } else if (
-        testRegex(text, "\\b(many|most|a lot of|everyone knows)\\b") &&
-        !source
-      ) {
-        reasonCode = "unsourced_claim";
-      } else if (/很多|大多数/.test(text.norm) && !source) {
+      } else if (quantifiesPeople(text, lex.HUMAN_NOUN) && !source) {
         reasonCode = "unsourced_claim";
       }
       return { absent, score, reasonCode };

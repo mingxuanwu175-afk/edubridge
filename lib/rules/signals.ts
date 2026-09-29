@@ -113,3 +113,94 @@ export function numeralNearLexicon(
   }
   return false;
 }
+
+// ---------------------------------------------------------------------------
+// Fix round 4, item 6 — four layer-1 reason codes fire only on what their
+// sentence says (the architect's order; the product owner agreed to the
+// judgment change, 2026-09-29). The fix-round-2 read found each firing on
+// words that mean something else: "so dark that" read as a cause, "a lot of
+// time" as a claim about people, "priority:" with no number as a self-rating,
+// "a modern apartment" as a wished-for product feature. Each primitive below
+// keeps the lexicon's words and adds only the condition the sentence asserts.
+// ---------------------------------------------------------------------------
+
+const sentencesOf = (norm: string): string[] => norm.split(/(?<=[.!?。！？])\s*/).filter(Boolean);
+const tokensOf = (s: string): string[] => s.split(/\s+/).filter(Boolean).map((t) => t.replace(/[^\p{L}\p{N}'-]/gu, ""));
+
+/**
+ * `restates_cause`: a connective that gives the problem's CAUSE. "so" counts
+ * only as a clause conjunction (after a comma, a semicolon, "and", or opening a
+ * sentence) — not "so that" (purpose), not "so dark that" (degree), not a
+ * discourse "So," and not "so far / so on / so called / so much / so many".
+ * "since" counts unless a time follows within three words ("since 2020",
+ * "since then", "since last year"). Every other entry matches as it always did.
+ */
+const CAUSAL_SO =
+  /(?:[,;]\s*|\band\s+|(?:^|[.!?]\s+))so\b(?!\s*,)(?!\s+that\b)(?!\s+[^\s.,;!?]+\s+that\b)(?!\s+[^\s.,;!?]+\s+[^\s.,;!?]+\s+that\b)(?!\s+(?:far|on|called|much|many|very|as|long)\b)/;
+const TEMPORAL_AFTER_SINCE = /^(?:then|last|ever|childhood|yesterday|ago|birth|primary|kindergarten|early|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december|morning|summer|winter|spring|autumn|grade|year)$/;
+
+export function causalConnective(text: NormalizedText, lexicon: string[]): boolean {
+  for (const entry of lexicon) {
+    const e = entry.trim().toLowerCase();
+    if (e === "so") {
+      if (CAUSAL_SO.test(text.norm)) return true;
+      continue;
+    }
+    if (e === "since") {
+      const tokens = text.norm.split(/\s+/).filter(Boolean);
+      for (let i = 0; i < tokens.length; i++) {
+        if (tokens[i].replace(/[^a-z]/g, "") !== "since") continue;
+        const next = tokens.slice(i + 1, i + 4).map((t) => t.replace(/[^\p{L}\p{N}]/gu, ""));
+        const temporal = next.some((t) => /\d/.test(t) || TEMPORAL_AFTER_SINCE.test(t));
+        if (!temporal) return true;
+      }
+      continue;
+    }
+    if (entryToRegex(entry).test(text.norm)) return true;
+  }
+  return false;
+}
+
+/** `self_rating`: a self-rating or preference word WITH a number in the same sentence. */
+export function selfRatingWithNumber(text: NormalizedText, lexicon: string[]): boolean {
+  const res = lexicon.map((e) => entryToRegex(e));
+  return sentencesOf(text.norm).some((s) => /\d/.test(s) && res.some((re) => re.test(s)));
+}
+
+/**
+ * `unsourced_claim`: a claim of quantity or generality about PEOPLE — "many",
+ * "most", "a lot of", "lots of" with a person-noun within the next three words
+ * ("many students", "most of my classmates"), or "everyone knows"; in Chinese,
+ * 很多／大多数 with a person-noun within the next four characters. "A lot of
+ * time", "the most important thing" and 很多时间 are not claims about people.
+ */
+export function quantifiesPeople(text: NormalizedText, humanLexicon: string[]): boolean {
+  if (/\beveryone knows\b/.test(text.norm)) return true;
+  const human = humanLexicon.map((e) => entryToRegex(e));
+  const isHuman = (t: string) => human.some((re) => re.test(t));
+  for (const s of sentencesOf(text.norm)) {
+    const tokens = tokensOf(s);
+    for (let i = 0; i < tokens.length; i++) {
+      let from = -1;
+      if (tokens[i] === "many" || tokens[i] === "most") from = i + 1;
+      else if ((tokens[i] === "a" || tokens[i] === "lots") && tokens[i + 1] === (tokens[i] === "a" ? "lot" : "of")) from = tokens[i] === "a" ? i + 3 : i + 2;
+      if (from < 0) continue;
+      if (tokens.slice(from, from + 3).some(isHuman)) return true;
+    }
+  }
+  const cjkHuman = humanLexicon.filter((e) => /[一-鿿]/.test(e)).concat(["人"]);
+  const cjk = new RegExp(`(很多|大多数)[^，。！？,.!?\\s]{0,4}?(${cjkHuman.join("|")})`);
+  return cjk.test(text.norm);
+}
+
+/**
+ * `attribute_wish`: a wished-for product feature — the attribute word with a
+ * want/need/make verb within the six words before it ("wants a lamp that is
+ * portable", "needs something cheap"). "Lives in a modern apartment" describes
+ * the user's home, not a feature anyone wants built.
+ */
+const WISH_BEFORE_ATTRIBUTE =
+  /\b(?:want|wants|wanted|wish|wishes|hope|hopes|would like|need|needs|should|must|has to|have to|prefer|prefers|looking for|make|design|create|build|going to)\b(?:\W+[\w'-]+){0,6}?\W+(?:eco-friendly|sustainable|cheap|beautiful|modern|smart|portable)\b/;
+export function wishedAttribute(text: NormalizedText): boolean {
+  return WISH_BEFORE_ATTRIBUTE.test(text.norm);
+}
