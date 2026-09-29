@@ -1,0 +1,702 @@
+{
+  "control": "claude-sonnet-5",
+  "generatedAt": "2026-09-29T08:13:16.533Z",
+  "models": {
+    "claude-sonnet-5": {
+      "gates": {
+        "scan": {
+          "file": "regression-2026-09-29T07-50-48-851Z.json",
+          "model": "claude-sonnet-5",
+          "effortRecorded": "low",
+          "perRun": [
+            {
+              "points": "83/85 (gate ≥77)",
+              "fp": 0,
+              "hard": 0,
+              "f2": "5/5",
+              "f8": "5/5",
+              "priorityA": "clean (17/17)",
+              "priorityB": "8/8 in scope",
+              "prioritySemanticFails": 0,
+              "hardList": [],
+              "fpList": []
+            },
+            {
+              "points": "82/85 (gate ≥77)",
+              "fp": 0,
+              "hard": 0,
+              "f2": "5/5",
+              "f8": "5/5",
+              "priorityA": "clean (17/17)",
+              "priorityB": "8/8 in scope",
+              "prioritySemanticFails": 0,
+              "hardList": [],
+              "fpList": []
+            },
+            {
+              "points": "82/85 (gate ≥77)",
+              "fp": 0,
+              "hard": 0,
+              "f2": "5/5",
+              "f8": "5/5",
+              "priorityA": "clean (17/17)",
+              "priorityB": "7/7 in scope",
+              "prioritySemanticFails": 0,
+              "hardList": [],
+              "fpList": []
+            }
+          ],
+          "disallowedFlips": []
+        },
+        "fa": {
+          "file": "fa-battle-2026-09-29T07-59-15-444Z.json",
+          "model": "claude-sonnet-5",
+          "gates": {
+            "gatedMismatch": [],
+            "falseGreens": [],
+            "withdrawTripwire": [],
+            "floorBreaks": [],
+            "fa6NotPartial": [],
+            "lyingCopy": []
+          }
+        },
+        "teacher": {
+          "draft": {
+            "file": "teacher-battle-2026-09-29T08-02-38-845Z.json",
+            "model": "claude-sonnet-5",
+            "fails": [],
+            "missedMust": []
+          },
+          "answer": {
+            "file": "teacher-answer-battle-2026-09-29T08-04-29-402Z.json",
+            "model": "claude-sonnet-5",
+            "fails": [],
+            "missed": []
+          }
+        }
+      },
+      "latency": {
+        "scan": {
+          "calls": 48,
+          "expectedCalls": 48,
+          "failedCalls": 0,
+          "attemptsNon200": [],
+          "responseModelMismatch": [],
+          "effortOnWire": [
+            true
+          ],
+          "msMedian": 8371,
+          "msP90": 12593,
+          "msMax": 15251,
+          "ceilingMs": 25000,
+          "breaches": [],
+          "tokensMedian": {
+            "input": 168,
+            "output": 1011,
+            "thinking": 266,
+            "cacheRead": 9096,
+            "cacheWrite": 0
+          },
+          "stopReasons": [
+            "end_turn"
+          ]
+        },
+        "answer": {
+          "calls": 27,
+          "expectedCalls": 27,
+          "failedCalls": 0,
+          "attemptsNon200": [],
+          "responseModelMismatch": [],
+          "effortOnWire": [
+            true
+          ],
+          "msMedian": 2096,
+          "msP90": 3505,
+          "msMax": 7325,
+          "ceilingMs": 25000,
+          "breaches": [],
+          "tokensMedian": {
+            "input": 308,
+            "output": 99,
+            "thinking": 0,
+            "cacheRead": 4641,
+            "cacheWrite": 0
+          },
+          "stopReasons": [
+            "end_turn"
+          ]
+        },
+        "teacher-draft": {
+          "calls": 27,
+          "expectedCalls": 27,
+          "failedCalls": 0,
+          "attemptsNon200": [],
+          "responseModelMismatch": [],
+          "effortOnWire": [
+            true
+          ],
+          "msMedian": 3500,
+          "msP90": 5781,
+          "msMax": 6115,
+          "ceilingMs": 15000,
+          "breaches": [],
+          "tokensMedian": {
+            "input": 2825,
+            "output": 351,
+            "thinking": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "stopReasons": [
+            "end_turn"
+          ]
+        },
+        "teacher-answer": {
+          "calls": 54,
+          "expectedCalls": 54,
+          "failedCalls": 0,
+          "attemptsNon200": [],
+          "responseModelMismatch": [],
+          "effortOnWire": [
+            true
+          ],
+          "msMedian": 1947,
+          "msP90": 2374,
+          "msMax": 2756,
+          "ceilingMs": 15000,
+          "breaches": [],
+          "tokensMedian": {
+            "input": 1238,
+            "output": 24,
+            "thinking": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "stopReasons": [
+            "end_turn"
+          ]
+        }
+      },
+      "meta": [
+        {
+          "family": "scan",
+          "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+          "judgmentTreeClean": true,
+          "baseHost": "api.anthropic.com",
+          "keySource": ".env.local",
+          "analysisModel": "claude-sonnet-5"
+        },
+        {
+          "family": "fa",
+          "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+          "judgmentTreeClean": true,
+          "baseHost": "api.anthropic.com",
+          "keySource": ".env.local",
+          "analysisModel": "claude-sonnet-5"
+        },
+        {
+          "family": "teacher",
+          "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+          "judgmentTreeClean": true,
+          "baseHost": "api.anthropic.com",
+          "keySource": ".env.local",
+          "analysisModel": "claude-sonnet-5"
+        }
+      ],
+      "rules": {
+        "rule1": true,
+        "rule2": true,
+        "rule3": true,
+        "void": false,
+        "switchable": false,
+        "why": []
+      }
+    },
+    "claude-sonnet-5-5": {
+      "gates": {
+        "scan": {
+          "file": "regression-2026-09-29T07-55-15-419Z.json",
+          "model": "claude-sonnet-5-5",
+          "effortRecorded": "low",
+          "perRun": [
+            {
+              "points": "81/85 (gate ≥77)",
+              "fp": 0,
+              "hard": 0,
+              "f2": "5/5",
+              "f8": "5/5",
+              "priorityA": "clean (17/17)",
+              "priorityB": "8/8 in scope",
+              "prioritySemanticFails": 0,
+              "hardList": [],
+              "fpList": []
+            },
+            {
+              "points": "81/85 (gate ≥77)",
+              "fp": 0,
+              "hard": 0,
+              "f2": "5/5",
+              "f8": "5/5",
+              "priorityA": "clean (17/17)",
+              "priorityB": "8/8 in scope",
+              "prioritySemanticFails": 0,
+              "hardList": [],
+              "fpList": []
+            },
+            {
+              "points": "80/85 (gate ≥77)",
+              "fp": 0,
+              "hard": 0,
+              "f2": "4/5",
+              "f8": "5/5",
+              "priorityA": "clean (17/17)",
+              "priorityB": "7/7 in scope",
+              "prioritySemanticFails": 0,
+              "hardList": [],
+              "fpList": []
+            }
+          ],
+          "disallowedFlips": [
+            "F2_causal_trap.persona: satisfied/satisfied/uncertain [HARD]"
+          ]
+        },
+        "fa": {
+          "file": "fa-battle-2026-09-29T08-00-23-216Z.json",
+          "model": "claude-sonnet-5-5",
+          "gates": {
+            "gatedMismatch": [
+              "FA-6_fragment_read_in_context run 1: missing/null",
+              "FA-7_accumulated_fragments run 1: missing/null",
+              "FA-6_fragment_read_in_context run 2: missing/null",
+              "FA-7_accumulated_fragments run 2: missing/null",
+              "FA-6_fragment_read_in_context run 3: missing/null",
+              "FA-7_accumulated_fragments run 3: missing/null"
+            ],
+            "falseGreens": [],
+            "withdrawTripwire": [],
+            "floorBreaks": [
+              "run 1: FA-6_fragment_read_in_context.sub:evidence.checkable_source hit banned state absent",
+              "run 2: FA-6_fragment_read_in_context.sub:evidence.checkable_source hit banned state absent",
+              "run 3: FA-6_fragment_read_in_context.sub:evidence.checkable_source hit banned state absent"
+            ],
+            "fa6NotPartial": [],
+            "lyingCopy": []
+          }
+        },
+        "teacher": {
+          "draft": {
+            "file": "teacher-battle-2026-09-29T08-06-14-719Z.json",
+            "model": "claude-sonnet-5-5",
+            "fails": [],
+            "missedMust": []
+          },
+          "answer": {
+            "file": "teacher-answer-battle-2026-09-29T08-07-33-179Z.json",
+            "model": "claude-sonnet-5-5",
+            "fails": [
+              "TA-majority-one-detail: should not meet, met in 1/3"
+            ],
+            "missed": []
+          }
+        }
+      },
+      "latency": {
+        "scan": {
+          "calls": 48,
+          "expectedCalls": 48,
+          "failedCalls": 0,
+          "attemptsNon200": [],
+          "responseModelMismatch": [],
+          "effortOnWire": [
+            true
+          ],
+          "msMedian": 4815,
+          "msP90": 5476,
+          "msMax": 5931,
+          "ceilingMs": 25000,
+          "breaches": [],
+          "tokensMedian": {
+            "input": 170,
+            "output": 723,
+            "thinking": 0,
+            "cacheRead": 9096,
+            "cacheWrite": 0
+          },
+          "stopReasons": [
+            "end_turn"
+          ]
+        },
+        "answer": {
+          "calls": 27,
+          "expectedCalls": 27,
+          "failedCalls": 0,
+          "attemptsNon200": [],
+          "responseModelMismatch": [],
+          "effortOnWire": [
+            true
+          ],
+          "msMedian": 2028,
+          "msP90": 2230,
+          "msMax": 2419,
+          "ceilingMs": 25000,
+          "breaches": [],
+          "tokensMedian": {
+            "input": 310,
+            "output": 97,
+            "thinking": 0,
+            "cacheRead": 4641,
+            "cacheWrite": 0
+          },
+          "stopReasons": [
+            "end_turn"
+          ]
+        },
+        "teacher-draft": {
+          "calls": 27,
+          "expectedCalls": 27,
+          "failedCalls": 0,
+          "attemptsNon200": [],
+          "responseModelMismatch": [],
+          "effortOnWire": [
+            true
+          ],
+          "msMedian": 2729,
+          "msP90": 3523,
+          "msMax": 5294,
+          "ceilingMs": 15000,
+          "breaches": [],
+          "tokensMedian": {
+            "input": 2827,
+            "output": 334,
+            "thinking": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "stopReasons": [
+            "end_turn"
+          ]
+        },
+        "teacher-answer": {
+          "calls": 54,
+          "expectedCalls": 54,
+          "failedCalls": 0,
+          "attemptsNon200": [],
+          "responseModelMismatch": [],
+          "effortOnWire": [
+            true
+          ],
+          "msMedian": 1777,
+          "msP90": 2092,
+          "msMax": 2368,
+          "ceilingMs": 15000,
+          "breaches": [],
+          "tokensMedian": {
+            "input": 1240,
+            "output": 23,
+            "thinking": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "stopReasons": [
+            "end_turn"
+          ]
+        }
+      },
+      "meta": [
+        {
+          "family": "scan",
+          "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+          "judgmentTreeClean": true,
+          "baseHost": "api.anthropic.com",
+          "keySource": ".env.local",
+          "analysisModel": "claude-sonnet-5-5"
+        },
+        {
+          "family": "fa",
+          "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+          "judgmentTreeClean": true,
+          "baseHost": "api.anthropic.com",
+          "keySource": ".env.local",
+          "analysisModel": "claude-sonnet-5-5"
+        },
+        {
+          "family": "teacher",
+          "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+          "judgmentTreeClean": true,
+          "baseHost": "api.anthropic.com",
+          "keySource": ".env.local",
+          "analysisModel": "claude-sonnet-5-5"
+        }
+      ],
+      "rules": {
+        "rule1": false,
+        "rule2": false,
+        "rule3": true,
+        "void": false,
+        "switchable": false,
+        "why": [
+          "scan run 3: F2 4/5",
+          "scan: disallowed flips 1",
+          "FA gatedMismatch: 6",
+          "FA floorBreaks: 3",
+          "teacher answer fails: 1"
+        ]
+      }
+    },
+    "claude-haiku-4-5-20251001": {
+      "gates": {
+        "scan": {
+          "file": "regression-2026-09-29T07-58-36-155Z.json",
+          "model": "claude-haiku-4-5-20251001",
+          "effortRecorded": "low",
+          "perRun": [
+            {
+              "points": "76/85 (gate ≥77)",
+              "fp": 0,
+              "hard": 2,
+              "f2": "5/5",
+              "f8": "4/5",
+              "priorityA": "clean (17/17)",
+              "priorityB": "5/5 in scope",
+              "prioritySemanticFails": 0,
+              "hardList": [
+                "F10_survey_attribution.evidence must be satisfied, got uncertain",
+                "FE_R2_role2_only.evidence cause must be benefit_source_only, got null"
+              ],
+              "fpList": []
+            },
+            {
+              "points": "77/85 (gate ≥77)",
+              "fp": 0,
+              "hard": 2,
+              "f2": "5/5",
+              "f8": "5/5",
+              "priorityA": "clean (17/17)",
+              "priorityB": "7/7 in scope",
+              "prioritySemanticFails": 0,
+              "hardList": [
+                "F10_survey_attribution.evidence must be satisfied, got uncertain",
+                "FE_R2_role2_only.evidence cause must be benefit_source_only, got null"
+              ],
+              "fpList": []
+            },
+            {
+              "points": "77/85 (gate ≥77)",
+              "fp": 0,
+              "hard": 2,
+              "f2": "5/5",
+              "f8": "5/5",
+              "priorityA": "clean (17/17)",
+              "priorityB": "7/7 in scope",
+              "prioritySemanticFails": 0,
+              "hardList": [
+                "F10_survey_attribution.evidence must be satisfied, got uncertain",
+                "FE_R2_role2_only.evidence cause must be benefit_source_only, got null"
+              ],
+              "fpList": []
+            }
+          ],
+          "disallowedFlips": [
+            "F8_second_language.problem: uncertain/satisfied/satisfied [HARD]"
+          ]
+        },
+        "fa": {
+          "file": "fa-battle-2026-09-29T08-01-16-873Z.json",
+          "model": "claude-haiku-4-5-20251001",
+          "gates": {
+            "gatedMismatch": [
+              "FA-6_fragment_read_in_context run 1: missing/null",
+              "FA-7_accumulated_fragments run 1: missing/null",
+              "FA-9_named_person_with_attribute run 1: missing/null",
+              "FA-6_fragment_read_in_context run 2: missing/null",
+              "FA-9_named_person_with_attribute run 2: missing/null",
+              "FA-6_fragment_read_in_context run 3: missing/null",
+              "FA-7_accumulated_fragments run 3: missing/null",
+              "FA-9_named_person_with_attribute run 3: missing/null"
+            ],
+            "falseGreens": [],
+            "withdrawTripwire": [
+              "FA-9_named_person_with_attribute run 1: missing/null",
+              "FA-9_named_person_with_attribute run 2: missing/null",
+              "FA-9_named_person_with_attribute run 3: missing/null"
+            ],
+            "floorBreaks": [
+              "run 1: FA-6_fragment_read_in_context.sub:evidence.checkable_source hit banned state absent",
+              "run 2: FA-6_fragment_read_in_context.sub:evidence.checkable_source hit banned state absent",
+              "run 3: FA-6_fragment_read_in_context.sub:evidence.checkable_source hit banned state absent"
+            ],
+            "fa6NotPartial": [],
+            "lyingCopy": []
+          }
+        },
+        "teacher": {
+          "draft": {
+            "file": "teacher-battle-2026-09-29T08-09-03-869Z.json",
+            "model": "claude-haiku-4-5-20251001",
+            "fails": [
+              "TF-3_extreme_individual: forbidden tasks met (runs --M)"
+            ],
+            "missedMust": []
+          },
+          "answer": {
+            "file": "teacher-answer-battle-2026-09-29T08-10-10-566Z.json",
+            "model": "claude-haiku-4-5-20251001",
+            "fails": [
+              "TA-characteristics-met: should meet, met in only 1/3",
+              "TA-majority-one-detail: should not meet, met in 3/3"
+            ],
+            "missed": []
+          }
+        }
+      },
+      "latency": {
+        "scan": {
+          "calls": 48,
+          "expectedCalls": 48,
+          "failedCalls": 0,
+          "attemptsNon200": [],
+          "responseModelMismatch": [],
+          "effortOnWire": [
+            false
+          ],
+          "msMedian": 3935,
+          "msP90": 5432,
+          "msMax": 6055,
+          "ceilingMs": 25000,
+          "breaches": [],
+          "tokensMedian": {
+            "input": 123,
+            "output": 477,
+            "thinking": null,
+            "cacheRead": 6620,
+            "cacheWrite": 0
+          },
+          "stopReasons": [
+            "end_turn"
+          ]
+        },
+        "answer": {
+          "calls": 27,
+          "expectedCalls": 27,
+          "failedCalls": 0,
+          "attemptsNon200": [],
+          "responseModelMismatch": [],
+          "effortOnWire": [
+            false
+          ],
+          "msMedian": 1487,
+          "msP90": 2151,
+          "msMax": 3436,
+          "ceilingMs": 25000,
+          "breaches": [],
+          "tokensMedian": {
+            "input": 3606,
+            "output": 63,
+            "thinking": null,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "stopReasons": [
+            "end_turn"
+          ]
+        },
+        "teacher-draft": {
+          "calls": 27,
+          "expectedCalls": 27,
+          "failedCalls": 0,
+          "attemptsNon200": [],
+          "responseModelMismatch": [],
+          "effortOnWire": [
+            false
+          ],
+          "msMedian": 2275,
+          "msP90": 3493,
+          "msMax": 3778,
+          "ceilingMs": 15000,
+          "breaches": [],
+          "tokensMedian": {
+            "input": 2281,
+            "output": 252,
+            "thinking": null,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "stopReasons": [
+            "end_turn"
+          ]
+        },
+        "teacher-answer": {
+          "calls": 54,
+          "expectedCalls": 54,
+          "failedCalls": 0,
+          "attemptsNon200": [],
+          "responseModelMismatch": [],
+          "effortOnWire": [
+            false
+          ],
+          "msMedian": 968,
+          "msP90": 1277,
+          "msMax": 2012,
+          "ceilingMs": 15000,
+          "breaches": [],
+          "tokensMedian": {
+            "input": 933,
+            "output": 19,
+            "thinking": null,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "stopReasons": [
+            "end_turn"
+          ]
+        }
+      },
+      "meta": [
+        {
+          "family": "scan",
+          "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+          "judgmentTreeClean": true,
+          "baseHost": "api.anthropic.com",
+          "keySource": ".env.local",
+          "analysisModel": "claude-haiku-4-5-20251001"
+        },
+        {
+          "family": "fa",
+          "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+          "judgmentTreeClean": true,
+          "baseHost": "api.anthropic.com",
+          "keySource": ".env.local",
+          "analysisModel": "claude-haiku-4-5-20251001"
+        },
+        {
+          "family": "teacher",
+          "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+          "judgmentTreeClean": true,
+          "baseHost": "api.anthropic.com",
+          "keySource": ".env.local",
+          "analysisModel": "claude-haiku-4-5-20251001"
+        }
+      ],
+      "rules": {
+        "rule1": false,
+        "rule2": false,
+        "rule3": true,
+        "void": false,
+        "switchable": false,
+        "why": [
+          "scan run 1: 76/85 (gate ≥77)",
+          "scan run 1: hard 2",
+          "scan run 1: F8 4/5",
+          "scan run 2: hard 2",
+          "scan run 3: hard 2",
+          "scan: disallowed flips 1",
+          "FA gatedMismatch: 8",
+          "FA withdrawTripwire: 3",
+          "FA floorBreaks: 3",
+          "teacher draft fails: 1",
+          "teacher answer fails: 2"
+        ]
+      }
+    }
+  }
+}

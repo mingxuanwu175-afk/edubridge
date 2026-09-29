@@ -4,6 +4,10 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Model bench, round 8: Sonnet 5.5 and Haiku 4.5 against the live Sonnet 5 (2026-09-29)
+
+Order: `docs/model_bench_2026-09.md`; the product owner agreed to restart the ledger for these two, with Sonnet 5 re-run in the same session as the control. Every rule was written and committed before the first paid call (`docs/model_bench_report.md`, round 8). The production battle runners ran unchanged under a per-call meter; production code was not changed (Haiku's unsupported effort parameter is removed on the bench path only). **Neither candidate is switchable**: Sonnet 5.5 passed the entrance checks and every latency ceiling (scan median 4.8 s against 8.4 s) but flipped one scan cell, did not accumulate fragmentary answers on the answer path (FA-6/FA-7 all three runs) and lit one teacher answer it should not; Haiku 4.5 scored 76/77/77 with two hard gates every run, tripped the FA-9 withdraw-and-rewrite wire three times and failed three teacher cases. The control passed all three families. Plain-language conclusion: `docs/model_bench_2026-09_conclusion.md`. Cost is not reported, per the product owner's standing rule.
+
 ### Copy batch 7 and two registered defects (2026-09-29)
 
 - **Copy batch 7** — the architect's rewrite of the three `coherence_mismatch` lines. Traced on both paths by three readers (scan, answer, a counterexample hunter) and a referee: the prompt rules define "different" as a different *matter*, wider than "a different user or problem" (a same-user setting about another activity on the scan; a same-user, same-problem place or object on the answer path; the English "the ones detected" presumes a user the frame may not have). Five lines are held unedited; the Chinese justification line lands and fixes the live line's answer-path fault (`docs/fixround2_battles.md`).

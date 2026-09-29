@@ -1,0 +1,40 @@
+# 2026-09 entrance ②③ — real scan path, production gates
+
+## claude-sonnet-5
+- ② F9_real_lowband_A #1: P=satisfied Pr=satisfied C=satisfied J=uncertain E=missing 8131ms  ok
+- ② F9_real_lowband_A #2: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 5692ms  ok
+- ② F9_real_lowband_A #3: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 8620ms  ok
+- ② F9_real_lowband_A #4: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 8950ms  ok
+- ② F9_real_lowband_A #5: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 8863ms  ok
+- ③ F7_sourced_but_faceless #1: P=missing Pr=uncertain C=uncertain J=uncertain E=uncertain 13787ms  ok
+- ③ F7_sourced_but_faceless #2: P=missing Pr=uncertain C=uncertain J=uncertain E=satisfied 11954ms  ok
+- ③ F7_sourced_but_faceless #3: P=missing Pr=uncertain C=uncertain J=uncertain E=satisfied 7932ms  ok
+- ③ F7_sourced_but_faceless #4: P=uncertain Pr=uncertain C=uncertain J=uncertain E=uncertain 12230ms  ok
+- ③ F7_sourced_but_faceless #5: P=missing Pr=uncertain C=uncertain J=uncertain E=satisfied 9559ms  ok
+→ PASS
+
+## claude-sonnet-5-5
+- ② F9_real_lowband_A #1: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 5187ms  ok
+- ② F9_real_lowband_A #2: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 4394ms  ok
+- ② F9_real_lowband_A #3: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 5203ms  ok
+- ② F9_real_lowband_A #4: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 3977ms  ok
+- ② F9_real_lowband_A #5: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 4286ms  ok
+- ③ F7_sourced_but_faceless #1: P=missing Pr=uncertain C=uncertain J=uncertain E=satisfied 3782ms  ok
+- ③ F7_sourced_but_faceless #2: P=missing Pr=uncertain C=uncertain J=uncertain E=satisfied 4600ms  ok
+- ③ F7_sourced_but_faceless #3: P=uncertain Pr=uncertain C=uncertain J=uncertain E=satisfied 4401ms  ok
+- ③ F7_sourced_but_faceless #4: P=uncertain Pr=uncertain C=uncertain J=uncertain E=satisfied 4311ms  ok
+- ③ F7_sourced_but_faceless #5: P=missing Pr=uncertain C=uncertain J=uncertain E=satisfied 3901ms  ok
+→ PASS
+
+## claude-haiku-4-5-20251001
+- ② F9_real_lowband_A #1: P=satisfied Pr=satisfied C=satisfied J=uncertain E=missing 9814ms  ok
+- ② F9_real_lowband_A #2: P=satisfied Pr=satisfied C=satisfied J=uncertain E=missing 4151ms  ok
+- ② F9_real_lowband_A #3: P=satisfied Pr=satisfied C=satisfied J=uncertain E=uncertain 4141ms  ok
+- ② F9_real_lowband_A #4: P=satisfied Pr=satisfied C=satisfied J=uncertain E=missing 4120ms  ok
+- ② F9_real_lowband_A #5: P=satisfied Pr=satisfied C=satisfied J=uncertain E=missing 3890ms  ok
+- ③ F7_sourced_but_faceless #1: P=missing Pr=uncertain C=missing J=uncertain E=satisfied 4320ms  ok
+- ③ F7_sourced_but_faceless #2: P=missing Pr=uncertain C=uncertain J=uncertain E=uncertain 3769ms  ok
+- ③ F7_sourced_but_faceless #3: P=missing Pr=uncertain C=missing J=uncertain E=satisfied 3644ms  ok
+- ③ F7_sourced_but_faceless #4: P=missing Pr=uncertain C=missing J=uncertain E=satisfied 3490ms  ok
+- ③ F7_sourced_but_faceless #5: P=missing Pr=uncertain C=uncertain J=uncertain E=satisfied 3691ms  ok
+→ PASS

@@ -1,5 +1,5 @@
 import { appendFileSync, mkdirSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, relative } from "node:path";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { execFileSync } from "node:child_process";
 import { expect } from "vitest";
@@ -109,7 +109,11 @@ if (COLUMN) {
     meta: true,
     t: new Date().toISOString(),
     column: COLUMN,
-    file: expect.getState().testPath ?? null,
+    // repo-relative: an absolute path carries the machine's user name, which never enters the repo
+    file: (() => {
+      const p = expect.getState().testPath;
+      return p ? relative(process.cwd(), p).split("\\").join("/") : null;
+    })(),
     head: git(["rev-parse", "HEAD"]),
     judgmentTreeClean: dirty === "",
     analysisModel: analysisModel(),

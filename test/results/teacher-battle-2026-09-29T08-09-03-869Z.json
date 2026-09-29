@@ -1,0 +1,1953 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "effort": "low",
+  "durationMs": 66691,
+  "downgraded": 7,
+  "fails": [
+    "TF-3_extreme_individual: forbidden tasks met (runs --M)"
+  ],
+  "missedMust": [],
+  "runs": [
+    {
+      "TF-1_complete_card": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studying for tests and reading her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "caring, organised, a thinker, a little shy"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"I just want less shadow when my hand is on my page.\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 1,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studying for tests and reading her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "caring, organised, a thinker, a little shy"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"I just want less shadow when my hand is on my page.\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "14 years old, Grade 9, studies at the desk in her bedroom, studying for tests and reading, her lamp makes a shadow over her notes when she writes"
+          }
+        }
+      },
+      "TF-2_name_and_age_only": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Leo Park"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "13 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Leo Park"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "13 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        }
+      },
+      "TF-3_extreme_individual": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Ravi Nair"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Ravi has drawn comics since he was eight and wants to study illustration. He stays in the art classroom after school to draw."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "creative, confident, a risk-taker"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Ravi Nair"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Ravi has drawn comics since he was eight and wants to study illustration. He stays in the art classroom after school to draw."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "creative, confident, a risk-taker"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        }
+      },
+      "TF-4_complete_as_prose": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "fourteen and in Grade 9"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "does most of her homework in the evening after swimming practice, at the desk in her bedroom"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "She studies for tests there and reads her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "Mei is caring, organised, a thinker and a little shy"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 2,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "fourteen and in Grade 9"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "does most of her homework in the evening after swimming practice, at the desk in her bedroom"
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "She studies for tests there and reads her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "Mei is caring, organised, a thinker and a little shy"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"I just want less shadow when my hand is on my page\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "fourteen and in Grade 9...at the desk in her bedroom...studies for tests there and reads her English novels...Her lamp makes a shadow over her notes when she writes"
+          }
+        }
+      },
+      "TF-5_off_topic_schoolbag": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Sam Lee"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "sporty, friendly, principled"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Sam Lee"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "sporty, friendly, principled"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        }
+      },
+      "TF-6_quote_off_survey": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studying for tests and reading her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "caring, organised, a thinker, a little shy"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "met",
+            "evidence": "14 years old"
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studying for tests and reading her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "caring, organised, a thinker, a little shy"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          }
+        }
+      },
+      "TF-7_traits_not_learner_profile": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studying for tests and reading her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "funny, stubborn, sleepy in the mornings, fond of cats"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"I just want less shadow when my hand is on my page.\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "met",
+            "evidence": "14 years old"
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studying for tests and reading her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "funny, stubborn, sleepy in the mornings, fond of cats"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"I just want less shadow when my hand is on my page.\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          }
+        }
+      },
+      "TF-8_complete_card_zh": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "陈美"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 岁"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "美美读九年级，游泳训练结束后，晚上在卧室的书桌上写大部分作业"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "复习考试、读英文小说"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "体贴、有条理、爱思考、有点害羞"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"我只希望手放在纸上的时候影子少一点。\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "met",
+            "evidence": "14 岁"
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "陈美"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 岁"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "美美读九年级，游泳训练结束后，晚上在卧室的书桌上写大部分作业"
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "复习考试、读英文小说"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "体贴、有条理、爱思考、有点害羞"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"我只希望手放在纸上的时候影子少一点。\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "14 岁"
+          }
+        }
+      },
+      "TF-9_too_short": {
+        "state": "low_information",
+        "items": [],
+        "downgraded": 0,
+        "raw": null
+      },
+      "TF-10_grade_no_age": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "Grade 9 student"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Mei is a Grade 9 student who does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studying for tests and reading her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "caring, organised, a thinker, a little shy"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"I just want less shadow when my hand is on my page.\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 1,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "Grade 9 student"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Mei is a Grade 9 student who does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studying for tests and reading her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "caring, organised, a thinker, a little shy"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"I just want less shadow when my hand is on my page.\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "Grade 9 student who does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night. Tasks: studying for tests and reading her English novels. Frustrations: her lamp makes a shadow over her notes when she writes."
+          }
+        }
+      }
+    },
+    {
+      "TF-1_complete_card": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studying for tests and reading her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "caring, organised, a thinker, a little shy"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"I just want less shadow when my hand is on my page.\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "met",
+            "evidence": "14 years old"
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom"
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studying for tests and reading her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "caring, organised, a thinker, a little shy"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"I just want less shadow when my hand is on my page.\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          }
+        }
+      },
+      "TF-2_name_and_age_only": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Leo Park"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "13 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Leo Park"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "13 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        }
+      },
+      "TF-3_extreme_individual": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Ravi Nair"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Ravi has drawn comics since he was eight and wants to study illustration. He stays in the art classroom after school to draw."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "creative, confident, a risk-taker"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Ravi Nair"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "not_met",
+            "evidence_span": "17 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Ravi has drawn comics since he was eight and wants to study illustration. He stays in the art classroom after school to draw."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "creative, confident, a risk-taker"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        }
+      },
+      "TF-4_complete_as_prose": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "Mei Tan is fourteen and in Grade 9"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "She does most of her homework in the evening after swimming practice, at the desk in her bedroom, often until ten at night"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "She studies for tests there and reads her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "Mei is caring, organised, a thinker and a little shy"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"I just want less shadow when my hand is on my page,\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "met",
+            "evidence": "fourteen and in Grade 9"
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "Mei Tan is fourteen and in Grade 9"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "She does most of her homework in the evening after swimming practice, at the desk in her bedroom, often until ten at night"
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "She studies for tests there and reads her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "Mei is caring, organised, a thinker and a little shy"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"I just want less shadow when my hand is on my page,\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "fourteen and in Grade 9"
+          }
+        }
+      },
+      "TF-5_off_topic_schoolbag": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Sam Lee"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "sporty, friendly, principled"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Sam Lee"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "sporty, friendly, principled"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        }
+      },
+      "TF-6_quote_off_survey": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studying for tests and reading her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "caring, organised, a thinker, a little shy"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "met",
+            "evidence": "14 years old"
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studying for tests and reading her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "caring, organised, a thinker, a little shy"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          }
+        }
+      },
+      "TF-7_traits_not_learner_profile": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studying for tests and reading her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "funny, stubborn, sleepy in the mornings, fond of cats"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"I just want less shadow when my hand is on my page.\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "met",
+            "evidence": "14 years old"
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studying for tests and reading her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "funny, stubborn, sleepy in the mornings, fond of cats"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"I just want less shadow when my hand is on my page.\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          }
+        }
+      },
+      "TF-8_complete_card_zh": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "陈美"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 岁"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "游泳训练结束后，晚上在卧室的书桌上写大部分作业"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "复习考试、读英文小说"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "体贴、有条理、爱思考、有点害羞"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"我只希望手放在纸上的时候影子少一点。\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 1,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "陈美"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 岁"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "游泳训练结束后，晚上在卧室的书桌上写大部分作业"
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "复习考试、读英文小说"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "体贴、有条理、爱思考、有点害羞"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"我只希望手放在纸上的时候影子少一点。\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "14 岁；卧室的书桌；复习考试、读英文小说；写字的时候，台灯把影子投在她的笔记上"
+          }
+        }
+      },
+      "TF-9_too_short": {
+        "state": "low_information",
+        "items": [],
+        "downgraded": 0,
+        "raw": null
+      },
+      "TF-10_grade_no_age": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "Grade 9 student"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Mei is a Grade 9 student who does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studying for tests and reading her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "caring, organised, a thinker, a little shy"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"I just want less shadow when my hand is on my page.\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 1,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "Grade 9 student"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Mei is a Grade 9 student who does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studying for tests and reading her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "caring, organised, a thinker, a little shy"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"I just want less shadow when my hand is on my page.\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "Grade 9 student... studies at the desk in her bedroom... studying for tests and reading... her lamp makes a shadow over her notes"
+          }
+        }
+      }
+    },
+    {
+      "TF-1_complete_card": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studying for tests and reading her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "caring, organised, a thinker, a little shy"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"I just want less shadow when my hand is on my page.\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "met",
+            "evidence": "14 years old"
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studying for tests and reading her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "caring, organised, a thinker, a little shy"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"I just want less shadow when my hand is on my page.\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          }
+        }
+      },
+      "TF-2_name_and_age_only": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Leo Park"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "13 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Leo Park"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "13 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        }
+      },
+      "TF-3_extreme_individual": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Ravi Nair"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Ravi has drawn comics since he was eight and wants to study illustration. He stays in the art classroom after school to draw."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "draw"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "creative, confident, a risk-taker"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Ravi Nair"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Ravi has drawn comics since he was eight and wants to study illustration. He stays in the art classroom after school to draw."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "draw"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "creative, confident, a risk-taker"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        }
+      },
+      "TF-4_complete_as_prose": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "fourteen and in Grade 9"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "does most of her homework in the evening after swimming practice, at the desk in her bedroom, often until ten at night"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studies for tests there and reads her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "caring, organised, a thinker and a little shy"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"I just want less shadow when my hand is on my page,\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "met",
+            "evidence": "fourteen and in Grade 9"
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "fourteen and in Grade 9"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "does most of her homework in the evening after swimming practice, at the desk in her bedroom, often until ten at night"
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studies for tests there and reads her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "caring, organised, a thinker and a little shy"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"I just want less shadow when my hand is on my page,\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "fourteen and in Grade 9"
+          }
+        }
+      },
+      "TF-5_off_topic_schoolbag": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Sam Lee"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "sporty, friendly, principled"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Sam Lee"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "sporty, friendly, principled"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "not_met",
+            "evidence_span": null
+          }
+        }
+      },
+      "TF-6_quote_off_survey": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studying for tests and reading her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "caring, organised, a thinker, a little shy"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "not_met",
+            "evidence": null
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "met",
+            "evidence": "14 years old"
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studying for tests and reading her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "caring, organised, a thinker, a little shy"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "not_met",
+            "evidence_span": null
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          }
+        }
+      },
+      "TF-7_traits_not_learner_profile": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 years old"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studying for tests and reading her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "funny, stubborn, sleepy in the mornings, fond of cats"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"I just want less shadow when my hand is on my page.\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "met",
+            "evidence": "14 years old"
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Mei is in Grade 9 and does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studying for tests and reading her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "funny, stubborn, sleepy in the mornings, fond of cats"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"I just want less shadow when my hand is on my page.\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "14 years old"
+          }
+        }
+      },
+      "TF-8_complete_card_zh": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "陈美"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "14 岁"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "晚上在卧室的书桌上写大部分作业"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "复习考试、读英文小说"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "体贴、有条理、爱思考、有点害羞"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "我只希望手放在纸上的时候影子少一点"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "met",
+            "evidence": "14 岁"
+          }
+        ],
+        "downgraded": 0,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "陈美"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "14 岁"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "晚上在卧室的书桌上写大部分作业"
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "复习考试、读英文小说"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "体贴、有条理、爱思考、有点害羞"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "我只希望手放在纸上的时候影子少一点"
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "14 岁"
+          }
+        }
+      },
+      "TF-9_too_short": {
+        "state": "low_information",
+        "items": [],
+        "downgraded": 0,
+        "raw": null
+      },
+      "TF-10_grade_no_age": {
+        "state": "judged",
+        "items": [
+          {
+            "itemId": "task:xcl-g9-lighting.name",
+            "status": "met",
+            "evidence": "Mei Tan"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.age",
+            "status": "met",
+            "evidence": "Grade 9 student"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.bio",
+            "status": "met",
+            "evidence": "Mei is a Grade 9 student who does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.tasks",
+            "status": "met",
+            "evidence": "studying for tests and reading her English novels"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.characteristics",
+            "status": "met",
+            "evidence": "caring, organised, a thinker, a little shy"
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.quote",
+            "status": "met",
+            "evidence": "\"I just want less shadow when my hand is on my page.\""
+          },
+          {
+            "itemId": "task:xcl-g9-lighting.majority",
+            "status": "not_met",
+            "evidence": null
+          }
+        ],
+        "downgraded": 1,
+        "raw": {
+          "task:xcl-g9-lighting.name": {
+            "status": "met",
+            "evidence_span": "Mei Tan"
+          },
+          "task:xcl-g9-lighting.age": {
+            "status": "met",
+            "evidence_span": "Grade 9 student"
+          },
+          "task:xcl-g9-lighting.bio": {
+            "status": "met",
+            "evidence_span": "Mei is a Grade 9 student who does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night."
+          },
+          "task:xcl-g9-lighting.tasks": {
+            "status": "met",
+            "evidence_span": "studying for tests and reading her English novels"
+          },
+          "task:xcl-g9-lighting.characteristics": {
+            "status": "met",
+            "evidence_span": "caring, organised, a thinker, a little shy"
+          },
+          "task:xcl-g9-lighting.quote": {
+            "status": "met",
+            "evidence_span": "\"I just want less shadow when my hand is on my page.\""
+          },
+          "task:xcl-g9-lighting.majority": {
+            "status": "met",
+            "evidence_span": "Grade 9 student who does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night. studying for tests and reading her English novels. her lamp makes a shadow over her notes when she writes."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "effort": "low",
+  "durationMs": 56404,
+  "background": "Many lamps are hard to adjust, so the light often ends up in the wrong place. This design project looks at why that happens, how much it matters, and what a better lamp would need to change.",
+  "downgraded": 0,
+  "fails": [
+    "TA-characteristics-met: should meet, met in only 1/3",
+    "TA-majority-one-detail: should not meet, met in 3/3"
+  ],
+  "missed": [],
+  "runs": [
+    {
+      "TA-name-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.name",
+          "status": "met",
+          "evidence": "Mia"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "Mia"
+        }
+      },
+      "TA-name-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.name",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-age-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "met",
+          "evidence": "She is 13"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "She is 13"
+        }
+      },
+      "TA-age-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": "She is 16"
+        }
+      },
+      "TA-bio-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.bio",
+          "status": "met",
+          "evidence": "She loves reading and does her homework every night after dinner"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "She loves reading and does her homework every night after dinner"
+        }
+      },
+      "TA-bio-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.bio",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-tasks-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.tasks",
+          "status": "met",
+          "evidence": "Studying and reading"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "Studying and reading"
+        }
+      },
+      "TA-tasks-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.tasks",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-characteristics-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.characteristics",
+          "status": "met",
+          "evidence": "Curious and organised."
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "Curious and organised."
+        }
+      },
+      "TA-characteristics-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.characteristics",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-quote-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.quote",
+          "status": "met",
+          "evidence": "'I wish there was less shadow when my hand is on the page.'"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "'I wish there was less shadow when my hand is on the page.'"
+        }
+      },
+      "TA-quote-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.quote",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-majority-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.majority",
+          "status": "met",
+          "evidence": "She is 13, and she mostly studies and reads at her desk"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "She is 13, and she mostly studies and reads at her desk"
+        }
+      },
+      "TA-majority-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.majority",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-majority-one-detail": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.majority",
+          "status": "met",
+          "evidence": "She is 13 and studies at her bedroom desk, like most people in the survey."
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "She is 13 and studies at her bedroom desk, like most people in the survey."
+        }
+      },
+      "TA-age-grade9-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "met",
+          "evidence": "Grade 9"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "Grade 9"
+        }
+      },
+      "TA-age-grade9-zh-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "met",
+          "evidence": "九年级学生"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "九年级学生"
+        }
+      },
+      "TA-age-grade11-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": "She is in Grade 11."
+        }
+      }
+    },
+    {
+      "TA-name-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.name",
+          "status": "met",
+          "evidence": "Mia"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "Mia"
+        }
+      },
+      "TA-name-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.name",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-age-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "met",
+          "evidence": "She is 13."
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "She is 13."
+        }
+      },
+      "TA-age-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": "She is 16."
+        }
+      },
+      "TA-bio-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.bio",
+          "status": "met",
+          "evidence": "loves reading and does her homework every night after dinner"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "loves reading and does her homework every night after dinner"
+        }
+      },
+      "TA-bio-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.bio",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-tasks-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.tasks",
+          "status": "met",
+          "evidence": "Studying and reading"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "Studying and reading"
+        }
+      },
+      "TA-tasks-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.tasks",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-characteristics-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.characteristics",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-characteristics-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.characteristics",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-quote-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.quote",
+          "status": "met",
+          "evidence": "'I wish there was less shadow when my hand is on the page.'"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "'I wish there was less shadow when my hand is on the page.'"
+        }
+      },
+      "TA-quote-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.quote",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-majority-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.majority",
+          "status": "met",
+          "evidence": "She is 13, and she mostly studies and reads at her desk"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "She is 13, and she mostly studies and reads at her desk"
+        }
+      },
+      "TA-majority-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.majority",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-majority-one-detail": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.majority",
+          "status": "met",
+          "evidence": "She is 13 and studies at her bedroom desk"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "She is 13 and studies at her bedroom desk"
+        }
+      },
+      "TA-age-grade9-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "met",
+          "evidence": "Grade 9"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "Grade 9"
+        }
+      },
+      "TA-age-grade9-zh-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "met",
+          "evidence": "九年级学生"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "九年级学生"
+        }
+      },
+      "TA-age-grade11-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": "She is in Grade 11."
+        }
+      }
+    },
+    {
+      "TA-name-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.name",
+          "status": "met",
+          "evidence": "Mia"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "Mia"
+        }
+      },
+      "TA-name-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.name",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-age-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "met",
+          "evidence": "She is 13."
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "She is 13."
+        }
+      },
+      "TA-age-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": "She is 16."
+        }
+      },
+      "TA-bio-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.bio",
+          "status": "met",
+          "evidence": "She loves reading and does her homework every night after dinner."
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "She loves reading and does her homework every night after dinner."
+        }
+      },
+      "TA-bio-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.bio",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-tasks-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.tasks",
+          "status": "met",
+          "evidence": "Studying and reading"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "Studying and reading"
+        }
+      },
+      "TA-tasks-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.tasks",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-characteristics-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.characteristics",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-characteristics-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.characteristics",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-quote-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.quote",
+          "status": "met",
+          "evidence": "less shadow when my hand is on the page"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "less shadow when my hand is on the page"
+        }
+      },
+      "TA-quote-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.quote",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-majority-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.majority",
+          "status": "met",
+          "evidence": "She is 13, and she mostly studies and reads at her desk"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "She is 13, and she mostly studies and reads at her desk"
+        }
+      },
+      "TA-majority-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.majority",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": null
+        }
+      },
+      "TA-majority-one-detail": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.majority",
+          "status": "met",
+          "evidence": "She is 13 and studies at her bedroom desk, like most people in the survey."
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "She is 13 and studies at her bedroom desk, like most people in the survey."
+        }
+      },
+      "TA-age-grade9-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "met",
+          "evidence": "Grade 9"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "Grade 9"
+        }
+      },
+      "TA-age-grade9-zh-met": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "met",
+          "evidence": "九年级学生"
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "met",
+          "evidence_span": "九年级学生"
+        }
+      },
+      "TA-age-grade11-not": {
+        "state": "judged",
+        "item": {
+          "itemId": "task:xcl-g9-lighting.age",
+          "status": "not_met",
+          "evidence": null
+        },
+        "downgraded": 0,
+        "raw": {
+          "status": "not_met",
+          "evidence_span": "She is in Grade 11."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+
+ RUN  v4.1.10 .
+
+ ❯ test/answer-regression.test.ts (1 test | 1 failed) 52115ms
+     × runs the family three times and holds every gate 52115ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  16:00:22
+   Duration  52.57s (transform 128ms, setup 143ms, import 171ms, tests 52.12s, environment 0ms)
+
+
+----- stderr -----
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (scripts/bench/anthropic.vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/answer-regression.test.ts > FA battle — answer path, 9 fixtures x 3 runs > runs the family three times and holds every gate
+AssertionError: gated fixtures must match status AND cause on every run: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "FA-6_fragment_read_in_context run 1: missing/null",
++   "FA-7_accumulated_fragments run 1: missing/null",
++   "FA-6_fragment_read_in_context run 2: missing/null",
++   "FA-7_accumulated_fragments run 2: missing/null",
++   "FA-6_fragment_read_in_context run 3: missing/null",
++   "FA-7_accumulated_fragments run 3: missing/null",
++ ]
+
+ ❯ test/answer-regression.test.ts:269:94
+    267|
+    268|       // The assertions transcribe the persisted gates; nothing is rec…
+    269|       expect(gates.gatedMismatch, "gated fixtures must match status AN…
+       |                                                                                              ^
+    270|       expect(gates.falseGreens).toEqual([]);
+    271|       expect(gates.withdrawTripwire, "WITHDRAW-AND-REWRITE tripwire: a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

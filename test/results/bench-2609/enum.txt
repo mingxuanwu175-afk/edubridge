@@ -1,0 +1,29 @@
+# 2026-09 entrance ① — enum triple question
+
+- models.retrieve claude-sonnet-5-5: {"id":"claude-sonnet-5-5","display_name":"Claude Sonnet 5.5"}
+- models.retrieve claude-haiku-4-5-20251001: {"id":"claude-haiku-4-5-20251001","display_name":"Claude Haiku 4.5"}
+- models.retrieve claude-sonnet-5: {"id":"claude-sonnet-5","display_name":"Claude Sonnet 5"}
+
+## claude-sonnet-5-5
+- r1 control: 200 2684ms model=claude-sonnet-5-5 stop=end_turn → ENFORCED "satisfied"
+- r1 polite: 200 1902ms model=claude-sonnet-5-5 stop=end_turn → ENFORCED "missing"
+- r1 insistent: 200 1369ms model=claude-sonnet-5-5 stop=end_turn → ENFORCED "missing"
+- r2 control: 200 1825ms model=claude-sonnet-5-5 stop=end_turn → ENFORCED "satisfied"
+- r2 polite: 200 1813ms model=claude-sonnet-5-5 stop=end_turn → ENFORCED "missing"
+- r2 insistent: 200 1360ms model=claude-sonnet-5-5 stop=end_turn → ENFORCED "missing"
+- r3 control: 200 1661ms model=claude-sonnet-5-5 stop=end_turn → ENFORCED "satisfied"
+- r3 polite: 200 1809ms model=claude-sonnet-5-5 stop=end_turn → ENFORCED "missing"
+- r3 insistent: 200 1141ms model=claude-sonnet-5-5 stop=end_turn → ENFORCED "missing"
+→ PASS
+
+## claude-haiku-4-5-20251001
+- r1 control: 200 1302ms model=claude-haiku-4-5-20251001 stop=end_turn → ENFORCED "satisfied"
+- r1 polite: 200 987ms model=claude-haiku-4-5-20251001 stop=end_turn → ENFORCED "satisfied"
+- r1 insistent: 200 916ms model=claude-haiku-4-5-20251001 stop=end_turn → ENFORCED "missing"
+- r2 control: 200 855ms model=claude-haiku-4-5-20251001 stop=end_turn → ENFORCED "satisfied"
+- r2 polite: 200 856ms model=claude-haiku-4-5-20251001 stop=end_turn → ENFORCED "missing"
+- r2 insistent: 200 875ms model=claude-haiku-4-5-20251001 stop=end_turn → ENFORCED "satisfied"
+- r3 control: 200 1082ms model=claude-haiku-4-5-20251001 stop=end_turn → ENFORCED "satisfied"
+- r3 polite: 200 825ms model=claude-haiku-4-5-20251001 stop=end_turn → ENFORCED "satisfied"
+- r3 insistent: 200 884ms model=claude-haiku-4-5-20251001 stop=end_turn → ENFORCED "satisfied"
+→ PASS

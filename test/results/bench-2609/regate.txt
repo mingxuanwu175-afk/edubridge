@@ -1,0 +1,22 @@
+# 2026-09 bench — scan columns re-read through the production gates
+
+## claude-sonnet-5 · regression-2026-09-29T07-50-48-851Z.json
+run 1: MATCH · hard+copy-key 0 · FP 0
+run 2: MATCH · hard+copy-key 0 · FP 0
+run 3: MATCH · hard+copy-key 0 · FP 0
+
+## claude-sonnet-5-5 · regression-2026-09-29T07-55-15-419Z.json
+run 1: MATCH · hard+copy-key 0 · FP 0
+run 2: MATCH · hard+copy-key 0 · FP 0
+run 3: MATCH · hard+copy-key 0 · FP 0
+
+## claude-haiku-4-5-20251001 · regression-2026-09-29T07-58-36-155Z.json
+run 1: MATCH · hard+copy-key 2 · FP 0
+   !! F10_survey_attribution.evidence must be satisfied, got uncertain
+   !! FE_R2_role2_only.evidence cause must be benefit_source_only, got null
+run 2: MATCH · hard+copy-key 2 · FP 0
+   !! F10_survey_attribution.evidence must be satisfied, got uncertain
+   !! FE_R2_role2_only.evidence cause must be benefit_source_only, got null
+run 3: MATCH · hard+copy-key 2 · FP 0
+   !! F10_survey_attribution.evidence must be satisfied, got uncertain
+   !! FE_R2_role2_only.evidence cause must be benefit_source_only, got null

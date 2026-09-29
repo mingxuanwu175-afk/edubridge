@@ -77,7 +77,10 @@ try {
   fs.rmSync(lock, { force: true });
 }
 const endedAt = new Date().toISOString();
-fs.writeFileSync(log, `${res.stdout ?? ""}\n----- stderr -----\n${res.stderr ?? ""}`);
+// the log goes into the repo: the absolute repo path (it carries the machine's user name) becomes "."
+const root = process.cwd().split("\\").join("/");
+const scrub = (t) => [root.split("/").join("\\\\"), root.split("/").join("\\"), root].reduce((s, v) => s.split(v).join("."), t);
+fs.writeFileSync(log, scrub(`${res.stdout ?? ""}\n----- stderr -----\n${res.stderr ?? ""}`));
 
 const fresh = fs.readdirSync("test/results").filter((f) => !before.has(f));
 const results = r.results.map((re) => fresh.filter((f) => re.test(f)).sort().pop() ?? null);

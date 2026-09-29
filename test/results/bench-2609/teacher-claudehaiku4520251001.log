@@ -1,0 +1,306 @@
+
+ RUN  v4.1.10 .
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=6/7 downgraded=1
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=2/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=3/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=5/7 downgraded=2
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=3/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=6/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=7/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=7/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=6/7 downgraded=1
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=7/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=2/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=3/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=7/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=3/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=6/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=7/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=6/7 downgraded=1
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=6/7 downgraded=1
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=7/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=2/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=4/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=7/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=3/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=6/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=7/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=7/7 downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+[teacher] judged xcl-g9-lighting/A1@5 met=6/7 downgraded=1
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=name status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=name status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=bio status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=bio status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=tasks status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=tasks status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=characteristics status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=characteristics status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=quote status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=quote status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=majority status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=majority status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=majority status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=name status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=name status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=bio status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=bio status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=tasks status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=tasks status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=characteristics status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=characteristics status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=quote status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=quote status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=majority status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=majority status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=majority status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=name status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=name status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=bio status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=bio status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=tasks status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=tasks status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=characteristics status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=characteristics status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=quote status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=quote status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=majority status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=majority status=not_met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=majority status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=met downgraded=0
+
+stdout | test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+[teacher] answer judged xcl-g9-lighting/A1@5 item=age status=not_met downgraded=0
+
+ ❯ test/teacher-regression.test.ts (3 tests | 2 failed | 1 skipped) 123105ms
+     × holds every gate 66698ms
+     × holds every answer gate 56407ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 skipped (3)
+   Start at  16:09:03
+   Duration  123.58s (transform 141ms, setup 147ms, import 193ms, tests 123.11s, environment 0ms)
+
+
+----- stderr -----
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (scripts/bench/anthropic.vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/teacher-regression.test.ts > teacher battle — TF family × 3 > holds every gate
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "TF-3_extreme_individual: forbidden tasks met (runs --M)",
++ ]
+
+ ❯ test/teacher-regression.test.ts:118:19
+    116|       ].join("\n")
+    117|     );
+    118|     expect(fails).toEqual([]);
+       |                   ^
+    119|   });
+    120| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/teacher-regression.test.ts > teacher answer battle — 15 answers × 3 > holds every answer gate
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "TA-characteristics-met: should meet, met in only 1/3",
++   "TA-majority-one-detail: should not meet, met in 3/3",
++ ]
+
+ ❯ test/teacher-regression.test.ts:212:19
+    210|       ].join("\n")
+    211|     );
+    212|     expect(fails).toEqual([]);
+       |                   ^
+    213|   });
+    214| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

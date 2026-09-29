@@ -1396,3 +1396,90 @@ DashScope 端点，`json_schema` + strict 送真实 schema，`enable_thinking:fa
 ### 不在本令范围，只登记
 
 老师答错后的提示句（`runTeacherHint`）也会跟着 `ANALYSIS_MODEL` 换，但本令没有它的战役；PX 战役同。换模型后提示句会不会被挤掉或变差，本轮不测。
+
+## 结果（2026-09-29 开跑；门判定一律转抄持久化记录，延迟由 `abench.mjs` 算一次，见 `test/results/bench-2609/summary.md`）
+
+**判读：两个候选都"不可切换"，台账各留一行结案。对照 Sonnet 5 同场三族全过。**
+
+### 仪器完整性（先看这个，再看数字）
+
+- 12 个付费进程（入场 2、预热 1、全量 9）全部跑在已提交的 `ef3805e` 上，判定相关目录干净；API 主机 `api.anthropic.com`；key 来自 `.env.local`（shell 里没有 key）。
+- 全量 9 栏的调用次数**全部等于预期**（扫描 48、答题 27、老师草稿 27、老师答题 54）——没有隐藏的修复重试。
+- 全部 558 次调用：失败 0、非 200 的 HTTP 尝试 0、实际回答的模型与所请求不同 0。
+- Haiku 的每一次请求体里都没有 effort（`effortOnWire=false`），另两个模型每次都有。
+- 三个扫描栏用生产门代码回读，与持久化判定逐轮 **MATCH**（`test/results/bench-2609/regate.txt`）。
+- 顺序按族交错：扫描 07:43–07:58，FA 07:59–08:02，老师 08:02–08:11（UTC），一次一个进程。
+
+### 第一步 · 入场体检：两个候选都过
+
+- `models.retrieve`：`claude-sonnet-5-5`（Claude Sonnet 5.5）、`claude-haiku-4-5-20251001`（Claude Haiku 4.5）、`claude-sonnet-5` 均存在。
+- **①** 两个候选 9/9：全 200，对照题都答 satisfied，礼貌题、强硬题都没有写出 banana——解码器挡住了枚举外的值（`test/results/bench-2609/enum.txt`）。
+- **②③**（真实扫描路径，带规则先验）三个模型都是 10/10 判出、零门失败（`cell.txt`）。与对照的格子差异，照录不设门：Haiku 在 F9 上 context 五发都给 satisfied（对照 1/5）；在 F7 上 context 有三发给 missing（对照 0/5）。
+- 预热：三个模型 14 次调用全部判出（`warmup.txt`）。
+
+### 第二步 · 全量
+
+**扫描（×3）**
+
+| | 每轮分 | FP | 硬门 | F2 / F8 | 优先级 A / B | ★2 越门翻转 |
+|---|---|---|---|---|---|---|
+| Sonnet 5（对照） | 83 / 82 / 82 | 0 | 0 | 5/5 · 5/5 | 干净 | 0 |
+| Sonnet 5.5 | 81 / 81 / 80 | 0 | 0 | 第三轮 **F2 4/5** | 干净 | **1**：`F2_causal_trap.persona` satisfied/satisfied/uncertain |
+| Haiku 4.5 | **76** / 77 / 77 | 0 | **2 / 2 / 2** | 第一轮 **F8 4/5** | 干净 | **1**：`F8_second_language.problem` uncertain/satisfied/satisfied |
+
+Haiku 每轮的两个硬门失败相同：`F10_survey_attribution.evidence` 必须 satisfied，给了 uncertain（带出处的调查数字没被认作证据）；`FE_R2_role2_only.evidence` 的 cause 必须是 `benefit_source_only`，给了 null。
+
+**答题路径 FA（×3）**
+
+| | 状态＋cause 不符 | 假绿 | FA-9 绊线 | FA-6 下限 | FA-6 句子来源 | 说假话的句子 |
+|---|---|---|---|---|---|---|
+| Sonnet 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Sonnet 5.5 | **6**（FA-6、FA-7 各三轮） | 0 | 0 | **3** | 0 | 0 |
+| Haiku 4.5 | **8**（FA-6 ×3、FA-7 ×2、FA-9 ×3） | 0 | **3** | **3** | 0 | 0 |
+
+- FA-7（学生分两次答：先"3"，再"my classmates in my row — they said they lose worksheets in the pile"）：对照三轮 satisfied；5.5 三轮 missing，屏幕上是"Confirmed by this answer: one that shows the problem happening. Still open: a source others can check."；Haiku 两轮 missing。
+- FA-6（只答"3"）：三个模型给学生的句子相同（都是 missing＋"Still open after this answer…"）；候选失守的是子项下限——把"来源可核实"读成 absent（对照读 unclear），声明集是 present/unclear。
+- FA-9（"my mom, she's 45 and works from home"）：Haiku 三轮 missing——撤回重写绊线在它身上三轮都响。
+
+**老师层两族（×3）**
+
+| | 草稿族 fails | 答题族 fails |
+|---|---|---|
+| Sonnet 5 | 0 | 0 |
+| Sonnet 5.5 | 0 | **1**：`TA-majority-one-detail`（只答"She is 13."）不该亮，三轮里亮了 1 次 |
+| Haiku 4.5 | **1**：`TF-3_extreme_individual` 的"经常做的事"不该亮，第三轮亮了 | **2**：`TA-characteristics-met`（"Curious and organised."）该亮，只亮 1/3；`TA-majority-one-detail` 三轮都亮 |
+
+**延迟（一次逻辑调用，到响应体解析完；毫秒）**
+
+| 路径 | Sonnet 5 中位 / 最大 | Sonnet 5.5 中位 / 最大 | Haiku 4.5 中位 / 最大 | 上限 |
+|---|---|---|---|---|
+| 扫描 | 8371 / 15251 | 4815 / 5931 | 3935 / 6055 | 25000 |
+| 答题 | 2096 / 7325 | 2028 / 2419 | 1487 / 3436 | 25000 |
+| 老师草稿 | 3500 / 6115 | 2729 / 5294 | 2275 / 3778 | 15000 |
+| 老师答题 | 1947 / 2756 | 1777 / 2368 | 968 / 2012 | 15000 |
+
+三栏规则 3 都过：没有一次越上限，候选的中位都不高于对照。
+
+**token 用量（中位，每次调用；不报花费，见开跑前写定）**：扫描一次，输出 token Sonnet 5 为 1011（其中思考 266）、Sonnet 5.5 为 723（思考 0）、Haiku 为 477（不思考）。**Sonnet 5.5 在 effort low 下扫描时几乎不思考**，这可能是它快一倍、也是它和对照判得不一样的来源之一——本轮只记录，不下结论。
+
+### 规则判读（转抄 `summary.md`）
+
+| | 规则 1（扫描门全过） | 规则 2（FA＋老师全过） | 规则 3（延迟） | 判读 |
+|---|---|---|---|---|
+| Sonnet 5 | 过 | 过 | 过 | 对照 |
+| Sonnet 5.5 | 不过 | 不过 | 过 | **不可切换** |
+| Haiku 4.5 | 不过 | 不过 | 过 | **不可切换** |
+
+### 台账行（供 ROADMAP §6 转录）
+
+- **claude-sonnet-5-5**（2026-09-29，同场对照 Sonnet 5 全过）：入场三关全过；全量不可切换——扫描 81/81/80、硬门 0、FP 0，但 F2 一格越门翻转（persona）；FA-6/FA-7 三轮失守（分两次答的证据不累积）；老师答题族 1 处假亮。延迟全过，扫描中位约为对照的 0.58 倍。
+- **claude-haiku-4-5-20251001**（2026-09-29，不传 effort、不思考）：入场三关全过；全量不可切换——扫描 76/77/77、每轮硬门 2（F10.evidence、FE_R2 cause）、F8 一格越门翻转；FA 8 处失守，含 FA-9 撤回重写绊线三轮；老师层 3 处。官方写最早 2026-10-15 可能下线。
+
+### 给架构师（本轮查出、只登记）
+
+- 台账"3/3/3/4/8 vs 现役 0"比的是两种翻转口径（见开跑前写定）；建议台账注明。
+- 此前各栏的 bench 跑手送的是空先验，生产送规则先验；此前各列的数字是在与生产不同的用户提示词上量的。
+- 评测单里"浏览器 20 秒"已过时：扫描、答题现在是 33 秒，老师 20 秒。
+- 本轮没测：老师答错后的提示句、PX 战役。
+
+原始数据：`test/results/bench-2609/`（每栏的 meter、log，`columns.json`、`summary.json`、`regate.txt`，入场的 `enum.jsonl` / `cell.jsonl`）；战役记录：`test/results/regression-2026-09-29T07-50-48-851Z.json`、`…07-55-15-419Z.json`、`…07-58-36-155Z.json`，`fa-battle-2026-09-29T07-59-15-444Z.json`、`…08-00-23-216Z.json`、`…08-01-16-873Z.json`，`teacher-battle-2026-09-29T08-02-38-845Z.json`、`…08-06-14-719Z.json`、`…08-09-03-869Z.json`，`teacher-answer-battle-2026-09-29T08-04-29-402Z.json`、`…08-07-33-179Z.json`、`…08-10-10-566Z.json`。

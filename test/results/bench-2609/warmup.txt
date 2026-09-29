@@ -1,0 +1,49 @@
+# 2026-09 warm-up (unscored)
+
+## claude-sonnet-5
+- scan ok
+- answer:persona ok
+- answer:problem ok
+- answer:context ok
+- answer:justification ok
+- answer:evidence ok
+- teacher-draft judged
+- teacher-answer:name judged
+- teacher-answer:age judged
+- teacher-answer:bio judged
+- teacher-answer:tasks judged
+- teacher-answer:characteristics judged
+- teacher-answer:quote judged
+- teacher-answer:majority judged
+
+## claude-sonnet-5-5
+- scan ok
+- answer:persona ok
+- answer:problem ok
+- answer:context ok
+- answer:justification ok
+- answer:evidence ok
+- teacher-draft judged
+- teacher-answer:name judged
+- teacher-answer:age judged
+- teacher-answer:bio judged
+- teacher-answer:tasks judged
+- teacher-answer:characteristics judged
+- teacher-answer:quote judged
+- teacher-answer:majority judged
+
+## claude-haiku-4-5-20251001
+- scan ok
+- answer:persona ok
+- answer:problem ok
+- answer:context ok
+- answer:justification ok
+- answer:evidence ok
+- teacher-draft judged
+- teacher-answer:name judged
+- teacher-answer:age judged
+- teacher-answer:bio judged
+- teacher-answer:tasks judged
+- teacher-answer:characteristics judged
+- teacher-answer:quote judged
+- teacher-answer:majority judged

@@ -1,0 +1,113 @@
+[
+  {
+    "model": "claude-sonnet-5",
+    "family": "scan",
+    "meter": "bench-2609/scan-claudesonnet5.meter.jsonl",
+    "result": "regression-2026-09-29T07-50-48-851Z.json",
+    "partial": [],
+    "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+    "startedAt": "2026-09-29T07:43:40.242Z",
+    "endedAt": "2026-09-29T07:50:48.917Z",
+    "exitCode": 0,
+    "log": "bench-2609/scan-claudesonnet5.log"
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "family": "scan",
+    "meter": "bench-2609/scan-claudesonnet55.meter.jsonl",
+    "result": "regression-2026-09-29T07-55-15-419Z.json",
+    "partial": [],
+    "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+    "startedAt": "2026-09-29T07:51:22.939Z",
+    "endedAt": "2026-09-29T07:55:15.500Z",
+    "exitCode": 1,
+    "log": "bench-2609/scan-claudesonnet55.log"
+  },
+  {
+    "model": "claude-haiku-4-5-20251001",
+    "family": "scan",
+    "meter": "bench-2609/scan-claudehaiku4520251001.meter.jsonl",
+    "result": "regression-2026-09-29T07-58-36-155Z.json",
+    "partial": [],
+    "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+    "startedAt": "2026-09-29T07:55:15.688Z",
+    "endedAt": "2026-09-29T07:58:36.242Z",
+    "exitCode": 1,
+    "log": "bench-2609/scan-claudehaiku4520251001.log"
+  },
+  {
+    "model": "claude-sonnet-5",
+    "family": "fa",
+    "meter": "bench-2609/fa-claudesonnet5.meter.jsonl",
+    "result": "fa-battle-2026-09-29T07-59-15-444Z.json",
+    "partial": [],
+    "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+    "startedAt": "2026-09-29T07:59:13.831Z",
+    "endedAt": "2026-09-29T08:00:21.743Z",
+    "exitCode": 0,
+    "log": "bench-2609/fa-claudesonnet5.log"
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "family": "fa",
+    "meter": "bench-2609/fa-claudesonnet55.meter.jsonl",
+    "result": "fa-battle-2026-09-29T08-00-23-216Z.json",
+    "partial": [],
+    "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+    "startedAt": "2026-09-29T08:00:21.924Z",
+    "endedAt": "2026-09-29T08:01:15.389Z",
+    "exitCode": 1,
+    "log": "bench-2609/fa-claudesonnet55.log"
+  },
+  {
+    "model": "claude-haiku-4-5-20251001",
+    "family": "fa",
+    "meter": "bench-2609/fa-claudehaiku4520251001.meter.jsonl",
+    "result": "fa-battle-2026-09-29T08-01-16-873Z.json",
+    "partial": [],
+    "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+    "startedAt": "2026-09-29T08:01:15.599Z",
+    "endedAt": "2026-09-29T08:02:01.737Z",
+    "exitCode": 1,
+    "log": "bench-2609/fa-claudehaiku4520251001.log"
+  },
+  {
+    "model": "claude-sonnet-5",
+    "family": "teacher",
+    "meter": "bench-2609/teacher-claudesonnet5.meter.jsonl",
+    "result": "teacher-battle-2026-09-29T08-02-38-845Z.json",
+    "resultAnswer": "teacher-answer-battle-2026-09-29T08-04-29-402Z.json",
+    "partial": [],
+    "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+    "startedAt": "2026-09-29T08:02:37.484Z",
+    "endedAt": "2026-09-29T08:06:13.202Z",
+    "exitCode": 0,
+    "log": "bench-2609/teacher-claudesonnet5.log"
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "family": "teacher",
+    "meter": "bench-2609/teacher-claudesonnet55.meter.jsonl",
+    "result": "teacher-battle-2026-09-29T08-06-14-719Z.json",
+    "resultAnswer": "teacher-answer-battle-2026-09-29T08-07-33-179Z.json",
+    "partial": [],
+    "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+    "startedAt": "2026-09-29T08:06:13.407Z",
+    "endedAt": "2026-09-29T08:09:02.345Z",
+    "exitCode": 1,
+    "log": "bench-2609/teacher-claudesonnet55.log"
+  },
+  {
+    "model": "claude-haiku-4-5-20251001",
+    "family": "teacher",
+    "meter": "bench-2609/teacher-claudehaiku4520251001.meter.jsonl",
+    "result": "teacher-battle-2026-09-29T08-09-03-869Z.json",
+    "resultAnswer": "teacher-answer-battle-2026-09-29T08-10-10-566Z.json",
+    "partial": [],
+    "head": "ef3805e1deb88f74fcc00c269b109cf66c0d10d6",
+    "startedAt": "2026-09-29T08:09:02.537Z",
+    "endedAt": "2026-09-29T08:11:07.027Z",
+    "exitCode": 1,
+    "log": "bench-2609/teacher-claudehaiku4520251001.log"
+  }
+]
