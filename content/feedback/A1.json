@@ -542,6 +542,7 @@
     ],
     "revise.evidence": [
       "sub:evidence.checkable_source"
-    ]
+    ],
+    "ui.revise.whole_unconfirmed": []
   }
 }

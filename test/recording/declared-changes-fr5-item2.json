@@ -1,0 +1,60 @@
+{
+  "_note": "Fix round 5, item 2, declared from the design before comparing. The route reads boardCauses; a request without it is treated as coherence where the scan can record it, which moves no recorded reply: no earlier scenario, and no FA observation in the replay, is an unsatisfied all-lit context/evidence/justification answer. X-all-lit now says the scan recorded no cause (boardCauses {}), so it keeps the all-lit line. Three scenarios over a scan-level coherence board are appended after every earlier one: a plain miss and the S4 answer (both end on ui.revise.whole_unconfirmed) and a span failure (its own line). Each makes one model call. The coverage section gains the new branch and lists the span scenario under its two existing labels.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "X-all-lit's request says the scan recorded no cause",
+      "added": true,
+      "path": "^\\.request\\.boardCauses$",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "three scenarios over a coherence board, appended",
+      "addedRecords": true,
+      "section": "^answer\\.replies",
+      "count": { "test/recording/a1-recording.txt": 3 }
+    },
+    {
+      "why": "their three model calls, appended",
+      "addedRecords": true,
+      "section": "^answer\\.requests",
+      "count": { "test/recording/a1-recording.txt": 3 }
+    },
+    {
+      "why": "meta: three more answer calls",
+      "from": "23",
+      "to": "26",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "coverage: the new branch",
+      "line": "answer copy:whole unconfirmed  <-  X-all-lit-over-coherence, X-all-lit-over-coherence-S4",
+      "side": "working",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "coverage: the span scenario is cause-keyed (old line)",
+      "line": "answer copy:cause-keyed  <-  FA-1_artifact_on_frame, FA-3_artifact_off_frame, FA-5_artifact_on_frame_variant, FA-1_artifact_on_frame (no frame), FA-3_artifact_off_frame (no frame), FA-5_artifact_on_frame_variant (no frame), X-dual-role",
+      "side": "base",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "coverage: the span scenario is cause-keyed (new line)",
+      "line": "answer copy:cause-keyed  <-  FA-1_artifact_on_frame, FA-3_artifact_off_frame, FA-5_artifact_on_frame_variant, FA-1_artifact_on_frame (no frame), FA-3_artifact_off_frame (no frame), FA-5_artifact_on_frame_variant (no frame), X-dual-role, X-all-lit-over-coherence-span",
+      "side": "working",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "coverage: the span cause (old line)",
+      "line": "answer:cause:span_verification_failed  <-  FA-5_artifact_on_frame_variant, FA-5_artifact_on_frame_variant (no frame)",
+      "side": "base",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "coverage: the span cause (new line)",
+      "line": "answer:cause:span_verification_failed  <-  FA-5_artifact_on_frame_variant, FA-5_artifact_on_frame_variant (no frame), X-all-lit-over-coherence-span",
+      "side": "working",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    }
+  ]
+}

@@ -1239,6 +1239,15 @@ export const AnswerRequestSchema = z.object({
   // J5: last-known failure label per point (reason_code ?? cause from the
   // latest scan) so the next question can target the actual gap.
   targetLabels: z.record(z.string(), z.string()).optional(),
+  /**
+   * Fix round 5, item 2: each checkpoint's own `cause` from the latest scan —
+   * never `reasonCode ?? cause`, which is what targetLabels carries. The answer
+   * card must not say both halves were confirmed while the row above says the
+   * scan found the checkpoint to be a different matter. Null or absent (an
+   * older client, a session saved before the deploy): the route assumes a
+   * coherence cause wherever the scan could have recorded one.
+   */
+  boardCauses: z.record(z.string(), z.string()).nullable().optional(),
   // P5: failed attempts per point THIS GENERATION (client resets on scan).
   // Two failures pull the next question to the sharpest rung; the ladder's
   // global counter stays separate so escalation depth never resets.

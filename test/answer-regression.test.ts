@@ -115,6 +115,8 @@ async function observe(f: AnswerFixture, run: number): Promise<Observation> {
     cause: assessed.cause,
     degraded: false,
     allLitOnBoard: subs.length > 0 && subs.every((se) => boardPresent.has(se.id)),
+    // no scan board here: the runner's board is this answer's own report
+    boardCoherence: false,
     subElements: subs.map((se) => ({ id: se.id, label: se.label_en })),
     states: assessed.subElements,
     boardPresent,

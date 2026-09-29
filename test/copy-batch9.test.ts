@@ -103,6 +103,7 @@ describe("batch 9 · the all-lit lines render only over two lit halves", () => {
           cause: null,
           degraded: false,
           allLitOnBoard: subs.every((s) => board.has(s.id)),
+          boardCoherence: false,
           subElements: subs.map((s) => ({ id: s.id, label: s.label_en })),
           states,
           boardPresent: board,

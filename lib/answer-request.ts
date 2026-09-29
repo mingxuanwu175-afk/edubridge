@@ -20,6 +20,8 @@ export interface OfficialAnswerInputs {
   draftText: string;
   knownStatuses: Record<string, PointStatus>;
   targetLabels: Record<string, string>;
+  /** fix round 5: each checkpoint's own cause from the latest scan; null before any scan */
+  boardCauses: Record<string, string> | null;
   projectFrame: ProjectFrame | null;
   /** the official (question, answer) run for this checkpoint in this generation */
   priorAnswers: { questionId: string; text: string }[];
@@ -47,6 +49,7 @@ export function buildOfficialAnswerBody(i: OfficialAnswerInputs): AnswerRequest 
     draftText: i.draftText,
     knownStatuses: i.knownStatuses,
     targetLabels: i.targetLabels,
+    boardCauses: i.boardCauses,
     projectFrame: i.projectFrame,
     priorAnswers: i.priorAnswers,
     generationAttempts: i.generationAttempts,

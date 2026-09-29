@@ -28,6 +28,8 @@
  *
  * An entry { added: true, path: "<regex>" } declares values the base does not
  * have at all (a field the recording gained), matched on the changed path.
+ * An entry { addedRecords: true, section: "<regex>" } declares whole records
+ * appended after every base record of a section (a scenario it gained).
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -145,7 +147,20 @@ for (const name of new Set([...so.keys(), ...sn.keys()])) {
   const ro = records(bo);
   const rn = records(bn);
   const before = changed;
-  if (ro && rn && ro.length === rn.length) {
+  // Records appended after every base record (a scenario the recording
+  // gained, fix round 5) are compared index by index over the common prefix,
+  // and each extra one is declared as a whole: { addedRecords: true,
+  // section: "<regex>" }. A record inserted anywhere else misaligns the
+  // prefix and shows up as undeclared value changes, which is the point.
+  if (ro && rn && rn.length > ro.length && declared) {
+    for (let i = ro.length; i < rn.length; i++) {
+      changed++;
+      const idx = declared.findIndex((e) => e.addedRecords === true && new RegExp(e.section).test(name));
+      if (idx >= 0) hits[idx]++;
+      else undeclared.push(`[${name}] #${i} ${label(rn[i])}: an added record`);
+    }
+  }
+  if (ro && rn && (ro.length === rn.length || (rn.length > ro.length && declared))) {
     ro.forEach((r, i) => {
       const out = [];
       diff(r, rn[i], "", out);

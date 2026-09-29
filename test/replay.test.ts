@@ -131,6 +131,8 @@ describe("step-3 replay of the baseline battle's raw verdicts", () => {
             cause: assessed.cause,
             degraded: false,
             allLitOnBoard: subs.length > 0 && subs.every((se) => boardPresent.has(se.id)),
+            // the replayed FA answers carry no scan board
+            boardCoherence: false,
             subElements: subs.map((se) => ({ id: se.id, label: lang === "zh" ? se.label_zh : se.label_en })),
             states: assessed.subElements,
             boardPresent,

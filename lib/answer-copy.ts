@@ -150,6 +150,7 @@ export type AnswerReviseSource =
   | "cause"
   | "sub-element partial"
   | "per-checkpoint"
+  | "whole unconfirmed"
   | "generic";
 
 export interface SelectedAnswerRevise {
@@ -186,12 +187,21 @@ export function selectAnswerRevise(input: {
     sub_element_partial: string;
     sub_element_open_only: string;
     sub_element_join: string;
+    whole_unconfirmed: string;
   };
   lang: Lang;
   pointId: string;
   cause: DowngradeCause | null;
   degraded: boolean;
   allLitOnBoard: boolean;
+  /**
+   * Fix round 5, item 2: the SCAN recorded coherence_mismatch for this
+   * checkpoint (or, from an older client, could have). The row above then says
+   * its material is a different matter from the detected problem, so the card
+   * may not say both parts were confirmed — the same exemption the scan row
+   * makes for its all-lit line (lib/viewmodel.ts).
+   */
+  boardCoherence: boolean;
   /** the checkpoint's sub-elements, labels already in `lang` */
   subElements: readonly { id: string; label: string }[];
   states: Record<string, "present" | "absent" | "unclear">;
@@ -222,7 +232,7 @@ export function selectAnswerRevise(input: {
       return { text: coherent.text, from: "cause", key: coherent.key, contradicts: coherent.contradicts };
     }
   }
-  if (input.allLitOnBoard && input.subElements.length >= 2) {
+  if (input.allLitOnBoard && input.subElements.length >= 2 && !input.boardCoherence) {
     const unlinked = feedback.rationale[lang].by_cause?.[`${pointId}.elements_unlinked`];
     if (unlinked) {
       return { text: unlinked, from: "elements_unlinked", key: `by_cause.${pointId}.elements_unlinked`, contradicts: false };
@@ -259,6 +269,11 @@ export function selectAnswerRevise(input: {
       );
       return { text, from: "sub-element partial", key: null, contradicts: false };
     }
+    // Every half is lit and the all-lit line was withheld (a coherence board):
+    // the sentence may neither deny a lit half nor say both were confirmed. The
+    // generic body would tell a student whose answer just lit a dot that it
+    // showed nothing the checkpoint needs (fix round 5, item 2).
+    return { text: revise.whole_unconfirmed, from: "whole unconfirmed", key: null, contradicts: false };
   }
 
   // Last resort: the per-checkpoint sentence, which describes the WHOLE

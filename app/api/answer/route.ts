@@ -157,6 +157,15 @@ export async function POST(req: Request) {
   const allLitOnBoard =
     (cp.sub_elements ?? []).length > 0 &&
     (cp.sub_elements ?? []).every((se) => boardPresent.has(se.id));
+  // Fix round 5, item 2: did the SCAN find this checkpoint to be a different
+  // matter? The row above then says so, and the card may not say both parts
+  // were confirmed. Without the field (an older client, a session saved before
+  // the deploy), assume it could have wherever the scan can record it.
+  const boardCauses = parsed.data.boardCauses;
+  const boardCoherence =
+    boardCauses != null
+      ? boardCauses[pointId] === "coherence_mismatch"
+      : (pack.criterion.judgment_rules.coherence_scope_scan ?? []).includes(pointId);
 
   // next question for the same point; pure re-renders never advance.
   const timesAfterAttempt: Record<string, number> = {
@@ -337,6 +346,7 @@ export async function POST(req: Request) {
       cause,
       degraded,
       allLitOnBoard,
+      boardCoherence,
       subElements: (cp.sub_elements ?? []).map((se) => ({
         id: se.id,
         label: l === "zh" ? se.label_zh : se.label_en,

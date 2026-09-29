@@ -616,6 +616,7 @@ function answerCoverage(label: string, pointId: string, j: RouteReply, priorText
   if (text === pack.feedback.rationale.en.by_cause?.[`${pointId}.elements_unlinked`]) {
     return cover("answer copy:all lit, unconfirmed", label);
   }
+  if (text === ui.revise.whole_unconfirmed) return cover("answer copy:whole unconfirmed", label);
   const keyed = resolveAnswerRevise(pack.feedback, "en", pointId, j.cause as never);
   if (j.cause && keyed.text && text === keyed.text) return cover("answer copy:cause-keyed", label);
   if (text === (keyed.text || ui.revise.generic_body)) return cover("answer copy:per-checkpoint fallback", label);
@@ -754,6 +755,8 @@ describe("B0 recording", () => {
           draftText: FA_DRAFT,
           projectFrame: FA_FRAME,
           boardSubElements: { evidence: allPresent("evidence") },
+          // fix round 5: the scan recorded no cause here, so the all-lit line may show
+          boardCauses: {},
         },
         () => av({ sub_elements: allPresent("evidence") })
       ),
@@ -802,6 +805,42 @@ describe("B0 recording", () => {
       ),
       []
     );
+
+    // Fix round 5, item 2: an evidence row the SCAN found to be a different
+    // matter, every half lit on the board. A plain miss; an answer that lights
+    // the half still open (S4, the common path); a span not in the answer.
+    // Appended after every earlier scenario so the recorded indices stay put.
+    const [SOURCE_HALF, SHOWS_HALF] = subIds("evidence");
+    const overCoherence = (label: string, board: Record<string, string>, verdict: () => unknown) =>
+      answerScenario(
+        label,
+        {
+          criterionId: "A1",
+          pointId: "evidence",
+          questionId: questionIdFor("evidence", ""),
+          answer: "three of my classmates, I asked them on Monday",
+          draftText: FA_DRAFT,
+          projectFrame: FA_FRAME,
+          boardSubElements: { evidence: board },
+          boardCauses: { evidence: "coherence_mismatch" },
+        },
+        verdict
+      );
+    for (const [label, board, verdict] of [
+      ["X-all-lit-over-coherence", allPresent("evidence"), () => av({ sub_elements: allPresent("evidence") })],
+      [
+        "X-all-lit-over-coherence-S4",
+        { [SOURCE_HALF]: "present", [SHOWS_HALF]: "unclear" },
+        () => av({ frame_link: "same", sub_elements: { [SOURCE_HALF]: "absent", [SHOWS_HALF]: "present" } }),
+      ],
+      [
+        "X-all-lit-over-coherence-span",
+        allPresent("evidence"),
+        () => av({ verdict: "satisfied", evidence_span: "a sentence the answer does not contain", sub_elements: allPresent("evidence") }),
+      ],
+    ] as const) {
+      answerCoverage(label, "evidence", await overCoherence(label, board, verdict), []);
+    }
 
     // ── assemble ──
     const prompts = new Map<string, string>();
@@ -859,6 +898,7 @@ describe("B0 recording", () => {
       "answer copy:cause-keyed",
       "answer copy:partial compose",
       "answer copy:per-checkpoint fallback",
+      "answer copy:whole unconfirmed",
     ];
     const coverageLines = [...out.coverage.entries()]
       .sort(([a], [b]) => a.localeCompare(b))

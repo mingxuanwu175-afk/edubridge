@@ -5,7 +5,7 @@ Layout: each section is '== <name> ==', 'sha256: <hex of body>', the body, a bla
 Serialization: JSON.stringify(value, null, 2) per record; records joined by '\n'.
 
 == meta ==
-sha256: a2924053205d0cb8f4f82b2ae24910ecba4444fba3712b7bf8bc0121f5b3ffae
+sha256: 0077d528d9602b63c5de7b9880e85b1af2bb96ec75f759dd6f8448cff54a6a4f
 {
   "model": "claude-sonnet-5",
   "effort": "low (ANALYSIS_EFFORT unset)",
@@ -25,7 +25,7 @@ sha256: a2924053205d0cb8f4f82b2ae24910ecba4444fba3712b7bf8bc0121f5b3ffae
     }
   },
   "scanCalls": 30,
-  "answerCalls": 23
+  "answerCalls": 26
 }
 
 == prompts (system texts, stored once, referenced from requests by sha256) ==
@@ -26316,7 +26316,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
 }
 
 == answer.requests (verbatim messages.create params) ==
-sha256: afc376106f2111a9bfcb9b72ae2f924adcec727e859ba36ddddf4954e9d903cd
+sha256: ab2a4970973cdf977073ce4e4d51807aa159601873aabea06c6fce1b31af583a
 {
   "n": 1,
   "request": {
@@ -28594,9 +28594,306 @@ sha256: afc376106f2111a9bfcb9b72ae2f924adcec727e859ba36ddddf4954e9d903cd
     ]
   }
 }
+{
+  "n": 24,
+  "request": {
+    "model": "claude-sonnet-5",
+    "max_tokens": 4000,
+    "system": [
+      {
+        "type": "text",
+        "text": "sha256:657cedaa93b09bb72d325e4fae38a3ed74dbc943c6d7ade9c026f1e33b463044",
+        "cache_control": {
+          "type": "ephemeral"
+        }
+      }
+    ],
+    "output_config": {
+      "effort": "low",
+      "format": {
+        "type": "json_schema",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verdict",
+            "reason_code",
+            "frame_link",
+            "evidence_role",
+            "sub_elements",
+            "evidence_span"
+          ],
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "satisfied",
+                "missing"
+              ]
+            },
+            "reason_code": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "frame_link": {
+              "type": "string",
+              "enum": [
+                "same",
+                "different",
+                "unclear"
+              ]
+            },
+            "evidence_role": {
+              "type": "string",
+              "enum": [
+                "problem_exists",
+                "supports_justification",
+                "unclear"
+              ]
+            },
+            "sub_elements": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sub:evidence.checkable_source": {
+                  "type": "string",
+                  "enum": [
+                    "present",
+                    "absent",
+                    "unclear"
+                  ]
+                },
+                "sub:evidence.supports_problem": {
+                  "type": "string",
+                  "enum": [
+                    "present",
+                    "absent",
+                    "unclear"
+                  ]
+                }
+              }
+            },
+            "evidence_span": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "target_checkpoint: evidence\n\nanswer 1 of 1 (the newest)\nquestion asked:\n\"\"\"\nEvidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?\n\"\"\"\nstudent_answer (spans must come from ONE answer, whole):\n\"\"\"\nthree of my classmates, I asked them on Monday\n\"\"\"\n\nsub_element ids for this checkpoint:\n  sub:evidence.checkable_source\n  sub:evidence.supports_problem\n\nproject_frame (what this project is about — for frame_link only):\n  user: Grade 9 students in my form class\n  problem: The desk gets so cluttered by the end of the day that they cannot find the worksheet they need\n\ndraft_context (background only — spans must NOT come from here):\n\"\"\"\nGrade 9 students in my form class keep their textbooks, pencil cases and worksheets on one small desk. The desk gets so cluttered by the end of the day that they cannot find the worksheet they need before the next lesson.\n\"\"\""
+      }
+    ]
+  }
+}
+{
+  "n": 25,
+  "request": {
+    "model": "claude-sonnet-5",
+    "max_tokens": 4000,
+    "system": [
+      {
+        "type": "text",
+        "text": "sha256:657cedaa93b09bb72d325e4fae38a3ed74dbc943c6d7ade9c026f1e33b463044",
+        "cache_control": {
+          "type": "ephemeral"
+        }
+      }
+    ],
+    "output_config": {
+      "effort": "low",
+      "format": {
+        "type": "json_schema",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verdict",
+            "reason_code",
+            "frame_link",
+            "evidence_role",
+            "sub_elements",
+            "evidence_span"
+          ],
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "satisfied",
+                "missing"
+              ]
+            },
+            "reason_code": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "frame_link": {
+              "type": "string",
+              "enum": [
+                "same",
+                "different",
+                "unclear"
+              ]
+            },
+            "evidence_role": {
+              "type": "string",
+              "enum": [
+                "problem_exists",
+                "supports_justification",
+                "unclear"
+              ]
+            },
+            "sub_elements": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sub:evidence.checkable_source": {
+                  "type": "string",
+                  "enum": [
+                    "present",
+                    "absent",
+                    "unclear"
+                  ]
+                },
+                "sub:evidence.supports_problem": {
+                  "type": "string",
+                  "enum": [
+                    "present",
+                    "absent",
+                    "unclear"
+                  ]
+                }
+              }
+            },
+            "evidence_span": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "target_checkpoint: evidence\n\nanswer 1 of 1 (the newest)\nquestion asked:\n\"\"\"\nEvidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?\n\"\"\"\nstudent_answer (spans must come from ONE answer, whole):\n\"\"\"\nthree of my classmates, I asked them on Monday\n\"\"\"\n\nsub_element ids for this checkpoint:\n  sub:evidence.checkable_source\n  sub:evidence.supports_problem\n\nproject_frame (what this project is about — for frame_link only):\n  user: Grade 9 students in my form class\n  problem: The desk gets so cluttered by the end of the day that they cannot find the worksheet they need\n\ndraft_context (background only — spans must NOT come from here):\n\"\"\"\nGrade 9 students in my form class keep their textbooks, pencil cases and worksheets on one small desk. The desk gets so cluttered by the end of the day that they cannot find the worksheet they need before the next lesson.\n\"\"\""
+      }
+    ]
+  }
+}
+{
+  "n": 26,
+  "request": {
+    "model": "claude-sonnet-5",
+    "max_tokens": 4000,
+    "system": [
+      {
+        "type": "text",
+        "text": "sha256:657cedaa93b09bb72d325e4fae38a3ed74dbc943c6d7ade9c026f1e33b463044",
+        "cache_control": {
+          "type": "ephemeral"
+        }
+      }
+    ],
+    "output_config": {
+      "effort": "low",
+      "format": {
+        "type": "json_schema",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verdict",
+            "reason_code",
+            "frame_link",
+            "evidence_role",
+            "sub_elements",
+            "evidence_span"
+          ],
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "satisfied",
+                "missing"
+              ]
+            },
+            "reason_code": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "frame_link": {
+              "type": "string",
+              "enum": [
+                "same",
+                "different",
+                "unclear"
+              ]
+            },
+            "evidence_role": {
+              "type": "string",
+              "enum": [
+                "problem_exists",
+                "supports_justification",
+                "unclear"
+              ]
+            },
+            "sub_elements": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sub:evidence.checkable_source": {
+                  "type": "string",
+                  "enum": [
+                    "present",
+                    "absent",
+                    "unclear"
+                  ]
+                },
+                "sub:evidence.supports_problem": {
+                  "type": "string",
+                  "enum": [
+                    "present",
+                    "absent",
+                    "unclear"
+                  ]
+                }
+              }
+            },
+            "evidence_span": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "target_checkpoint: evidence\n\nanswer 1 of 1 (the newest)\nquestion asked:\n\"\"\"\nEvidence is what you use to prove to others that the need for your product is real. How do you know the problem you are solving actually exists?\n\"\"\"\nstudent_answer (spans must come from ONE answer, whole):\n\"\"\"\nthree of my classmates, I asked them on Monday\n\"\"\"\n\nsub_element ids for this checkpoint:\n  sub:evidence.checkable_source\n  sub:evidence.supports_problem\n\nproject_frame (what this project is about — for frame_link only):\n  user: Grade 9 students in my form class\n  problem: The desk gets so cluttered by the end of the day that they cannot find the worksheet they need\n\ndraft_context (background only — spans must NOT come from here):\n\"\"\"\nGrade 9 students in my form class keep their textbooks, pencil cases and worksheets on one small desk. The desk gets so cluttered by the end of the day that they cannot find the worksheet they need before the next lesson.\n\"\"\""
+      }
+    ]
+  }
+}
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: 53dd17a1121fd687565e4df9dcd3ee36ec67fcb3712d5914a75dfa50a0ef49f0
+sha256: 32d25d72c35d3edb3b5ddfe1a830523a0a6b36ced62f1ae6a69809a546602974
 {
   "scenario": "FA-1_artifact_on_frame",
   "request": {
@@ -31477,7 +31774,8 @@ sha256: 53dd17a1121fd687565e4df9dcd3ee36ec67fcb3712d5914a75dfa50a0ef49f0
         "sub:evidence.checkable_source": "present",
         "sub:evidence.supports_problem": "present"
       }
-    }
+    },
+    "boardCauses": {}
   },
   "httpStatus": 200,
   "reply": {
@@ -31882,19 +32180,488 @@ sha256: 53dd17a1121fd687565e4df9dcd3ee36ec67fcb3712d5914a75dfa50a0ef49f0
     }
   }
 }
+{
+  "scenario": "X-all-lit-over-coherence",
+  "request": {
+    "criterionId": "A1",
+    "pointId": "evidence",
+    "questionId": "A1.evidence.q01",
+    "answer": "three of my classmates, I asked them on Monday",
+    "draftText": "Grade 9 students in my form class keep their textbooks, pencil cases and worksheets on one small desk. The desk gets so cluttered by the end of the day that they cannot find the worksheet they need before the next lesson.",
+    "projectFrame": {
+      "userSpan": "Grade 9 students in my form class",
+      "problemSpan": "The desk gets so cluttered by the end of the day that they cannot find the worksheet they need",
+      "draftHash": "2d4c56b55921b656972927b969a7a3e74fe5e1654eef3de2fd0a5b33caf8846b"
+    },
+    "boardSubElements": {
+      "evidence": {
+        "sub:evidence.checkable_source": "present",
+        "sub:evidence.supports_problem": "present"
+      }
+    },
+    "boardCauses": {
+      "evidence": "coherence_mismatch"
+    }
+  },
+  "httpStatus": 200,
+  "reply": {
+    "pointId": "evidence",
+    "status": "missing",
+    "cause": null,
+    "subElements": {
+      "sub:evidence.checkable_source": "present",
+      "sub:evidence.supports_problem": "present"
+    },
+    "subElementRows": {
+      "en": [
+        {
+          "id": "sub:evidence.checkable_source",
+          "label": "a source others can check",
+          "present": true
+        },
+        {
+          "id": "sub:evidence.supports_problem",
+          "label": "one that shows the problem happening",
+          "present": true
+        }
+      ],
+      "zh": [
+        {
+          "id": "sub:evidence.checkable_source",
+          "label": "能核实的来源",
+          "present": true
+        },
+        {
+          "id": "sub:evidence.supports_problem",
+          "label": "来源显示问题正在发生",
+          "present": true
+        }
+      ]
+    },
+    "nextTargetSubId": "sub:persona.named_user",
+    "stopped": false,
+    "confirmation": null,
+    "revisePrompt": {
+      "en": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "zh": "已读取你的回答，这一格整体还没能确认。"
+    },
+    "degraded": false,
+    "updatedRow": null,
+    "refreshedQuestions": {
+      "en": {
+        "persona": {
+          "id": "A1.persona.q01",
+          "text": "A persona simply means: who your product is for. So, who is your user?",
+          "inAnswer": "① whether it's one person or a group of people ② exactly who they are — \"everyone\" or \"the general public\" doesn't count."
+        },
+        "problem": {
+          "id": "A1.problem.q01",
+          "text": "A problem statement describes something that is already going wrong right now — the problem your product is meant to solve. For your user, what is going wrong at the moment? Where do they run into trouble or difficulty?",
+          "inAnswer": "① what the problem is ② what makes it bad — it takes too long, requires too much effort, can't be done, is easy to get wrong, is uncomfortable, or something else. Focus only on the current situation — do not talk about the product you plan to make."
+        },
+        "context": {
+          "id": "A1.context.q01",
+          "text": "Context means the setting where your user runs into the problem. Where does this problem usually happen?",
+          "inAnswer": "① the specific place ② what that place is usually like at the time."
+        },
+        "justification": {
+          "id": "A1.justification.q01",
+          "text": "Justification means explaining why the problem your product addresses is worth solving. If this problem never gets solved, what will it cost your user?",
+          "inAnswer": "the cost they will pay — time, energy, mood, money, health, or something else. Note that this is about the consequences of the problem — not the problem itself, and not how it started in the first place."
+        },
+        "evidence": {
+          "id": "A1.evidence.q04",
+          "text": "To understand this problem, how many people did you observe or ask in total?",
+          "inAnswer": "roughly how many people."
+        }
+      },
+      "zh": {
+        "persona": {
+          "id": "A1.persona.q01",
+          "text": "persona（使用者画像）说的就是：这个项目做出来给谁用。你的使用者是谁？",
+          "inAnswer": "① 是一个人还是一群人 ② 具体到能指出来——不能是\"大家\"\"所有人\"。"
+        },
+        "problem": {
+          "id": "A1.problem.q01",
+          "text": "Problem Statement（问题陈述）描述的是当下就已经在出问题的事，也就是你的产品要解决的问题。对你的使用者来说，现在是哪件事出了问题，在什么事情上有不便和难处呢？",
+          "inAnswer": "① 出问题的是哪件事 ② 怎么个不行——太费时、太费力、做不到、容易出错、不舒服，或者别的。注意只写现在的状况，不写你打算做的产品。"
+        },
+        "context": {
+          "id": "A1.context.q01",
+          "text": "Context（情境）说的是你的使用者遇到你需要解决的问题的场合。这个问题一般发生在什么地方？",
+          "inAnswer": "① 具体的地点 ② 那个地方当时一般是什么状况。"
+        },
+        "justification": {
+          "id": "A1.justification.q01",
+          "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+        },
+        "evidence": {
+          "id": "A1.evidence.q04",
+          "text": "为了弄清这个问题，你一共观察过或者问过多少人？",
+          "inAnswer": "大概的人数。"
+        }
+      }
+    },
+    "carryAnchor": null,
+    "next": {
+      "en": {
+        "priority": {
+          "pointId": "persona",
+          "name": "User Persona",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
+          "estimatedMinutes": 1
+        },
+        "question": {
+          "id": "A1.persona.q01",
+          "pointId": "persona",
+          "text": "A persona simply means: who your product is for. So, who is your user?",
+          "inAnswer": "① whether it's one person or a group of people ② exactly who they are — \"everyone\" or \"the general public\" doesn't count."
+        }
+      },
+      "zh": {
+        "priority": {
+          "pointId": "persona",
+          "name": "用户画像",
+          "why": "先定下使用者是谁，后面的问题、情境、证据才知道是在说谁。",
+          "estimatedMinutes": 1
+        },
+        "question": {
+          "id": "A1.persona.q01",
+          "pointId": "persona",
+          "text": "persona（使用者画像）说的就是：这个项目做出来给谁用。你的使用者是谁？",
+          "inAnswer": "① 是一个人还是一群人 ② 具体到能指出来——不能是\"大家\"\"所有人\"。"
+        }
+      }
+    }
+  }
+}
+{
+  "scenario": "X-all-lit-over-coherence-S4",
+  "request": {
+    "criterionId": "A1",
+    "pointId": "evidence",
+    "questionId": "A1.evidence.q01",
+    "answer": "three of my classmates, I asked them on Monday",
+    "draftText": "Grade 9 students in my form class keep their textbooks, pencil cases and worksheets on one small desk. The desk gets so cluttered by the end of the day that they cannot find the worksheet they need before the next lesson.",
+    "projectFrame": {
+      "userSpan": "Grade 9 students in my form class",
+      "problemSpan": "The desk gets so cluttered by the end of the day that they cannot find the worksheet they need",
+      "draftHash": "2d4c56b55921b656972927b969a7a3e74fe5e1654eef3de2fd0a5b33caf8846b"
+    },
+    "boardSubElements": {
+      "evidence": {
+        "sub:evidence.checkable_source": "present",
+        "sub:evidence.supports_problem": "unclear"
+      }
+    },
+    "boardCauses": {
+      "evidence": "coherence_mismatch"
+    }
+  },
+  "httpStatus": 200,
+  "reply": {
+    "pointId": "evidence",
+    "status": "missing",
+    "cause": null,
+    "subElements": {
+      "sub:evidence.checkable_source": "absent",
+      "sub:evidence.supports_problem": "present"
+    },
+    "subElementRows": {
+      "en": [
+        {
+          "id": "sub:evidence.checkable_source",
+          "label": "a source others can check",
+          "present": false
+        },
+        {
+          "id": "sub:evidence.supports_problem",
+          "label": "one that shows the problem happening",
+          "present": true
+        }
+      ],
+      "zh": [
+        {
+          "id": "sub:evidence.checkable_source",
+          "label": "能核实的来源",
+          "present": false
+        },
+        {
+          "id": "sub:evidence.supports_problem",
+          "label": "来源显示问题正在发生",
+          "present": true
+        }
+      ]
+    },
+    "nextTargetSubId": "sub:persona.named_user",
+    "stopped": false,
+    "confirmation": null,
+    "revisePrompt": {
+      "en": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "zh": "已读取你的回答，这一格整体还没能确认。"
+    },
+    "degraded": false,
+    "updatedRow": null,
+    "refreshedQuestions": {
+      "en": {
+        "persona": {
+          "id": "A1.persona.q01",
+          "text": "A persona simply means: who your product is for. So, who is your user?",
+          "inAnswer": "① whether it's one person or a group of people ② exactly who they are — \"everyone\" or \"the general public\" doesn't count."
+        },
+        "problem": {
+          "id": "A1.problem.q01",
+          "text": "A problem statement describes something that is already going wrong right now — the problem your product is meant to solve. For your user, what is going wrong at the moment? Where do they run into trouble or difficulty?",
+          "inAnswer": "① what the problem is ② what makes it bad — it takes too long, requires too much effort, can't be done, is easy to get wrong, is uncomfortable, or something else. Focus only on the current situation — do not talk about the product you plan to make."
+        },
+        "context": {
+          "id": "A1.context.q01",
+          "text": "Context means the setting where your user runs into the problem. Where does this problem usually happen?",
+          "inAnswer": "① the specific place ② what that place is usually like at the time."
+        },
+        "justification": {
+          "id": "A1.justification.q01",
+          "text": "Justification means explaining why the problem your product addresses is worth solving. If this problem never gets solved, what will it cost your user?",
+          "inAnswer": "the cost they will pay — time, energy, mood, money, health, or something else. Note that this is about the consequences of the problem — not the problem itself, and not how it started in the first place."
+        },
+        "evidence": {
+          "id": "A1.evidence.q04",
+          "text": "To understand this problem, how many people did you observe or ask in total?",
+          "inAnswer": "roughly how many people."
+        }
+      },
+      "zh": {
+        "persona": {
+          "id": "A1.persona.q01",
+          "text": "persona（使用者画像）说的就是：这个项目做出来给谁用。你的使用者是谁？",
+          "inAnswer": "① 是一个人还是一群人 ② 具体到能指出来——不能是\"大家\"\"所有人\"。"
+        },
+        "problem": {
+          "id": "A1.problem.q01",
+          "text": "Problem Statement（问题陈述）描述的是当下就已经在出问题的事，也就是你的产品要解决的问题。对你的使用者来说，现在是哪件事出了问题，在什么事情上有不便和难处呢？",
+          "inAnswer": "① 出问题的是哪件事 ② 怎么个不行——太费时、太费力、做不到、容易出错、不舒服，或者别的。注意只写现在的状况，不写你打算做的产品。"
+        },
+        "context": {
+          "id": "A1.context.q01",
+          "text": "Context（情境）说的是你的使用者遇到你需要解决的问题的场合。这个问题一般发生在什么地方？",
+          "inAnswer": "① 具体的地点 ② 那个地方当时一般是什么状况。"
+        },
+        "justification": {
+          "id": "A1.justification.q01",
+          "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+        },
+        "evidence": {
+          "id": "A1.evidence.q04",
+          "text": "为了弄清这个问题，你一共观察过或者问过多少人？",
+          "inAnswer": "大概的人数。"
+        }
+      }
+    },
+    "carryAnchor": null,
+    "next": {
+      "en": {
+        "priority": {
+          "pointId": "persona",
+          "name": "User Persona",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
+          "estimatedMinutes": 1
+        },
+        "question": {
+          "id": "A1.persona.q01",
+          "pointId": "persona",
+          "text": "A persona simply means: who your product is for. So, who is your user?",
+          "inAnswer": "① whether it's one person or a group of people ② exactly who they are — \"everyone\" or \"the general public\" doesn't count."
+        }
+      },
+      "zh": {
+        "priority": {
+          "pointId": "persona",
+          "name": "用户画像",
+          "why": "先定下使用者是谁，后面的问题、情境、证据才知道是在说谁。",
+          "estimatedMinutes": 1
+        },
+        "question": {
+          "id": "A1.persona.q01",
+          "pointId": "persona",
+          "text": "persona（使用者画像）说的就是：这个项目做出来给谁用。你的使用者是谁？",
+          "inAnswer": "① 是一个人还是一群人 ② 具体到能指出来——不能是\"大家\"\"所有人\"。"
+        }
+      }
+    }
+  }
+}
+{
+  "scenario": "X-all-lit-over-coherence-span",
+  "request": {
+    "criterionId": "A1",
+    "pointId": "evidence",
+    "questionId": "A1.evidence.q01",
+    "answer": "three of my classmates, I asked them on Monday",
+    "draftText": "Grade 9 students in my form class keep their textbooks, pencil cases and worksheets on one small desk. The desk gets so cluttered by the end of the day that they cannot find the worksheet they need before the next lesson.",
+    "projectFrame": {
+      "userSpan": "Grade 9 students in my form class",
+      "problemSpan": "The desk gets so cluttered by the end of the day that they cannot find the worksheet they need",
+      "draftHash": "2d4c56b55921b656972927b969a7a3e74fe5e1654eef3de2fd0a5b33caf8846b"
+    },
+    "boardSubElements": {
+      "evidence": {
+        "sub:evidence.checkable_source": "present",
+        "sub:evidence.supports_problem": "present"
+      }
+    },
+    "boardCauses": {
+      "evidence": "coherence_mismatch"
+    }
+  },
+  "httpStatus": 200,
+  "reply": {
+    "pointId": "evidence",
+    "status": "missing",
+    "cause": "span_verification_failed",
+    "subElements": {
+      "sub:evidence.checkable_source": "present",
+      "sub:evidence.supports_problem": "present"
+    },
+    "subElementRows": {
+      "en": [
+        {
+          "id": "sub:evidence.checkable_source",
+          "label": "a source others can check",
+          "present": true
+        },
+        {
+          "id": "sub:evidence.supports_problem",
+          "label": "one that shows the problem happening",
+          "present": true
+        }
+      ],
+      "zh": [
+        {
+          "id": "sub:evidence.checkable_source",
+          "label": "能核实的来源",
+          "present": true
+        },
+        {
+          "id": "sub:evidence.supports_problem",
+          "label": "来源显示问题正在发生",
+          "present": true
+        }
+      ]
+    },
+    "nextTargetSubId": "sub:persona.named_user",
+    "stopped": false,
+    "confirmation": null,
+    "revisePrompt": {
+      "en": "The sentence this judgment quoted wasn't found in your answer, so this one counts as not confirmed.",
+      "zh": "这次判断引用的那句话在你这条回答里没找到，这一项按没确认算。"
+    },
+    "degraded": false,
+    "updatedRow": null,
+    "refreshedQuestions": {
+      "en": {
+        "persona": {
+          "id": "A1.persona.q01",
+          "text": "A persona simply means: who your product is for. So, who is your user?",
+          "inAnswer": "① whether it's one person or a group of people ② exactly who they are — \"everyone\" or \"the general public\" doesn't count."
+        },
+        "problem": {
+          "id": "A1.problem.q01",
+          "text": "A problem statement describes something that is already going wrong right now — the problem your product is meant to solve. For your user, what is going wrong at the moment? Where do they run into trouble or difficulty?",
+          "inAnswer": "① what the problem is ② what makes it bad — it takes too long, requires too much effort, can't be done, is easy to get wrong, is uncomfortable, or something else. Focus only on the current situation — do not talk about the product you plan to make."
+        },
+        "context": {
+          "id": "A1.context.q01",
+          "text": "Context means the setting where your user runs into the problem. Where does this problem usually happen?",
+          "inAnswer": "① the specific place ② what that place is usually like at the time."
+        },
+        "justification": {
+          "id": "A1.justification.q01",
+          "text": "Justification means explaining why the problem your product addresses is worth solving. If this problem never gets solved, what will it cost your user?",
+          "inAnswer": "the cost they will pay — time, energy, mood, money, health, or something else. Note that this is about the consequences of the problem — not the problem itself, and not how it started in the first place."
+        },
+        "evidence": {
+          "id": "A1.evidence.q04",
+          "text": "To understand this problem, how many people did you observe or ask in total?",
+          "inAnswer": "roughly how many people."
+        }
+      },
+      "zh": {
+        "persona": {
+          "id": "A1.persona.q01",
+          "text": "persona（使用者画像）说的就是：这个项目做出来给谁用。你的使用者是谁？",
+          "inAnswer": "① 是一个人还是一群人 ② 具体到能指出来——不能是\"大家\"\"所有人\"。"
+        },
+        "problem": {
+          "id": "A1.problem.q01",
+          "text": "Problem Statement（问题陈述）描述的是当下就已经在出问题的事，也就是你的产品要解决的问题。对你的使用者来说，现在是哪件事出了问题，在什么事情上有不便和难处呢？",
+          "inAnswer": "① 出问题的是哪件事 ② 怎么个不行——太费时、太费力、做不到、容易出错、不舒服，或者别的。注意只写现在的状况，不写你打算做的产品。"
+        },
+        "context": {
+          "id": "A1.context.q01",
+          "text": "Context（情境）说的是你的使用者遇到你需要解决的问题的场合。这个问题一般发生在什么地方？",
+          "inAnswer": "① 具体的地点 ② 那个地方当时一般是什么状况。"
+        },
+        "justification": {
+          "id": "A1.justification.q01",
+          "text": "Justification（论证）说的是：你的产品要解决的这个问题，为什么值得解决。要是一直不解决，你的使用者会付出什么代价？",
+          "inAnswer": "他会付出的代价——时间、精力、心情、钱、身体，或者别的。注意写的是这个问题带来的后果——不是问题本身，也不是它当初怎么来的。"
+        },
+        "evidence": {
+          "id": "A1.evidence.q04",
+          "text": "为了弄清这个问题，你一共观察过或者问过多少人？",
+          "inAnswer": "大概的人数。"
+        }
+      }
+    },
+    "carryAnchor": null,
+    "next": {
+      "en": {
+        "priority": {
+          "pointId": "persona",
+          "name": "User Persona",
+          "why": "Settle who your user is first; then the problem, the context and the evidence all have someone they're about.",
+          "estimatedMinutes": 1
+        },
+        "question": {
+          "id": "A1.persona.q01",
+          "pointId": "persona",
+          "text": "A persona simply means: who your product is for. So, who is your user?",
+          "inAnswer": "① whether it's one person or a group of people ② exactly who they are — \"everyone\" or \"the general public\" doesn't count."
+        }
+      },
+      "zh": {
+        "priority": {
+          "pointId": "persona",
+          "name": "用户画像",
+          "why": "先定下使用者是谁，后面的问题、情境、证据才知道是在说谁。",
+          "estimatedMinutes": 1
+        },
+        "question": {
+          "id": "A1.persona.q01",
+          "pointId": "persona",
+          "text": "persona（使用者画像）说的就是：这个项目做出来给谁用。你的使用者是谁？",
+          "inAnswer": "① 是一个人还是一群人 ② 具体到能指出来——不能是\"大家\"\"所有人\"。"
+        }
+      }
+    }
+  }
+}
 
 == coverage (merge rule  <-  where it fired) ==
-sha256: 26375096fd7ca0f157d3bd4173cc0ded83d8ddc5e5812608d35e8556a1ed1501
+sha256: 3215e35f46785fdd60ce7a8320ef866fb30ccffbac81f4b27a35908d1fd25c85
 answer copy:all lit, unconfirmed  <-  X-all-lit
-answer copy:cause-keyed  <-  FA-1_artifact_on_frame, FA-3_artifact_off_frame, FA-5_artifact_on_frame_variant, FA-1_artifact_on_frame (no frame), FA-3_artifact_off_frame (no frame), FA-5_artifact_on_frame_variant (no frame), X-dual-role
+answer copy:cause-keyed  <-  FA-1_artifact_on_frame, FA-3_artifact_off_frame, FA-5_artifact_on_frame_variant, FA-1_artifact_on_frame (no frame), FA-3_artifact_off_frame (no frame), FA-5_artifact_on_frame_variant (no frame), X-dual-role, X-all-lit-over-coherence-span
 answer copy:degraded  <-  X-degraded
 answer copy:partial compose  <-  FA-6_fragment_read_in_context, FA-6_fragment_read_in_context (no frame)
 answer copy:per-checkpoint fallback  <-  FA-4_bare_fragment, FA-8_survey_aggregate_persona, FA-4_bare_fragment (no frame), FA-8_survey_aggregate_persona (no frame)
 answer copy:stopped  <-  X-stopped
+answer copy:whole unconfirmed  <-  X-all-lit-over-coherence, X-all-lit-over-coherence-S4
 answer:cause:artifact_reference  <-  FA-1_artifact_on_frame, FA-1_artifact_on_frame (no frame), FA-3_artifact_off_frame (no frame)
 answer:cause:benefit_source_only  <-  X-dual-role
 answer:cause:coherence_mismatch  <-  FA-3_artifact_off_frame
-answer:cause:span_verification_failed  <-  FA-5_artifact_on_frame_variant, FA-5_artifact_on_frame_variant (no frame)
+answer:cause:span_verification_failed  <-  FA-5_artifact_on_frame_variant, FA-5_artifact_on_frame_variant (no frame), X-all-lit-over-coherence-span
 answer:satisfied  <-  FA-2_first_hand_observation, FA-7_accumulated_fragments, FA-9_named_person_with_attribute, FA-2_first_hand_observation (no frame), FA-7_accumulated_fragments (no frame), FA-9_named_person_with_attribute (no frame)
 answer:span from a prior answer  <-  FA-7_accumulated_fragments, FA-7_accumulated_fragments (no frame)
 carry  <-  X-carry-and-skip.persona

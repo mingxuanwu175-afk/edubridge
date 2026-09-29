@@ -174,6 +174,7 @@ describe("item 5 · the answer card: the same rule", () => {
       cause,
       degraded: false,
       allLitOnBoard: subs.every((s) => boardPresent.includes(s.id)),
+      boardCoherence: false,
       subElements: subs.map((s) => ({ id: s.id, label: lang === "zh" ? s.label_zh : s.label_en })),
       states,
       boardPresent: new Set(boardPresent),
@@ -221,6 +222,8 @@ describe("the denial table is complete and well-formed", () => {
       walk(rest, []);
       for (const k of Object.keys(pack.feedback.revise[lang])) out.add(`revise.${k}`);
     }
+    // fix round 5, item 2: the card's whole-checkpoint line, classified like the rest
+    out.add("ui.revise.whole_unconfirmed");
     return [...out].sort();
   };
 

@@ -93,6 +93,13 @@ export interface QuickCheckState {
    * target the actual gap instead of just climbing the ladder.
    */
   targetLabels: Record<string, string>;
+  /**
+   * Fix round 5, item 2: each checkpoint's own `cause` from the latest scan
+   * (never reasonCode ?? cause). Set by SCAN_OK only; null until a scan lands,
+   * and in a session saved before this field existed — the route then assumes
+   * a coherence cause wherever the scan could have recorded one.
+   */
+  boardCauses: Record<string, string> | null;
   // Batch 0 / 增补 C: the frame from the CURRENT scan generation, relayed
   // back on /api/answer so an answer is judged against the same project
   // context the scan established. null on a degraded scan; the server
@@ -209,6 +216,7 @@ export const initialState: QuickCheckState = {
   answers: {},
   carryAnchors: {},
   targetLabels: {},
+  boardCauses: null,
   projectFrame: null,
   answersThisGen: {},
   generationAttempts: [],
@@ -363,12 +371,14 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       // row — that downgrade is visible above.
       const carryAnchors: QuickCheckState["carryAnchors"] = {};
       const targetLabels: QuickCheckState["targetLabels"] = {};
+      const boardCauses: Record<string, string> = {};
       // A scan re-judges the whole draft, so it REPLACES the board rather than
       // merging into it — the same rule the dots follow, and the only place a
       // half is allowed to go dark.
       const board: QuickCheckState["boardSubElements"] = {};
       for (const a of result.assessments) {
         board[a.pointId] = { ...(a.subElements ?? {}) };
+        if (a.cause) boardCauses[a.pointId] = a.cause;
         if (a.status === "satisfied") {
           carryAnchors[a.pointId] = {
             evidenceQuote: a.evidenceQuote,
@@ -388,6 +398,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         statuses: nextStatuses,
         carryAnchors,
         targetLabels,
+        boardCauses,
         projectFrame: result.projectFrame ?? null,
         // a fresh scan opens a new generation: the server's budget and fuse
         // start over, so nothing stays parked
@@ -908,6 +919,7 @@ export function officialAnswerBody(state: QuickCheckState, criterionId: string, 
     draftText: state.draft,
     knownStatuses: state.statuses,
     targetLabels: state.targetLabels,
+    boardCauses: state.boardCauses ?? null,
     projectFrame: state.projectFrame,
     priorAnswers: state.answersThisGen[pointId] ?? [],
     generationAttempts: state.generationAttempts,
