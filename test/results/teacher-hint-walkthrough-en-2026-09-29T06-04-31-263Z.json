@@ -1,0 +1,299 @@
+{
+  "lang": "en",
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "noGapCount": 0,
+  "unusableCount": 0,
+  "rows": [
+    {
+      "item": "name",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "Still missing: “your user's name (make one up)”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1"
+      ],
+      "partWords": [
+        "your user's name (make one up)"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2724,
+      "hintCall": "2594ms/8000ms"
+    },
+    {
+      "item": "name",
+      "kind": "a role instead of a name",
+      "answer": "A Grade 9 student.",
+      "verdict": "not_met",
+      "hint": "Still missing: “your user's name (make one up)”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1"
+      ],
+      "partWords": [
+        "your user's name (make one up)"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 1860,
+      "hintCall": "1976ms/8000ms"
+    },
+    {
+      "item": "age",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "Still missing: “your user's age (their year at school counts too)”; “based on the age most students gave in the survey results from your teacher”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1",
+        "p2"
+      ],
+      "partWords": [
+        "your user's age (their year at school counts too)",
+        "based on the age most students gave in the survey results from your teacher"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 1940,
+      "hintCall": "4183ms/8000ms"
+    },
+    {
+      "item": "age",
+      "kind": "an age, nothing about the survey",
+      "answer": "She is 16.",
+      "verdict": "not_met",
+      "hint": "Still missing: “based on the age most students gave in the survey results from your teacher”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p2"
+      ],
+      "partWords": [
+        "based on the age most students gave in the survey results from your teacher"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2563,
+      "hintCall": "1621ms/8000ms"
+    },
+    {
+      "item": "bio",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "Still missing: “your user's background (Bio: background, interests, history related to the task)”; “has to connect to your product”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1",
+        "p2"
+      ],
+      "partWords": [
+        "your user's background (Bio: background, interests, history related to the task)",
+        "has to connect to your product"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2159,
+      "hintCall": "2016ms/8000ms"
+    },
+    {
+      "item": "bio",
+      "kind": "background with no link to the task",
+      "answer": "She grew up by the sea and has two cats.",
+      "verdict": "not_met",
+      "hint": "Still missing: “has to connect to your product”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p2"
+      ],
+      "partWords": [
+        "has to connect to your product"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2632,
+      "hintCall": "1987ms/8000ms"
+    },
+    {
+      "item": "tasks",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "Still missing: “things your user often does where they'd use your product”; “at least two different ones”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1",
+        "p2"
+      ],
+      "partWords": [
+        "things your user often does where they'd use your product",
+        "at least two different ones"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 1150,
+      "hintCall": "1983ms/8000ms"
+    },
+    {
+      "item": "tasks",
+      "kind": "one thing, not two",
+      "answer": "She does homework.",
+      "verdict": "not_met",
+      "hint": "Still missing: “at least two different ones”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p2"
+      ],
+      "partWords": [
+        "at least two different ones"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 1835,
+      "hintCall": "2231ms/8000ms"
+    },
+    {
+      "item": "characteristics",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "Still missing: “your user's personality traits”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1"
+      ],
+      "partWords": [
+        "your user's personality traits"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2082,
+      "hintCall": "1952ms/8000ms"
+    },
+    {
+      "item": "characteristics",
+      "kind": "who they are, no traits",
+      "answer": "She is a student at our school.",
+      "verdict": "not_met",
+      "hint": "Still missing: “your user's personality traits”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1"
+      ],
+      "partWords": [
+        "your user's personality traits"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 1946,
+      "hintCall": "2116ms/8000ms"
+    },
+    {
+      "item": "quote",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "Still missing: “one or two sentences your user would say”; “in quotes, or clearly your user's words”; “with the meaning taken from the answers people wrote in their own words in the survey results from your teacher”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "partWords": [
+        "one or two sentences your user would say",
+        "in quotes, or clearly your user's words",
+        "with the meaning taken from the answers people wrote in their own words in the survey results from your teacher"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2320,
+      "hintCall": "2057ms/8000ms"
+    },
+    {
+      "item": "quote",
+      "kind": "a quote with no link to the survey's written answers",
+      "answer": "'I love pizza on Fridays.'",
+      "verdict": "not_met",
+      "hint": "Still missing: “with the meaning taken from the answers people wrote in their own words in the survey results from your teacher”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p3"
+      ],
+      "partWords": [
+        "with the meaning taken from the answers people wrote in their own words in the survey results from your teacher"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 1964,
+      "hintCall": "1916ms/8000ms"
+    },
+    {
+      "item": "majority",
+      "kind": "says nothing the item asks for",
+      "answer": "I don't know.",
+      "verdict": "not_met",
+      "hint": "Still missing: “your main user has to stand for most users, not one unusual case”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1"
+      ],
+      "partWords": [
+        "your main user has to stand for most users, not one unusual case"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2051,
+      "hintCall": "2194ms/8000ms"
+    },
+    {
+      "item": "majority",
+      "kind": "one detail, not two",
+      "answer": "She is 13.",
+      "verdict": "not_met",
+      "hint": "Still missing: “your main user has to stand for most users, not one unusual case”. Answer again, or put it in your draft.",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1"
+      ],
+      "partWords": [
+        "your main user has to stand for most users, not one unusual case"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2478,
+      "hintCall": "2079ms/8000ms"
+    }
+  ]
+}

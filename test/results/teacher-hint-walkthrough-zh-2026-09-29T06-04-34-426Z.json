@@ -1,0 +1,297 @@
+{
+  "lang": "zh",
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "noGapCount": 0,
+  "unusableCount": 0,
+  "rows": [
+    {
+      "item": "name",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "还差：「使用者的人名（自己取一个）」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1"
+      ],
+      "partWords": [
+        "使用者的人名（自己取一个）"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2419,
+      "hintCall": "2142ms/8000ms"
+    },
+    {
+      "item": "name",
+      "kind": "a role instead of a name",
+      "answer": "一个九年级学生。",
+      "verdict": "not_met",
+      "hint": "还差：「使用者的人名（自己取一个）」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1"
+      ],
+      "partWords": [
+        "使用者的人名（自己取一个）"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2040,
+      "hintCall": "2052ms/8000ms"
+    },
+    {
+      "item": "age",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "还差：「使用者的年龄（写年级也算）」、「按照老师提供的学生调查结果中大多数学生的年龄来」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1",
+        "p2"
+      ],
+      "partWords": [
+        "使用者的年龄（写年级也算）",
+        "按照老师提供的学生调查结果中大多数学生的年龄来"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 1955,
+      "hintCall": "2190ms/8000ms"
+    },
+    {
+      "item": "age",
+      "kind": "an age, nothing about the survey",
+      "answer": "她 16 岁。",
+      "verdict": "not_met",
+      "hint": "还差：「按照老师提供的学生调查结果中大多数学生的年龄来」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p2"
+      ],
+      "partWords": [
+        "按照老师提供的学生调查结果中大多数学生的年龄来"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2104,
+      "hintCall": "2277ms/8000ms"
+    },
+    {
+      "item": "bio",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "还差：「人物的背景介绍（Bio(背景/兴趣/跟任务有关的历史)）」、「需要跟你的产品有相关性」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1",
+        "p2"
+      ],
+      "partWords": [
+        "人物的背景介绍（Bio(背景/兴趣/跟任务有关的历史)）",
+        "需要跟你的产品有相关性"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 1884,
+      "hintCall": "1914ms/8000ms"
+    },
+    {
+      "item": "bio",
+      "kind": "background with no link to the task",
+      "answer": "她在海边长大，养了两只猫。",
+      "verdict": "not_met",
+      "hint": "还差：「需要跟你的产品有相关性」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p2"
+      ],
+      "partWords": [
+        "需要跟你的产品有相关性"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2141,
+      "hintCall": "2001ms/8000ms"
+    },
+    {
+      "item": "tasks",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "还差：「人物在你的产品的使用场景中经常会做的事情」、「至少两件不同的」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1",
+        "p2"
+      ],
+      "partWords": [
+        "人物在你的产品的使用场景中经常会做的事情",
+        "至少两件不同的"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 1922,
+      "hintCall": "2080ms/8000ms"
+    },
+    {
+      "item": "tasks",
+      "kind": "one thing, not two",
+      "answer": "她写作业。",
+      "verdict": "not_met",
+      "hint": "还差：「至少两件不同的」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p2"
+      ],
+      "partWords": [
+        "至少两件不同的"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2231,
+      "hintCall": "2023ms/8000ms"
+    },
+    {
+      "item": "characteristics",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "还差：「使用者的性格特点」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1"
+      ],
+      "partWords": [
+        "使用者的性格特点"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2044,
+      "hintCall": "1894ms/8000ms"
+    },
+    {
+      "item": "characteristics",
+      "kind": "who they are, no traits",
+      "answer": "她是我们学校的学生。",
+      "verdict": "not_met",
+      "hint": "还差：「使用者的性格特点」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1"
+      ],
+      "partWords": [
+        "使用者的性格特点"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2003,
+      "hintCall": "2084ms/8000ms"
+    },
+    {
+      "item": "quote",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": "还差：「引用一两句使用者说的话」、「加引号或标明是使用者说的」、「意思要来自老师提供的学生调查结果中大家自己写的回答」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "partWords": [
+        "引用一两句使用者说的话",
+        "加引号或标明是使用者说的",
+        "意思要来自老师提供的学生调查结果中大家自己写的回答"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2406,
+      "hintCall": "2083ms/8000ms"
+    },
+    {
+      "item": "quote",
+      "kind": "a quote with no link to the survey's written answers",
+      "answer": "“我最喜欢星期五吃披萨。”",
+      "verdict": "not_met",
+      "hint": "还差：「意思要来自老师提供的学生调查结果中大家自己写的回答」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p3"
+      ],
+      "partWords": [
+        "意思要来自老师提供的学生调查结果中大家自己写的回答"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 2286,
+      "hintCall": "1992ms/8000ms"
+    },
+    {
+      "item": "majority",
+      "kind": "says nothing the item asks for",
+      "answer": "我不知道。",
+      "verdict": "not_met",
+      "hint": null,
+      "rejected": [],
+      "failed": [
+        "[teacher] hint call failed: xcl-g9-lighting/A1@5 item=majority lang=zh Error: Request timed out."
+      ],
+      "noGap": false,
+      "unusable": false,
+      "parts": [],
+      "partWords": [],
+      "dropped": null,
+      "untilVerdictMs": 1882,
+      "hintCall": "8019ms/8000ms"
+    },
+    {
+      "item": "majority",
+      "kind": "one detail, not two",
+      "answer": "她 13 岁。",
+      "verdict": "not_met",
+      "hint": "还差：「主要人物要代表大多数使用者，不能写成一个特例」。再答一次，或者写进草稿。",
+      "rejected": [],
+      "failed": [],
+      "noGap": false,
+      "unusable": false,
+      "parts": [
+        "p1"
+      ],
+      "partWords": [
+        "主要人物要代表大多数使用者，不能写成一个特例"
+      ],
+      "dropped": 0,
+      "untilVerdictMs": 1723,
+      "hintCall": "1993ms/8000ms"
+    }
+  ]
+}

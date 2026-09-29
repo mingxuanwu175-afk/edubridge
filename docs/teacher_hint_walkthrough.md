@@ -246,3 +246,64 @@
 - 中文 majority 空答行「说清主要人物要代表大多数使用者」：让学生把规则写回来，不是说出代表哪些使用者（T1 已记为擦边）。
 
 **处置**：按补充令二的验收，这一轮提示句不过；**不推送、不部署**，交裁定。这句话只在中文 quote、学生回答完全没沾边时出现；判定和蓝勾不受影响。
+
+## 补充令四之后（2026-09-29）：提示句改为指出原文；同一批回答重跑
+
+这一轮起，提示那次调用不再写句子：它只回 `{"missing": [...]}`，列出"回答里说清"里还差的那几段的编号（p1、p2…，每条拆成哪几段按 `docs/t1_addendum4.md` 第 1 节，写在老师包的 `in_answer_parts_en/zh`）。程序丢掉不认识的编号、去重、按原文顺序，把这几段原字放进固定的框（`ui.teacher.hint_template` / `hint_part` / `hint_join`）：`还差：「…」。再答一次，或者写进草稿。` 空数组 = 模型说不出差哪段，退回固定那句 `ui.teacher.answer_not_confirmed`。守卫（`lib/teacher-hint-guard.ts`）随之删除：模型的输出里没有自由文本了。判定那次调用、它的提示词和缓存键都没动（`test/prompt-dump.test.ts` 的 T1 钉子未改）。
+
+结果文件：`test/results/teacher-hint-walkthrough-en-2026-09-29T06-04-31-263Z.json`、`test/results/teacher-hint-walkthrough-zh-2026-09-29T06-04-34-426Z.json`。`claude-sonnet-5`，effort `low`。
+
+| | 有句子 | 空数组（退回固定那句） | 编号全不认识 | 调用失败 | 判定最长耗时 |
+|---|---|---|---|---|---|
+| 英文 14 行 | 14 | 0 | 0 | 0 | 2.7 秒 |
+| 中文 14 行 | 13 | 0 | 0 | 1（majority「我不知道。」：提示调用超时，8019ms / 预算 8000ms，退回固定那句） | 2.4 秒 |
+
+空数组的比例是 0/28，远低于补充令四的停手线（过半）。那一次超时是提示调用本身慢（其余 27 次都在 1.6～4.2 秒），按设计退回固定那句，判定不受影响。
+
+每一行挑了哪几段、屏幕上的整句（英文的框是 `Still missing: {parts}. Answer again, or put it in your draft.`，段与段之间是 `; `）：
+
+| 条目 | 回答 | 挑的段 | 屏幕上的整句 |
+|---|---|---|---|
+| name | I don't know. | p1 | Still missing: “your user's name (make one up)”. Answer again, or put it in your draft. |
+| name | A Grade 9 student. | p1 | 同上 |
+| age | I don't know. | p1, p2 | Still missing: “your user's age (their year at school counts too)”; “based on the age most students gave in the survey results from your teacher”. Answer again, or put it in your draft. |
+| age | She is 16. | p2 | Still missing: “based on the age most students gave in the survey results from your teacher”. Answer again, or put it in your draft. |
+| bio | I don't know. | p1, p2 | Still missing: “your user's background (Bio: background, interests, history related to the task)”; “has to connect to your product”. Answer again, or put it in your draft. |
+| bio | She grew up by the sea and has two cats. | p2 | Still missing: “has to connect to your product”. Answer again, or put it in your draft. |
+| tasks | I don't know. | p1, p2 | Still missing: “things your user often does where they'd use your product”; “at least two different ones”. Answer again, or put it in your draft. |
+| tasks | She does homework. | p2 | Still missing: “at least two different ones”. Answer again, or put it in your draft. |
+| characteristics | I don't know. | p1 | Still missing: “your user's personality traits”. Answer again, or put it in your draft. |
+| characteristics | She is a student at our school. | p1 | 同上 |
+| quote | I don't know. | p1, p2, p3 | Still missing: “one or two sentences your user would say”; “in quotes, or clearly your user's words”; “with the meaning taken from the answers people wrote in their own words in the survey results from your teacher”. Answer again, or put it in your draft. |
+| quote | 'I love pizza on Fridays.' | p3 | Still missing: “with the meaning taken from the answers people wrote in their own words in the survey results from your teacher”. Answer again, or put it in your draft. |
+| majority | I don't know. | p1 | Still missing: “your main user has to stand for most users, not one unusual case”. Answer again, or put it in your draft. |
+| majority | She is 13. | p1 | 同上 |
+
+| 条目 | 回答 | 挑的段 | 屏幕上的整句 |
+|---|---|---|---|
+| name | 我不知道。 | p1 | 还差：「使用者的人名（自己取一个）」。再答一次，或者写进草稿。 |
+| name | 一个九年级学生。 | p1 | 同上 |
+| age | 我不知道。 | p1, p2 | 还差：「使用者的年龄（写年级也算）」、「按照老师提供的学生调查结果中大多数学生的年龄来」。再答一次，或者写进草稿。 |
+| age | 她 16 岁。 | p2 | 还差：「按照老师提供的学生调查结果中大多数学生的年龄来」。再答一次，或者写进草稿。 |
+| bio | 我不知道。 | p1, p2 | 还差：「人物的背景介绍（Bio(背景/兴趣/跟任务有关的历史)）」、「需要跟你的产品有相关性」。再答一次，或者写进草稿。 |
+| bio | 她在海边长大，养了两只猫。 | p2 | 还差：「需要跟你的产品有相关性」。再答一次，或者写进草稿。 |
+| tasks | 我不知道。 | p1, p2 | 还差：「人物在你的产品的使用场景中经常会做的事情」、「至少两件不同的」。再答一次，或者写进草稿。 |
+| tasks | 她写作业。 | p2 | 还差：「至少两件不同的」。再答一次，或者写进草稿。 |
+| characteristics | 我不知道。 | p1 | 还差：「使用者的性格特点」。再答一次，或者写进草稿。 |
+| characteristics | 她是我们学校的学生。 | p1 | 同上 |
+| quote | 我不知道。 | p1, p2, p3 | 还差：「引用一两句使用者说的话」、「加引号或标明是使用者说的」、「意思要来自老师提供的学生调查结果中大家自己写的回答」。再答一次，或者写进草稿。 |
+| quote | “我最喜欢星期五吃披萨。” | p3 | 还差：「意思要来自老师提供的学生调查结果中大家自己写的回答」。再答一次，或者写进草稿。 |
+| majority | 我不知道。 | — | （提示调用超时，屏幕上是固定那句） |
+| majority | 她 13 岁。 | p1 | 还差：「主要人物要代表大多数使用者，不能写成一个特例」。再答一次，或者写进草稿。 |
+
+上一轮的违规格（中文 quote 空答，"或"被写成"并"）这一轮是原字「加引号或标明是使用者说的」，"或"就在屏幕上。
+
+**程序核对**：27 句整句逐一用框 + 老师包的原字重新拼出来（`split`/`join`，不走产品代码里的替换函数），27/27 逐字相同。
+
+### 独立复读（补充令四的验收，只问两件事）：0 违规
+
+三个互不相见的读者（顺读、倒读、先中文），一个裁判回原文复核。只问：①每一段被说"还差"的，学生的回答里是不是真的没有（换了说法也算有）；②屏幕上的整句是不是恰好等于框＋原字（读者自己打开 `content/ui.json`、`content/ui.zh.json` 和老师包逐字比，不看我给的段）。三个读者都报告逐字比过。
+
+读者提出 6 处，全是同一格的两个语言，裁判全部维持为**擦边**，**违规 0**。**按补充令四的验收，这一轮通过。**
+
+**擦边（2 格，记下）**：majority「She is 13.」/「她 13 岁。」挑了唯一的那一段 p1。13 岁落在调查里最多的那一档（13–14 岁），所以回答沾到了一点"代表大多数"；但它只有一条细节，判定要两条，也没说代表的是哪些使用者，所以不算"回答里已经有"。这是 majority 只拆成一段的结构后果：这一条答错时，能指出的只有整句要求本身。
