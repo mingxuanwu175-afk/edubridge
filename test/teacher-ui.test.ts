@@ -85,7 +85,7 @@ describe("the reducer's teacher block", () => {
 
   it("a failed scan re-asks the teacher for the board still on screen", () => {
     let s = run(scanned(), { type: "TEACHER_SET_TASK", taskId: TASK });
-    s = run(s, { type: "SCAN_START", seq: 2, text: DRAFT + " more" }, { type: "SCAN_FAIL", seq: 2, error: "x" });
+    s = run(s, { type: "SCAN_START", seq: 2, text: DRAFT + " more" }, { type: "SCAN_FAIL", seq: 2 });
     expect(s.teacher.status).toBe("idle");
     expect(s.teacher.scannedText).toBe(DRAFT);
   });

@@ -15,6 +15,7 @@ import { mergeStates, mergeSubElementRows } from "@/lib/subdisplay";
 import { buildOfficialAnswerBody } from "@/lib/answer-request";
 import { initialTeacher, type TeacherSlice } from "@/lib/teacher-view";
 import { TEACHER_ANSWER_CLIENT_TIMEOUT_MS } from "@/lib/teacher-timing";
+import { ANSWER_CLIENT_TIMEOUT_MS, SCAN_CLIENT_TIMEOUT_MS, TEACHER_CHECK_CLIENT_TIMEOUT_MS } from "@/lib/request-timing";
 import { scanCacheKey } from "@/lib/scan-cache";
 
 /**
@@ -143,7 +144,13 @@ export interface QuickCheckState {
   answerDraft: string;
   confirmation: Bilingual<string> | null;
   revisePrompt: Bilingual<string> | null;
-  error: string | null;
+  /**
+   * Which request failed — a key into ui.errors, never the sentence itself:
+   * the screen renders it in the language on screen NOW. A sentence picked at
+   * dispatch time stayed in the page's first language after a toggle (a failed
+   * scan in the Chinese screen said "The scan did not come back").
+   */
+  error: RequestFailure | null;
   /**
    * S2-P2: where the running scan was fired from. The Summary is a workbench
    * now — Final scan there scans the draft box in place and the Summary
@@ -213,15 +220,18 @@ export const initialState: QuickCheckState = {
   teacher: initialTeacher,
 };
 
+/** The two failures the screen reports in its own words (content/ui*.json › errors). */
+export type RequestFailure = "scan_failed" | "answer_failed";
+
 export type Action =
   | { type: "SET_DRAFT"; draft: string; truncated: boolean }
   | { type: "SCAN_START"; seq: number; /** the text this scan sends (the teacher judges it once the scan lands) */ text?: string }
   | { type: "SCAN_OK"; seq: number; response: AnalyzeResponse }
-  | { type: "SCAN_FAIL"; seq: number; error: string }
+  | { type: "SCAN_FAIL"; seq: number }
   | { type: "SET_ANSWER_DRAFT"; text: string }
   | { type: "ANSWER_START"; seq: number }
   | { type: "ANSWER_OK"; seq: number; response: AnswerResponse; answerText: string }
-  | { type: "ANSWER_FAIL"; seq: number; error: string }
+  | { type: "ANSWER_FAIL"; seq: number }
   | { type: "ACK_CONFIRM" }
   | { type: "ACK_REVISE" }
   | { type: "CHOOSE_GAP"; pointId: string }
@@ -417,7 +427,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       return {
         ...state,
         phase: state.scanOrigin === "summary" ? "submitReport" : "input",
-        error: action.error,
+        error: "scan_failed",
         // the board on screen is still the last landed scan's: re-request the
         // teacher result for that same text (usually a client-cache hit)
         teacher: {
@@ -612,7 +622,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
 
     case "ANSWER_FAIL":
       if (action.seq !== state.seq) return state;
-      return { ...state, phase: "reviewing", error: action.error };
+      return { ...state, phase: "reviewing", error: "answer_failed" };
 
     case "ACK_CONFIRM":
       return { ...state, phase: "reviewing", confirmation: null };
@@ -996,17 +1006,17 @@ export function clearSession({ keepSelection = false }: { keepSelection?: boolea
 
 export function useQuickCheck(
   criterionId: string,
-  // Error copy comes from content/ui.json via the component — user-facing
-  // strings never live in this file (CLAUDE.md code style). `lang` is the
-  // page's initial language; after mount the reducer owns it (W1).
-  errorCopy: { scanFailed: string; answerFailed: string; lang?: Lang },
+  // `lang` is the page's initial language; after mount the reducer owns it
+  // (W1). Error copy is not passed in: the reducer records which request
+  // failed and the component words it in the current language.
+  initial: { lang?: Lang },
   // The pack's content_version as the page was rendered: part of the scan
   // cache key, so a deploy that changes it can never replay an old response.
   contentVersion: string
 ) {
   const [state, dispatch] = useReducer(reducer, {
     ...initialState,
-    lang: errorCopy.lang ?? "en",
+    lang: initial.lang ?? "en",
   });
   const seqRef = useRef(0);
   const restored = useRef(false);
@@ -1046,7 +1056,7 @@ export function useQuickCheck(
         knownStatuses,
         previousAssessments,
         questionHistory: state.questionHistory,
-        lang: errorCopy.lang ?? "en",
+        lang: initial.lang ?? "en",
         mock,
       };
 
@@ -1061,7 +1071,8 @@ export function useQuickCheck(
       }
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 20000);
+      // never shorter than the route may run (lib/request-timing.ts)
+      const timer = setTimeout(() => controller.abort(), SCAN_CLIENT_TIMEOUT_MS);
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -1074,9 +1085,9 @@ export function useQuickCheck(
       storeScan(cacheKey, response);
       dispatch({ type: "SCAN_OK", seq, response });
     } catch {
-      dispatch({ type: "SCAN_FAIL", seq, error: errorCopy.scanFailed });
+      dispatch({ type: "SCAN_FAIL", seq });
     }
-  }, [criterionId, contentVersion, state.draft, state.statuses, state.carryAnchors, state.skipped, state.questionHistory, state.lang, errorCopy.scanFailed]);
+  }, [criterionId, contentVersion, state.draft, state.statuses, state.carryAnchors, state.skipped, state.questionHistory, initial.lang]);
 
   const submitAnswer = useCallback(async () => {
     const active = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);
@@ -1085,7 +1096,8 @@ export function useQuickCheck(
     dispatch({ type: "ANSWER_START", seq });
     try {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 20000);
+      // never shorter than the route may run (lib/request-timing.ts)
+      const timer = setTimeout(() => controller.abort(), ANSWER_CLIENT_TIMEOUT_MS);
       const res = await fetch("/api/answer", {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -1104,15 +1116,16 @@ export function useQuickCheck(
         answerText: state.answerDraft,
       });
     } catch {
-      dispatch({ type: "ANSWER_FAIL", seq, error: errorCopy.answerFailed });
+      dispatch({ type: "ANSWER_FAIL", seq });
     }
-  }, [criterionId, state, errorCopy.answerFailed]);
+  }, [criterionId, state]);
 
   // ── round 4: the teacher request, sent after the official scan has landed ──
   // "idle" with a task, a landed scan and no scan running is the one signal:
   // SCAN_OK sets it (a cache-served scan too), a teacher switch sets it, and a
   // restore sets it. Its own seq drops a reply that a newer scan or switch has
-  // made stale; the browser gives up at 20 s; "unavailable" is never cached.
+  // made stale; the browser gives up at TEACHER_CHECK_CLIENT_TIMEOUT_MS
+  // (lib/request-timing.ts); "unavailable" is never cached.
   const t = state.teacher;
   const scanLanded = state.views !== null && state.phase !== "scanning";
   useEffect(() => {
@@ -1133,7 +1146,7 @@ export function useQuickCheck(
       return;
     }
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
+    const timer = setTimeout(() => controller.abort(), TEACHER_CHECK_CLIENT_TIMEOUT_MS);
     fetch("/api/teacher", {
       method: "POST",
       headers: { "content-type": "application/json" },

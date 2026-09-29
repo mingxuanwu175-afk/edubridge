@@ -70,11 +70,7 @@ interface Props {
 export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: Props) {
   const { state, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(
     criterionId,
-    {
-      scanFailed: chrome[lang].ui.errors.scan_failed,
-      answerFailed: chrome[lang].ui.errors.answer_failed,
-      lang,
-    },
+    { lang },
     contentVersion
   );
   const {
@@ -90,6 +86,9 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
     teacherCatalog,
     ui,
   } = chrome[state.lang];
+  // the reducer records which request failed; it is worded here, in the
+  // language on screen now, so a toggle after the failure re-words it too
+  const errorText = state.error ? ui.errors[state.error] : null;
 
   // Round 4: the teacher selection. Ids only, so one catalog validates it for
   // both languages. A chosen teacher with no pack for this board is the C12
@@ -244,7 +243,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
               value={state.draft}
               truncated={state.truncated}
               busy={state.phase === "scanning"}
-              error={state.error}
+              error={errorText}
               onChange={(text) =>
                 dispatch({
                   type: "SET_DRAFT",
@@ -273,12 +272,12 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
           <>
             {/* Batch 0 item 1: an answer that failed to send must be visible
                 here — before this, ANSWER_FAIL set an error nothing rendered. */}
-            {state.error && state.phase === "reviewing" && (
+            {errorText && state.phase === "reviewing" && (
               <div
                 role="alert"
                 className="rounded-lg border border-red-200 bg-red-50/70 px-4 py-3 text-sm leading-relaxed text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
               >
-                {state.error}
+                {errorText}
               </div>
             )}
             {view.degraded && (
@@ -364,7 +363,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                   ui.scanning.stage_checking,
                   ui.scanning.stage_preparing,
                 ]}
-                error={state.phase === "submitReport" ? state.error : null}
+                error={state.phase === "submitReport" ? errorText : null}
               />
             ) : state.phase === "confirmed" && confirmation ? (
               <ConfirmationPanel

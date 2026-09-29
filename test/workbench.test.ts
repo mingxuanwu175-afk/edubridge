@@ -32,19 +32,19 @@ describe("S2-P2 — a scan fired from the Summary lands back in the Summary", ()
     // screen on a network error would discard the thing they were working in,
     // which is worse than the error itself.
     const scanning = reducer(at("submitReport"), { type: "SCAN_START", seq: 1 });
-    const failed = reducer(scanning, { type: "SCAN_FAIL", seq: 1, error: "boom" });
+    const failed = reducer(scanning, { type: "SCAN_FAIL", seq: 1 });
     expect(failed.phase).toBe("submitReport");
-    expect(failed.error).toBe("boom");
+    expect(failed.error).toBe("scan_failed");
 
     const fromInput = reducer(at("input"), { type: "SCAN_START", seq: 1 });
-    expect(reducer(fromInput, { type: "SCAN_FAIL", seq: 1, error: "boom" }).phase).toBe(
+    expect(reducer(fromInput, { type: "SCAN_FAIL", seq: 1 }).phase).toBe(
       "input"
     );
   });
 
   it("stale responses are still dropped (invariant 4 survives the new origin)", () => {
     const scanning = reducer(at("submitReport"), { type: "SCAN_START", seq: 2 });
-    const stale = reducer(scanning, { type: "SCAN_FAIL", seq: 1, error: "old" });
+    const stale = reducer(scanning, { type: "SCAN_FAIL", seq: 1 });
     expect(stale).toBe(scanning);
     expect(stale.error).toBeNull();
   });
