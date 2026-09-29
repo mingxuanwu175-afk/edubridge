@@ -86,3 +86,23 @@ Records: `test/results/fa-battle-2026-09-29T14-54-04-400Z.json`, with the meter 
 After items 2 and 3 passed, the justification and evidence all-lit lines landed word for word in both languages, and their denial-table entries became `[]`. The context line stays the live one ("A place and a time were each detected…"), for the reason given under the truth check above. Its entry was already `[]`.
 
 Recordings: declared and exact, 108 values in the recording and 224 in the replay. They are the four sentence swaps, plus the evidence rows' one dropped denial (4 rows in the replay).
+
+## The architect withdrew the context line
+
+After the check, the architect withdrew batch 9's context all-lit line for good (`docs/copy_batches_zh.md` / `_en.md`, 撤回 / Withdrawn): the live line stays. It denies no half, it does not clash with the coherence line, and the new wording was only ever for uniformity. Nothing further is open on it.
+
+## Commit ids changed before the push (product owner approved)
+
+The architect's design notes, committed as the round's first commit, named the product owner four times. The product owner chose to rewrite the round's commits before pushing, since none had been pushed, so the name never enters the published history. Each rewritten commit's tree differs from its old one only in those four words of `docs/fixround5_design_notes.md`; the last commit's tree is identical.
+
+| before | after |
+|---|---|
+| `8f341e0` | `21eb86a` |
+| `1bcb8e1` | `1e85109` |
+| `587889f` | `e00fd78` |
+| `e2170ff` | `fa848b8` |
+| `1d2dec2` | `ee7de4a` |
+| `17813d0` | `d3d61ce` |
+| `af2d49d` | `abc6a2b` |
+
+The ids earlier in this ledger and in the commit messages are the ones before the rewrite. The FA battle's records (`test/results/fixround5/fa.meter.jsonl`, `check.json`) name `e2170ff` as the head they ran on, because that was true when they ran. Its twin `fa848b8` differs only in those words of the design notes; the judgment files are identical.
