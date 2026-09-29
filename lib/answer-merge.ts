@@ -86,7 +86,7 @@ export function pickAnswerCause(applied: readonly AnswerCause[]): AnswerCause | 
  * cannot express per-item conditional enums, so this validation lives here.
  *
  * A1's problem list deliberately OMITS label_domain, unlike the scan path. It
- * means "the difficulty sits inside a list of persona details" — a claim about
+ * means "the difficulty sits in a labelled field of the draft" — a claim about
  * the structure of a draft, which an answer to one question does not have. The
  * copy table declares it unreachable, and that omission is what makes the
  * declaration true rather than merely asserted.

@@ -107,8 +107,8 @@ describe("planInsert — placement is mechanical, never composition", () => {
   it("the hint names both landing places, and they are the function's two branches", () => {
     const en = getUiCopy("en").submit.draft_hint;
     const zh = getUiCopy("zh").submit.draft_hint;
-    expect(en).toContain("below the line your cursor was last in");
-    expect(en).toContain("at the end if you haven't worked in the box");
+    expect(en).toContain("below the line your cursor was last on");
+    expect(en).toContain("if you haven't worked in the box yet, it goes at the end");
     expect(zh).toContain("光标最后停的那一行下面");
     expect(zh).toContain("还没在框里动过，就放在最后");
     // branch 1: no caret of the student's own -> the end

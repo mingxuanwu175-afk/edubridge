@@ -1,0 +1,79 @@
+{
+  "_note": "docs/copy_batches_en.md \"Batch 6\", landed word for word by scripts/land-copy-batch.mjs. A field with no count occurs in neither recording; that is checked, not assumed.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "en copy \"Batch 6\": ui.json fixnext.all_done_answers_note",
+      "count": {},
+      "from": "\"Some of them are confirmed from your answers. An answer is in your draft only once you insert it: open the Summary, insert it, then press “{scan}”.\"",
+      "to": "\"Some were confirmed from your answers but not yet from your draft. Open the Summary, press “Insert into draft”, then press “{scan}”.\""
+    },
+    {
+      "why": "en copy \"Batch 6\": ui.json submit.answers_pending_template",
+      "count": {},
+      "from": "\"{names}: confirmed from your answers, not yet from your draft. Once those answers are in your draft, scan it again.\"",
+      "to": "\"{names}: confirmed from your answers, not yet from your draft. Insert those answers into your draft, then scan again.\""
+    },
+    {
+      "why": "en copy \"Batch 6\": ui.json submit.draft_hint",
+      "count": {},
+      "from": "\"Edit your draft here, then scan it again. “Insert into draft” adds an answer exactly as you typed it, as its own paragraph — below the line your cursor was last in, or at the end if you haven't worked in the box.\"",
+      "to": "\"Edit your draft here, then scan again. “Insert into draft” adds your answer word for word as its own paragraph, below the line your cursor was last on; if you haven't worked in the box yet, it goes at the end.\""
+    },
+    {
+      "why": "en copy \"Batch 6\": ui.json teacher.all_clear_insert_answers",
+      "count": {},
+      "from": "\"Your teacher asked for more. Everything this tool can check is confirmed, some of it only from your answers: insert those into your draft too. Dashed boxes are for you to check.\"",
+      "to": "\"All your teacher's requirements are confirmed; some from your answers, not yet from your draft. Insert those answers into your draft and scan again. Dashed boxes are for you to check.\""
+    },
+    {
+      "why": "en copy \"Batch 6\": criteria/A1.json provenance_en",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      },
+      "from": "\"Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.\"",
+      "to": "\"The criterion sentence is quoted from the official MYP Design assessment criteria, Criterion A, first strand; the five checkpoints are this tool's breakdown of it.\""
+    },
+    {
+      "why": "en copy \"Batch 6\": feedback/A1.json by_cause.evidence.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 2
+      },
+      "from": "\"Possible support was detected, but this scan could not confirm it as evidence that the problem is happening.\"",
+      "to": "\"Something that might be evidence was detected, but this scan couldn't confirm it as evidence other people can check that shows the problem happening.\""
+    },
+    {
+      "why": "en copy \"Batch 6\": feedback/A1.json by_cause.problem.label_domain",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"A difficulty was detected inside a list of persona details. A problem statement of its own was not detected outside that list.\"",
+      "to": "\"The difficulty detected sits in a labelled field (“Frustrations:” or “Problems:”); this tool doesn't count that as a problem statement, and this scan couldn't confirm one elsewhere.\""
+    },
+    {
+      "why": "en copy \"Batch 6\": feedback/A1.json by_cause.context.duplicate_span",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 4
+      },
+      "from": "\"The words carrying the situation are the same words that describe the user, so a separate moment of use was not confirmed.\"",
+      "to": "\"The words about the setting are the same words that introduce the user, so a separate moment of use isn't confirmed.\""
+    },
+    {
+      "why": "en copy \"Batch 6\": feedback/A1.json by_cause.justification.duplicate_span",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"The words carrying the reason are the same words that state the problem, so why it matters was not confirmed on its own.\"",
+      "to": "\"The words about the reason are the same words that state the problem, so why it's worth solving isn't confirmed on its own.\""
+    },
+    {
+      "why": "en copy \"Batch 6\": feedback/A1.json justification",
+      "count": {},
+      "from": "\"✅  Justification satisfied\\nYou are now not only describing the problem, but explaining why it is worth solving.\\nThis corresponds to the \\\"judgment of problem importance,\\\" the part A1 cares most about — showing that you understand not only \\\"there is this problem,\\\" but \\\"why this problem matters.\\\"\"",
+      "to": "\"✅  Justification complete\\nYou've written what it costs to leave the problem unsolved, and that those costs really come from this problem.\\nThe criterion wants more than “this problem exists” — it wants “this is why it's worth solving”.\""
+    }
+  ]
+}
