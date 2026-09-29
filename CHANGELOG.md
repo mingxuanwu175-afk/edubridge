@@ -4,6 +4,19 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### FIX ROUND 4: the rationale lines say only what is true (2026-09-29)
+
+Ledger: `docs/fixround4_battles.md`.
+- **Copy batches 7c and 8 landed word for word.** 7c: the three coherence lines compare against "the problem that was detected". 8: eleven lines drop "this scan", which was false on the answer path, and add the short-draft line. Three readers and a referee cleared all thirty lines. The faults they found already existed in the live copy; they are registered for the architect, among them the three `elements_unlinked` lines, which deny a half that is lit in every render.
+- **A short draft's rows say they were not checked** ("草稿还太短，这一格还没检查。"). They no longer show a "not detected" line beside a draft that names its user.
+- **"Each part was detected" needs every half the checkpoint defines lit**, not just the halves a verdict reported.
+- **A sentence may not deny a lit half.** The row switches to the approved partial sentence ("已从你写下的内容中确认：{landed}。还没能确认：{open}。"), and the answer card switches to its partial branch. Which sentence denies which half is a table two blind readers built; English and Chinese deny the same halves in every row. A coherence row keeps its sentence (fix round 2, item 1). The recording now records the sentence each row shows, and the re-cut matched a prediction written from the order value for value.
+- **Four layer-1 reason codes fire only on what they assert.** This is a judgment change; the product owner agreed. `attribute_wish` needs a wished-for feature, `restates_cause` a causal "so"/"since", `self_rating` a number, and `unsourced_claim` a claim about people. The ten instances the order and the readers named no longer fire; the twelve true firings still do. `content_version` → 2026-09-29.
+- **Battle: scan ×3 and FA ×3 on Sonnet 5, prediction committed first. It held.** The prediction was that no cell could move, because the model's input is byte-identical and 480 control cells re-merged identically. Results:
+  - FA: 27/27 inside the control column, every gate green.
+  - Scan: 84/83/82, every gate green. 1 of 255 cell-runs fell outside the control column, within the 0–3 estimate, and none is attributable to item 6.
+  - Display: 50 of 480 row sentences now take the partial sentence.
+
 ### FIX ROUND 3 — batch 7b, the server deadline, two races (2026-09-29)
 
 Ledger: `docs/fixround3_battles.md`.
