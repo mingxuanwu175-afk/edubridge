@@ -229,3 +229,19 @@ E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说�
 | `by_cause.justification.coherence_mismatch` | 检测到了一个后果，但它和文中其他部分对不上。 |
 
 红线已过（架构师临时 instrument，塞入禁词确认会咬，已删）。这批不进判定提示词，`prompt-dump` 钉子不得变。
+
+---
+
+## 第七批 · coherence_mismatch 三句重写——**已授权落地，上线后统一审**
+
+第六批的新句「和文中其他部分对不上」被核查拦下：程序只拿它和扫描认定的那一对（使用者＋问题，`project_frame`）比过，没看文中其他部分；旧句「说的不是文中那个问题」在答题路径上也不成立（换了人或地点、问题相同也会触发）。机制见 `lib/merge.ts`（`project_frame` 须两段都在原文里才成立，否则不判一致性）与 `lib/ai/answer.ts`（答题路径拿扫描认定的这一对来比）。所以新句只说"它说的使用者或问题，和检测到的不是同一个"。
+
+`content/feedback/A1.json` › `rationale.zh`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `by_cause.context.coherence_mismatch` | 检测到了一个场合，但它说的使用者或问题，和检测到的不是同一个。 |
+| `by_cause.evidence.coherence_mismatch` | 检测到了一个来源，但它说的使用者或问题，和检测到的不是同一个。 |
+| `by_cause.justification.coherence_mismatch` | 检测到了一个后果，但它说的使用者或问题，和检测到的不是同一个。 |
+
+不进判定提示词，`prompt-dump` 钉子不得变。落地前照常逐句核查（扫描、答题两条路径各种触发情况都要成立）。

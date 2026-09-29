@@ -242,3 +242,19 @@ Source: the builder's independent read held 20 lines (8 zh, 12 en; `docs/fixroun
 | `justification` | ✅  Justification complete⏎You've written what it costs to leave the problem unsolved, and that those costs really come from this problem.⏎The criterion wants more than “this problem exists” — it wants “this is why it's worth solving”. |
 
 Red lines passed (architect's temporary instrument, bait caught, deleted). Not judgment input; prompt-dump pins must not move.
+
+---
+
+## Batch 7 · the three coherence_mismatch lines, rewritten — **authorised to land, reviewed after launch**
+
+Batch 6's "it doesn't match the rest of your text" was held: the host compares only against the one user-and-problem pair the scan settled on (`project_frame`), never the rest of the draft; and the old "a different problem" fails on the answer path, where a different person or place with the same problem also fires. So the line says only that the user or problem it's about isn't the one detected.
+
+`content/feedback/A1.json` › `rationale.en`:
+
+| key | new text (verbatim) |
+|---|---|
+| `by_cause.context.coherence_mismatch` | A setting was detected, but it's about a different user or problem from the ones detected. |
+| `by_cause.evidence.coherence_mismatch` | A source was detected, but it's about a different user or problem from the ones detected. |
+| `by_cause.justification.coherence_mismatch` | A consequence was detected, but it's about a different user or problem from the ones detected. |
+
+Not judgment input; prompt-dump pins must not move. Independent read before landing, on both paths and every way the cause can fire.
