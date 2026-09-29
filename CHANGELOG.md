@@ -4,6 +4,14 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Copy batch 9: the all-lit lines, restates_cause, the short-draft banner (2026-09-29)
+
+Ledger: `docs/fixround4_battles.md`, section "Copy batch 9". Ten agents checked every line through the real code.
+- **Landed:** the persona and problem all-lit lines ("两部分都已从你写下的内容中确认…"). The problem line no longer denies a lit half. The restates_cause line also landed ("检测到了一段讲原因的话…"); its claim is weaker than the live line's.
+- **Held: the context, justification and evidence all-lit lines.** On the answer card, over a checkpoint the scan judged `coherence_mismatch`, a plain-miss answer would show "both parts were confirmed" while the row above says the setting, cost or source belongs to a different matter. This was reproduced with recorded verdicts and is new. The fix is code, and it goes to the architect.
+- **The short-draft banner lands without its number.** `?mock` (the production parachute) and `MOCK_MODE=1` count whitespace only, so a long Chinese draft with no spaces is flagged short there. Under the product owner's condition the "25 个字" half-sentence is dropped. The pin checks the reason: the day the two counters agree, a test goes red.
+- The denial table follows: the problem all-lit line denies nothing. Recordings re-cut as declared, and the counts are exact.
+
 ### FIX ROUND 4: the rationale lines say only what is true (2026-09-29)
 
 Ledger: `docs/fixround4_battles.md`.
