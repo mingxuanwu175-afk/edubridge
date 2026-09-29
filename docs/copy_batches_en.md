@@ -320,3 +320,32 @@ New key (placement per the existing structure; suggested `rationale.en.low_infor
 | `low_information_row` | Your draft is still too short, so this checkpoint hasn't been checked yet. |
 
 Red lines passed; none of the eleven says "this scan" any more. Not judgment input.
+
+---
+
+## Batch 9 · the all-lit lines, restates_cause, the short-draft banner — **authorised to land, reviewed after launch**
+
+The three items fix round 4's ledger left for the architect; each line claimed more than its trigger guarantees.
+
+1. **All-lit lines (`*.elements_unlinked`)**: for problem, justification and evidence the second half IS the join, and the old line denied it — contradicting two lit dots. The cause fires only when every half is reported present (`lib/merge.ts`: strictly-all-present), and the display now checks every defined half (fix round 4 item 4), so "both parts were confirmed" holds wherever it shows. Next to the dots, the legend's own words. Persona and context were true already; they move to the same shape.
+2. **`restates_cause`**: two misfires can't be told apart lexically (a "because" about something else; "X, so Y" where Y is a result). So the line no longer says it explains why the problem happens — only that a sentence giving a reason was detected.
+3. **`low_information.body`**: "It found the first gap below" — a short draft is never checked. The threshold is stated as batch 1's `teacher.too_short` does (pin it the same way; if low_information has any other trigger, drop that clause before landing).
+
+`content/feedback/A1.json` › `rationale.en`:
+
+| key | new text (verbatim) |
+|---|---|
+| `by_cause.persona.elements_unlinked` | Both parts were confirmed from what you have written, but not that they're about the same user. |
+| `by_cause.context.elements_unlinked` | Both parts were confirmed from what you have written, but not that they're the same moment of use. |
+| `by_cause.problem.elements_unlinked` | Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet. |
+| `by_cause.justification.elements_unlinked` | Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet. |
+| `by_cause.evidence.elements_unlinked` | Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet. |
+| `justification.reason_codes.restates_cause` | A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed. |
+
+`content/ui.json`:
+
+| key | new text (verbatim) |
+|---|---|
+| `low_information.body` | Your draft is under 25 words, so the scan can't say anything useful yet. Answer the question below, then paste a longer draft and scan again. |
+
+Red lines passed. Not judgment input. After landing, update the denial table for item 1 (these five no longer deny a half).

@@ -307,3 +307,32 @@ E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说�
 | `low_information_row` | 草稿还太短，这一格还没检查。 |
 
 红线已过，且已查 11 句里不再有"这次扫描"。不进判定提示词。
+
+---
+
+## 第九批 · 全亮句、restates_cause、短稿提示——**已授权落地，上线后统一审**
+
+修复轮四账本（`docs/fixround4_battles.md`）登记给架构师的三处，全是"句子说了触发条件保证不了的事"：
+
+1. **全亮句（`*.elements_unlinked`）**：problem、justification、evidence 三格的第二个子点本身就是"连起来"那一半（这事落在使用者身上／代价确实是这个问题造成的／来源显示问题正在发生），旧句偏偏说那一半没确认，两点全亮时和圆点当场矛盾。这个原因只在**两个子点都上报为 present** 时才会判出（`lib/merge.ts`：ONLY on strictly-all-present），全亮句的显示也已改为比对全部定义的子点（修复轮四第 4 项）——所以"两部分都已确认"在它出现的每种情况下都成立。句子紧挨着圆点，用图例原字（`checklist.sub_element_legend`：实心＝已从你写下的内容中确认；空心＝还没能确认）。persona、context 两句原本没错（它们说的"同一个使用者／同一个时刻"不是子点），一并换成同一套说法。
+2. **`restates_cause`**：还有两种误触发靠词法分不开（解释别的事的 because；"X, so Y" 里 Y 是结果）。规则收不动，就让句子对所有触发情况都成立：不再说"问题为什么会发生的解释"，只说"一段讲原因的话"。
+3. **短稿提示 `low_information.body`**："下面是它找到的第一个缺口"——短稿什么都没检查，没有"找到"。门槛数字照第一批 `teacher.too_short` 的写法写出来（落地时照那次加钉子，确认 low_information 只由这一个门槛触发；若还有别的触发条件，删掉数字那半句再落）。
+
+`content/feedback/A1.json` › `rationale.zh`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `by_cause.persona.elements_unlinked` | 两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。 |
+| `by_cause.context.elements_unlinked` | 两部分都已从你写下的内容中确认，但还没能确认是同一个使用的时刻。 |
+| `by_cause.problem.elements_unlinked` | 两部分都已从你写下的内容中确认，但这一格整体还没能确认。 |
+| `by_cause.justification.elements_unlinked` | 两部分都已从你写下的内容中确认，但这一格整体还没能确认。 |
+| `by_cause.evidence.elements_unlinked` | 两部分都已从你写下的内容中确认，但这一格整体还没能确认。 |
+| `justification.reason_codes.restates_cause` | 检测到了一段讲原因的话，但没能确认不解决会怎样。 |
+
+`content/ui.zh.json`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `low_information.body` | 草稿不够 25 个字（英文 25 个词），扫描还给不出有用的判断。先回答下面的问题，草稿写多了再贴进来重新扫描。 |
+
+红线已过。不进判定提示词。落地后第 1 项的否认表要跟着更新（这五句不再否认任何子点）。
