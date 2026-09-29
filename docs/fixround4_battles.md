@@ -280,3 +280,9 @@ The scan-row case fails on the choice code from before fix round 4 item 4, in bo
 **Recordings** (`declared-changes-copy-batch9.json`, exact): 128 and 280 values. They are the six sentence swaps, plus the problem all-lit rows' one dropped denial (2 and 4 rows). The banner is not in either recording.
 
 **An instrument slip, checked.** While the workflow was reading the tree, I swapped `lib/rowtext.ts` for its pre-item-4 version for about eight seconds (11:42:50–11:42:58 UTC) to prove the pin bites. I went through every agent's tool calls: none read that file or ran a test in the window. The workflow's findings stand. Rule kept: nothing in the working tree changes while a read-only workflow is running.
+
+**Go-live: `2ba8634`, deployed 2026-09-29, verified on the live site.** Vercel reported success. Only drafts from the exam set were used.
+- **Banner (F1):** 「扫描还给不出有用的判断。先回答下面的问题，草稿写多了再贴进来重新扫描。」 / "The scan can't say anything useful yet. Answer the question below, then paste a longer draft and scan again." No number appears.
+- **restates_cause (F2, real scan, not degraded):** the Justification row reads 「检测到了一段讲原因的话，但没能确认不解决会怎样。」 / "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed."
+- **All-lit lines in the served view model:** persona and problem carry the batch-9 lines. Context, justification and evidence still carry the live lines, so the held three did not ship.
+- **The two new all-lit lines rendered.** Before the page read the F2 reply, its Persona and Problem rows were rewritten to "not complete, both halves lit". Both rows then showed the batch-9 line in both languages, e.g. 「两部分都已从你写下的内容中确认，但这一格整体还没能确认。」. The page's own fetch was restored and the session cleared afterwards.
