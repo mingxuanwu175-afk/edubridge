@@ -1,0 +1,14 @@
+{
+  "_note": "docs/copy_batches_zh.md \"第七批\", landed word for word by scripts/land-copy-batch.mjs. A field with no count occurs in neither recording; that is checked, not assumed.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "zh copy \"第七批\": feedback/A1.json by_cause.justification.coherence_mismatch",
+      "count": {
+        "test/recording/a1-replay.txt": 2
+      },
+      "from": "\"检测到了一个后果，但它不是文中那个问题引出来的。\"",
+      "to": "\"检测到了一个后果，但它说的使用者或问题，和检测到的不是同一个。\""
+    }
+  ]
+}

@@ -133,7 +133,7 @@
         "context.artifact_reference": "场合是用照片或附件说明的，但照片本身不在扫描的文字里，没法核实。",
         "context.coherence_mismatch": "检测到了一个场合，但它说的不是文中那个问题。",
         "evidence.coherence_mismatch": "检测到了一个来源，但它说的不是文中那个问题。",
-        "justification.coherence_mismatch": "检测到了一个后果，但它不是文中那个问题引出来的。",
+        "justification.coherence_mismatch": "检测到了一个后果，但它说的使用者或问题，和检测到的不是同一个。",
         "context.duplicate_span": "说场合的那段话和介绍使用者的是同一段，还没确认有单独的使用时刻。",
         "justification.duplicate_span": "说理由的那段话和陈述问题的是同一段，「为什么值得解决」还没单独确认。",
         "_status_answer_path": "以下三行是答题路径专用变体（Sprint 2 Batch 0）。它们替代的扫描路径行含有路径专属指称（「这次扫描的文字」），在学生答完题之后并不为真。由 lib/answer-copy.ts 的 ANSWER_COPY_TABLE 显式引用，无任何继承。",
