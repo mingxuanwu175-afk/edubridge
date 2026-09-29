@@ -364,3 +364,9 @@ From the architect's verification workflow (`docs/fixround5_design_notes.md`). T
 | `ui.teacher.too_short` | The draft you scanned was under 25 words, so your teacher's requirements weren't checked yet. Write more, then scan again. | after an Insert on the Summary, before a rescan, "your draft is under 25 words" is false; "the draft you scanned" stays true |
 
 Red lines to be re-run on landing. Not judgment input.
+
+---
+
+## Withdrawn · batch 9's context all-lit line (architect, 2026-09-29)
+
+Batch 9's `by_cause.context.elements_unlinked` ("Both parts were confirmed from what you have written, but not that they're the same moment of use.") is **withdrawn; the live line stays for good** (batch 8: "A place and a time were each detected, but they weren't confirmed as the same moment of use."). It was changed only for uniformity; the live line denies no half ("the same moment" is not a half) and doesn't clash with the coherence line, while the new one contradicts the card when an off-frame answer lights where/when itself (fix round 5 read). Nothing left to do here.
