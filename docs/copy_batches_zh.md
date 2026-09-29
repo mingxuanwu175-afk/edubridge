@@ -261,3 +261,49 @@ E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说�
 | `by_cause.justification.coherence_mismatch` | 检测到了一个后果，但它和你最先写到的那个问题不是一回事。 |
 
 不进判定提示词。落地前照常逐句核查，特别查：答题路径上"你最先写到的"是否总成立（project_frame 来自扫描，problem_span 逐字在草稿里）。
+
+---
+
+## 第七批之三 · coherence_mismatch 三句——**已授权落地，上线后统一审**
+
+第七批之二被拦（修复轮三核查，`docs/fixround3_battles.md`）："最先写到的"是位置断言，提示词第 10 条定的是"挂在使用者身上的第一个问题"，程序只核对这段话逐字在原文里、从不核对位置（反例：开头先写一个不挂在人身上的问题；实测 F7 有 18/33 次比的是草稿最后一句）。本批**逐字采用执行者核过的写法**"和检测到的那个问题不是一回事"，不再另拟。三句同一个句式（已落地的中文 justification 一起换）。
+
+`content/feedback/A1.json` › `rationale.zh`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `by_cause.context.coherence_mismatch` | 检测到了一个场合，但它和检测到的那个问题不是一回事。 |
+| `by_cause.evidence.coherence_mismatch` | 检测到了一个来源，但它和检测到的那个问题不是一回事。 |
+| `by_cause.justification.coherence_mismatch` | 检测到了一个后果，但它和检测到的那个问题不是一回事。 |
+
+不进判定提示词。照常逐句核查。
+
+---
+
+## 第八批 · 拿掉"这次扫描"＋短稿每格一句——**已授权落地，上线后统一审**
+
+修复轮二核查登记的代码缺陷之一：这些句子会在答题路径上显示，那里没有扫描，"这次扫描"是假话。拿掉它，说"没能确认"，两条路径都成立（走不到的 `justification.uncertain.anchor_satisfied`、`restates_problem` 按既有裁定不动）。另加短稿模式每格一句（修复轮四第 3 项用）：短稿不做任何检测，不能说"没检测到"。
+
+`content/feedback/A1.json` › `rationale.zh`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `by_cause.persona.model_uncertain` | 提到了可能是使用者的人，但没能确认是一个具体的人或人群。 |
+| `by_cause.problem.model_uncertain` | 检测到了一个困难，但没能确认是哪件事出了问题、发生在谁身上。 |
+| `by_cause.context.model_uncertain` | 检测到了一个场合，但没能确认它就是问题发生的场合。 |
+| `by_cause.evidence.model_uncertain` | 检测到了可能算证据的东西，但没能确认它是别人能核实、又显示问题正在发生的证据。 |
+| `by_cause.problem.label_domain` | 检测到的困难写在「Frustrations:」「Problems:」这类标签栏里，这个工具不把它算作问题陈述，也没能确认别处另有一句。 |
+| `by_cause.persona.elements_unlinked` | 分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。 |
+| `by_cause.problem.elements_unlinked` | 分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。 |
+| `by_cause.context.elements_unlinked` | 分别检测到了地点和时间，但没能确认是同一个使用的时刻。 |
+| `by_cause.justification.elements_unlinked` | 分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。 |
+| `by_cause.evidence.elements_unlinked` | 分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。 |
+| `justification.reason_codes.restates_cause` | 检测到了问题为什么会发生的解释，但没能确认不解决会怎样。 |
+
+新键（位置由执行者按现有结构定，建议 `rationale.zh.low_information_row`）：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `low_information_row` | 草稿还太短，这一格还没检查。 |
+
+红线已过，且已查 11 句里不再有"这次扫描"。不进判定提示词。

@@ -274,3 +274,49 @@ Why batch 7 was held (builder's read, 2026-09-29): prompt rule 10 defines frame_
 | `by_cause.justification.coherence_mismatch` | A consequence was detected, but it's a different matter from the first problem you wrote. |
 
 Not judgment input. Independent read before landing, both paths.
+
+---
+
+## Batch 7c · the three coherence_mismatch lines — **authorised to land, reviewed after launch**
+
+Batch 7b was held (fix round 3 read, `docs/fixround3_battles.md`): "the first problem you wrote" is a claim about position; prompt rule 10 anchors on the first problem *attached to the user*, and the host only checks the span is verbatim in the text, never where (F7 compared against the draft's last sentence in 18 of 33 archived runs). This batch **takes the builder's checked wording verbatim** — "a different matter from the problem that was detected" — and drafts nothing new. All three share one shape.
+
+`content/feedback/A1.json` › `rationale.en`:
+
+| key | new text (verbatim) |
+|---|---|
+| `by_cause.context.coherence_mismatch` | A setting was detected, but it's a different matter from the problem that was detected. |
+| `by_cause.evidence.coherence_mismatch` | A source was detected, but it's a different matter from the problem that was detected. |
+| `by_cause.justification.coherence_mismatch` | A consequence was detected, but it's a different matter from the problem that was detected. |
+
+Not judgment input. Independent read before landing.
+
+---
+
+## Batch 8 · drop "this scan", plus one line per row for short drafts — **authorised to land, reviewed after launch**
+
+These lines also render on the answer path, where no scan ran, so "this scan" is false there. Without it ("wasn't confirmed") each line holds on both paths. The two unreachable rows (`justification.uncertain.anchor_satisfied`, `restates_problem`) stay as they are, per the standing ruling. Plus one new line for fix round 4 item 3: a short draft is never checked, so no row may say "not detected".
+
+`content/feedback/A1.json` › `rationale.en`:
+
+| key | new text (verbatim) |
+|---|---|
+| `by_cause.persona.model_uncertain` | Someone who might be the user was mentioned, but a specific person or group wasn't confirmed. |
+| `by_cause.problem.model_uncertain` | A difficulty was detected, but what's going wrong, or for whom, wasn't confirmed. |
+| `by_cause.context.model_uncertain` | A setting was detected, but it wasn't confirmed as the setting where the problem happens. |
+| `by_cause.evidence.model_uncertain` | Something that might be evidence was detected, but it wasn't confirmed as evidence other people can check that shows the problem happening. |
+| `by_cause.problem.label_domain` | The difficulty detected sits in a labelled field (“Frustrations:” or “Problems:”); this tool doesn't count that as a problem statement, and one elsewhere wasn't confirmed. |
+| `by_cause.persona.elements_unlinked` | A person and a detail were each detected, but they weren't confirmed to be about the same user. |
+| `by_cause.problem.elements_unlinked` | A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's. |
+| `by_cause.context.elements_unlinked` | A place and a time were each detected, but they weren't confirmed as the same moment of use. |
+| `by_cause.justification.elements_unlinked` | A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem. |
+| `by_cause.evidence.elements_unlinked` | A source and the problem were each detected, but the source wasn't confirmed to show that problem happening. |
+| `justification.reason_codes.restates_cause` | An explanation of why the problem happens was detected, but what happens if it stays unsolved wasn't confirmed. |
+
+New key (placement per the existing structure; suggested `rationale.en.low_information_row`):
+
+| key | new text (verbatim) |
+|---|---|
+| `low_information_row` | Your draft is still too short, so this checkpoint hasn't been checked yet. |
+
+Red lines passed; none of the eleven says "this scan" any more. Not judgment input.
