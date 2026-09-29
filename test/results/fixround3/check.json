@@ -1,0 +1,129 @@
+{
+  "scanFile": "regression-2026-09-29T09-01-44-799Z.json",
+  "faFile": "fa-battle-2026-09-29T09-01-46-538Z.json",
+  "meta": {
+    "scan": [
+      {
+        "head": "72bd5dc569c7e73114325b00fa5b983c106533c4",
+        "judgmentTreeClean": true,
+        "analysisModel": "claude-sonnet-5",
+        "baseHost": "api.anthropic.com",
+        "keySource": ".env.local"
+      }
+    ],
+    "fa": [
+      {
+        "head": "72bd5dc569c7e73114325b00fa5b983c106533c4",
+        "judgmentTreeClean": true,
+        "analysisModel": "claude-sonnet-5",
+        "baseHost": "api.anthropic.com",
+        "keySource": ".env.local"
+      }
+    ]
+  },
+  "p1_zeroDegraded": {
+    "scanDegradedFixtures": 0,
+    "faGatesPersisted": {
+      "gatedMismatch": [],
+      "falseGreens": [],
+      "withdrawTripwire": [],
+      "floorBreaks": [],
+      "fa6NotPartial": [],
+      "lyingCopy": []
+    }
+  },
+  "p2_deadlineUntouched": {
+    "scan": {
+      "calls": 48,
+      "failed": 0,
+      "shortened": 0,
+      "maxRetriesNotZero": 0,
+      "multiAttempt": 0,
+      "non200": 0,
+      "answeredByOther": 0,
+      "msMax": 17515,
+      "msMedian": 8623,
+      "headroomToDeadlineMs": 9485
+    },
+    "fa": {
+      "calls": 27,
+      "failed": 0,
+      "shortened": 0,
+      "maxRetriesNotZero": 0,
+      "multiAttempt": 0,
+      "non200": 0,
+      "answeredByOther": 0,
+      "msMax": 4705,
+      "msMedian": 2699,
+      "headroomToDeadlineMs": 22295
+    },
+    "scanCallsMappedToFixtures": true
+  },
+  "p3_fa": {
+    "observations": 27,
+    "outside": []
+  },
+  "p4_scan": {
+    "cellRuns": 255,
+    "outside": [
+      {
+        "run": 2,
+        "cell": "F3_selfrating_persona.context",
+        "got": "satisfied",
+        "allowed": [
+          "uncertain"
+        ],
+        "callMs": 13290,
+        "timeoutSent": 25000,
+        "attempts": 1,
+        "attributable": "no"
+      },
+      {
+        "run": 3,
+        "cell": "F13_three_topic_platter.context",
+        "got": "satisfied",
+        "allowed": [
+          "uncertain"
+        ],
+        "callMs": 9816,
+        "timeoutSent": 25000,
+        "attempts": 1,
+        "attributable": "no"
+      }
+    ],
+    "attributableToDeadline": 0,
+    "gates": [
+      {
+        "run": 1,
+        "points": "83/85 (gate ≥77)",
+        "fp": [],
+        "hard": [],
+        "f2": "5/5",
+        "f8": "5/5",
+        "priorityA": "clean (17/17)",
+        "priorityBFails": []
+      },
+      {
+        "run": 2,
+        "points": "83/85 (gate ≥77)",
+        "fp": [],
+        "hard": [],
+        "f2": "5/5",
+        "f8": "5/5",
+        "priorityA": "clean (17/17)",
+        "priorityBFails": []
+      },
+      {
+        "run": 3,
+        "points": "81/85 (gate ≥77)",
+        "fp": [],
+        "hard": [],
+        "f2": "5/5",
+        "f8": "5/5",
+        "priorityA": "clean (17/17)",
+        "priorityBFails": []
+      }
+    ],
+    "disallowedFlips": []
+  }
+}

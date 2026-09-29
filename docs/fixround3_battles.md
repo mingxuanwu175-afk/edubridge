@@ -28,6 +28,19 @@ Code under test: `46d60e1` (the deadline) on HEAD `5e4b618` (item 3 touches only
 3. **FA: every observation inside the control column** (`fa-battle-2026-09-29T07-59-15-444Z.json`; all nine fixtures single-valued there), all FA gates green. Base rate: five consecutive September Sonnet 5 FA battles never left the previous battle's set.
 4. **Scan: every cell inside the control column** (`regression-2026-09-29T07-50-48-851Z.json`; the per-cell sets are committed with this prediction in `test/results/fixround3/prediction-sets.json`) — the architect's prediction. **My estimate, from the base rate, before firing: this one is expected to be broken by sampling variance, by roughly 3 to 7 of the 255 cell-runs.** Across eight consecutive September Sonnet 5 scan battles on unchanged code, seven landed 3–7 cell-runs outside the previous battle's sets, and one landed none. **Attribution, declared now:** an out-of-set cell counts against this change only if its call was degraded, shortened (`timeoutSent` < 25000) or retried; a cell whose call was one full, unshortened attempt is sampling variance — the request, its timeout and its attempts were identical to before. The battle's own gates (≥77/85, FP 0, F2/F8, hard gates, priority, ★2 flips) are expected green; two of eight September control battles broke one hard gate each, so a break is reported and never re-run.
 
+### Result (fired 2026-09-29 on `72bd5dc`, after the prediction commit) — transcribed from `test/results/fixround3/check.json`
+
+`claude-sonnet-5`, effort low, both columns on a clean judgment tree, API host `api.anthropic.com`, key from `.env.local`. Records: `test/results/regression-2026-09-29T09-01-44-799Z.json`, `test/results/fa-battle-2026-09-29T09-01-46-538Z.json`, meters and logs in `test/results/fixround3/`.
+
+| prediction | result |
+|---|---|
+| 1 · zero degraded | **held** — 0 degraded fixtures; the FA runner's six persisted gates all empty |
+| 2 · the deadline never touched | **held** — scan 48 calls, FA 27 (as expected); every call given the full 25 s and no retry (`timeoutSent` 25000, `maxRetriesSent` 0), one HTTP attempt each, 0 failed, 0 non-200, 0 answered by another model. Slowest scan call 17.5 s (median 8.6 s): 9.5 s short of the 27 s deadline. Slowest answer 4.7 s. |
+| 3 · FA inside the control column | **held** — 27/27 observations inside; every FA gate green |
+| 4 · scan inside the control column (the architect's prediction) | **broken by 2 of 255 cell-runs, as estimated (3–7 expected)** — `F3_selfrating_persona.context` satisfied in run 2 and `F13_three_topic_platter.context` satisfied in run 3, both where the control had only uncertain. Each came from one full, unshortened attempt (13.3 s and 9.8 s, `timeoutSent` 25000): **not attributable to the deadline** under the rule declared before firing. |
+
+Scan gates, all green: 83/85, 83/85, 81/85; FP 0; hard gates 0; F2 and F8 5/5; priority (A) clean, (B) no fail; ★2 disallowed flips 0. **Disposition: accepted.** In normal calls the deadline changed nothing measurable; in slow ones it is what `test/server-deadline.test.ts` shows it does.
+
 ## Item 3 · two old races — tests first
 
 `test/races.test.ts` was written first and failed on the old reducer in all three behaviours (the answer filed under `A1.problem.q01` instead of `A1.persona.q01`; the teacher block left `pending`; the abandoned scan's late reply applied). The fix (`5e4b618`): ANSWER_START records what the answer was sent for (`answerInFlight`) and ANSWER_OK files it there; Back during a Summary scan abandons the scan — its reply is stale by seq, and the teacher block is settled as a failed scan settles it.
