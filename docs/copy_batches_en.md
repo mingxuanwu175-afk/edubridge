@@ -349,3 +349,18 @@ The three items fix round 4's ledger left for the architect; each line claimed m
 | `low_information.body` | Your draft is under 25 words, so the scan can't say anything useful yet. Answer the question below, then paste a longer draft and scan again. |
 
 Red lines passed. Not judgment input. After landing, update the denial table for item 1 (these five no longer deny a half).
+
+---
+
+## Batch 10 · the answer card's new line, the short-draft banner, restates_cause, the teacher too-short line — **pending the product owner's word-for-word OK (forwarding fix round 5 is his OK)**
+
+From the architect's verification workflow (`docs/fixround5_design_notes.md`). The 2026-09-25 "land now, review after launch" exception covered that round only, so this batch goes to him first. Line 4 changes his batch-1 approved wording.
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `ui.revise.whole_unconfirmed` (new key, `content/ui.json`) | Your answer was read, and the checkpoint as a whole isn't confirmed yet. | the answer card over a scan-coherence row with every half lit: confirms no half and denies none (fix round 5 item 2) |
+| `ui.low_information.body` | The scan can't say anything useful yet. If any questions are left, answer them first, then write more in your draft and scan again. | "Answer the question below" is false where no question shows (Summary, all done, parked); checked true on every screen |
+| `rationale.en.justification.reason_codes.restates_cause` | Not yet confirmed: what happens if the problem stays unsolved. | the trigger can't be made precise (temporal since, schedule "due to be"), so the line only says "not yet confirmed", in the legend's words — true on every trigger |
+| `ui.teacher.too_short` | The draft you scanned was under 25 words, so your teacher's requirements weren't checked yet. Write more, then scan again. | after an Insert on the Summary, before a rescan, "your draft is under 25 words" is false; "the draft you scanned" stays true |
+
+Red lines to be re-run on landing. Not judgment input.
