@@ -220,3 +220,12 @@ The scan gates are all green:
 - ★2 disallowed flips: 0.
 
 **Disposition: accepted.**
+
+## Item 7 · go-live: `2bc8cf3`, deployed 2026-09-29, verified on the live site
+
+Pushed with the architect's docs as their own commit (`fdcbd11`). Vercel reported success. Only drafts from the exam set were used.
+- **Short draft (F1, 8 words):** every row shows 「草稿还太短，这一格还没检查。」 / "Your draft is still too short, so this checkpoint hasn't been checked yet." No row says "not detected". The status words and the "Not much to read yet" notice are unchanged.
+- **Batch 7c and batch 8, and item 5 (F13, not degraded), in both languages:**
+  - Evidence (coherence_mismatch, a checkable source lit) reads 7c's 「检测到了一个来源，但它和检测到的那个问题不是一回事。」 / "A source was detected, but it's a different matter from the problem that was detected."
+  - Context (model_uncertain, "where it happens" lit, "when it happens" dark) now reads the partial sentence 「已从你写下的内容中确认：在哪儿发生。还没能确认：什么时候发生。」 / "Confirmed from what you have written: where it happens. Not yet confirmed: when it happens." Before, the sentence denied the lit half.
+- **A two-half row with only one half reported:** the real model reports both halves, so this state was produced in the browser. The live scan's reply was rewritten before the page read it: the Context row kept only "where it happens" (lit) and had its denial list emptied, which isolates item 4 from item 5. Its all-lit sentence was still in the reply. The row showed its own sentence, batch 8's 「检测到了一个场合，但没能确认它就是问题发生的场合。」 / "A setting was detected, but it wasn't confirmed as the setting where the problem happens." It did not show "A place and a time were each detected…", which the old client would have shown. The page's own fetch was restored afterwards.
