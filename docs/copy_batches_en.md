@@ -258,3 +258,19 @@ Batch 6's "it doesn't match the rest of your text" was held: the host compares o
 | `by_cause.justification.coherence_mismatch` | A consequence was detected, but it's about a different user or problem from the ones detected. |
 
 Not judgment input; prompt-dump pins must not move. Independent read before landing, on both paths and every way the cause can fire.
+
+---
+
+## Batch 7b · the three coherence_mismatch lines, again — **authorised to land, reviewed after launch**
+
+Why batch 7 was held (builder's read, 2026-09-29): prompt rule 10 defines frame_link as whether the material belongs to the same matter as **problem_span** — the FIRST problem statement attached to the user — and "different" only on an obvious change of subject; it compares against the problem, not the user, and on the answer path the model flags more loosely (same person, same problem, another object). Merge only asserts coherence when problem_span is verbatim in the text. So each line states only what that construction guarantees, no user, no "different problem" (the builder's ceiling was "a different matter"). The English justification line changes too, so all three share one shape.
+
+`content/feedback/A1.json` › `rationale.en`:
+
+| key | new text (verbatim) |
+|---|---|
+| `by_cause.context.coherence_mismatch` | A setting was detected, but it's a different matter from the first problem you wrote. |
+| `by_cause.evidence.coherence_mismatch` | A source was detected, but it's a different matter from the first problem you wrote. |
+| `by_cause.justification.coherence_mismatch` | A consequence was detected, but it's a different matter from the first problem you wrote. |
+
+Not judgment input. Independent read before landing, both paths.

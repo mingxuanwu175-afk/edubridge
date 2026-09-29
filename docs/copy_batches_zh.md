@@ -245,3 +245,19 @@ E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说�
 | `by_cause.justification.coherence_mismatch` | 检测到了一个后果，但它说的使用者或问题，和检测到的不是同一个。 |
 
 不进判定提示词，`prompt-dump` 钉子不得变。落地前照常逐句核查（扫描、答题两条路径各种触发情况都要成立）。
+
+---
+
+## 第七批之二 · coherence_mismatch 三句再写——**已授权落地，上线后统一审**
+
+第七批被拦的理由（执行者 2026-09-29 核查）：提示词第 10 条定义 frame_link 为"它的内容和 **problem_span**（文中**最先**写到、挂在使用者身上的那个问题）是不是同一件事"，只在明显换了话题时判"不同"——比的是问题，不比使用者；答题路径上模型判得更松（同一人、同一问题、换了物件也会判"不同"）。合并层只在 problem_span 逐字在原文里时才判一致性（`lib/merge.ts` 注释：「"different from the problem stated in your text" may only be asserted when a problem span was actually located」）。所以句子只说一件由构造保证为真的事：它和你最先写到的那个问题不是一回事——不提使用者，不说"不同的问题"（执行者给的上限是"不是一回事"）。已落地的中文 justification 那句一起换，三句同一个句式。
+
+`content/feedback/A1.json` › `rationale.zh`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `by_cause.context.coherence_mismatch` | 检测到了一个场合，但它和你最先写到的那个问题不是一回事。 |
+| `by_cause.evidence.coherence_mismatch` | 检测到了一个来源，但它和你最先写到的那个问题不是一回事。 |
+| `by_cause.justification.coherence_mismatch` | 检测到了一个后果，但它和你最先写到的那个问题不是一回事。 |
+
+不进判定提示词。落地前照常逐句核查，特别查：答题路径上"你最先写到的"是否总成立（project_frame 来自扫描，problem_span 逐字在草稿里）。
