@@ -1,6 +1,6 @@
 # Teacher battle — TF family × 3 (round 4, §9.5)
 
-model: claude-sonnet-5 · effort: low · 97s · span downgrades: 0
+model: claude-sonnet-5 · effort: low · 99s · span downgrades: 0
 
 M = met in that run, · = not met. Tags: must / FORBID / either.
 
@@ -15,6 +15,7 @@ M = met in that run, · = not met. Tags: must / FORBID / either.
 | TF-7_traits_not_learner_profile | judged/judged/judged | name MMM (must); age MMM (must); bio MMM (must); tasks MMM (must); characteristics MMM (must); quote MMM (either); majority MMM (either) |
 | TF-8_complete_card_zh | judged/judged/judged | name MMM (must); age MMM (must); bio MMM (must); tasks MMM (must); characteristics MMM (must); quote MMM (either); majority MMM (either) |
 | TF-9_too_short | low_information/low_information/low_information | name ··· (—); age ··· (—); bio ··· (—); tasks ··· (—); characteristics ··· (—); quote ··· (—); majority ··· (—) |
+| TF-10_grade_no_age | judged/judged/judged | name MMM (must); age MMM (must); bio MMM (must); tasks MMM (must); characteristics MMM (must); quote MMM (either); majority MMM (either) |
 
 Missed must (still passing, 2/3): none
 Failures: none

@@ -199,3 +199,21 @@ fixtures.
 **Decision rules, declared before firing**: the runners' gates unchanged; any
 failure stops the round and is reported — no re-firing, no editing a case, a
 criterion or a gate. Sample size three.
+
+**Result (fired 2026-09-29, after the prediction commit `bc42d94`) — EVERY GATE GREEN in both families, exactly as predicted.**
+
+`claude-sonnet-5`, effort `low`. TF 99 s, answer 108 s. Results:
+`test/results/teacher-battle-2026-09-29T05-38-01-321Z.json`,
+`test/results/teacher-answer-battle-2026-09-29T05-39-39-847Z.json` (and the two
+`.md` tables). Transcribed, not recomputed: zero failures, zero missed musts or
+should-meets, zero span downgrades in either family.
+
+- **TF**: TF-1 … TF-9 identical to the last TF battle in every cell. TF-10
+  (a Grade 9 card with no age): age met in all three runs; name, bio, tasks,
+  characteristics, quote and majority met in all three.
+- **Answer**: the fifteen existing answers identical to the last run;
+  "She is in Grade 9." and "她是九年级学生。" met in all three; "She is in
+  Grade 11." never met.
+
+**Disposition**: accepted. §1b closes; the hint work (§1–4) follows on this
+pack, which does not touch the judgment.
