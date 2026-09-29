@@ -44,3 +44,10 @@ Scan gates, all green: 83/85, 83/85, 81/85; FP 0; hard gates 0; F2 and F8 5/5; p
 ## Item 3 · two old races — tests first
 
 `test/races.test.ts` was written first and failed on the old reducer in all three behaviours (the answer filed under `A1.problem.q01` instead of `A1.persona.q01`; the teacher block left `pending`; the abandoned scan's late reply applied). The fix (`5e4b618`): ANSWER_START records what the answer was sent for (`answerInFlight`) and ANSWER_OK files it there; Back during a Summary scan abandons the scan — its reply is stale by seq, and the teacher block is settled as a failed scan settles it.
+
+## Go-live · `e593b99`, deployed 2026-09-29, verified on the live site
+
+Pushed with the bench harness and results (`ef3805e`, `c5c12db`) and the architect's docs (`20ee794`); Vercel success.
+- **Scan, and batch 7b not landed:** the F13 draft in the Chinese interface scanned normally (not degraded); the Evidence row reads the live line 「检测到了一个来源，但它说的不是文中那个问题。」 and no 7b sentence appears anywhere.
+- **Race 1:** with the answer's reply held back 8 s, the student skipped to another checkpoint while it was checked (the card moved to `evidence`, question `A1.evidence.q02`); the answer landed filed under `A1.justification.q01`, the question it was sent for, and only that question was marked asked.
+- **Race 2:** a Summary scan held open, then Back: the checklist returned at once, the abandoned scan's seq was retired, the teacher block re-asked and showed its result instead of "checking"; when the browser gave the held scan up 33 s later, its failure was dropped — no error, no pull back into the Summary.
