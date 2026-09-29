@@ -77,7 +77,7 @@
   },
   "low_information": {
     "title": "Not much to read yet",
-    "body": "The scan needs a little more text than this to say anything useful. It found the first gap below — answer the question, then paste a fuller draft when you have one."
+    "body": "The scan can't say anything useful yet. Answer the question below, then paste a longer draft and scan again."
   },
   "degraded": {
     "banner_title": "AI checking is unavailable right now",

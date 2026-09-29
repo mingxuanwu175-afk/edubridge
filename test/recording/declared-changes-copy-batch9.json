@@ -1,0 +1,68 @@
+{
+  "_note": "Copy batch 9 (docs/copy_batches_{zh,en}.md), the lines the truth check passed: persona and problem all-lit lines and restates_cause, both languages, landed word for word by scripts/land-copy-batch.mjs (counts from the base recordings). The context, justification and evidence all-lit lines were held (docs/fixround4_battles.md, copy batch 9). The short-draft banner is UI copy and appears in neither recording. The denial table's entry for by_cause.problem.elements_unlinked becomes empty; every view-model row that resolved through that key loses its one denied half, counted from the base recordings' assessments.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "zh copy \"第九批 · 全亮句、restates_cause、短稿提示——**已授权落地，上线后统一审**\": feedback/A1.json by_cause.persona.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 54
+      },
+      "from": "\"分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。\"",
+      "to": "\"两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。\""
+    },
+    {
+      "why": "zh copy \"第九批 · 全亮句、restates_cause、短稿提示——**已授权落地，上线后统一审**\": feedback/A1.json by_cause.problem.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 30,
+        "test/recording/a1-replay.txt": 57
+      },
+      "from": "\"分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。\"",
+      "to": "\"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\""
+    },
+    {
+      "why": "zh copy \"第九批 · 全亮句、restates_cause、短稿提示——**已授权落地，上线后统一审**\": feedback/A1.json justification.reason_codes.restates_cause",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 27
+      },
+      "from": "\"检测到了问题为什么会发生的解释，但没能确认不解决会怎样。\"",
+      "to": "\"检测到了一段讲原因的话，但没能确认不解决会怎样。\""
+    },
+    {
+      "why": "en copy \"Batch 9 · the all-lit lines, restates_cause, the short-draft banner — **authorised to land, reviewed after launch**\": feedback/A1.json by_cause.persona.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 54
+      },
+      "from": "\"A person and a detail were each detected, but they weren't confirmed to be about the same user.\"",
+      "to": "\"Both parts were confirmed from what you have written, but not that they're about the same user.\""
+    },
+    {
+      "why": "en copy \"Batch 9 · the all-lit lines, restates_cause, the short-draft banner — **authorised to land, reviewed after launch**\": feedback/A1.json by_cause.problem.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 30,
+        "test/recording/a1-replay.txt": 57
+      },
+      "from": "\"A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.\"",
+      "to": "\"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\""
+    },
+    {
+      "why": "en copy \"Batch 9 · the all-lit lines, restates_cause, the short-draft banner — **authorised to land, reviewed after launch**\": feedback/A1.json justification.reason_codes.restates_cause",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 27
+      },
+      "from": "\"An explanation of why the problem happens was detected, but what happens if it stays unsolved wasn't confirmed.\"",
+      "to": "\"A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.\""
+    },
+    {
+      "why": "denial table: the new problem all-lit line denies no half",
+      "from": "\"sub:problem.attached_to_user\"",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 4
+      }
+    }
+  ]
+}

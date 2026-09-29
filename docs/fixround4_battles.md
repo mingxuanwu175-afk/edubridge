@@ -71,7 +71,7 @@ Every row of a low-information draft now shows `low_information_row`. Before, it
 | `by_cause.answer.context.artifact_reference` | where; when |  |
 | `by_cause.answer.shared.span_verification_failed` | — |  |
 | `by_cause.persona.elements_unlinked` | — |  |
-| `by_cause.problem.elements_unlinked` | who it happens to |  |
+| `by_cause.problem.elements_unlinked` | — (copy batch 9; before it: who it happens to) |  |
 | `by_cause.context.elements_unlinked` | — |  |
 | `by_cause.justification.elements_unlinked` | how the cost comes from this problem |  |
 | `by_cause.evidence.elements_unlinked` | shows the problem happening |  |
@@ -99,7 +99,7 @@ Every row of a low-information draft now shows `low_information_row`. Before, it
 | `justification.missing.anchor_unsatisfied` | what it costs; how the cost comes from this problem |  |
 | `justification.uncertain.anchor_satisfied` | what it costs; how the cost comes from this problem | readers split; reconciled |
 | `justification.uncertain.anchor_unsatisfied` | how the cost comes from this problem |  |
-| `justification.reason_codes.restates_cause` | what it costs |  |
+| `justification.reason_codes.restates_cause` | what it costs (unchanged by copy batch 9) |  |
 | `justification.reason_codes.restates_problem` | what it costs; how the cost comes from this problem | readers split; reconciled |
 | `evidence.missing.anchor_satisfied` | a checkable source; shows the problem happening |  |
 | `evidence.missing.anchor_unsatisfied` | a checkable source; shows the problem happening |  |
@@ -229,3 +229,54 @@ Pushed with the architect's docs as their own commit (`fdcbd11`). Vercel reporte
   - Evidence (coherence_mismatch, a checkable source lit) reads 7c's 「检测到了一个来源，但它和检测到的那个问题不是一回事。」 / "A source was detected, but it's a different matter from the problem that was detected."
   - Context (model_uncertain, "where it happens" lit, "when it happens" dark) now reads the partial sentence 「已从你写下的内容中确认：在哪儿发生。还没能确认：什么时候发生。」 / "Confirmed from what you have written: where it happens. Not yet confirmed: when it happens." Before, the sentence denied the lit half.
 - **A two-half row with only one half reported:** the real model reports both halves, so this state was produced in the browser. The live scan's reply was rewritten before the page read it: the Context row kept only "where it happens" (lit) and had its denial list emptied, which isolates item 4 from item 5. Its all-lit sentence was still in the reply. The row showed its own sentence, batch 8's 「检测到了一个场合，但没能确认它就是问题发生的场合。」 / "A setting was detected, but it wasn't confirmed as the setting where the problem happens." It did not show "A place and a time were each detected…", which the old client would have shown. The page's own fetch was restored afterwards.
+
+## Copy batch 9 · the all-lit lines, restates_cause, the short-draft banner
+
+Product owner, 2026-09-29: 「第九批（copy_batches_zh.md、copy_batches_en.md 末尾）照常逐句核查后落地：全亮句五句、restates_cause、短稿提示。短稿那句的"25 个字"照第一批 too_short 的做法加钉子，要是短稿还有别的触发条件，就删掉数字那半句再落。落完更新否认表，过了就上线。」
+
+**The check.** A workflow ran ten agents, each reproducing its findings through the real code:
+- four readers: the all-lit lines on the scan row, the all-lit lines on the answer card, restates_cause, and the banner in both versions;
+- two blind classifiers for the denial table;
+- two skeptics told to refute the banner's second-trigger finding;
+- a referee and a reconciler.
+
+Red lines were clean, and the bait was caught. The results, line by line:
+
+| lines (zh and en) | ruling |
+|---|---|
+| `persona`, `problem` `.elements_unlinked` | **landed.** "两部分都已从你写下的内容中确认 / Both parts were confirmed from what you have written" is true every time it shows. It appears only when both halves the checkpoint defines are lit, and they are lit only from the draft or the student's answers, which is the legend's own standard. The problem line no longer denies the lit "who it happens to", so the live fault is fixed. |
+| `context`, `justification`, `evidence` `.elements_unlinked` | **held: new, reproduced.** See below. |
+| `justification.reason_codes.restates_cause` | **landed.** The new first clause is strictly weaker than the live one ("a sentence giving a reason" against "an explanation of why the problem happens"), and the second clause is the live one. It is still false on two lexical misfires the readers found, which make the live line false too: a temporal "Since she moved to a smaller bedroom, …" and a scheduling "due to be handed in". Registered. |
+| `low_information.body` | **landed without the number**; see the banner item below. |
+
+**Why three all-lit lines are held.** On the answer card, a checkpoint whose SCAN verdict was `coherence_mismatch`, with both halves lit, goes down the all-lit branch when the student's answer is a plain miss: cause null, not satisfied. `selectAnswerRevise` exempts only a coherence finding on THIS answer. The row above still shows the coherence line, "…it's a different matter from the problem that was detected." The new card line would then say that both parts were confirmed, including "where it happens" / "how the cost comes from this problem" / "one that shows the problem happening". That contradicts the row on the same screen, and it contradicts the denial table's entries for the coherence lines. The live lines say only "each detected", so they do not contradict the row.
+- Reproduced with recorded real verdicts: F13 context (`regression-2026-09-22T19-56-17-735Z`, run 2) and F7 evidence (`regression-2026-09-25T01-14-40-246Z`, run 1). Justification was reproduced by construction.
+- The route already receives the scan's cause for the checkpoint (`targetLabels`) but does not read it.
+- **To the architect:** the fix is code, namely what the answer card should say over a scan-level coherence board. The three new lines can land with it.
+- Until then, the justification and evidence live lines keep denying a half that is lit in every render. That fault predates batch 9.
+
+**The banner: a second trigger exists, so the number is dropped.** `?mock` in the page URL, which production honours and `docs/DEPLOY.md` documents as the parachute, and `MOCK_MODE=1` both route the scan through `lib/mock.ts`. That path counts whitespace tokens only. A Chinese draft with no spaces is one "word" there, so it is flagged short however long it is.
+- Both skeptics failed to refute this. Under `NODE_ENV=production` with `MOCK_MODE=0`, 88-, 122- and 135-character Chinese drafts came back `low_information` through the real route, and both views rendered the banner.
+- A reload after `?mock` is removed restores that view from the session.
+- The teacher check counts with the scan's own counter before its mock branch, so batch 1's `teacher.too_short` is not affected.
+
+Landed, cut from the doc line by exact string replacement: 「扫描还给不出有用的判断。先回答下面的问题，草稿写多了再贴进来重新扫描。」 / "The scan can't say anything useful yet. Answer the question below, then paste a longer draft and scan again." The capital T is the only change beyond the removed half-sentence.
+
+`test/copy-batch9.test.ts` pins the reason instead of the number:
+- `B-zh` (the exam set's Chinese boundary input), long by the scan's count, is short on the mock path. The day the mock counts the way the scan does, this goes red, and only then may a number come back, pinned the way batch 1 is.
+- The banner carries no digit in either language. The full batch-9 line fails this, so the pin bites.
+
+"Answer the question below" is false where no question sits below: the Summary workbench, and the all-done and parked panels. That was already true of the live line and is registered.
+
+**The all-lit claim is pinned too** (`test/copy-batch9.test.ts`):
+- every checkpoint with an all-lit line defines exactly two halves;
+- on the scan row, over two battles' raw verdicts and every variant with one reported half dropped, the line shows only when every defined half is lit;
+- on the answer card, over every combination of states and board, the same holds.
+
+The scan-row case fails on the choice code from before fix round 4 item 4, in both languages.
+
+**Denial table.** The two classifiers agreed that none of the five new all-lit lines denies a half, and that restates_cause still denies "what it costs"; EN = ZH. Only landed lines change the table: `by_cause.problem.elements_unlinked` becomes empty. The held lines keep their live entries.
+
+**Recordings** (`declared-changes-copy-batch9.json`, exact): 128 and 280 values. They are the six sentence swaps, plus the problem all-lit rows' one dropped denial (2 and 4 rows). The banner is not in either recording.
+
+**An instrument slip, checked.** While the workflow was reading the tree, I swapped `lib/rowtext.ts` for its pre-item-4 version for about eight seconds (11:42:50–11:42:58 UTC) to prove the pin bites. I went through every agent's tool calls: none read that file or ran a test in the window. The workflow's findings stand. Rule kept: nothing in the working tree changes while a read-only workflow is running.

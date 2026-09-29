@@ -27,8 +27,8 @@
         "answer.evidence.artifact_reference": "The answer refers to a photo or attachment, and only text can be read here, so it can't be checked.",
         "answer.context.artifact_reference": "The answer shows the setting through a photo or attachment, and only text can be read here, so it can't be checked.",
         "answer.shared.span_verification_failed": "The sentence this judgment quoted wasn't found in your answer, so this one counts as not confirmed.",
-        "persona.elements_unlinked": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
-        "problem.elements_unlinked": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "persona.elements_unlinked": "Both parts were confirmed from what you have written, but not that they're about the same user.",
+        "problem.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "context.elements_unlinked": "A place and a time were each detected, but they weren't confirmed as the same moment of use.",
         "justification.elements_unlinked": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
         "evidence.elements_unlinked": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening."
@@ -95,7 +95,7 @@
         },
         "reason_codes": {
           "_status_restates_problem": "unreachable_by_construction_2026-08-07 — kept on purpose. Unreachability is a property of the current gate topology (J1.8 veto with a consequence token, L1 absence lock without one, cause-first copy on the distinct-span path), not of this sentence. Any future change to the lexicon or the veto's scope could revive the route, and an already-audited honest string catching it beats falling back to generic copy. test/honest_pipeline.test.ts pins the unreachability exhaustively, so a topology change turns the test red and forces a conscious re-ruling.",
-          "restates_cause": "An explanation of why the problem happens was detected, but what happens if it stays unsolved wasn't confirmed.",
+          "restates_cause": "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
           "restates_problem": "The second statement here was read as the problem in different words — nothing was detected yet about what comes of it."
         }
       },
@@ -141,8 +141,8 @@
         "answer.evidence.artifact_reference": "回答里提到了照片或附件，这里只能读文字，没法核实。",
         "answer.context.artifact_reference": "回答里的场合是用照片或附件说明的，这里只能读文字，没法核实。",
         "answer.shared.span_verification_failed": "这次判断引用的那句话在你这条回答里没找到，这一项按没确认算。",
-        "persona.elements_unlinked": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
-        "problem.elements_unlinked": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "persona.elements_unlinked": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
+        "problem.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "context.elements_unlinked": "分别检测到了地点和时间，但没能确认是同一个使用的时刻。",
         "justification.elements_unlinked": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
         "evidence.elements_unlinked": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。"
@@ -209,7 +209,7 @@
         },
         "reason_codes": {
           "_status_restates_problem": "unreachable_by_construction_2026-08-07 — 见 en 包同名键的说明；保留而非删除。",
-          "restates_cause": "检测到了问题为什么会发生的解释，但没能确认不解决会怎样。",
+          "restates_cause": "检测到了一段讲原因的话，但没能确认不解决会怎样。",
           "restates_problem": "这里的第二句被读作问题的另一种说法——由它引出什么，这次扫描还没有检测到。"
         }
       },
@@ -406,9 +406,7 @@
     ],
     "by_cause.answer.shared.span_verification_failed": [],
     "by_cause.persona.elements_unlinked": [],
-    "by_cause.problem.elements_unlinked": [
-      "sub:problem.attached_to_user"
-    ],
+    "by_cause.problem.elements_unlinked": [],
     "by_cause.context.elements_unlinked": [],
     "by_cause.justification.elements_unlinked": [
       "sub:justification.linked_to_problem"

@@ -8644,7 +8644,7 @@ sha256: 015313fdcaabfc37b9e217b775626ff9648265a4e4dc96d2599da4a7695b4f61
 }
 
 == scan.results (runQuickScan output, en then zh) ==
-sha256: e78a459675baa3cab0f451811cba6c9401b7315044a4d83c0a5cdeef21a1af52
+sha256: 3894e40f5cd867a38acd23f8552586b53061a5975a57e665ee112acaef13ad1a
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -8870,7 +8870,7 @@ sha256: e78a459675baa3cab0f451811cba6c9401b7315044a4d83c0a5cdeef21a1af52
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "An explanation of why the problem happens was detected, but what happens if it stays unsolved wasn't confirmed.",
+        "rationale": "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "restates_cause",
@@ -8955,7 +8955,7 @@ sha256: e78a459675baa3cab0f451811cba6c9401b7315044a4d83c0a5cdeef21a1af52
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "检测到了问题为什么会发生的解释，但没能确认不解决会怎样。",
+        "rationale": "检测到了一段讲原因的话，但没能确认不解决会怎样。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "restates_cause",
@@ -9700,7 +9700,7 @@ sha256: e78a459675baa3cab0f451811cba6c9401b7315044a4d83c0a5cdeef21a1af52
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationale": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -9791,7 +9791,7 @@ sha256: e78a459675baa3cab0f451811cba6c9401b7315044a4d83c0a5cdeef21a1af52
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationale": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -10964,7 +10964,7 @@ sha256: e78a459675baa3cab0f451811cba6c9401b7315044a4d83c0a5cdeef21a1af52
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "An explanation of why the problem happens was detected, but what happens if it stays unsolved wasn't confirmed.",
+        "rationale": "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "restates_cause",
@@ -11049,7 +11049,7 @@ sha256: e78a459675baa3cab0f451811cba6c9401b7315044a4d83c0a5cdeef21a1af52
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "检测到了问题为什么会发生的解释，但没能确认不解决会怎样。",
+        "rationale": "检测到了一段讲原因的话，但没能确认不解决会怎样。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "restates_cause",
@@ -13297,7 +13297,7 @@ sha256: e78a459675baa3cab0f451811cba6c9401b7315044a4d83c0a5cdeef21a1af52
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
+sha256: 69b08e2e03b511438405b82bc6236e11250fa7cc25685b26980bb75d184b780a
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -13326,7 +13326,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -13362,7 +13362,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -13563,7 +13563,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -13599,7 +13599,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -13800,7 +13800,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -13832,7 +13832,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -13903,7 +13903,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "An explanation of why the problem happens was detected, but what happens if it stays unsolved wasn't confirmed.",
+        "rationale": "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
         "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
         "subElementsDefined": [
           {
@@ -14005,7 +14005,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
     "",
     "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
     "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
-    "An explanation of why the problem happens was detected, but what happens if it stays unsolved wasn't confirmed.",
+    "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
     "A claim that many people are affected was detected, but not where that number comes from."
   ]
 }
@@ -14037,7 +14037,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -14069,7 +14069,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -14140,7 +14140,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "检测到了问题为什么会发生的解释，但没能确认不解决会怎样。",
+        "rationale": "检测到了一段讲原因的话，但没能确认不解决会怎样。",
         "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
         "subElementsDefined": [
           {
@@ -14242,7 +14242,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
     "",
     "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
     "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
-    "检测到了问题为什么会发生的解释，但没能确认不解决会怎样。",
+    "检测到了一段讲原因的话，但没能确认不解决会怎样。",
     "检测到了\"影响很多人\"这类说法，但没检测到这个数是怎么来的。"
   ]
 }
@@ -14274,7 +14274,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -14306,7 +14306,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The difficulty detected sits in a labelled field (“Frustrations:” or “Problems:”); this tool doesn't count that as a problem statement, and one elsewhere wasn't confirmed.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -14526,7 +14526,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -14558,7 +14558,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到的困难写在「Frustrations:」「Problems:」这类标签栏里，这个工具不把它算作问题陈述，也没能确认别处另有一句。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -14778,7 +14778,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -14814,7 +14814,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -15005,7 +15005,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -15041,7 +15041,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -15232,7 +15232,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No specific user was detected. The text doesn't yet say who this is for.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -15270,7 +15270,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No problem was detected, and nothing about who is running into what right now.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -15483,7 +15483,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到具体的使用者。文字里还没写出这是为谁做的。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -15521,7 +15521,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -15734,7 +15734,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -15766,7 +15766,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Who the user is was detected, but not what difficulty they're running into right now.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -15978,7 +15978,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -16010,7 +16010,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "检测到了使用者是谁，但没检测到使用者现在遇到的困难是什么。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -16222,7 +16222,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No specific user was detected — no one this is for.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -16270,8 +16270,8 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
             "present": true
           }
         ],
-        "rationale": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationale": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -16282,9 +16282,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
             "label": "who it happens to"
           }
         ],
-        "rationaleDenies": [
-          "sub:problem.attached_to_user"
-        ],
+        "rationaleDenies": [],
         "rationalePartial": {
           "template": "Confirmed from what you have written: {landed}. Not yet confirmed: {open}.",
           "join": " and "
@@ -16452,7 +16450,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
   },
   "shown": [
     "No specific user was detected — no one this is for.",
-    "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+    "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
     "No setting for the problem was detected, and no specific user either.",
     "Confirmed from what you have written: what it costs the user. Not yet confirmed: how the cost comes from this problem.",
     ""
@@ -16486,7 +16484,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到具体的使用者，也就是这是为谁做的。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -16534,8 +16532,8 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
             "present": true
           }
         ],
-        "rationale": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationale": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -16546,9 +16544,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
             "label": "这事落在使用者身上"
           }
         ],
-        "rationaleDenies": [
-          "sub:problem.attached_to_user"
-        ],
+        "rationaleDenies": [],
         "rationalePartial": {
           "template": "已从你写下的内容中确认：{landed}。还没能确认：{open}。",
           "join": "、"
@@ -16716,7 +16712,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
   },
   "shown": [
     "没检测到具体的使用者，也就是这是为谁做的。",
-    "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+    "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
     "没检测到问题发生的场合，也没检测到具体的使用者。",
     "已从你写下的内容中确认：不解决的代价。还没能确认：代价确实是这个问题造成的。",
     ""
@@ -16750,7 +16746,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Someone who might be the user was mentioned, but a specific person or group wasn't confirmed.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -16788,7 +16784,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No problem was detected, and no specific user either.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -17008,7 +17004,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "提到了可能是使用者的人，但没能确认是一个具体的人或人群。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -17046,7 +17042,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题是什么，也没检测到具体的使用者。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -17266,7 +17262,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -17298,7 +17294,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -17496,7 +17492,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -17528,7 +17524,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -17726,7 +17722,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Someone who might be the user was mentioned, but a specific person or group wasn't confirmed.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -17764,7 +17760,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No problem was detected, and no specific user either.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -17971,7 +17967,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "提到了可能是使用者的人，但没能确认是一个具体的人或人群。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -18009,7 +18005,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题是什么，也没检测到具体的使用者。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -18216,7 +18212,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -18248,7 +18244,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -18456,7 +18452,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -18488,7 +18484,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -18696,7 +18692,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -18728,7 +18724,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -18928,7 +18924,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -18960,7 +18956,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -19160,7 +19156,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -19192,7 +19188,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -19384,7 +19380,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -19416,7 +19412,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -19608,7 +19604,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Someone who might be the user was mentioned, but a specific person or group wasn't confirmed.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -19646,7 +19642,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -19709,7 +19705,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "An explanation of why the problem happens was detected, but what happens if it stays unsolved wasn't confirmed.",
+        "rationale": "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
         "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
         "subElementsDefined": [
           {
@@ -19807,7 +19803,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
     "Someone who might be the user was mentioned, but a specific person or group wasn't confirmed.",
     "",
     "",
-    "An explanation of why the problem happens was detected, but what happens if it stays unsolved wasn't confirmed.",
+    "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
     ""
   ]
 }
@@ -19839,7 +19835,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "提到了可能是使用者的人，但没能确认是一个具体的人或人群。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -19877,7 +19873,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -19940,7 +19936,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "检测到了问题为什么会发生的解释，但没能确认不解决会怎样。",
+        "rationale": "检测到了一段讲原因的话，但没能确认不解决会怎样。",
         "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
         "subElementsDefined": [
           {
@@ -20038,7 +20034,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
     "提到了可能是使用者的人，但没能确认是一个具体的人或人群。",
     "",
     "",
-    "检测到了问题为什么会发生的解释，但没能确认不解决会怎样。",
+    "检测到了一段讲原因的话，但没能确认不解决会怎样。",
     ""
   ]
 }
@@ -20070,7 +20066,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No specific user was detected — no one this is for.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -20119,7 +20115,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
           }
         ],
         "rationale": "A difficulty was detected, but what's going wrong, or for whom, wasn't confirmed.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -20328,7 +20324,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到具体的使用者，也就是这是为谁做的。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -20377,7 +20373,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
           }
         ],
         "rationale": "检测到了一个困难，但没能确认是哪件事出了问题、发生在谁身上。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -20586,7 +20582,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -20618,7 +20614,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -20813,7 +20809,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -20845,7 +20841,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -21040,7 +21036,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -21072,7 +21068,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -21263,7 +21259,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -21295,7 +21291,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -21486,7 +21482,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No specific user was detected. Something to be made was detected, but not who would use it.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -21524,7 +21520,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No problem was detected, and nothing about who is running into what right now.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -21737,7 +21733,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到具体的使用者。检测到了要做什么东西，没检测到谁会用它。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -21775,7 +21771,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -21988,7 +21984,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No specific user was detected — no one this is for.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -22026,7 +22022,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A difficulty was detected, but what's going wrong, or for whom, wasn't confirmed.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -22239,7 +22235,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到具体的使用者，也就是这是为谁做的。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -22277,7 +22273,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了一个困难，但没能确认是哪件事出了问题、发生在谁身上。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -22490,7 +22486,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No specific user was detected. The text doesn't yet say who this is for.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -22528,7 +22524,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No problem was detected, and nothing about who is running into what right now.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -22741,7 +22737,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到具体的使用者。文字里还没写出这是为谁做的。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -22779,7 +22775,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -22992,7 +22988,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No specific user was detected — no one this is for.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -23030,7 +23026,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No problem was detected, and no specific user either.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -23243,7 +23239,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到具体的使用者，也就是这是为谁做的。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -23281,7 +23277,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题是什么，也没检测到具体的使用者。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -23494,7 +23490,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -23530,7 +23526,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -23731,7 +23727,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -23767,7 +23763,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -23968,7 +23964,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -24004,7 +24000,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -24205,7 +24201,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -24241,7 +24237,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -24442,7 +24438,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No specific user was detected — no one this is for.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -24480,7 +24476,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No problem was detected, and no specific user either.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -24692,7 +24688,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到具体的使用者，也就是这是为谁做的。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -24730,7 +24726,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题是什么，也没检测到具体的使用者。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -24942,7 +24938,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -24974,7 +24970,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -25153,7 +25149,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -25185,7 +25181,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -25364,7 +25360,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "You named who this is for, but did not describe anything that separates this person from anyone else — an age, a role, a daily routine, or a limitation they live with.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -25402,7 +25398,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "You referred to something that is not working, and the text does not make clear who experiences it. A difficulty was detected with no person attached to it.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -25609,7 +25605,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -25647,7 +25643,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "你提到了某种不顺利的情况，文本未说清这件事发生在谁身上。检测到了困难，未检测到与之对应的人。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -25854,7 +25850,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "You named who this is for, but did not describe anything that separates this person from anyone else — an age, a role, a daily routine, or a limitation they live with.",
-        "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -25892,7 +25888,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Something to be made was detected, but not what's going wrong right now, before it exists.",
-        "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -26100,7 +26096,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。",
-        "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -26138,7 +26134,7 @@ sha256: 4577e1ab531508f2aed8bef41bdc3966e1acc23e33b65a2a76fc479f4c1057c1
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了要做什么产品，没检测到在它之前现在出了什么问题。",
-        "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
