@@ -4,6 +4,12 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Copy batch 7 and two registered defects (2026-09-29)
+
+- **Copy batch 7** — the architect's rewrite of the three `coherence_mismatch` lines. Traced on both paths by three readers (scan, answer, a counterexample hunter) and a referee: the prompt rules define "different" as a different *matter*, wider than "a different user or problem" (a same-user setting about another activity on the scan; a same-user, same-problem place or object on the answer path; the English "the ones detected" presumes a user the frame may not have). Five lines are held unedited; the Chinese justification line lands and fixes the live line's answer-path fault (`docs/fixround2_battles.md`).
+- **The browser waits out the route.** The scan and the official answer gave up at 20 s while their routes may run until the 30 s cap, so a scan the server finished at 22 s reached the student as "the scan did not come back". The waits now live in `lib/request-timing.ts` (route cap plus a 3 s margin, 33 s; the teacher's draft check keeps 20 s, its one 15 s call fitting inside), pinned against the route literals and the hook's timers the way T1 addendum 3 pinned the teacher answer. `lib/ai/client.ts` no longer claims that 25 s leaves room for a retry inside 30 s: a slow call still outlasts the cap and the platform ends the request before the pipeline can degrade — reported, not changed (it needs a server-side deadline on the scan path).
+- **A failure is worded in the language on screen.** The reducer records which request failed and the screen words it from the current language's copy; before, a student who switched to 中文 after the page loaded saw a failed scan in English.
+
 ### T1 ADDENDUM 4 — the hint points at the requirement's own words; copy batch 6 (2026-09-29)
 
 Order: `docs/t1_addendum4.md`. Ledgers: `docs/t1_battles.md` (§1b), `docs/teacher_hint_walkthrough.md` (the hint), `docs/fixround2_battles.md` (batch 6).

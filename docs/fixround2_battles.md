@@ -571,3 +571,55 @@ pinned the old wording were re-pinned, each shown to fail on the old text:
 (provenance). Recordings re-baselined through the declared change:
 zh 122 and 165 values, en 37 and 57, every one declared, every count exact.
 The prompt-dump pins did not move (full suite green, 1509 tests).
+
+## Item 10, continued · copy batch 7 (the coherence lines), on `0de7545`
+
+Product owner, 2026-09-29: batch 7 (the end of both copy docs) lands after the
+usual line-by-line check. It rewrites the three `coherence_mismatch` lines to
+"它说的使用者或问题，和检测到的不是同一个" / "it's about a different user or problem
+from the ones detected".
+
+**The check.** Three independent readers, each over all six lines — the scan
+path, the answer path, and a counterexample hunter — then a referee who
+re-checked every flag and counterexample in the code (40 rulings). Counterexamples
+were replayed through the real `mergeVerdicts` / `buildScanViewModel` and
+`applyAnswerGates` / `selectAnswerRevise`, and against archived battle output.
+Red lines: none (the throwaway check caught its bait).
+
+**Why five lines are held.** What the pipeline detects for this cause is the
+model's `frame_link: "different"`, and the prompt rules define that as a
+different *matter* — wider than a different user or problem:
+- on the scan, a setting or source about the same user doing another activity
+  fires it: scan rule 9's own case ("a situation described about another
+  activity is still a situation"). Replayed: "My grandpa can't read the tiny
+  print on his medicine bottles. Every afternoon he plays chess with his friends
+  in the park." — the Context row is told the setting is about a different user
+  or problem; it is the same grandpa, and no problem;
+- on the answer path, a different place or object with the same user fires it:
+  answer rule 8's own example (desk, then "my mom's bed"), which rule 5 says is
+  "not a new problem statement". Replayed on F13's archived frame;
+- the English plural "from the ones detected" presumes a detected user, while
+  the frame admits none: measured on F7 in two archived runs, where the Persona
+  row two rows up reads "No specific user was detected".
+
+The live lines ("a different matter" in English; "说的不是文中那个问题" in Chinese)
+are true in those cases, so each of the five would put a new false sentence on
+screen. Held, not edited: English context, evidence and justification; Chinese
+context and evidence.
+
+**Landed: the Chinese justification line.** A consequence of another matter is
+itself a problem-like outcome, so "它说的…问题…不是同一个" holds wherever the
+context and evidence lines fail; and it fixes the live line's fault on the
+answer path, where another person's consequence of the same problem was told
+"不是文中那个问题引出来的". What remains is minor or shared with the live line
+(the headless "检测到的" read against an F7 no-user board is weak in Chinese; F9's
+"useless product" sentence is loosely called a user-or-problem).
+
+Recorded, shared with the live lines on every path (not new): "检测到了一个…" /
+"…was detected" can render when the answer model returned missing (the answer
+gate does not check the verdict); the Problem row can be missing while the
+frame is verified.
+
+For the architect: the rule's word is *matter*. A line that stays true on both
+paths has to say no more than "different from the one detected", or name the
+matter; "user or problem" is one of its cases, not its definition.
