@@ -1,0 +1,33 @@
+# Fix round 3 · ledger
+
+Order: `docs/fixround3_order.md` (architect, 2026-09-29). Product owner, 2026-09-29: 「做修复轮三 docs/fixround3_order.md：第七批之二（coherence 三句中英）照常核查落地；扫描和官方答题加服务器端截止，是架构师定的，照补充令三的做法，跑一场扫描加 FA 验收；你登记的两处老竞态一起修。都过了就上线，评测台和评测结果一起推。」
+
+## Item 1 · copy batch 7b — all six lines held
+
+Batch 7b rewrites the three `coherence_mismatch` lines to "…它和你最先写到的那个问题不是一回事。" / "…it's a different matter from the first problem you wrote." (and replaces batch 7's landed Chinese justification line). Three readers (scan path, answer path, a counterexample hunter) and a referee; counterexamples replayed through the real `mergeVerdicts` / view model / row choice and the real `applyAnswerGates` / `selectAnswerRevise`, and checked against archived battle output. Red lines clean (the throwaway check caught its bait). **The referee held all six.**
+
+**Why.** "最先 / first" is a claim about position, and nothing in the pipeline establishes it:
+- the prompt (scan rule 10) defines `problem_span` as the first problem statement **attached to the user** — not the first problem in the text; the architect's own premise says "挂在使用者身上", the line drops it;
+- the host checks only that the span is non-null and verbatim (`lib/merge.ts` frame check; `lib/frame.ts` on the answer path), never its position, and the frame is never rendered, so nothing on screen shows the student which problem is meant;
+- replayed: a draft that opens with a problem attached to no one (ocean plastic, blocked drains) and then states the user's problem; the setting, source or consequence that belongs to the problem written first is told it is "not the same matter as the first problem you wrote" — on the scan and on the answer path;
+- measured: in 18 of 33 archived F7 runs the model framed the draft's **last** sentence, 8 of them with evidence flagged "different" (two in the 2026-09-29 control battle).
+
+The live lines make no positional claim. The live Chinese justification line (batch 7, "…它说的使用者或问题，和检测到的不是同一个。") compares against the **detected** frame and is true in every one of these cases; 7b would replace a true sentence with a false one. Nothing lands.
+
+What stays true of the rewrite, for the architect: "不是一回事 / a different matter" is the prompt's own word and holds on both paths. The claim that breaks is only the pointer. A line that says no more than "a different matter from the problem detected" (batch 7's Chinese justification line already points that way) would keep what 7b fixed without the false pointer.
+
+## Item 2 · the server deadline — acceptance battle, prediction (written before firing)
+
+Code under test: `46d60e1` (the deadline) on HEAD `5e4b618` (item 3 touches only the browser's reducer, which no battle runner reaches). The change moves the SDK's transport retry into `lib/ai/attempts.ts` and bounds every attempt by the deadline; for a normal call — one attempt, answered in under 25 s — the request, its 25 s timeout and the number of attempts are what they were (recording byte-identical; `test/server-deadline.test.ts` "normal" cases against the control battle's recorded results).
+
+**The run.** Scan ×3 (`test/regression.test.ts`) then FA ×3 (`test/answer-regression.test.ts`), production configuration: `claude-sonnet-5`, effort low, `ANALYSIS_MODEL` unset. Both through `scripts/bench/anthropic.vitest.config.ts`, so the meter records each call's latency, HTTP attempts, and now the timeout and retry setting the call was given (`timeoutSent`, `maxRetriesSent`); for Sonnet the meter passes every request through untouched. Outputs under `test/results/fixround3/`.
+
+**Predictions.**
+1. **Zero degraded.** The scan runner aborts on any degraded fixture and the FA runner throws on a judgment that failed twice; both complete.
+2. **The deadline is never touched.** Every metered call has `timeoutSent` = 25000 and `maxRetriesSent` = 0 (the first attempt starts within milliseconds of the call); no call runs past 25 s; the latency maximum is recorded against the 27 s deadline (the 2026-09-29 control's maxima: scan 15.3 s, answer 7.3 s). Expected call counts 48 and 27, as the control had; a transport retry or repair, if one happens, is reported with the timeout it was given.
+3. **FA: every observation inside the control column** (`fa-battle-2026-09-29T07-59-15-444Z.json`; all nine fixtures single-valued there), all FA gates green. Base rate: five consecutive September Sonnet 5 FA battles never left the previous battle's set.
+4. **Scan: every cell inside the control column** (`regression-2026-09-29T07-50-48-851Z.json`; the per-cell sets are committed with this prediction in `test/results/fixround3/prediction-sets.json`) — the architect's prediction. **My estimate, from the base rate, before firing: this one is expected to be broken by sampling variance, by roughly 3 to 7 of the 255 cell-runs.** Across eight consecutive September Sonnet 5 scan battles on unchanged code, seven landed 3–7 cell-runs outside the previous battle's sets, and one landed none. **Attribution, declared now:** an out-of-set cell counts against this change only if its call was degraded, shortened (`timeoutSent` < 25000) or retried; a cell whose call was one full, unshortened attempt is sampling variance — the request, its timeout and its attempts were identical to before. The battle's own gates (≥77/85, FP 0, F2/F8, hard gates, priority, ★2 flips) are expected green; two of eight September control battles broke one hard gate each, so a break is reported and never re-run.
+
+## Item 3 · two old races — tests first
+
+`test/races.test.ts` was written first and failed on the old reducer in all three behaviours (the answer filed under `A1.problem.q01` instead of `A1.persona.q01`; the teacher block left `pending`; the abandoned scan's late reply applied). The fix (`5e4b618`): ANSWER_START records what the answer was sent for (`answerInFlight`) and ANSWER_OK files it there; Back during a Summary scan abandons the scan — its reply is stale by seq, and the teacher block is settled as a failed scan settles it.

@@ -136,6 +136,7 @@ if (COLUMN) {
       effortSent = false;
     }
     const ctx: Ctx = { attempts: [] };
+    const o = options as { timeout?: number; maxRetries?: number } | undefined;
     const base = {
       t: new Date().toISOString(),
       column: COLUMN,
@@ -143,6 +144,9 @@ if (COLUMN) {
       kind: kindOf(params.max_tokens),
       requestedModel,
       effortSent,
+      // fix round 3: what the caller allowed this attempt (undefined = the client's defaults)
+      timeoutSent: o?.timeout ?? null,
+      maxRetriesSent: o?.maxRetries ?? null,
     };
     const t0 = performance.now();
     return als.run(ctx, () => original(sent, options)).then(

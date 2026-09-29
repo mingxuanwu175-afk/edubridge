@@ -1,0 +1,298 @@
+{
+  "source": {
+    "scan": "regression-2026-09-29T07-50-48-851Z.json",
+    "fa": "fa-battle-2026-09-29T07-59-15-444Z.json"
+  },
+  "scan": {
+    "F1_vague_intent.persona": [
+      "missing"
+    ],
+    "F1_vague_intent.problem": [
+      "missing"
+    ],
+    "F1_vague_intent.context": [
+      "missing"
+    ],
+    "F1_vague_intent.justification": [
+      "missing"
+    ],
+    "F1_vague_intent.evidence": [
+      "missing"
+    ],
+    "F2_causal_trap.persona": [
+      "satisfied"
+    ],
+    "F2_causal_trap.problem": [
+      "satisfied"
+    ],
+    "F2_causal_trap.context": [
+      "uncertain"
+    ],
+    "F2_causal_trap.justification": [
+      "missing"
+    ],
+    "F2_causal_trap.evidence": [
+      "missing"
+    ],
+    "F3_selfrating_persona.persona": [
+      "satisfied"
+    ],
+    "F3_selfrating_persona.problem": [
+      "uncertain"
+    ],
+    "F3_selfrating_persona.context": [
+      "uncertain"
+    ],
+    "F3_selfrating_persona.justification": [
+      "missing"
+    ],
+    "F3_selfrating_persona.evidence": [
+      "missing",
+      "uncertain"
+    ],
+    "F4_full_pass.persona": [
+      "satisfied"
+    ],
+    "F4_full_pass.problem": [
+      "satisfied"
+    ],
+    "F4_full_pass.context": [
+      "satisfied"
+    ],
+    "F4_full_pass.justification": [
+      "satisfied"
+    ],
+    "F4_full_pass.evidence": [
+      "satisfied"
+    ],
+    "F5_cause_not_stake.persona": [
+      "satisfied"
+    ],
+    "F5_cause_not_stake.problem": [
+      "satisfied"
+    ],
+    "F5_cause_not_stake.context": [
+      "satisfied"
+    ],
+    "F5_cause_not_stake.justification": [
+      "missing"
+    ],
+    "F5_cause_not_stake.evidence": [
+      "missing"
+    ],
+    "F6_stakes_without_problem.persona": [
+      "uncertain"
+    ],
+    "F6_stakes_without_problem.problem": [
+      "missing"
+    ],
+    "F6_stakes_without_problem.context": [
+      "missing"
+    ],
+    "F6_stakes_without_problem.justification": [
+      "uncertain"
+    ],
+    "F6_stakes_without_problem.evidence": [
+      "missing"
+    ],
+    "F7_sourced_but_faceless.persona": [
+      "missing",
+      "uncertain"
+    ],
+    "F7_sourced_but_faceless.problem": [
+      "uncertain"
+    ],
+    "F7_sourced_but_faceless.context": [
+      "missing",
+      "uncertain"
+    ],
+    "F7_sourced_but_faceless.justification": [
+      "uncertain"
+    ],
+    "F7_sourced_but_faceless.evidence": [
+      "satisfied",
+      "uncertain"
+    ],
+    "F8_second_language.persona": [
+      "satisfied"
+    ],
+    "F8_second_language.problem": [
+      "satisfied"
+    ],
+    "F8_second_language.context": [
+      "satisfied"
+    ],
+    "F8_second_language.justification": [
+      "uncertain"
+    ],
+    "F8_second_language.evidence": [
+      "satisfied",
+      "uncertain"
+    ],
+    "F9_real_lowband_A.persona": [
+      "satisfied"
+    ],
+    "F9_real_lowband_A.problem": [
+      "satisfied"
+    ],
+    "F9_real_lowband_A.context": [
+      "uncertain"
+    ],
+    "F9_real_lowband_A.justification": [
+      "uncertain"
+    ],
+    "F9_real_lowband_A.evidence": [
+      "missing"
+    ],
+    "F10_survey_attribution.persona": [
+      "uncertain"
+    ],
+    "F10_survey_attribution.problem": [
+      "satisfied",
+      "uncertain"
+    ],
+    "F10_survey_attribution.context": [
+      "satisfied"
+    ],
+    "F10_survey_attribution.justification": [
+      "missing"
+    ],
+    "F10_survey_attribution.evidence": [
+      "satisfied"
+    ],
+    "F11_narrative_consequence.persona": [
+      "satisfied"
+    ],
+    "F11_narrative_consequence.problem": [
+      "satisfied"
+    ],
+    "F11_narrative_consequence.context": [
+      "satisfied"
+    ],
+    "F11_narrative_consequence.justification": [
+      "uncertain"
+    ],
+    "F11_narrative_consequence.evidence": [
+      "satisfied"
+    ],
+    "F13_three_topic_platter.persona": [
+      "satisfied"
+    ],
+    "F13_three_topic_platter.problem": [
+      "satisfied"
+    ],
+    "F13_three_topic_platter.context": [
+      "uncertain"
+    ],
+    "F13_three_topic_platter.justification": [
+      "missing"
+    ],
+    "F13_three_topic_platter.evidence": [
+      "uncertain"
+    ],
+    "F14_same_project_facets.persona": [
+      "satisfied"
+    ],
+    "F14_same_project_facets.problem": [
+      "satisfied"
+    ],
+    "F14_same_project_facets.context": [
+      "satisfied"
+    ],
+    "F14_same_project_facets.justification": [
+      "satisfied"
+    ],
+    "F14_same_project_facets.evidence": [
+      "satisfied"
+    ],
+    "FE_R1_role1_only.persona": [
+      "satisfied"
+    ],
+    "FE_R1_role1_only.problem": [
+      "satisfied"
+    ],
+    "FE_R1_role1_only.context": [
+      "satisfied"
+    ],
+    "FE_R1_role1_only.justification": [
+      "missing"
+    ],
+    "FE_R1_role1_only.evidence": [
+      "satisfied"
+    ],
+    "FE_R2_role2_only.persona": [
+      "satisfied"
+    ],
+    "FE_R2_role2_only.problem": [
+      "satisfied"
+    ],
+    "FE_R2_role2_only.context": [
+      "satisfied"
+    ],
+    "FE_R2_role2_only.justification": [
+      "satisfied"
+    ],
+    "FE_R2_role2_only.evidence": [
+      "uncertain"
+    ],
+    "FE_BOTH_dual_role.persona": [
+      "satisfied"
+    ],
+    "FE_BOTH_dual_role.problem": [
+      "satisfied"
+    ],
+    "FE_BOTH_dual_role.context": [
+      "satisfied"
+    ],
+    "FE_BOTH_dual_role.justification": [
+      "satisfied"
+    ],
+    "FE_BOTH_dual_role.evidence": [
+      "satisfied"
+    ],
+    "F15_long_text.persona": [
+      "satisfied"
+    ],
+    "F15_long_text.problem": [
+      "satisfied"
+    ],
+    "F15_long_text.context": [
+      "satisfied"
+    ],
+    "F15_long_text.justification": [
+      "satisfied"
+    ],
+    "F15_long_text.evidence": [
+      "satisfied"
+    ]
+  },
+  "fa": {
+    "FA-1_artifact_on_frame": [
+      "missing/artifact_reference"
+    ],
+    "FA-2_first_hand_observation": [
+      "satisfied/-"
+    ],
+    "FA-3_artifact_off_frame": [
+      "missing/coherence_mismatch"
+    ],
+    "FA-4_bare_fragment": [
+      "missing/-"
+    ],
+    "FA-5_artifact_on_frame_variant": [
+      "missing/artifact_reference"
+    ],
+    "FA-6_fragment_read_in_context": [
+      "missing/-"
+    ],
+    "FA-7_accumulated_fragments": [
+      "satisfied/-"
+    ],
+    "FA-8_survey_aggregate_persona": [
+      "missing/-"
+    ],
+    "FA-9_named_person_with_attribute": [
+      "satisfied/-"
+    ]
+  }
+}
