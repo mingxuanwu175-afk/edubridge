@@ -106,3 +106,19 @@ The architect's design notes, committed as the round's first commit, named the p
 | `af2d49d` | `abc6a2b` |
 
 The ids earlier in this ledger and in the commit messages are the ones before the rewrite. The FA battle's records (`test/results/fixround5/fa.meter.jsonl`, `check.json`) name `e2170ff` as the head they ran on, because that was true when they ran. Its twin `fa848b8` differs only in those words of the design notes; the judgment files are identical.
+
+## Go-live · `9f4ca9b`, deployed 2026-09-29, verified on the live site
+
+Vercel reported success. Only exam-set drafts and answers were used. The teacher pack was selected for the teacher lines; its name is not recorded here.
+- **Short-draft banner (F1):** "The scan can't say anything useful yet. If any questions are left, answer them first, then write more in your draft and scan again." / 「扫描还给不出有用的判断。还有题的话先答题，草稿写多了再扫描一次。」
+- **The teacher too-short line, still true after an Insert:**
+  - The F1 scan showed "The draft you scanned was under 25 words, so your teacher's requirements weren't checked yet. Write more, then scan again."
+  - Persona was then answered with FA-9's answer, which it confirmed. On the Summary, "Insert into draft" put the answer into the box, and more exam-set text (F6) was typed on, bringing the box to 46 words.
+  - The line still read the same, and it is true: the scanned draft was 8 words.
+  - In Chinese: 「扫描的那份草稿不够 25 个字（英文 25 个词），还没检查老师的要求。写够了再扫描一次。」
+- **restates_cause (F2):** the Justification row reads 「还没能确认：不解决会怎样。」 / "Not yet confirmed: what happens if the problem stays unsolved."
+- **The card over a coherence row (F7, the T-S4 path):**
+  - The live scan gave evidence uncertain / coherence_mismatch, with the source lit and "shows the problem happening" unclear.
+  - The Evidence question was answered with FA-4's "3". The browser sent the scan's real `boardCauses` (evidence: coherence_mismatch). One field of the outgoing request was edited so the evidence board had both halves lit, standing in for an earlier answer that lit the other half; no exam-set answer does this reliably.
+  - The live route and model returned missing with no cause, and the card read "Your answer was read, and the checkpoint as a whole isn't confirmed yet." / 「已读取你的回答，这一格整体还没能确认。」 The row above kept "A source was detected, but it's a different matter from the problem that was detected."
+  - The page's own fetch was restored and the session cleared afterwards.
