@@ -188,3 +188,44 @@
 | `content/questions/A1.json` › `A1.evidence.q01.in_answer_zh` | 一样别人能核实的东西——问过或观察过的人数（几个人、其中几个遇到这个问题）、某个说得出是谁的人的原话、查到的资料和数据。 |
 
 E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说清不进判定 → 不跑战役；`prompt-dump` 钉子不得变。
+
+---
+
+## 第六批 · 重写被拦下的句子＋同病的几句——**已授权落地，上线后统一审**
+
+来源：执行者 2026-09-25 独立核查拦下 20 句（中文 8、英文 12，见 `docs/fixround2_battles.md` 第 10 项），架构师按拦下的理由逐句重写。原则只有一条：**只说这个工具真的知道的事**——它只知道上一次扫描和回答确认了什么，不知道学生的字现在在哪、别处还写没写。所以一律说"还没确认"，不说"不在草稿里""没有写"。另收三类同病句：已上线的第一批 `teacher.all_clear_insert_answers`（产品负责人逐字批过，他转发本批即为同意改）；三句 `coherence_mismatch`（答题路径上换了人或地点、问题相同时也会触发，"不是那个问题"不成立）；状态词 `missing`（短稿模式根本不找，"还没找到"不成立）。本批每句落地前照样走独立核查。
+
+`content/ui.zh.json`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `fixnext.all_done_answers_note` | 有的是靠回答确认的，还没从草稿里确认。打开总结，点「插入草稿」，再点「{scan}」。 |
+| `submit.answers_pending_template` | {names}：靠回答确认的，还没从草稿里确认。把回答插进草稿，再扫描一次。 |
+| `submit.draft_hint` | 在这里改草稿，改完重新扫描。「插入草稿」把回答原样另起一段，放在你光标最后停的那一行下面；还没在框里动过，就放在最后。 |
+| `teacher.all_clear_insert_answers` | 老师的要求都确认了，有的是靠回答确认的，还没从草稿里确认：把回答插进草稿，再扫描一次。虚线框的你自己核对。 |
+
+`content/criteria/A1.json` › `display`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `provenance_zh` | 标准原句译自官方 MYP Design 评估标准 A 的第一条；五个检查点是这个工具按这一条拆出来的。 |
+
+`content/criteria/A1.json` › `internal_states.display_label_zh`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `missing` | 还没完成 |
+
+`content/feedback/A1.json` › `rationale.zh`：
+
+| 键 | 新文案（逐字） |
+|---|---|
+| `by_cause.evidence.model_uncertain` | 检测到了可能算证据的东西，但这次扫描没能确认它是别人能核实、又显示问题正在发生的证据。 |
+| `by_cause.problem.label_domain` | 检测到的困难写在「Frustrations:」「Problems:」这类标签栏里，这个工具不把它算作问题陈述，这次扫描也没能确认别处另有一句。 |
+| `by_cause.context.duplicate_span` | 说场合的那段话和介绍使用者的是同一段，还没确认有单独的使用时刻。 |
+| `by_cause.justification.duplicate_span` | 说理由的那段话和陈述问题的是同一段，「为什么值得解决」还没单独确认。 |
+| `by_cause.context.coherence_mismatch` | 检测到了一个场合，但它和文中其他部分对不上。 |
+| `by_cause.evidence.coherence_mismatch` | 检测到了一个来源，但它和文中其他部分对不上。 |
+| `by_cause.justification.coherence_mismatch` | 检测到了一个后果，但它和文中其他部分对不上。 |
+
+红线已过（架构师临时 instrument，塞入禁词确认会咬，已删）。这批不进判定提示词，`prompt-dump` 钉子不得变。

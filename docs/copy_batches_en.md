@@ -201,3 +201,44 @@ Landing note: `test/forbidden_copy_keys.json` may pin old sentences by key — r
 | `content/questions/A1.json` › `A1.evidence.q01.in_answer_en` | one thing other people can check — how many people you asked or observed (how many, and how many of them have this problem), a named person's exact words, or facts and data you looked up. |
 
 Not judgment input (the clause never reaches the model); prompt-dump pins must not move.
+
+---
+
+## Batch 6 · rewrites of the held lines, plus the same fault elsewhere — **authorised to land, reviewed after launch**
+
+Source: the builder's independent read held 20 lines (8 zh, 12 en; `docs/fixround2_battles.md`, item 10). One principle: **say only what this tool knows** — what the last scan and the answers confirmed; never where the student's words now are, or whether something was written elsewhere. Also covered: the live English twin of batch 1's all-clear line; the three `coherence_mismatch` lines (on the answer path the flag also fires for a different person or place with the same problem); and `display_label_en.missing` stays **"Not yet"** (unchanged — the held "Not found yet" claims a search the short-draft path never runs). Every line still goes through the independent read before landing.
+
+`content/ui.json`:
+
+| key | new text (verbatim) |
+|---|---|
+| `fixnext.all_done_answers_note` | Some were confirmed from your answers but not yet from your draft. Open the Summary, press “Insert into draft”, then press “{scan}”. |
+| `submit.answers_pending_template` | {names}: confirmed from your answers, not yet from your draft. Insert those answers into your draft, then scan again. |
+| `submit.draft_hint` | Edit your draft here, then scan again. “Insert into draft” adds your answer word for word as its own paragraph, below the line your cursor was last on; if you haven't worked in the box yet, it goes at the end. |
+| `teacher.all_clear_insert_answers` | All your teacher's requirements are confirmed; some from your answers, not yet from your draft. Insert those answers into your draft and scan again. Dashed boxes are for you to check. |
+
+`content/criteria/A1.json` › `display`:
+
+| key | new text (verbatim) |
+|---|---|
+| `provenance_en` | The criterion sentence is quoted from the official MYP Design assessment criteria, Criterion A, first strand; the five checkpoints are this tool's breakdown of it. |
+
+`content/feedback/A1.json` › `rationale.en`:
+
+| key | new text (verbatim) |
+|---|---|
+| `by_cause.evidence.model_uncertain` | Something that might be evidence was detected, but this scan couldn't confirm it as evidence other people can check that shows the problem happening. |
+| `by_cause.problem.label_domain` | The difficulty detected sits in a labelled field (“Frustrations:” or “Problems:”); this tool doesn't count that as a problem statement, and this scan couldn't confirm one elsewhere. |
+| `by_cause.context.duplicate_span` | The words about the setting are the same words that introduce the user, so a separate moment of use isn't confirmed. |
+| `by_cause.justification.duplicate_span` | The words about the reason are the same words that state the problem, so why it's worth solving isn't confirmed on its own. |
+| `by_cause.context.coherence_mismatch` | A setting was detected, but it doesn't match the rest of your text. |
+| `by_cause.evidence.coherence_mismatch` | A source was detected, but it doesn't match the rest of your text. |
+| `by_cause.justification.coherence_mismatch` | A consequence was detected, but it doesn't match the rest of your text. |
+
+`content/feedback/A1.json` › `confirmation.en` (`⏎` = newline):
+
+| key | new text (verbatim) |
+|---|---|
+| `justification` | ✅  Justification complete⏎You've written what it costs to leave the problem unsolved, and that those costs really come from this problem.⏎The criterion wants more than “this problem exists” — it wants “this is why it's worth solving”. |
+
+Red lines passed (architect's temporary instrument, bait caught, deleted). Not judgment input; prompt-dump pins must not move.
