@@ -3,6 +3,8 @@ import { getAnthropicClient, analysisModel } from "./client";
 import { analysisEffort } from "./effort";
 import { buildSystemPrompt, buildUserPrompt, type PriorInput } from "./prompt";
 import { buildVerdictSchema, buildVerdictJsonSchema, type AiVerdict } from "./schema";
+import { sendBeforeDeadline } from "./attempts";
+import { MIN_SCAN_ATTEMPT_MS, SERVER_DEADLINE_MS } from "@/lib/request-timing";
 
 /**
  * Layer 2 — LLM adjudication via structured output.
@@ -11,9 +13,11 @@ import { buildVerdictSchema, buildVerdictJsonSchema, type AiVerdict } from "./sc
  *  - no temperature/top_p/top_k (current models reject them with 400)
  *  - a hand-written raw JSON Schema drives structured output, so the enums
  *    are actually enforced on the wire; nothing is `!`-asserted
- *  - retry ladder: SDK maxRetries=1 for transient HTTP, one app-level repair
- *    retry for schema failures, then throw — the pipeline catches and
- *    degrades to rules-only.
+ *  - retry ladder: one transport retry for transient HTTP (the SDK's rules,
+ *    made in lib/ai/attempts.ts), one app-level repair retry for schema
+ *    failures, then throw — the pipeline catches and degrades to rules-only.
+ *    Every attempt fits inside the request's deadline (fix round 3): a slow
+ *    model degrades the scan before the platform can end the request.
  *
  * Why create() + our own block parsing instead of messages.parse()
  * (measured on the J7 battle, 2026-08-07 — 20 identical calls on F8):
@@ -44,7 +48,9 @@ function safeJson(text: string): unknown {
 export async function callAnalysis(
   criterion: Criterion,
   studentText: string,
-  priors: PriorInput[]
+  priors: PriorInput[],
+  /** epoch ms; the route passes its own (request start + SERVER_DEADLINE_MS) */
+  deadline: number = Date.now() + SERVER_DEADLINE_MS
 ): Promise<AiVerdict> {
   const client = getAnthropicClient();
   const schema = buildVerdictSchema(criterion);
@@ -55,8 +61,9 @@ export async function callAnalysis(
     schema: buildVerdictJsonSchema(criterion),
   };
 
+  // The request itself is unchanged, byte for byte; only when to give up is new.
   const request = () =>
-    client.messages.create({
+    sendBeforeDeadline((options) => client.messages.create({
       model: analysisModel(),
       max_tokens: 8000,
       system: [
@@ -73,7 +80,7 @@ export async function callAnalysis(
           content: buildUserPrompt(studentText, priors),
         },
       ],
-    });
+    }, options), deadline, MIN_SCAN_ATTEMPT_MS);
 
   const attempt = async (): Promise<AiVerdict | null> => {
     try {

@@ -4,6 +4,7 @@ import { AnalyzeRequestSchema } from "@/lib/types";
 import { runQuickScan } from "@/lib/pipeline";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { truncateInput } from "@/lib/limits";
+import { SERVER_DEADLINE_MS } from "@/lib/request-timing";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
@@ -16,6 +17,9 @@ export const runtime = "nodejs";
  * production value "0" runs the real pipeline. ?mock=1 rides the request flag.
  */
 export async function POST(req: Request) {
+  // fix round 3: the deadline counts from here, so the reply — degraded if the
+  // model was too slow — is sent before the platform's cap (lib/request-timing.ts)
+  const started = Date.now();
   let body: unknown;
   try {
     body = await req.json();
@@ -44,6 +48,7 @@ export async function POST(req: Request) {
     previousAssessments: parsed.data.previousAssessments,
     mockRequested: parsed.data.mock === true,
     lang: parsed.data.lang ?? "en",
+    deadline: started + SERVER_DEADLINE_MS,
   });
   const views = {
     en: buildScanViewModel(pack, getUiCopy("en"), result, "en", parsed.data.questionHistory),

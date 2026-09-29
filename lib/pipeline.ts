@@ -47,6 +47,12 @@ export interface ScanInput {
   previousAssessments?: PreviousAssessment[];
   mockRequested?: boolean;
   lang?: Lang;
+  /**
+   * Fix round 3: epoch ms by which the model must have answered, or the scan
+   * degrades to rules-only. The route passes request start + SERVER_DEADLINE_MS;
+   * absent, the model call counts from its own start (lib/ai/analyze.ts).
+   */
+  deadline?: number;
 }
 
 export async function runQuickScan(input: ScanInput): Promise<AnalysisResult> {
@@ -79,7 +85,7 @@ export async function runQuickScan(input: ScanInput): Promise<AnalysisResult> {
     const cacheKey = verdictCacheKey(pack.criterion, text);
     let ai = getCachedVerdict(cacheKey);
     if (!ai) {
-      ai = await callAnalysis(pack.criterion, text, priors);
+      ai = await callAnalysis(pack.criterion, text, priors, input.deadline);
       setCachedVerdict(cacheKey, ai);
     }
     return mergeVerdicts({

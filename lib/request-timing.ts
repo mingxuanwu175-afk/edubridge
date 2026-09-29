@@ -7,15 +7,16 @@
  *
  * The scan and the official answer: the route may run until the platform stops
  * it at `maxDuration` (app/api/analyze/route.ts, app/api/answer/route.ts — a
- * literal there, because the platform reads it at build time). The model call
- * alone can run longer than that (lib/ai/client.ts: 25 s, one SDK retry, one
- * repair attempt), so the platform's cap IS the server's longest run. The
- * browser used to give up at 20 s: a scan the server finished at 22 s reached
- * the student as "the scan did not come back". Now it waits the cap plus a
- * margin, so whatever the server does — a result, a degraded result, or the
- * platform's own timeout — reaches the browser before it gives up.
+ * literal there, because the platform reads it at build time). Since fix round
+ * 3 the server answers by its own deadline (below), inside that cap; the cap
+ * stays the bound the browser waits against, because it is the one the
+ * platform enforces whatever the code does. The browser used to give up at
+ * 20 s: a scan the server finished at 22 s reached the student as "the scan
+ * did not come back". Now it waits the cap plus a margin, so whatever the
+ * server does — a result, a degraded result, or the platform's own timeout —
+ * reaches the browser before it gives up.
  *
- *   SCAN_CLIENT_TIMEOUT_MS, ANSWER_CLIENT_TIMEOUT_MS = ROUTE_MAX_DURATION_S + CLIENT_MARGIN_MS
+ *   SCAN_CLIENT_TIMEOUT_MS, ANSWER_CLIENT_TIMEOUT_MS = ROUTE_MAX_DURATION_S × 1000 + CLIENT_MARGIN_MS
  *
  * The teacher check of the draft: one call with its own timeout and no retry
  * (lib/ai/teacher.ts TIMEOUT_MS), so the server replies inside that; the browser
@@ -35,3 +36,36 @@ export const CLIENT_MARGIN_MS = 3_000;
 export const SCAN_CLIENT_TIMEOUT_MS = ROUTE_MAX_DURATION_S * 1_000 + CLIENT_MARGIN_MS;
 export const ANSWER_CLIENT_TIMEOUT_MS = ROUTE_MAX_DURATION_S * 1_000 + CLIENT_MARGIN_MS;
 export const TEACHER_CHECK_CLIENT_TIMEOUT_MS = 20_000;
+
+/**
+ * The server's own deadline for the scan and the official answer (fix round 3,
+ * item 2, the architect's ruling; the same shape as T1 addendum 3). Before it,
+ * one model attempt could take 25 s and the SDK and the repair call could each
+ * add another, so a slow model ran the request into the platform's cap and the
+ * platform ended it: the pipeline never reached its rules-only degraded result
+ * (invariant 5) and the student read "the scan did not come back".
+ *
+ *   deadline = request start + SERVER_DEADLINE_MS
+ *   every model attempt — the first, the transport retry, the repair call —
+ *     gets min(MODEL_ATTEMPT_TIMEOUT_MS, deadline − now), and is not sent at all
+ *     with less than its path's shortest attempt left: the call gives up and
+ *     the existing degraded branch answers.
+ *
+ *   SERVER_DEADLINE_MS + SERVER_MARGIN_MS ≤ ROUTE_MAX_DURATION_S × 1000
+ *
+ * The margin covers what follows the model: rules, merge, both view models and
+ * serialisation (measured 2026-09-29 on the 48 real verdicts of that day's
+ * control battle: median 0.5 ms, max 11.5 ms), plus the platform's own time
+ * before the handler starts and the reply on the wire — the unmeasured part,
+ * hence three seconds against a measured hundredth of one.
+ *
+ * The shortest attempts are the fastest real ones measured the same day on
+ * the live model (claude-sonnet-5, effort low): a scan 5.6 s (58 calls), an
+ * answer 1.7 s (32 calls), each rounded down. Less time than that left, and an
+ * attempt could only be cut short — so it is not sent.
+ */
+export const MODEL_ATTEMPT_TIMEOUT_MS = 25_000;
+export const SERVER_MARGIN_MS = 3_000;
+export const SERVER_DEADLINE_MS = ROUTE_MAX_DURATION_S * 1_000 - SERVER_MARGIN_MS;
+export const MIN_SCAN_ATTEMPT_MS = 5_000;
+export const MIN_ANSWER_ATTEMPT_MS = 1_500;

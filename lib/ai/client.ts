@@ -1,15 +1,16 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { cleanEnv } from "@/lib/env";
+import { MODEL_ATTEMPT_TIMEOUT_MS } from "@/lib/request-timing";
 
 export { analysisModel } from "@/lib/env";
 
 /**
  * Singleton client. TS SDK timeout is in MILLISECONDS (CLAUDE.md trap #2).
- * The 25s applies to EACH attempt, and the SDK retries a timeout too, while
- * analyze.ts and answer.ts add a repair attempt of their own — so one slow call
- * can outlast the route's maxDuration=30, and then the platform ends the
- * request before the pipeline can degrade (corrected 2026-09-29; the browser's
- * wait is set against that cap in lib/request-timing.ts). The key goes through
+ * These are the defaults; the scan and the official answer override both per
+ * request (lib/ai/attempts.ts): each attempt gets min(25 s, time left before
+ * the request's deadline) and the one transport retry is made there, so a slow
+ * model degrades the request before the route's maxDuration=30 (fix round 3).
+ * The teacher calls set their own timeout and no retry. The key goes through
  * cleanEnv so a BOM or stray whitespace from a dashboard paste cannot 401 us.
  */
 let client: Anthropic | null = null;
@@ -18,7 +19,7 @@ export function getAnthropicClient(): Anthropic {
   if (!client) {
     client = new Anthropic({
       apiKey: cleanEnv("ANTHROPIC_API_KEY") || undefined,
-      timeout: 25_000,
+      timeout: MODEL_ATTEMPT_TIMEOUT_MS,
       maxRetries: 1,
     });
   }

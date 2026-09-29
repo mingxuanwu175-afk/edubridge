@@ -7,6 +7,8 @@ import {
   buildAnswerJsonSchema,
   type AnswerVerdict,
 } from "./answer-schema";
+import { sendBeforeDeadline } from "./attempts";
+import { MIN_ANSWER_ATTEMPT_MS, SERVER_DEADLINE_MS } from "@/lib/request-timing";
 
 /**
  * Single-point answer adjudication (TECH_SPEC §3 /api/answer, ★1 ruling G②).
@@ -203,7 +205,9 @@ export async function callAnswerJudgment(
   checkpoint: Checkpoint,
   exchanges: AnswerExchange[],
   draftText: string,
-  frame: ProjectFrame | null
+  frame: ProjectFrame | null,
+  /** epoch ms; the route passes its own (request start + SERVER_DEADLINE_MS) — fix round 3 */
+  deadline: number = Date.now() + SERVER_DEADLINE_MS
 ): Promise<AnswerVerdict> {
   const client = getAnthropicClient();
 
@@ -224,8 +228,9 @@ export async function callAnswerJudgment(
     type: "json_schema" as const,
     schema: buildAnswerJsonSchema(subIds, { evidenceRole: Boolean(criterion.judgment_rules.dual_role) }),
   };
+  // The request itself is unchanged, byte for byte; only when to give up is new.
   const request = () =>
-    client.messages.create({
+    sendBeforeDeadline((options) => client.messages.create({
       model: analysisModel(),
       max_tokens: 4000,
       system: [
@@ -237,7 +242,7 @@ export async function callAnswerJudgment(
       ],
       output_config: { effort: analysisEffort(), format },
       messages: [{ role: "user" as const, content: userPrompt }],
-    });
+    }, options), deadline, MIN_ANSWER_ATTEMPT_MS);
 
   const attempt = async (): Promise<AnswerVerdict | null> => {
     try {

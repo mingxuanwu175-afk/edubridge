@@ -18,6 +18,7 @@ import { applyAnswerGates } from "@/lib/answer-merge";
 import { selectAnswerRevise } from "@/lib/answer-copy";
 import { typeLabelsFor } from "@/lib/maptypes";
 import { mergeStates } from "@/lib/subdisplay";
+import { SERVER_DEADLINE_MS } from "@/lib/request-timing";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
@@ -31,6 +32,9 @@ export const runtime = "nodejs";
  * either way", checkpoint stays open, no fake verdict.
  */
 export async function POST(req: Request) {
+  // fix round 3: the deadline counts from here, so a slow model degrades the
+  // answer honestly before the platform's cap (lib/request-timing.ts)
+  const started = Date.now();
   let body: unknown;
   try {
     body = await req.json();
@@ -99,7 +103,8 @@ export async function POST(req: Request) {
         cp,
         exchanges,
         draftText,
-        parsed.data.projectFrame ?? null
+        parsed.data.projectFrame ?? null,
+        started + SERVER_DEADLINE_MS
       );
       const assessed = applyAnswerGates({
         checkpointId: pointId,
