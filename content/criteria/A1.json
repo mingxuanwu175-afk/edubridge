@@ -18,7 +18,7 @@
     "unit_noun_en": "checkpoint",
     "unit_noun_zh": "检查点",
     "provenance_en": "Checkpoint wording comes from the official MYP Design assessment criteria, Criterion A, first strand.",
-    "provenance_zh": "条目措辞译自官方 MYP Design 评估标准 A 的第一条。",
+    "provenance_zh": "标准原句译自官方 MYP Design 评估标准 A 的第一条；五个检查点是这个工具按这一条拆出来的。",
     "based_on_en": "Based on the official MYP Design assessment criteria, Criterion A.",
     "based_on_zh": "依据官方 MYP Design 评估标准 A。",
     "provenance_teacher_en": "Green ticks go by the official criteria (this tool's judgment). Blue ticks go by your teacher's requirements.",
@@ -78,7 +78,7 @@
     "display_label_zh": {
       "satisfied": "已完成",
       "uncertain": "完成了一部分",
-      "missing": "还没找到"
+      "missing": "还没完成"
     },
     "note": "The word 'uncertain' describes the system's confidence, not the student's work. Never show it."
   },

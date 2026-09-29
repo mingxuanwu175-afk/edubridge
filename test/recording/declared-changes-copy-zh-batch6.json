@@ -1,0 +1,82 @@
+{
+  "_note": "docs/copy_batches_zh.md \"第六批\", landed word for word by scripts/land-copy-batch.mjs. A field with no count occurs in neither recording; that is checked, not assumed.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "zh copy \"第六批\": ui.zh.json fixnext.all_done_answers_note",
+      "count": {},
+      "from": "\"其中有的来自你的回答。回答要插入之后才在草稿里：打开总结，插入回答，再点「{scan}」。\"",
+      "to": "\"有的是靠回答确认的，还没从草稿里确认。打开总结，点「插入草稿」，再点「{scan}」。\""
+    },
+    {
+      "why": "zh copy \"第六批\": ui.zh.json submit.answers_pending_template",
+      "count": {},
+      "from": "\"{names}：已从你的回答确认，还没从草稿里确认。把这些回答放进草稿后，再扫描一次。\"",
+      "to": "\"{names}：靠回答确认的，还没从草稿里确认。把回答插进草稿，再扫描一次。\""
+    },
+    {
+      "why": "zh copy \"第六批\": ui.zh.json submit.draft_hint",
+      "count": {},
+      "from": "\"在这里修改你的草稿，然后重新扫描。「插入草稿」会把回答原样另起一段放进去——放在你光标最后停留的那一行下面；你还没在框里动过的时候，就放到最后。\"",
+      "to": "\"在这里改草稿，改完重新扫描。「插入草稿」把回答原样另起一段，放在你光标最后停的那一行下面；还没在框里动过，就放在最后。\""
+    },
+    {
+      "why": "zh copy \"第六批\": ui.zh.json teacher.all_clear_insert_answers",
+      "count": {},
+      "from": "\"老师的要求都确认了，有几项只在你的回答里，把回答插进草稿。虚线框的你自己核对。\"",
+      "to": "\"老师的要求都确认了，有的是靠回答确认的，还没从草稿里确认：把回答插进草稿，再扫描一次。虚线框的你自己核对。\""
+    },
+    {
+      "why": "zh copy \"第六批\": criteria/A1.json provenance_zh",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      },
+      "from": "\"条目措辞译自官方 MYP Design 评估标准 A 的第一条。\"",
+      "to": "\"标准原句译自官方 MYP Design 评估标准 A 的第一条；五个检查点是这个工具按这一条拆出来的。\""
+    },
+    {
+      "why": "zh copy \"第六批\": criteria/A1.json missing",
+      "count": {
+        "test/recording/a1-recording.txt": 85,
+        "test/recording/a1-replay.txt": 108
+      },
+      "from": "\"还没找到\"",
+      "to": "\"还没完成\""
+    },
+    {
+      "why": "zh copy \"第六批\": feedback/A1.json by_cause.evidence.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 2
+      },
+      "from": "\"检测到了可能的支撑材料，但这次扫描没能确认它是「这个问题正在发生」的证据。\"",
+      "to": "\"检测到了可能算证据的东西，但这次扫描没能确认它是别人能核实、又显示问题正在发生的证据。\""
+    },
+    {
+      "why": "zh copy \"第六批\": feedback/A1.json by_cause.problem.label_domain",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"在 persona 卡的列表里检测到了一个困难；在列表之外没有检测到一条独立的问题陈述。\"",
+      "to": "\"检测到的困难写在「Frustrations:」「Problems:」这类标签栏里，这个工具不把它算作问题陈述，这次扫描也没能确认别处另有一句。\""
+    },
+    {
+      "why": "zh copy \"第六批\": feedback/A1.json by_cause.context.duplicate_span",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 4
+      },
+      "from": "\"承载情境的这段话，和描述使用者的是同一段话；一个独立的使用时刻还没有被确认。\"",
+      "to": "\"说场合的那段话和介绍使用者的是同一段，还没确认有单独的使用时刻。\""
+    },
+    {
+      "why": "zh copy \"第六批\": feedback/A1.json by_cause.justification.duplicate_span",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"承载理由的这段话，和陈述问题的是同一段话；「为什么值得解决」还没有被单独确认。\"",
+      "to": "\"说理由的那段话和陈述问题的是同一段，「为什么值得解决」还没单独确认。\""
+    }
+  ]
+}
