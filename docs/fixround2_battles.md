@@ -508,3 +508,66 @@ Every one of the 15 cells is identical to the last run, including the four
 named in advance as exposed (majority, tasks, age, quote): the criteria in the
 system prompt carry the conditions the old stems repeated. **Disposition**:
 accepted. The stems stand.
+
+## Item 10, continued · copy batch 6 (zh and en), on `1d286a8` and `7343f15`
+
+Product owner, in the conversation, 2026-09-29: the architect rewrote the 20
+held lines, at the end of `docs/copy_batches_zh.md` and `docs/copy_batches_en.md`
+("第六批" / "Batch 6"), to be checked line by line as usual and then landed;
+batch 1's `all_clear_insert_answers` is among them and he agrees to change it.
+
+**Every line was checked against the code before landing**, the same way as
+batches 2–5: two independent readers (one per language) traced, with
+file:line, every situation in which each string renders; a referee re-checked
+every flagged line and tried to refute it. The red-line check ran over all 26
+rows through `lib/redlines.ts` in a throwaway test, with bait strings that it
+caught. 26 lines were read: 13 clean, 7 landed with a note (below), **6 stopped**.
+
+**Held (not landed, not edited; the old line stays)** — the three
+`coherence_mismatch` lines in both languages:
+
+| lang | key | what the new string gets wrong |
+|---|---|---|
+| zh, en | `by_cause.context.coherence_mismatch`, `by_cause.evidence.coherence_mismatch`, `by_cause.justification.coherence_mismatch` | "和文中其他部分对不上" / "doesn't match the rest of your text". On the scan path the flag compares the material only with the frame — the user and the FIRST problem (`lib/merge.ts` coherence gate; scan rule 10 keeps later problem statements from moving the frame). In a draft that also has a later paragraph on another problem (F13's shape; the scan prompt's own example is a cafeteria-queue survey against a desk problem), material that matches that later paragraph is flagged, and the student is told it matches nothing else in the text. The gate never read the rest of the draft. On the answer path, "the rest of your text" also places the answer's material inside the draft. |
+
+What each side gets right: the rewrites fix the fault the architect found in
+the live Chinese lines — on the answer path the flag also fires for a
+different person or place with the same problem, where "它说的不是文中那个问题"
+is false. The live English lines were ruled true on both paths in item 10
+("a different matter"). So the live Chinese lines keep a known answer-path
+fault until the architect rewrites them; nothing new is put on screen.
+
+**Landed with a note** (true in every render, or a claim the old line already made):
+- `fixnext.all_done_answers_note` (zh, en) — new and small: it quotes the button
+  label 「插入草稿」 / "Insert into draft", but a button pressed earlier in the same
+  scan generation reads 「已插入。」 / "Inserted." until the next scan, while the
+  note stays up.
+- `submit.answers_pending_template` (en) — the imperative "Insert those answers
+  into your draft, then scan again" still shows after the student has inserted
+  them, until a scan lands. A stale instruction, not a false statement.
+- `submit.draft_hint` (zh, en) — the edge cases are the live string's: the
+  "worked in the box" switch is per visit to the Summary, an answer already in
+  the draft is only selected, "line" is a logical line, and the hint shows
+  when no Insert button is on screen.
+- `teacher.all_clear_insert_answers` (en) — "All your teacher's requirements are
+  confirmed" is broader than the old "Everything this tool can check": the
+  image item is never machine-confirmed, and only the closing "Dashed boxes are
+  for you to check" qualifies it. Same shape as the approved sibling
+  `all_clear_insert_confirmed` and the approved Chinese twin.
+- `by_cause.problem.label_domain` (en) — the parenthetical (“Frustrations:” or
+  “Problems:”) reads as a closed list; the gate also catches "Problem:",
+  "Frustration:", "Common problems:" and a prose "The problem: …". The Chinese
+  "这类" is open. The old line's "inside a list of persona details" was the
+  larger false claim.
+
+Registered, pre-existing on both old and new lines: on the answer path the
+coherence gate does not check the verdict, so "检测到了一个场合／来源／后果" /
+"A setting/source/consequence was detected" can render when the model returned
+missing.
+
+`display_label_en.missing` stays "Not yet", as the batch says. Tests that
+pinned the old wording were re-pinned, each shown to fail on the old text:
+`test/insert.test.ts` (both languages) and `test/teacher-ui.test.ts`
+(provenance). Recordings re-baselined through the declared change:
+zh 122 and 165 values, en 37 and 57, every one declared, every count exact.
+The prompt-dump pins did not move (full suite green, 1509 tests).
