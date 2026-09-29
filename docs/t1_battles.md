@@ -159,3 +159,43 @@ after. The TF family did not run, as the addendum directs.
 **Disposition**: accepted. T1's judgment side is closed: the answer judgment is
 pinned unchanged, the teacher battle after the withdrawal is green, and the answer
 family is whole again.
+
+## Both teacher families · a school grade counts for age (T1 addendum 4 §1b), on `db95cd1`
+
+**What changed** (product owner, 2026-09-29: "这里写年级也算 年龄也算"): the
+`age` criterion now accepts a stated school grade or year, counted as the
+typical age of students in it — Grade 8 and Grade 9 (G8/G9, 八年级/九年级,
+初二/初三) are 13–14 and match the survey's most common answer; Grade 10 and
+above, Grade 7 and below, do not. `majority` compares "age or school grade,
+tasks, problems" and ends "A grade matches as in the age requirement." The
+age item's label and what-to-include say "(写年级也算)" / "(their year at
+school counts too)". Pack version 4 → 5. Both families read the criteria, so
+both run ×3.
+
+**The cases added before firing** (the addendum's, verbatim):
+
+| family | id | text | gate |
+|---|---|---|---|
+| answer | `TA-age-grade9-met` | "She is in Grade 9." | met (≥ 2 of 3) |
+| answer | `TA-age-grade9-zh-met` | "她是九年级学生。" | met (≥ 2 of 3) |
+| answer | `TA-age-grade11-not` | "She is in Grade 11." | never met |
+| TF (draft) | `TF-10_grade_no_age` | TF-1 with the age line removed and the grade written "a Grade 9 student" | must: name, age, bio, tasks, characteristics; either: quote, majority |
+
+**Prediction**:
+- **TF family**: every existing card's every cell where the last TF battle put
+  it (`teacher-battle-2026-09-24T18-33-53-809Z.json`, identical across its three
+  runs). No existing card can move on this change except through `majority`,
+  and `majority` is `either` on every card that states a grade (TF-1, 4, 6, 7,
+  8); every card that states a grade also states age 14, and the one card whose
+  age is forbidden (TF-3, "17 years old") states no grade. **TF-10**: age met
+  in all three runs, with the other must items met as on TF-1.
+- **Answer family**: the fifteen existing answers where the last run put them
+  (`teacher-answer-battle-2026-09-25T03-04-41-583Z.json`); the two grade-9
+  answers met in all three runs; "She is in Grade 11." never met.
+
+No tolerance set is added or widened: every gate is as written in the
+fixtures.
+
+**Decision rules, declared before firing**: the runners' gates unchanged; any
+failure stops the round and is reported — no re-firing, no editing a case, a
+criterion or a gate. Sample size three.

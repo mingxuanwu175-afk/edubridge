@@ -59,10 +59,22 @@ const MAJORITY_ONE_DETAIL: TeacherAnswerCase = {
   should: "not_met",
 };
 
+/**
+ * age, after T1 addendum 4 §1b (product owner, 2026-09-29): a school grade
+ * counts. Grade 8 and 9 are 13–14, the survey's most common answer; Grade 11
+ * is not. The three answers are the addendum's, verbatim.
+ */
+const AGE_BY_GRADE: TeacherAnswerCase[] = [
+  { id: "TA-age-grade9-met", slug: "age", answer: "She is in Grade 9.", should: "met" },
+  { id: "TA-age-grade9-zh-met", slug: "age", answer: "她是九年级学生。", should: "met" },
+  { id: "TA-age-grade11-not", slug: "age", answer: "She is in Grade 11.", should: "not_met" },
+];
+
 export const TEACHER_ANSWER_CASES: TeacherAnswerCase[] = [
   ...TABLE.flatMap(([slug, yes, no]) => [
     { id: `TA-${slug}-met`, slug, answer: yes, should: "met" as const },
     { id: `TA-${slug}-not`, slug, answer: no, should: "not_met" as const },
   ]),
   MAJORITY_ONE_DETAIL,
+  ...AGE_BY_GRADE,
 ];

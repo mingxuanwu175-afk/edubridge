@@ -153,4 +153,23 @@ export const TEACHER_CASES: TeacherCase[] = [
     state: "low_information",
     note: "Under 25 words: no call at all.",
   },
+  {
+    // T1 addendum 4 §1b (product owner, 2026-09-29): a school grade counts for
+    // age. TF-1 with the age line removed and the grade said the plain way; the
+    // card says nothing else about how old Mei is.
+    id: "TF-10_grade_no_age",
+    text:
+      "Mei Tan\n" +
+      "Bio: Mei is a Grade 9 student who does most of her homework in the evening, after swimming practice. She studies at the desk in her bedroom, often until ten at night.\n" +
+      "Information about characteristics: caring, organised, a thinker, a little shy.\n" +
+      "Tasks: studying for tests and reading her English novels.\n" +
+      "Frustrations: her lamp makes a shadow over her notes when she writes.\n" +
+      "Goals: a light she can adjust so the shadow moves away from her hand.\n" +
+      "\"I just want less shadow when my hand is on my page.\"",
+    must: TF1_MUST,
+    forbidden: [],
+    either: ["quote", "majority"],
+    state: "judged",
+    note: "TF-1 without an age: only 'a Grade 9 student'. Age must be met — Grade 9 is 13–14, the survey's most common answer.",
+  },
 ];
