@@ -1,0 +1,54 @@
+{
+  "_note": "Fix round 5, item 3, declared from the design before comparing. The demotion acts only when an answer's own cause is coherence_mismatch AND it reported a listed half present. The one recorded coherence answer (FA-3) reports both evidence halves absent, so no earlier reply moves, and the replay's FA answers do not move. One scenario is appended: X-coherence-demotes, an off-frame evidence answer that reports both halves present; its reply carries 'one that shows the problem happening' as unclear. It makes one model call. Coverage gains the new label and lists the scenario under its cause and its card branch.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "X-coherence-demotes, appended",
+      "addedRecords": true,
+      "section": "^answer\\.replies",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "its model call, appended",
+      "addedRecords": true,
+      "section": "^answer\\.requests",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "meta: one more answer call",
+      "from": "26",
+      "to": "27",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "coverage: the demotion",
+      "line": "answer:coherence demotes a linked half  <-  X-coherence-demotes",
+      "side": "working",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "coverage: cause-keyed (old line)",
+      "line": "answer copy:cause-keyed  <-  FA-1_artifact_on_frame, FA-3_artifact_off_frame, FA-5_artifact_on_frame_variant, FA-1_artifact_on_frame (no frame), FA-3_artifact_off_frame (no frame), FA-5_artifact_on_frame_variant (no frame), X-dual-role, X-all-lit-over-coherence-span",
+      "side": "base",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "coverage: cause-keyed (new line)",
+      "line": "answer copy:cause-keyed  <-  FA-1_artifact_on_frame, FA-3_artifact_off_frame, FA-5_artifact_on_frame_variant, FA-1_artifact_on_frame (no frame), FA-3_artifact_off_frame (no frame), FA-5_artifact_on_frame_variant (no frame), X-dual-role, X-all-lit-over-coherence-span, X-coherence-demotes",
+      "side": "working",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "coverage: the coherence cause (old line)",
+      "line": "answer:cause:coherence_mismatch  <-  FA-3_artifact_off_frame",
+      "side": "base",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    },
+    {
+      "why": "coverage: the coherence cause (new line)",
+      "line": "answer:cause:coherence_mismatch  <-  FA-3_artifact_off_frame, X-coherence-demotes",
+      "side": "working",
+      "count": { "test/recording/a1-recording.txt": 1 }
+    }
+  ]
+}

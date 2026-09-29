@@ -583,6 +583,7 @@ type RouteReply = {
   stopped: boolean;
   revisePrompt: { en: string } | null;
   carryAnchor: { evidenceQuote: string } | null;
+  subElements?: Record<string, string>;
 };
 
 async function answerScenario(label: string, body: Record<string, unknown>, reply: (() => unknown) | null) {
@@ -842,6 +843,30 @@ describe("B0 recording", () => {
       answerCoverage(label, "evidence", await overCoherence(label, board, verdict), []);
     }
 
+    // Fix round 5, item 3: the answer is itself a different matter (its own
+    // cause is coherence_mismatch), yet the model reported "one that shows the
+    // problem happening" present. The reply carries it as unclear.
+    const demoted = await answerScenario(
+      "X-coherence-demotes",
+      {
+        criterionId: "A1",
+        pointId: "evidence",
+        questionId: questionIdFor("evidence", ""),
+        answer: "three of my classmates, I asked them on Monday",
+        draftText: FA_DRAFT,
+        projectFrame: FA_FRAME,
+      },
+      () => av({ frame_link: "different", sub_elements: allPresent("evidence") })
+    );
+    answerCoverage("X-coherence-demotes", "evidence", demoted, []);
+    if (
+      demoted.cause === "coherence_mismatch" &&
+      demoted.subElements?.[SHOWS_HALF] === "unclear" &&
+      demoted.subElements?.[SOURCE_HALF] === "present"
+    ) {
+      cover("answer:coherence demotes a linked half", "X-coherence-demotes");
+    }
+
     // ── assemble ──
     const prompts = new Map<string, string>();
     const reqLines = (path: "scan" | "answer") =>
@@ -899,6 +924,7 @@ describe("B0 recording", () => {
       "answer copy:partial compose",
       "answer copy:per-checkpoint fallback",
       "answer copy:whole unconfirmed",
+      "answer:coherence demotes a linked half",
     ];
     const coverageLines = [...out.coverage.entries()]
       .sort(([a], [b]) => a.localeCompare(b))

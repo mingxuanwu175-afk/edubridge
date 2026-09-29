@@ -49,7 +49,7 @@ describe("content registry", () => {
     const raw = structuredClone(pack.criterion) as Record<string, unknown>;
     raw.judgment_rules = { ...(raw.judgment_rules as object), made_up_rule: ["persona"] };
     expect(CriterionSchema.safeParse(raw).success).toBe(false);
-    expect(Object.keys(JudgmentRulesSchema.shape).length).toBe(13);
+    expect(Object.keys(JudgmentRulesSchema.shape).length).toBe(14);
   });
 
   it("every checkpoint a judgment rule names exists in its pack", () => {
@@ -69,6 +69,19 @@ describe("content registry", () => {
         ...Object.keys(jr.answer_reason_codes ?? {}),
       ];
       for (const n of named) expect(ids.has(n), `${id}: judgment_rules names unknown checkpoint ${n}`).toBe(true);
+    }
+  });
+
+  // Fix round 5, item 3: the halves demoted on an off-frame answer exist, and
+  // belong to a checkpoint the answer-path coherence gate can fire on.
+  it("every half answer_coherence_demotes names exists, under a checkpoint the answer coherence gate covers", () => {
+    for (const id of listCriterionIds()) {
+      const jr = getContentPack(id)!.criterion.judgment_rules;
+      const owner = new Map(getContentPack(id)!.criterion.checkpoints.flatMap((c) => (c.sub_elements ?? []).map((s) => [s.id, c.id] as const)));
+      for (const half of jr.answer_coherence_demotes ?? []) {
+        expect(owner.has(half), `${id}: unknown half ${half}`).toBe(true);
+        expect(jr.coherence_scope_answer ?? [], `${id}: ${half}`).toContain(owner.get(half));
+      }
     }
   });
 

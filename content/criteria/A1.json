@@ -574,6 +574,7 @@
     "anchor_gate": { "checkpoint": "justification", "anchor": "problem" },
     "coherence_scope_scan": ["context", "evidence", "justification"],
     "coherence_scope_answer": ["context", "evidence", "justification"],
+    "answer_coherence_demotes": ["sub:evidence.supports_problem", "sub:justification.linked_to_problem"],
     "dual_role": { "checkpoint": "evidence", "disqualifying_role": "supports_justification" },
     "cold_start_variant": { "source_checkpoint": "problem", "reason_code": "solution_as_problem", "target": "persona" },
     "priority_exception": { "checkpoint": "problem" },

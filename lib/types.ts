@@ -249,6 +249,17 @@ export const JudgmentRulesSchema = z
     coherence_scope_scan: z.array(z.string()).optional(),
     /** J4 coherence caps, answer path — declared separately on purpose */
     coherence_scope_answer: z.array(z.string()).optional(),
+    /**
+     * Fix round 5, item 3: halves that say a checkpoint's material is linked to
+     * THIS problem. When an answer's own cause is coherence_mismatch (it is a
+     * different matter from the detected problem), such a half reported present
+     * contradicts the model's own finding, so it is resolved toward the finding:
+     * present becomes unclear. Context's halves ("where", "when") are not
+     * listed, by the order: demoting them would also move the fuse. So an
+     * off-frame context answer can still light them, which is why the context
+     * all-lit line was held (docs/fixround5_battles.md).
+     */
+    answer_coherence_demotes: z.array(z.string()).optional(),
     /** role1_required: a source of the disqualifying role cannot satisfy this checkpoint */
     dual_role: z
       .object({ checkpoint: z.string(), disqualifying_role: z.literal("supports_justification") })

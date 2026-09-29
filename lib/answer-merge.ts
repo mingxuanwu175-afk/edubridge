@@ -177,6 +177,28 @@ export interface AnswerAssessment {
  * once claimed it could rely on ordering; it could not, and since fix round 2
  * every cause write there asks lib/cause-priority.ts instead.)
  */
+/**
+ * Fix round 5, item 3. An answer whose own cause is coherence_mismatch was
+ * found to be a different matter from the detected problem; a half that says
+ * the material is linked to THAT problem (the pack lists them:
+ * judgment_rules.answer_coherence_demotes) cannot also be present. The model
+ * contradicting its own finding resolves toward the finding, capped at
+ * unclear — the host reconciles, the model is not asked to be consistent
+ * (CLAUDE.md, repair discipline). Everything downstream reads the result: the
+ * board merge, the dots, question targeting and the reply. A half the draft
+ * already lit stays lit, because the board merge never lowers a state.
+ */
+export function demoteOnCoherence(
+  subElements: Record<string, "present" | "absent" | "unclear">,
+  cause: AnswerCause | null,
+  demotes: readonly string[] | undefined
+): Record<string, "present" | "absent" | "unclear"> {
+  if (cause !== "coherence_mismatch" || !demotes?.length) return subElements;
+  const out = { ...subElements };
+  for (const id of demotes) if (out[id] === "present") out[id] = "unclear";
+  return out;
+}
+
 export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   const { checkpointId, ai, answers, draftText, frame, rules } = input;
 
@@ -269,7 +291,7 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
     sourceAnswerId: status === "satisfied" ? source?.id ?? null : null,
     // Reported whatever the verdict: a refused answer that supplied one half
     // is exactly the case the rejection copy and the next question need.
-    subElements: ai.sub_elements ?? {},
+    subElements: demoteOnCoherence(ai.sub_elements ?? {}, cause, rules.answer_coherence_demotes),
     cause,
     applied,
   };

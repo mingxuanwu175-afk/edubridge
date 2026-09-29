@@ -1,0 +1,43 @@
+{
+  "source": {
+    "fa": [
+      "fa-battle-2026-09-29T07-59-15-444Z.json",
+      "fa-battle-2026-09-29T09-01-46-538Z.json",
+      "fa-battle-2026-09-29T10-27-09-217Z.json"
+    ],
+    "note": "union of the three 2026-09-29 Sonnet 5 FA columns on the pre-round-5 merge; demotes is content/criteria/A1.json judgment_rules.answer_coherence_demotes"
+  },
+  "demotes": [
+    "sub:evidence.supports_problem",
+    "sub:justification.linked_to_problem"
+  ],
+  "fa": {
+    "FA-1_artifact_on_frame": [
+      "missing/artifact_reference"
+    ],
+    "FA-2_first_hand_observation": [
+      "satisfied/-"
+    ],
+    "FA-3_artifact_off_frame": [
+      "missing/coherence_mismatch"
+    ],
+    "FA-4_bare_fragment": [
+      "missing/-"
+    ],
+    "FA-5_artifact_on_frame_variant": [
+      "missing/artifact_reference"
+    ],
+    "FA-6_fragment_read_in_context": [
+      "missing/-"
+    ],
+    "FA-7_accumulated_fragments": [
+      "satisfied/-"
+    ],
+    "FA-8_survey_aggregate_persona": [
+      "missing/-"
+    ],
+    "FA-9_named_person_with_attribute": [
+      "satisfied/-"
+    ]
+  }
+}
