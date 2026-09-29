@@ -4,6 +4,18 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### FIX ROUND 5: batch 9's loose ends (2026-09-29)
+
+Ledger: `docs/fixround5_battles.md`. Ten agents checked every line on the round's final tree, through the real code.
+- **Copy batch 10 landed word for word** (the product owner approved all four):
+  - the card's new "the checkpoint as a whole isn't confirmed yet";
+  - a short-draft banner true on every screen ("if any questions are left");
+  - restates_cause as "Not yet confirmed: what happens if the problem stays unsolved";
+  - the teacher too-short line naming "the draft you scanned".
+- **The answer card no longer says "both parts were confirmed" under a row the scan found to be a different matter.** The request carries each checkpoint's scan cause (`boardCauses`); an older client is treated as coherence where it could be. Over such a board with every half lit, the card says the new line, not a sentence that denies the dot the answer just lit.
+- **An answer found to be a different matter cannot light "shows the problem happening" or "how the cost comes from this problem"**: the host demotes them to unclear. This is a merge change. The prediction came first: 0 of 81 control observations move. FA ×3 on Sonnet 5 held: 27/27 inside the control column, every gate green, the demotion never fired.
+- **Batch 9's justification and evidence all-lit lines landed; context is held again.** Context is exempt from the demotion by design, so an off-frame answer can light "where" and "when" itself, and the row would call confirmed the setting the card calls a different matter. This goes to the architect.
+
 ### Copy batch 9: the all-lit lines, restates_cause, the short-draft banner (2026-09-29)
 
 Ledger: `docs/fixround4_battles.md`, section "Copy batch 9". Ten agents checked every line through the real code.
