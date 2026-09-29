@@ -1,0 +1,129 @@
+{
+  "_note": "docs/copy_batches_en.md Batch 7c and Batch 8 (low_information_row lands with fix round 4 item 3), landed word for word by scripts/land-copy-batch.mjs.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "en copy \"Batch 7c\": feedback/A1.json by_cause.context.coherence_mismatch",
+      "count": {
+        "test/recording/a1-recording.txt": 4
+      },
+      "from": "\"A situation was detected, but it describes a different matter from the problem stated in your text.\"",
+      "to": "\"A setting was detected, but it's a different matter from the problem that was detected.\""
+    },
+    {
+      "why": "en copy \"Batch 7c\": feedback/A1.json by_cause.evidence.coherence_mismatch",
+      "count": {
+        "test/recording/a1-recording.txt": 3,
+        "test/recording/a1-replay.txt": 12
+      },
+      "from": "\"A source was detected, but it concerns a different matter from the problem stated in your text.\"",
+      "to": "\"A source was detected, but it's a different matter from the problem that was detected.\""
+    },
+    {
+      "why": "en copy \"Batch 7c\": feedback/A1.json by_cause.justification.coherence_mismatch",
+      "count": {
+        "test/recording/a1-replay.txt": 2
+      },
+      "from": "\"A consequence was detected, but it doesn't follow from the problem in your text.\"",
+      "to": "\"A consequence was detected, but it's a different matter from the problem that was detected.\""
+    },
+    {
+      "why": "en copy \"Batch 8\": feedback/A1.json by_cause.persona.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 12
+      },
+      "from": "\"Someone who might be the user was mentioned, but this scan couldn't confirm a specific person or group.\"",
+      "to": "\"Someone who might be the user was mentioned, but a specific person or group wasn't confirmed.\""
+    },
+    {
+      "why": "en copy \"Batch 8\": feedback/A1.json by_cause.problem.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 14
+      },
+      "from": "\"A difficulty was detected, but this scan couldn't confirm what's going wrong, or for whom.\"",
+      "to": "\"A difficulty was detected, but what's going wrong, or for whom, wasn't confirmed.\""
+    },
+    {
+      "why": "en copy \"Batch 8\": feedback/A1.json by_cause.context.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 22
+      },
+      "from": "\"A setting was detected, but this scan couldn't confirm it's the setting where the problem happens.\"",
+      "to": "\"A setting was detected, but it wasn't confirmed as the setting where the problem happens.\""
+    },
+    {
+      "why": "en copy \"Batch 8\": feedback/A1.json by_cause.evidence.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 2
+      },
+      "from": "\"Something that might be evidence was detected, but this scan couldn't confirm it as evidence other people can check that shows the problem happening.\"",
+      "to": "\"Something that might be evidence was detected, but it wasn't confirmed as evidence other people can check that shows the problem happening.\""
+    },
+    {
+      "why": "en copy \"Batch 8\": feedback/A1.json by_cause.problem.label_domain",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"The difficulty detected sits in a labelled field (“Frustrations:” or “Problems:”); this tool doesn't count that as a problem statement, and this scan couldn't confirm one elsewhere.\"",
+      "to": "\"The difficulty detected sits in a labelled field (“Frustrations:” or “Problems:”); this tool doesn't count that as a problem statement, and one elsewhere wasn't confirmed.\""
+    },
+    {
+      "why": "en copy \"Batch 8\": feedback/A1.json by_cause.persona.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 54
+      },
+      "from": "\"A person and a detail were each detected, but this scan couldn't confirm they're about the same user.\"",
+      "to": "\"A person and a detail were each detected, but they weren't confirmed to be about the same user.\""
+    },
+    {
+      "why": "en copy \"Batch 8\": feedback/A1.json by_cause.problem.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 29,
+        "test/recording/a1-replay.txt": 55
+      },
+      "from": "\"A difficulty and a user were each detected, but this scan couldn't confirm the difficulty is this user's.\"",
+      "to": "\"A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.\""
+    },
+    {
+      "why": "en copy \"Batch 8\": feedback/A1.json by_cause.context.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      },
+      "from": "\"A place and a time were each detected, but this scan couldn't confirm they're the same moment of use.\"",
+      "to": "\"A place and a time were each detected, but they weren't confirmed as the same moment of use.\""
+    },
+    {
+      "why": "en copy \"Batch 8\": feedback/A1.json by_cause.justification.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 50
+      },
+      "from": "\"A consequence and the problem were each detected, but this scan couldn't confirm the consequence comes from that problem.\"",
+      "to": "\"A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.\""
+    },
+    {
+      "why": "en copy \"Batch 8\": feedback/A1.json by_cause.evidence.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 58
+      },
+      "from": "\"A source and the problem were each detected, but this scan couldn't confirm the source shows that problem happening.\"",
+      "to": "\"A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.\""
+    },
+    {
+      "why": "en copy \"Batch 8\": feedback/A1.json justification.reason_codes.restates_cause",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 18
+      },
+      "from": "\"An explanation of why the problem happens was detected, but this scan couldn't confirm what happens if it stays unsolved.\"",
+      "to": "\"An explanation of why the problem happens was detected, but what happens if it stays unsolved wasn't confirmed.\""
+    }
+  ]
+}
