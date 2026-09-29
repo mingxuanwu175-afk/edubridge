@@ -1,0 +1,48 @@
+{
+  "_note": "Copy batch 10 (docs/copy_batches_{zh,en}.md), landed word for word by scripts/land-copy-batch.mjs with counts from the base recordings. Only restates_cause appears in the recordings; ui.revise.whole_unconfirmed is a new key used by fix round 5 item 2 (nothing reads it yet), and low_information.body and teacher.too_short are UI copy that appears in neither recording.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "zh copy \"第十批 · 答题卡新句、短稿提示、restates_cause、老师层太短——**待产品负责人逐字点头（他转发修复轮五即为同意）**\": ui.zh.json low_information.body",
+      "count": {},
+      "from": "\"扫描还给不出有用的判断。先回答下面的问题，草稿写多了再贴进来重新扫描。\"",
+      "to": "\"扫描还给不出有用的判断。还有题的话先答题，草稿写多了再扫描一次。\""
+    },
+    {
+      "why": "zh copy \"第十批 · 答题卡新句、短稿提示、restates_cause、老师层太短——**待产品负责人逐字点头（他转发修复轮五即为同意）**\": ui.zh.json teacher.too_short",
+      "count": {},
+      "from": "\"草稿不够 25 个字（英文 25 个词），还没检查老师的要求。写够了再扫描一次。\"",
+      "to": "\"扫描的那份草稿不够 25 个字（英文 25 个词），还没检查老师的要求。写够了再扫描一次。\""
+    },
+    {
+      "why": "zh copy \"第十批 · 答题卡新句、短稿提示、restates_cause、老师层太短——**待产品负责人逐字点头（他转发修复轮五即为同意）**\": feedback/A1.json justification.reason_codes.restates_cause",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 27
+      },
+      "from": "\"检测到了一段讲原因的话，但没能确认不解决会怎样。\"",
+      "to": "\"还没能确认：不解决会怎样。\""
+    },
+    {
+      "why": "en copy \"Batch 10 · the answer card's new line, the short-draft banner, restates_cause, the teacher too-short line — **pending the product owner's word-for-word OK (forwarding fix round 5 is his OK)**\": ui.json low_information.body",
+      "count": {},
+      "from": "\"The scan can't say anything useful yet. Answer the question below, then paste a longer draft and scan again.\"",
+      "to": "\"The scan can't say anything useful yet. If any questions are left, answer them first, then write more in your draft and scan again.\""
+    },
+    {
+      "why": "en copy \"Batch 10 · the answer card's new line, the short-draft banner, restates_cause, the teacher too-short line — **pending the product owner's word-for-word OK (forwarding fix round 5 is his OK)**\": ui.json teacher.too_short",
+      "count": {},
+      "from": "\"Your draft is under 25 words, so your teacher's requirements weren't checked yet. Write more, then scan again.\"",
+      "to": "\"The draft you scanned was under 25 words, so your teacher's requirements weren't checked yet. Write more, then scan again.\""
+    },
+    {
+      "why": "en copy \"Batch 10 · the answer card's new line, the short-draft banner, restates_cause, the teacher too-short line — **pending the product owner's word-for-word OK (forwarding fix round 5 is his OK)**\": feedback/A1.json justification.reason_codes.restates_cause",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 27
+      },
+      "from": "\"A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.\"",
+      "to": "\"Not yet confirmed: what happens if the problem stays unsolved.\""
+    }
+  ]
+}

@@ -825,6 +825,13 @@ export const UiCopySchema = z.object({
     sub_element_partial: z.string(),
     sub_element_open_only: z.string(),
     sub_element_join: z.string(),
+    /**
+     * Fix round 5, item 2 (copy batch 10): every half is lit on the board but
+     * the scan found this checkpoint to be a different matter, so neither "both
+     * parts were confirmed" nor a line denying a lit half may show. Confirms no
+     * half and denies none.
+     */
+    whole_unconfirmed: z.string(),
     // S2-J2, provisional. ONE sentence true of both stop states.
     _status_stopped: z.string().optional(),
     stopped: z.string(),

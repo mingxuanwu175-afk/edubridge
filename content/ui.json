@@ -73,11 +73,12 @@
     "sub_element_partial": "Confirmed by this answer: {landed}. Still open: {open}.",
     "sub_element_open_only": "Still open after this answer: {open}.",
     "sub_element_join": " and ",
-    "stopped": "That is as far as the questions go for this checkpoint this round. It stays open — edit your draft and scan again to pick it up from the new text."
+    "stopped": "That is as far as the questions go for this checkpoint this round. It stays open — edit your draft and scan again to pick it up from the new text.",
+    "whole_unconfirmed": "Your answer was read, and the checkpoint as a whole isn't confirmed yet."
   },
   "low_information": {
     "title": "Not much to read yet",
-    "body": "The scan can't say anything useful yet. Answer the question below, then paste a longer draft and scan again."
+    "body": "The scan can't say anything useful yet. If any questions are left, answer them first, then write more in your draft and scan again."
   },
   "degraded": {
     "banner_title": "AI checking is unavailable right now",
@@ -158,7 +159,7 @@
     "heading": "Your teacher also asked for",
     "check_yourself": "Check this yourself",
     "failed": "Your teacher's requirements couldn't be checked this time; the green ticks aren't affected. Scan again.",
-    "too_short": "Your draft is under 25 words, so your teacher's requirements weren't checked yet. Write more, then scan again.",
+    "too_short": "The draft you scanned was under 25 words, so your teacher's requirements weren't checked yet. Write more, then scan again.",
     "checking": "Checking your teacher's requirements…",
     "whole_piece": "The whole piece",
     "legend_green": "Green tick: an official-criteria requirement, confirmed (this tool's judgment, not your teacher's).",

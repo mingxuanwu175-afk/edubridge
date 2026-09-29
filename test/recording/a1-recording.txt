@@ -8644,7 +8644,7 @@ sha256: 015313fdcaabfc37b9e217b775626ff9648265a4e4dc96d2599da4a7695b4f61
 }
 
 == scan.results (runQuickScan output, en then zh) ==
-sha256: 3894e40f5cd867a38acd23f8552586b53061a5975a57e665ee112acaef13ad1a
+sha256: b2aae16d5f6ea5e2b9161557607580b3a060d88feb0530b3dfaba27a6069aa03
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -8870,7 +8870,7 @@ sha256: 3894e40f5cd867a38acd23f8552586b53061a5975a57e665ee112acaef13ad1a
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
+        "rationale": "Not yet confirmed: what happens if the problem stays unsolved.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "restates_cause",
@@ -8955,7 +8955,7 @@ sha256: 3894e40f5cd867a38acd23f8552586b53061a5975a57e665ee112acaef13ad1a
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "检测到了一段讲原因的话，但没能确认不解决会怎样。",
+        "rationale": "还没能确认：不解决会怎样。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "restates_cause",
@@ -10964,7 +10964,7 @@ sha256: 3894e40f5cd867a38acd23f8552586b53061a5975a57e665ee112acaef13ad1a
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
+        "rationale": "Not yet confirmed: what happens if the problem stays unsolved.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "restates_cause",
@@ -11049,7 +11049,7 @@ sha256: 3894e40f5cd867a38acd23f8552586b53061a5975a57e665ee112acaef13ad1a
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "检测到了一段讲原因的话，但没能确认不解决会怎样。",
+        "rationale": "还没能确认：不解决会怎样。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "restates_cause",
@@ -13297,7 +13297,7 @@ sha256: 3894e40f5cd867a38acd23f8552586b53061a5975a57e665ee112acaef13ad1a
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: 69b08e2e03b511438405b82bc6236e11250fa7cc25685b26980bb75d184b780a
+sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -13903,7 +13903,7 @@ sha256: 69b08e2e03b511438405b82bc6236e11250fa7cc25685b26980bb75d184b780a
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
+        "rationale": "Not yet confirmed: what happens if the problem stays unsolved.",
         "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
         "subElementsDefined": [
           {
@@ -14005,7 +14005,7 @@ sha256: 69b08e2e03b511438405b82bc6236e11250fa7cc25685b26980bb75d184b780a
     "",
     "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
     "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
-    "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
+    "Not yet confirmed: what happens if the problem stays unsolved.",
     "A claim that many people are affected was detected, but not where that number comes from."
   ]
 }
@@ -14140,7 +14140,7 @@ sha256: 69b08e2e03b511438405b82bc6236e11250fa7cc25685b26980bb75d184b780a
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "检测到了一段讲原因的话，但没能确认不解决会怎样。",
+        "rationale": "还没能确认：不解决会怎样。",
         "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
         "subElementsDefined": [
           {
@@ -14242,7 +14242,7 @@ sha256: 69b08e2e03b511438405b82bc6236e11250fa7cc25685b26980bb75d184b780a
     "",
     "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
     "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
-    "检测到了一段讲原因的话，但没能确认不解决会怎样。",
+    "还没能确认：不解决会怎样。",
     "检测到了\"影响很多人\"这类说法，但没检测到这个数是怎么来的。"
   ]
 }
@@ -19705,7 +19705,7 @@ sha256: 69b08e2e03b511438405b82bc6236e11250fa7cc25685b26980bb75d184b780a
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
+        "rationale": "Not yet confirmed: what happens if the problem stays unsolved.",
         "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
         "subElementsDefined": [
           {
@@ -19803,7 +19803,7 @@ sha256: 69b08e2e03b511438405b82bc6236e11250fa7cc25685b26980bb75d184b780a
     "Someone who might be the user was mentioned, but a specific person or group wasn't confirmed.",
     "",
     "",
-    "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
+    "Not yet confirmed: what happens if the problem stays unsolved.",
     ""
   ]
 }
@@ -19936,7 +19936,7 @@ sha256: 69b08e2e03b511438405b82bc6236e11250fa7cc25685b26980bb75d184b780a
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "检测到了一段讲原因的话，但没能确认不解决会怎样。",
+        "rationale": "还没能确认：不解决会怎样。",
         "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
         "subElementsDefined": [
           {
@@ -20034,7 +20034,7 @@ sha256: 69b08e2e03b511438405b82bc6236e11250fa7cc25685b26980bb75d184b780a
     "提到了可能是使用者的人，但没能确认是一个具体的人或人群。",
     "",
     "",
-    "检测到了一段讲原因的话，但没能确认不解决会怎样。",
+    "还没能确认：不解决会怎样。",
     ""
   ]
 }

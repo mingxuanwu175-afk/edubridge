@@ -14,7 +14,15 @@
  * one-line replacement. After writing, every file is re-parsed and compared
  * with its old object: only the targeted leaves may differ, or nothing is kept.
  *
+ * A table may carry a third "why" column (copy batch 10 on). Its key cell may
+ * name the key with a prefix instead of a context line — `ui.<path>` (the
+ * language's ui file) or `rationale.<lang>.<path>` (the feedback pack) — and
+ * may carry a note after the key, e.g. （新键，`content/ui.zh.json`）; a file
+ * named in that note must be the file the key resolves to.
+ *
  * --skip holds lines back unedited (a line the truth check refused).
+ * --new names keys that do not exist yet and are created (a new key the batch
+ * introduces); any other missing key is still an error.
  * --declared writes the recording declarations: each replacement as JSON
  * literals, counted against the base commit's recordings; a field that occurs
  * in neither carries no count, which recording-compare.mjs checks as absence.
@@ -31,6 +39,7 @@ if (!lang || !heading) {
 const WRITE = rest.includes("--write");
 const arg = (name) => { const i = rest.indexOf(name); return i >= 0 ? rest[i + 1] : null; };
 const SKIP = new Set((arg("--skip") ?? "").split(",").filter(Boolean));
+const NEW = new Set((arg("--new") ?? "").split(",").filter(Boolean));
 const BASE = arg("--base");
 const DECLARED_OUT = arg("--declared");
 
@@ -42,7 +51,26 @@ const section = doc.slice(start, next < 0 ? doc.length : next);
 
 const rows = [];
 let ctx = null;
-for (const line of section.split("\n")) {
+let cols = 2;
+const lines = section.split("\n");
+const UI_FILE = lang === "zh" ? "content/ui.zh.json" : "content/ui.json";
+for (const [li, line] of lines.entries()) {
+  // a table header (the line before its |---| separator) sets the column count
+  if (line.startsWith("|") && /^\|[-| :]+\|$/.test(lines[li + 1] ?? "")) { cols = line.split("|").length - 2; continue; }
+  if (cols === 3 && line.startsWith("|")) {
+    const r3 = /^\| `([^`]+)`([^|]*)\| (.+?) \| (.+?) \|$/.exec(line);
+    if (!r3) continue;
+    const [, key, note, text] = r3;
+    const named = /`(content\/[^`]+\.json)`/.exec(note)?.[1] ?? null;
+    let target = null;
+    if (key.startsWith("ui.")) target = { file: UI_FILE, base: null, key: key.slice(3) };
+    else if (key.startsWith(`rationale.${lang}.`)) target = { file: "content/feedback/A1.json", base: `rationale.${lang}`, key: key.slice(`rationale.${lang}.`.length) };
+    else if (ctx) target = { file: ctx.file, base: ctx.base, key };
+    if (!target) throw new Error(`cannot place key ${key}`);
+    if (named && named !== target.file) throw new Error(`${key}: its note names ${named}, the key resolves to ${target.file}`);
+    rows.push({ ...target, text });
+    continue;
+  }
   const fileM = /`(content\/[^`]+\.json)`(?:\s*›\s*`([^`]+)`)?/.exec(line);
   if (!line.startsWith("|") && fileM) ctx = { file: fileM[1], base: fileM[2] ?? null };
   const inline = /^\| `(content\/[^`]+\.json)` › `([^`]+)` \| (.+?) \|$/.exec(line);
@@ -103,11 +131,13 @@ for (const [file, rs] of byFile) {
       continue;
     }
     const [parent, leaf] = resolve(obj, file, r.base, r.key);
-    if (!(leaf in parent)) throw new Error(`${file} ${r.key}: key does not exist`);
-    if (typeof parent[leaf] !== "string") throw new Error(`${file} ${r.key}: not a string`);
-    const old = parent[leaf];
+    const creating = !(leaf in parent);
+    if (creating && !NEW.has(r.key)) throw new Error(`${file} ${r.key}: key does not exist`);
+    if (creating && !roundtrips) throw new Error(`${file} ${r.key}: a new key can only be created in a file that round-trips`);
+    if (!creating && typeof parent[leaf] !== "string") throw new Error(`${file} ${r.key}: not a string`);
+    const old = creating ? null : parent[leaf];
     const skipped = SKIP.has(r.key);
-    plan.push({ file, key: r.key, old, new: r.text, same: old === r.text, skipped });
+    plan.push({ file, key: r.key, old, new: r.text, same: old === r.text, skipped, created: creating });
     if (skipped || old === r.text) continue;
     parent[leaf] = r.text;
     if (!roundtrips) {
@@ -137,7 +167,8 @@ console.log(`${rows.length} rows parsed; ${plan.filter((p) => !p.same && !p.skip
 if (DECLARED_OUT && BASE) {
   const FILES = ["test/recording/a1-recording.txt", "test/recording/a1-replay.txt"];
   const base = Object.fromEntries(FILES.map((f) => [f, execFileSync("git", ["show", `${BASE}:${f}`], { maxBuffer: 1 << 26 }).toString("utf8")]));
-  const changes = plan.filter((p) => !p.same && !p.skipped).map((p) => {
+  // a created key has no old value to count; it is declared by its own entry if it records anywhere
+  const changes = plan.filter((p) => !p.same && !p.skipped && !p.created).map((p) => {
     const from = JSON.stringify(p.old), to = JSON.stringify(p.new);
     const count = {};
     for (const f of FILES) { const n = base[f].split(from).length - 1; if (n > 0) count[f] = n; }

@@ -95,7 +95,7 @@
         },
         "reason_codes": {
           "_status_restates_problem": "unreachable_by_construction_2026-08-07 — kept on purpose. Unreachability is a property of the current gate topology (J1.8 veto with a consequence token, L1 absence lock without one, cause-first copy on the distinct-span path), not of this sentence. Any future change to the lexicon or the veto's scope could revive the route, and an already-audited honest string catching it beats falling back to generic copy. test/honest_pipeline.test.ts pins the unreachability exhaustively, so a topology change turns the test red and forces a conscious re-ruling.",
-          "restates_cause": "A sentence giving a reason was detected, but what happens if the problem stays unsolved wasn't confirmed.",
+          "restates_cause": "Not yet confirmed: what happens if the problem stays unsolved.",
           "restates_problem": "The second statement here was read as the problem in different words — nothing was detected yet about what comes of it."
         }
       },
@@ -209,7 +209,7 @@
         },
         "reason_codes": {
           "_status_restates_problem": "unreachable_by_construction_2026-08-07 — 见 en 包同名键的说明；保留而非删除。",
-          "restates_cause": "检测到了一段讲原因的话，但没能确认不解决会怎样。",
+          "restates_cause": "还没能确认：不解决会怎样。",
           "restates_problem": "这里的第二句被读作问题的另一种说法——由它引出什么，这次扫描还没有检测到。"
         }
       },
