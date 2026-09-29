@@ -96,6 +96,12 @@ for (const [file, rs] of byFile) {
   const roundtrips = JSON.stringify(before, null, 2) + "\n" === text;
   let out = text;
   for (const r of rs) {
+    // a held line is never touched — nor resolved, since a new key that lands
+    // by another commit does not exist yet
+    if (SKIP.has(r.key)) {
+      plan.push({ file, key: r.key, old: null, new: r.text, same: false, skipped: true });
+      continue;
+    }
     const [parent, leaf] = resolve(obj, file, r.base, r.key);
     if (!(leaf in parent)) throw new Error(`${file} ${r.key}: key does not exist`);
     if (typeof parent[leaf] !== "string") throw new Error(`${file} ${r.key}: not a string`);

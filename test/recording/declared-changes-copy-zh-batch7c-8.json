@@ -1,0 +1,129 @@
+{
+  "_note": "docs/copy_batches_zh.md 第七批之三 and 第八批 (low_information_row lands with fix round 4 item 3), landed word for word by scripts/land-copy-batch.mjs.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "zh copy \"第七批之三\": feedback/A1.json by_cause.context.coherence_mismatch",
+      "count": {
+        "test/recording/a1-recording.txt": 4
+      },
+      "from": "\"检测到了一个场合，但它说的不是文中那个问题。\"",
+      "to": "\"检测到了一个场合，但它和检测到的那个问题不是一回事。\""
+    },
+    {
+      "why": "zh copy \"第七批之三\": feedback/A1.json by_cause.evidence.coherence_mismatch",
+      "count": {
+        "test/recording/a1-recording.txt": 3,
+        "test/recording/a1-replay.txt": 12
+      },
+      "from": "\"检测到了一个来源，但它说的不是文中那个问题。\"",
+      "to": "\"检测到了一个来源，但它和检测到的那个问题不是一回事。\""
+    },
+    {
+      "why": "zh copy \"第七批之三\": feedback/A1.json by_cause.justification.coherence_mismatch",
+      "count": {
+        "test/recording/a1-replay.txt": 2
+      },
+      "from": "\"检测到了一个后果，但它说的使用者或问题，和检测到的不是同一个。\"",
+      "to": "\"检测到了一个后果，但它和检测到的那个问题不是一回事。\""
+    },
+    {
+      "why": "zh copy \"第八批\": feedback/A1.json by_cause.persona.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 12
+      },
+      "from": "\"提到了可能是使用者的人，但这次扫描没能确认是一个具体的人或人群。\"",
+      "to": "\"提到了可能是使用者的人，但没能确认是一个具体的人或人群。\""
+    },
+    {
+      "why": "zh copy \"第八批\": feedback/A1.json by_cause.problem.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 14
+      },
+      "from": "\"检测到了一个困难，但这次扫描没能确认是哪件事出了问题、发生在谁身上。\"",
+      "to": "\"检测到了一个困难，但没能确认是哪件事出了问题、发生在谁身上。\""
+    },
+    {
+      "why": "zh copy \"第八批\": feedback/A1.json by_cause.context.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 22
+      },
+      "from": "\"检测到了一个场合，但这次扫描没能确认它就是问题发生的场合。\"",
+      "to": "\"检测到了一个场合，但没能确认它就是问题发生的场合。\""
+    },
+    {
+      "why": "zh copy \"第八批\": feedback/A1.json by_cause.evidence.model_uncertain",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 2
+      },
+      "from": "\"检测到了可能算证据的东西，但这次扫描没能确认它是别人能核实、又显示问题正在发生的证据。\"",
+      "to": "\"检测到了可能算证据的东西，但没能确认它是别人能核实、又显示问题正在发生的证据。\""
+    },
+    {
+      "why": "zh copy \"第八批\": feedback/A1.json by_cause.problem.label_domain",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"检测到的困难写在「Frustrations:」「Problems:」这类标签栏里，这个工具不把它算作问题陈述，这次扫描也没能确认别处另有一句。\"",
+      "to": "\"检测到的困难写在「Frustrations:」「Problems:」这类标签栏里，这个工具不把它算作问题陈述，也没能确认别处另有一句。\""
+    },
+    {
+      "why": "zh copy \"第八批\": feedback/A1.json by_cause.persona.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 54
+      },
+      "from": "\"分别检测到了一个人和一个特征，但这次扫描没能确认说的是同一个使用者。\"",
+      "to": "\"分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。\""
+    },
+    {
+      "why": "zh copy \"第八批\": feedback/A1.json by_cause.problem.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 29,
+        "test/recording/a1-replay.txt": 55
+      },
+      "from": "\"分别检测到了一个困难和一个使用者，但这次扫描没能确认这个困难是这个使用者的。\"",
+      "to": "\"分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。\""
+    },
+    {
+      "why": "zh copy \"第八批\": feedback/A1.json by_cause.context.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 51
+      },
+      "from": "\"分别检测到了地点和时间，但这次扫描没能确认是同一个使用的时刻。\"",
+      "to": "\"分别检测到了地点和时间，但没能确认是同一个使用的时刻。\""
+    },
+    {
+      "why": "zh copy \"第八批\": feedback/A1.json by_cause.justification.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 50
+      },
+      "from": "\"分别检测到了一个后果和那个问题，但这次扫描没能确认后果是这个问题引出来的。\"",
+      "to": "\"分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。\""
+    },
+    {
+      "why": "zh copy \"第八批\": feedback/A1.json by_cause.evidence.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 58
+      },
+      "from": "\"分别检测到了一个来源和那个问题，但这次扫描没能确认这个来源显示了问题正在发生。\"",
+      "to": "\"分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。\""
+    },
+    {
+      "why": "zh copy \"第八批\": feedback/A1.json justification.reason_codes.restates_cause",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 18
+      },
+      "from": "\"检测到了问题为什么会发生的解释，但这次扫描没能确认不解决会怎样。\"",
+      "to": "\"检测到了问题为什么会发生的解释，但没能确认不解决会怎样。\""
+    }
+  ]
+}
