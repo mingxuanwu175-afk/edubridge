@@ -1,0 +1,32 @@
+import { defineConfig } from "vitest/config";
+import path from "node:path";
+
+/**
+ * The 2026-09 model bench (docs/model_bench_2026-09.md): the production battle
+ * runners and the entrance checks, unchanged, with the per-call meter as a
+ * setup file. A config of its own so the project suite never loads the meter.
+ * One file per invocation, one invocation at a time (the key and its rate
+ * window are shared; teacher calls do not retry):
+ *
+ *   BENCH_COLUMN=<label> BENCH_METER_OUT=test/results/bench-2609/<label>.meter.jsonl \
+ *   ANALYSIS_MODEL=<id> RUN_REGRESSION=1 \
+ *   npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/regression.test.ts
+ */
+export default defineConfig({
+  resolve: { alias: { "@": path.resolve(__dirname, "../..") } },
+  test: {
+    environment: "node",
+    root: path.resolve(__dirname, "../.."),
+    include: [
+      "test/regression.test.ts",
+      "test/answer-regression.test.ts",
+      "test/teacher-regression.test.ts",
+      "scripts/bench/aprobe.test.ts",
+      "scripts/bench/acell.test.ts",
+      "scripts/bench/awarm.test.ts",
+      "scripts/bench/ameter.test.ts",
+    ],
+    setupFiles: ["scripts/bench/anthropic-meter.ts"],
+    fileParallelism: false,
+  },
+});

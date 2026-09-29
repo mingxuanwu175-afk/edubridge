@@ -1,0 +1,184 @@
+import { appendFileSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { execFileSync } from "node:child_process";
+import { expect } from "vitest";
+import { loadEnvLocal } from "../../test/helpers/env";
+import { getAnthropicClient } from "@/lib/ai/client";
+import { analysisModel } from "@/lib/env";
+
+/**
+ * The 2026-09 model bench's meter (docs/model_bench_2026-09.md). A vitest setup
+ * file, used only by scripts/bench/anthropic.vitest.config.ts: the production
+ * battle runners and the entrance checks run unchanged, and every model call
+ * they make through the production client is recorded here, one JSONL line
+ * each, appended before the next call fires.
+ *
+ * What the runners do not keep and the order needs:
+ *  - latency to the parsed BODY (the clock stops after `await create()`; the
+ *    SDK's own timings stop at the headers — a past bench defect);
+ *  - every HTTP attempt inside one create() — SDK retries, 429s, 5xx — through
+ *    a fetch wrapper, so a retried timeout cannot pass for one slow success;
+ *  - the model that actually answered (response.model), not only the one asked;
+ *  - usage (tokens, thinking included) and stop_reason;
+ *  - whether effort was sent.
+ *
+ * Haiku 4.5 rejects `output_config.effort` with a 400, and production sends it
+ * on every call. The order says the bench path does not send it for Haiku, so
+ * this wrapper removes that one key for claude-haiku-* and records
+ * effortSent=false; every other model's request is passed through untouched.
+ * Production code is not changed by the bench.
+ *
+ * Off unless BENCH_COLUMN is set; BENCH_METER_OUT names the JSONL file.
+ */
+
+const COLUMN = process.env.BENCH_COLUMN;
+const OUT = process.env.BENCH_METER_OUT;
+
+/** One HTTP attempt; what went on the wire is read from the body itself, not from our own flag. */
+type Attempt = { status: number | null; ms: number; modelOnWire: string | null; effortOnWire: boolean | null; error?: string };
+
+function onWire(init: RequestInit | undefined): { modelOnWire: string | null; effortOnWire: boolean | null } {
+  if (typeof init?.body !== "string") return { modelOnWire: null, effortOnWire: null };
+  try {
+    const b = JSON.parse(init.body) as { model?: string; output_config?: Record<string, unknown> };
+    return { modelOnWire: b.model ?? null, effortOnWire: Boolean(b.output_config && "effort" in b.output_config) };
+  } catch {
+    return { modelOnWire: null, effortOnWire: null };
+  }
+}
+type Ctx = { attempts: Attempt[] };
+
+/** Which call site built the request, read from its max_tokens (lib/ai/*). */
+function kindOf(maxTokens: unknown): string {
+  switch (maxTokens) {
+    case 8000: return "scan";
+    case 4000: return "answer";
+    case 2000: return "teacher";
+    case 300: return "hint";
+    default: return `other:${String(maxTokens)}`;
+  }
+}
+
+function git(args: string[]): string {
+  try {
+    return execFileSync("git", args, { encoding: "utf8" }).trim();
+  } catch {
+    return "unknown";
+  }
+}
+
+if (COLUMN) {
+  if (!OUT) throw new Error("BENCH_COLUMN is set without BENCH_METER_OUT");
+  // before loadEnvLocal: was the key already in the shell? (never its value)
+  const keyInShell = process.env.ANTHROPIC_API_KEY !== undefined;
+  loadEnvLocal();
+  mkdirSync(dirname(OUT), { recursive: true });
+  // The meter must never change what the runner sees: a failed append (a
+  // locked file, a full disk) is reported on stderr, never thrown into the
+  // promise the call site awaits — that would turn a good reply into a failure
+  // and fire a paid repair call.
+  const write = (rec: object) => {
+    try {
+      appendFileSync(OUT, JSON.stringify(rec) + "\n", "utf8");
+    } catch (err) {
+      console.error(`[bench-meter] RECORD LOST (${err instanceof Error ? err.message : String(err)}):`, JSON.stringify(rec).slice(0, 300));
+    }
+  };
+
+  // The SDK captures fetch when the client is built, so wrap it first.
+  const als = new AsyncLocalStorage<Ctx>();
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+    const ctx = als.getStore();
+    const wire = onWire(init);
+    const t0 = performance.now();
+    try {
+      const res = await realFetch(input, init);
+      ctx?.attempts.push({ status: res.status, ms: Math.round(performance.now() - t0), ...wire });
+      return res;
+    } catch (err) {
+      ctx?.attempts.push({ status: null, ms: Math.round(performance.now() - t0), ...wire, error: err instanceof Error ? err.name : "error" });
+      throw err;
+    }
+  }) as typeof fetch;
+
+  const client = getAnthropicClient();
+  const dirty = git(["status", "--porcelain", "--", "lib", "content", "test/fixtures", "test/helpers", "app"]);
+  write({
+    meta: true,
+    t: new Date().toISOString(),
+    column: COLUMN,
+    file: expect.getState().testPath ?? null,
+    head: git(["rev-parse", "HEAD"]),
+    judgmentTreeClean: dirty === "",
+    analysisModel: analysisModel(),
+    analysisEffortEnv: process.env.ANALYSIS_EFFORT ?? null,
+    baseHost: new URL(client.baseURL).host,
+    keySource: keyInShell ? "shell" : ".env.local",
+  });
+
+  const messages = client.messages;
+  const original = messages.create.bind(messages) as (p: unknown, o?: unknown) => Promise<unknown>;
+  (messages as unknown as { create: unknown }).create = (params: Record<string, unknown>, options?: unknown) => {
+    const requestedModel = String(params.model);
+    const oc = params.output_config as Record<string, unknown> | undefined;
+    let sent = params;
+    let effortSent = Boolean(oc && "effort" in oc);
+    if (/^claude-haiku-/.test(requestedModel) && oc && "effort" in oc) {
+      const { effort: _dropped, ...rest } = oc;
+      void _dropped;
+      sent = { ...params, output_config: rest };
+      effortSent = false;
+    }
+    const ctx: Ctx = { attempts: [] };
+    const base = {
+      t: new Date().toISOString(),
+      column: COLUMN,
+      test: expect.getState().currentTestName ?? null,
+      kind: kindOf(params.max_tokens),
+      requestedModel,
+      effortSent,
+    };
+    const t0 = performance.now();
+    return als.run(ctx, () => original(sent, options)).then(
+      (res) => {
+        const r = res as {
+          model?: string;
+          stop_reason?: string;
+          usage?: Record<string, unknown> & { output_tokens_details?: { thinking_tokens?: number } };
+          content?: Array<{ type: string; text?: string }>;
+        };
+        write({
+          ...base,
+          ok: true,
+          ms: Math.round(performance.now() - t0),
+          responseModel: r.model ?? null,
+          stop_reason: r.stop_reason ?? null,
+          usage: {
+            input: r.usage?.input_tokens ?? null,
+            output: r.usage?.output_tokens ?? null,
+            cacheWrite: r.usage?.cache_creation_input_tokens ?? null,
+            cacheRead: r.usage?.cache_read_input_tokens ?? null,
+            thinking: r.usage?.output_tokens_details?.thinking_tokens ?? null,
+          },
+          blocks: (r.content ?? []).map((b) => b.type),
+          attempts: ctx.attempts,
+        });
+        return res;
+      },
+      (err: unknown) => {
+        const e = err as { status?: number; name?: string; message?: string };
+        write({
+          ...base,
+          ok: false,
+          ms: Math.round(performance.now() - t0),
+          status: e?.status ?? null,
+          error: `${e?.name ?? "Error"}: ${String(e?.message ?? err).slice(0, 200)}`,
+          attempts: ctx.attempts,
+        });
+        throw err;
+      }
+    );
+  };
+}

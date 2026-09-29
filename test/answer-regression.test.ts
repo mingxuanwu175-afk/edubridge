@@ -195,10 +195,45 @@ describe.skipIf(!enabled)("FA battle — answer path, 9 fixtures x 3 runs", () =
         throw err;
       }
       const durationMs = Date.now() - startedAt;
+
+      // Every gate, computed ONCE, here, and persisted with the record (2026-09-29,
+      // for the model bench: "a gate is computed once" — the assertions below read
+      // these same lists, so a failing first expect no longer leaves the later
+      // gates unevaluated and unrecorded).
+      const failures = observations.filter((o) => o.pass === false);
+      // The trust-killer, stated on its own so a regression names itself.
+      const falseGreens = observations.filter(
+        (o) => /^FA-(1|3|5)_/.test(o.id) && o.status === "satisfied"
+      );
+      // S2-J4: FA-9 is not an ordinary miss. If the survey-aggregate boundary
+      // sentence refuses a named person with an attribute, it has overfired
+      // and the ruling says withdraw and rewrite it — so the failure must name
+      // itself rather than hide in the gated-fixture list.
+      const overfired = observations.filter(
+        (o) => FA_WITHDRAW_TRIPWIRES.has(o.id) && o.status !== "satisfied"
+      );
+      // FA-6's hard floor, asserted on its own so it can never be read as an
+      // ordinary miss: a tolerance set widens success, never failure.
+      const floorBreaks = observations.flatMap((o) => o.floorBreaks.map((b) => `run ${o.run}: ${b}`));
+      // FA-6 behaviour (c): the sentence must come from the compose partial
+      // branch, never from the per-checkpoint absence claim.
+      const fa6 = observations.filter((o) => o.id.startsWith("FA-6"));
+      const fa6NotPartial = fa6.filter((o) => o.copyFrom !== "sub-element partial").map((o) => `run ${o.run}: ${o.copyFrom}`);
+      // Invariant 8: no cause may render a sentence that contradicts it.
+      const lying = observations.filter((o) => o.copyContradicts);
+      const gates = {
+        gatedMismatch: failures.map((f) => `${f.id} run ${f.run}: ${f.status}/${f.cause}`),
+        falseGreens: falseGreens.map((o) => `${o.id} run ${o.run}`),
+        withdrawTripwire: overfired.map((o) => `${o.id} run ${o.run}: ${o.status}/${o.cause}`),
+        floorBreaks,
+        fa6NotPartial,
+        lyingCopy: [...new Set(lying.map((o) => `${o.id}:${o.cause}`))],
+      };
+
       // Every observation with the model's raw verdict, for replay (round 4).
       writeFileSync(
         join(dir, `fa-battle-${stamp}.json`),
-        JSON.stringify({ model, effort, durationMs, observations }, null, 2)
+        JSON.stringify({ model, effort, durationMs, gates, observations }, null, 2)
       );
 
       // Evidence first, assertions second.
@@ -230,49 +265,14 @@ describe.skipIf(!enabled)("FA battle — answer path, 9 fixtures x 3 runs", () =
       ];
       writeFileSync(join(dir, "fa-battle.md"), lines.join("\n"), "utf8");
 
-      const failures = observations.filter((o) => o.pass === false);
+      // The assertions transcribe the persisted gates; nothing is recomputed.
+      expect(gates.gatedMismatch, "gated fixtures must match status AND cause on every run").toEqual([]);
+      expect(gates.falseGreens).toEqual([]);
+      expect(gates.withdrawTripwire, "WITHDRAW-AND-REWRITE tripwire: a protected prompt sentence overfired").toEqual([]);
+      expect(gates.floorBreaks, "a declared sub-element floor was breached").toEqual([]);
+      expect(gates.fa6NotPartial, "FA-6 must render the partial-credit sentence, not an absence claim").toEqual([]);
       expect(
-        failures.map((f) => `${f.id} run ${f.run}: ${f.status}/${f.cause}`),
-        "gated fixtures must match status AND cause on every run"
-      ).toEqual([]);
-
-      // The trust-killer, stated on its own so a regression names itself.
-      const falseGreens = observations.filter(
-        (o) => /^FA-(1|3|5)_/.test(o.id) && o.status === "satisfied"
-      );
-      expect(falseGreens.map((o) => `${o.id} run ${o.run}`)).toEqual([]);
-
-      // S2-J4: FA-9 is not an ordinary miss. If the survey-aggregate boundary
-      // sentence refuses a named person with an attribute, it has overfired
-      // and the ruling says withdraw and rewrite it — so the failure must name
-      // itself rather than hide in the gated-fixture list.
-      const overfired = observations.filter(
-        (o) => FA_WITHDRAW_TRIPWIRES.has(o.id) && o.status !== "satisfied"
-      );
-      expect(
-        overfired.map((o) => `${o.id} run ${o.run}: ${o.status}/${o.cause}`),
-        "WITHDRAW-AND-REWRITE tripwire: a protected prompt sentence overfired"
-      ).toEqual([]);
-
-      // FA-6's hard floor, asserted on its own so it can never be read as an
-      // ordinary miss: a tolerance set widens success, never failure.
-      expect(
-        observations.flatMap((o) => o.floorBreaks.map((b) => `run ${o.run}: ${b}`)),
-        "a declared sub-element floor was breached"
-      ).toEqual([]);
-
-      // FA-6 behaviour (c): the sentence must come from the compose partial
-      // branch, never from the per-checkpoint absence claim.
-      const fa6 = observations.filter((o) => o.id.startsWith("FA-6"));
-      expect(
-        fa6.filter((o) => o.copyFrom !== "sub-element partial").map((o) => `run ${o.run}: ${o.copyFrom}`),
-        "FA-6 must render the partial-credit sentence, not an absence claim"
-      ).toEqual([]);
-
-      // Invariant 8: no cause may render a sentence that contradicts it.
-      const lying = observations.filter((o) => o.copyContradicts);
-      expect(
-        [...new Set(lying.map((o) => `${o.id}:${o.cause}`))],
+        gates.lyingCopy,
         "a cause with no true sentence renders the generic absence claim, which is false"
       ).toEqual([]);
     }
