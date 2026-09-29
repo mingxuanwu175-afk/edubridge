@@ -28,6 +28,7 @@ const rationale = (lang: "en" | "zh") => {
       "tide.model_uncertain": t("Tide unsure."),
       "ember.model_uncertain": t("Ember unsure."),
     },
+    low_information_row: t("Too short, not checked."),
     orbit: block(t("Orbit")),
     tide: block(t("Tide")),
     ember: block(t("Ember")),

@@ -672,6 +672,10 @@ const RationaleLangSchema = z
     // "*.span_verification_failed". A cause hit outranks reason-code and
     // anchor-keyed copy — the truth of WHY outranks the guess of WHAT.
     by_cause: z.record(z.string(), z.string()).optional(),
+    // Fix round 4, item 3: the one line every row of a short (low_information)
+    // draft shows — no row there was checked, so none may say "not detected".
+    // Named here because the catchall would read it as a checkpoint block.
+    low_information_row: z.string(),
   })
   .catchall(RationalePerPointSchema);
 

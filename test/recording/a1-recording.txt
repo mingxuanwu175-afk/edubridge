@@ -8644,7 +8644,7 @@ sha256: 015313fdcaabfc37b9e217b775626ff9648265a4e4dc96d2599da4a7695b4f61
 }
 
 == scan.results (runQuickScan output, en then zh) ==
-sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
+sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -8661,12 +8661,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "No specific user was detected. Something to be made was detected, but not who would use it.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.persona.if_solution_as_problem",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -8674,12 +8674,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "No problem was detected, and nothing about who is running into what right now.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "solution_as_problem",
         "cause": null,
-        "rationaleKey": "cold_start.problem",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -8687,12 +8687,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "fallback",
-        "rationale": "No setting for the problem was detected — nothing about where or when.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.context",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -8700,12 +8700,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.justification",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -8713,12 +8713,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "No data, observations or other people's words were detected.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.evidence",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       }
     ],
@@ -8746,12 +8746,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到具体的使用者。检测到了要做什么东西，没检测到谁会用它。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.persona.if_solution_as_problem",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -8759,12 +8759,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "solution_as_problem",
         "cause": null,
-        "rationaleKey": "cold_start.problem",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -8772,12 +8772,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "fallback",
-        "rationale": "没检测到问题发生的场合，也没检测到在哪儿、什么时候。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.context",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -8785,12 +8785,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.justification",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -8798,12 +8798,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到数据、观察或别人的话。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.evidence",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       }
     ],
@@ -12291,12 +12291,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "No specific user was detected. The text doesn't yet say who this is for.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.persona.default",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12304,12 +12304,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "No problem was detected, and nothing about who is running into what right now.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.problem",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12317,12 +12317,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "No setting for the problem was detected — nothing about where or when.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.context",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12330,12 +12330,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.justification",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12343,12 +12343,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "fallback",
-        "rationale": "No data, observations or other people's words were detected.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.evidence",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       }
     ],
@@ -12376,12 +12376,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到具体的使用者。文字里还没写出这是为谁做的。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.persona.default",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12389,12 +12389,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.problem",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12402,12 +12402,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到问题发生的场合，也没检测到在哪儿、什么时候。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.context",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12415,12 +12415,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.justification",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12428,12 +12428,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "fallback",
-        "rationale": "没检测到数据、观察或别人的话。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.evidence",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       }
     ],
@@ -12461,12 +12461,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "No specific user was detected. The text doesn't yet say who this is for.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.persona.default",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12474,12 +12474,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "No problem was detected, and nothing about who is running into what right now.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.problem",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12487,12 +12487,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "No setting for the problem was detected — nothing about where or when.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.context",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12500,12 +12500,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.justification",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12513,12 +12513,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "No data, observations or other people's words were detected.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.evidence",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       }
     ],
@@ -12546,12 +12546,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到具体的使用者。文字里还没写出这是为谁做的。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.persona.default",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12559,12 +12559,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.problem",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12572,12 +12572,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到问题发生的场合，也没检测到在哪儿、什么时候。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.context",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12585,12 +12585,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.justification",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       },
       {
@@ -12598,12 +12598,12 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
         "status": "missing",
         "confidence": null,
         "source": "rules",
-        "rationale": "没检测到数据、观察或别人的话。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
         "cause": null,
-        "rationaleKey": "cold_start.evidence",
+        "rationaleKey": "low_information_row",
         "subElements": {}
       }
     ],
@@ -13297,7 +13297,7 @@ sha256: 881c7f339867eddf3d72b7113efb9dbac8ba13ea3d956e0baf9ed67dc24494ea
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
+sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -13325,7 +13325,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "No specific user was detected. Something to be made was detected, but not who would use it.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -13346,7 +13346,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "No problem was detected, and nothing about who is running into what right now.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -13367,7 +13367,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "No setting for the problem was detected — nothing about where or when.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A place and a time were each detected, but they weren't confirmed as the same moment of use.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -13388,7 +13388,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -13409,7 +13409,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "No data, observations or other people's words were detected.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -13480,7 +13480,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到具体的使用者。检测到了要做什么东西，没检测到谁会用它。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -13501,7 +13501,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -13522,7 +13522,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到问题发生的场合，也没检测到在哪儿、什么时候。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了地点和时间，但没能确认是同一个使用的时刻。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -13543,7 +13543,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -13564,7 +13564,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到数据、观察或别人的话。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -19739,7 +19739,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "No specific user was detected. The text doesn't yet say who this is for.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -19760,7 +19760,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "No problem was detected, and nothing about who is running into what right now.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -19781,7 +19781,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "No setting for the problem was detected — nothing about where or when.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A place and a time were each detected, but they weren't confirmed as the same moment of use.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -19802,7 +19802,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -19823,7 +19823,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "No data, observations or other people's words were detected.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -19894,7 +19894,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到具体的使用者。文字里还没写出这是为谁做的。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -19915,7 +19915,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -19936,7 +19936,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到问题发生的场合，也没检测到在哪儿、什么时候。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了地点和时间，但没能确认是同一个使用的时刻。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -19957,7 +19957,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -19978,7 +19978,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到数据、观察或别人的话。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -20049,7 +20049,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "No specific user was detected. The text doesn't yet say who this is for.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A person and a detail were each detected, but they weren't confirmed to be about the same user.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -20070,7 +20070,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "No problem was detected, and nothing about who is running into what right now.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -20091,7 +20091,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "No setting for the problem was detected — nothing about where or when.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A place and a time were each detected, but they weren't confirmed as the same moment of use.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -20112,7 +20112,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -20133,7 +20133,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
-        "rationale": "No data, observations or other people's words were detected.",
+        "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
         "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -20204,7 +20204,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到具体的使用者。文字里还没写出这是为谁做的。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了一个人和一个特征，但没能确认说的是同一个使用者。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -20225,7 +20225,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -20246,7 +20246,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到问题发生的场合，也没检测到在哪儿、什么时候。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了地点和时间，但没能确认是同一个使用的时刻。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -20267,7 +20267,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -20288,7 +20288,7 @@ sha256: 7c7d4a362ccc59e6743e7a993caecb418d111adbb970b061c1113b1227f43eef
         "status": "missing",
         "statusLabel": "还没完成",
         "subElements": [],
-        "rationale": "没检测到数据、观察或别人的话。",
+        "rationale": "草稿还太短，这一格还没检查。",
         "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
         "evidenceQuote": null,
         "typeLabels": [],
@@ -27054,7 +27054,7 @@ sha256: 8da58ddd12c288ede848da74cab9aca27fed2bc56acba73d33303078e2ac9c5a
 }
 
 == coverage (merge rule  <-  where it fired) ==
-sha256: c2ff50cd9aaff8e7f078bf10cd2bf7be1cf2482fe16b711f9eff17efa4519506
+sha256: 26375096fd7ca0f157d3bd4173cc0ded83d8ddc5e5812608d35e8556a1ed1501
 answer copy:all lit, unconfirmed  <-  X-all-lit
 answer copy:cause-keyed  <-  FA-1_artifact_on_frame, FA-3_artifact_off_frame, FA-5_artifact_on_frame_variant, FA-1_artifact_on_frame (no frame), FA-3_artifact_off_frame (no frame), FA-5_artifact_on_frame_variant (no frame), X-dual-role
 answer copy:degraded  <-  X-degraded
@@ -27086,9 +27086,7 @@ cause:model_uncertain  <-  F8_second_language.persona, F9_real_lowband_A.evidenc
 cause:span_verification_failed  <-  F2_causal_trap.problem, F4_full_pass.persona
 coherence over elements_unlinked  <-  F11_narrative_consequence.context
 cold_start.persona.default@full  <-  F5_cause_not_stake, B-nouns-only
-cold_start.persona.default@low_information  <-  B-url-only, B-empty
 cold_start.persona.if_solution_as_problem@full  <-  B-zh
-cold_start.persona.if_solution_as_problem@low_information  <-  F1_vague_intent
 degraded  <-  X-degraded, X-degraded-zh
 disallowed code dropped  <-  F8_second_language.persona
 dual role (missing)  <-  FE_BOTH_dual_role.evidence
@@ -27099,4 +27097,5 @@ J1.8 veto (restates_problem)  <-  F7_sourced_but_faceless.justification
 J1.8-b  <-  F8_second_language.justification, F9_real_lowband_A.justification, B-24-words.justification
 L1 reason code outranks model  <-  F3_selfrating_persona.evidence
 low_information  <-  F1_vague_intent, B-url-only, B-empty
+low_information_row@low_information  <-  F1_vague_intent, B-url-only, B-empty
 skip  <-  X-carry-and-skip.justification

@@ -31,6 +31,13 @@ export interface RationaleContext {
   coldStartReasonCode: string | null;
   /** whether the student text carries a statistic (quantified-unsourced variant) */
   textHasQuantifiedClaim: boolean;
+  /**
+   * Fix round 4, item 3: the draft is under the word threshold, so this row
+   * was set to missing without any check. It says exactly that — never a
+   * cold-start or missing line, which would claim a detection that never ran
+   * (and deny what the page shows, e.g. a user the draft names).
+   */
+  lowInformation?: boolean;
 }
 
 export interface ResolvedRationale {
@@ -51,6 +58,10 @@ export function resolveRationale(
   }
 
   const pack = feedback.rationale[lang];
+
+  if (ctx.lowInformation) {
+    return { key: "low_information_row", text: pack.low_information_row };
+  }
 
   if (ctx.coldStart) {
     const entry = pack.cold_start[ctx.pointId] as

@@ -1,0 +1,204 @@
+{
+  "_note": "Fix round 4, item 3: a short (low_information) draft's rows show low_information_row instead of cold-start 'not detected' lines. Declared from the design before comparing. The replay re-merges the battle's raw verdicts: F1 in three runs, no B-url-only or B-empty, no coverage section (first declared as the recording's counts, which was wrong; corrected before committing).",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "fix round 4 item 3: en cold_start.persona.default → low_information_row on a short draft's rows (result + view model)",
+      "from": "\"No specific user was detected. The text doesn't yet say who this is for.\"",
+      "to": "\"Your draft is still too short, so this checkpoint hasn't been checked yet.\"",
+      "rationaleKey": "low_information_row",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 0
+      }
+    },
+    {
+      "why": "fix round 4 item 3: en cold_start.persona.if_solution_as_problem → low_information_row on a short draft's rows (result + view model)",
+      "from": "\"No specific user was detected. Something to be made was detected, but not who would use it.\"",
+      "to": "\"Your draft is still too short, so this checkpoint hasn't been checked yet.\"",
+      "rationaleKey": "low_information_row",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: en cold_start.problem → low_information_row on a short draft's rows (result + view model)",
+      "from": "\"No problem was detected, and nothing about who is running into what right now.\"",
+      "to": "\"Your draft is still too short, so this checkpoint hasn't been checked yet.\"",
+      "rationaleKey": "low_information_row",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: en cold_start.context → low_information_row on a short draft's rows (result + view model)",
+      "from": "\"No setting for the problem was detected — nothing about where or when.\"",
+      "to": "\"Your draft is still too short, so this checkpoint hasn't been checked yet.\"",
+      "rationaleKey": "low_information_row",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: en cold_start.justification → low_information_row on a short draft's rows (result + view model)",
+      "from": "\"Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.\"",
+      "to": "\"Your draft is still too short, so this checkpoint hasn't been checked yet.\"",
+      "rationaleKey": "low_information_row",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: en cold_start.evidence → low_information_row on a short draft's rows (result + view model)",
+      "from": "\"No data, observations or other people's words were detected.\"",
+      "to": "\"Your draft is still too short, so this checkpoint hasn't been checked yet.\"",
+      "rationaleKey": "low_information_row",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: zh cold_start.persona.default → low_information_row on a short draft's rows (result + view model)",
+      "from": "\"没检测到具体的使用者。文字里还没写出这是为谁做的。\"",
+      "to": "\"草稿还太短，这一格还没检查。\"",
+      "rationaleKey": "low_information_row",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 0
+      }
+    },
+    {
+      "why": "fix round 4 item 3: zh cold_start.persona.if_solution_as_problem → low_information_row on a short draft's rows (result + view model)",
+      "from": "\"没检测到具体的使用者。检测到了要做什么东西，没检测到谁会用它。\"",
+      "to": "\"草稿还太短，这一格还没检查。\"",
+      "rationaleKey": "low_information_row",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: zh cold_start.problem → low_information_row on a short draft's rows (result + view model)",
+      "from": "\"没检测到问题是什么，也没检测到现在谁遇到了什么状况。\"",
+      "to": "\"草稿还太短，这一格还没检查。\"",
+      "rationaleKey": "low_information_row",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: zh cold_start.context → low_information_row on a short draft's rows (result + view model)",
+      "from": "\"没检测到问题发生的场合，也没检测到在哪儿、什么时候。\"",
+      "to": "\"草稿还太短，这一格还没检查。\"",
+      "rationaleKey": "low_information_row",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: zh cold_start.justification → low_information_row on a short draft's rows (result + view model)",
+      "from": "\"没检测到问题为什么重要的说法，也没检测到不解决会怎样。\"",
+      "to": "\"草稿还太短，这一格还没检查。\"",
+      "rationaleKey": "low_information_row",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: zh cold_start.evidence → low_information_row on a short draft's rows (result + view model)",
+      "from": "\"没检测到数据、观察或别人的话。\"",
+      "to": "\"草稿还太短，这一格还没检查。\"",
+      "rationaleKey": "low_information_row",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: result rationaleKey cold_start.persona.default → low_information_row",
+      "from": "\"cold_start.persona.default\"",
+      "to": "\"low_information_row\"",
+      "count": {
+        "test/recording/a1-recording.txt": 4,
+        "test/recording/a1-replay.txt": 0
+      }
+    },
+    {
+      "why": "fix round 4 item 3: result rationaleKey cold_start.persona.if_solution_as_problem → low_information_row",
+      "from": "\"cold_start.persona.if_solution_as_problem\"",
+      "to": "\"low_information_row\"",
+      "count": {
+        "test/recording/a1-recording.txt": 2,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: result rationaleKey cold_start.problem → low_information_row",
+      "from": "\"cold_start.problem\"",
+      "to": "\"low_information_row\"",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: result rationaleKey cold_start.context → low_information_row",
+      "from": "\"cold_start.context\"",
+      "to": "\"low_information_row\"",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: result rationaleKey cold_start.justification → low_information_row",
+      "from": "\"cold_start.justification\"",
+      "to": "\"low_information_row\"",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "fix round 4 item 3: result rationaleKey cold_start.evidence → low_information_row",
+      "from": "\"cold_start.evidence\"",
+      "to": "\"low_information_row\"",
+      "count": {
+        "test/recording/a1-recording.txt": 6,
+        "test/recording/a1-replay.txt": 6
+      }
+    },
+    {
+      "why": "coverage: the short-draft persona no longer takes the cold-start variant",
+      "line": "cold_start.persona.if_solution_as_problem@low_information  <-  F1_vague_intent",
+      "side": "base",
+      "count": {
+        "test/recording/a1-recording.txt": 1
+      }
+    },
+    {
+      "why": "coverage: nor the cold-start default",
+      "line": "cold_start.persona.default@low_information  <-  B-url-only, B-empty",
+      "side": "base",
+      "count": {
+        "test/recording/a1-recording.txt": 1
+      }
+    },
+    {
+      "why": "coverage: every short-draft row takes low_information_row",
+      "line": "low_information_row@low_information  <-  F1_vague_intent, B-url-only, B-empty",
+      "side": "working",
+      "count": {
+        "test/recording/a1-recording.txt": 1
+      }
+    }
+  ]
+}

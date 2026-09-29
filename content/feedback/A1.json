@@ -33,6 +33,7 @@
         "justification.elements_unlinked": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
         "evidence.elements_unlinked": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening."
       },
+      "low_information_row": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
       "cold_start": {
         "_when": "all five checkpoints missing; overrides all other rationale. persona uses the if_solution_as_problem variant when the problem checkpoint carries reason_code solution_as_problem (addendum v1.2 §7).",
         "persona": {
@@ -146,6 +147,7 @@
         "justification.elements_unlinked": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
         "evidence.elements_unlinked": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。"
       },
+      "low_information_row": "草稿还太短，这一格还没检查。",
       "cold_start": {
         "_when": "五项全部 missing 时触发，覆盖其他 rationale。当 problem 的 reason_code 为 solution_as_problem 时 persona 使用 if_solution_as_problem 变体（addendum v1.2 §7）。",
         "persona": {

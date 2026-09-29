@@ -115,6 +115,8 @@ export function runMockScan(
           ? reasonCodes[criterion.judgment_rules.cold_start_variant.source_checkpoint] ?? null
           : null,
         textHasQuantifiedClaim: numerals,
+        // fix round 4, item 3: same as the real pipeline — a short draft's rows were not checked
+        lowInformation: mode === "low_information",
       });
       const quote = status === "satisfied" ? quotes[cp.id] ?? null : null;
       return {

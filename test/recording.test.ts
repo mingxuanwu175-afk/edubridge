@@ -482,6 +482,8 @@ function scanCoverage(id: string, recipe: Recipe, res: AnalysisResult, l1: Retur
       const scoped = a.pointId === "justification" || a.pointId === "context" ? `${a.pointId}.` : "";
       cover(`cause:${scoped}${a.cause}`, where);
     }
+    // fix round 4, item 3: a short draft's rows show the one "not checked" line
+    if (a.rationaleKey === "low_information_row") cover(`low_information_row@${res.mode}`, id);
     if (a.rationaleKey?.startsWith("cold_start.persona.")) {
       cover(`${a.rationaleKey}@${res.mode}${res.degraded ? "-degraded" : ""}`, id);
     }
@@ -842,7 +844,7 @@ describe("B0 recording", () => {
       "degraded",
       "cold_start.persona.default@full",
       "cold_start.persona.if_solution_as_problem@full",
-      "cold_start.persona.if_solution_as_problem@low_information",
+      "low_information_row@low_information",
       "answer:satisfied",
       "answer:cause:span_verification_failed",
       "answer:cause:coherence_mismatch",

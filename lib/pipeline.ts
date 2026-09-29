@@ -182,6 +182,7 @@ function rulesOnlyResult(
       coldStart,
       coldStartReasonCode: coldStartReason,
       textHasQuantifiedClaim: numerals,
+      lowInformation: mode === "low_information",
     });
     const prev = carried.has(cp.id) ? prevById.get(cp.id) : undefined;
     return {

@@ -151,9 +151,17 @@ for (const name of new Set([...so.keys(), ...sn.keys()])) {
   if (changed === before) {
     const inNew = new Set(bn);
     const inOld = new Set(bo);
-    const say = (m) => { changed++; if (declared) undeclared.push(m); else console.log(m); };
-    for (const l of bo) if (!inNew.has(l)) say(`[${name}] line only in base: ${l}`);
-    for (const l of bn) if (!inOld.has(l)) say(`[${name}] line only in working file: ${l}`);
+    // A declared entry may name such a line: { line, side: "base" | "working" }
+    // (fix round 4: a coverage marker the recording is meant to lose or gain).
+    const say = (m, line, side) => {
+      changed++;
+      if (!declared) return console.log(m);
+      const idx = line === undefined ? -1 : declared.findIndex((e) => e.line === line && e.side === side);
+      if (idx >= 0) hits[idx]++;
+      else undeclared.push(m);
+    };
+    for (const l of bo) if (!inNew.has(l)) say(`[${name}] line only in base: ${l}`, l, "base");
+    for (const l of bn) if (!inOld.has(l)) say(`[${name}] line only in working file: ${l}`, l, "working");
     if (changed === before) say(`[${name}] same lines, different order`);
   }
 }
