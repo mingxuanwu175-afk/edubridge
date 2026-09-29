@@ -34,6 +34,7 @@
     "skipped_action": "Answer it now",
     "start_over": "Start over",
     "sub_element_legend": "Solid = confirmed from what you have written. Outline = not yet confirmed.",
+    "sub_element_partial": "Confirmed from what you have written: {landed}. Not yet confirmed: {open}.",
     "start_over_note": "Clears your draft and answers and returns to the paste screen. Your school and teacher stay chosen."
   },
   "fixnext": {

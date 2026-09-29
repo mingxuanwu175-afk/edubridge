@@ -1,0 +1,162 @@
+{
+  "_note": "Fix round 4, items 4-5. Predicted from the order's rule applied to every row of the base recordings (scratch generator written from the order, independent of lib/rowtext.ts): a row shows the all-lit sentence only when every DEFINED half is lit; a sentence that denies a lit half (feedback.rationale_denies; never over coherence_mismatch) gives way to the approved partial sentence over the defined halves. Plus three fields every view-model row gains (and a satisfied answer row, with empty values). The answer path's recorded sentences (the FA baseline replay and the recording's answer replies) are predicted not to move: in none of them does a cause or per-checkpoint sentence sit beside a board-lit half it denies.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "context en: by_cause.context.model_uncertain beside [place]",
+      "from": "\"A setting was detected, but it wasn't confirmed as the setting where the problem happens.\"",
+      "to": "\"Confirmed from what you have written: where it happens. Not yet confirmed: when it happens.\"",
+      "count": {
+        "test/recording/a1-recording.txt": 1,
+        "test/recording/a1-replay.txt": 2
+      }
+    },
+    {
+      "why": "context zh: by_cause.context.model_uncertain beside [place]",
+      "from": "\"检测到了一个场合，但没能确认它就是问题发生的场合。\"",
+      "to": "\"已从你写下的内容中确认：在哪儿发生。还没能确认：什么时候发生。\"",
+      "count": {
+        "test/recording/a1-recording.txt": 1,
+        "test/recording/a1-replay.txt": 2
+      }
+    },
+    {
+      "why": "justification en: by_cause.justification.model_uncertain beside [consequence]",
+      "from": "\"A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.\"",
+      "to": "\"Confirmed from what you have written: what it costs the user. Not yet confirmed: how the cost comes from this problem.\"",
+      "count": {
+        "test/recording/a1-recording.txt": 1,
+        "test/recording/a1-replay.txt": 3
+      }
+    },
+    {
+      "why": "justification zh: by_cause.justification.model_uncertain beside [consequence]",
+      "from": "\"检测到了为什么值得解决的说法，但光凭这段文字没能确认。\"",
+      "to": "\"已从你写下的内容中确认：不解决的代价。还没能确认：代价确实是这个问题造成的。\"",
+      "count": {
+        "test/recording/a1-recording.txt": 1,
+        "test/recording/a1-replay.txt": 3
+      }
+    },
+    {
+      "why": "problem en: by_cause.problem.model_uncertain beside [stated_deficiency]",
+      "from": "\"A difficulty was detected, but what's going wrong, or for whom, wasn't confirmed.\"",
+      "to": "\"Confirmed from what you have written: what is going wrong. Not yet confirmed: who it happens to.\"",
+      "count": {
+        "test/recording/a1-recording.txt": 1,
+        "test/recording/a1-replay.txt": 7
+      }
+    },
+    {
+      "why": "problem zh: by_cause.problem.model_uncertain beside [stated_deficiency]",
+      "from": "\"检测到了一个困难，但没能确认是哪件事出了问题、发生在谁身上。\"",
+      "to": "\"已从你写下的内容中确认：哪件事出了问题。还没能确认：这事落在使用者身上。\"",
+      "count": {
+        "test/recording/a1-recording.txt": 1,
+        "test/recording/a1-replay.txt": 7
+      }
+    },
+    {
+      "why": "persona en: by_cause.persona.model_uncertain beside [named_user]",
+      "from": "\"Someone who might be the user was mentioned, but a specific person or group wasn't confirmed.\"",
+      "to": "\"Confirmed from what you have written: who the user is. Not yet confirmed: what the user is like.\"",
+      "count": {
+        "test/recording/a1-replay.txt": 5
+      }
+    },
+    {
+      "why": "persona zh: by_cause.persona.model_uncertain beside [named_user]",
+      "from": "\"提到了可能是使用者的人，但没能确认是一个具体的人或人群。\"",
+      "to": "\"已从你写下的内容中确认：使用者是谁。还没能确认：使用者的特征。\"",
+      "count": {
+        "test/recording/a1-replay.txt": 5
+      }
+    },
+    {
+      "why": "context en: by_cause.context.model_uncertain beside [occasion]",
+      "from": "\"A setting was detected, but it wasn't confirmed as the setting where the problem happens.\"",
+      "to": "\"Confirmed from what you have written: when it happens. Not yet confirmed: where it happens.\"",
+      "count": {
+        "test/recording/a1-replay.txt": 2
+      }
+    },
+    {
+      "why": "context zh: by_cause.context.model_uncertain beside [occasion]",
+      "from": "\"检测到了一个场合，但没能确认它就是问题发生的场合。\"",
+      "to": "\"已从你写下的内容中确认：什么时候发生。还没能确认：在哪儿发生。\"",
+      "count": {
+        "test/recording/a1-replay.txt": 2
+      }
+    },
+    {
+      "why": "evidence en: by_cause.evidence.model_uncertain beside [checkable_source]",
+      "from": "\"Something that might be evidence was detected, but it wasn't confirmed as evidence other people can check that shows the problem happening.\"",
+      "to": "\"Confirmed from what you have written: a source others can check. Not yet confirmed: one that shows the problem happening.\"",
+      "count": {
+        "test/recording/a1-replay.txt": 1
+      }
+    },
+    {
+      "why": "evidence zh: by_cause.evidence.model_uncertain beside [checkable_source]",
+      "from": "\"检测到了可能算证据的东西，但没能确认它是别人能核实、又显示问题正在发生的证据。\"",
+      "to": "\"已从你写下的内容中确认：能核实的来源。还没能确认：来源显示问题正在发生。\"",
+      "count": {
+        "test/recording/a1-replay.txt": 1
+      }
+    },
+    {
+      "why": "every scan view-model row gains subElementsDefined",
+      "added": true,
+      "path": "^\\.vm\\.rows\\.\\d+\\.subElementsDefined$",
+      "count": {
+        "test/recording/a1-recording.txt": 270,
+        "test/recording/a1-replay.txt": 510
+      }
+    },
+    {
+      "why": "a satisfied answer row gains subElementsDefined (empty)",
+      "added": true,
+      "path": "^\\.reply\\.updatedRow\\.(en|zh)\\.subElementsDefined$",
+      "count": {
+        "test/recording/a1-recording.txt": 12,
+        "test/recording/a1-replay.txt": 18
+      }
+    },
+    {
+      "why": "every scan view-model row gains rationaleDenies",
+      "added": true,
+      "path": "^\\.vm\\.rows\\.\\d+\\.rationaleDenies$",
+      "count": {
+        "test/recording/a1-recording.txt": 270,
+        "test/recording/a1-replay.txt": 510
+      }
+    },
+    {
+      "why": "a satisfied answer row gains rationaleDenies (empty)",
+      "added": true,
+      "path": "^\\.reply\\.updatedRow\\.(en|zh)\\.rationaleDenies$",
+      "count": {
+        "test/recording/a1-recording.txt": 12,
+        "test/recording/a1-replay.txt": 18
+      }
+    },
+    {
+      "why": "every scan view-model row gains rationalePartial",
+      "added": true,
+      "path": "^\\.vm\\.rows\\.\\d+\\.rationalePartial$",
+      "count": {
+        "test/recording/a1-recording.txt": 270,
+        "test/recording/a1-replay.txt": 510
+      }
+    },
+    {
+      "why": "a satisfied answer row gains rationalePartial (empty)",
+      "added": true,
+      "path": "^\\.reply\\.updatedRow\\.(en|zh)\\.rationalePartial$",
+      "count": {
+        "test/recording/a1-recording.txt": 12,
+        "test/recording/a1-replay.txt": 18
+      }
+    }
+  ]
+}

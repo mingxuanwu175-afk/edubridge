@@ -5,6 +5,7 @@ import { mergeVerdicts } from "@/lib/merge";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { higherState, mergeSubElementRows } from "@/lib/subdisplay";
 import { composeSubElementRevise } from "@/lib/answer-copy";
+import { checklistRowRationale } from "@/lib/rowtext";
 import { initialState, reducer, type QuickCheckState } from "@/hooks/useQuickCheck";
 import type { AnswerResponse, ScanViewModel } from "@/lib/types";
 import type { AiVerdict } from "@/lib/ai/schema";
@@ -264,18 +265,22 @@ describe("修二 — all lit and still not confirmed must not go mute", () => {
     typeLabels: [],
     rationale,
     rationaleAllLit: allLit,
+    subElementsDefined: [
+      { id: "sub:evidence.checkable_source", label: "a" },
+      { id: "sub:evidence.supports_problem", label: "b" },
+    ],
+    rationaleDenies: [] as string[],
+    rationalePartial: null,
     evidenceQuote: null,
     why: "",
     estimatedMinutes: 2,
     question: null,
   });
 
-  // The selection logic exactly as ChecklistRow applies it.
-  const shown = (r: ReturnType<typeof rowWith>) => {
-    const satisfied = r.status === "satisfied";
-    const allLit = r.subElements.length > 0 && r.subElements.every((s) => s.present);
-    return !satisfied && allLit && r.rationaleAllLit ? r.rationaleAllLit : r.rationale;
-  };
+  // The choice ChecklistRow makes, through the function it calls (fix round 4:
+  // this used to be a hand-copied reimplementation, which would have stayed
+  // green through any change to the real one).
+  const shown = (r: ReturnType<typeof rowWith>) => checklistRowRationale(r);
 
   it("every half lit + not satisfied → the elements_unlinked sentence takes over", () => {
     const r = rowWith([true, true], "STALE single-cause line", "each part found, not joined");

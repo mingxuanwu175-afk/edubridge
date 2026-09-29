@@ -229,12 +229,37 @@ export function selectAnswerRevise(input: {
     }
   }
 
+  // Fix round 4, item 5: a sentence may not deny a half the board shows lit.
+  // `rationale_denies` names, per sentence, the halves it says were not found
+  // or confirmed; one of those lit on the board sends the choice on to the
+  // partial sentence, which names only what is still open.
+  const deniesLit = (key: string) =>
+    (feedback.rationale_denies?.[key] ?? []).some((id) => input.boardPresent.has(id));
+
   // A real cause is still the sharpest thing we can say, so it leads.
   const keyed = resolveAnswerRevise(feedback, lang, pointId, cause);
-  if (cause && keyed.text) return { text: keyed.text, from: "cause", key: keyed.key, contradicts: keyed.contradicts };
+  const keyedDenies = deniesLit(keyed.key ?? `revise.${pointId}`);
+  if (cause && keyed.text && !keyedDenies) {
+    return { text: keyed.text, from: "cause", key: keyed.key, contradicts: keyed.contradicts };
+  }
 
   const partial = composeSubElementRevise(revise, input.subElements, input.states, input.boardPresent);
   if (partial) return { text: partial, from: "sub-element partial", key: null, contradicts: false };
+
+  // The cause or per-checkpoint sentence denies a lit half, and this answer
+  // reported nothing still open (it named only what it lit, or nothing): the
+  // open halves are the ones the board has not lit. None of them is lit, so
+  // "this answer has not yet confirmed" is true of each.
+  if (keyed.text && keyedDenies) {
+    const boardOpen = input.subElements.filter((se) => !input.boardPresent.has(se.id));
+    if (boardOpen.length > 0) {
+      const text = revise.sub_element_open_only.replace(
+        "{open}",
+        boardOpen.map((x) => x.label).join(revise.sub_element_join)
+      );
+      return { text, from: "sub-element partial", key: null, contradicts: false };
+    }
+  }
 
   // Last resort: the per-checkpoint sentence, which describes the WHOLE
   // checkpoint and is therefore only honest when we know nothing about its
@@ -242,6 +267,6 @@ export function selectAnswerRevise(input: {
   // With half-level data in hand it would name halves the board is already
   // showing lit, which is the defect this ordering exists to prevent.
   return keyed.text
-    ? { text: keyed.text, from: "per-checkpoint", key: keyed.key, contradicts: keyed.contradicts }
+    ? { text: keyed.text, from: cause ? "cause" : "per-checkpoint", key: keyed.key, contradicts: keyed.contradicts }
     : { text: revise.generic_body, from: "generic", key: null, contradicts: keyed.contradicts };
 }

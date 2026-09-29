@@ -34,6 +34,7 @@
     "skipped_action": "现在回答它",
     "start_over": "重新开始",
     "sub_element_legend": "实心＝已从你写下的内容中确认。空心＝还没能确认。",
+    "sub_element_partial": "已从你写下的内容中确认：{landed}。还没能确认：{open}。",
     "start_over_note": "会清空草稿和回答，回到粘贴草稿的那一屏。学校和老师的选择会保留。"
   },
   "fixnext": {

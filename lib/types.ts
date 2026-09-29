@@ -713,6 +713,15 @@ export const FeedbackPackSchema = z.object({
     zh: z.record(z.string(), z.string()),
   }),
   answer_copy_table: z.record(z.string(), z.record(z.string(), AnswerCopyEntrySchema)).optional(),
+  /**
+   * Fix round 4, item 5: for each sentence key (the canonical rationale key, or
+   * `revise.<checkpoint>` for the answer path's per-checkpoint line), the halves
+   * it says were not found or not confirmed — the union of what the English and
+   * the Chinese sentence deny. A sentence may not be shown beside a lit mark it
+   * denies; the table is how the host knows which marks those are. A key that is
+   * absent denies nothing.
+   */
+  rationale_denies: z.record(z.string(), z.array(z.string())).optional(),
   // Round 4: board copy (it counts the board's checkpoints), moved out of ui.json.
   all_clear: z.object({ en: AllClearSchema, zh: AllClearSchema }).optional(),
 });
@@ -767,6 +776,12 @@ export const UiCopySchema = z.object({
     start_over_note: z.string(),
     /** S2-P1 §2.2: what a filled vs hollow mark means. Never a count. */
     sub_element_legend: z.string(),
+    /**
+     * Fix round 4, item 5 (product owner, 2026-09-29: the legend's own words):
+     * a row whose sentence would deny a lit mark says which halves are lit and
+     * which are not. {landed} and {open} are DIMENSION labels only.
+     */
+    sub_element_partial: z.string(),
   }),
   fixnext: z.object({
     recommend_label: z.string(),
@@ -1043,6 +1058,21 @@ export const ChecklistRowVMSchema = z.object({
    * chooses between two strings it was given, which keeps it criterion-blind.
    */
   rationaleAllLit: z.string().nullable().default(null),
+  /**
+   * Fix round 4, item 4: every half the checkpoint DEFINES, not only the ones a
+   * verdict reported. `subElements` above is what renders (no data → no marks);
+   * this is what "every half is lit" is measured against, so one reported and
+   * lit half of two can no longer read as all of them.
+   */
+  subElementsDefined: z.array(z.object({ id: z.string(), label: z.string() })).default([]),
+  /** Fix round 4, item 5: the halves `rationale` says were not found or confirmed. */
+  rationaleDenies: z.array(z.string()).default([]),
+  /**
+   * Fix round 4, item 5: the sentence that replaces `rationale` when it would
+   * deny a lit mark — {landed}/{open} over the labels above, joined by `join`.
+   * Null where the checkpoint has fewer than two halves.
+   */
+  rationalePartial: z.object({ template: z.string(), join: z.string() }).nullable().default(null),
   // S2-P3: type labels for the structure map, from a CLOSED system vocabulary
   // (see lib/maptypes.ts). Localised server-side like every other rendered
   // string, because the client is criterion-blind and cannot read the lexicon

@@ -345,5 +345,205 @@
       "sep": "",
       "close": "自己再通读一遍，然后交上去。"
     }
+  },
+  "rationale_denies": {
+    "by_cause.justification.anchor_missing": [
+      "sub:justification.linked_to_problem"
+    ],
+    "by_cause.justification.anchor_unconfirmed": [],
+    "by_cause.persona.model_uncertain": [
+      "sub:persona.named_user"
+    ],
+    "by_cause.problem.model_uncertain": [
+      "sub:problem.attached_to_user",
+      "sub:problem.stated_deficiency"
+    ],
+    "by_cause.context.model_uncertain": [
+      "sub:context.occasion",
+      "sub:context.place"
+    ],
+    "by_cause.evidence.model_uncertain": [
+      "sub:evidence.checkable_source",
+      "sub:evidence.supports_problem"
+    ],
+    "by_cause.justification.model_uncertain": [
+      "sub:justification.consequence"
+    ],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.problem.label_domain": [],
+    "by_cause.evidence.benefit_source_only": [
+      "sub:evidence.supports_problem"
+    ],
+    "by_cause.evidence.artifact_reference": [
+      "sub:evidence.checkable_source"
+    ],
+    "by_cause.context.artifact_reference": [
+      "sub:context.occasion",
+      "sub:context.place"
+    ],
+    "by_cause.context.coherence_mismatch": [
+      "sub:context.occasion",
+      "sub:context.place"
+    ],
+    "by_cause.evidence.coherence_mismatch": [
+      "sub:evidence.supports_problem"
+    ],
+    "by_cause.justification.coherence_mismatch": [
+      "sub:justification.linked_to_problem"
+    ],
+    "by_cause.context.duplicate_span": [
+      "sub:context.occasion"
+    ],
+    "by_cause.justification.duplicate_span": [
+      "sub:justification.consequence"
+    ],
+    "by_cause.answer.evidence.artifact_reference": [
+      "sub:evidence.checkable_source"
+    ],
+    "by_cause.answer.context.artifact_reference": [
+      "sub:context.occasion",
+      "sub:context.place"
+    ],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.persona.elements_unlinked": [],
+    "by_cause.problem.elements_unlinked": [
+      "sub:problem.attached_to_user"
+    ],
+    "by_cause.context.elements_unlinked": [],
+    "by_cause.justification.elements_unlinked": [
+      "sub:justification.linked_to_problem"
+    ],
+    "by_cause.evidence.elements_unlinked": [
+      "sub:evidence.supports_problem"
+    ],
+    "low_information_row": [],
+    "cold_start.persona.default": [
+      "sub:persona.named_user"
+    ],
+    "cold_start.persona.if_solution_as_problem": [
+      "sub:persona.named_user"
+    ],
+    "cold_start.problem": [
+      "sub:problem.attached_to_user",
+      "sub:problem.stated_deficiency"
+    ],
+    "cold_start.context": [
+      "sub:context.occasion",
+      "sub:context.place"
+    ],
+    "cold_start.justification": [
+      "sub:justification.consequence",
+      "sub:justification.linked_to_problem"
+    ],
+    "cold_start.evidence": [
+      "sub:evidence.checkable_source",
+      "sub:evidence.supports_problem"
+    ],
+    "persona.missing.anchor_na": [
+      "sub:persona.named_user"
+    ],
+    "persona.uncertain.anchor_na": [
+      "sub:persona.distinguishing_attribute"
+    ],
+    "problem.missing.anchor_satisfied": [
+      "sub:problem.attached_to_user",
+      "sub:problem.stated_deficiency"
+    ],
+    "problem.missing.anchor_unsatisfied": [
+      "sub:problem.attached_to_user",
+      "sub:problem.stated_deficiency"
+    ],
+    "problem.uncertain.anchor_satisfied": [
+      "sub:problem.stated_deficiency"
+    ],
+    "problem.uncertain.anchor_unsatisfied": [
+      "sub:problem.attached_to_user"
+    ],
+    "problem.reason_codes.solution_as_problem": [
+      "sub:problem.attached_to_user",
+      "sub:problem.stated_deficiency"
+    ],
+    "problem.reason_codes.attribute_wish": [
+      "sub:problem.attached_to_user",
+      "sub:problem.stated_deficiency"
+    ],
+    "context.missing.anchor_satisfied": [
+      "sub:context.occasion",
+      "sub:context.place"
+    ],
+    "context.missing.anchor_unsatisfied": [
+      "sub:context.occasion",
+      "sub:context.place"
+    ],
+    "context.uncertain.anchor_satisfied": [
+      "sub:context.occasion"
+    ],
+    "context.uncertain.anchor_unsatisfied": [],
+    "context.reason_codes.context_is_persona_attribute": [
+      "sub:context.occasion"
+    ],
+    "justification.missing.anchor_satisfied": [
+      "sub:justification.consequence",
+      "sub:justification.linked_to_problem"
+    ],
+    "justification.missing.anchor_unsatisfied": [
+      "sub:justification.consequence",
+      "sub:justification.linked_to_problem"
+    ],
+    "justification.uncertain.anchor_satisfied": [
+      "sub:justification.consequence",
+      "sub:justification.linked_to_problem"
+    ],
+    "justification.uncertain.anchor_unsatisfied": [
+      "sub:justification.linked_to_problem"
+    ],
+    "justification.reason_codes.restates_cause": [
+      "sub:justification.consequence"
+    ],
+    "justification.reason_codes.restates_problem": [
+      "sub:justification.consequence",
+      "sub:justification.linked_to_problem"
+    ],
+    "evidence.missing.anchor_satisfied": [
+      "sub:evidence.checkable_source",
+      "sub:evidence.supports_problem"
+    ],
+    "evidence.missing.anchor_unsatisfied": [
+      "sub:evidence.checkable_source",
+      "sub:evidence.supports_problem"
+    ],
+    "evidence.uncertain.anchor_satisfied": [
+      "sub:evidence.checkable_source"
+    ],
+    "evidence.uncertain.anchor_unsatisfied": [
+      "sub:evidence.supports_problem"
+    ],
+    "evidence.reason_codes.self_rating": [
+      "sub:evidence.supports_problem"
+    ],
+    "evidence.reason_codes.unsourced_claim.default": [
+      "sub:evidence.checkable_source"
+    ],
+    "evidence.reason_codes.unsourced_claim.quantified": [
+      "sub:evidence.checkable_source"
+    ],
+    "revise.persona": [
+      "sub:persona.distinguishing_attribute",
+      "sub:persona.named_user"
+    ],
+    "revise.problem": [
+      "sub:problem.attached_to_user",
+      "sub:problem.stated_deficiency"
+    ],
+    "revise.context": [
+      "sub:context.occasion",
+      "sub:context.place"
+    ],
+    "revise.justification": [
+      "sub:justification.consequence"
+    ],
+    "revise.evidence": [
+      "sub:evidence.checkable_source"
+    ]
   }
 }

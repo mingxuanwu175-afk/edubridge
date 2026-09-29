@@ -305,8 +305,12 @@ export async function POST(req: Request) {
         ? pack.criterion.internal_states.display_label_zh
         : pack.criterion.internal_states.display_label_en)["satisfied"] ?? "",
     rationale: "",
-    // A satisfied row has no "all lit but not confirmed" state to describe.
+    // A satisfied row has no "all lit but not confirmed" state to describe,
+    // and no sentence to check against its marks (fix round 4, items 4-5).
     rationaleAllLit: null,
+    subElementsDefined: [],
+    rationaleDenies: [],
+    rationalePartial: null,
     evidenceQuote: span,
     // Batch 0 item 4: this span was verified against the ANSWER, not the
     // draft — the UI must not caption it "From your text:".

@@ -143,6 +143,24 @@ export function buildScanViewModel(
         (cp.sub_elements ?? []).length >= 2 && a?.cause !== "coherence_mismatch"
           ? pack.feedback.rationale[lang].by_cause?.[`${cp.id}.elements_unlinked`] ?? null
           : null,
+      // Fix round 4, items 4-5: what "every half" means, which halves the
+      // sentence above denies, and what to say instead when a mark it denies is
+      // lit (lib/rowtext.ts). All server-resolved: the client stays criterion-blind.
+      subElementsDefined: (cp.sub_elements ?? []).map((se) => ({
+        id: se.id,
+        label: lang === "zh" ? se.label_zh : se.label_en,
+      })),
+      // Never over a coherence_mismatch, for the reason rationaleAllLit is
+      // withheld there (fix round 2, item 1): that sentence is the sharper
+      // truth and wins; the answer path puts it first for the same reason.
+      rationaleDenies:
+        a?.rationaleKey && a.cause !== "coherence_mismatch"
+          ? pack.feedback.rationale_denies?.[a.rationaleKey] ?? []
+          : [],
+      rationalePartial:
+        (cp.sub_elements ?? []).length >= 2
+          ? { template: ui.checklist.sub_element_partial, join: ui.revise.sub_element_join }
+          : null,
       evidenceQuote: a?.evidenceQuote ?? null,
       // S2-P3: derived HERE, server-side, because the client is criterion-blind
       // and the classifier reads the pack's SOURCE_MARKER lexicon. It runs off
