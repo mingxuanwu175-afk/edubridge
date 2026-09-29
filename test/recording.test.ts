@@ -83,6 +83,7 @@ import { clearVerdictCache, verdictCacheKey } from "@/lib/ai/cache";
 import { buildSystemPrompt, checkpointDefinitions } from "@/lib/ai/prompt";
 import { buildAnswerSystemPrompt } from "@/lib/ai/answer";
 import { buildScanViewModel } from "@/lib/viewmodel";
+import { checklistRowRationale } from "@/lib/rowtext";
 import { resolveAnswerRevise } from "@/lib/answer-copy";
 import { selectPriority } from "@/lib/priority";
 import { sentenceContaining } from "@/lib/carry";
@@ -557,9 +558,10 @@ async function scanScenario(
       previousAssessments: opts.previousAssessments,
     });
     out.scanResults.push(JSON.stringify({ input: id, lang, aim: recipe.aim, result: res }, null, 2));
-    out.scanVms.push(
-      JSON.stringify({ input: id, lang, vm: buildScanViewModel(pack, getUiCopy(lang), res, lang) }, null, 2)
-    );
+    // Fix round 4: also the sentence each row actually SHOWS (lib/rowtext.ts),
+    // which the view model alone does not say — the row chooses among its strings.
+    const vm = buildScanViewModel(pack, getUiCopy(lang), res, lang);
+    out.scanVms.push(JSON.stringify({ input: id, lang, vm, shown: vm.rows.map((r) => checklistRowRationale(r)) }, null, 2));
     if (lang === "en") scanCoverage(id, recipe, res, l1);
   }
   scanReply = null;

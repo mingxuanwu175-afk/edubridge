@@ -13297,7 +13297,7 @@ sha256: b10733bffd54df1c6f8c7080c39937cf1512821912b3fe46ec27e997e8f2c3ca
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
+sha256: 2033f5fc91c420c496cb6ff0d84eac332c26fdcf62642da14f4ae2b39a1bf852
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -13451,7 +13451,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "Your draft is still too short, so this checkpoint hasn't been checked yet.",
+    "Your draft is still too short, so this checkpoint hasn't been checked yet.",
+    "Your draft is still too short, so this checkpoint hasn't been checked yet.",
+    "Your draft is still too short, so this checkpoint hasn't been checked yet.",
+    "Your draft is still too short, so this checkpoint hasn't been checked yet."
+  ]
 }
 {
   "input": "F1_vague_intent",
@@ -13606,7 +13613,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "草稿还太短，这一格还没检查。",
+    "草稿还太短，这一格还没检查。",
+    "草稿还太短，这一格还没检查。",
+    "草稿还太短，这一格还没检查。",
+    "草稿还太短，这一格还没检查。"
+  ]
 }
 {
   "input": "F2_causal_trap",
@@ -13757,7 +13771,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
+    "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
+    "An explanation of why the problem happens was detected, but what happens if it stays unsolved wasn't confirmed.",
+    "A claim that many people are affected was detected, but not where that number comes from."
+  ]
 }
 {
   "input": "F2_causal_trap",
@@ -13908,7 +13929,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
+    "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
+    "检测到了问题为什么会发生的解释，但没能确认不解决会怎样。",
+    "检测到了\"影响很多人\"这类说法，但没检测到这个数是怎么来的。"
+  ]
 }
 {
   "input": "F3_selfrating_persona",
@@ -14070,7 +14098,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "The difficulty detected sits in a labelled field (“Frustrations:” or “Problems:”); this tool doesn't count that as a problem statement, and one elsewhere wasn't confirmed.",
+    "A setting was detected, but it wasn't confirmed as the setting where the problem happens.",
+    "Nothing about why the problem is worth solving was detected, and no clearly stated problem either.",
+    "Numbers were detected, but they say what people like, not how often or how badly the problem happens."
+  ]
 }
 {
   "input": "F3_selfrating_persona",
@@ -14232,7 +14267,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "检测到的困难写在「Frustrations:」「Problems:」这类标签栏里，这个工具不把它算作问题陈述，也没能确认别处另有一句。",
+    "检测到了一个场合，但没能确认它就是问题发生的场合。",
+    "没检测到问题为什么值得解决，也没检测到说清楚的问题。",
+    "检测到了数字，但它们说的是喜欢什么，不是问题多常发生、多严重。"
+  ]
 }
 {
   "input": "F4_full_pass",
@@ -14375,7 +14417,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
+    "",
+    "",
+    "The words about the reason are the same words that state the problem, so why it's worth solving isn't confirmed on its own.",
+    ""
+  ]
 }
 {
   "input": "F4_full_pass",
@@ -14518,7 +14567,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
+    "",
+    "",
+    "说理由的那段话和陈述问题的是同一段，「为什么值得解决」还没单独确认。",
+    ""
+  ]
 }
 {
   "input": "F5_cause_not_stake",
@@ -14673,7 +14729,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "No specific user was detected. The text doesn't yet say who this is for.",
+    "No problem was detected, and nothing about who is running into what right now.",
+    "No setting for the problem was detected — nothing about where or when.",
+    "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
+    "No data, observations or other people's words were detected."
+  ]
 }
 {
   "input": "F5_cause_not_stake",
@@ -14828,7 +14891,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "没检测到具体的使用者。文字里还没写出这是为谁做的。",
+    "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
+    "没检测到问题发生的场合，也没检测到在哪儿、什么时候。",
+    "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
+    "没检测到数据、观察或别人的话。"
+  ]
 }
 {
   "input": "F6_stakes_without_problem",
@@ -14979,7 +15049,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "Who the user is was detected, but not what difficulty they're running into right now.",
+    "Who the user is was detected, but not the setting where the problem happens.",
+    "A reason why it's worth solving was detected, but the problem it argues for wasn't found.",
+    "No data or observations were detected, and no clearly stated problem either."
+  ]
 }
 {
   "input": "F6_stakes_without_problem",
@@ -15130,7 +15207,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "检测到了使用者是谁，但没检测到使用者现在遇到的困难是什么。",
+    "检测到了使用者是谁，但没检测到问题在什么场合发生。",
+    "检测到了为什么值得解决的说法，但没找到它说的是哪个问题。",
+    "没检测到数据或观察，也没检测到说清楚的问题。"
+  ]
 }
 {
   "input": "F7_sourced_but_faceless",
@@ -15303,7 +15387,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "No specific user was detected — no one this is for.",
+    "A difficulty and a user were each detected, but the difficulty wasn't confirmed as this user's.",
+    "No setting for the problem was detected, and no specific user either.",
+    "A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.",
+    ""
+  ]
 }
 {
   "input": "F7_sourced_but_faceless",
@@ -15476,7 +15567,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "没检测到具体的使用者，也就是这是为谁做的。",
+    "分别检测到了一个困难和一个使用者，但没能确认这个困难是这个使用者的。",
+    "没检测到问题发生的场合，也没检测到具体的使用者。",
+    "检测到了为什么值得解决的说法，但光凭这段文字没能确认。",
+    ""
+  ]
 }
 {
   "input": "F8_second_language",
@@ -15642,7 +15740,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "Someone who might be the user was mentioned, but a specific person or group wasn't confirmed.",
+    "No problem was detected, and no specific user either.",
+    "A place and a time were each detected, but they weren't confirmed as the same moment of use.",
+    "A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.",
+    "No data or observations were detected, and no clearly stated problem either."
+  ]
 }
 {
   "input": "F8_second_language",
@@ -15808,7 +15913,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "提到了可能是使用者的人，但没能确认是一个具体的人或人群。",
+    "没检测到问题是什么，也没检测到具体的使用者。",
+    "分别检测到了地点和时间，但没能确认是同一个使用的时刻。",
+    "检测到了为什么值得解决的说法，但光凭这段文字没能确认。",
+    "没检测到数据或观察，也没检测到说清楚的问题。"
+  ]
 }
 {
   "input": "F9_real_lowband_A",
@@ -15951,7 +16063,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "",
+    "A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.",
+    "Something that might be evidence was detected, but it wasn't confirmed as evidence other people can check that shows the problem happening."
+  ]
 }
 {
   "input": "F9_real_lowband_A",
@@ -16094,7 +16213,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "",
+    "检测到了为什么值得解决的说法，但光凭这段文字没能确认。",
+    "检测到了可能算证据的东西，但没能确认它是别人能核实、又显示问题正在发生的证据。"
+  ]
 }
 {
   "input": "F10_survey_attribution",
@@ -16247,7 +16373,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "Someone who might be the user was mentioned, but a specific person or group wasn't confirmed.",
+    "No problem was detected, and no specific user either.",
+    "",
+    "Nothing about why the problem is worth solving was detected, and no clearly stated problem either.",
+    "A source was detected, but it speaks to why the problem is worth solving, not to the problem happening."
+  ]
 }
 {
   "input": "F10_survey_attribution",
@@ -16400,7 +16533,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "提到了可能是使用者的人，但没能确认是一个具体的人或人群。",
+    "没检测到问题是什么，也没检测到具体的使用者。",
+    "",
+    "没检测到问题为什么值得解决，也没检测到说清楚的问题。",
+    "检测到了一个来源，但它说的是为什么值得解决，不是问题正在发生。"
+  ]
 }
 {
   "input": "F11_narrative_consequence",
@@ -16556,7 +16696,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "A setting was detected, but it's a different matter from the problem that was detected.",
+    "A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.",
+    ""
+  ]
 }
 {
   "input": "F11_narrative_consequence",
@@ -16712,7 +16859,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "检测到了一个场合，但它和检测到的那个问题不是一回事。",
+    "检测到了为什么值得解决的说法，但光凭这段文字没能确认。",
+    ""
+  ]
 }
 {
   "input": "F13_three_topic_platter",
@@ -16859,7 +17013,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "A setting was detected, but it's a different matter from the problem that was detected.",
+    "The problem was detected, but not what happens if it stays unsolved.",
+    "A source was detected, but it's a different matter from the problem that was detected."
+  ]
 }
 {
   "input": "F13_three_topic_platter",
@@ -17006,7 +17167,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "检测到了一个场合，但它和检测到的那个问题不是一回事。",
+    "检测到了问题是什么，但没检测到不解决会怎样。",
+    "检测到了一个来源，但它和检测到的那个问题不是一回事。"
+  ]
 }
 {
   "input": "F14_same_project_facets",
@@ -17145,7 +17313,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "The setting is shown through a photo or attachment, but the photo itself isn't in the scanned text, so it can't be checked.",
+    "",
+    ""
+  ]
 }
 {
   "input": "F14_same_project_facets",
@@ -17284,7 +17459,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "场合是用照片或附件说明的，但照片本身不在扫描的文字里，没法核实。",
+    "",
+    ""
+  ]
 }
 {
   "input": "FE_R1_role1_only",
@@ -17429,7 +17611,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "Someone who might be the user was mentioned, but a specific person or group wasn't confirmed.",
+    "",
+    "",
+    "An explanation of why the problem happens was detected, but what happens if it stays unsolved wasn't confirmed.",
+    ""
+  ]
 }
 {
   "input": "FE_R1_role1_only",
@@ -17574,7 +17763,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "提到了可能是使用者的人，但没能确认是一个具体的人或人群。",
+    "",
+    "",
+    "检测到了问题为什么会发生的解释，但没能确认不解决会怎样。",
+    ""
+  ]
 }
 {
   "input": "FE_R2_role2_only",
@@ -17740,7 +17936,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "No specific user was detected — no one this is for.",
+    "A difficulty was detected, but what's going wrong, or for whom, wasn't confirmed.",
+    "No setting for the problem was detected, and no specific user either.",
+    "A reason why it's worth solving was detected, but the problem it argues for isn't confirmed yet.",
+    "A source was detected, but it speaks to why the problem is worth solving, not to the problem happening."
+  ]
 }
 {
   "input": "FE_R2_role2_only",
@@ -17906,7 +18109,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "没检测到具体的使用者，也就是这是为谁做的。",
+    "检测到了一个困难，但没能确认是哪件事出了问题、发生在谁身上。",
+    "没检测到问题发生的场合，也没检测到具体的使用者。",
+    "检测到了为什么值得解决的说法，但它说的那个问题还没确认。",
+    "检测到了一个来源，但它说的是为什么值得解决，不是问题正在发生。"
+  ]
 }
 {
   "input": "FE_BOTH_dual_role",
@@ -18049,7 +18259,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "",
+    "",
+    "A source was detected, but it speaks to why the problem is worth solving, not to the problem happening."
+  ]
 }
 {
   "input": "FE_BOTH_dual_role",
@@ -18192,7 +18409,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "",
+    "",
+    "检测到了一个来源，但它说的是为什么值得解决，不是问题正在发生。"
+  ]
 }
 {
   "input": "F15_long_text",
@@ -18331,7 +18555,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "The words about the setting are the same words that introduce the user, so a separate moment of use isn't confirmed.",
+    "",
+    ""
+  ]
 }
 {
   "input": "F15_long_text",
@@ -18470,7 +18701,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "说场合的那段话和介绍使用者的是同一段，还没确认有单独的使用时刻。",
+    "",
+    ""
+  ]
 }
 {
   "input": "B-zh",
@@ -18625,7 +18863,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "No specific user was detected. Something to be made was detected, but not who would use it.",
+    "No problem was detected, and nothing about who is running into what right now.",
+    "No setting for the problem was detected — nothing about where or when.",
+    "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
+    "No data, observations or other people's words were detected."
+  ]
 }
 {
   "input": "B-zh",
@@ -18780,7 +19025,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "没检测到具体的使用者。检测到了要做什么东西，没检测到谁会用它。",
+    "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
+    "没检测到问题发生的场合，也没检测到在哪儿、什么时候。",
+    "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
+    "没检测到数据、观察或别人的话。"
+  ]
 }
 {
   "input": "B-negation-only",
@@ -18935,7 +19187,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "No specific user was detected — no one this is for.",
+    "A difficulty was detected, but what's going wrong, or for whom, wasn't confirmed.",
+    "No setting for the problem was detected, and no specific user either.",
+    "Nothing about why the problem is worth solving was detected, and no clearly stated problem either.",
+    "No data or observations were detected, and no clearly stated problem either."
+  ]
 }
 {
   "input": "B-negation-only",
@@ -19090,7 +19349,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "没检测到具体的使用者，也就是这是为谁做的。",
+    "检测到了一个困难，但没能确认是哪件事出了问题、发生在谁身上。",
+    "没检测到问题发生的场合，也没检测到具体的使用者。",
+    "没检测到问题为什么值得解决，也没检测到说清楚的问题。",
+    "没检测到数据或观察，也没检测到说清楚的问题。"
+  ]
 }
 {
   "input": "B-nouns-only",
@@ -19245,7 +19511,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "No specific user was detected. The text doesn't yet say who this is for.",
+    "No problem was detected, and nothing about who is running into what right now.",
+    "No setting for the problem was detected — nothing about where or when.",
+    "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
+    "No data, observations or other people's words were detected."
+  ]
 }
 {
   "input": "B-nouns-only",
@@ -19400,7 +19673,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "没检测到具体的使用者。文字里还没写出这是为谁做的。",
+    "没检测到问题是什么，也没检测到现在谁遇到了什么状况。",
+    "没检测到问题发生的场合，也没检测到在哪儿、什么时候。",
+    "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
+    "没检测到数据、观察或别人的话。"
+  ]
 }
 {
   "input": "B-digits-only",
@@ -19555,7 +19835,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "No specific user was detected — no one this is for.",
+    "No problem was detected, and no specific user either.",
+    "No setting for the problem was detected, and no specific user either.",
+    "Nothing about why the problem is worth solving was detected, and no clearly stated problem either.",
+    "Something that might be evidence was detected, but it wasn't confirmed as evidence other people can check that shows the problem happening."
+  ]
 }
 {
   "input": "B-digits-only",
@@ -19710,7 +19997,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "没检测到具体的使用者，也就是这是为谁做的。",
+    "没检测到问题是什么，也没检测到具体的使用者。",
+    "没检测到问题发生的场合，也没检测到具体的使用者。",
+    "没检测到问题为什么值得解决，也没检测到说清楚的问题。",
+    "检测到了可能算证据的东西，但没能确认它是别人能核实、又显示问题正在发生的证据。"
+  ]
 }
 {
   "input": "B-url-only",
@@ -19865,7 +20159,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "Your draft is still too short, so this checkpoint hasn't been checked yet.",
+    "Your draft is still too short, so this checkpoint hasn't been checked yet.",
+    "Your draft is still too short, so this checkpoint hasn't been checked yet.",
+    "Your draft is still too short, so this checkpoint hasn't been checked yet.",
+    "Your draft is still too short, so this checkpoint hasn't been checked yet."
+  ]
 }
 {
   "input": "B-url-only",
@@ -20020,7 +20321,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "草稿还太短，这一格还没检查。",
+    "草稿还太短，这一格还没检查。",
+    "草稿还太短，这一格还没检查。",
+    "草稿还太短，这一格还没检查。",
+    "草稿还太短，这一格还没检查。"
+  ]
 }
 {
   "input": "B-empty",
@@ -20175,7 +20483,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "Your draft is still too short, so this checkpoint hasn't been checked yet.",
+    "Your draft is still too short, so this checkpoint hasn't been checked yet.",
+    "Your draft is still too short, so this checkpoint hasn't been checked yet.",
+    "Your draft is still too short, so this checkpoint hasn't been checked yet.",
+    "Your draft is still too short, so this checkpoint hasn't been checked yet."
+  ]
 }
 {
   "input": "B-empty",
@@ -20330,7 +20645,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "草稿还太短，这一格还没检查。",
+    "草稿还太短，这一格还没检查。",
+    "草稿还太短，这一格还没检查。",
+    "草稿还太短，这一格还没检查。",
+    "草稿还太短，这一格还没检查。"
+  ]
 }
 {
   "input": "B-24-words",
@@ -20485,7 +20807,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "No specific user was detected — no one this is for.",
+    "No problem was detected, and no specific user either.",
+    "No setting for the problem was detected, and no specific user either.",
+    "A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.",
+    "No data or observations were detected, and no clearly stated problem either."
+  ]
 }
 {
   "input": "B-24-words",
@@ -20640,7 +20969,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "没检测到具体的使用者，也就是这是为谁做的。",
+    "没检测到问题是什么，也没检测到具体的使用者。",
+    "没检测到问题发生的场合，也没检测到具体的使用者。",
+    "检测到了为什么值得解决的说法，但光凭这段文字没能确认。",
+    "没检测到数据或观察，也没检测到说清楚的问题。"
+  ]
 }
 {
   "input": "X-carry-and-skip",
@@ -20769,7 +21105,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
 }
 {
   "input": "X-carry-and-skip",
@@ -20898,7 +21241,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
 }
 {
   "input": "X-degraded",
@@ -21053,7 +21403,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "You named who this is for, but did not describe anything that separates this person from anyone else — an age, a role, a daily routine, or a limitation they live with.",
+    "You referred to something that is not working, and the text does not make clear who experiences it. A difficulty was detected with no person attached to it.",
+    "A setting was detected, and the person inside that setting was not. The text describes a place without describing who is in it.",
+    "Language about impact was detected with no defined problem behind it. The text says something matters, and does not say what the something is.",
+    "Something resembling a source was detected, and the problem it supports was never stated."
+  ]
 }
 {
   "input": "X-degraded",
@@ -21208,7 +21565,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。",
+    "你提到了某种不顺利的情况，文本未说清这件事发生在谁身上。检测到了困难，未检测到与之对应的人。",
+    "检测到了一个场所，未检测到身处其中的人。文本描述了地点，未描述谁在那里。",
+    "检测到了与影响有关的表述，其背后没有被定义清楚的问题。文本说某件事很重要，未说明这件事是什么。",
+    "检测到了类似来源的内容，它所支撑的那个问题始终没有被写出来。"
+  ]
 }
 {
   "input": "X-degraded-zh",
@@ -21363,7 +21727,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "You named who this is for, but did not describe anything that separates this person from anyone else — an age, a role, a daily routine, or a limitation they live with.",
+    "Something to be made was detected, but not what's going wrong right now, before it exists.",
+    "A setting was detected, and the person inside that setting was not. The text describes a place without describing who is in it.",
+    "Language about impact was detected with no defined problem behind it. The text says something matters, and does not say what the something is.",
+    "Something resembling a source was detected, and the problem it supports was never stated."
+  ]
 }
 {
   "input": "X-degraded-zh",
@@ -21518,7 +21889,14 @@ sha256: 5e01163966e27b5a200bed26c71275e2190b1abde51d6a2595df796ce8807c54
       "persona",
       "context"
     ]
-  }
+  },
+  "shown": [
+    "你指出了这是为谁做的，未描述任何把这个人与其他人区分开的信息——年龄、身份、日常安排，或者他所面对的某种限制。",
+    "检测到了要做什么产品，没检测到在它之前现在出了什么问题。",
+    "检测到了一个场所，未检测到身处其中的人。文本描述了地点，未描述谁在那里。",
+    "检测到了与影响有关的表述，其背后没有被定义清楚的问题。文本说某件事很重要，未说明这件事是什么。",
+    "检测到了类似来源的内容，它所支撑的那个问题始终没有被写出来。"
+  ]
 }
 
 == answer.requests (verbatim messages.create params) ==

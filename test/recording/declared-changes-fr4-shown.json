@@ -1,0 +1,12 @@
+{
+  "_note": "Fix round 4, instrument only: every scan view-model record also records `shown`, the sentence each row displays (lib/rowtext.ts checklistRowRationale), so that items 4 and 5 — which change which sentence a row shows, not what the view model carries — become visible in the recording. Cut on the unchanged display code. Declared from the design: one added `shown` per scan view-model record (recording: 27 inputs x 2 languages; replay: 17 fixtures x 3 runs x 2 languages), nothing else.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "each scan view-model record gains the rows' shown sentences",
+      "added": true,
+      "path": "^\\.shown$",
+      "count": { "test/recording/a1-recording.txt": 54, "test/recording/a1-replay.txt": 102 }
+    }
+  ]
+}

@@ -40,6 +40,7 @@ import { runRules } from "@/lib/rules/engine";
 import { mergeVerdicts } from "@/lib/merge";
 import { runQuickScan } from "@/lib/pipeline";
 import { buildScanViewModel } from "@/lib/viewmodel";
+import { checklistRowRationale } from "@/lib/rowtext";
 import { applyAnswerGates } from "@/lib/answer-merge";
 import { selectAnswerRevise } from "@/lib/answer-copy";
 import { mergeStates } from "@/lib/subdisplay";
@@ -94,7 +95,8 @@ describe("step-3 replay of the baseline battle's raw verdicts", () => {
             ? mergeVerdicts({ pack, rules: runRules(pack.criterion, f.text), ai: raw, studentText: f.text, knownStatuses: {}, lang })
             : await runQuickScan({ pack, text: f.text, lang });
           const vm = buildScanViewModel(pack, getUiCopy(lang), result, lang);
-          scan.push(JSON.stringify({ run: i + 1, fixture: f.id, lang, result, vm }, null, 2));
+          // fix round 4: and the sentence each row actually shows (lib/rowtext.ts)
+          scan.push(JSON.stringify({ run: i + 1, fixture: f.id, lang, result, vm, shown: vm.rows.map((r) => checklistRowRationale(r)) }, null, 2));
         }
       }
     }

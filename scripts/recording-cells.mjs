@@ -25,6 +25,9 @@
  * occurrences apart, and the view model rows do not carry the key, so a row's
  * key is read from the same scan's assessment for that checkpoint. Exit 1 on
  * any undeclared change or count mismatch.
+ *
+ * An entry { added: true, path: "<regex>" } declares values the base does not
+ * have at all (a field the recording gained), matched on the changed path.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -121,7 +124,16 @@ function account(name, i, record, d) {
   const from = JSON.stringify(d.a);
   const to = JSON.stringify(d.b);
   const key = keyFor(record, d);
-  const idx = declared.findIndex((e) => e.from === from && e.to === to && (!e.rationaleKey || e.rationaleKey === key));
+  // A value with no counterpart in the base (a field the recording gained, fix
+  // round 4) is declared by where it appears: { added: true, path: "<regex>" }.
+  // Its value is not declared here — what it must be is the unit tests' job.
+  if (d.a === undefined) {
+    const idx = declared.findIndex((e) => e.added === true && new RegExp(e.path).test(d.path));
+    if (idx >= 0) hits[idx]++;
+    else undeclared.push(`[${name}] #${i} ${label(record)} ${d.path}: added ${to?.slice(0, 80)}`);
+    return;
+  }
+  const idx = declared.findIndex((e) => !e.added && e.from === from && e.to === to && (!e.rationaleKey || e.rationaleKey === key));
   if (idx >= 0) hits[idx]++;
   else undeclared.push(`[${name}] #${i} ${label(record)} ${d.path} (key ${key}): ${from.slice(0, 80)} -> ${to.slice(0, 80)}`);
 }
