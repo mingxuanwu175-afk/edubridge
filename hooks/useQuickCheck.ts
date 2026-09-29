@@ -159,6 +159,15 @@ export interface QuickCheckState {
    */
   scanOrigin: "input" | "summary";
   /**
+   * Fix round 3: the answer request in flight — the checkpoint, question and
+   * targeted half it was sent for, recorded at ANSWER_START from the same state
+   * its request body was built from. ANSWER_OK files the attempt under THIS,
+   * never under whatever is on screen when the reply lands: the student may
+   * have moved to another checkpoint meanwhile, and the wrong question was then
+   * marked asked and sent to the model, later, as this answer's question.
+   */
+  answerInFlight: { seq: number; pointId: string; questionId: string; targetSubId: string | null } | null;
+  /**
    * The BOARD's graded sub-element state, per checkpoint — the one world state
    * every consumer reads (see lib/subdisplay.ts). Language-independent, so a
    * toggle cannot touch it. Reset by a scan, upgraded by answers.
@@ -213,6 +222,7 @@ export const initialState: QuickCheckState = {
   revisePrompt: null,
   error: null,
   scanOrigin: "input",
+  answerInFlight: null,
   boardSubElements: {},
   insertedAnswers: [],
   firstScanCount: null,
@@ -440,15 +450,33 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
     case "SET_ANSWER_DRAFT":
       return { ...state, answerDraft: action.text };
 
-    case "ANSWER_START":
-      return { ...state, phase: "verifying", seq: action.seq, error: null };
+    case "ANSWER_START": {
+      // fix round 3: what this answer is for, read from the state its request body was built from
+      const sentFor = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);
+      return {
+        ...state,
+        phase: "verifying",
+        seq: action.seq,
+        error: null,
+        answerInFlight: {
+          seq: action.seq,
+          pointId: sentFor.priority?.pointId ?? "",
+          questionId: sentFor.question?.id ?? "",
+          targetSubId: state.activeTargetSubId,
+        },
+      };
+    }
 
     case "ANSWER_OK": {
       if (action.seq !== state.seq) return state;
       const r = action.response;
-      const active = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);
+      // fix round 3: filed under the question this answer was SENT for — the one
+      // on screen now may be another checkpoint's, if the student moved on
+      const sent = state.answerInFlight?.seq === action.seq ? state.answerInFlight : null;
+      const questionId =
+        sent?.questionId ?? activeFrom(state.views?.[state.lang] ?? null, state.activePointId).question?.id ?? "";
       const asked = new Set(state.questionHistory.askedIds);
-      if (active.question) asked.add(active.question.id);
+      if (questionId) asked.add(questionId);
       // timesTargeted counts ANSWER ATTEMPTS (failed ones included) — the
       // question index for a point is exactly this counter, so a miss makes
       // the next question for the same point sharper. Pure re-renders never
@@ -468,7 +496,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         [r.pointId]: [
           ...(state.answers[r.pointId] ?? []),
           {
-            questionId: active.question?.id ?? "",
+            questionId,
             text: action.answerText,
             span: r.updatedRow?.en.evidenceQuote ?? null,
             at: new Date().toISOString(),
@@ -541,7 +569,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         ...state.generationAttempts,
         {
           checkpointId: r.pointId,
-          targetSubId: state.activeTargetSubId,
+          targetSubId: sent ? sent.targetSubId : state.activeTargetSubId,
           satisfied: r.status === "satisfied",
           // "Lit up" = a half turned present on this attempt, which resets the
           // dead streak: fatigue comes from misfiring in a row, not from
@@ -588,6 +616,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           activePointId: r.next.en.priority?.pointId ?? null,
           answerDraft: "",
           delta: null,
+          answerInFlight: null,
         };
       }
 
@@ -607,7 +636,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           [r.pointId]: [
             ...(state.answersThisGen[r.pointId] ?? []),
             {
-              questionId: active.question?.id ?? "",
+              questionId,
               text: action.answerText,
             },
           ],
@@ -617,12 +646,13 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         activePointId: r.next.en.priority?.pointId ?? state.activePointId,
         answerDraft: "",
         delta: null,
+        answerInFlight: null,
       };
     }
 
     case "ANSWER_FAIL":
       if (action.seq !== state.seq) return state;
-      return { ...state, phase: "reviewing", error: "answer_failed" };
+      return { ...state, phase: "reviewing", error: "answer_failed", answerInFlight: null };
 
     case "ACK_CONFIRM":
       return { ...state, phase: "reviewing", confirmation: null };
@@ -692,6 +722,24 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       return { ...state, phase: "submitReport" };
 
     case "CLOSE_SUBMIT":
+      // fix round 3: Back during a scan fired from the Summary abandons that
+      // scan. Its reply is stale from here — no request carries this seq
+      // (invariant 4) — so it can neither move the board nor pull the student
+      // back into the Summary; and the teacher block, which only a scan's own
+      // reply used to settle, is settled the way a failed scan settles it, so
+      // it asks again for the board on screen instead of "checking" for good.
+      if (state.phase === "scanning") {
+        return {
+          ...state,
+          phase: "reviewing",
+          seq: -1,
+          teacher: {
+            ...state.teacher,
+            pendingText: null,
+            ...(state.teacher.status === "pending" ? { status: "idle" as const } : {}),
+          },
+        };
+      }
       return { ...state, phase: "reviewing" };
 
     // P2: the Summary's closing action — back to the prefilled input with the
@@ -977,7 +1025,8 @@ function loadSession(): QuickCheckState | null {
       pendingText: null,
       answerPending: null,
     };
-    return { ...initialState, ...parsed, phase, error: null, teacher };
+    // an answer in flight cannot survive a reload either
+    return { ...initialState, ...parsed, phase, error: null, answerInFlight: null, teacher };
   } catch {
     return null;
   }
