@@ -1,0 +1,105 @@
+{
+  "scanFile": "regression-2026-09-29T10-26-56-608Z.json",
+  "faFile": "fa-battle-2026-09-29T10-27-09-217Z.json",
+  "meta": {
+    "scan": [
+      {
+        "head": "9a2f123a4198dc05bc08fdb84ee35d4ad8797efb",
+        "judgmentTreeClean": true,
+        "analysisModel": "claude-sonnet-5",
+        "baseHost": "api.anthropic.com",
+        "keySource": ".env.local"
+      }
+    ],
+    "fa": [
+      {
+        "head": "9a2f123a4198dc05bc08fdb84ee35d4ad8797efb",
+        "judgmentTreeClean": true,
+        "analysisModel": "claude-sonnet-5",
+        "baseHost": "api.anthropic.com",
+        "keySource": ".env.local"
+      }
+    ]
+  },
+  "zeroDegraded": {
+    "scanDegradedFixtures": 0,
+    "faGatesPersisted": {
+      "gatedMismatch": [],
+      "falseGreens": [],
+      "withdrawTripwire": [],
+      "floorBreaks": [],
+      "fa6NotPartial": [],
+      "lyingCopy": []
+    }
+  },
+  "calls": {
+    "scan": {
+      "calls": 48,
+      "failed": 0,
+      "multiAttempt": 0,
+      "answeredByOther": 0,
+      "msMax": 16847,
+      "msMedian": 8190
+    },
+    "fa": {
+      "calls": 27,
+      "failed": 0,
+      "multiAttempt": 0,
+      "answeredByOther": 0,
+      "msMax": 6362,
+      "msMedian": 2050
+    }
+  },
+  "fa": {
+    "observations": 27,
+    "outside": []
+  },
+  "scan": {
+    "cellRuns": 255,
+    "outside": [
+      {
+        "run": 2,
+        "cell": "FE_R2_role2_only.justification",
+        "got": "uncertain",
+        "allowed": [
+          "satisfied"
+        ]
+      }
+    ],
+    "layer1Departures": [],
+    "attributableToItem6": 0,
+    "gates": [
+      {
+        "run": 1,
+        "points": "84/85 (gate ≥77)",
+        "fp": [],
+        "hard": [],
+        "f2": "5/5",
+        "f8": "5/5",
+        "priorityA": "clean (17/17)",
+        "priorityBFails": []
+      },
+      {
+        "run": 2,
+        "points": "83/85 (gate ≥77)",
+        "fp": [],
+        "hard": [],
+        "f2": "5/5",
+        "f8": "5/5",
+        "priorityA": "clean (17/17)",
+        "priorityBFails": []
+      },
+      {
+        "run": 3,
+        "points": "82/85 (gate ≥77)",
+        "fp": [],
+        "hard": [],
+        "f2": "5/5",
+        "f8": "5/5",
+        "priorityA": "clean (17/17)",
+        "priorityBFails": []
+      }
+    ],
+    "disallowedFlips": []
+  }
+}

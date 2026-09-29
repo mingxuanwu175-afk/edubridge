@@ -193,3 +193,30 @@ The answer path never runs layer 1. **So no cell moves because of item 6, on eit
    - **Attribution, declared now:** an out-of-set cell counts against item 6 only if the battle's own record shows a layer-1 reason code departing from the pinned table (`layer1Departures`, computed from the record). That check finds 0 on both controls, and it catches a wrong pin when one is planted.
    - The battle's own gates are expected green: ≥77/85, FP 0, F2/F8, hard gates, priority, ★2 flips. **If a gate breaks, the run stops and is reported, never re-run.**
 4. **Display (not gated):** the rows this battle shows move as items 4–5 predict. Against the controls, 40–56 of 480 row sentences took the partial sentence, all on `model_uncertain` rows with one half lit.
+
+### Result (fired 2026-09-29 on `9a2f123`, after the prediction commit), transcribed from `test/results/fixround4/check.json`
+
+The configuration was as declared:
+- `claude-sonnet-5`, effort low;
+- both columns on a clean judgment tree;
+- API host `api.anthropic.com`, key from `.env.local`.
+
+Records:
+- `test/results/regression-2026-09-29T10-26-56-608Z.json`;
+- `test/results/fa-battle-2026-09-29T10-27-09-217Z.json`;
+- meters and logs in `test/results/fixround4/`.
+
+| prediction | result |
+|---|---|
+| 1 · zero degraded | **held.** 0 degraded fixtures. The FA runner's six persisted gates are all empty. Scan: 48 calls; FA: 27. 0 failed, one attempt each, none answered by another model. Slowest call: scan 16.8 s, answer 6.4 s. |
+| 2 · FA inside the control column | **held.** 27/27 observations are inside the column, and every FA gate is green. FA-6 rendered the partial-credit sentence in all three runs. |
+| 3 · scan inside the control column | **1 of 255 cell-runs outside, inside the 0–3 estimate.** `FE_R2_role2_only.justification` came back `uncertain` in run 2; the two controls had only `satisfied`. `layer1Departures`: 0, so under the declared rule **nothing is attributable to item 6.** That fixture has no layer-1 code on justification before or after the change. |
+| 4 · display (not gated) | **as predicted.** 50 of 480 row sentences take the partial sentence, all on `model_uncertain` rows with one of two halves lit (persona 14, problem 12, context 16, justification 8). No row shows the all-lit sentence it would not have shown before. |
+
+The scan gates are all green:
+- verdict points 84/85, 83/85, 82/85;
+- FP 0; hard gates 0; F2 and F8 5/5;
+- priority (A) clean, 17/17 in every run; (B) no failure;
+- ★2 disallowed flips: 0.
+
+**Disposition: accepted.**
