@@ -13297,7 +13297,7 @@ sha256: b2aae16d5f6ea5e2b9161557607580b3a060d88feb0530b3dfaba27a6069aa03
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
+sha256: ab5963ab9c140de4cfeb3673b50100e954a77cfed98621bf68f380f5869b2c82
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -13434,7 +13434,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -13470,7 +13470,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -13671,7 +13671,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -13707,7 +13707,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -13904,7 +13904,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Not yet confirmed: what happens if the problem stays unsolved.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -13942,7 +13942,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "A claim that many people are affected was detected, but not where that number comes from.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -14141,7 +14141,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "还没能确认：不解决会怎样。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -14179,7 +14179,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "检测到了\"影响很多人\"这类说法，但没检测到这个数是怎么来的。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -14392,7 +14392,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Nothing about why the problem is worth solving was detected, and no clearly stated problem either.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -14431,7 +14431,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Numbers were detected, but they say what people like, not how often or how badly the problem happens.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -14644,7 +14644,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题为什么值得解决，也没检测到说清楚的问题。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -14683,7 +14683,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了数字，但它们说的是喜欢什么，不是问题多常发生、多严重。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -14878,7 +14878,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The words about the reason are the same words that state the problem, so why it's worth solving isn't confirmed on its own.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -14916,7 +14916,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -15105,7 +15105,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "说理由的那段话和陈述问题的是同一段，「为什么值得解决」还没单独确认。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -15143,7 +15143,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -15348,7 +15348,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -15387,7 +15387,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No data, observations or other people's words were detected.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -15599,7 +15599,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -15638,7 +15638,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到数据、观察或别人的话。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -15844,7 +15844,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A reason why it's worth solving was detected, but the problem it argues for wasn't found.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -15882,7 +15882,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No data or observations were detected, and no clearly stated problem either.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -16088,7 +16088,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了为什么值得解决的说法，但没找到它说的是哪个问题。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -16126,7 +16126,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到数据或观察，也没检测到说清楚的问题。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -16357,7 +16357,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
           }
         ],
         "rationale": "A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -16395,7 +16395,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -16619,7 +16619,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
           }
         ],
         "rationale": "检测到了为什么值得解决的说法，但光凭这段文字没能确认。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -16657,7 +16657,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -16870,7 +16870,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -16908,7 +16908,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No data or observations were detected, and no clearly stated problem either.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -17128,7 +17128,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了为什么值得解决的说法，但光凭这段文字没能确认。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -17166,7 +17166,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到数据或观察，也没检测到说清楚的问题。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -17358,7 +17358,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -17396,7 +17396,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Something that might be evidence was detected, but it wasn't confirmed as evidence other people can check that shows the problem happening.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -17588,7 +17588,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了为什么值得解决的说法，但光凭这段文字没能确认。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -17626,7 +17626,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了可能算证据的东西，但没能确认它是别人能核实、又显示问题正在发生的证据。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -17833,7 +17833,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Nothing about why the problem is worth solving was detected, and no clearly stated problem either.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -17872,7 +17872,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A source was detected, but it speaks to why the problem is worth solving, not to the problem happening.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -18078,7 +18078,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题为什么值得解决，也没检测到说清楚的问题。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -18117,7 +18117,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了一个来源，但它说的是为什么值得解决，不是问题正在发生。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -18323,7 +18323,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -18361,7 +18361,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -18563,7 +18563,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了为什么值得解决的说法，但光凭这段文字没能确认。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -18601,7 +18601,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -18792,7 +18792,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "The problem was detected, but not what happens if it stays unsolved.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -19024,7 +19024,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "检测到了问题是什么，但没检测到不解决会怎样。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -19259,7 +19259,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -19291,7 +19291,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -19483,7 +19483,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -19515,7 +19515,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -19706,7 +19706,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Not yet confirmed: what happens if the problem stays unsolved.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -19744,7 +19744,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -19937,7 +19937,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "还没能确认：不解决会怎样。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -19975,7 +19975,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -20193,7 +20193,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A reason why it's worth solving was detected, but the problem it argues for isn't confirmed yet.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -20229,7 +20229,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A source was detected, but it speaks to why the problem is worth solving, not to the problem happening.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -20451,7 +20451,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了为什么值得解决的说法，但它说的那个问题还没确认。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -20487,7 +20487,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了一个来源，但它说的是为什么值得解决，不是问题正在发生。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -20680,7 +20680,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -20714,7 +20714,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A source was detected, but it speaks to why the problem is worth solving, not to the problem happening.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -20907,7 +20907,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -20941,7 +20941,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了一个来源，但它说的是为什么值得解决，不是问题正在发生。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -21138,7 +21138,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -21170,7 +21170,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -21361,7 +21361,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -21393,7 +21393,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -21598,7 +21598,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -21637,7 +21637,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No data, observations or other people's words were detected.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -21849,7 +21849,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -21888,7 +21888,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到数据、观察或别人的话。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -22100,7 +22100,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Nothing about why the problem is worth solving was detected, and no clearly stated problem either.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -22139,7 +22139,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No data or observations were detected, and no clearly stated problem either.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -22351,7 +22351,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题为什么值得解决，也没检测到说清楚的问题。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -22390,7 +22390,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到数据或观察，也没检测到说清楚的问题。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -22602,7 +22602,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Nothing about why the problem matters was detected, and nothing about what happens if it stays unsolved.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -22641,7 +22641,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No data, observations or other people's words were detected.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -22853,7 +22853,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题为什么重要的说法，也没检测到不解决会怎样。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -22892,7 +22892,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到数据、观察或别人的话。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -23104,7 +23104,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Nothing about why the problem is worth solving was detected, and no clearly stated problem either.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -23143,7 +23143,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Something that might be evidence was detected, but it wasn't confirmed as evidence other people can check that shows the problem happening.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -23355,7 +23355,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到问题为什么值得解决，也没检测到说清楚的问题。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -23394,7 +23394,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了可能算证据的东西，但没能确认它是别人能核实、又显示问题正在发生的证据。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -23598,7 +23598,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -23634,7 +23634,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -23835,7 +23835,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -23871,7 +23871,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -24072,7 +24072,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -24108,7 +24108,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -24309,7 +24309,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -24345,7 +24345,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "草稿还太短，这一格还没检查。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -24554,7 +24554,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "A reason why it's worth solving was detected, but this text alone wasn't enough to confirm it.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -24592,7 +24592,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Not yet",
         "subElements": [],
         "rationale": "No data or observations were detected, and no clearly stated problem either.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -24804,7 +24804,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了为什么值得解决的说法，但光凭这段文字没能确认。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -24842,7 +24842,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "还没完成",
         "subElements": [],
         "rationale": "没检测到数据或观察，也没检测到说清楚的问题。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -25034,7 +25034,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Skipped",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -25070,7 +25070,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Complete",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -25245,7 +25245,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "已跳过",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -25281,7 +25281,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "已完成",
         "subElements": [],
         "rationale": "",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -25472,7 +25472,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Language about impact was detected with no defined problem behind it. The text says something matters, and does not say what the something is.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -25510,7 +25510,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Something resembling a source was detected, and the problem it supports was never stated.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -25717,7 +25717,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了与影响有关的表述，其背后没有被定义清楚的问题。文本说某件事很重要，未说明这件事是什么。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -25755,7 +25755,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了类似来源的内容，它所支撑的那个问题始终没有被写出来。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -25963,7 +25963,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Language about impact was detected with no defined problem behind it. The text says something matters, and does not say what the something is.",
-        "rationaleAllLit": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -26001,7 +26001,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "Something resembling a source was detected, and the problem it supports was never stated.",
-        "rationaleAllLit": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
+        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -26209,7 +26209,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了与影响有关的表述，其背后没有被定义清楚的问题。文本说某件事很重要，未说明这件事是什么。",
-        "rationaleAllLit": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:justification.consequence",
@@ -26247,7 +26247,7 @@ sha256: d9f5d97775fdf570f971aaee3ae5608295dc7cbbe40cbdf27a9e5dd8a4bde590
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "检测到了类似来源的内容，它所支撑的那个问题始终没有被写出来。",
-        "rationaleAllLit": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。",
+        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
             "id": "sub:evidence.checkable_source",
@@ -28992,7 +28992,7 @@ sha256: 1af2034c5a1c3ffbed835969ba08710a0dec36cd2b943b756b55c857aac6f55f
 }
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: 2467f68719e4b4365555ce703ab54da68465c7c5f1a8eabbe9ec9c87f5467810
+sha256: f944a5ba4b7808eab15ceb0b2aa054dc74bbaef085dcb8b6f0b28e41fe595fbf
 {
   "scenario": "FA-1_artifact_on_frame",
   "request": {
@@ -31915,8 +31915,8 @@ sha256: 2467f68719e4b4365555ce703ab54da68465c7c5f1a8eabbe9ec9c87f5467810
     "stopped": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.",
-      "zh": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。"
+      "en": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "zh": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。"
     },
     "degraded": false,
     "updatedRow": null,

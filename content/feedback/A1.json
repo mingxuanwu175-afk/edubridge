@@ -30,8 +30,8 @@
         "persona.elements_unlinked": "Both parts were confirmed from what you have written, but not that they're about the same user.",
         "problem.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "context.elements_unlinked": "A place and a time were each detected, but they weren't confirmed as the same moment of use.",
-        "justification.elements_unlinked": "A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.",
-        "evidence.elements_unlinked": "A source and the problem were each detected, but the source wasn't confirmed to show that problem happening."
+        "justification.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "evidence.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet."
       },
       "low_information_row": "Your draft is still too short, so this checkpoint hasn't been checked yet.",
       "cold_start": {
@@ -144,8 +144,8 @@
         "persona.elements_unlinked": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
         "problem.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "context.elements_unlinked": "分别检测到了地点和时间，但没能确认是同一个使用的时刻。",
-        "justification.elements_unlinked": "分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。",
-        "evidence.elements_unlinked": "分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。"
+        "justification.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "evidence.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。"
       },
       "low_information_row": "草稿还太短，这一格还没检查。",
       "cold_start": {
@@ -408,12 +408,8 @@
     "by_cause.persona.elements_unlinked": [],
     "by_cause.problem.elements_unlinked": [],
     "by_cause.context.elements_unlinked": [],
-    "by_cause.justification.elements_unlinked": [
-      "sub:justification.linked_to_problem"
-    ],
-    "by_cause.evidence.elements_unlinked": [
-      "sub:evidence.supports_problem"
-    ],
+    "by_cause.justification.elements_unlinked": [],
+    "by_cause.evidence.elements_unlinked": [],
     "low_information_row": [],
     "cold_start.persona.default": [
       "sub:persona.named_user"

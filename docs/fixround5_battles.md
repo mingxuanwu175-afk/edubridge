@@ -80,3 +80,9 @@ Records: `test/results/fa-battle-2026-09-29T14-54-04-400Z.json`, with the meter 
 | 3 · attribution | nothing to attribute: `demotionFired` 0, `attributableToItem3` 0. |
 
 **Disposition: accepted.**
+
+## Item 4 · batch 9's held lines: two land, context held again
+
+After items 2 and 3 passed, the justification and evidence all-lit lines landed word for word in both languages, and their denial-table entries became `[]`. The context line stays the live one ("A place and a time were each detected…"), for the reason given under the truth check above. Its entry was already `[]`.
+
+Recordings: declared and exact, 108 values in the recording and 224 in the replay. They are the four sentence swaps, plus the evidence rows' one dropped denial (4 rows in the replay).

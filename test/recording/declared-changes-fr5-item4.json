@@ -1,0 +1,54 @@
+{
+  "_note": "Fix round 5, item 4: two of batch 9's three held all-lit lines (justification, evidence; the context line is held again, docs/fixround5_battles.md), both languages, landed word for word by scripts/land-copy-batch.mjs (counts from the base recordings), and the denial table's entries for them emptied; every view-model row that resolved through one of those keys loses its one denied half, counted from the base recordings' assessments.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "zh copy \"第九批 · 全亮句、restates_cause、短稿提示——**已授权落地，上线后统一审**\": feedback/A1.json by_cause.justification.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 50
+      },
+      "from": "\"分别检测到了一个后果和那个问题，但没能确认后果是这个问题引出来的。\"",
+      "to": "\"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\""
+    },
+    {
+      "why": "zh copy \"第九批 · 全亮句、restates_cause、短稿提示——**已授权落地，上线后统一审**\": feedback/A1.json by_cause.evidence.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 60
+      },
+      "from": "\"分别检测到了一个来源和那个问题，但没能确认这个来源显示了问题正在发生。\"",
+      "to": "\"两部分都已从你写下的内容中确认，但这一格整体还没能确认。\""
+    },
+    {
+      "why": "en copy \"Batch 9 · the all-lit lines, restates_cause, the short-draft banner — **authorised to land, reviewed after launch**\": feedback/A1.json by_cause.justification.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 50
+      },
+      "from": "\"A consequence and the problem were each detected, but the consequence wasn't confirmed to come from that problem.\"",
+      "to": "\"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\""
+    },
+    {
+      "why": "en copy \"Batch 9 · the all-lit lines, restates_cause, the short-draft banner — **authorised to land, reviewed after launch**\": feedback/A1.json by_cause.evidence.elements_unlinked",
+      "count": {
+        "test/recording/a1-recording.txt": 27,
+        "test/recording/a1-replay.txt": 60
+      },
+      "from": "\"A source and the problem were each detected, but the source wasn't confirmed to show that problem happening.\"",
+      "to": "\"Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.\""
+    },
+    {
+      "why": "denial table: by_cause.justification.elements_unlinked denies no half",
+      "from": "\"sub:justification.linked_to_problem\"",
+      "count": {}
+    },
+    {
+      "why": "denial table: by_cause.evidence.elements_unlinked denies no half",
+      "from": "\"sub:evidence.supports_problem\"",
+      "count": {
+        "test/recording/a1-replay.txt": 4
+      }
+    }
+  ]
+}
