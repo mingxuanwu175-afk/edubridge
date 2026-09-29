@@ -1,0 +1,46 @@
+{
+  "faFile": "fa-battle-2026-09-29T14-54-04-400Z.json",
+  "meta": [
+    {
+      "head": "e2170ff3cae3e88cb1ea977d6229333fa8e9f100",
+      "judgmentTreeClean": true,
+      "analysisModel": "claude-sonnet-5",
+      "baseHost": "api.anthropic.com",
+      "keySource": ".env.local"
+    }
+  ],
+  "calls": {
+    "calls": 27,
+    "failed": 0,
+    "multiAttempt": 0,
+    "answeredByOther": 0,
+    "msMax": 3282,
+    "msMedian": 2187
+  },
+  "gatesPersisted": {
+    "gatedMismatch": [],
+    "falseGreens": [],
+    "withdrawTripwire": [],
+    "floorBreaks": [],
+    "fa6NotPartial": [],
+    "lyingCopy": []
+  },
+  "observations": 27,
+  "outside": [],
+  "demotionFired": [],
+  "attributableToItem3": 0,
+  "fa6": [
+    {
+      "run": 1,
+      "copyFrom": "sub-element partial"
+    },
+    {
+      "run": 2,
+      "copyFrom": "sub-element partial"
+    },
+    {
+      "run": 3,
+      "copyFrom": "sub-element partial"
+    }
+  ]
+}

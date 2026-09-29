@@ -63,3 +63,20 @@ The recording gained three scenarios over a coherence board: a plain miss, S4 an
 3. **Attribution, declared now.** An out-of-set observation counts against item 3 only if its own record shows the demotion's shape: the answer's own coherence cause, and a listed half reported present in the raw verdict (`demotionFired`). That check finds 0 on all three controls, and it catches the shape when one is planted. Any other departure is sampling variance.
 
 If a gate breaks, the run stops and is reported; it is never re-run.
+
+### Result (fired 2026-09-29 on `e2170ff`, after the prediction commit), transcribed from `test/results/fixround5/check.json`
+
+The configuration was as declared:
+- `claude-sonnet-5`, effort low;
+- a clean judgment tree;
+- API host `api.anthropic.com`, key from `.env.local`.
+
+Records: `test/results/fa-battle-2026-09-29T14-54-04-400Z.json`, with the meter and log in `test/results/fixround5/`.
+
+| prediction | result |
+|---|---|
+| 1 · no failed call, every FA gate green | **held.** 27 calls, 0 failed, one attempt each, none answered by another model, slowest 3.3 s. The six persisted gates are all empty. FA-6 rendered the partial-credit sentence in all three runs. |
+| 2 · every observation inside the control column | **held.** 27/27 observations are inside it. |
+| 3 · attribution | nothing to attribute: `demotionFired` 0, `attributableToItem3` 0. |
+
+**Disposition: accepted.**
