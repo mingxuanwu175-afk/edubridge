@@ -60,8 +60,9 @@ describe("task registry and teacher packs", () => {
     expect(p.judge.written_responses).toHaveLength(3);
     // 2: frustrations removed. 3: environment and goals withdrawn (2026-09-24 / 25).
     // 4: the seven English stems the answer judge reads were rewritten (fix round 2).
+    // 5: a school grade counts for age (T1 addendum 4 §1b, product owner 2026-09-29).
     // The version is a teacher-cache-key ingredient, so no pre-change verdict survives.
-    expect(p.version).toBe("4");
+    expect(p.version).toBe("5");
     // a question on every machine-judgeable item, none on the dashed box
     for (const it of p.display.items) expect(it.question !== undefined, it.id).toBe(it.machine);
     // the two courseware mismatches of the old checklist are gone

@@ -1,7 +1,7 @@
 {
   "task_id": "xcl-g9-lighting",
   "criterion_id": "A1",
-  "version": "4",
+  "version": "5",
   "display": {
     "_note": "Student-visible. Every item is one teacher requirement, rendered on the row of the checkpoint it hangs on, never counted. Source: the G9 lighting courseware, slide 26, 'Primary persona details to include' — the teacher files all of them under the primary persona, so every item hangs on persona. basis is always 'task'. Frustrations is not here: it overlaps the official problem checkpoint, which owns it (ruling 10). Each machine-judgeable item carries its question: the stem and what the answer should include; the dashed-box item has none. Provenance of the Chinese copy (T1 addendum, 2026-09-25): label_zh is the product owner's own wording of 2026-09-24, verbatim; question.zh is the architect's, which the product owner pasted back and released on 2026-09-25 — released, not written by him; in_answer_zh is the label with a full stop. The English was never approved word for word by the product owner (C30–C34 were not) and waits for its own pass. quote (T1 addendum 2, 2026-09-25): the judge requires the quote's meaning to match one of the survey's written responses (judge.criteria.quote); the Chinese clause as the product owner wrote it carries no such layer, so a student can meet the visible requirement and still not meet the item. The product owner has ruled that the layer is to be added; the wording is in docs/copy_batches_zh.md, batch 2, and lands only once released. Until then the hint call may return null for this item and the fixed sentence shows.",
     "items": [
@@ -32,13 +32,13 @@
         "checkpoint": "persona",
         "machine": true,
         "basis": "task",
-        "label_en": "Your user's age, based on the age most students gave in the survey results from your teacher",
-        "label_zh": "使用者的年龄，按照老师提供的学生调查结果中大多数学生的年龄来",
+        "label_en": "Your user's age (their year at school counts too), based on the age most students gave in the survey results from your teacher",
+        "label_zh": "使用者的年龄（写年级也算），按照老师提供的学生调查结果中大多数学生的年龄来",
         "question": {
           "en": "How old is your user?",
           "zh": "你的使用者多大？",
-          "in_answer_en": "your user's age, based on the age most students gave in the survey results from your teacher.",
-          "in_answer_zh": "使用者的年龄，按照老师提供的学生调查结果中大多数学生的年龄来。"
+          "in_answer_en": "your user's age (their year at school counts too), based on the age most students gave in the survey results from your teacher.",
+          "in_answer_zh": "使用者的年龄（写年级也算），按照老师提供的学生调查结果中大多数学生的年龄来。"
         }
       },
       {
@@ -118,12 +118,12 @@
     "brief_en": "You check one teacher's extra persona requirements for a Grade 9 desk-lamp design task. For each listed item, decide whether the student's text meets it, and quote the student's own words as evidence. You never write, rewrite or suggest content. Judge only what the text says. If you cannot quote an exact, contiguous span of the student's text that shows the item, the item is not met.",
     "criteria": {
       "name": "the persona is given a personal name. A role or group (\"a student\", \"teenagers\") is not a name.",
-      "age": "an age or age range is stated, and it falls within 13–14 (the survey's most common answer). Any other age, or no age: not met.",
+      "age": "an age or age range is stated, or the persona's school grade or year is stated, and it matches the survey's most common answer, 13–14. A grade or year counts as the typical age of students in it: Grade 8 and Grade 9 (G8/G9, 八年级/九年级, 初二/初三) are 13–14 and match; Grade 10 and above, or Grade 7 and below, do not. Any other age, or neither an age nor a grade: not met.",
       "bio": "there is background about the persona (interests, history, situation) that connects to studying, desk work or lighting. Background with no such link: not met.",
       "tasks": "at least two different activities the persona regularly does at a desk or with a light are named.",
       "characteristics": "personality traits or qualities of the persona are listed or described. IB learner profile words count; other traits count too.",
       "quote": "a short quotation in the persona's voice (in quotation marks, or clearly marked as said by the persona), one or two sentences, whose meaning matches at least one of the survey's written responses below. A quote on another subject: not met.",
-      "majority": "taken as a whole, the persona agrees with the survey's most common answers: at least two stated details (age, tasks, problems) match the most common answers, and no stated detail matches only a rare answer."
+      "majority": "taken as a whole, the persona agrees with the survey's most common answers: at least two stated details (age or school grade, tasks, problems) match the most common answers, and no stated detail matches only a rare answer. A grade matches as in the age requirement."
     },
     "survey_note": "Courseware slides 24-25, n=50. Clauses as given in the architect's order of 2026-09-22, one per line, not rewritten.",
     "survey": [

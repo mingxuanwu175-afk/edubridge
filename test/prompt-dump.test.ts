@@ -129,16 +129,21 @@ describe("what reaches the model", () => {
  * not move (the stem is in the user message); every cache key did (the key
  * carries the version, not the stem). The stems themselves are now pinned too.
  * Evidence: the teacher answer battle in docs/fixround2_battles.md.
+ *
+ * Re-pinned again for T1 addendum 4 §1b (a school grade counts for age): the
+ * age and majority criteria changed, so those two system prompts moved; the
+ * version went 4 -> 5, so every cache key moved; no stem moved. Evidence: the
+ * teacher battles (both families) in docs/t1_battles.md.
  */
 describe("T1 pin: the teacher answer judgment, byte for byte", () => {
   const PINS: Record<string, { system: string; key: string }> = {
-    "task:xcl-g9-lighting.name": { system: "c808409e7141cd5b05fcb9d7d0732d1641021e342e7481c16998079c095609dd", key: "61bacf44866dd3d0141769f675054a9a5d5c023d1422d077a67c0783001c097f" },
-    "task:xcl-g9-lighting.age": { system: "377cb18fe9e25c13abce5efdb26acb364cb9275db42445cd6283c5eef6249e14", key: "fb9253aeb0f9f6df94fbd775d2bade7bf91df88855fab89f128bc1edba71dd6a" },
-    "task:xcl-g9-lighting.bio": { system: "e219ceb64450cf9eb4a7565a257f89b103e7e6e7f9df743685189f3436d38f64", key: "cdd557826199a96465e95ffa7a8d31146517d636e01f5a98bfd16f659a448f91" },
-    "task:xcl-g9-lighting.tasks": { system: "9aa5bab08a43f306776fd048fe39177a6355f9f82f589ebb76a0644bcfc40843", key: "c8e8713ff981f24e6b2623986997b013aea32619d6e8ccb6bf401a37eaf22f31" },
-    "task:xcl-g9-lighting.characteristics": { system: "0e81ded3c07b25da04c3a19dcee2b04d17292c104b8f35d4a9388a755dcb3e23", key: "d39e6599587dfe4be1324456e941f35d5d13febb3b1204b751f6b4ed0d5824e5" },
-    "task:xcl-g9-lighting.quote": { system: "f372592f9fe5b2928b236e2f8a6f9c5806b3c9d8477c6c3929d13c94f31de12c", key: "4d889aec23a94a61bc7d66e1dea179d1825513b3e2584a97f1840f9668ae5c16" },
-    "task:xcl-g9-lighting.majority": { system: "fa8f4aa6f7f0c918f2bb2d15abcebc953a35bcb96381910579ac97a2743b0b5d", key: "7b0b9c69a0c7c570c19b8c80dbc43d1dd35514ae869e675225456173249828bb" },
+    "task:xcl-g9-lighting.name": { system: "c808409e7141cd5b05fcb9d7d0732d1641021e342e7481c16998079c095609dd", key: "13100fb33ad215c31c63b1aab725a25e1a78374f4f5cf0ab4b453db675379914" },
+    "task:xcl-g9-lighting.age": { system: "fccd1e6c4c2ae6805f409eaeea45a1ea6a5915a3631ff8474d99b6d2137436bf", key: "79bfd85de3969adbd333834f1d924063e2a27c0a4794a41e574892ca949d479d" },
+    "task:xcl-g9-lighting.bio": { system: "e219ceb64450cf9eb4a7565a257f89b103e7e6e7f9df743685189f3436d38f64", key: "125ec3d27f8cccd48f185712e6ac28d383cb7a0633128a33cb336b5f5b46f908" },
+    "task:xcl-g9-lighting.tasks": { system: "9aa5bab08a43f306776fd048fe39177a6355f9f82f589ebb76a0644bcfc40843", key: "706773b92594abdaa7d7d174faafe5707a40b6cf48d5f4533d6b7acbeb56d1e4" },
+    "task:xcl-g9-lighting.characteristics": { system: "0e81ded3c07b25da04c3a19dcee2b04d17292c104b8f35d4a9388a755dcb3e23", key: "abc48cfcf6868c6fb13ffbe2b2a7c4dbae570aafcab5ddb35520e1be978ac2de" },
+    "task:xcl-g9-lighting.quote": { system: "f372592f9fe5b2928b236e2f8a6f9c5806b3c9d8477c6c3929d13c94f31de12c", key: "fa7dcb2e7cbeb42e33a83c423fdd143c9724e733a639dc6dcb2a7a911758c1df" },
+    "task:xcl-g9-lighting.majority": { system: "bfce33bcae7ef0def6ef09e3c0ca38e268875f6b4c2ff878337cbd52e307eac5", key: "57393e9febb1de02459a070f2ab4397d43e5cae9fb28eb3bec8364fac4013b4c" },
   };
   // The stem each item's judge reads (buildTeacherAnswerUserPrompt(item.question.en, …)).
   // The pins above cannot see it (the user-prompt pin uses a placeholder stem),
