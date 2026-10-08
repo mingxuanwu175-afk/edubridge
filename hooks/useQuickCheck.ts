@@ -17,6 +17,7 @@ import { initialTeacher, type TeacherSlice } from "@/lib/teacher-view";
 import { TEACHER_ANSWER_CLIENT_TIMEOUT_MS } from "@/lib/teacher-timing";
 import { ANSWER_CLIENT_TIMEOUT_MS, SCAN_CLIENT_TIMEOUT_MS, TEACHER_CHECK_CLIENT_TIMEOUT_MS } from "@/lib/request-timing";
 import { scanCacheKey } from "@/lib/scan-cache";
+import { celebrationStep } from "@/lib/celebrate";
 
 /**
  * Front-end state machine (TECH_SPEC §6).
@@ -189,6 +190,14 @@ export interface QuickCheckState {
    * what was missing was a record of it that outlives a re-render.
    */
   insertedAnswers: string[];
+  /**
+   * The all-green celebration's last known state (lib/celebrate.ts): it pops on
+   * the step from false to true only. In the session, so a reload of a page
+   * already green does not pop it again; Start over clears it.
+   */
+  lastAllGreen: boolean;
+  /** the celebration is open; never restored by a reload (loadSession) */
+  celebrating: boolean;
   /** first full-scan satisfied count, kept for a later Before/After read */
   firstScanCount: number | null;
   /** visible re-scan feedback: what a fresh explicit scan changed */
@@ -233,6 +242,8 @@ export const initialState: QuickCheckState = {
   answerInFlight: null,
   boardSubElements: {},
   insertedAnswers: [],
+  lastAllGreen: false,
+  celebrating: false,
   firstScanCount: null,
   delta: null,
   teacher: initialTeacher,
@@ -260,6 +271,9 @@ export type Action =
   | { type: "MARK_INSERTED"; key: string }
   | { type: "EDIT_DRAFT" }
   | { type: "RESET" }
+  /** the page's all-green state, as lib/celebrate.ts last read it */
+  | { type: "ALL_GREEN_SEEN"; green: boolean }
+  | { type: "CELEBRATION_CLOSED" }
   | { type: "RESTORE"; state: QuickCheckState }
   // round 4: the teacher layer's own cycle, with its own sequence numbers
   | { type: "TEACHER_SET_TASK"; taskId: string | null }
@@ -881,6 +895,19 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       if (action.seq !== state.teacher.answerSeq) return state;
       return { ...state, teacher: { ...state.teacher, answerPending: null, answerFailed: action.itemId } };
 
+    case "ALL_GREEN_SEEN": {
+      // lib/celebrate.ts: it pops on the step from not-green to green only.
+      // A page that stops being green takes an open celebration with it: its
+      // title would no longer be true.
+      const step = celebrationStep(state.lastAllGreen, action.green);
+      const celebrating = step.pop || (step.lastAllGreen && state.celebrating);
+      if (step.lastAllGreen === state.lastAllGreen && celebrating === state.celebrating) return state;
+      return { ...state, lastAllGreen: step.lastAllGreen, celebrating };
+    }
+
+    case "CELEBRATION_CLOSED":
+      return state.celebrating ? { ...state, celebrating: false } : state;
+
     case "RESET":
       // F10: the language is the student's choice about the interface, not
       // part of the work. Starting over in Chinese used to throw them back to
@@ -1038,7 +1065,8 @@ function loadSession(): QuickCheckState | null {
       answerPending: null,
     };
     // an answer in flight cannot survive a reload either
-    return { ...initialState, ...parsed, phase, error: null, answerInFlight: null, teacher };
+    // and neither can an open celebration
+    return { ...initialState, ...parsed, phase, error: null, answerInFlight: null, teacher, celebrating: false };
   } catch {
     return null;
   }

@@ -58,6 +58,10 @@
   "confirmation": {
     "continue_button": "Back to the checklist"
   },
+  "celebrate": {
+    "title": "All confirmed!",
+    "close": "Close"
+  },
   "parked": {
     "body": "This one may need to be worked out in your draft rather than in a quick answer. It stays open on your checklist.",
     "skip_button": "Skip for now",

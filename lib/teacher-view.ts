@@ -314,19 +314,37 @@ export function teacherAskable(item: TeacherItemVM, t: TeacherSlice): boolean {
 }
 
 /**
- * F4: the Summary's teacher sentence. A ring outranks an answer-lit tick,
- * which outranks all-confirmed; nothing at all until the judgment finished.
+ * F4: where the teacher layer stands for the all-clear moment. A ring outranks
+ * an answer-lit tick, which outranks all-confirmed; "unjudged" until the
+ * judgment finished. One reading, two consumers: the Summary's teacher
+ * sentence below and the all-green celebration (lib/celebrate.ts).
  */
+export type TeacherAllClearState = "unjudged" | "ring" | "answers" | "confirmed";
+
+export function teacherAllClearState(items: TeacherItemVM[], t: TeacherSlice): TeacherAllClearState {
+  if (!teacherJudged(t)) return "unjudged";
+  const marks = items.map((i) => teacherMark(i, t));
+  if (marks.includes("ring")) return "ring";
+  if (marks.includes("tick_answer")) return "answers";
+  return "confirmed";
+}
+
+/** F4: the Summary's teacher sentence, read off teacherAllClearState. */
 export function teacherAllClearInsert(
   items: TeacherItemVM[],
   t: TeacherSlice,
   copy: { all_clear_insert: string; all_clear_insert_answers: string; all_clear_insert_confirmed: string }
 ): string | null {
-  if (!teacherJudged(t)) return null;
-  const marks = items.map((i) => teacherMark(i, t));
-  if (marks.includes("ring")) return copy.all_clear_insert;
-  if (marks.includes("tick_answer")) return copy.all_clear_insert_answers;
-  return copy.all_clear_insert_confirmed;
+  switch (teacherAllClearState(items, t)) {
+    case "unjudged":
+      return null;
+    case "ring":
+      return copy.all_clear_insert;
+    case "answers":
+      return copy.all_clear_insert_answers;
+    case "confirmed":
+      return copy.all_clear_insert_confirmed;
+  }
 }
 
 /**

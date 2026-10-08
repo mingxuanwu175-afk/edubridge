@@ -21,6 +21,7 @@ import { isEntryScreen } from "@/lib/screens";
 import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT } from "@/lib/limits";
 import { buildSubmitReport } from "@/lib/submit";
+import { pageAllGreenFor } from "@/lib/celebrate";
 import { IntegrityNotice } from "./IntegrityNotice";
 import { DraftInput } from "./DraftInput";
 import { ScanningStages } from "./ScanningStages";
@@ -35,6 +36,7 @@ import { ErrorBoundary } from "./ErrorBoundary";
 import { TeacherSelector } from "./TeacherSelector";
 import { TeacherItems } from "./TeacherItems";
 import { TeacherLegend } from "./TeacherLegend";
+import { CelebrationDialog } from "./CelebrationDialog";
 
 export interface ChromeCopy {
   title: string;
@@ -117,6 +119,38 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
     view.rows.some(
       (r) => (state.statuses[r.pointId] ?? r.status) === "satisfied" && r.evidenceSource === "answer"
     );
+  // The Summary's report, built once: the Summary renders it, and the
+  // celebration reads its all-clear line rather than deciding again.
+  const submitReport = view
+    ? buildSubmitReport(
+        view,
+        ui,
+        state.statuses,
+        active.priority?.pointId ?? null,
+        state.answers,
+        {
+          allClear,
+          // F4: the sentence follows the marks — a ring, then an
+          // answer-lit tick, then all-confirmed.
+          teacherInsert: teacherAllClearInsert(teacherItems, state.teacher, ui.teacher),
+        },
+        // F13 (product owner's ruling 7): the teacher's answers ride
+        // along in "copy all as text".
+        teacherItems
+          .map((i) => ({
+            name: i.label,
+            entries: confirmedTeacherAnswers(state.teacher, i.id).map((a) => a.text),
+          }))
+          .filter((g) => g.entries.length > 0)
+      )
+    : null;
+  // The celebration (lib/celebrate.ts). No scan result is "not known yet",
+  // not "not green": a reload restores the session after the first render,
+  // and reading that first render as not-green would pop it again.
+  const greenNow = view ? pageAllGreenFor(submitReport?.allClear ?? null, teacherItems, state.teacher) : null;
+  useEffect(() => {
+    if (greenNow !== null) dispatch({ type: "ALL_GREEN_SEEN", green: greenNow });
+  }, [greenNow, dispatch]);
   // F12 (product owner's ruling 6): the draft and the answers go; the school
   // and teacher stay chosen (the hook keeps their storage key).
   const startOver = () => {
@@ -299,29 +333,9 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
 
             {inSummary && selector("chip")}
 
-            {inSummary ? (
+            {inSummary && submitReport ? (
               <SubmitReadiness
-                report={buildSubmitReport(
-                  view,
-                  ui,
-                  state.statuses,
-                  active.priority?.pointId ?? null,
-                  state.answers,
-                  {
-                    allClear,
-                    // F4: the sentence follows the marks — a ring, then an
-                    // answer-lit tick, then all-confirmed.
-                    teacherInsert: teacherAllClearInsert(teacherItems, state.teacher, ui.teacher),
-                  },
-                  // F13 (product owner's ruling 7): the teacher's answers ride
-                  // along in "copy all as text".
-                  teacherItems
-                    .map((i) => ({
-                      name: i.label,
-                      entries: confirmedTeacherAnswers(state.teacher, i.id).map((a) => a.text),
-                    }))
-                    .filter((g) => g.entries.length > 0)
-                )}
+                report={submitReport}
                 tooLongNote={state.draft.length > INPUT_CHAR_LIMIT ? ui.submit.draft_too_long : null}
                 englishReminder={ui.submit.english_reminder}
                 copyFailedNote={ui.submit.copy_failed}
@@ -674,6 +688,15 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
           </>
         )}
       </main>
+
+      {state.celebrating && submitReport?.allClear && (
+        <CelebrationDialog
+          title={ui.celebrate.title}
+          body={submitReport.allClear}
+          closeLabel={ui.celebrate.close}
+          onClose={() => dispatch({ type: "CELEBRATION_CLOSED" })}
+        />
+      )}
 
       <footer className="mt-12 space-y-1.5 border-t border-neutral-200 pt-4 dark:border-neutral-800">
         <p className="text-xs leading-relaxed text-neutral-400">{teacherCopy && basedOnTeacher ? basedOnTeacher : basedOn}</p>

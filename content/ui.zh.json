@@ -58,6 +58,10 @@
   "confirmation": {
     "continue_button": "回到清单"
   },
+  "celebrate": {
+    "title": "全部确认了！",
+    "close": "关闭"
+  },
   "parked": {
     "body": "这一格可能需要回到草稿里补，而不是在快问快答里解决。它会留在清单上。",
     "skip_button": "先跳过这格",

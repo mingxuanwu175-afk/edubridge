@@ -817,6 +817,12 @@ export const UiCopySchema = z.object({
     all_done_teacher_title: z.string(),
   }),
   confirmation: z.object({ continue_button: z.string() }),
+  /**
+   * The all-green celebration (lib/celebrate.ts). Its body is the Summary's
+   * all-clear line, reused as it stands; these are its only own words — the
+   * title (product owner, 2026-10-09, 「17可以」) and the close button's label.
+   */
+  celebrate: z.object({ title: z.string(), close: z.string() }),
   parked: z.object({
     body: z.string(),
     skip_button: z.string(),

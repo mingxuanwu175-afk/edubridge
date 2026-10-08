@@ -4,6 +4,32 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### The all-green celebration on A1 (2026-10-09)
+
+Display only. No judgment, prompt, merge or gate changed, so no battle ran (architect's order).
+- **The page pops a dialog once when it turns all green.** It shows a trophy and under three seconds of confetti.
+  - Title: "All confirmed!" / 「全部确认了！」 (product owner, 2026-10-09: 「17可以」).
+  - Body: the Summary's all-clear line as it stands. `all_clear` in `content/feedback/A1.json` is unchanged.
+  - The × button's screen-reader label: "Close" / 「关闭」.
+- **The trigger reuses the all-clear decision**: `buildSubmitReport(...).allClear` must be non-null.
+  - The screen now builds that report once. The Summary renders the same object.
+  - Under a teacher pack, the teacher layer must also be judged with no blue ring. Answer-lit ticks count as confirmed.
+  - While the teacher check is not judged, nothing changes.
+  - Every dot lit over a row that is not confirmed does not count, because that row is still open.
+- **It pops once per step into green.** `lastAllGreen` lives in the session.
+  - Staying green through a re-scan or a reload does not pop it again. Dropping out and coming back does.
+  - Start over clears it.
+  - A page that stops being green closes an open dialog.
+- **Closing works by ×, Esc or a click outside.** Focus moves into the dialog and goes back on close. Under prefers-reduced-motion there is no confetti and the trophy stays still.
+- **`teacherAllClearState` is split out of `teacherAllClearInsert`.** The Summary's teacher sentence picks the same line in every state (pinned).
+- **Checks:**
+  - `test/celebrate.test.ts` has 12 tests. Five deliberate breakages each turned it red.
+  - Redlines cover the four new strings: a banned word planted in each language turned them red.
+  - The full suite passed: 1705.
+- **Live walk with exam draft F4 on Sonnet 5:**
+  - Teacher chosen: 5/5 official, six of seven teacher requirements ringed, no pop.
+  - No teacher: 5/5, and the dialog popped with focus on Close.
+
 ### FIX ROUND 5: batch 9's loose ends (2026-09-29)
 
 Ledger: `docs/fixround5_battles.md`. Ten agents checked every line on the round's final tree, through the real code.
