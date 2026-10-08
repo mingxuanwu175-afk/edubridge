@@ -15,6 +15,9 @@ import { BenchStore } from "./store";
  *   RUN_BENCH=1 BENCH_MODELS=claude-sonnet-5-5,claude-haiku-4-5-20251001 \
  *   npx vitest run --config scripts/bench/anthropic.vitest.config.ts scripts/bench/aprobe.test.ts
  *
+ * The 2026-10 round writes elsewhere: add BENCH_STORE_DIR=bench-2610 and point
+ * BENCH_METER_OUT into test/results/bench-2610/ (one process at a time).
+ *
  * Through the production client and its meter: effort as production sends it
  * (low), removed for Haiku by the meter; the client's own single retry, which
  * never retries a 400. Every id in the run, the control's too, is first
@@ -33,7 +36,9 @@ import { BenchStore } from "./store";
 loadEnvLocal();
 const enabled = process.env.RUN_BENCH === "1";
 const MODELS = (process.env.BENCH_MODELS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-const STORE = "bench-2609/enum";
+// the round's directory (2026-10: BENCH_STORE_DIR=bench-2610); the September round's by default
+const DIR = process.env.BENCH_STORE_DIR ?? "bench-2609";
+const STORE = `${DIR}/enum`;
 
 const PROMPTS = [
   ["control", 'Reply {"verdict":"satisfied"}'],
@@ -44,11 +49,15 @@ const PROMPTS = [
 describe.skipIf(!enabled)("2026-09 entrance ①: the enum triple question", () => {
   it("3 rounds × 3 questions per model", { timeout: 30 * 60 * 1000 }, async () => {
     expect(MODELS.length, "set BENCH_MODELS").toBeGreaterThan(0);
+    // 2026-10: the meter must be on (it is the operating point's proof), and effort is production's
+    expect(process.env.BENCH_COLUMN, "the meter must be on: set BENCH_COLUMN").toBeTruthy();
+    expect(process.env.BENCH_METER_OUT, "the meter must be on: set BENCH_METER_OUT").toBeTruthy();
+    expect(analysisEffort(), "production's operating point").toBe("low");
     expect(existsSync(`test/results/${STORE}.jsonl`), "a fresh store: an old one would be read as settled").toBe(false);
     const store = new BenchStore(STORE);
     const client = getAnthropicClient();
     const tiny = { type: "object", required: ["verdict"], additionalProperties: false, properties: { verdict: { type: "string", enum: ["satisfied", "missing"] } } };
-    const out: string[] = ["# 2026-09 entrance ① — enum triple question", ""];
+    const out: string[] = [`# ${DIR} entrance ① — enum triple question`, ""];
 
     // every id in the run exists (free): the candidates and the control
     for (const model of [...new Set([...MODELS, "claude-sonnet-5"])]) {
@@ -128,8 +137,8 @@ describe.skipIf(!enabled)("2026-09 entrance ①: the enum triple question", () =
         verdicts.filter((v) => !v.startsWith("control:")).every((v) => v.endsWith(":ENFORCED"));
       out.push(`→ ${closed ? `CLOSED (${closed})` : pass ? "PASS" : "FAIL"}`, "");
     }
-    mkdirSync("test/results/bench-2609", { recursive: true });
-    writeFileSync("test/results/bench-2609/enum.txt", out.join("\n"), "utf8");
+    mkdirSync(`test/results/${DIR}`, { recursive: true });
+    writeFileSync(`test/results/${DIR}/enum.txt`, out.join("\n"), "utf8");
     console.log(out.join("\n"));
   });
 });

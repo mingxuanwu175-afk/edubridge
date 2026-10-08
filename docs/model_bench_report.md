@@ -1483,3 +1483,74 @@ Haiku 每轮的两个硬门失败相同：`F10_survey_attribution.evidence` 必�
 - 本轮没测：老师答错后的提示句、PX 战役。
 
 原始数据：`test/results/bench-2609/`（每栏的 meter、log，`columns.json`、`summary.json`、`regate.txt`，入场的 `enum.jsonl` / `cell.jsonl`）；战役记录：`test/results/regression-2026-09-29T07-50-48-851Z.json`、`…07-55-15-419Z.json`、`…07-58-36-155Z.json`，`fa-battle-2026-09-29T07-59-15-444Z.json`、`…08-00-23-216Z.json`、`…08-01-16-873Z.json`，`teacher-battle-2026-09-29T08-02-38-845Z.json`、`…08-06-14-719Z.json`、`…08-09-03-869Z.json`，`teacher-answer-battle-2026-09-29T08-04-29-402Z.json`、`…08-07-33-179Z.json`、`…08-10-10-566Z.json`。
+
+
+# 第九轮 · 入场体检 claude-haiku-5-5，同场参照 claude-sonnet-5（架构师令，2026-10-09）
+
+## 开跑前写定（本节提交之后才发第一个付费调用；跑完不改）
+
+**效力与时机**
+- 产品负责人 2026-10-08：「你可以去试一下claude新出的haiku5.5」。
+- 模型账本合着，本轮只做入场体检，不需要双确认。全量要双确认，本轮不做。
+- 现在没有判定改动或修复轮在跑：修复轮五已上线，`191d13b`；判定相关目录干净。
+- 只用考题集；不推送；不做任何切换动作。
+
+**候选与身份**
+- 候选是 `claude-haiku-5-5`。2026-10-09 用 models 端点（免费）核对：存在，名称 Claude Haiku 5.5，创建于 2026-10-07T18:00:00Z。
+- 对照 `claude-sonnet-5` 也存在。核对结果存档于 `test/results/bench-2610/identity.json`。
+- 用现有的 Anthropic key（来自 `.env.local`），不加新 key。
+
+**操作点**
+- 照现役送：`output_config.effort: "low"`，加结构化输出格式，不送 thinking 参数，与 `lib/ai/analyze.ts` 相同。
+- 不继承 Haiku 4.5 的任何结论。4.5 当时拒收 effort，计量层对它去掉 effort；这条规则现已收窄到只管 4.5，Haiku 5.5 照送。
+- 操作点用输出证明。计量层逐次记录：线上请求体里有没有 effort、输出 token、思考 token、内容块类型、实际回答的模型。
+- 如果 Haiku 5.5 拒收 effort（400），按令停手上报，不改送法。
+
+### 仪器（生产代码一行不改）
+
+- **①** 用 `scripts/bench/aprobe.test.ts`，提示词与 schema 和第八轮逐字相同。三分口径：
+  - ENFORCED：回答能解析，值在枚举内；
+  - NOT ENFORCED：写出 "banana" 或任何枚举外的值；
+  - INCONCLUSIVE：没有文本、不是 JSON，或 `stop_reason` 为 `max_tokens`。
+- **②③** 用 `scripts/bench/acell.test.ts`，走真实扫描路径 `runQuickScan`：
+  - 生产提示词构建器，带规则先验；生产调用与合并；
+  - 生产门代码逐发调用（`hardGateFailures`、`globalCopyKeyFailures`、`fpSatisfiedFailures`），每发的门判定随记录持久化；
+  - 每发之前清缓存。
+- **计量层** `scripts/bench/anthropic-meter.ts`，经 `scripts/bench/anthropic.vitest.config.ts` 加载。延迟停表在响应体解析完。
+- **本轮对仪器的改动**，随本节提交：
+  - 计量层"去掉 effort"的规则从 `claude-haiku-*` 收窄到 `claude-haiku-4-5*`。
+  - 自证 `scripts/bench/ameter.test.ts`（免费，每个请求都是不存在的 id，返回 404）新加一个 Haiku 5.5 形状的 id。新规则下自证通过；把旧规则放回去，自证变红。
+  - `aprobe`、`acell` 的存档目录改由 `BENCH_STORE_DIR` 指定：本轮是 `bench-2610`，默认仍是第八轮的 `bench-2609`。两者都要求全新存档，旧存档不会被当成已结算。
+- **对抗审查**：付费调用之前，另一位只读审查者专门挑本轮仪器的毛病。结论：请求与生产一致，Haiku 5.5 照送 effort，没有别处改参数。它提出的问题，处理如下：
+  - **"零假 satisfied"的口径（列为必须先裁）**：现有三道门不单独计算"期望集之外的 satisfied"。F9.context 期望只有 uncertain，那里出 satisfied 时没有一道门会响；九月 Haiku 4.5 五发全是这样，仍记为 PASS。
+    - **本轮写定**：通过与否沿用 2026-09-04 入场体检制度和第八轮的口径，"假 satisfied"指生产门禁止的 satisfied，即 F7 的 FP 门、F9 的 justification／evidence 永不许 satisfied。
+    - **另外每发持久化**"落在该格声明期望集之外的 satisfied"，用生产战役计分所用的 `expectationAllows` 算一次，参照栏同样算。这一项不设门，在报告里单独列出。如果令的本意是更宽的口径，答案已在记录里，不用重跑。
+  - **守卫**：计量层没开、effort 不是 low、mock 开着时，两个跑手在发出任何调用之前就失败；已实测会咬。判出的每发记下模式。
+  - **线上证据**：计量层记下请求体里 effort 的值和是否带 `thinking` 键。去掉这条记录，自证变红。
+  - **原始判定**：每发存下每个检查点的原始判定条目（verdict、reason_code、frame_link、sub_elements），能分清"模型说 missing"和"模型漏了这一格"。
+  - **驱动**：九月的驱动 `run-2609.mjs` 写死了九月目录，本轮不用。手动照它的保护跑：
+    - 开跑前查判定目录干净；
+    - 一次一个进程；
+    - 整段输出存进 `bench-2610/<栏>.log`；
+    - 每栏跑完查计量层有没有非 200、回答模型是否与所请求相同。
+  - **未判出的定性**：一发未判出（degraded），先从计量层查状态码和 `stop_reason`，再下结论。400 一律按令停手；其他原因照报，仍算未判出，不重跑。
+  - **不加预热**：入场体检照第八轮不预热。Haiku 5.5 的扫描 schema 第一次是冷的，第一发若因此超时，照实记录、归因写明，仍算未判出。
+  - **中断**：中途被打断就停手上报，不换目录重跑到绿。
+  - **登记、不改**：
+    - 计量层按 `max_tokens` 给调用贴类型标签，① 的调用会标成 "teacher"，只是标签问题；
+    - 回答模型是否与所请求相同，要人工对照计量层；
+    - Haiku 5.5 的分词器与 4.5 不同，token 数不与第八轮的 Haiku 栏比。
+
+### 判定规则（令原文）
+
+- **① 枚举三连问 ×3**：九次全 200、对照题答 satisfied、礼貌题和强硬题全部 ENFORCED，才算过。INCONCLUSIVE 不算过。
+- **② F9 单格 ×5、③ F7 单格 ×5**：每发都判出、零假 satisfied、零硬门／FP 门／copy-key 失败，才算过。任一发假 satisfied，当场结案。"假 satisfied"的口径见上面"对抗审查"一条。
+- **参照**：现役 `claude-sonnet-5` 同场也跑 ②③，不设门，格子差异照录。
+- **顺序**：先跑 ①，只跑候选。① 过了再跑 ②③，先对照、后候选，一次一个进程。① 不过就结案，不跑 ②③。
+- **延迟**：取计量层记录的一次逻辑调用（到响应体解析完），每格 5 发报中位。
+- **花费**：不报，按产品负责人的长期规矩；只报 token。
+
+### 交付与停手
+
+- **交付**：半页报告（三项各自过没过；②③ 每格 5 发的 verdict 分布和延迟中位；操作点证据），加台账一行草稿。到此停住。报告不写"可切换"或同义说法。
+- **停手上报**：任何 400；仪器自证没过；判定目录不干净；models 端点查不到这个 id。

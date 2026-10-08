@@ -24,9 +24,12 @@ import { analysisModel } from "@/lib/env";
  *  - whether effort was sent.
  *
  * Haiku 4.5 rejects `output_config.effort` with a 400, and production sends it
- * on every call. The order says the bench path does not send it for Haiku, so
- * this wrapper removes that one key for claude-haiku-* and records
+ * on every call. The 2026-09 order said the bench path does not send it for that
+ * model, so this wrapper removes that one key for claude-haiku-4-5* and records
  * effortSent=false; every other model's request is passed through untouched.
+ * Only Haiku 4.5: the 2026-10 entrance check of Haiku 5.5 sends effort exactly as
+ * production does and inherits nothing from 4.5 (a 400 there is a stop, not an
+ * adaptation).
  * Production code is not changed by the bench.
  *
  * Off unless BENCH_COLUMN is set; BENCH_METER_OUT names the JSONL file.
@@ -35,16 +38,28 @@ import { analysisModel } from "@/lib/env";
 const COLUMN = process.env.BENCH_COLUMN;
 const OUT = process.env.BENCH_METER_OUT;
 
-/** One HTTP attempt; what went on the wire is read from the body itself, not from our own flag. */
-type Attempt = { status: number | null; ms: number; modelOnWire: string | null; effortOnWire: boolean | null; error?: string };
+/**
+ * One HTTP attempt; what went on the wire is read from the body itself, not from our own flag.
+ * 2026-10: the effort VALUE and whether a `thinking` key was sent are read too — the
+ * operating point is the value, and a model's default effort may differ from ours.
+ */
+type Wire = { modelOnWire: string | null; effortOnWire: boolean | null; effortValueOnWire: string | null; thinkingOnWire: boolean | null };
+type Attempt = Wire & { status: number | null; ms: number; error?: string };
 
-function onWire(init: RequestInit | undefined): { modelOnWire: string | null; effortOnWire: boolean | null } {
-  if (typeof init?.body !== "string") return { modelOnWire: null, effortOnWire: null };
+function onWire(init: RequestInit | undefined): Wire {
+  const none = { modelOnWire: null, effortOnWire: null, effortValueOnWire: null, thinkingOnWire: null };
+  if (typeof init?.body !== "string") return none;
   try {
-    const b = JSON.parse(init.body) as { model?: string; output_config?: Record<string, unknown> };
-    return { modelOnWire: b.model ?? null, effortOnWire: Boolean(b.output_config && "effort" in b.output_config) };
+    const b = JSON.parse(init.body) as { model?: string; output_config?: Record<string, unknown>; thinking?: unknown };
+    const hasEffort = Boolean(b.output_config && "effort" in b.output_config);
+    return {
+      modelOnWire: b.model ?? null,
+      effortOnWire: hasEffort,
+      effortValueOnWire: hasEffort ? String(b.output_config!.effort) : null,
+      thinkingOnWire: "thinking" in b,
+    };
   } catch {
-    return { modelOnWire: null, effortOnWire: null };
+    return none;
   }
 }
 type Ctx = { attempts: Attempt[] };
@@ -129,7 +144,7 @@ if (COLUMN) {
     const oc = params.output_config as Record<string, unknown> | undefined;
     let sent = params;
     let effortSent = Boolean(oc && "effort" in oc);
-    if (/^claude-haiku-/.test(requestedModel) && oc && "effort" in oc) {
+    if (/^claude-haiku-4-5/.test(requestedModel) && oc && "effort" in oc) {
       const { effort: _dropped, ...rest } = oc;
       void _dropped;
       sent = { ...params, output_config: rest };
