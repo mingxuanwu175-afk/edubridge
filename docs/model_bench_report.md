@@ -1610,7 +1610,7 @@ Haiku 5.5 F9 的 4 发不含那一发超时。
   - ② 不过：F9 五发有一发 25 秒超时、未判出，其余四发零假 satisfied、零门失败；
   - ③ 过。
 
-  按入场体检制度当场结案，未进全量。格子差异（不设门）：F9.problem 四发 uncertain（参照五发 satisfied），F7.evidence 五发 uncertain（参照 3 satisfied／2 uncertain）。扫描延迟中位 3.6 秒／2.5 秒，参照 9.0 秒／13.3 秒。再测条件：待架构师定。
+  按入场体检制度当场结案，未进全量。格子差异（不设门）：F9.problem 四发 uncertain（参照五发 satisfied），F7.evidence 五发 uncertain（参照 3 satisfied／2 uncertain）。扫描延迟中位 3.6 秒／2.5 秒，参照 9.0 秒／13.3 秒。再测条件：Anthropic 出新的 Haiku 快照或新操作点（例如调高 effort）时再做入场体检；不因只差一发重跑。现役 Sonnet 5 锁定不变。
 
 ### 没测
 

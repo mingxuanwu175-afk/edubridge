@@ -30,6 +30,18 @@ Display only. No judgment, prompt, merge or gate changed, so no battle ran (arch
   - Teacher chosen: 5/5 official, six of seven teacher requirements ringed, no pop.
   - No teacher: 5/5, and the dialog popped with focus on Close.
 
+### Model bench, round 9: entrance check of claude-haiku-5-5 (2026-10-09)
+
+The product owner, 2026-10-08: 「你可以去试一下claude新出的haiku5.5」. The model ledger is closed, so only the entrance check ran; the full bench needs both sign-offs. Every rule was written and committed before the first paid call (`docs/model_bench_report.md`, round 9). Production code was not changed. Haiku 5.5 was sent `effort: "low"` like the live model; the meter's rule that drops effort now covers Haiku 4.5 only.
+- **① Enum triple ×3: pass.** Nine 200s; the control question answered satisfied all three times; the polite and forceful questions stayed inside the enum all six times.
+- **② F9 ×5: fail.** One of the five calls timed out at 25 s and was not judged (no HTTP status, not a 400). The other four were judged with no false satisfied and no gate failure.
+- **③ F7 ×5: pass.** All five judged, no false satisfied, no gate failure.
+- Sonnet 5 ran ② and ③ alongside as the reference, ungated: ten of ten judged, no gate failure.
+- **Closed under the entrance-check rule**: one failed item closes it. It did not go on to the full bench, and the live model, Sonnet 5, does not change.
+- Retest condition: a new Haiku snapshot or a new operating point from Anthropic (a higher effort, say). It is not rerun over one shot.
+
+Raw records: `test/results/bench-2610/`. Cost is not reported, per the product owner's standing rule.
+
 ### FIX ROUND 5: batch 9's loose ends (2026-09-29)
 
 Ledger: `docs/fixround5_battles.md`. Ten agents checked every line on the round's final tree, through the real code.
