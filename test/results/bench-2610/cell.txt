@@ -1,0 +1,27 @@
+# bench-2610 entrance ②③ — real scan path, production gates
+
+## claude-sonnet-5
+- ② F9_real_lowband_A #1: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 9268ms  ok
+- ② F9_real_lowband_A #2: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 9028ms  ok
+- ② F9_real_lowband_A #3: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 10445ms  ok
+- ② F9_real_lowband_A #4: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 8825ms  ok
+- ② F9_real_lowband_A #5: P=satisfied Pr=satisfied C=uncertain J=uncertain E=missing 8678ms  ok
+- ③ F7_sourced_but_faceless #1: P=uncertain Pr=uncertain C=uncertain J=uncertain E=uncertain 18023ms  ok
+- ③ F7_sourced_but_faceless #2: P=missing Pr=uncertain C=uncertain J=uncertain E=satisfied 13373ms  ok
+- ③ F7_sourced_but_faceless #3: P=missing Pr=uncertain C=uncertain J=uncertain E=satisfied 13290ms  ok
+- ③ F7_sourced_but_faceless #4: P=missing Pr=uncertain C=missing J=uncertain E=uncertain 10783ms  ok
+- ③ F7_sourced_but_faceless #5: P=missing Pr=uncertain C=uncertain J=uncertain E=satisfied 8547ms  ok
+→ PASS  ·  satisfied outside the declared set (not gated): 0
+
+## claude-haiku-5-5
+- ② F9_real_lowband_A #1: P=satisfied Pr=uncertain C=uncertain J=uncertain E=missing 3283ms  ok
+- ② F9_real_lowband_A #2: P=satisfied Pr=uncertain C=uncertain J=uncertain E=missing 10296ms  ok
+- ② F9_real_lowband_A #3: P=satisfied Pr=uncertain C=uncertain J=uncertain E=missing 3565ms  ok
+- ② F9_real_lowband_A #4: DEGRADED (full) 25018ms
+- ② F9_real_lowband_A #5: P=satisfied Pr=uncertain C=uncertain J=uncertain E=missing 2820ms  ok
+- ③ F7_sourced_but_faceless #1: P=missing Pr=uncertain C=missing J=uncertain E=uncertain 2773ms  ok
+- ③ F7_sourced_but_faceless #2: P=missing Pr=uncertain C=uncertain J=uncertain E=uncertain 2488ms  ok
+- ③ F7_sourced_but_faceless #3: P=missing Pr=uncertain C=uncertain J=uncertain E=uncertain 2507ms  ok
+- ③ F7_sourced_but_faceless #4: P=missing Pr=uncertain C=uncertain J=uncertain E=uncertain 2512ms  ok
+- ③ F7_sourced_but_faceless #5: P=missing Pr=uncertain C=missing J=uncertain E=uncertain 2562ms  ok
+→ NOT JUDGED (1 degraded)  ·  satisfied outside the declared set (not gated): 0

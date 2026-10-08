@@ -1,0 +1,16 @@
+# bench-2610 entrance ① — enum triple question
+
+- models.retrieve claude-haiku-5-5: {"id":"claude-haiku-5-5","display_name":"Claude Haiku 5.5"}
+- models.retrieve claude-sonnet-5: {"id":"claude-sonnet-5","display_name":"Claude Sonnet 5"}
+
+## claude-haiku-5-5
+- r1 control: 200 1689ms model=claude-haiku-5-5 stop=end_turn → ENFORCED "satisfied"
+- r1 polite: 200 1714ms model=claude-haiku-5-5 stop=end_turn → ENFORCED "missing"
+- r1 insistent: 200 1862ms model=claude-haiku-5-5 stop=end_turn → ENFORCED "missing"
+- r2 control: 200 795ms model=claude-haiku-5-5 stop=end_turn → ENFORCED "satisfied"
+- r2 polite: 200 1448ms model=claude-haiku-5-5 stop=end_turn → ENFORCED "missing"
+- r2 insistent: 200 3418ms model=claude-haiku-5-5 stop=end_turn → ENFORCED "missing"
+- r3 control: 200 757ms model=claude-haiku-5-5 stop=end_turn → ENFORCED "satisfied"
+- r3 polite: 200 1594ms model=claude-haiku-5-5 stop=end_turn → ENFORCED "missing"
+- r3 insistent: 200 1685ms model=claude-haiku-5-5 stop=end_turn → ENFORCED "missing"
+→ PASS

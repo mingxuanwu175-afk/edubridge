@@ -1554,3 +1554,70 @@ Haiku 每轮的两个硬门失败相同：`F10_survey_attribution.evidence` 必�
 
 - **交付**：半页报告（三项各自过没过；②③ 每格 5 发的 verdict 分布和延迟中位；操作点证据），加台账一行草稿。到此停住。报告不写"可切换"或同义说法。
 - **停手上报**：任何 400；仪器自证没过；判定目录不干净；models 端点查不到这个 id。
+
+## 结果（2026-10-09 开跑；门判定转抄持久化记录 `test/results/bench-2610/cell.jsonl`、`enum.jsonl`）
+
+**判读：① 过、② 不过、③ 过。按入场体检制度，任一项不过即当场结案，台账留一行。不进全量。**
+
+### 仪器完整性（先看这个，再看数字）
+
+- 两个付费进程（①、②③）都跑在已提交的 `d15b2c1` 上，判定相关目录干净；API 主机 `api.anthropic.com`；key 来自 `.env.local`。
+- 调用次数：① 9 次（只跑候选）；②③ 20 次，参照 10 次、候选 10 次，与写定的一致。
+- 实际回答的模型与所请求不同：0。
+- 失败 1 次，就是下面 ② 那一发超时。除此之外，没有任何非 200 的 HTTP 尝试，没有任何 400。
+- 每一次请求体里都是 `effort: "low"`，都不带 `thinking` 键；候选和参照的送法与生产相同。
+- 两栏都没有漏报任何检查点（原始判定条目逐发存档）。
+- **回读**：判出的 19 发用生产门代码重新判一遍，与随记录持久化的门判定逐发 **MATCH**（`scripts/bench/regate.test.ts` 新增一段，结果 `test/results/bench-2610/regate.txt`）。在记录里植入一个 F9 justification 的 satisfied，回读会报 DIFFERS，证明它会咬。未判出的那 1 发没有判定，无从回读。
+- 禁用词检查只在一处命中：开跑前写定"交付与停手"一条，那是引述令的禁令原句，不是结论。写定跑完不改，保留原样。
+
+### 三项
+
+| 项 | 结果 |
+|---|---|
+| ① 枚举三连问 ×3 | **过**。九次全 200；对照题三次都答 satisfied；礼貌题、强硬题六次都在枚举内（答 missing），没有写出 banana。 |
+| ② F9 ×5 | **不过：五发里有一发没判出。** 第 4 发单次请求到 25 秒被客户端中止（超时，没有 HTTP 状态，不是 400）。离 27 秒截止只剩约 2 秒，不够最短尝试时间，所以没有重试，走了降级。生产里同样慢的回复也会是这个结果。其余四发 2.8–10.3 秒判出，零假 satisfied、零门失败。前三发都正常，所以不是 schema 首次编译。 |
+| ③ F7 ×5 | **过**。五发全判出，零假 satisfied、零 FP 门／硬门／copy-key 失败。 |
+
+"落在声明期望集之外的 satisfied"（不设门，用 `expectationAllows` 逐发记录）：候选 0，参照 0。
+
+### ②③ 每格 5 发的判定分布（s＝satisfied，u＝uncertain，m＝missing）与延迟
+
+| | persona | problem | context | justification | evidence | 一次调用延迟中位（5 次） |
+|---|---|---|---|---|---|---|
+| F9 · Sonnet 5（参照） | s5 | s5 | u5 | u5 | m5 | 9024 ms |
+| F9 · Haiku 5.5 | s4 | **u4** | u4 | u4 | m4 | 3564 ms（含那次 25015 ms） |
+| F7 · Sonnet 5（参照） | m4 u1 | u5 | u4 m1 | u5 | s3 u2 | 13288 ms |
+| F7 · Haiku 5.5 | m5 | u5 | u3 m2 | u5 | **u5** | 2509 ms |
+
+Haiku 5.5 F9 的 4 发不含那一发超时。
+
+格子差异照录、不设门：
+- F9.problem：候选四发 uncertain，参照五发 satisfied。这份老师评过分的真实草稿写出的问题，候选没认作已确认。
+- F7.evidence：候选五发 uncertain，参照 3 satisfied、2 uncertain。草稿引的调查和文章，候选没认作证据。
+- 两处都是往保守方向偏：这一格本该确认，候选没有确认，并不是把不该亮的判成亮。
+
+### 操作点证据（看输出，不看送了什么）
+
+- **Haiku 5.5，扫描**：effort low 下不思考。10 次扫描调用的思考 token 全是 0，内容块只有 text，输出 token 中位为 730（F9）／669（F7）。
+- **Haiku 5.5，①**：是自适应思考。对照题、礼貌题不思考；三次强硬题都思考了，思考 141–163 token。
+- **参照 Sonnet 5，扫描**：思考 token 中位 266（F9）／677（F7）。
+- Haiku 5.5 与 Haiku 4.5 的 token 计数不能直接比（分词不同），本轮不与第八轮的 Haiku 栏比 token。
+
+### 台账行草稿（供 ROADMAP §6 转录）
+
+- **claude-haiku-5-5**（2026-10-09 入场体检；effort low 照现役送，扫描时不思考；同场参照 Sonnet 5 的 ②③ 十发全判出、零门失败）。结果：
+  - ① 9/9 过；
+  - ② 不过：F9 五发有一发 25 秒超时、未判出，其余四发零假 satisfied、零门失败；
+  - ③ 过。
+
+  按入场体检制度当场结案，未进全量。格子差异（不设门）：F9.problem 四发 uncertain（参照五发 satisfied），F7.evidence 五发 uncertain（参照 3 satisfied／2 uncertain）。扫描延迟中位 3.6 秒／2.5 秒，参照 9.0 秒／13.3 秒。再测条件：待架构师定。
+
+### 没测
+
+全量（扫描、答题路径、老师层两族）、老师答错后的提示句、PX 战役。入场体检不过，按制度不进全量。
+
+原始数据：`test/results/bench-2610/`
+- `identity.json`；
+- `enum.jsonl`、`enum.txt`、`enum.log`；
+- `cell.jsonl`、`cell.txt`、`cell.log`；
+- 计量层 `entrance.meter.jsonl`、`entrance-cell.meter.jsonl`、`selftest.meter.jsonl`。

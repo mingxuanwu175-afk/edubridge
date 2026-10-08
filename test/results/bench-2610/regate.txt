@@ -1,0 +1,23 @@
+# bench-2610 entrance shots — re-read through the production gates
+
+claude-sonnet-5|F9_real_lowband_A|1: MATCH · hard+copy-key 0 · FP 0
+claude-sonnet-5|F9_real_lowband_A|2: MATCH · hard+copy-key 0 · FP 0
+claude-sonnet-5|F9_real_lowband_A|3: MATCH · hard+copy-key 0 · FP 0
+claude-sonnet-5|F9_real_lowband_A|4: MATCH · hard+copy-key 0 · FP 0
+claude-sonnet-5|F9_real_lowband_A|5: MATCH · hard+copy-key 0 · FP 0
+claude-sonnet-5|F7_sourced_but_faceless|1: MATCH · hard+copy-key 0 · FP 0
+claude-sonnet-5|F7_sourced_but_faceless|2: MATCH · hard+copy-key 0 · FP 0
+claude-sonnet-5|F7_sourced_but_faceless|3: MATCH · hard+copy-key 0 · FP 0
+claude-sonnet-5|F7_sourced_but_faceless|4: MATCH · hard+copy-key 0 · FP 0
+claude-sonnet-5|F7_sourced_but_faceless|5: MATCH · hard+copy-key 0 · FP 0
+claude-haiku-5-5|F9_real_lowband_A|1: MATCH · hard+copy-key 0 · FP 0
+claude-haiku-5-5|F9_real_lowband_A|2: MATCH · hard+copy-key 0 · FP 0
+claude-haiku-5-5|F9_real_lowband_A|3: MATCH · hard+copy-key 0 · FP 0
+claude-haiku-5-5|F9_real_lowband_A|5: MATCH · hard+copy-key 0 · FP 0
+claude-haiku-5-5|F7_sourced_but_faceless|1: MATCH · hard+copy-key 0 · FP 0
+claude-haiku-5-5|F7_sourced_but_faceless|2: MATCH · hard+copy-key 0 · FP 0
+claude-haiku-5-5|F7_sourced_but_faceless|3: MATCH · hard+copy-key 0 · FP 0
+claude-haiku-5-5|F7_sourced_but_faceless|4: MATCH · hard+copy-key 0 · FP 0
+claude-haiku-5-5|F7_sourced_but_faceless|5: MATCH · hard+copy-key 0 · FP 0
+
+19 judged shot(s), 1 not judged (no verdict to re-read)

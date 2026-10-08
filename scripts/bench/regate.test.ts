@@ -153,3 +153,55 @@ describe("re-read the 2026-09 production battle columns", () => {
     expect(bad).toEqual([]);
   });
 });
+
+/**
+ * 2026-10 entrance check (claude-haiku-5-5): re-read every judged shot of
+ * test/results/bench-2610/cell.jsonl through the production gate code and
+ * compare with the gate verdicts the runner persisted with each shot. The
+ * shots carry statuses, causes and rationale keys, so every gate the runner
+ * evaluated (hard, copy-key, FP) is evaluable here. No model calls.
+ */
+interface CellShot {
+  key: string;
+  fixture: string;
+  degraded: boolean;
+  statuses: Record<string, Verdict>;
+  causes: Record<string, DowngradeCause | null>;
+  rationaleKeys: Record<string, string | null>;
+  hardGateFails: string[];
+  fpSatisfied: string[];
+}
+const CELL_2610 = "test/results/bench-2610/cell.jsonl";
+const readShots = (): CellShot[] =>
+  readFileSync(CELL_2610, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l) as CellShot);
+function rereadShot(s: CellShot): boolean {
+  const f = FIXTURES.find((x) => x.id === s.fixture);
+  if (!f) throw new Error(`no fixture ${s.fixture}`);
+  const run: FixtureRun = {
+    fixtureId: s.fixture, statuses: s.statuses, causes: s.causes, rationaleKeys: s.rationaleKeys,
+    reasonCodes: {}, subElements: {}, rationales: {}, priority: null, degraded: false, mode: "full",
+  };
+  const hard = [...hardGateFailures(f, run), ...globalCopyKeyFailures(run)];
+  const fp = fpSatisfiedFailures(f, run);
+  return JSON.stringify(hard) === JSON.stringify(s.hardGateFails) && JSON.stringify(fp) === JSON.stringify(s.fpSatisfied);
+}
+
+describe.skipIf(!existsSync(CELL_2610))("re-read the 2026-10 entrance shots", () => {
+  it("the read-back bites: a planted F9 justification satisfied differs", () => {
+    const shot = readShots().find((s) => !s.degraded && s.fixture.startsWith("F9"))!;
+    expect(rereadShot(shot)).toBe(true);
+    expect(rereadShot({ ...shot, statuses: { ...shot.statuses, justification: "satisfied" } })).toBe(false);
+  });
+
+  it("every judged shot re-reads to its persisted gates", () => {
+    const shots = readShots();
+    const judged = shots.filter((s) => !s.degraded);
+    const out = ["# bench-2610 entrance shots — re-read through the production gates", ""];
+    const bad = judged.filter((s) => !rereadShot(s)).map((s) => s.key);
+    for (const s of judged) out.push(`${s.key}: ${bad.includes(s.key) ? "DIFFERS" : "MATCH"} · hard+copy-key ${s.hardGateFails.length} · FP ${s.fpSatisfied.length}`);
+    out.push("", `${judged.length} judged shot(s), ${shots.length - judged.length} not judged (no verdict to re-read)`);
+    writeFileSync("test/results/bench-2610/regate.txt", out.join("\n"), "utf8");
+    expect(judged.length).toBeGreaterThan(0);
+    expect(bad).toEqual([]);
+  });
+});
