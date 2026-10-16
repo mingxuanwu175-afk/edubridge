@@ -46,6 +46,7 @@ import { POST } from "@/app/api/answer/route";
 import { isHintCall, judgmentCallIndex } from "./helpers/pack-guards";
 import { HINT_BOARD } from "./helpers/hint-board";
 import { clearOfficialHintCache } from "@/lib/ai/answer-hint";
+import { a2KnownStatuses } from "./helpers/a2-answer-request";
 
 const pack = getContentPack("A1")!;
 const setOf = Object.fromEntries(pack.criterion.checkpoints.map((c) => [c.question_set, c.id]));
@@ -131,5 +132,44 @@ describe("item 11: on a board with parts, the hint call reads the clause; the ju
     expect(hinted.includes(q.en)).toBe(true);
     expect(hinted.includes(q.in_answer_en)).toBe(true);
     for (const part of q.in_answer_parts_en!) expect(hinted.includes(part)).toBe(true);
+  });
+});
+
+/**
+ * A2 content order, section 3.4: every one of A2's 21 questions sent as the
+ * question answered, with knownStatuses built the one way (test/helpers/
+ * a2-answer-request.ts) so the checkpoint answered is "start here". The judge
+ * reads the stem only; the hint call reads the stem, the clause and the parts,
+ * and is never the first call. Without those statuses "start here" is always
+ * the first checkpoint and 18 of the 21 would make no hint call at all, so the
+ * second half would pass on nothing: it asserts that every one made it.
+ */
+describe("A2: the judgment reads the stem only; the hint call reads the clause and parts", () => {
+  const a2 = getContentPack("A2")!;
+  const setOf = Object.fromEntries(a2.criterion.checkpoints.map((c) => [c.question_set, c.id]));
+  const questions = Object.entries(a2.questions.sets).flatMap(([set, qs]) => qs.map((q) => ({ ...q, pointId: setOf[set] })));
+
+  it("covers the whole bank, every question with parts", () => {
+    expect(questions.length).toBe(21);
+    expect(questions.every((q) => (q.in_answer_parts_en ?? []).length > 0)).toBe(true);
+  });
+
+  it.each(questions.map((q) => [q.id, q] as const))("%s", async (_id, q) => {
+    clearOfficialHintCache();
+    const judged = await send({
+      criterionId: "A2", pointId: q.pointId, questionId: q.id, answer: "my grandmother, at night", draftText: "A draft.",
+      knownStatuses: a2KnownStatuses(q.pointId),
+    });
+    expect(judged.includes(q.en), "the stem reaches the judgment").toBe(true);
+    expect(judged.includes(q.in_answer_en), "the EN clause does not").toBe(false);
+    expect(judged.includes(q.in_answer_zh), "the ZH clause does not").toBe(false);
+
+    const h = calls.findIndex((c) => isHintCall(c));
+    expect(h, "the hint call was made").toBeGreaterThan(-1);
+    expect(h, "and never first").toBeGreaterThan(judgmentCallIndex(calls));
+    const hinted = (calls[h].messages as Array<{ content: string }>)[0].content;
+    expect(hinted.includes(q.en)).toBe(true);
+    expect(hinted.includes(q.in_answer_en)).toBe(true);
+    for (const part of q.in_answer_parts_en!) expect(hinted.includes(part), part).toBe(true);
   });
 });

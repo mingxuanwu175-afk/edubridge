@@ -36,14 +36,14 @@ type Q = { id: string; zh: string; en: string; in_answer_zh: string; in_answer_e
 const FIELDS = ["zh", "in_answer_zh", "en", "in_answer_en"] as const;
 
 /** Every field that differs from its master entry, minus the declared exceptions. */
-function departures(bank: Q[], master: MasterEntry[]): string[] {
+function departures(bank: Q[], master: MasterEntry[], exceptions: Record<string, string> = EXCEPTIONS): string[] {
   const out: string[] = [];
   for (const q of bank) {
     // match on either stem, so a question whose one stem was edited still finds its entry
     const m = master.find((e) => e.zh === q.zh) ?? master.find((e) => e.en === q.en);
     if (!m) { out.push(`${q.id}: no master entry`); continue; }
     for (const f of FIELDS) {
-      if (q[f] !== m[f] && !(`${m.label}.${f}` in EXCEPTIONS)) out.push(`${m.label} ${q.id}.${f}`);
+      if (q[f] !== m[f] && !(`${m.label}.${f}` in exceptions)) out.push(`${m.label} ${q.id}.${f}`);
     }
   }
   return out;
@@ -75,5 +75,25 @@ describe("the question bank is the master", () => {
   it("it bites: one changed character anywhere is named", () => {
     const tampered = bank.map((q) => (q.id === bank[5].id ? { ...q, in_answer_zh: `${q.in_answer_zh}。` } : q));
     expect(departures(tampered, master)).toHaveLength(departures(bank, master).length + 1);
+  });
+});
+
+/**
+ * A2 content order, section 3.2: A2's bank is its master (docs/A2_question_master.md)
+ * word for word, all four fields of all 21 questions, read with the same parser
+ * and with no exceptions.
+ */
+describe("A2: the question bank is the master", () => {
+  const masterA2 = parseMaster(readFileSync("docs/A2_question_master.md", "utf8"));
+  const bankA2 = Object.values(getContentPack("A2")!.questions.sets).flat() as Q[];
+
+  it("the master parses to 21 questions with distinct labels, and the bank has the same 21", () => {
+    expect(masterA2.length).toBe(21);
+    expect(new Set(masterA2.map((e) => e.label)).size).toBe(21);
+    expect(bankA2.length).toBe(21);
+  });
+
+  it("every text field of every question equals its master entry, with no exceptions", () => {
+    expect(departures(bankA2, masterA2, {})).toEqual([]);
   });
 });
