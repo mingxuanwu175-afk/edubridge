@@ -1,6 +1,7 @@
 {
   "generatedFrom": {
-    "a1-scan": "test/results/regression-2026-10-16T11-41-07-588Z.json"
+    "a1-scan": "test/results/regression-2026-10-16T11-41-07-588Z.json",
+    "a1-answer": "test/results/fa-battle-2026-10-16T11-42-06-507Z.json"
   },
   "battles": {
     "a1-scan": {
@@ -118,6 +119,82 @@
         },
         "controlColumn": "fixround4 prediction-sets scan column ∪ regression-2026-09-29T10-26-56-608Z.json",
         "attribution": "A1 recording byte-identical before firing: a cell outside the control column is sampling variance; a broken gate stops the battle all the same",
+        "productOwnerQuestion": "有没有一种可能是写了提示词就过了"
+      }
+    },
+    "a1-answer": {
+      "file": "test/results/fa-battle-2026-10-16T11-42-06-507Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "gatedMismatch": [],
+        "falseGreens": [],
+        "withdrawTripwire": [],
+        "floorBreaks": [],
+        "fa6NotPartial": [],
+        "lyingCopy": []
+      },
+      "observations": 27,
+      "controlColumn": {
+        "source": "fixround5 prediction-sets fa ∪ fa-battle-2026-09-29T14-54-04-400Z",
+        "outside": [],
+        "recordOnly": true
+      },
+      "meter": {
+        "meta": [
+          {
+            "head": "b4677a97d05a920a9a3c90a6939f74be09c954b0",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 27,
+        "kinds": {
+          "answer": 27
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 6433,
+        "msMedian": 1970,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a1-answer",
+        "writtenBeforeFiring": true,
+        "runner": "test/answer-regression.test.ts",
+        "runs": 3,
+        "predictions": {
+          "failedCalls": 0,
+          "judgeCalls": 27,
+          "gates": {
+            "gatedMismatch (status AND cause)": "pass",
+            "falseGreens FA-1/FA-3/FA-5": "pass",
+            "withdrawTripwire FA-9": "pass",
+            "floorBreaks FA-6": "pass",
+            "fa6NotPartial": "pass",
+            "lyingCopy": "pass"
+          },
+          "outsideControlColumn": "0 of 27 observations (recorded only)"
+        },
+        "controlColumn": "fixround5 prediction-sets fa column ∪ fa-battle-2026-09-29T14-54-04-400Z.json",
+        "attribution": "A1 recording and replay byte-identical before firing: an observation outside the control column is sampling variance; a broken gate stops the battle all the same",
         "productOwnerQuestion": "有没有一种可能是写了提示词就过了"
       }
     }

@@ -82,3 +82,15 @@ Cells off their expectation (all inside the control column, all adjacent-tier, n
 
 **Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing):
 `$env:BENCH_COLUMN="a2build-a1-answer"; $env:BENCH_METER_OUT="test/results/a2/a1-answer.meter.jsonl"; $env:RUN_ANSWER_BATTLE="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/answer-regression.test.ts`
+
+### Result (fired 2026-10-16 on `b4677a9`, after the prediction commit), transcribed from `test/results/a2/check.json`
+
+The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgment tree, API host `api.anthropic.com`, key from `.env.local`. Record: `test/results/fa-battle-2026-10-16T11-42-06-507Z.json` (and the runner's own `test/results/fa-battle.md`, rewritten as it always is); meter `test/results/a2/a1-answer.meter.jsonl`.
+
+| prediction | result |
+|---|---|
+| 1 · no failed call, 27 calls, every gate green | **held.** 27 judge calls, 0 failed, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. Slowest 6.4 s, median 2.0 s. The six persisted gates are all empty: `gatedMismatch`, `falseGreens`, `withdrawTripwire`, `floorBreaks`, `fa6NotPartial`, `lyingCopy`. FA-6 rendered the partial-credit sentence in all three runs. |
+| 2 · control column (recorded only) | **held.** 27/27 observations inside it. |
+| 3 · attribution | nothing to attribute. |
+
+**Disposition: every gate held. The A1 regression (battles 1 and 2) is green; battle 3's prediction follows.**
