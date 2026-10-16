@@ -3,6 +3,14 @@ import { getContentPack, type ContentPack } from "@/content/registry";
 import { boardMetadata, buildChrome } from "@/lib/chrome";
 import { getUiCopy } from "@/content/registry";
 import { generateMetadata } from "@/app/page";
+import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { runMockScan } from "@/lib/mock";
+import { buildScanViewModel } from "@/lib/viewmodel";
+import { buildSubmitReport } from "@/lib/submit";
+import { ProgressChecklist } from "@/components/ProgressChecklist";
+import { SubmitReadiness } from "@/components/SubmitReadiness";
 
 /**
  * The page copy that follows the board (A2 code order, items 5, 6 and 7): each
@@ -67,5 +75,90 @@ describe("the three site-wide lines a board may replace (item 6)", () => {
       const ui = getUiCopy(lang);
       expect(three(buildChrome(p, lang))).toEqual([ui.input.genre_note, ui.selector.no_pack, ui.degraded.banner_body]);
     }
+  });
+});
+
+describe("the two standing lines: under the progress block and at the top of the Summary (item 7)", () => {
+  const ui = getUiCopy("en");
+  const COVER = "Z9: green is not the teacher's mark.";
+  const LIMITS = "Z9: what this tool cannot see.";
+  const view = buildScanViewModel(getContentPack("A1")!, ui, runMockScan(getContentPack("A1")!, "a draft about a lamp", {}, "en"), "en");
+  const checklist = (extra: Record<string, unknown>) =>
+    renderToStaticMarkup(
+      createElement(ProgressChecklist, {
+        rows: view.rows,
+        satisfiedCount: view.satisfiedCount,
+        totalCount: view.totalCount,
+        progressLabel: "PROGRESS-LABEL",
+        evidencePrefix: ui.checklist.evidence_prefix,
+        evidencePrefixAnswer: ui.checklist.evidence_prefix_answer,
+        skippedAction: ui.checklist.skipped_action,
+        activePointId: null,
+        animateReveal: false,
+        subElementLegend: "DOT-LEGEND",
+        ...extra,
+      })
+    );
+  const summary = (extra: Record<string, unknown>) => {
+    const report = buildSubmitReport(view, ui, {}, null, {}, { allClear: null });
+    return renderToStaticMarkup(
+      createElement(SubmitReadiness, {
+        report,
+        mapHeading: "m", mapLegend: "l", openHeading: "o", copiedNote: "c", backLabel: "b",
+        onPickGap: () => {}, onBack: () => {},
+        draftLabel: "d", draftHint: "h", draftValue: "a draft", onDraftChange: () => {},
+        insertLabel: "i", insertedNote: "n", copyEntryLabel: "e", tooLongNote: null,
+        englishReminder: "r", copyFailedNote: "f", insertedKeys: [], onInserted: () => {},
+        finalScanLabel: "s", onFinalScan: () => {}, scanning: false, scanningStages: ["1", "2", "3"], error: null,
+        ...extra,
+      })
+    );
+  };
+
+  it("a board that has them: both lines, after the progress block and before the dot legend", () => {
+    const html = checklist({ coverageNote: COVER, limitsNote: LIMITS });
+    expect(html).toContain(COVER.replace(/'/g, "&#x27;"));
+    expect(html).toContain(LIMITS);
+    expect(html.indexOf(LIMITS)).toBeGreaterThan(html.indexOf("PROGRESS-LABEL"));
+    expect(html.indexOf(LIMITS)).toBeLessThan(html.indexOf("DOT-LEGEND"));
+  });
+
+  it("with the teacher's bar beside the official one: after both bars, never inside a column", () => {
+    const html = checklist({ coverageNote: COVER, limitsNote: LIMITS, teacherProgressValue: { met: 1, total: 7 }, teacherProgressLabel: "TEACHER-LABEL" });
+    // the teacher's bar is the right-hand column: the lines come after it, so after the whole row
+    expect(html.indexOf(LIMITS)).toBeGreaterThan(html.indexOf("TEACHER-LABEL"));
+    const grid = html.indexOf('class="grid grid-cols-2');
+    const left = html.slice(grid, html.indexOf("TEACHER-LABEL"));
+    expect(left).not.toContain(LIMITS);
+  });
+
+  it("at the top of the Summary, above its headline, and while a scan runs too", () => {
+    for (const scanning of [false, true]) {
+      const html = summary({ coverageNote: COVER, limitsNote: LIMITS, scanning });
+      expect(html).toContain(LIMITS);
+      const h2 = html.indexOf("</h2>");
+      expect(html.indexOf(LIMITS)).toBeGreaterThan(h2);
+    }
+    const html = summary({ coverageNote: COVER, limitsNote: LIMITS });
+    // above the headline zone (the "start with …" line when the page is not all green)
+    const report = buildSubmitReport(view, ui, {}, null, {}, { allClear: null });
+    expect(report.strongerLine).toBeTruthy();
+    expect(html.indexOf(LIMITS)).toBeLessThan(html.indexOf(report.strongerLine!.slice(0, 20)));
+  });
+
+  it("A1 has neither: buildChrome gives null, and both places render as before", () => {
+    for (const lang of ["en", "zh"] as const) {
+      const c = buildChrome(getContentPack("A1")!, lang);
+      expect(c.coverageNote).toBeNull();
+      expect(c.limitsNote).toBeNull();
+    }
+    expect(checklist({ coverageNote: null, limitsNote: null })).toBe(checklist({}));
+    expect(summary({ coverageNote: null, limitsNote: null })).toBe(summary({}));
+  });
+
+  it("the all-green dialog never receives them", () => {
+    const src = readFileSync("components/QuickCheckScreen.tsx", "utf8");
+    const dialog = src.slice(src.indexOf("<CelebrationDialog"), src.indexOf("/>", src.indexOf("<CelebrationDialog")));
+    expect(dialog).not.toMatch(/coverageNote|limitsNote/);
   });
 });

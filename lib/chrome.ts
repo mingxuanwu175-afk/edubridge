@@ -70,6 +70,9 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
     basedOn: zh ? d.based_on_zh : d.based_on_en,
     basedOnTeacher: (zh ? d.based_on_teacher_zh : d.based_on_teacher_en) ?? null,
     evidenceNote: (zh ? d.evidence_note_zh : d.evidence_note_en) ?? null,
+    // A2 code order, item 7
+    coverageNote: (zh ? d.coverage_note_zh : d.coverage_note_en) ?? null,
+    limitsNote: (zh ? d.limits_note_zh : d.limits_note_en) ?? null,
     allClear: pack.feedback.all_clear?.[lang] ?? null,
     inputPlaceholder: (zh ? taskLayer?.input_guidance_zh : taskLayer?.input_guidance_en) ?? ui.input.fallback_placeholder,
     teacherCatalog: buildTeacherCatalog(pack.criterion.criterion_id, lang),

@@ -387,6 +387,13 @@ export const CriterionSchema = z.object({
     no_pack_zh: z.string().optional(),
     degraded_note_en: z.string().optional(),
     degraded_note_zh: z.string().optional(),
+    // A2 code order, item 7: "green is not the teacher's mark" and "what this
+    // tool cannot see", shown under the progress bar and at the top of the
+    // Summary while the board has them (ROADMAP §0, A2 ruling 4).
+    coverage_note_en: z.string().optional(),
+    coverage_note_zh: z.string().optional(),
+    limits_note_en: z.string().optional(),
+    limits_note_zh: z.string().optional(),
   }),
   naming_policy: z.object({
     forbidden_display_strings: z.array(z.string()),

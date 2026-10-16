@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { ChecklistRowVM } from "@/lib/types";
 import { ChecklistRow } from "./ChecklistRow";
+import { BoardNotes } from "./BoardNotes";
 
 interface Props {
   rows: ChecklistRowVM[];
@@ -26,6 +27,9 @@ interface Props {
   teacherProgressValue?: { met: number; total: number } | null;
   /** fix round F6: what a filled and a hollow dot mean, when any row shows dots */
   subElementLegend?: string | null;
+  /** A2 code order, item 7: the board's two standing lines, under the whole progress block */
+  coverageNote?: string | null;
+  limitsNote?: string | null;
 }
 
 export function ProgressChecklist({
@@ -44,6 +48,8 @@ export function ProgressChecklist({
   teacherProgressLabel = null,
   teacherProgressValue = null,
   subElementLegend = null,
+  coverageNote = null,
+  limitsNote = null,
 }: Props) {
   const pct = totalCount > 0 ? (satisfiedCount / totalCount) * 100 : 0;
   const teacherPct =
@@ -89,6 +95,9 @@ export function ProgressChecklist({
       ) : (
         official
       )}
+      {/* after the whole progress block (both bars, when a teacher is chosen),
+          never between the label and its bar or inside one column */}
+      <BoardNotes coverageNote={coverageNote} limitsNote={limitsNote} />
       {subElementLegend && (
         <p className="mt-2 flex items-center gap-1.5 text-xs leading-relaxed text-neutral-500">
           <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-green-600 dark:bg-green-500" />

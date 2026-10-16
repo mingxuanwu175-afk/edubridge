@@ -57,6 +57,9 @@ export interface ChromeCopy {
   /** the Summary's all-clear line in parts — the board's (round 4) */
   allClear: { lead: string; sep: string; close: string } | null;
   inputPlaceholder: string;
+  /** A2 code order, item 7: the board's two standing lines, or null (A1 has neither) */
+  coverageNote: string | null;
+  limitsNote: string | null;
   /** A2 code order, item 3: the board this page checks, and every registered board by name */
   board: string;
   boards: { id: string; label: string }[];
@@ -93,6 +96,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
     teacherCatalog,
     board,
     boards,
+    coverageNote,
+    limitsNote,
     ui,
   } = chrome[state.lang];
   // the reducer records which request failed; it is worded here, in the
@@ -360,6 +365,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
             {inSummary && submitReport ? (
               <SubmitReadiness
                 report={submitReport}
+                coverageNote={coverageNote}
+                limitsNote={limitsNote}
                 tooLongNote={state.draft.length > INPUT_CHAR_LIMIT ? ui.submit.draft_too_long : null}
                 englishReminder={ui.submit.english_reminder}
                 copyFailedNote={ui.submit.copy_failed}
@@ -630,6 +637,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 activePointId={active.priority?.pointId ?? null}
                 animateReveal={state.phase === "reviewing"}
                 onPick={(pointId) => dispatch({ type: "CHOOSE_GAP", pointId })}
+                coverageNote={coverageNote}
+                limitsNote={limitsNote}
                 teacherProgressValue={teacherBar}
                 teacherProgressLabel={
                   teacherBar
