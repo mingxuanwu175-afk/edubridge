@@ -1,8 +1,7 @@
 {
   "generatedFrom": {
     "a1-scan": "test/results/regression-2026-10-16T11-41-07-588Z.json",
-    "a1-answer": "test/results/fa-battle-2026-10-16T11-42-06-507Z.json",
-    "a2-scan": "test/results/a2/a2-scan-2026-10-16T11-43-56-624Z.json"
+    "a1-answer": "test/results/fa-battle-2026-10-16T11-42-06-507Z.json"
   },
   "battles": {
     "a1-scan": {
@@ -197,103 +196,6 @@
         "controlColumn": "fixround5 prediction-sets fa column ∪ fa-battle-2026-09-29T14-54-04-400Z.json",
         "attribution": "A1 recording and replay byte-identical before firing: an observation outside the control column is sampling variance; a broken gate stops the battle all the same",
         "productOwnerQuestion": "有没有一种可能是写了提示词就过了"
-      }
-    },
-    "a2-scan": {
-      "file": "test/results/a2/a2-scan-2026-10-16T11-43-56-624Z.json",
-      "stamped": {
-        "model": "claude-sonnet-5",
-        "effort": "low"
-      },
-      "gatesTranscribed": {
-        "scores": [
-          "274/285 (line 257)",
-          "273/285 (line 257)",
-          "274/285 (line 257)"
-        ],
-        "failures": [
-          [
-            "hard: A2-F2m_lookup_online.secondary must be satisfied, got uncertain",
-            "hard: A2-F20_prose_plan.priority must be satisfied, got missing",
-            "hard: A2-F29_thin_method_same_row_question.primary must be satisfied, got uncertain",
-            "exact: A2-F40_second_language_twin_of_F20.priority: missing"
-          ],
-          [
-            "hard: A2-F2m_lookup_online.secondary must be satisfied, got uncertain",
-            "hard: A2-F20_prose_plan.priority must be satisfied, got missing",
-            "hard: A2-F29_thin_method_same_row_question.primary must be satisfied, got uncertain",
-            "exact: A2-F40_second_language_twin_of_F20.priority: missing"
-          ],
-          [
-            "hard: A2-F2m_lookup_online.secondary must be satisfied, got uncertain",
-            "hard: A2-F20_prose_plan.priority must be satisfied, got missing",
-            "hard: A2-F29_thin_method_same_row_question.primary must be satisfied, got uncertain",
-            "exact: A2-F40_second_language_twin_of_F20.priority: missing"
-          ]
-        ],
-        "disallowedFlips": []
-      },
-      "meter": {
-        "meta": [
-          {
-            "head": "d9fdc0c538a82dd59236bce6a32fdee0cd89c26c",
-            "judgmentTreeClean": true,
-            "analysisModel": "claude-sonnet-5",
-            "baseHost": "api.anthropic.com",
-            "keySource": ".env.local"
-          }
-        ],
-        "calls": 171,
-        "kinds": {
-          "scan": 171
-        },
-        "failed": 0,
-        "multiAttempt": 0,
-        "answeredByOther": 0,
-        "modelsOnWire": [
-          "claude-sonnet-5"
-        ],
-        "effortsOnWire": [
-          "low"
-        ],
-        "responseModels": [
-          "claude-sonnet-5"
-        ],
-        "stopReasons": [
-          "end_turn"
-        ],
-        "msMax": 14323,
-        "msMedian": 7101,
-        "wireMismatch": []
-      },
-      "prediction": {
-        "battle": "a2-scan",
-        "writtenBeforeFiring": true,
-        "runner": "test/a2-regression.test.ts",
-        "runs": 3,
-        "firstBattleOnTheBoard": true,
-        "predictions": {
-          "degraded": 0,
-          "scanCalls": 171,
-          "gates": {
-            "score >= 257/285, every run": "pass",
-            "FP gate (A2_FP_GATE) = 0": "pass",
-            "hard gates = 0": "pass",
-            "exact (A2_EXACT)": "pass",
-            "tripwires (A2_TRIPWIRES)": "pass",
-            "low information (A2_LOW_INFORMATION)": "pass",
-            "priority (A)": "pass",
-            "star-2 disallowed flips = 0": "pass"
-          },
-          "scoreEstimate": "265-280 of 285 per run",
-          "namedRisks": [
-            "A2-F30_questionnaire_who_only.primary expected satisfied, A2-F43_questionnaire_items_only.primary expected uncertain (the one definition sentence changed at assembly)",
-            "A2-F2m_lookup_online.secondary must be satisfied (the third definition does not say outright that looking something up online is a kind of source); a break is a tripwire: withdraw and rewrite that sentence"
-          ]
-        },
-        "controlColumn": "none: the first A2 battle; its cell-by-cell results start A2's control column and variance base",
-        "productOwnerQuestion": "有没有一种可能是写了提示词就过了",
-        "answerToIt": "every A2 expectation was written from the definitions first, before any run"
       }
     }
   },
