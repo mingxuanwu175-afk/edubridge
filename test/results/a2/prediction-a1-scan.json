@@ -1,0 +1,24 @@
+{
+  "battle": "a1-scan",
+  "writtenBeforeFiring": true,
+  "runner": "test/regression.test.ts",
+  "runs": 3,
+  "predictions": {
+    "degraded": 0,
+    "scanCalls": 48,
+    "gates": {
+      "verdict points >= 77/85, every run": "pass",
+      "FP_GATE false-positive satisfied = 0": "pass",
+      "F2 and F8 exact 5/5": "pass",
+      "per-fixture hard gates": "pass",
+      "priority (A) and (B)": "pass",
+      "star-2 disallowed flips = 0": "pass",
+      "three-run mean >= 81.00 (a2-check.mjs)": "pass"
+    },
+    "meanEstimate": "82-84",
+    "outsideControlColumn": "0-3 of 255 cell-runs (recorded only)"
+  },
+  "controlColumn": "fixround4 prediction-sets scan column ∪ regression-2026-09-29T10-26-56-608Z.json",
+  "attribution": "A1 recording byte-identical before firing: a cell outside the control column is sampling variance; a broken gate stops the battle all the same",
+  "productOwnerQuestion": "有没有一种可能是写了提示词就过了"
+}

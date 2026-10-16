@@ -1,0 +1,48 @@
+# A2 build · battle ledger
+
+The battles of the A2 build: the A2 code order (`lib/answer-continuation.ts`, the per-board fuse switch, the "still missing" hint) and the A2 content order (the A2 board landed and registered). Five battles in a fixed order, three runs each, every one metered through `scripts/bench/anthropic.vitest.config.ts`:
+
+1. A1 scan family (`test/regression.test.ts`) — the existing board's regression, first;
+2. A1 answer family (`test/answer-regression.test.ts`);
+3. A2 scan family (`test/a2-regression.test.ts`);
+4. A2 answer family, the 「19细」 group reported in its own section (`test/a2-answer-regression.test.ts`);
+5. A2 boundary family (`test/a2-boundary-regression.test.ts`).
+
+Rules for every battle, fixed now:
+- Each battle's prediction is committed before it fires; its result is appended after, and the prediction is never edited.
+- From the first prediction to the fifth result, product code and exam sets do not move by a byte; only this ledger and `test/results/` are written.
+- Three runs, fixed. A broken gate on any run stops the battle and every later one: no re-roll, no change to an exam set, an expectation, a definition or a gate, no push. A broken gate is reported to the architect in the battle skill's format; attribution is not a ruling and is not mine to make.
+- A run that could not finish (the judgment or a hint call failed, or no time was left for the hint call) is PARTIAL, not a judgment: the whole battle may start again under the same prediction, with a "restart" line here.
+- After each battle, `node scripts/bench/a2-check.mjs` transcribes the battles finished so far into `test/results/a2/check.json` (the architect's ruling at release); this ledger transcribes it and never recomputes a gate.
+- The product owner's own check question goes with every prediction: 「有没有一种可能是写了提示词就过了」. For A1 the expectations predate this build. For A2 every expectation was written from the definitions first, before any run (the head notes of `test/fixtures/a2-student-samples.ts` and `test/fixtures/a2-answer-samples.ts`).
+
+Smoke before battle 1 (the architect's ruling; not part of any battle): one A2 answer fixture (`A2-FA04_q1-1_one_thing`) walked once through `test/a2-answer-regression.test.ts` with `A2_ANSWER_SMOKE`, record and meter outside the repository. Both calls (the judge and the hint) went on the wire as `claude-sonnet-5`, effort `low`, answered by `claude-sonnet-5`; the meter labelled the hint call `hint`; the record held every gate.
+
+## Battle 1 · A1 scan family
+
+### Prediction (written before firing)
+
+**What changed for A1.** The A2 code order and the A2 landing touch shared code: the answer route's continuation moved into `lib/answer-continuation.ts`, `selectPriority` gained an optional fourth argument, the meter, the client's per-board storage and display. None of it reaches A1's scan judgment:
+- A1's recording and replay are byte-identical after every commit of both orders (`af9cef2e…`, `87b6a4d6…`), and the A1 prompt pins in `test/prompt-dump.test.ts` did not move;
+- the scan pipeline calls `selectPriority` with no fourth argument, which is today's choice by construction and pinned over all 1,024 status combinations (`test/answer-continuation.test.ts`).
+
+**Predicted gate surface: no difference from the accepted A1 scan battle** (fix round 4, `regression-2026-09-29T10-26-56-608Z.json`: 84/85, 83/85, 82/85, every gate green). The indirect risk is the model itself: the request A1's judge receives is the same bytes as in September, and a different reply can only be sampling variance or drift.
+
+**Gates, every run independently, as `test/regression.test.ts` computes them** (CLAUDE.md "Testing requirements", `docs/TESTING.md`):
+- verdict points ≥ 77/85 (the runner's `scoreRun`);
+- no false-positive satisfied on `FP_GATE` (`fpSatisfiedFailures`, `test/helpers/gates.ts`);
+- F2 and F8 exact 5/5; per-fixture hard gates incl. F9 J/E never satisfied, F10 E satisfied (`hardGateFailures`);
+- priority (A) reported equals `selectPriority(observed)`, (B) for in-expectation F1–F10 fixtures (`selectPriority`);
+- ★2: no disallowed cross-run flip (the runner's `crossesHardGate` and tier rule).
+- Plus the numeric gate written now: **the three runs' mean score ≥ 81.00** (baseline 83.00, the accepted battle's 84, 83, 82, minus 2). It is computed once, by `scripts/bench/a2-check.mjs`, and judged after this battle and before battle 2's prediction.
+
+**Predictions.**
+1. Zero degraded; the runner completes; 48 scan calls (17 fixtures × 3, minus the low-information path's three) — as the accepted battle made.
+2. Every gate green on every run; the mean ≥ 81.00 (estimate 82–84).
+3. Control column, recorded only: the union of `test/results/fixround4/prediction-sets.json`'s scan column and `regression-2026-09-29T10-26-56-608Z.json`. **Estimate: 0 to 3 of 255 cell-runs outside it**, from the variance base `docs/fixround4_battles.md` records for September's eight battles (3, 1, 1, 0, 0, 3, 3, 1 outside the union of the two before each).
+4. **Attribution, declared now:** A1's recording is byte-identical before firing, so a cell outside the control column is sampling variance. A broken gate stops the battle all the same.
+
+**Families** (the content order's section 4 table): this battle and the next cover the shared changes for A1; A2's three families cover the new board. A1's teacher families do not run: neither order touched the teacher layer's judgment code or prompts, and the teacher answer judgment's byte pins in `test/prompt-dump.test.ts` did not move.
+
+**Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing):
+`$env:BENCH_COLUMN="a2build-a1-scan"; $env:BENCH_METER_OUT="test/results/a2/a1-scan.meter.jsonl"; $env:RUN_REGRESSION="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/regression.test.ts`
