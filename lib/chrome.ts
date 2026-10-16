@@ -82,6 +82,11 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
     }),
     ui: {
       ...ui,
+      // A2 code order, item 6: the board's own line, where it has one, in place
+      // of the site-wide one (A1 declares none, so its page is unchanged)
+      input: { ...ui.input, genre_note: (zh ? d.genre_note_zh : d.genre_note_en) ?? ui.input.genre_note },
+      selector: { ...ui.selector, no_pack: (zh ? d.no_pack_zh : d.no_pack_en) ?? ui.selector.no_pack },
+      degraded: { ...ui.degraded, banner_body: (zh ? d.degraded_note_zh : d.degraded_note_en) ?? ui.degraded.banner_body },
       scanning: {
         ...ui.scanning,
         stage_checking: fillTemplate(ui.scanning.stage_checking, {

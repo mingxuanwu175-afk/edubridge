@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getContentPack, type ContentPack } from "@/content/registry";
-import { boardMetadata } from "@/lib/chrome";
+import { boardMetadata, buildChrome } from "@/lib/chrome";
+import { getUiCopy } from "@/content/registry";
 import { generateMetadata } from "@/app/page";
 
 /**
@@ -34,5 +35,37 @@ describe("the tab title and page description (item 5)", () => {
     });
     expect(boardMetadata(p, "en")).toEqual({ title: "EduBridge: Z9", description: "Checks Z9." });
     expect(boardMetadata(p, "zh")).toEqual({ title: "EduBridge：Z9", description: "检查 Z9。" });
+  });
+});
+
+describe("the three site-wide lines a board may replace (item 6)", () => {
+  const three = (c: ReturnType<typeof buildChrome>) => [c.ui.input.genre_note, c.ui.selector.no_pack, c.ui.degraded.banner_body];
+
+  it("a board that declares them gets its own, in both languages", () => {
+    const p = synthetic({
+      genre_note_en: "Z9 genre.",
+      genre_note_zh: "Z9 体裁。",
+      no_pack_en: "Z9 no pack.",
+      no_pack_zh: "Z9 没有老师包。",
+      degraded_note_en: "Z9 degraded.",
+      degraded_note_zh: "Z9 降级。",
+    });
+    expect(three(buildChrome(p, "en"))).toEqual(["Z9 genre.", "Z9 no pack.", "Z9 degraded."]);
+    expect(three(buildChrome(p, "zh"))).toEqual(["Z9 体裁。", "Z9 没有老师包。", "Z9 降级。"]);
+  });
+
+  it("A1 keeps the site-wide lines word for word, in both languages", () => {
+    for (const lang of ["en", "zh"] as const) {
+      const ui = getUiCopy(lang);
+      expect(three(buildChrome(getContentPack("A1")!, lang))).toEqual([ui.input.genre_note, ui.selector.no_pack, ui.degraded.banner_body]);
+    }
+  });
+
+  it("a board without them keeps the site-wide lines too", () => {
+    const p = synthetic({});
+    for (const lang of ["en", "zh"] as const) {
+      const ui = getUiCopy(lang);
+      expect(three(buildChrome(p, lang))).toEqual([ui.input.genre_note, ui.selector.no_pack, ui.degraded.banner_body]);
+    }
   });
 });

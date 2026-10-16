@@ -377,6 +377,16 @@ export const CriterionSchema = z.object({
     tab_title_zh: z.string().optional(),
     page_description_en: z.string().optional(),
     page_description_zh: z.string().optional(),
+    // A2 code order, item 6: three site-wide lines that are not true on every
+    // board — the genre note under the paste box, the line shown when a chosen
+    // teacher has no pack for this board, and the degraded banner's body. A
+    // board that declares one replaces the site-wide line on its own page.
+    genre_note_en: z.string().optional(),
+    genre_note_zh: z.string().optional(),
+    no_pack_en: z.string().optional(),
+    no_pack_zh: z.string().optional(),
+    degraded_note_en: z.string().optional(),
+    degraded_note_zh: z.string().optional(),
   }),
   naming_policy: z.object({
     forbidden_display_strings: z.array(z.string()),
