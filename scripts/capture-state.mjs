@@ -13,6 +13,9 @@
 //     body: sessionStorage.getItem('edubridge.quickcheck.v4'),
 //   })
 //
+// That key is A1's. Every board after A1 keeps its own session under
+// 'edubridge.quickcheck.v4:<board>' (e.g. 'edubridge.quickcheck.v4:A2').
+//
 // Snapshots land in scripts/screenshot-states/. Before committing one, check it
 // carries no real student text — see scripts/README.md.
 import { createServer } from "node:http";

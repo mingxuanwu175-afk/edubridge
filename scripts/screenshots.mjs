@@ -28,7 +28,9 @@ const OUT = process.argv[2] || join(REPO, "docs", "screenshots");
 const APP = process.env.APP_URL || "http://localhost:3000/";
 const PORT = 9333;
 const PROFILE = join(HERE, ".chrome-profile");
-const KEY = "edubridge.quickcheck.v4"; // must track the hook's storage key
+// must track the hook's storage key (sessionKeyFor): this is A1's; a board
+// after A1 is "edubridge.quickcheck.v4:<board>", opened at ?board=<board>
+const KEY = "edubridge.quickcheck.v4";
 const SELECTION_KEY = "edubridge.selection.v1"; // round 4: must track SELECTION_KEY in the hook
 
 const CHROME_CANDIDATES = [
@@ -203,7 +205,17 @@ for (const shot of SHOTS) {
     await c.send("Page.addScriptToEvaluateOnNewDocument", { source: seed }, sessionId)
   ).identifier;
 
-  await c.send("Page.navigate", { url: APP }, sessionId);
+  // A restored session takes the page's language, not the snapshot's (A2 code
+  // order, item 2), so a Chinese state has to be opened at ?lang=zh.
+  const blobLang = (() => {
+    try {
+      return JSON.parse(blob).lang;
+    } catch {
+      return null;
+    }
+  })();
+  const url = blobLang === "zh" ? `${APP}${APP.includes("?") ? "&" : "?"}lang=zh` : APP;
+  await c.send("Page.navigate", { url }, sessionId);
   await until(
     c,
     sessionId,

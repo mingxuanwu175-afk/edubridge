@@ -326,28 +326,42 @@ describe("F9 / F10 — a finished checkpoint is not a target", () => {
 // ── F12: start over keeps the school and teacher ──────────────────────────
 
 describe("F12 — start over keeps the selection, the crash restart does not", () => {
+  // A2 code order, item 2: sessions are per board, so the stub holds a second
+  // board (Z9) too — its session, and one entry of its own in each cache — and
+  // enumerates like the real sessionStorage (length, key).
+  const scanKey = (board: string) => JSON.stringify({ contentVersion: "v", body: { criterionId: board, text: "x" } });
+  const teacherKey = (board: string) => JSON.stringify({ criterionId: board, teacherTaskId: "t", text: "x" });
   const stub = () => {
     const map = new Map<string, string>([
       ["edubridge.quickcheck.v4", "{}"],
-      ["edubridge.scancache.v1", "[]"],
-      ["edubridge.teachercache.v1", "[]"],
+      ["edubridge.quickcheck.v4:Z9", "{}"],
+      ["edubridge.scancache.v1", JSON.stringify([{ key: scanKey("A1"), response: {} }, { key: scanKey("Z9"), response: {} }])],
+      ["edubridge.teachercache.v1", JSON.stringify([{ key: teacherKey("A1"), response: {} }, { key: teacherKey("Z9"), response: {} }])],
       ["edubridge.selection.v1", '{"schoolId":"xcl","taskId":"xcl-g9-lighting"}'],
     ]);
     (globalThis as { sessionStorage?: unknown }).sessionStorage = {
       getItem: (k: string) => map.get(k) ?? null,
       setItem: (k: string, v: string) => void map.set(k, v),
       removeItem: (k: string) => void map.delete(k),
+      get length() {
+        return map.size;
+      },
+      key: (i: number) => [...map.keys()][i] ?? null,
     };
     return map;
   };
 
-  it("keepSelection removes the other three and keeps the choice", () => {
+  it("keepSelection on A1 clears A1's session and A1's cache entries, keeps the other board's and the choice", () => {
     const map = stub();
-    clearSession({ keepSelection: true });
-    expect([...map.keys()]).toEqual(["edubridge.selection.v1"]);
+    clearSession({ keepSelection: true, board: "A1" });
+    expect(map.has("edubridge.quickcheck.v4")).toBe(false);
+    expect(map.has("edubridge.quickcheck.v4:Z9")).toBe(true);
+    expect(JSON.parse(map.get("edubridge.scancache.v1")!).map((e: { key: string }) => e.key)).toEqual([scanKey("Z9")]);
+    expect(JSON.parse(map.get("edubridge.teachercache.v1")!).map((e: { key: string }) => e.key)).toEqual([teacherKey("Z9")]);
+    expect(map.has("edubridge.selection.v1")).toBe(true);
   });
 
-  it("the default clears everything", () => {
+  it("the default clears everything, every board included", () => {
     const map = stub();
     clearSession();
     expect([...map.keys()]).toEqual([]);

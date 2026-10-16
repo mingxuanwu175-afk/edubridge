@@ -18,6 +18,7 @@ import { TEACHER_ANSWER_CLIENT_TIMEOUT_MS } from "@/lib/teacher-timing";
 import { ANSWER_CLIENT_TIMEOUT_MS, SCAN_CLIENT_TIMEOUT_MS, TEACHER_CHECK_CLIENT_TIMEOUT_MS } from "@/lib/request-timing";
 import { scanCacheKey } from "@/lib/scan-cache";
 import { celebrationStep } from "@/lib/celebrate";
+import { DEFAULT_BOARD } from "@/lib/boards";
 
 /**
  * Front-end state machine (TECH_SPEC §6).
@@ -998,6 +999,16 @@ export function officialAnswerBody(state: QuickCheckState, criterionId: string, 
 // snapshot restores into a shape this code no longer speaks, so it is dropped.
 const STORAGE_KEY = "edubridge.quickcheck.v4";
 
+/**
+ * Each board keeps its own session (A2 code order, item 2): its draft, answers,
+ * marks and whether its celebration has popped. The default board keeps the
+ * key it always had, so an A1 tab open across the deploy restores as before;
+ * every other board gets "<key>:<board>".
+ */
+export function sessionKeyFor(board: string): string {
+  return board === DEFAULT_BOARD ? STORAGE_KEY : `${STORAGE_KEY}:${board}`;
+}
+
 // J3① client layer: same full request state → replay the same response
 // without a network round-trip. This is the durable half of the same-text
 // guarantee (the server's raw-verdict LRU is per-instance best-effort).
@@ -1064,21 +1075,31 @@ function storeTeacher(key: string, response: TeacherResponse) {
   }
 }
 
-function saveSession(state: QuickCheckState) {
+/** The snapshot records its board, so a snapshot can never restore onto another one. */
+export function saveSession(state: QuickCheckState, board: string) {
   try {
-    const snapshot = { ...state, error: null };
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+    const snapshot = { ...state, error: null, criterionId: board };
+    sessionStorage.setItem(sessionKeyFor(board), JSON.stringify(snapshot));
   } catch {
     // storage full or unavailable — session persistence is best-effort
   }
 }
 
-function loadSession(): QuickCheckState | null {
+/**
+ * This board's session, or null. A snapshot that names another board is not
+ * this board's; one that names none can only sit under the default board's
+ * key (written before boards). The language is the page's (its URL), not the
+ * snapshot's: switching board is a whole-page navigation, switching language
+ * keeps the URL in step (replaceState), so the URL always holds the language
+ * the student last chose.
+ */
+export function loadSession(board: string, pageLang: Lang): QuickCheckState | null {
   try {
-    const raw = sessionStorage.getItem(STORAGE_KEY);
+    const raw = sessionStorage.getItem(sessionKeyFor(board));
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as QuickCheckState;
+    const { criterionId: savedBoard, ...parsed } = JSON.parse(raw) as QuickCheckState & { criterionId?: string };
     if (!parsed || typeof parsed !== "object") return null;
+    if (savedBoard !== undefined && savedBoard !== board) return null;
     if (!("phase" in parsed) || !("statuses" in parsed)) return null;
     // Never restore into a transient phase.
     const phase: Phase =
@@ -1098,23 +1119,61 @@ function loadSession(): QuickCheckState | null {
     };
     // an answer in flight cannot survive a reload either
     // and neither can an open celebration
-    return { ...initialState, ...parsed, phase, error: null, answerInFlight: null, teacher, celebrating: false };
+    return { ...initialState, ...parsed, phase, error: null, answerInFlight: null, teacher, celebrating: false, lang: pageLang };
   } catch {
     return null;
   }
 }
 
+/** Drops one board's entries from a cache whose entry keys are JSON naming the board. */
+function dropBoardEntries(cacheKey: string, board: string, boardOf: (entryKey: unknown) => unknown) {
+  const raw = sessionStorage.getItem(cacheKey);
+  if (!raw) return;
+  let entries: { key: string }[] = [];
+  try {
+    const parsed = JSON.parse(raw);
+    entries = Array.isArray(parsed) ? parsed : [];
+  } catch {
+    entries = [];
+  }
+  const kept = entries.filter((e) => {
+    try {
+      return boardOf(JSON.parse(e.key)) !== board;
+    } catch {
+      return true;
+    }
+  });
+  if (kept.length === 0) sessionStorage.removeItem(cacheKey);
+  else sessionStorage.setItem(cacheKey, JSON.stringify(kept));
+}
+
 /**
  * F12 (product owner's ruling 6): "Start over" clears the draft and the
  * answers and keeps the school and teacher — re-picking them every time was
- * pure friction. The crash restart still clears everything, because it is
- * recovering from a state that may itself be the problem.
+ * pure friction. Since the A2 code order it clears the current board only
+ * (`board`): its session and its entries in the two caches (both cache keys
+ * carry the request body, and the body names the board). The crash restart
+ * (no `board`) still clears everything — every board's session, both caches
+ * and, unless kept, the selection — because it is recovering from a state that
+ * may itself be the problem.
  */
-export function clearSession({ keepSelection = false }: { keepSelection?: boolean } = {}) {
+export function clearSession({ keepSelection = false, board }: { keepSelection?: boolean; board?: string } = {}) {
   try {
-    sessionStorage.removeItem(STORAGE_KEY);
-    sessionStorage.removeItem(SCAN_CACHE_KEY);
-    sessionStorage.removeItem(TEACHER_CACHE_KEY);
+    if (board !== undefined) {
+      sessionStorage.removeItem(sessionKeyFor(board));
+      // scan cache key: JSON { contentVersion, body }; teacher cache key: the body
+      dropBoardEntries(SCAN_CACHE_KEY, board, (k) => (k as { body?: { criterionId?: unknown } })?.body?.criterionId);
+      dropBoardEntries(TEACHER_CACHE_KEY, board, (k) => (k as { criterionId?: unknown })?.criterionId);
+    } else {
+      const sessions: string[] = [];
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const k = sessionStorage.key(i);
+        if (k !== null && (k === STORAGE_KEY || k.startsWith(`${STORAGE_KEY}:`))) sessions.push(k);
+      }
+      for (const k of sessions) sessionStorage.removeItem(k);
+      sessionStorage.removeItem(SCAN_CACHE_KEY);
+      sessionStorage.removeItem(TEACHER_CACHE_KEY);
+    }
     if (!keepSelection) sessionStorage.removeItem(SELECTION_KEY);
   } catch {
     // ignore
@@ -1145,13 +1204,16 @@ export function useQuickCheck(
   useEffect(() => {
     if (restored.current) return;
     restored.current = true;
-    const saved = loadSession();
+    const saved = loadSession(criterionId, initial.lang ?? "en");
     if (saved && saved.draft) dispatch({ type: "RESTORE", state: saved });
+    // the page's board and language are fixed for its lifetime (a board switch
+    // is a whole-page navigation), so this runs once
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (restored.current) saveSession(state);
-  }, [state]);
+    if (restored.current) saveSession(state, criterionId);
+  }, [state, criterionId]);
 
   const scan = useCallback(async () => {
     const seq = ++seqRef.current;
@@ -1324,9 +1386,9 @@ export function useQuickCheck(
   );
 
   const reset = useCallback(() => {
-    clearSession({ keepSelection: true });
+    clearSession({ keepSelection: true, board: criterionId });
     dispatch({ type: "RESET" });
-  }, []);
+  }, [criterionId]);
 
   // W1: the rendered slice is DERIVED from (views, lang) — switching the
   // toggle re-renders from state that is already in the browser.
