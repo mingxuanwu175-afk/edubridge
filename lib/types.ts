@@ -450,6 +450,13 @@ export const CriterionSchema = z.object({
     })
     .strict()
     .optional(),
+  // A2 code order, item 10: per-board orchestration switches (lib/answer-continuation.ts).
+  // fuse_newly_lit_only: only an answer that lights a dot the board did not
+  // already show counts as progress; three answers in a row without one stop
+  // the checkpoint, and stopped checkpoints step aside from "start here". Not
+  // in judgment_rules: that block holds judgment rules and is pinned to its
+  // keys. A1 does not set it, so A1 is byte-for-byte unchanged.
+  orchestration: z.object({ fuse_newly_lit_only: z.boolean().optional() }).strict().optional(),
 });
 export type Criterion = z.infer<typeof CriterionSchema>;
 
@@ -1425,6 +1432,13 @@ export const AnswerResponseSchema = z.object({
   nextTargetSubId: z.string().nullable().default(null),
   /** S2-J2: questioning stopped for this checkpoint this generation */
   stopped: z.boolean().default(false),
+  /**
+   * A2 code order, item 10: whether this answer lit a dot the board did not
+   * already show — what the client logs as progress. Sent only by a board with
+   * orchestration.fuse_newly_lit_only on; absent otherwise (A1), and the client
+   * then derives it as before.
+   */
+  litUp: z.boolean().optional(),
   // Bilingual for the same reason as the scan views (W1): the panel a student
   // is looking at must survive a language toggle without a round-trip.
   confirmation: z.object({ en: z.string(), zh: z.string() }).nullable(),

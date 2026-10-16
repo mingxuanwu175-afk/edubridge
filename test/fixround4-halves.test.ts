@@ -83,8 +83,11 @@ describe("item 4 · 'each part was detected' needs every DEFINED half lit", () =
   });
 
   it("the answer path already measured every defined half, and still does", () => {
-    const route = readFileSync("app/api/answer/route.ts", "utf8");
-    expect(route).toMatch(/\(cp\.sub_elements \?\? \[\]\)\.every\(\(se\) => boardPresent\.has\(se\.id\)\)/);
+    // A2 code order, item 10 moved this line out of the route into the module
+    // the route now calls for everything after the judgment.
+    const source = readFileSync("lib/answer-continuation.ts", "utf8");
+    expect(source).toMatch(/\(cp\.sub_elements \?\? \[\]\)\.every\(\(se\) => boardPresent\.has\(se\.id\)\)/);
+    expect(readFileSync("app/api/answer/route.ts", "utf8")).toMatch(/planAnswerTurn\(/);
   });
 });
 

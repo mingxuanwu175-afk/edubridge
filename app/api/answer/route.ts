@@ -5,19 +5,16 @@ import {
   type AnswerResponse,
   type ChecklistRowVM,
   type DowngradeCause,
-  type PointStatus,
 } from "@/lib/types";
 import { selectConfirmation } from "@/lib/copy";
 import { isMockForced } from "@/lib/env";
-import { selectPriority } from "@/lib/priority";
-import { selectQuestion, type TargetSignal } from "@/lib/questions";
-import { selectTarget, stopReason, type GenerationAttempt } from "@/lib/orchestration";
+import type { GenerationAttempt } from "@/lib/orchestration";
 import { sentenceContaining } from "@/lib/carry";
 import { callAnswerJudgment, type AnswerExchange } from "@/lib/ai/answer";
 import { applyAnswerGates } from "@/lib/answer-merge";
 import { selectAnswerRevise } from "@/lib/answer-copy";
 import { typeLabelsFor } from "@/lib/maptypes";
-import { mergeStates } from "@/lib/subdisplay";
+import { finishAnswerTurn, planAnswerTurn, type AnswerTurnInput } from "@/lib/answer-continuation";
 import { SERVER_DEADLINE_MS } from "@/lib/request-timing";
 
 export const maxDuration = 30;
@@ -131,32 +128,30 @@ export async function POST(req: Request) {
     }
   }
 
-  const statuses: Record<string, PointStatus> = {
-    ...(parsed.data.knownStatuses ?? {}),
+  // What happens next — statuses, the board, the attempt log, which
+  // checkpoints stopped, the next "start here" and every open checkpoint's next
+  // question — lives in lib/answer-continuation.ts, so the A2 answer-battle
+  // runner runs the same code as this route (A2 code order, item 10).
+  const turnInput: AnswerTurnInput = {
+    criterion: pack.criterion,
+    questions: pack.questions,
+    pointId,
+    questionId,
+    status,
+    subElements,
+    knownStatuses: parsed.data.knownStatuses,
+    boardSubElements: parsed.data.boardSubElements,
+    generationAttempts: parsed.data.generationAttempts as GenerationAttempt[] | undefined,
+    targetSubId: parsed.data.targetSubId,
+    questionHistory: parsed.data.questionHistory,
+    targetLabels: parsed.data.targetLabels,
   };
-  if (status === "satisfied") statuses[pointId] = "satisfied";
+  const plan = planAnswerTurn(turnInput);
+  const { boardPresent, allLitOnBoard, nextPriorityId, stopped } = plan;
+  const nextCp = nextPriorityId
+    ? pack.criterion.checkpoints.find((c) => c.id === nextPriorityId) ?? null
+    : null;
 
-  const history = parsed.data.questionHistory ?? {
-    askedIds: [],
-    timesTargeted: {},
-  };
-  const askedIds = new Set([...history.askedIds, questionId]);
-  // Question progression (product-owner ruling): the index for a checkpoint
-  // is its ANSWER-ATTEMPT count — this attempt included — capped by the set
-  // length inside selectQuestion. A failed attempt therefore sharpens the
-  // The board's merged state for the checkpoint just answered. One answer is
-  // an INPUT to this merge, never the world — see lib/subdisplay.ts for why
-  // that distinction has now cost three defects.
-  const board = parsed.data.boardSubElements ?? {};
-  const mergedHere = mergeStates(board[pointId] ?? {}, subElements);
-  const boardPresent = new Set(
-    Object.entries(mergedHere)
-      .filter(([, s]) => s === "present")
-      .map(([id]) => id)
-  );
-  const allLitOnBoard =
-    (cp.sub_elements ?? []).length > 0 &&
-    (cp.sub_elements ?? []).every((se) => boardPresent.has(se.id));
   // Fix round 5, item 2: did the SCAN find this checkpoint to be a different
   // matter? The row above then says so, and the card may not say both parts
   // were confirmed. Without the field (an older client, a session saved before
@@ -166,129 +161,7 @@ export async function POST(req: Request) {
     boardCauses != null
       ? boardCauses[pointId] === "coherence_mismatch"
       : (pack.criterion.judgment_rules.coherence_scope_scan ?? []).includes(pointId);
-
-  // next question for the same point; pure re-renders never advance.
-  const timesAfterAttempt: Record<string, number> = {
-    ...history.timesTargeted,
-    [pointId]: (history.timesTargeted[pointId] ?? 0) + 1,
-  };
-
-  const nextPriorityId = selectPriority(pack.criterion, statuses);
-  const nextCp = nextPriorityId
-    ? pack.criterion.checkpoints.find((c) => c.id === nextPriorityId) ?? null
-    : null;
-
-  let nextQuestion: {
-    id: string;
-    pointId: string;
-    en: string;
-    zh: string;
-    inAnswerEn: string;
-    inAnswerZh: string;
-  } | null = null;
-  let nextTargetSubId: string | null = null;
-  let stopped = false;
-
-  // S2-J2: this attempt joins the generation's log, and everything the budget
-  // and the fuse need is derived from that log. `litUp` is what buys more road
-  // — a failed answer that still turned a half present resets the checkpoint's
-  // dead streak, because fatigue is meant to come from misfiring in a row, not
-  // from answering.
-  const priorAttempts = (parsed.data.generationAttempts ?? []) as GenerationAttempt[];
-  const litUp = Object.values(subElements).some((v) => v === "present");
-  const attempts: GenerationAttempt[] = [
-    ...priorAttempts,
-    {
-      checkpointId: pointId,
-      targetSubId: parsed.data.targetSubId ?? null,
-      satisfied: status === "satisfied",
-      litUp,
-    },
-  ];
-
-  // Selected for both outcomes: on a miss the revise panel still leads, but
-  // the same point's card now waits with the next, sharper question.
-  if (nextCp) {
-    // THE FIX (2026-08-10). This used to be `nextCp.id === pointId ? subElements : {}`
-    // — one answer's view of its own checkpoint, and NO view at all of any
-    // other. A single answer reports `absent` for every half it did not happen
-    // to mention, so the orchestrator kept aiming at halves the board was
-    // already showing filled, and aimed blind whenever the priority moved.
-    // Orchestration was never wrong; it was reading a narrower world than the
-    // student was looking at. Same merge as the dots and the sentences.
-    const known =
-      nextCp.id === pointId
-        ? mergedHere
-        : mergeStates(board[nextCp.id] ?? {}, {});
-    const choice = selectTarget(nextCp, known, attempts);
-    if (choice === null && nextCp.id === pointId) {
-      // Stopped for THIS generation only. The gap stays open and visible; a
-      // re-scan resets the budget and re-judges from the new text.
-      stopped = stopReason(nextCp, known, attempts) !== null;
-    }
-    if (choice) {
-      nextTargetSubId = choice.subElement.id;
-      const signals: TargetSignal[] = [
-        { label: choice.subElement.id, from: "answer", kind: "sub_element" },
-      ];
-      const relayed = parsed.data.targetLabels?.[nextCp.id];
-      if (relayed) {
-        signals.push({ label: relayed, from: "scan", kind: "reason_code" });
-      }
-      const q = selectQuestion(
-        pack.questions,
-        nextCp.question_set,
-        askedIds,
-        signals
-      );
-      if (q) {
-        nextQuestion = {
-          id: q.question.id,
-          pointId: nextCp.id,
-          en: q.question.en,
-          zh: q.question.zh,
-          inAnswerEn: q.question.in_answer_en,
-          inAnswerZh: q.question.in_answer_zh,
-        };
-        // Consumption follows the SELECTED label, not the incidental co-tags a
-        // question happens to carry (architect clarification): a question is
-        // only evidence about the gap it was chosen for.
-        if (q.matched && q.matched !== choice.subElement.id) {
-          nextTargetSubId = q.matched.startsWith("sub:") ? q.matched : null;
-        }
-      }
-    }
-  }
-
-  // 残留 B: recompute the question for EVERY still-open checkpoint, not only
-  // the next priority. The row's question used to be whatever the SCAN had
-  // computed; if the student answered here and the priority then moved
-  // elsewhere, this row kept its stale question and re-serving it on "work on
-  // a different checkpoint" showed a question the session had already asked —
-  // contradicting the very `asked` set selection maintains. Pure computation,
-  // no model call: the display should never hold stock the selector has
-  // already moved past.
-  const refreshed: Record<string, { id: string; en: string; zh: string; inAnswerEn: string; inAnswerZh: string }> = {};
-  for (const c of pack.criterion.checkpoints) {
-    if (statuses[c.id] === "satisfied" || statuses[c.id] === "skipped") continue;
-    const knownFor =
-      c.id === pointId ? mergedHere : mergeStates(board[c.id] ?? {}, {});
-    const pick = selectTarget(c, knownFor, attempts);
-    const sig: TargetSignal[] = [];
-    if (pick) sig.push({ label: pick.subElement.id, from: "answer", kind: "sub_element" });
-    const relayedFor = parsed.data.targetLabels?.[c.id];
-    if (relayedFor) sig.push({ label: relayedFor, from: "scan", kind: "reason_code" });
-    const rq = selectQuestion(pack.questions, c.question_set, askedIds, sig);
-    if (rq) {
-      refreshed[c.id] = {
-        id: rq.question.id,
-        en: rq.question.en,
-        zh: rq.question.zh,
-        inAnswerEn: rq.question.in_answer_en,
-        inAnswerZh: rq.question.in_answer_zh,
-      };
-    }
-  }
+  const { nextQuestion, nextTargetSubId, refreshed } = finishAnswerTurn(turnInput, plan);
 
   // W1: everything user-facing below is built for BOTH languages from the one
   // verdict above, so a language toggle is a pure client re-render.
@@ -394,6 +267,9 @@ export async function POST(req: Request) {
     subElementRows: { en: subRowsFor("en"), zh: subRowsFor("zh") },
     nextTargetSubId,
     stopped,
+    // A2 code order, item 10: only a board with orchestration.fuse_newly_lit_only
+    // sends its own litUp; A1 responses carry no such key.
+    ...(plan.newlyLitOnly ? { litUp: plan.litUp } : {}),
     confirmation:
       status === "satisfied"
         ? {

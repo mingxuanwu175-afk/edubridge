@@ -599,8 +599,10 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
           satisfied: r.status === "satisfied",
           // "Lit up" = a half turned present on this attempt, which resets the
           // dead streak: fatigue comes from misfiring in a row, not from
-          // answering.
-          litUp: Object.values(r.subElements ?? {}).some((v) => v === "present"),
+          // answering. A board with orchestration.fuse_newly_lit_only sends its
+          // own (only a dot the board did not already show counts; A2 code
+          // order, item 10); without it, derived as before.
+          litUp: r.litUp ?? Object.values(r.subElements ?? {}).some((v) => v === "present"),
         },
       ];
       const activeTargetSubId = r.nextTargetSubId ?? null;
