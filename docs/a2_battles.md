@@ -46,3 +46,18 @@ Smoke before battle 1 (the architect's ruling; not part of any battle): one A2 a
 
 **Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing):
 `$env:BENCH_COLUMN="a2build-a1-scan"; $env:BENCH_METER_OUT="test/results/a2/a1-scan.meter.jsonl"; $env:RUN_REGRESSION="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/regression.test.ts`
+
+### Result (fired 2026-10-16 on `b1c53ef`, after the prediction commit), transcribed from `test/results/a2/check.json`
+
+The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgment tree, API host `api.anthropic.com`, key from `.env.local`. Record: `test/results/regression-2026-10-16T11-41-07-588Z.json`; meter `test/results/a2/a1-scan.meter.jsonl`.
+
+| prediction | result |
+|---|---|
+| 1 · zero degraded, 48 calls | **held.** 48 scan calls, 0 failed, one attempt each, none answered by another model; on the wire every call was `claude-sonnet-5`, effort `low`. Slowest 22.0 s, median 8.6 s. |
+| 2 · every gate green, mean ≥ 81.00 | **held.** Verdict points 81/85, 85/85, 82/85; FP 0; F2 and F8 5/5; hard gates 0; priority (A) clean 17/17 and (B) no failure, every run; ★2 disallowed flips 0. **Mean 82.67 ≥ 81.00: the mean gate holds** (computed once, by `a2-check.mjs`). |
+| 3 · control column (recorded only) | **0 of 255 cell-runs outside it**, inside the 0–3 estimate. |
+| 4 · attribution | nothing to attribute. |
+
+Cells off their expectation (all inside the control column, all adjacent-tier, none across a gate): run 1 — `F3.context` uncertain, `F3.evidence` uncertain, `F7.evidence` uncertain, `F10.problem` uncertain; run 3 — `F3.context`, `F7.evidence`, `F10.problem` uncertain. Cross-run flips, all legal: `F3.context` U/S/U, `F3.evidence` U/M/M, `F7.context` U/M/U, `F7.evidence` U/S/U, `F10.problem` U/S/U.
+
+**Disposition: every gate held; battle 2's prediction follows.**
