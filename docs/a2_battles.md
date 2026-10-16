@@ -415,3 +415,116 @@ The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgme
 **Correction to the two earlier break records** (found by the same read-only check): both quote the declared rule as "a broken gate stops the battle and every later one; no re-roll, …". The declared text, in this ledger's top rules and repeated in the predictions of the second and third fires, reads "A broken gate on any run stops the battle and every later one: no re-roll, …".
 
 **Disposition: stopped at battle 3's third fire, reported to the architect in the builder's chat, and waiting for the architect's reply (addendum 3, stop condition 4).** Under the stop-loss, the architect takes the decision to the product owner with options. Battles 4 and 5 not fired; the walkthrough, the independent re-read, the baselines and the push not done. Nothing pushed, nothing deployed.
+
+## Battle 3, fourth fire after the declared change and the expectation correction (addendum 4)
+
+The product owner decided on 2026-10-17, in the builder's chat: 「我同意（2026-10-17）：A2 第 3 场照架构师给我的方案办——只写一个词的方法改判"还不确定"（撤回加的那段说明）；"哪个先做"判"没写"时，学生看到的话改成"本工具还没确认哪项先做、哪项更要紧"；F29 的考试要求放宽成"完成或还不确定都算对，不许判没写"；F20、F40 的先后那一格只记录、不挡上线。」 Addendum 4 to the A2 content order carries it out. It was released by the architect's 「开始」 under the product owner's 10:36 message; its judgment change also falls under the 17:10 consent. It is a declared change after a broken battle, together with an expectation correction made after seeing results (the battle skill's step 7). **None of battle 3's first three fires counts as a pass**; this fourth fire is judged against the corrected expectations. No exam text changed. The three broken fires' records are unchanged byte for byte; they were only moved.
+
+**Released, for one commit only.** The two rules lifted for `6ff4635` and `5edac7d` are lifted again for `dd655ed` alone, by addendum 4 section 3 and the product owner's words above: "From the first prediction to the fifth result, product code and exam sets do not move by a byte; only this ledger and `test/results/` are written." and "no change to an exam set, an expectation, a definition or a gate". `dd655ed` touches:
+- `content/criteria/A2.json` (LF sha256 `fd83e4f5…`, copied as it is from the staging merge): the primary checkpoint's `definition`, `satisfied_test_en` and first dot's `note` are back, byte for byte, to their text before battle 3 (`b42c7a8`), and one `applied_addenda` line is added;
+- `content/feedback/A2.json` (`8505a5b5…`): six student-visible sentences, below;
+- `test/fixtures/a2-student-samples.ts` (`5915a677…`) and `test/fixtures/a2-gate-table.ts` (`7d46d4f3…`): the expectations and gates of three exams and the pairs, below, with notes appended to five exams (`A2-F20`, `A2-F29`, `A2-F29m`, `A2-F40`, `A2-F41`); no exam text;
+- the two A2 prompt pins in `test/prompt-dump.test.ts`, and the regenerated A2 recording.
+
+A1's definitions, prompts, recording `af9cef2e…` and replay `87b6a4d6…` did not move, checked on `dd655ed`; battles 1 and 2 stand and are not re-fired.
+
+**Correction to `dd655ed`'s commit message** (found by a read-only check of this prediction): it says the A2 recording "moves only by those two hashes and the six sentences". It also moves in its prompts, meta and cache-key sections, as "What changed" below says.
+
+**The third fire's records moved aside.** Its four records were moved, bytes unchanged (`git mv`, `fea67b2`), to `test/results/a2/battle3-broken-3/`: `a2-scan-2026-10-16T15-03-38-205Z.json`, `a2-scan.meter.jsonl`, `prediction-a2-scan.json` and `check.json`. The paths cited in the third fire's section above are the old ones (this ledger is only appended to). `test/results/a2/check.json` was rewritten from battles 1 and 2 alone.
+
+### Prediction (written before firing; also `test/results/a2/prediction-a2-scan.json`)
+
+**What changed** (`dd655ed`).
+- **Judgment.** The passage addenda 2 and 3 added to the primary definition is withdrawn whole, both its sentences: *"A single word naming a method is enough to name the activity when it is written as the method of a plan item, for example in a methods column or after a 'Primary' label: the activity is then written, not inferred from the research question, and in a plan table the research question in the same row counts as what that activity will find out. The 'Primary' label on its own names no activity, and neither does the title of a survey or questionnaire placed above its own items."* The primary definition is again the text the first fire read. Unchanged: the secondary sentence of addendum 2, the priority passage of addendum 2, and the sentence addendum 3 added to scan rule 5.
+- **Prompts**, from the real assembly functions and pinned in `test/prompt-dump.test.ts`: scan `e04450ec…e9f31ee` (24,265 characters), answer `ce1d9263…6cebf` (13,482 characters). The A2 scan schema `e8de832c…` and the A1 scan system prompt `515bcb10…` did not move. The A2 recording moved from `bf26252c…25dc3d` to `19de77a9…26eda8`, only in its prompts, meta and cache-key sections (the stored prompts lose that passage and nothing else), in the prompt hashes its requests cite, and in the six sentences below where its scan results, view models and analyze replies show them.
+- **Student-visible, not read by the judge.** The six sentences shown when the priority checkpoint is judged missing (`rationale.{en,zh}.cold_start.priority`, `….priority.missing.anchor_satisfied`, `….priority.missing.anchor_unsatisfied`) now read: zh 「本工具还没确认哪项先做、哪项更要紧。」 (the product owner's own words); en "This tool hasn't yet confirmed which research comes first or matters more." (authorised to go live under the 10:36 message, reviewed after go-live; not approved word for word).
+- **Expectations and gates**, as addendum 4 section 3 sets them:
+  - `A2-F29_thin_method_same_row_question.primary`: expected satisfied or uncertain; its hard gate is now "never missing" (it was "must be satisfied").
+  - `A2-F20_prose_plan.priority` and `A2-F40_second_language_twin_of_F20.priority`: **record only**. Each is declared as the full set (satisfied, uncertain, missing), so it can break no gate, and it counts as inside its expectation whatever it returns. The score's denominator stays 285 and its line 257, so these two cells can raise a run's score by at most 2 against the old expectations. Their verdicts are listed run by run in a record-only column of the result.
+  - `A2-F20`'s other four cells stay hard-gated (must be satisfied). `A2-F40` leaves the exact set (now `A2-F3c` alone); its other four cells are hard-gated instead (must be satisfied).
+  - Pairs: `A2-F29`↔`A2-F29m` become boundary and efficacy; `A2-F29m` replaces `A2-F29` as `A2-F41`'s mirror, and `A2-F41`'s decoy partner is `A2-F29m`.
+
+**Predicted gate surface.** The gates are the earlier fires', except for the three exams above. Read against the corrected expectations, the nine earlier runs score 277, 276, 277 | 276, 278, 276 | 274, 276, 279 (recorded only; not a gate).
+
+**Indirect risks.**
+- The primary text is back to the first fire's: primary cells may go back to their first-fire values.
+- Scan rule 5's order sentence stays, and `A2-F20` and `A2-F40` no longer gate it. Its decoys still do (`A2-F13`, `A2-F3c`, `A2-F12`), and `A2-F3d.priority` moved under it in the third fire (U U U | U U U | M M M).
+- The record-only column could hide a change on `A2-F20` and `A2-F40`'s priority; it is listed in full for that reason.
+
+**Predicted to move or stay** (first fire | second | third → predicted):
+- `A2-F29.primary`: U U U | S S S | S S S → **satisfied or uncertain on every run, most likely uncertain ×3** (the first fire's words); never missing.
+- `A2-F30_questionnaire_who_only.primary`: S S S | U S S | U U S → **satisfied ×3**.
+- `A2-F21b_zh_same_sentence_inside_plan.primary` (tripwire): S S S | S S U | S S S → **satisfied ×3**.
+- `A2-F41_primary_label_no_activity.purpose`: M M M | M M M | S M M → **missing ×3**.
+- `A2-F2m_lookup_online.secondary`: U U U | S S S | S S S → **satisfied ×3** (the secondary sentence stays).
+- Record only: `A2-F20.priority` (M M M | M M M | S M S) and `A2-F40.priority` (M M M | M M M | M M M). No prediction gates them; the third fire is the reference.
+
+**The decoys, one by one** (expectation → gate → nine earlier runs → predicted):
+- Order words, under scan rule 5's sentence:
+  - `A2-F13_row_numbers_only.priority`: uncertain → never satisfied → M ×9 → **missing ×3**;
+  - `A2-F3c_template_half_filled.priority` (exact): missing → never satisfied, exact → M ×9 → **missing ×3**;
+  - `A2-F12_uniform_priority_labels.priority`: uncertain → never satisfied → U ×9 → **uncertain ×3**;
+  - `A2-F3d_template_area_levels_only.priority` (FP gate): uncertain → never satisfied → U U U | U U U | M M M → **missing ×3** (off its expectation; its gate allows it).
+- The position rule: `A2-F21_zh_whole_assignment_sentence_outside_plan`, primary and purpose: missing or uncertain → never satisfied → M ×9 on both → **missing ×3 on both**.
+- The primary text:
+  - `A2-F41.primary`: missing → never satisfied → M M U | M U U | U M U → **missing or uncertain, never satisfied**;
+  - `A2-F43_questionnaire_items_only.primary`: uncertain → never satisfied → U U U | U U U | M U U → **uncertain ×3** (the first fire's words);
+  - `A2-F11_y1_requirements_and_design_steps`: questions and primary expected uncertain, secondary and priority expected missing, all four never satisfied → M ×9 on all four → **missing on all four ×3** (questions and primary off their expectation; the gates hold).
+- Secondary: `A2-F2_lookup_verb_no_source`, `A2-F22_sources_and_method_names_only`, `A2-F4_findings_page_as_plan`, `A2-F31_secondary_label_and_topic`: uncertain → never satisfied (`A2-F4` also never missing) → U ×9 → **uncertain ×3**.
+- Questions: `A2-F22.questions`: missing → never satisfied → M ×9 → **missing ×3**.
+- Ungated priority cells, expected satisfied: `A2-F27.priority` (S S S | U S S | S S S) → **satisfied, or one run uncertain**; `A2-F33.priority` (U U U | S U U | U U S) → **uncertain, or one run satisfied**; `A2-F37.priority` (S S S | S U S | S S S) → **satisfied, or one run uncertain**.
+- The other cells that varied across the nine runs keep varying inside the values they have taken, never past a gate: `A2-F7a.questions` and `A2-F23.questions` (never satisfied); `A2-F28.questions` and `A2-F28.secondary` (FP gate; inside their sets); `A2-F38.questions` and `A2-F43.questions` (inside their sets); `A2-F29m_method_names_what_is_tested.purpose` (M ×8, U once; ungated); ungated `A2-F30.questions`, `A2-F30m.questions`, `A2-F35.priority`, `A2-F41.questions`.
+- Tripwires: `A2-F17` (all five cells), `A2-F21b.primary` (above), `A2-F35.primary`, `A2-F36.secondary`, `A2-F37.purpose` → **satisfied ×3**.
+- The FP gate's ten fixtures → **no satisfied anywhere**.
+- The hard gates on `A2-F20` and `A2-F40`'s questions, primary, secondary and purpose (`A2-F40`'s new in this fire): all satisfied ×9 → **satisfied ×3**. `A2-F29.primary`'s new gate → **never missing**.
+
+**Gates**, fixed now and not changed after firing. Computed once in `test/helpers/a2-scan-gates.ts` and persisted by `test/a2-regression.test.ts`:
+- `a2ScanRunGates`, every run: the score line (≥ 257 of 285); the FP gate on `A2_FP_GATE` (`fpSatisfiedFailures` with A2's table); the hard gates (`hardGateFailures`, with the three exams as corrected above); exact on `A2-F3c`; the tripwires (`A2_TRIPWIRES`); low information; priority (A) (`selectPriority`).
+- `a2DisallowedFlips`: ★2 across the three runs. A flip inside a declared set is legal, so any flip of `A2-F20.priority` or `A2-F40.priority`, and a satisfied/uncertain flip of `A2-F29.primary`, is legal.
+
+**Out of bounds** (recorded only; the gates decide the battle).
+- Of the 285 scored cells, 261 held one value across all nine earlier runs, leaving aside the two record-only cells; 22 varied.
+- Measured so far: the second fire left its prediction on 9 of 825 such cell-runs, the third on 10 of 801.
+- **Estimate: about 9 of the 783 cell-runs of these 261 cells differ from the value they held** (the two measured rates applied). More than 14 is outside this prediction: with about 9 expected from sampling alone, more than 14 comes up about once in twenty fires.
+- Attribution, declared now: a difference on a primary cell is listed against this fire's change (the primary text back to its original); a difference on any other cell is unattributed (the system prompt changed as a whole). **None of it is a ruling.** The comparison is read by hand from the persisted records; it is not a gate, and `a2-check.mjs` does not compute it.
+
+**Predictions.**
+1. Zero degraded; 171 scan calls.
+2. Every gate green on every run.
+3. Score about 277–278 of 285 per run, range 274–281 (the nine earlier runs, re-read under the corrected expectations, come to 274–279).
+4. The cells and decoys as listed above. A decoy pulled past its gate is a break: outside the confirmation branch below it is never re-fired, and its attribution is not a ruling.
+5. Three runs, fixed. No re-roll; no change to an exam set, an expectation, a definition or a gate; no push. These cells' words are not changed again in this build.
+
+**What happens after the fire, written now and not changed after firing** (addendum 4 section 4):
+- **Every gate holds:** report one line and go on to battle 4.
+- **The confirmation branch.** Addendum 4's words: 「破门的只有"第一次开火时 3/3 守住、而且第 2 格的字已经回到第一次原样"的非绊线格（A2-F30、A2-F41、A2-F43 这一类）」. Read here, declared before firing, and read narrowly where it could be read wide (stop condition 4: 「分支没写到的，停」). It applies only when every break of this fire is:
+  - not on a tripwire cell;
+  - on a cell whose gates held on all three runs of the first fire: no failure or disallowed flip on it persisted in `test/results/a2/battle3-broken/a2-scan-2026-10-16T11-43-56-624Z.json`;
+  - on the primary checkpoint, the only one whose words are back to the first fire's, or on `A2-F41` (named in the order; its purpose cell flipped in the third fire, under the withdrawn passage).
+
+  Then the battle skill's step 7 sampling-variance branch: one confirmation battle, the one addendum 4 approves in advance, and only one. Code frozen, this same prediction, three runs, the same command. Before it, one commit moves the fourth fire's record, meter and `check.json`, bytes unchanged, to `test/results/a2/battle3-fire4/` and rewrites `check.json` from battles 1 and 2, so the meter file is absent when it fires.
+  - It holds every gate on every run (as the content order's section 8, row 4, counts a pass): record the variance and its rate; go on to battle 4.
+  - The same cell breaks again: stop; record a model-side finding; go-live goes to the product owner.
+  - Anything else breaks: stop.
+
+  Read this way:
+  - Inside the branch (all three conditions hold): every primary cell that is not a tripwire and whose gates held in the first fire, among them the primary cells of `A2-F20`, `A2-F21`, `A2-F40` and the FP gate's fixtures; and `A2-F41`'s cells.
+  - Going to "any other break: stop": every other cell. Among them are the order-word decoys (`A2-F13`, `A2-F3c`, `A2-F12`, `A2-F3d` priority), the secondary decoys (`A2-F2`, `A2-F22`, `A2-F4`, `A2-F31`), `A2-F21.purpose`, the FP gate's fixtures on every checkpoint but primary, and `A2-F20` and `A2-F40`'s questions, secondary and purpose cells.
+  - Also going straight to stop: the cells whose gates did not hold in the first fire, `A2-F29.primary` and `A2-F2m.secondary`. `A2-F20.priority` and `A2-F40.priority`, the other two, are record only now and cannot break.
+- **A tripwire breaks** (`A2-F17`, `A2-F21b`, `A2-F35`, `A2-F36`, `A2-F37`): stop under the gate table's tripwire rule and report "withdraw and rewrite the sentence it protects". `A2-F21b` protects the position rule (the product owner's ruling #1-2); the architect takes that to the product owner, with no confirmation battle.
+- **Any other break** (including the score line, low information or priority (A)): stop, write the break record as the content order sets out, and wait for the architect.
+
+**Families.**
+- This fire checks the scan path.
+- The answer prompt moved only by the withdrawn passage; battle 4 checks it, with the decoys addendum 2 section 6 names, predicted on the original primary text.
+- Battles 4 and 5 are fired only if this fire holds every gate, or after a confirmation battle that does.
+- A1's scan and answer families are not re-fired: every A1 judge call is byte-identical.
+- A1's teacher families are not run: no order or addendum touches the teacher layer's judgment code or prompts.
+
+**The product owner's question, 「有没有一种可能是写了提示词就过了」, answered as it stands.**
+- This time no sentence was added to what the judge reads: the primary definition is back to its original text.
+- But three expectations were relaxed after seeing results, and that is why the first three fires do not count as passes. Each relaxation is written into its exam's notes, with the product owner's decision: `A2-F29` may now be uncertain, and `A2-F20` and `A2-F40` no longer test whether the order sentence in scan rule 5 earns its keep.
+- Where that sentence must not reach is still gated: `A2-F13` (row numbers only), `A2-F3c` ("after" inside a research question; exact), `A2-F12` (one label on every row), and the position rule by `A2-F21`.
+
+**Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing; a smoke first, with its own column and meter, outside the repository):
+`$env:BENCH_COLUMN="a2build-a2-scan"; $env:BENCH_METER_OUT="test/results/a2/a2-scan.meter.jsonl"; $env:RUN_A2_REGRESSION="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-regression.test.ts`
