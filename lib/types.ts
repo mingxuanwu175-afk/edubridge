@@ -1153,6 +1153,12 @@ export const ChecklistRowVMSchema = z.object({
    * Null where the checkpoint has fewer than two halves.
    */
   rationalePartial: z.object({ template: z.string(), join: z.string() }).nullable().default(null),
+  // A2 code order, item 9: for a checkpoint with exactly ONE dot, whose
+  // sentence denies that dot (or whose cause is model_uncertain), the template
+  // to show once the dot is lit while the row is not confirmed ({landed} = the
+  // dot's label). Absent otherwise — never null, so no A1 row (every A1
+  // checkpoint has two dots) ever carries the key.
+  rationaleWholeUnconfirmed: z.string().optional(),
   // S2-P3: type labels for the structure map, from a CLOSED system vocabulary
   // (see lib/maptypes.ts). Localised server-side like every other rendered
   // string, because the client is criterion-blind and cannot read the lexicon

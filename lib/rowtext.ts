@@ -30,7 +30,14 @@ import type { ChecklistRowVM } from "./types";
 export function checklistRowRationale(
   row: Pick<
     ChecklistRowVM,
-    "status" | "subElements" | "subElementsDefined" | "rationale" | "rationaleAllLit" | "rationaleDenies" | "rationalePartial"
+    | "status"
+    | "subElements"
+    | "subElementsDefined"
+    | "rationale"
+    | "rationaleAllLit"
+    | "rationaleDenies"
+    | "rationalePartial"
+    | "rationaleWholeUnconfirmed"
   >
 ): string {
   if (row.status === "satisfied") return row.rationale;
@@ -50,6 +57,12 @@ export function checklistRowRationale(
       const join = (xs: typeof defined) => xs.map((x) => x.label).join(row.rationalePartial!.join);
       return row.rationalePartial.template.replace("{landed}", join(landed)).replace("{open}", join(open));
     }
+  }
+  // A2 code order, item 9: a checkpoint with exactly one dot, that dot lit, the
+  // row not confirmed, and the server marked its sentence as one that denies
+  // the dot (or cannot tell): say the dot is confirmed and the whole is not.
+  if (row.rationaleWholeUnconfirmed && defined.length === 1 && lit.has(defined[0].id)) {
+    return row.rationaleWholeUnconfirmed.replace("{landed}", defined[0].label);
   }
   return row.rationale;
 }

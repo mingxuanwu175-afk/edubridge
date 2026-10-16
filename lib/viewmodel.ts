@@ -161,6 +161,19 @@ export function buildScanViewModel(
         (cp.sub_elements ?? []).length >= 2
           ? { template: ui.checklist.sub_element_partial, join: ui.revise.sub_element_join }
           : null,
+      // A2 code order, item 9: one dot, and the row's sentence denies it (the
+      // denial table) or says the scan could not tell (model_uncertain) — once
+      // that dot is lit and the row still is not confirmed, the sentence would
+      // contradict the mark, so the row switches to "confirmed: X; the
+      // checkpoint as a whole is not" (lib/rowtext.ts). The key is left out
+      // otherwise, so A1's rows and recordings are byte-for-byte unchanged.
+      ...(cp.sub_elements?.length === 1 &&
+      ((a?.rationaleKey !== undefined &&
+        a.rationaleKey !== null &&
+        (pack.feedback.rationale_denies?.[a.rationaleKey] ?? []).includes(cp.sub_elements[0].id)) ||
+        a?.cause === "model_uncertain")
+        ? { rationaleWholeUnconfirmed: ui.checklist.sub_element_whole_unconfirmed }
+        : {}),
       evidenceQuote: a?.evidenceQuote ?? null,
       // S2-P3: derived HERE, server-side, because the client is criterion-blind
       // and the classifier reads the pack's SOURCE_MARKER lexicon. It runs off

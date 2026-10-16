@@ -269,8 +269,9 @@ export function selectAnswerRevise(input: {
       );
       return { text, from: "sub-element partial", key: null, contradicts: false };
     }
-    // Every half is lit and the all-lit line was withheld (a coherence board):
-    // the sentence may neither deny a lit half nor say both were confirmed. The
+    // Every half is lit and the all-lit line was withheld (a coherence board),
+    // and also a checkpoint with only one dot, that dot lit (A2 code order,
+    // item 9): the sentence may neither deny a lit half nor say both were confirmed. The
     // generic body would tell a student whose answer just lit a dot that it
     // showed nothing the checkpoint needs (fix round 5, item 2).
     return { text: revise.whole_unconfirmed, from: "whole unconfirmed", key: null, contradicts: false };
