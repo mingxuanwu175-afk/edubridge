@@ -37,6 +37,7 @@ import { TeacherSelector } from "./TeacherSelector";
 import { TeacherItems } from "./TeacherItems";
 import { TeacherLegend } from "./TeacherLegend";
 import { CelebrationDialog } from "./CelebrationDialog";
+import { BoardPicker } from "./BoardPicker";
 
 export interface ChromeCopy {
   title: string;
@@ -55,6 +56,9 @@ export interface ChromeCopy {
   /** the Summary's all-clear line in parts — the board's (round 4) */
   allClear: { lead: string; sep: string; close: string } | null;
   inputPlaceholder: string;
+  /** A2 code order, item 3: the board this page checks, and every registered board by name */
+  board: string;
+  boards: { id: string; label: string }[];
   ui: UiCopy;
 }
 
@@ -86,6 +90,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
     allClear,
     inputPlaceholder,
     teacherCatalog,
+    board,
+    boards,
     ui,
   } = chrome[state.lang];
   // the reducer records which request failed; it is worded here, in the
@@ -247,6 +253,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
             {title}
           </h1>
           <p className="mt-1 text-sm leading-relaxed text-neutral-500">{subtitle}</p>
+          <BoardPicker copy={ui.board} boards={boards} current={board} lang={state.lang} />
         </div>
         {/* W1: a pure client re-render — both languages are already in state,
             so the toggle cannot reach the server and therefore cannot move a

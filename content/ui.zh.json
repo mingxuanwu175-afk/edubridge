@@ -15,6 +15,13 @@
     "genre_note": "Problem Statement、persona、design brief，贴哪种都行，都算 Criterion A 的作业。",
     "no_upload_note": "把 PPT 或文档里的文字复制进来就行——不需要上传文件。"
   },
+  "board": {
+    "current_template": "现在查的是：{board}",
+    "change": "换一部分",
+    "heading": "选要查的部分",
+    "note": "每一部分各存各的草稿和回答：在这个标签页里换过去再换回来，原来的还在。选过的学校和老师不用重选。",
+    "keep": "留在这一部分"
+  },
   "scanning": {
     "stage_reading": "正在读你的草稿……",
     "stage_checking": "正在检查 {total} 个检查点……",
@@ -35,7 +42,8 @@
     "start_over": "重新开始",
     "sub_element_legend": "实心＝已从你写下的内容中确认。空心＝还没能确认。",
     "sub_element_partial": "已从你写下的内容中确认：{landed}。还没能确认：{open}。",
-    "start_over_note": "会清空草稿和回答，回到粘贴草稿的那一屏。学校和老师的选择会保留。"
+    "start_over_note": "会清空草稿和回答，回到粘贴草稿的那一屏。学校和老师的选择会保留。",
+    "sub_element_whole_unconfirmed": "已从你写下的内容中确认：{landed}。这一格整体还没能确认。"
   },
   "fixnext": {
     "recommend_label": "从这里开始",
@@ -78,7 +86,16 @@
     "sub_element_open_only": "这条回答还没能确认：{open}。",
     "sub_element_join": "、",
     "stopped": "这一格本轮的提问先到这里。缺口仍然开着——改完草稿再扫一次，会从新的文字继续。",
-    "whole_unconfirmed": "已读取你的回答，这一格整体还没能确认。"
+    "whole_unconfirmed": "已读取你的回答，这一格整体还没能确认。",
+    "hint_template": "还差：{parts}。再答一次，或者写进草稿。",
+    "hint_template_any": "还差（任写一样就行）：{parts}。再答一次，或者写进草稿。",
+    "hint_template_mixed": "还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿。",
+    "hint_part": "「{part}」",
+    "hint_join": "、",
+    "hint_any_join": "、",
+    "same_question_note": "接下来还是这一题。",
+    "try_again": "再答这一题",
+    "next_question_note": "接下来换一道这一格的题。"
   },
   "low_information": {
     "title": "内容还不够读",

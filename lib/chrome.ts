@@ -1,4 +1,4 @@
-import { getUiCopy, type ContentPack } from "@/content/registry";
+import { getContentPack, getUiCopy, listCriterionIds, type ContentPack } from "@/content/registry";
 import { getTaskRegistry, getTeacherPack } from "@/content/tasks/loader";
 import type { ChromeCopy } from "@/components/QuickCheckScreen";
 import { fillTemplate } from "./viewmodel";
@@ -60,6 +60,13 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
     allClear: pack.feedback.all_clear?.[lang] ?? null,
     inputPlaceholder: (zh ? taskLayer?.input_guidance_zh : taskLayer?.input_guidance_en) ?? ui.input.fallback_placeholder,
     teacherCatalog: buildTeacherCatalog(pack.criterion.criterion_id, lang),
+    // A2 code order, item 3: the picker's list comes from the registry, assembled
+    // here so the client never reads another board's pack
+    board: pack.criterion.criterion_id,
+    boards: listCriterionIds().map((id) => {
+      const other = getContentPack(id)!.criterion.display;
+      return { id, label: zh ? other.label_zh : other.label_en };
+    }),
     ui: {
       ...ui,
       scanning: {

@@ -765,6 +765,18 @@ export const UiCopySchema = z.object({
      */
     no_upload_note: z.string(),
   }),
+  /**
+   * The board picker at the top of every screen (A2 code order, item 3). Shown
+   * only when more than one board is registered. Authorised to land, reviewed
+   * after go-live (product owner, 2026-10-16).
+   */
+  board: z.object({
+    current_template: z.string(),
+    change: z.string(),
+    heading: z.string(),
+    note: z.string(),
+    keep: z.string(),
+  }),
   scanning: z.object({
     stage_reading: z.string(),
     stage_checking: z.string(),
@@ -793,6 +805,12 @@ export const UiCopySchema = z.object({
      * which are not. {landed} and {open} are DIMENSION labels only.
      */
     sub_element_partial: z.string(),
+    /**
+     * A2 code order, item 9: a one-dot checkpoint whose dot is lit while the
+     * row is not confirmed, and the row's sentence would deny that dot (or the
+     * cause is model_uncertain). {landed} is the dot's label.
+     */
+    sub_element_whole_unconfirmed: z.string(),
   }),
   fixnext: z.object({
     recommend_label: z.string(),
@@ -852,6 +870,21 @@ export const UiCopySchema = z.object({
     // S2-J2, provisional. ONE sentence true of both stop states.
     _status_stopped: z.string().optional(),
     stopped: z.string(),
+    /**
+     * A2 code order, item 11 (「19细」): the "still missing" line after an
+     * official answer that was not enough, built from the question's own parts
+     * of "what to include", and the card's note and button. Authorised to land,
+     * reviewed after go-live (product owner, 2026-10-16).
+     */
+    hint_template: z.string(),
+    hint_template_any: z.string(),
+    hint_template_mixed: z.string(),
+    hint_part: z.string(),
+    hint_join: z.string(),
+    hint_any_join: z.string(),
+    same_question_note: z.string(),
+    try_again: z.string(),
+    next_question_note: z.string(),
   }),
   low_information: z.object({ title: z.string(), body: z.string() }),
   degraded: z.object({ banner_title: z.string(), banner_body: z.string() }),
