@@ -64,12 +64,21 @@ function onWire(init: RequestInit | undefined): Wire {
 }
 type Ctx = { attempts: Attempt[] };
 
-/** Which call site built the request, read from its max_tokens (lib/ai/*). */
-function kindOf(maxTokens: unknown): string {
+/**
+ * Which call site built the request, read from its max_tokens (lib/ai/*).
+ * 2000 is shared since the A2 code order: the teacher judge, and the official
+ * hint (lib/ai/answer-hint.ts, raised from 300 by the architect's ruling at
+ * release). The hint is the one whose output schema requires exactly
+ * ["missing"]; every other call site keeps the kind it always had.
+ */
+function kindOf(maxTokens: unknown, params?: Record<string, unknown>): string {
   switch (maxTokens) {
     case 8000: return "scan";
     case 4000: return "answer";
-    case 2000: return "teacher";
+    case 2000: {
+      const req = ((params?.output_config as { format?: { schema?: { required?: unknown } } })?.format?.schema?.required);
+      return Array.isArray(req) && req.length === 1 && req[0] === "missing" ? "hint" : "teacher";
+    }
     case 300: return "hint";
     default: return `other:${String(maxTokens)}`;
   }
@@ -156,7 +165,7 @@ if (COLUMN) {
       t: new Date().toISOString(),
       column: COLUMN,
       test: expect.getState().currentTestName ?? null,
-      kind: kindOf(params.max_tokens),
+      kind: kindOf(params.max_tokens, params),
       requestedModel,
       effortSent,
       // fix round 3: what the caller allowed this attempt (undefined = the client's defaults)
