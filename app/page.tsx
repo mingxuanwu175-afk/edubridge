@@ -1,7 +1,8 @@
+import type { Metadata } from "next";
 import { getContentPack, listCriterionIds } from "@/content/registry";
 import { pickBoard } from "@/lib/boards";
 import { QuickCheckScreen } from "@/components/QuickCheckScreen";
-import { buildChrome } from "@/lib/chrome";
+import { boardMetadata, buildChrome } from "@/lib/chrome";
 
 /**
  * Server component: with lib/chrome.ts, the ONLY place criterion content (and
@@ -14,6 +15,17 @@ import { buildChrome } from "@/lib/chrome";
  * first — the in-page toggle then switches locally, so changing language can
  * never reach the judgment layer.
  */
+/** A2 code order, item 5: the tab title and description follow the board (lib/chrome.ts boardMetadata). */
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const pack = getContentPack(pickBoard(params.board, listCriterionIds()));
+  return pack ? boardMetadata(pack, params.lang === "zh" ? "zh" : "en") : {};
+}
+
 export default async function Home({
   searchParams,
 }: {

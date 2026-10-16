@@ -40,6 +40,19 @@ export function buildTeacherCatalog(criterionId: string, lang: "en" | "zh"): Tea
   return { schools, items };
 }
 
+/**
+ * The page's metadata for this board (A2 code order, item 5): its tab title and
+ * description in the URL's language, when the board declares them. A board
+ * that does not (A1) gets nothing, so app/layout.tsx's title and description
+ * stay in force for it in both languages.
+ */
+export function boardMetadata(pack: ContentPack, lang: "en" | "zh"): { title?: string; description?: string } {
+  const d = pack.criterion.display;
+  const title = lang === "zh" ? d.tab_title_zh : d.tab_title_en;
+  const description = lang === "zh" ? d.page_description_zh : d.page_description_en;
+  return { ...(title ? { title } : {}), ...(description ? { description } : {}) };
+}
+
 export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
   const ui = getUiCopy(lang);
   const d = pack.criterion.display;

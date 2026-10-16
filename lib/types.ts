@@ -371,6 +371,12 @@ export const CriterionSchema = z.object({
     based_on_teacher_zh: z.string().optional(),
     evidence_note_en: z.string().optional(),
     evidence_note_zh: z.string().optional(),
+    // A2 code order, item 5: the browser tab's title and the page description,
+    // per board. A board without them (A1) keeps app/layout.tsx's two lines.
+    tab_title_en: z.string().optional(),
+    tab_title_zh: z.string().optional(),
+    page_description_en: z.string().optional(),
+    page_description_zh: z.string().optional(),
   }),
   naming_policy: z.object({
     forbidden_display_strings: z.array(z.string()),
