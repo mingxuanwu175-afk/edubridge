@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { getContentPack, getUiCopy } from "@/content/registry";
+import { getContentPack, getUiCopy, listCriterionIds } from "@/content/registry";
+import { answerCopyCoverageHits, answerCopyResolveHits, answerCopyStale, answerCopyUnreachableLies } from "./helpers/pack-guards";
 import {
   applyAnswerGates,
   ANSWER_CAUSE_PRIORITY,
-  reachableAnswerCauses,
 } from "@/lib/answer-merge";
 import {
   composeSubElementRevise,
@@ -20,8 +20,6 @@ import { FA_DRAFT, FA_FRAME } from "./fixtures/answer-samples";
  */
 
 const pack = getContentPack("A1")!;
-// Round 4: the table moved into the feedback pack, keys unchanged.
-const ANSWER_COPY_TABLE = pack.feedback.answer_copy_table ?? {};
 
 const ANSWER = "here is a photo of her messy desk";
 
@@ -221,74 +219,35 @@ describe("applyAnswerGates", () => {
   });
 });
 
-describe("answer copy table completeness (build gate)", () => {
-  const ids = pack.criterion.checkpoints.map((c) => c.id);
-  const reachable = reachableAnswerCauses(ids, pack.criterion.judgment_rules);
+// A2 code order, item 1: the four table checks run on every registered board,
+// through test/helpers/pack-guards.ts (one implementation; the same assertions
+// A1 always had). The last check names A1's own rows and stays A1's.
+describe.each(listCriterionIds())("answer copy table completeness (build gate): %s", (id) => {
+  const board = getContentPack(id)!;
 
   it("covers every reachable (checkpoint, cause) pair with an explicit key", () => {
-    const missing = reachable
-      .filter(({ pointId, cause }) => {
-        const e = ANSWER_COPY_TABLE[pointId]?.[cause];
-        return !e || "unreachable" in e;
-      })
-      .map(({ pointId, cause }) => `${pointId}.${cause}`);
     expect(
-      missing,
+      answerCopyCoverageHits(board),
       "a reachable cause with no entry renders the generic absence claim, which contradicts it"
     ).toEqual([]);
   });
 
   it("every declared key resolves to real copy in BOTH languages", () => {
-    const broken: string[] = [];
-    for (const [pointId, byCause] of Object.entries(ANSWER_COPY_TABLE)) {
-      for (const [cause, entry] of Object.entries(byCause)) {
-        if (!entry || "unreachable" in entry) continue;
-        for (const lang of ["en", "zh"] as const) {
-          const text = pack.feedback.rationale[lang].by_cause?.[entry.key];
-          if (typeof text !== "string" || text.length === 0) {
-            broken.push(`${lang} ${pointId}.${cause} → ${entry.key}`);
-          }
-        }
-      }
-    }
-    expect(broken).toEqual([]);
+    expect(answerCopyResolveHits(board)).toEqual([]);
   });
 
   it("every 'unreachable' declaration is TRUE, not just asserted", () => {
-    const reachableSet = new Set(
-      reachable.map(({ pointId, cause }) => `${pointId}.${cause}`)
-    );
-    const lying: string[] = [];
-    for (const [pointId, byCause] of Object.entries(ANSWER_COPY_TABLE)) {
-      for (const [cause, entry] of Object.entries(byCause)) {
-        if (entry && "unreachable" in entry && reachableSet.has(`${pointId}.${cause}`)) {
-          lying.push(`${pointId}.${cause}`);
-        }
-      }
-    }
-    expect(
-      lying,
-      "declared unreachable but the gate layer can produce it"
-    ).toEqual([]);
+    expect(answerCopyUnreachableLies(board), "declared unreachable but the gate layer can produce it").toEqual([]);
   });
 
   it("the table claims nothing about pairs the gates cannot produce", () => {
     // Guards the other direction: a stale entry for a removed gate would look
     // like coverage while covering nothing.
-    const reachableSet = new Set(
-      reachable.map(({ pointId, cause }) => `${pointId}.${cause}`)
-    );
-    const stale: string[] = [];
-    for (const [pointId, byCause] of Object.entries(ANSWER_COPY_TABLE)) {
-      for (const [cause, entry] of Object.entries(byCause)) {
-        if (entry && !("unreachable" in entry) && !reachableSet.has(`${pointId}.${cause}`)) {
-          stale.push(`${pointId}.${cause}`);
-        }
-      }
-    }
-    expect(stale).toEqual([]);
+    expect(answerCopyStale(board)).toEqual([]);
   });
+});
 
+describe("answer copy table completeness: A1's named rows", () => {
   it("no scan-path row is inherited without being named", () => {
     // The rejected design in one assertion: resolution reads ONLY the table.
     const r = resolveAnswerRevise(pack.feedback, "en", "persona", "model_uncertain");

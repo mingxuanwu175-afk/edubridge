@@ -11,15 +11,18 @@ import { afterEach, describe, expect, it, vi } from "vitest";
  * as a prior answer's question). The Anthropic client is the only mock.
  */
 
-const prompts: string[] = [];
+// Every call the route makes, in order. Since the A2 code order (item 11) a
+// question with parts can make a second call (the "still missing" hint), so
+// the judgment call is found by its output schema, never by being first.
+const calls: Array<Record<string, unknown>> = [];
 vi.mock("@/lib/ai/client", async (importOriginal) => {
   const orig = await importOriginal<typeof import("@/lib/ai/client")>();
   return {
     ...orig,
     getAnthropicClient: () => ({
       messages: {
-        create: async (params: { messages: Array<{ content: string }> }) => {
-          prompts.push(params.messages[0].content);
+        create: async (params: Record<string, unknown> & { messages: Array<{ content: string }> }) => {
+          calls.push(params);
           const verdict = { verdict: "missing", reason_code: null, frame_link: "unclear", evidence_role: "unclear", sub_elements: {}, evidence_span: null };
           return { content: [{ type: "text", text: JSON.stringify(verdict) }], stop_reason: "end_turn", usage: { output_tokens: 1 } };
         },
@@ -30,19 +33,22 @@ vi.mock("@/lib/ai/client", async (importOriginal) => {
 
 import { getContentPack } from "@/content/registry";
 import { POST } from "@/app/api/answer/route";
+import { judgmentCallIndex } from "./helpers/pack-guards";
 
 const pack = getContentPack("A1")!;
 const setOf = Object.fromEntries(pack.criterion.checkpoints.map((c) => [c.question_set, c.id]));
 const all = Object.entries(pack.questions.sets).flatMap(([set, qs]) => qs.map((q) => ({ ...q, pointId: setOf[set] })));
 
+/** The judgment call's prompt (by output schema: the one with a `verdict`). */
 async function send(body: Record<string, unknown>): Promise<string> {
-  prompts.length = 0;
+  calls.length = 0;
   const res = await POST(new Request("http://localhost/api/answer", {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
   }));
   expect(res.status).toBe(200);
-  expect(prompts.length).toBeGreaterThan(0);
-  return prompts[0];
+  const i = judgmentCallIndex(calls);
+  expect(i, "the judgment call was made").toBeGreaterThanOrEqual(0);
+  return (calls[i].messages as Array<{ content: string }>)[0].content;
 }
 
 afterEach(() => {

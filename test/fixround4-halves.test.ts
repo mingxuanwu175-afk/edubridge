@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { getContentPack, getUiCopy } from "@/content/registry";
+import { getContentPack, getUiCopy, listCriterionIds } from "@/content/registry";
+import { denialCrossHits, denialTableHits } from "./helpers/pack-guards";
 import { runRules } from "@/lib/rules/engine";
 import { mergeVerdicts } from "@/lib/merge";
 import { buildScanViewModel } from "@/lib/viewmodel";
@@ -206,41 +207,17 @@ describe("item 5 · the answer card: the same rule", () => {
   });
 });
 
-describe("the denial table is complete and well-formed", () => {
-  const sentenceKeys = (): string[] => {
-    const out = new Set<string>();
-    for (const lang of ["en", "zh"] as const) {
-      const walk = (node: unknown, path: string[]) => {
-        if (typeof node === "string") {
-          if (!path.some((p) => p.startsWith("_"))) out.add(path.join("."));
-          return;
-        }
-        if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) walk(v, [...path, k]);
-      };
-      const { by_cause, ...rest } = pack.feedback.rationale[lang];
-      for (const k of Object.keys(by_cause ?? {})) if (!k.startsWith("_")) out.add(`by_cause.${k}`);
-      walk(rest, []);
-      for (const k of Object.keys(pack.feedback.revise[lang])) out.add(`revise.${k}`);
-    }
-    // fix round 5, item 2: the card's whole-checkpoint line, classified like the rest
-    out.add("ui.revise.whole_unconfirmed");
-    return [...out].sort();
-  };
+// A2 code order, item 1: on every registered board, through test/helpers/pack-guards.ts.
+describe.each(listCriterionIds())("the denial table is complete and well-formed: %s", (id) => {
+  const board = getContentPack(id)!;
 
   it("every sentence that can sit beside marks has an entry, even an empty one", () => {
-    const table = pack.feedback.rationale_denies ?? {};
-    expect(sentenceKeys().filter((k) => !(k in table))).toEqual([]);
-    expect(Object.keys(table).filter((k) => !sentenceKeys().includes(k))).toEqual([]);
+    const { missing, extra } = denialTableHits(board);
+    expect(missing).toEqual([]);
+    expect(extra).toEqual([]);
   });
 
   it("each entry names only halves of its own checkpoint", () => {
-    const ids = new Set(pack.criterion.checkpoints.flatMap((c) => (c.sub_elements ?? []).map((s) => s.id)));
-    for (const [key, denied] of Object.entries(pack.feedback.rationale_denies ?? {})) {
-      for (const id of denied) {
-        expect(ids.has(id), `${key}: ${id}`).toBe(true);
-        const cp = id.slice("sub:".length).split(".")[0];
-        expect(key.includes(`${cp}.`) || key.endsWith(`.${cp}`) || key.startsWith("by_cause.*."), `${key}: ${id}`).toBe(true);
-      }
-    }
+    expect(denialCrossHits(board)).toEqual([]);
   });
 });

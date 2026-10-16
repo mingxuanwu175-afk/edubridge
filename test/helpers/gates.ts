@@ -138,14 +138,18 @@ export function globalCopyKeyFailures(r: FixtureRun): string[] {
   return fails;
 }
 
-/** The FP gate — lifted from the battle's scoreRun loop. */
-export function fpSatisfiedFailures(f: Fixture, r: FixtureRun): string[] {
+/**
+ * The FP gate — lifted from the battle's scoreRun loop. A board other than A1
+ * passes its own gate set and points (A2 code order, item 1); A1's callers
+ * pass nothing and get A1's, as before.
+ */
+export function fpSatisfiedFailures(f: Fixture, r: FixtureRun, gate: ReadonlySet<string> = FP_GATE, points: readonly string[] = POINTS): string[] {
   const fails: string[] = [];
-  for (const p of POINTS) {
+  for (const p of points) {
     const expected = f.expected[p];
     const actual = r.statuses[p];
     if (
-      FP_GATE.has(f.id) &&
+      gate.has(f.id) &&
       actual === "satisfied" &&
       !expectationAllows(expected, "satisfied")
     ) {

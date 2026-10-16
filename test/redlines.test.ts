@@ -8,7 +8,20 @@ import uiCopy from "@/content/ui.json";
 import uiCopyZh from "@/content/ui.zh.json";
 import roundStart from "./redlines-baseline.json";
 import { getTaskRegistry, listTeacherPacks } from "@/content/tasks/loader";
-import { ALLOWED_GLYPHS, BANNED_EN_PATTERNS, BANNED_EN_SUBSTRINGS, BANNED_ZH } from "@/lib/redlines";
+import { getContentPack, listCriterionIds } from "@/content/registry";
+import {
+  bannedLanguageHits,
+  clauseDemandsContent,
+  collect,
+  forbiddenDisplayHits,
+  isBareYesNo,
+  packEntries,
+  rationaleQuestionHits,
+  stateNameHits,
+  teacherScaleHits,
+  twoPartHits,
+  type Entry,
+} from "./helpers/pack-guards";
 
 /**
  * The red-line linter (CLAUDE.md red line 1+2, A1_judgment_design §4).
@@ -23,21 +36,8 @@ import { ALLOWED_GLYPHS, BANNED_EN_PATTERNS, BANNED_EN_SUBSTRINGS, BANNED_ZH } f
  */
 
 // ---- collect user-facing strings ------------------------------------------
-
-interface Entry {
-  path: string;
-  value: string;
-}
-
-function collect(obj: unknown, path: string, out: Entry[]) {
-  if (typeof obj === "string") {
-    out.push({ path, value: obj });
-  } else if (Array.isArray(obj)) {
-    obj.forEach((v, i) => collect(v, `${path}[${i}]`, out));
-  } else if (obj && typeof obj === "object") {
-    for (const [k, v] of Object.entries(obj)) collect(v, `${path}.${k}`, out);
-  }
-}
+// (collect and the per-pack guards live in test/helpers/pack-guards.ts, so a
+// second board is checked by the same code as A1)
 
 const entries: Entry[] = [];
 
@@ -100,6 +100,14 @@ for (const school of getTaskRegistry().schools) {
     entries.push({ path: `tasks.registry.${task.id}.name_zh`, value: task.name_zh });
   }
 }
+
+// A2 code order, item 1: every other registered board, the same perimeter as
+// A1 (packEntries), from its parsed pack. The "<board>:" prefix makes all of
+// them new keys, so every round-4 rule applies; the confirmation.zh. exemption
+// still holds by key — a board whose Chinese confirmations follow A1's signed-
+// off shape (name, one space, line break) passes on it, on purpose.
+const OTHER_BOARDS = listCriterionIds().filter((id) => id !== "A1");
+for (const id of OTHER_BOARDS) entries.push(...packEntries(getContentPack(id)!, `${id}:`));
 
 // ---- round-4 scope: keys added or changed since the round started ---------
 //
@@ -178,17 +186,7 @@ function roundFourViolations(path: string, value: string): string[] {
 // so "or" matched inside "for"/"your"/"work" and excluded almost every stem —
 // the check had never run. With real word boundaries it matches exactly one
 // stem, A1.persona.q10, which passes on its ①② clause.
-function isBareYesNo(stem: string): boolean {
-  return (
-    /^(Does|Is|Are|Do|Did|Can|Will|Have|Has|Was|Were|Would|Should|Could)\b/i.test(stem) &&
-    !/\bor\b/i.test(stem) &&
-    (stem.match(/\?/g) ?? []).length <= 1
-  );
-}
-const WH = /\b(what|who|whom|whose|where|when|why|how|which)\b/i;
-function clauseDemandsContent(clause: string): boolean {
-  return WH.test(clause) || /[①②]/.test(clause);
-}
+// (isBareYesNo and clauseDemandsContent now live in test/helpers/pack-guards.ts)
 
 describe("red lines over all content JSON", () => {
   it("collected a sane number of strings (guard against path drift)", () => {
@@ -198,26 +196,15 @@ describe("red lines over all content JSON", () => {
   it.each(entries.map((e) => [e.path, e.value] as const))(
     "%s carries no banned language",
     (path, value) => {
-      const lower = value.toLowerCase();
-      for (const banned of BANNED_EN_SUBSTRINGS) {
-        expect(lower.includes(banned), `"${banned}" in ${path}: ${value}`).toBe(false);
-      }
-      const stripped = value.replace(/checkpoints?/gi, "").replace(ALLOWED_GLYPHS, "");
-      for (const [label, re] of BANNED_EN_PATTERNS) {
-        expect(re.test(stripped), `${label} in ${path}: ${value}`).toBe(false);
-      }
-      for (const banned of BANNED_ZH) {
-        expect(value.includes(banned), `"${banned}" in ${path}: ${value}`).toBe(false);
-      }
+      // the lists live in lib/redlines.ts; the check in test/helpers/pack-guards.ts
+      expect(bannedLanguageHits(value), `${path}: ${value}`).toEqual([]);
     }
   );
 
-  it("rationale copy never asks a question", () => {
-    const rationale: Entry[] = [];
-    collect(feedbackA1.rationale, "rationale", rationale);
-    for (const { path, value } of rationale) {
-      if (path.endsWith("._when")) continue; // internal doc key
-      expect(/[?？]\s*$/.test(value), `question mark ends ${path}`).toBe(false);
+  it("rationale copy never asks a question (every board)", () => {
+    expect(rationaleQuestionHits(feedbackA1.rationale), "A1").toEqual([]);
+    for (const id of OTHER_BOARDS) {
+      expect(rationaleQuestionHits(getContentPack(id)!.feedback.rationale), id).toEqual([]);
     }
   });
 
@@ -238,57 +225,14 @@ describe("red lines over all content JSON", () => {
     // owner line by line, and where any future question must go too (copy is
     // ask-first). Tests assert what a test can assert; people assert what only
     // a person can. Same family as pinning the rule instead of the wording.
-    for (const [setName, set] of Object.entries(questionsA1.sets)) {
-      for (const q of set) {
-        // 1. Both parts present, both languages. This IS the structural
-        //    guarantee of openness — a question with no clause has nothing
-        //    telling the student what a complete answer contains.
-        for (const [field, value] of [
-          ["en", q.en],
-          ["zh", q.zh],
-          ["in_answer_en", q.in_answer_en],
-          ["in_answer_zh", q.in_answer_zh],
-        ] as const) {
-          expect(
-            typeof value === "string" && value.trim().length > 0,
-            `${setName}/${q.id}: ${field} is empty`
-          ).toBe(true);
-        }
-        // no empty item inside an enumerated clause
-        for (const [field, value] of [
-          ["in_answer_en", q.in_answer_en],
-          ["in_answer_zh", q.in_answer_zh],
-        ] as const) {
-          for (const item of value.split(/[①②③④⑤]/).slice(1)) {
-            expect(
-              item.trim().length > 0,
-              `${setName}/${q.id}: ${field} has an empty enumerated item`
-            ).toBe(true);
-          }
-        }
-
-        // 2. No question-mark requirement, and no conviction on first word
-        //    alone — see above.
-
-        // 3. The one narrow pin that survives: a stem that really is a bare
-        //    yes/no question must have a clause that demands content. This is
-        //    the line between "stem can be answered yes, clause forces the
-        //    substance" (legal) and "the whole card can be closed with one
-        //    word" (not).
-        // "Bare" = one question, no alternative, opened by a yes/no auxiliary.
-        // Multi-question and alternative stems are detected structurally (how
-        // many "?"; the presence of "or") rather than by looking for question
-        // words — "take into account when designing" contains "when" and is
-        // not a second question, and a heuristic that reads it as one makes
-        // this pin fire on nothing at all, which was the first version's bug.
-        if (isBareYesNo(q.en)) {
-          expect(
-            clauseDemandsContent(q.in_answer_en),
-            `${setName}/${q.id}: bare yes/no stem whose clause does not demand content`
-          ).toBe(true);
-        }
-      }
-    }
+    // The structural checks — both parts in both languages, no empty item
+    // inside an enumerated clause, and the one narrow pin that survives (a
+    // stem that really is a bare yes/no question must have a clause that
+    // demands content: "stem can be answered yes, clause forces the substance"
+    // is legal, "the whole card can be closed with one word" is not) — run in
+    // test/helpers/pack-guards.ts twoPartHits, on every board.
+    expect(twoPartHits(questionsA1.sets), "A1").toEqual([]);
+    for (const id of OTHER_BOARDS) expect(twoPartHits(getContentPack(id)!.questions.sets), id).toEqual([]);
   });
 
   it("the bare yes/no check matches exactly A1.persona.q10, and bites on a synthetic one", () => {
@@ -353,6 +297,21 @@ describe("red lines over all content JSON", () => {
     collect(criterionA1.internal_states.display_label_en, "labels", uiStrings);
     for (const { path, value } of uiStrings) {
       expect(/\buncertain\b/i.test(value), `"uncertain" leaks in ${path}`).toBe(false);
+    }
+    // every other board's state labels, by the same check
+    for (const id of OTHER_BOARDS) {
+      expect(stateNameHits(getContentPack(id)!.criterion.internal_states.display_label_en), id).toEqual([]);
+    }
+  });
+
+  it("boards after A1: their own display blocklist, and no teacher marking-scale words", () => {
+    // A2 code order, item 1. A1 is not checked by either: its own copy carries
+    // "design brief" twice (task_layer.input_guidance_*), an old A1 matter
+    // registered for the next A1 copy review, not this order's.
+    for (const id of OTHER_BOARDS) {
+      const pack = getContentPack(id)!;
+      expect(forbiddenDisplayHits(pack, packEntries(pack, `${id}:`)), `${id} forbidden_display_strings`).toEqual([]);
+      expect(teacherScaleHits(pack), `${id} teacher scale words`).toEqual([]);
     }
   });
 });

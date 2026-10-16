@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import { getContentPack, listCriterionIds } from "@/content/registry";
 import { RULE_FAMILIES } from "@/lib/rules/engine";
 import { CriterionSchema, JudgmentRulesSchema } from "@/lib/types";
+import { allClearHits, anchorBranchHits, anchorHits, angleHits, thresholdHits } from "./helpers/pack-guards";
+
+/** Each registered board's question total. A board missing here fails the build (A2 code order, item 1). */
+const QUESTION_TOTALS: Record<string, number> = { A1: 34 };
 
 /**
  * Content integrity: the registry zod-parses every JSON at import, so simply
@@ -168,29 +172,26 @@ describe("content registry", () => {
     }
   });
 
-  it("anchors reference existing checkpoints (or null)", () => {
-    const ids = new Set(pack.criterion.checkpoints.map((c) => c.id));
-    for (const c of pack.criterion.checkpoints) {
-      if (c.anchor !== null) expect(ids.has(c.anchor)).toBe(true);
-    }
+  it("anchors reference existing checkpoints (or null), on every board", () => {
+    for (const id of listCriterionIds()) expect(anchorHits(getContentPack(id)!), id).toEqual([]);
   });
 
-  it("every checkpoint has a question set, and every point has parallel angles", () => {
+  it("every checkpoint has a question set, and every point has parallel angles, on every board", () => {
     // S2-P1 ruling 5: set sizes float (persona 8, problem 6, …). What is fixed
     // is the FLOOR — every point a question can target needs at least three
     // different ways in, because three failed attempts is what the fuse allows
-    // and a student should never see the same angle twice inside that budget.
-    let total = 0;
-    for (const c of pack.criterion.checkpoints) {
-      const set = pack.questions.sets[c.question_set];
-      expect(set, `question set ${c.question_set}`).toBeDefined();
-      total += set.length;
-      for (const se of c.sub_elements ?? []) {
-        const angles = set.filter((q) => q.primary_target === se.id);
-        expect(angles.length, `${se.id} needs >= 3 parallel angles`).toBeGreaterThanOrEqual(3);
-      }
+    // and, except for the one same-question retry straight after a "still
+    // missing" hint, a student never sees the same angle twice inside that budget.
+    for (const id of listCriterionIds()) {
+      const { hits, total } = angleHits(getContentPack(id)!);
+      expect(hits, id).toEqual([]);
+      expect(QUESTION_TOTALS[id], `${id} has no question total in QUESTION_TOTALS`).toBeDefined();
+      expect(total, `${id} question total`).toBe(QUESTION_TOTALS[id]);
     }
-    expect(total).toBe(34);
+  });
+
+  it("every board writes its all-clear line, lead and close, in both languages", () => {
+    for (const id of listCriterionIds()) expect(allClearHits(getContentPack(id)!), id).toEqual([]);
   });
 
   it("every checkpoint has rationale + confirmation copy in both languages", () => {
@@ -209,26 +210,18 @@ describe("content registry", () => {
     }
   });
 
-  it("kickoff rulings are applied: teacher evidence tier + 25-word threshold", () => {
+  // Split in the A2 code order: A2 has no evidence checkpoint, so the teacher-
+  // tier half stays A1's (word for word), and the threshold half runs on every board.
+  it("kickoff rulings are applied: teacher evidence tier (A1)", () => {
     const evidence = pack.criterion.checkpoints.find((c) => c.id === "evidence")!;
     expect(evidence.evidence_strictness?.v1_setting).toBe("teacher");
-    expect(pack.criterion.detection_policy.short_input_bypass.token_threshold).toBe(25);
   });
 
-  it("anchored rationale carries both anchor branches; root carries anchor_na", () => {
-    for (const lang of ["en", "zh"] as const) {
-      const r = pack.feedback.rationale[lang];
-      for (const c of pack.criterion.checkpoints) {
-        const entry = r[c.id as "persona"];
-        if (c.anchor === null) {
-          expect(entry.missing.anchor_na, `${lang}/${c.id}`).toBeTruthy();
-        } else {
-          expect(entry.missing.anchor_satisfied, `${lang}/${c.id}`).toBeTruthy();
-          expect(entry.missing.anchor_unsatisfied, `${lang}/${c.id}`).toBeTruthy();
-          expect(entry.uncertain.anchor_satisfied, `${lang}/${c.id}`).toBeTruthy();
-          expect(entry.uncertain.anchor_unsatisfied, `${lang}/${c.id}`).toBeTruthy();
-        }
-      }
-    }
+  it("kickoff rulings are applied: 25-word threshold, on every board", () => {
+    for (const id of listCriterionIds()) expect(thresholdHits(getContentPack(id)!), id).toEqual([]);
+  });
+
+  it("anchored rationale carries both anchor branches; root carries anchor_na, on every board", () => {
+    for (const id of listCriterionIds()) expect(anchorBranchHits(getContentPack(id)!), id).toEqual([]);
   });
 });
