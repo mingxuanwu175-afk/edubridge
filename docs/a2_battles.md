@@ -245,3 +245,11 @@ The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgme
 - `A2-F20.priority` and `A2-F40.priority`, every run — en: "Not yet" · "No order or priority between pieces of research was detected." zh: 「还没完成」· 「没检测到研究之间的先后或轻重。」 The plans say "First…" and "After that…" / "After,…".
 
 **Disposition: stopped at battle 3 re-fired, pending the architect's ruling.** Battles 4 and 5 not fired; the walkthrough, the independent re-read, the baselines and the push not done. Nothing pushed, nothing deployed.
+
+#### Corrections to the record above (same day, before the ruling; found by a read-only check of every fact against the records)
+
+1. **The decoys row is wrong to say "all held".** The prediction listed `A2-F21b.primary` among the tripwire decoys the new sentences could pull down; it came back satisfied, satisfied, uncertain — the run-3 tripwire and hard-gate break and the ★2 [HARD] flip reported in row 2. Read the row as: every decoy held **except `A2-F21b.primary`, which broke**.
+2. **The score parenthetical, made exact.** Against the headline prediction (277–278 per run) all three runs are below it: 274, 276, 274. Against the wider range (275–280, with battle 3's varying cells free) runs 1 and 3 are below and run 2 is inside.
+3. **The tripwire's protected sentence, word for word as the gate carries it** (`A2_TRIPWIRES`, and `check.json` failures, run 3): "the position rule ('Within the research plan', product owner ruling #1-2; prompt rule 5): it discounts research written in other sections and must not discount research written inside the plan section". It is a product-owner ruling. Neither it nor prompt rule 5 changed in `6ff4635`.
+
+Every other fact in the section was re-read against the records and holds: the 171 calls and their timings; the gate failures and flips per run; the four predicted moves; every other decoy value; the nine out-of-bounds cell-runs (recounted from the two records; none missing, none extra); the raw verdicts quoted; the rendered sentences; and that nothing in the product changed after `de0373c`.
