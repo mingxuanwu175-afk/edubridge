@@ -148,6 +148,7 @@ export type AnswerReviseSource =
   | "degraded"
   | "elements_unlinked"
   | "cause"
+  | "hint"
   | "sub-element partial"
   | "per-checkpoint"
   | "whole unconfirmed"
@@ -170,8 +171,9 @@ export interface SelectedAnswerRevise {
  * sentence the student never saw.
  *
  * Order: degraded → a coherence mismatch's own sentence (fix round 2) → all
- * halves lit but unconfirmed → the cause's own sentence → partial credit → the
- * per-checkpoint sentence.
+ * halves lit but unconfirmed → the cause's own sentence → the "still missing"
+ * hint, when the route has one (A2 code order, item 11) → partial credit → the
+ * per-checkpoint sentence. Without `hint` the choice is exactly as before.
  *
  * There is no "stopped" branch any more (fix round 2, item 9; product owner,
  * 2026-09-25). It returned the stop sentence in place of the reason, so the
@@ -206,6 +208,12 @@ export function selectAnswerRevise(input: {
   subElements: readonly { id: string; label: string }[];
   states: Record<string, "present" | "absent" | "unclear">;
   boardPresent: ReadonlySet<string>;
+  /**
+   * A2 code order, item 11: the rendered "still missing" hint in `lang`
+   * (lib/answer-hint-parts.ts), or absent. The route only has one after a
+   * plain miss (no cause), so it never displaces a cause's sentence.
+   */
+  hint?: string | null;
 }): SelectedAnswerRevise {
   const { feedback, revise, lang, pointId, cause } = input;
   if (input.degraded) return { text: revise.degraded_body, from: "degraded", key: null, contradicts: false };
@@ -252,6 +260,8 @@ export function selectAnswerRevise(input: {
   if (cause && keyed.text && !keyedDenies) {
     return { text: keyed.text, from: "cause", key: keyed.key, contradicts: keyed.contradicts };
   }
+
+  if (input.hint) return { text: input.hint, from: "hint", key: null, contradicts: false };
 
   const partial = composeSubElementRevise(revise, input.subElements, input.states, input.boardPresent);
   if (partial) return { text: partial, from: "sub-element partial", key: null, contradicts: false };

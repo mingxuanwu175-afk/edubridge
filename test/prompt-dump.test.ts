@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { getTeacherPack } from "@/content/tasks/loader";
 import { buildTeacherAnswerSystemPrompt, buildTeacherAnswerUserPrompt, teacherAnswerCacheKey } from "@/lib/ai/teacher";
 import { buildTeacherAnswerJsonSchema } from "@/lib/ai/teacher-schema";
+import { buildAnswerHintJsonSchema, buildAnswerHintSystemPrompt, buildAnswerHintUserPrompt } from "@/lib/ai/answer-hint";
 
 /**
  * What actually reaches the model — dumped from the REAL builders, never
@@ -193,5 +194,33 @@ describe("T1 pin: the teacher answer judgment, byte for byte", () => {
     process.env.ANALYSIS_MODEL = "another-model";
     expect(teacherAnswerCacheKey(teacher, id, "PIN ANSWER", "PIN DRAFT")).not.toBe(PINS[id].key);
     pinEnv();
+  });
+});
+
+/**
+ * A2 code order, item 11: the official hint call (lib/ai/answer-hint.ts). Its
+ * system prompt is the judge's reading surface — the order gave it word for
+ * word, and a change to one word is a rerun of the A2 answer family. Pinned
+ * from the real builders: the system prompt, the user prompt for one fixed
+ * synthetic question with an earlier answer, and the schema for two parts.
+ * The A1 judgment's prompts and schemas above do not move.
+ */
+describe("item 11 pin: the official hint call, byte for byte", () => {
+  const SYSTEM = "08f71643ef30b89e89f1bed1a6bd098f0d1a10bff761fc989180a7277e8cbce5";
+  const USER = "aa425305e725c9c3c4c3b87252da2c7c32a1a914987cadddb1088422668fbc60";
+  const SCHEMA = "5822417670e1d9621b0b5403a9d8da1d5aa45971c0c6234b937e7c605f03af6d";
+  const sha = (s: string) => createHash("sha256").update(s, "utf8").digest("hex");
+  const user = (stem = "PIN STEM") =>
+    buildAnswerHintUserPrompt(stem, "PIN CLAUSE: PIN PART ONE, PIN PART TWO.", ["PIN PART ONE", "PIN PART TWO"],
+      [{ question: "PIN EARLIER STEM", text: "PIN EARLIER ANSWER" }, { question: stem, text: "PIN ANSWER" }], "PIN DRAFT");
+
+  it("the system prompt, a fixed user prompt and the schema", () => {
+    expect(sha(buildAnswerHintSystemPrompt())).toBe(SYSTEM);
+    expect(sha(user())).toBe(USER);
+    expect(sha(JSON.stringify(buildAnswerHintJsonSchema(2)))).toBe(SCHEMA);
+  });
+
+  it("the user prompt pin bites: another stem moves it", () => {
+    expect(sha(user("PIN STEM."))).not.toBe(USER);
   });
 });

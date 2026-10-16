@@ -1,12 +1,52 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ANSWER_CLIENT_TIMEOUT_MS,
+  ANSWER_HINT_MIN_LEFT_MS,
+  ANSWER_HINT_TIMEOUT_MS,
   CLIENT_MARGIN_MS,
+  MIN_ANSWER_ATTEMPT_MS,
   ROUTE_MAX_DURATION_S,
   SCAN_CLIENT_TIMEOUT_MS,
+  SERVER_DEADLINE_MS,
   TEACHER_CHECK_CLIENT_TIMEOUT_MS,
+  answerHintBudgetMs,
 } from "@/lib/request-timing";
+
+// A2 code order, item 11: the official hint inside the answer route's deadline,
+// through the real route on a fake clock. The Anthropic client is the only
+// mock: the judge "takes" judgeTakes ms of clock and misses; the hint names p1.
+const modelCalls: Array<{ hint: boolean; timeout: number | undefined; at: number }> = [];
+let judgeTakes = 0;
+vi.mock("@/lib/ai/client", async (importOriginal) => {
+  const orig = await importOriginal<typeof import("@/lib/ai/client")>();
+  const { isHintCall } = await import("./helpers/pack-guards");
+  return {
+    ...orig,
+    getAnthropicClient: () => ({
+      messages: {
+        create: async (params: Record<string, unknown>, opts?: { timeout?: number }) => {
+          const hint = isHintCall(params);
+          modelCalls.push({ hint, timeout: opts?.timeout, at: Date.now() });
+          if (!hint) vi.setSystemTime(Date.now() + judgeTakes);
+          const reply = hint
+            ? { missing: ["p1"] }
+            : { verdict: "missing", evidence_span: null, reason_code: null, frame_link: "unclear", evidence_role: "unclear", sub_elements: {} };
+          return { content: [{ type: "text", text: JSON.stringify(reply) }], stop_reason: "end_turn", usage: { output_tokens: 1 } };
+        },
+      },
+    }),
+  };
+});
+vi.mock("@/content/registry", async (importOriginal) => {
+  const orig = await importOriginal<typeof import("@/content/registry")>();
+  const { makeHintBoard, HINT_BOARD } = await import("./helpers/hint-board");
+  const board = makeHintBoard(orig.getContentPack("A1")!);
+  return { ...orig, getContentPack: (id: string) => (id === HINT_BOARD ? board : orig.getContentPack(id)) };
+});
+import { POST as answerRoute } from "@/app/api/answer/route";
+import { clearOfficialHintCache } from "@/lib/ai/answer-hint";
+import { HINT_BOARD, HQ } from "./helpers/hint-board";
 
 /**
  * The browser never gives up before the server can answer (2026-09-29; the same
@@ -120,5 +160,80 @@ describe("the pins bite", () => {
     expect(routeMaxDurationS(ANALYZE.replace("export const maxDuration = 30;", "export const maxDuration = 60;"))).not.toBe(ROUTE_MAX_DURATION_S);
     // and a missing anchor names nothing rather than passing
     expect(timerBefore(HOOK, 'fetch("/api/nowhere"')).toBeNull();
+  });
+});
+
+describe("the official hint: inside the answer route's deadline (A2 code order, item 11)", () => {
+  it("its floor is at least an answer attempt's floor", () => {
+    expect(ANSWER_HINT_MIN_LEFT_MS).toBeGreaterThanOrEqual(MIN_ANSWER_ATTEMPT_MS);
+  });
+
+  it("its budget is never more than what is left, nor its ceiling; too little left is no call", () => {
+    for (let left = -1_000; left <= SERVER_DEADLINE_MS + 1_000; left += 250) {
+      const budget = answerHintBudgetMs(left);
+      if (left < ANSWER_HINT_MIN_LEFT_MS) expect(budget, `${left}`).toBeNull();
+      else {
+        expect(budget!, `${left}`).toBeLessThanOrEqual(left);
+        expect(budget!, `${left}`).toBeLessThanOrEqual(ANSWER_HINT_TIMEOUT_MS);
+      }
+    }
+  });
+
+  describe("through the route, on a fake clock", () => {
+    /** A request whose body takes `ms` to arrive (as in test/server-deadline.test.ts). */
+    function slowRequest(body: unknown, ms: number): Request {
+      const req = new Request("http://localhost/api/answer", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const json = req.json.bind(req);
+      req.json = async () => {
+        vi.setSystemTime(Date.now() + ms);
+        return json();
+      };
+      return req;
+    }
+    async function answer(uploadMs: number) {
+      const started = Date.now();
+      const res = await answerRoute(
+        slowRequest({ criterionId: HINT_BOARD, pointId: "persona", questionId: HQ.musts.id, answer: `a student ${started}`, draftText: "A draft." }, uploadMs)
+      );
+      return { started, json: (await res.json()) as { status: string; degraded: boolean; sameQuestionNext?: boolean } };
+    }
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date("2026-10-16T00:00:00Z"));
+      modelCalls.length = 0;
+      clearOfficialHintCache();
+      delete process.env.MOCK_MODE;
+      process.env.ANALYSIS_MODEL = "claude-sonnet-5";
+      vi.spyOn(console, "info").mockImplementation(() => {});
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.restoreAllMocks();
+    });
+
+    it("the hint call's timeout ends no later than the route's deadline", async () => {
+      judgeTakes = 20_000;
+      const { started, json } = await answer(0);
+      const hint = modelCalls.find((c) => c.hint)!;
+      expect(hint.timeout).toBe(SERVER_DEADLINE_MS - 20_000);
+      expect(hint.at + hint.timeout!).toBeLessThanOrEqual(started + SERVER_DEADLINE_MS);
+      expect(json.sameQuestionNext).toBe(true);
+    });
+
+    it("with time to spare it gets its own ceiling", async () => {
+      judgeTakes = 1_000;
+      await answer(0);
+      expect(modelCalls.find((c) => c.hint)!.timeout).toBe(ANSWER_HINT_TIMEOUT_MS);
+    });
+
+    it("too little left: no hint call at all, and the verdict as judged", async () => {
+      // a 3 s upload, then a 23.5 s judgment: 0.5 s left
+      judgeTakes = 23_500;
+      const { json } = await answer(3_000);
+      expect(modelCalls.map((c) => c.hint)).toEqual([false]);
+      expect(json.status).toBe("missing");
+      expect(json.degraded).toBe(false);
+      expect(json.sameQuestionNext).toBe(false);
+    });
   });
 });

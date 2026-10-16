@@ -1,5 +1,7 @@
-import type { Criterion, PointStatus, QuestionBank } from "./types";
+import type { Criterion, DowngradeCause, PointStatus, Question, QuestionBank } from "./types";
 import { selectPriority } from "./priority";
+import { answerHintBudgetMs } from "./request-timing";
+import type { RenderedAnswerHint } from "./answer-hint-parts";
 import { selectQuestion, type TargetSignal } from "./questions";
 import { selectTarget, stopReason, type GenerationAttempt } from "./orchestration";
 import { mergeStates, type SubState } from "./subdisplay";
@@ -14,7 +16,9 @@ import { mergeStates, type SubState } from "./subdisplay";
  * Pure: no content imports, no model call, no clock — time is passed in.
  *
  * Two steps, because item 11's hint call sits between them: planAnswerTurn
- * (after the judgment, before the hint), finishAnswerTurn (after the hint).
+ * (after the judgment, before the hint: it also decides whether the hint call
+ * is made), finishAnswerTurn (after the hint: a shown hint puts the same
+ * question on the next card).
  *
  * The per-board switch `orchestration.fuse_newly_lit_only` (A2 turns it on,
  * A1 does not): only an answer that lights a dot the board did not already
@@ -29,6 +33,16 @@ export interface AnswerTurnInput {
   pointId: string;
   questionId: string;
   status: "satisfied" | "missing";
+  /** the merged verdict's recorded cause (item 11: a hint only for a plain miss) */
+  cause?: DowngradeCause | null;
+  /** the judgment failed and the route degraded */
+  degraded?: boolean;
+  /** the demo parachute answered, not the model */
+  mock?: boolean;
+  /** the question ids of this checkpoint's earlier answers this generation, oldest first */
+  priorQuestionIds?: readonly string[];
+  /** ms left before the route's deadline, computed by the caller (this module reads no clock) */
+  leftMs?: number;
   /** this answer's own sub-element reading */
   subElements: Record<string, "present" | "absent" | "unclear">;
   knownStatuses?: Record<string, PointStatus>;
@@ -57,6 +71,36 @@ export interface AnswerTurnPlan {
   stopped: boolean;
   /** internal: the target chosen for the next "start here" checkpoint */
   nextChoice: ReturnType<typeof selectTarget>;
+  /** item 11: whether the route makes the hint call, and if not, the first reason why not */
+  hint: HintDecision;
+  /** item 11: the question just answered, when it has parts (null otherwise) */
+  hintQuestion: Question | null;
+}
+
+/**
+ * Why no hint call is made, in the order the conditions are checked — the
+ * first that fails is the one reported. `fused` comes before
+ * `next_is_other_checkpoint` because a stopped checkpoint is exactly why
+ * "start here" moved; reporting `fused` names the cause.
+ */
+export type HintSkip =
+  | "no_parts"
+  | "not_missing"
+  | "cause"
+  | "degraded"
+  | "mock"
+  | "answered_this_generation"
+  | "fused"
+  | "next_is_other_checkpoint"
+  | "point_lit"
+  | "no_time";
+
+/** `timeoutMs`: how long the call may run (lib/request-timing.ts answerHintBudgetMs). */
+export type HintDecision = { call: true; timeoutMs: number } | { call: false; why: HintSkip };
+
+/** Whether a question carries parts the hint call may name. */
+export function hasHintParts(q: Question | null | undefined): q is Question {
+  return Boolean(q && q.in_answer_parts_en && q.in_answer_parts_zh && q.in_answer_parts_rules);
 }
 
 export function fuseNewlyLitOnly(criterion: Criterion): boolean {
@@ -142,6 +186,36 @@ export function planAnswerTurn(input: AnswerTurnInput): AnswerTurnPlan {
   // on, so the client still records it as stopped (A2 code order, item 10).
   if (newlyLitOnly) stopped = fusedCells.has(pointId);
 
+  // Item 11: the hint call, only after a plain miss on a question with parts,
+  // the first answer to it this generation, while this checkpoint is still
+  // being asked about and is the next card, its own target not yet lit, and
+  // with time left. Each check below is one of the conditions, in order.
+  const asked = input.questions.sets[cp.question_set]?.find((q) => q.id === questionId) ?? null;
+  const hintQuestion = hasHintParts(asked) ? asked : null;
+  const skip = (why: HintSkip): HintDecision => ({ call: false, why });
+  const budget = answerHintBudgetMs(input.leftMs ?? 0);
+  const hint: HintDecision = !hintQuestion
+    ? skip("no_parts")
+    : status !== "missing"
+      ? skip("not_missing")
+      : (input.cause ?? null) !== null
+        ? skip("cause")
+        : input.degraded
+          ? skip("degraded")
+          : input.mock
+            ? skip("mock")
+            : (input.priorQuestionIds ?? []).includes(questionId)
+              ? skip("answered_this_generation")
+              : fusedCells.has(pointId)
+                ? skip("fused")
+                : nextPriorityId !== pointId
+                  ? skip("next_is_other_checkpoint")
+                  : mergedHere[hintQuestion.primary_target] === "present"
+                    ? skip("point_lit")
+                    : budget === null
+                      ? skip("no_time")
+                      : { call: true, timeoutMs: budget };
+
   return {
     statuses,
     mergedHere,
@@ -155,6 +229,8 @@ export function planAnswerTurn(input: AnswerTurnInput): AnswerTurnPlan {
     nextPriorityId,
     stopped,
     nextChoice,
+    hint,
+    hintQuestion,
   };
 }
 
@@ -172,9 +248,23 @@ export interface AnswerTurnFinish {
   nextTargetSubId: string | null;
   /** the next question for every open checkpoint */
   refreshed: Record<string, { id: string; en: string; zh: string; inAnswerEn: string; inAnswerZh: string }>;
+  /**
+   * Item 11: for a question with parts, whether the next card is this same
+   * question (a hint was shown); undefined for a question without parts, so
+   * the reply carries no key (every A1 question).
+   */
+  sameQuestionNext?: boolean;
 }
 
-export function finishAnswerTurn(input: AnswerTurnInput, plan: AnswerTurnPlan): AnswerTurnFinish {
+/**
+ * `hint` is what the host rendered (lib/answer-hint-parts.ts), or null — no
+ * call, a failed call, an empty list, or nothing left after the group rules.
+ */
+export function finishAnswerTurn(
+  input: AnswerTurnInput,
+  plan: AnswerTurnPlan,
+  hint: RenderedAnswerHint | null = null
+): AnswerTurnFinish {
   const { criterion, questions, pointId } = input;
   const board = input.boardSubElements ?? {};
   const nextCp = plan.nextPriorityId ? criterion.checkpoints.find((c) => c.id === plan.nextPriorityId) ?? null : null;
@@ -235,5 +325,20 @@ export function finishAnswerTurn(input: AnswerTurnInput, plan: AnswerTurnPlan): 
     }
   }
 
-  return { nextQuestion, nextTargetSubId, refreshed };
+  if (!plan.hintQuestion) return { nextQuestion, nextTargetSubId, refreshed };
+  if (!hint) return { nextQuestion, nextTargetSubId, refreshed, sameQuestionNext: false };
+
+  // A hint was shown: "answer again" must be true, so the next card is the
+  // same question, aimed at its own target. The rule "no repeat while an
+  // unasked question is left" (lib/questions.ts) gives way for this one card
+  // only; the re-answer is counted like any answer, and gets no second hint
+  // (answered_this_generation).
+  const q = plan.hintQuestion;
+  const same = { id: q.id, en: q.en, zh: q.zh, inAnswerEn: q.in_answer_en, inAnswerZh: q.in_answer_zh };
+  return {
+    nextQuestion: { ...same, pointId },
+    nextTargetSubId: q.primary_target,
+    refreshed: { ...refreshed, [pointId]: same },
+    sameQuestionNext: true,
+  };
 }

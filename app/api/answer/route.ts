@@ -15,6 +15,8 @@ import { applyAnswerGates } from "@/lib/answer-merge";
 import { selectAnswerRevise } from "@/lib/answer-copy";
 import { typeLabelsFor } from "@/lib/maptypes";
 import { finishAnswerTurn, planAnswerTurn, type AnswerTurnInput } from "@/lib/answer-continuation";
+import { callAnswerHint } from "@/lib/ai/answer-hint";
+import { renderAnswerHint, type RenderedAnswerHint } from "@/lib/answer-hint-parts";
 import { SERVER_DEADLINE_MS } from "@/lib/request-timing";
 
 export const maxDuration = 30;
@@ -138,6 +140,11 @@ export async function POST(req: Request) {
     pointId,
     questionId,
     status,
+    cause,
+    degraded,
+    mock: mockActive,
+    priorQuestionIds: (parsed.data.priorAnswers ?? []).map((a) => a.questionId),
+    leftMs: started + SERVER_DEADLINE_MS - Date.now(),
     subElements,
     knownStatuses: parsed.data.knownStatuses,
     boardSubElements: parsed.data.boardSubElements,
@@ -161,7 +168,26 @@ export async function POST(req: Request) {
     boardCauses != null
       ? boardCauses[pointId] === "coherence_mismatch"
       : (pack.criterion.judgment_rules.coherence_scope_scan ?? []).includes(pointId);
-  const { nextQuestion, nextTargetSubId, refreshed } = finishAnswerTurn(turnInput, plan);
+  // A2 code order, item 11: after a plain miss on a question with parts, a
+  // second call names which of its parts are still missing; the verdict above
+  // is final either way. Any failure, or nothing to show, is simply no hint.
+  let hint: RenderedAnswerHint | null = null;
+  if (plan.hint.call && plan.hintQuestion) {
+    const picked = await callAnswerHint({
+      criterion: pack.criterion,
+      question: plan.hintQuestion,
+      exchanges: exchanges.map((e) => ({ question: e.question, text: e.text })),
+      draftText,
+      timeoutMs: plan.hint.timeoutMs,
+    });
+    if (picked.ok) {
+      hint = renderAnswerHint(picked.missing, plan.hintQuestion, {
+        en: getUiCopy("en").revise,
+        zh: getUiCopy("zh").revise,
+      });
+    }
+  }
+  const { nextQuestion, nextTargetSubId, refreshed, sameQuestionNext } = finishAnswerTurn(turnInput, plan, hint);
 
   // W1: everything user-facing below is built for BOTH languages from the one
   // verdict above, so a language toggle is a pure client re-render.
@@ -226,6 +252,7 @@ export async function POST(req: Request) {
       })),
       states: subElements,
       boardPresent,
+      ...(hint ? { hint: hint.text[l] } : {}),
     }).text;
 
   const nextFor = (l: "en" | "zh") => ({
@@ -270,6 +297,8 @@ export async function POST(req: Request) {
     // A2 code order, item 10: only a board with orchestration.fuse_newly_lit_only
     // sends its own litUp; A1 responses carry no such key.
     ...(plan.newlyLitOnly ? { litUp: plan.litUp } : {}),
+    // A2 code order, item 11: only for a question with parts (none in A1).
+    ...(sameQuestionNext !== undefined ? { sameQuestionNext } : {}),
     confirmation:
       status === "satisfied"
         ? {

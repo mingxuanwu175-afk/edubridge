@@ -69,3 +69,26 @@ export const SERVER_MARGIN_MS = 3_000;
 export const SERVER_DEADLINE_MS = ROUTE_MAX_DURATION_S * 1_000 - SERVER_MARGIN_MS;
 export const MIN_SCAN_ATTEMPT_MS = 5_000;
 export const MIN_ANSWER_ATTEMPT_MS = 1_500;
+
+/**
+ * The hint after a missed official answer (A2 code order, item 11): a second,
+ * single call made after the verdict, inside the same deadline as the judgment
+ * (the numbers are the teacher hint's, lib/teacher-timing.ts). A hint may never
+ * cost the verdict, so with less than ANSWER_HINT_MIN_LEFT_MS left before the
+ * deadline it is not made at all and the verdict is returned as it stands.
+ *
+ *   ANSWER_HINT_MIN_LEFT_MS ≥ MIN_ANSWER_ATTEMPT_MS
+ */
+export const ANSWER_HINT_TIMEOUT_MS = 8_000;
+export const ANSWER_HINT_MIN_LEFT_MS = 2_000;
+
+/**
+ * How long the hint call may run, given `leftMs` before the route's deadline:
+ * its own ceiling, or what is left if that is shorter — and null (make no
+ * call) when less than ANSWER_HINT_MIN_LEFT_MS is left. The one place this is
+ * decided: lib/answer-continuation.ts asks it, the route uses the answer.
+ */
+export function answerHintBudgetMs(leftMs: number): number | null {
+  if (!(leftMs >= ANSWER_HINT_MIN_LEFT_MS)) return null;
+  return Math.min(ANSWER_HINT_TIMEOUT_MS, leftMs);
+}

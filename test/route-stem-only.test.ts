@@ -17,6 +17,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 const calls: Array<Record<string, unknown>> = [];
 vi.mock("@/lib/ai/client", async (importOriginal) => {
   const orig = await importOriginal<typeof import("@/lib/ai/client")>();
+  const { isHintCall } = await import("./helpers/pack-guards");
   return {
     ...orig,
     getAnthropicClient: () => ({
@@ -24,16 +25,27 @@ vi.mock("@/lib/ai/client", async (importOriginal) => {
         create: async (params: Record<string, unknown> & { messages: Array<{ content: string }> }) => {
           calls.push(params);
           const verdict = { verdict: "missing", reason_code: null, frame_link: "unclear", evidence_role: "unclear", sub_elements: {}, evidence_span: null };
-          return { content: [{ type: "text", text: JSON.stringify(verdict) }], stop_reason: "end_turn", usage: { output_tokens: 1 } };
+          const reply = isHintCall(params) ? { missing: [] } : verdict;
+          return { content: [{ type: "text", text: JSON.stringify(reply) }], stop_reason: "end_turn", usage: { output_tokens: 1 } };
         },
       },
     }),
   };
 });
+// A2 code order, item 11: a synthetic board whose persona questions carry parts
+// (test/helpers/hint-board.ts), so a miss there makes the hint call too.
+vi.mock("@/content/registry", async (importOriginal) => {
+  const orig = await importOriginal<typeof import("@/content/registry")>();
+  const { makeHintBoard, HINT_BOARD } = await import("./helpers/hint-board");
+  const board = makeHintBoard(orig.getContentPack("A1")!);
+  return { ...orig, getContentPack: (id: string) => (id === HINT_BOARD ? board : orig.getContentPack(id)) };
+});
 
 import { getContentPack } from "@/content/registry";
 import { POST } from "@/app/api/answer/route";
-import { judgmentCallIndex } from "./helpers/pack-guards";
+import { isHintCall, judgmentCallIndex } from "./helpers/pack-guards";
+import { HINT_BOARD } from "./helpers/hint-board";
+import { clearOfficialHintCache } from "@/lib/ai/answer-hint";
 
 const pack = getContentPack("A1")!;
 const setOf = Object.fromEntries(pack.criterion.checkpoints.map((c) => [c.question_set, c.id]));
@@ -89,5 +101,35 @@ describe("the route sends the stem and never the clause", () => {
       criterionId: "A1", pointId: q.pointId, questionId: q.id, answer: q.in_answer_en, draftText: "A draft.",
     });
     expect(prompt.includes(q.in_answer_en)).toBe(true);
+  });
+});
+
+describe("item 11: on a board with parts, the hint call reads the clause; the judgment still does not", () => {
+  const board = getContentPack(HINT_BOARD)!;
+  const withParts = board.questions.sets.persona!.filter((q) => q.in_answer_parts_en);
+  // every other checkpoint satisfied: the one answered is "start here", or no
+  // hint call would be made and the assertions below would pass on nothing
+  const knownStatuses = { ...Object.fromEntries(board.criterion.checkpoints.map((c) => [c.id, "satisfied"])), persona: "missing" };
+
+  it("covers every question with parts", () => {
+    expect(withParts.length).toBe(4);
+  });
+
+  it.each(withParts.map((q) => [q.id, q] as const))("%s", async (_id, q) => {
+    clearOfficialHintCache();
+    const judged = await send({
+      criterionId: HINT_BOARD, pointId: "persona", questionId: q.id, answer: "my grandmother, at night", draftText: "A draft.", knownStatuses,
+    });
+    expect(judged.includes(q.en), "the stem reaches the judgment").toBe(true);
+    expect(judged.includes(q.in_answer_en), "the clause does not").toBe(false);
+    for (const part of q.in_answer_parts_en!) expect(judged.includes(part), `the part "${part}" does not`).toBe(false);
+
+    const h = calls.findIndex((c) => isHintCall(c));
+    expect(h, "the hint call was made").toBeGreaterThan(-1);
+    expect(h, "and never first").toBeGreaterThan(judgmentCallIndex(calls));
+    const hinted = (calls[h].messages as Array<{ content: string }>)[0].content;
+    expect(hinted.includes(q.en)).toBe(true);
+    expect(hinted.includes(q.in_answer_en)).toBe(true);
+    for (const part of q.in_answer_parts_en!) expect(hinted.includes(part)).toBe(true);
   });
 });

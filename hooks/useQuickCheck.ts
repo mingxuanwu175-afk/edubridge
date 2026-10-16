@@ -154,6 +154,12 @@ export interface QuickCheckState {
   confirmation: Bilingual<string> | null;
   revisePrompt: Bilingual<string> | null;
   /**
+   * A2 code order, item 11: what the miss card says comes next, from the
+   * reply's sameQuestionNext (reviseFollowUpOf). "ladder" when the reply has no
+   * such key — every A1 question — and the card is exactly as before.
+   */
+  reviseFollowUp: ReviseFollowUp;
+  /**
    * Which request failed — a key into ui.errors, never the sentence itself:
    * the screen renders it in the language on screen NOW. A sentence picked at
    * dispatch time stayed in the page's first language after a toggle (a failed
@@ -238,6 +244,7 @@ export const initialState: QuickCheckState = {
   answerDraft: "",
   confirmation: null,
   revisePrompt: null,
+  reviseFollowUp: "ladder",
   error: null,
   scanOrigin: "input",
   answerInFlight: null,
@@ -652,6 +659,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         ...state,
         phase: "revise",
         revisePrompt: r.revisePrompt,
+        reviseFollowUp: reviseFollowUpOf(r, questionId),
         questionHistory,
         answers,
         generationAttempts,
@@ -950,6 +958,43 @@ export type CelebrationFocus =
  * element that had focus when the dialog opened; if that one has left the
  * page, the progress line again.
  */
+/**
+ * What the miss card says comes next (A2 code order, item 11):
+ *   "ladder"         the reply has no sameQuestionNext (a question without
+ *                    parts, every A1 one): the note and button as before;
+ *   "same_question"  a hint was shown and the next card is this question again;
+ *   "next_question"  no hint, and the next card is still this checkpoint, not
+ *                    stopped, with a different question;
+ *   "none"           no hint, and none of that holds: no note.
+ */
+export type ReviseFollowUp = "ladder" | "same_question" | "next_question" | "none";
+
+export function reviseFollowUpOf(r: AnswerResponse, answeredQuestionId: string): ReviseFollowUp {
+  if (r.sameQuestionNext === undefined) return "ladder";
+  if (r.sameQuestionNext) return "same_question";
+  // the question the card will show is the refreshed one when there is one (applyAnswer)
+  const next = r.refreshedQuestions?.en?.[r.pointId] ?? r.next.en.question;
+  const stillHere = r.next.en.priority?.pointId === r.pointId && !r.stopped;
+  return stillHere && next != null && next.id !== answeredQuestionId ? "next_question" : "none";
+}
+
+/** The miss card's note and button for a follow-up, in the screen's language. */
+export function reviseCardCopy(
+  followUp: ReviseFollowUp,
+  revise: { ladder_note: string; try_next: string; same_question_note: string; try_again: string; next_question_note: string }
+): { note: string | null; button: string } {
+  switch (followUp) {
+    case "ladder":
+      return { note: revise.ladder_note, button: revise.try_next };
+    case "same_question":
+      return { note: revise.same_question_note, button: revise.try_again };
+    case "next_question":
+      return { note: revise.next_question_note, button: revise.try_next };
+    case "none":
+      return { note: null, button: revise.try_next };
+  }
+}
+
 export function celebrationFocusTarget(
   teacher: TeacherSlice,
   page: { itemOnPage: (itemId: string) => boolean; progressOnPage: boolean; openerConnected: boolean }

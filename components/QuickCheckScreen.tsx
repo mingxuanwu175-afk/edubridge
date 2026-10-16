@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { UiCopy } from "@/lib/types";
-import { celebrationFocusTarget, parkedPointIds, useQuickCheck } from "@/hooks/useQuickCheck";
+import { celebrationFocusTarget, parkedPointIds, reviseCardCopy, useQuickCheck } from "@/hooks/useQuickCheck";
 import { useTeacherSelection } from "@/hooks/useTeacherSelection";
 import {
   activeTeacher,
@@ -243,6 +243,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
   // what the stopping attempt found, said before the stop itself
   const parkedReason =
     active.priority !== null ? state.stopRevise?.[active.priority.pointId]?.[state.lang] ?? null : null;
+  // A2 code order, item 11: the miss card's note and button (the reply decided which)
+  const reviseCard = reviseCardCopy(state.reviseFollowUp ?? "ladder", ui.revise);
   // P5: five session-wide attempts float the Summary entry up to a primary action.
   const totalAttempts = Object.values(state.answers).reduce((s, a) => s + a.length, 0);
 
@@ -463,17 +465,21 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 </p>
                 {/* Batch 0 item 2: the question ladder is real (a miss queues a
                     sharper question) but was invisible — say so, and lead with
-                    answering again rather than leaving the loop. */}
-                <p className="mt-2 text-xs leading-relaxed text-neutral-400">
-                  {ui.revise.ladder_note}
-                </p>
+                    answering again rather than leaving the loop. A2 code order,
+                    item 11: after a "still missing" hint the next card is this
+                    same question, and the note and button say so. */}
+                {reviseCard.note && (
+                  <p className="mt-2 text-xs leading-relaxed text-neutral-400">
+                    {reviseCard.note}
+                  </p>
+                )}
                 <div className="mt-4 flex flex-wrap items-center gap-4">
                   <button
                     type="button"
                     onClick={() => dispatch({ type: "ACK_REVISE" })}
                     className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
                   >
-                    {ui.revise.try_next}
+                    {reviseCard.button}
                   </button>
                   <button
                     type="button"

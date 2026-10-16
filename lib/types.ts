@@ -655,6 +655,19 @@ export const QuestionSchema = z.object({
   // ever CONSUMES the label it was selected for, so a co-tag riding along
   // never counts as covered.
   targets: z.array(z.string()).optional(),
+  // A2 code order, item 11 (「19细」甲): "what to include" split into its parts,
+  // which the hint call after a missed answer may name as still missing (by
+  // id; the host shows the parts verbatim). Each part is a verbatim substring
+  // of the clause in the same language, in order, none overlapping — the same
+  // check as a teacher question's parts. All the parts belong to the
+  // question's primary_target. `must`: the answer needs it; `any_of`: any one
+  // of its group will do. All three or none; A1's questions have none.
+  in_answer_parts_en: z.array(z.string().min(1)).min(1).optional(),
+  in_answer_parts_zh: z.array(z.string().min(1)).min(1).optional(),
+  in_answer_parts_rules: z
+    .array(z.object({ rule: z.enum(["must", "any_of"]), group: z.string().nullable() }).strict())
+    .min(1)
+    .optional(),
 }).superRefine((q, ctx) => {
   if (!(q.targets ?? []).includes(q.primary_target)) {
     ctx.addIssue({
@@ -662,6 +675,37 @@ export const QuestionSchema = z.object({
       message: `${q.id}: primary_target ${q.primary_target} is not in targets`,
     });
   }
+  const issue = (message: string) => ctx.addIssue({ code: z.ZodIssueCode.custom, message: `${q.id}: ${message}` });
+  const en = q.in_answer_parts_en, zh = q.in_answer_parts_zh, rules = q.in_answer_parts_rules;
+  const given = [en, zh, rules].filter((x) => x !== undefined).length;
+  if (given === 0) return;
+  if (given !== 3 || !en || !zh || !rules) return issue("in_answer_parts_en, in_answer_parts_zh and in_answer_parts_rules come together or not at all");
+  if (en.length !== zh.length || en.length !== rules.length) {
+    return issue("in_answer_parts_en, in_answer_parts_zh and in_answer_parts_rules must be the same length");
+  }
+  for (const lang of ["en", "zh"] as const) {
+    const clause = q[`in_answer_${lang}`];
+    // searching from just past the previous part makes a part that is out of
+    // order or overlaps its neighbour not found at all
+    let from = 0;
+    for (const part of lang === "en" ? en : zh) {
+      const at = /[\p{L}\p{N}]/u.test(part) ? clause.indexOf(part, from) : -1;
+      if (at < 0) {
+        issue(`in_answer_parts_${lang} must be words, verbatim, in order and not overlapping — "${part}"`);
+        break;
+      }
+      from = at + part.length;
+    }
+  }
+  const groups = new Map<string, number>();
+  rules.forEach((r, i) => {
+    if (r.rule === "must" && r.group !== null) issue(`in_answer_parts_rules[${i}]: a "must" part has no group`);
+    if (r.rule === "any_of") {
+      if (r.group === null) issue(`in_answer_parts_rules[${i}]: an "any_of" part names its group`);
+      else groups.set(r.group, (groups.get(r.group) ?? 0) + 1);
+    }
+  });
+  for (const [g, n] of groups) if (n < 2) issue(`in_answer_parts_rules: group "${g}" has ${n} part; a group has at least two`);
 });
 export type Question = z.infer<typeof QuestionSchema>;
 
@@ -1432,6 +1476,12 @@ export const AnswerResponseSchema = z.object({
   nextTargetSubId: z.string().nullable().default(null),
   /** S2-J2: questioning stopped for this checkpoint this generation */
   stopped: z.boolean().default(false),
+  /**
+   * A2 code order, item 11: for a question with parts, whether the next card
+   * is this same question again (a "still missing" hint was shown). Absent for
+   * a question without parts (every A1 question), so A1's replies carry no key.
+   */
+  sameQuestionNext: z.boolean().optional(),
   /**
    * A2 code order, item 10: whether this answer lit a dot the board did not
    * already show — what the client logs as progress. Sent only by a board with
