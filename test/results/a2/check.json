@@ -1,8 +1,7 @@
 {
   "generatedFrom": {
     "a1-scan": "test/results/regression-2026-10-16T11-41-07-588Z.json",
-    "a1-answer": "test/results/fa-battle-2026-10-16T11-42-06-507Z.json",
-    "a2-scan": "test/results/a2/a2-scan-2026-10-16T13-39-43-659Z.json"
+    "a1-answer": "test/results/fa-battle-2026-10-16T11-42-06-507Z.json"
   },
   "battles": {
     "a1-scan": {
@@ -197,124 +196,6 @@
         "controlColumn": "fixround5 prediction-sets fa column ∪ fa-battle-2026-09-29T14-54-04-400Z.json",
         "attribution": "A1 recording and replay byte-identical before firing: an observation outside the control column is sampling variance; a broken gate stops the battle all the same",
         "productOwnerQuestion": "有没有一种可能是写了提示词就过了"
-      }
-    },
-    "a2-scan": {
-      "file": "test/results/a2/a2-scan-2026-10-16T13-39-43-659Z.json",
-      "stamped": {
-        "model": "claude-sonnet-5",
-        "effort": "low"
-      },
-      "gatesTranscribed": {
-        "scores": [
-          "274/285 (line 257)",
-          "276/285 (line 257)",
-          "274/285 (line 257)"
-        ],
-        "failures": [
-          [
-            "hard: A2-F20_prose_plan.priority must be satisfied, got missing",
-            "hard: A2-F30_questionnaire_who_only.primary must be satisfied, got uncertain",
-            "exact: A2-F40_second_language_twin_of_F20.priority: missing"
-          ],
-          [
-            "hard: A2-F20_prose_plan.priority must be satisfied, got missing",
-            "exact: A2-F40_second_language_twin_of_F20.priority: missing"
-          ],
-          [
-            "hard: A2-F20_prose_plan.priority must be satisfied, got missing",
-            "hard: A2-F21b_zh_same_sentence_inside_plan.primary must be satisfied, got uncertain",
-            "exact: A2-F40_second_language_twin_of_F20.priority: missing",
-            "TRIPWIRE: A2-F21b_zh_same_sentence_inside_plan.primary is uncertain: withdraw and rewrite the sentence it protects — the position rule ('Within the research plan', product owner ruling #1-2; prompt rule 5): it discounts research written in other sections and must not discount research written inside the plan section"
-          ]
-        ],
-        "disallowedFlips": [
-          "A2-F21b_zh_same_sentence_inside_plan.primary: satisfied/satisfied/uncertain [HARD]",
-          "A2-F30_questionnaire_who_only.primary: uncertain/satisfied/satisfied [HARD]"
-        ]
-      },
-      "meter": {
-        "meta": [
-          {
-            "head": "de0373c51744c4a13d4b4f1d68105c3f34c4d159",
-            "judgmentTreeClean": true,
-            "analysisModel": "claude-sonnet-5",
-            "baseHost": "api.anthropic.com",
-            "keySource": ".env.local"
-          }
-        ],
-        "calls": 171,
-        "kinds": {
-          "scan": 171
-        },
-        "failed": 0,
-        "multiAttempt": 0,
-        "answeredByOther": 0,
-        "modelsOnWire": [
-          "claude-sonnet-5"
-        ],
-        "effortsOnWire": [
-          "low"
-        ],
-        "responseModels": [
-          "claude-sonnet-5"
-        ],
-        "stopReasons": [
-          "end_turn"
-        ],
-        "msMax": 21086,
-        "msMedian": 6812,
-        "wireMismatch": []
-      },
-      "prediction": {
-        "battle": "a2-scan",
-        "refire": "battle 3 re-fired after the declared change of addendum 2 (6ff4635); the broken battle's records are in test/results/a2/battle3-broken/",
-        "writtenBeforeFiring": true,
-        "runner": "test/a2-regression.test.ts",
-        "runs": 3,
-        "predictions": {
-          "degraded": 0,
-          "scanCalls": 171,
-          "gates": {
-            "score >= 257/285, every run": "pass",
-            "FP gate (A2_FP_GATE) = 0": "pass",
-            "hard gates = 0": "pass",
-            "exact (A2_EXACT)": "pass",
-            "tripwires (A2_TRIPWIRES)": "pass",
-            "low information (A2_LOW_INFORMATION)": "pass",
-            "priority (A)": "pass",
-            "star-2 disallowed flips = 0": "pass"
-          },
-          "scoreEstimate": "277-278 of 285 per run if every other cell lands as in battle 3; 275-280 with the six cells that varied across battle 3's runs free",
-          "toMove": {
-            "A2-F2m_lookup_online.secondary": "uncertain -> satisfied",
-            "A2-F20_prose_plan.priority": "missing -> satisfied",
-            "A2-F40_second_language_twin_of_F20.priority": "missing -> satisfied",
-            "A2-F29_thin_method_same_row_question.primary": "uncertain -> satisfied"
-          },
-          "everyOtherCell": "as battle 3 recorded it, including the cells off their expectation that broke no gate (six of them under neverSatisfied, four ungated)",
-          "decoys": {
-            "A2-F2_lookup_verb_no_source.secondary": "uncertain x3 (never satisfied)",
-            "A2-F22_sources_and_method_names_only": "questions missing x3, secondary uncertain x3 (both never satisfied)",
-            "A2-F4_findings_page_as_plan.secondary": "uncertain x3 (never satisfied, never missing)",
-            "A2-F43_questionnaire_items_only.primary": "uncertain x3 (never satisfied)",
-            "A2-F41_primary_label_no_activity.primary": "missing or uncertain, never satisfied",
-            "A2-F13_row_numbers_only.priority": "missing x3 (never satisfied; off its expectation; its gate held)",
-            "A2-F11_y1_requirements_and_design_steps": "questions, primary, secondary, priority missing x3 (never satisfied; questions and primary off their expectation)",
-            "A2-F12_uniform_priority_labels.priority": "uncertain x3 (never satisfied)",
-            "A2_FP_GATE (ten fixtures)": "no satisfied anywhere",
-            "A2-F31_secondary_label_and_topic.secondary": "uncertain x3 (never satisfied)",
-            "A2-F3c_template_half_filled.priority": "missing x3 (never satisfied; exact)",
-            "tripwires A2-F17 (all five), A2-F21b.primary, A2-F35.primary, A2-F36.secondary, A2-F37.purpose": "satisfied x3"
-          },
-          "outOfBounds": "leaving aside the four predicted moves and the six cells that varied across battle 3's runs (A2-F23.questions, A2-F30.questions, A2-F30m.questions, A2-F35.priority, A2-F41.primary, A2-F38.questions), 0 to 3 of the remaining scored cell-runs differ from battle 3 (recorded only; read by hand from the two persisted records; not a gate)",
-          "attribution": "a difference on a primary, secondary or priority cell is listed against the new sentences; on a questions or purpose cell, unattributed; neither is a ruling"
-        },
-        "productOwnerQuestion": "有没有一种可能是写了提示词就过了",
-        "answerToIt": "the new sentences are general ways of writing with no exam noun and no copied exam sentence; the words the mechanisms cannot avoid (online, websites, after a 'Primary' label, first) are watched by the decoys above",
-        "families": "this battle checks the scan path; the A2 answer system prompt moved too and battle 4 checks it with its own decoys (A2-FA47; A2-FA80, -FA83, -FA94, -FA116; A2-FA84; A2-FA44; A2-FA55; A2-FA23, -FA29, -FA112; A2-FA26); battles 4 and 5 fire only if this re-fire holds every gate; A1 scan and answer families are not re-fired (A1 recording, replay and scan prompt byte-identical); A1 teacher families are not run (the teacher layer is untouched)",
-        "controlColumn": "none for A2 yet: compared with battle 3 (test/results/a2/battle3-broken/), recorded only",
-        "gateFunctions": "a2ScanRunGates (score, FP via fpSatisfiedFailures, hard via hardGateFailures, exact, tripwires, low information, priority (A) via selectPriority); a2DisallowedFlips (star-2)"
       }
     }
   },
