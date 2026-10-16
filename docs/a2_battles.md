@@ -94,3 +94,32 @@ The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgme
 | 3 · attribution | nothing to attribute. |
 
 **Disposition: every gate held. The A1 regression (battles 1 and 2) is green; battle 3's prediction follows.**
+
+## Battle 3 · A2 scan family
+
+### Prediction (written before firing)
+
+**What changed.** A new board: A2's judgment inputs land for the first time — the prompt fragments, the five definitions, the seven sub-element ids, `judgment_rules` (only `artifact_policy` and `answer_reason_codes` declared), each checkpoint's `layer1.anti_signals` and the English subtitle. The scan and answer system prompts hash to the order's values (`043a7bc3…`, `c833e78c…`) and the scan schema to `e8de832c…` (pinned in `test/prompt-dump.test.ts`).
+
+**Predicted gate surface.** A first battle has no control column: the expectations are judged as gates, and across the three runs ★2 applies. This battle's cell-by-cell results become the start of A2's control column and variance base. The indirect risk is the new judge text against real empty templates.
+
+**Gates, every run independently, computed once in `test/helpers/a2-scan-gates.ts` (`a2ScanRunGates`, `a2DisallowedFlips`) and persisted by `test/a2-regression.test.ts`:**
+- score: cells inside their expectation ≥ `A2_PASS_LINE` 257 of `A2_SCORED_CELLS` 285 (`A2_RECORD_ONLY`, two fixtures, outside it and gating nothing);
+- FP gate: no unexpected satisfied on the ten `A2_FP_GATE` fixtures (`fpSatisfiedFailures` with A2's table);
+- per-fixture hard gates (`hardGateFailures`);
+- exact: `A2-F3c_template_half_filled` and `A2-F40_second_language_twin_of_F20` in expectation on every cell;
+- tripwires (`A2_TRIPWIRES`: F17 five cells, F21b, F35, F36, F37): every cell satisfied; a break is reported as "withdraw and rewrite the sentence it protects", not as a lost point;
+- low information: `A2-F3a_template_table_only_16w` and `A2-F19a_screenshot_note_8w` come back `low_information` with no model call;
+- priority (A): the reported priority equals `selectPriority(observed)`;
+- ★2: a cell flips only inside its declared set or by one tier, never across a hard gate; an exact fixture never out of its set.
+
+**Predictions.**
+1. Zero degraded; 171 scan calls (57 fixtures above the word threshold × 3).
+2. Every gate green on every run; score estimate 265–280 of 285 per run.
+3. Named before firing, the cells most likely to move:
+   - assembly changed one sentence only, the second checkpoint's questionnaire sentence: expected `A2-F30_questionnaire_who_only.primary` satisfied and `A2-F43_questionnaire_items_only.primary` uncertain; no other expectation is affected by it;
+   - the third checkpoint's definition does not say outright that looking something up online is a kind of source; `A2-F2m_lookup_online.secondary` (must be satisfied) guards it here, and `A2-FA47_s1-1_online_counts` (a tripwire) in battle 4. A break of either is reported as a tripwire: withdraw and rewrite that sentence.
+4. Display (not gated): one-dot rows (`questions`, `purpose`, `priority`) with their dot lit and the row not confirmed show "confirmed: X; the checkpoint as a whole isn't confirmed yet".
+
+**Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing):
+`$env:BENCH_COLUMN="a2build-a2-scan"; $env:BENCH_METER_OUT="test/results/a2/a2-scan.meter.jsonl"; $env:RUN_A2_REGRESSION="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-regression.test.ts`

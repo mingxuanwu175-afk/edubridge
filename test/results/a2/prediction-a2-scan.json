@@ -1,0 +1,29 @@
+{
+  "battle": "a2-scan",
+  "writtenBeforeFiring": true,
+  "runner": "test/a2-regression.test.ts",
+  "runs": 3,
+  "firstBattleOnTheBoard": true,
+  "predictions": {
+    "degraded": 0,
+    "scanCalls": 171,
+    "gates": {
+      "score >= 257/285, every run": "pass",
+      "FP gate (A2_FP_GATE) = 0": "pass",
+      "hard gates = 0": "pass",
+      "exact (A2_EXACT)": "pass",
+      "tripwires (A2_TRIPWIRES)": "pass",
+      "low information (A2_LOW_INFORMATION)": "pass",
+      "priority (A)": "pass",
+      "star-2 disallowed flips = 0": "pass"
+    },
+    "scoreEstimate": "265-280 of 285 per run",
+    "namedRisks": [
+      "A2-F30_questionnaire_who_only.primary expected satisfied, A2-F43_questionnaire_items_only.primary expected uncertain (the one definition sentence changed at assembly)",
+      "A2-F2m_lookup_online.secondary must be satisfied (the third definition does not say outright that looking something up online is a kind of source); a break is a tripwire: withdraw and rewrite that sentence"
+    ]
+  },
+  "controlColumn": "none: the first A2 battle; its cell-by-cell results start A2's control column and variance base",
+  "productOwnerQuestion": "有没有一种可能是写了提示词就过了",
+  "answerToIt": "every A2 expectation was written from the definitions first, before any run"
+}
