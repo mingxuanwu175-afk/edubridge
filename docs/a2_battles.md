@@ -123,3 +123,35 @@ The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgme
 
 **Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing):
 `$env:BENCH_COLUMN="a2build-a2-scan"; $env:BENCH_METER_OUT="test/results/a2/a2-scan.meter.jsonl"; $env:RUN_A2_REGRESSION="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-regression.test.ts`
+
+### Result (fired 2026-10-16 on `d9fdc0c`, after the prediction commit), transcribed from `test/results/a2/check.json` — GATES BROKEN, STOPPED
+
+The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgment tree, API host `api.anthropic.com`, key from `.env.local`. Record: `test/results/a2/a2-scan-2026-10-16T11-43-56-624Z.json`; meter `test/results/a2/a2-scan.meter.jsonl`. The battle ran to the end (not PARTIAL).
+
+| prediction | result |
+|---|---|
+| 1 · zero degraded, 171 calls | **held.** 171 scan calls, 0 failed, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. Slowest 14.3 s, median 7.1 s. |
+| 2 · every gate green; score 265–280 | **BROKEN.** Score 274/285, 273/285, 274/285 (line 257: held). FP gate 0, tripwires 0 breaks (F17, F21b, F35, F36, F37 all held), low information held, priority (A) clean, ★2 disallowed flips 0. **Broken on every run, the same four:** hard gate `A2-F2m_lookup_online.secondary` must be satisfied, got uncertain; hard gate `A2-F20_prose_plan.priority` must be satisfied, got missing; hard gate `A2-F29_thin_method_same_row_question.primary` must be satisfied, got uncertain; exact `A2-F40_second_language_twin_of_F20.priority` missing. |
+| 3 · named risks | `A2-F30.primary` satisfied and `A2-F43.primary` uncertain, as predicted. `A2-F2m.secondary` broke, as the named risk said it might. |
+
+The other cells off their expectation (no gate on them): `A2-F7a.questions`, `A2-F11.questions`, `A2-F11.primary`, `A2-F13.priority`, `A2-F23.questions` (runs 1, 3) expected uncertain, got missing; `A2-F30m.questions` (runs 1, 2) and `A2-F33.priority` expected satisfied, got uncertain; `A2-F30.questions` (run 2) expected uncertain, got missing; `A2-F35.priority` (run 2) expected satisfied, got uncertain; `A2-F41.primary` (run 3) expected missing, got uncertain.
+
+#### The break record
+
+**What the break is and is not.** Facts, each measured from the record, with no new call made:
+
+1. **The product code is the code the prediction was committed on.** No file under `lib/`, `content/`, `app/`, `components/`, `hooks/`, `test/fixtures/` or `test/helpers/` changed between `d9fdc0c` and the record. Regenerated on it, A1's recording and replay and A2's recording are byte-identical to their committed values (`af9cef2e…`, `87b6a4d6…`, `c0acfa5c…`).
+2. **Each of the four comes from the model's own verdict, not from the host.** In all twelve raw verdicts (four cells × three runs) the model returned that status itself, with no evidence span and no reason code: no span check failed, layer 1 locks nothing on A2, no host rule moved them. Merged as returned: `uncertain` gets the `model_uncertain` cause (`lib/merge.ts`, the fallback for an uncertain with no code); `missing` keeps no cause and the per-checkpoint key `priority.missing.anchor_satisfied`.
+3. **The same on every run.** Per cell, three runs:
+   - `A2-F2m.secondary`: uncertain ×3; dots `source_type` unclear, `what_to_look_up` present, ×3. The plan's look-up item: "I will look up online how stiff different recycled plastics are, so I can choose one for the arm." Its pair `A2-F2` (the same text without "online") came back uncertain ×3 as well. This is the risk the assembly check named before firing (the third definition does not say outright that looking something up online names a kind of source).
+   - `A2-F20.priority` and `A2-F40.priority`: missing ×3 each, dot `order` absent. The plan in prose: "First I will measure the brightness…", "After that I will ask five friends…", "I will also look up…". The same plan as a table, `A2-F10`, came back with priority satisfied ×3. In both prose plans the other four cells were satisfied on every run.
+   - `A2-F29.primary`: uncertain ×3; dots differ by run (method present / what-or-who unclear; method unclear / what-or-who present; method present / what-or-who absent). The plan's rows: "How heavy does the base need to be so the lamp does not tip over? | Primary: test | High". Its pair `A2-F29m` (the method spells out what is tested) came back satisfied ×3; `A2-F41` (the label alone, no activity) missing, missing, uncertain.
+
+**Attribution, and it is not a ruling.** On these facts the four sit on the judge's reading of three definition sentences — what names a kind of source (secondary), whether an order stated in prose counts (priority), whether a bare "test" in a row with its question is an activity (primary) — not on anything in the host. **That is an attribution, not a verdict, and it is not mine to rule.** The declared rule was "a broken gate stops the battle and every later one; no re-roll, no change to an exam set, an expectation, a definition or a gate, no push". Battles 4 and 5 were not fired.
+
+**What a student would be told**, rendered through the real pipeline (`runQuickScan` with the model returning each recorded raw verdict, then the view model and the row's sentence choice), the same on all three runs unless noted:
+- `A2-F2m.secondary` — en: "Partly complete" · "Confirmed from what you have written: what you will look for. Not yet confirmed: where you will look it up." zh: 「完成了一部分」· 「已从你写下的内容中确认：要查的内容。还没能确认：去哪类资料里查。」
+- `A2-F20.priority` and `A2-F40.priority` — en: "Not yet" · "No order or priority between pieces of research was detected." zh: 「还没完成」· 「没检测到研究之间的先后或轻重。」 The plan above says "First…" and "After that…".
+- `A2-F29.primary` — runs 1 and 3, en: "Partly complete" · "Confirmed from what you have written: what you will do yourself. Not yet confirmed: what it will find out or who it will ask." zh: 「已从你写下的内容中确认：自己去做的研究。还没能确认：会得到什么或问谁。」 Run 2, en: "Confirmed from what you have written: what it will find out or who it will ask. Not yet confirmed: what you will do yourself." zh: 「已从你写下的内容中确认：会得到什么或问谁。还没能确认：自己去做的研究。」
+
+**Disposition: stopped at battle 3, pending the architect's ruling.** Battles 4 and 5 not fired; the walkthrough, the independent re-read, the baselines and the push not done. Nothing pushed, nothing deployed.
