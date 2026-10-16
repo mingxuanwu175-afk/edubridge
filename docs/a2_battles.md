@@ -213,3 +213,35 @@ Six of them sit under a `neverSatisfied` hard gate (`A2-F7a.questions`, `A2-F11.
 
 **Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing — the old one is in `battle3-broken/`):
 `$env:BENCH_COLUMN="a2build-a2-scan"; $env:BENCH_METER_OUT="test/results/a2/a2-scan.meter.jsonl"; $env:RUN_A2_REGRESSION="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-regression.test.ts`
+
+### Result (fired 2026-10-16 on `de0373c`, after the prediction commit), transcribed from `test/results/a2/check.json` — GATES BROKEN, STOPPED
+
+The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgment tree, API host `api.anthropic.com`, key from `.env.local`. A one-fixture smoke before firing (`A2-FA04_q1-1_one_thing` through the A2 answer runner's smoke switch, its own column and meter, outside the repository) sent both calls as `claude-sonnet-5`, effort `low`, and held every gate. Record: `test/results/a2/a2-scan-2026-10-16T13-39-43-659Z.json`; meter `test/results/a2/a2-scan.meter.jsonl`. The battle ran to the end (not PARTIAL).
+
+| prediction | result |
+|---|---|
+| 1 · zero degraded, 171 calls | **held.** 171 scan calls, 0 failed, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. Slowest 21.1 s, median 6.8 s. |
+| 2 · every gate green; score 277–278 (275–280) | **BROKEN.** Score 274/285, 276/285, 274/285 (line 257: held; runs 1 and 3 below the predicted range). FP gate 0; low information held; priority (A) clean. Broken: run 1 — hard `A2-F20.priority` (missing), hard `A2-F30_questionnaire_who_only.primary` (uncertain), exact `A2-F40.priority` (missing); run 2 — hard `A2-F20.priority`, exact `A2-F40.priority`; run 3 — hard `A2-F20.priority`, exact `A2-F40.priority`, hard and **tripwire** `A2-F21b_zh_same_sentence_inside_plan.primary` (uncertain). ★2 disallowed flips: `A2-F21b.primary` S/S/U [HARD], `A2-F30.primary` U/S/S [HARD]. |
+| the four predicted moves | `A2-F2m.secondary` uncertain → **satisfied ×3** (held); `A2-F29.primary` uncertain → **satisfied ×3** (held); `A2-F20.priority` and `A2-F40.priority` **missing ×3, unchanged** (missed). |
+| the decoys | **all held.** `A2-F2.secondary` U×3; `A2-F22` questions M×3, secondary U×3; `A2-F4.secondary` U×3; `A2-F31.secondary` U×3; `A2-F43.primary` U×3; `A2-F41.primary` M, U, U (never satisfied); `A2-F13.priority` M×3; `A2-F3c.priority` M×3; `A2-F11` four cells M×3; `A2-F12.priority` U×3; the tripwire cells of `A2-F17` (all five), `A2-F35.primary`, `A2-F36.secondary`, `A2-F37.purpose` S×3; the FP gate's ten fixtures: no satisfied anywhere. |
+| out of bounds: 0–3 other cell-runs differ from battle 3 | **9, outside the prediction.** Listed under the declared rule (neither is a ruling). Against the new sentences (primary, secondary or priority cells): `A2-F21b.primary` run 3 S→U, `A2-F27.priority` run 1 S→U, `A2-F30.primary` run 1 S→U, `A2-F33.priority` run 1 U→S, `A2-F37.priority` run 2 S→U. Unattributed (questions or purpose cells): `A2-F7a.questions` run 2 M→U, `A2-F41.questions` run 1 S→U, `A2-F43.questions` runs 2 and 3 U→S. |
+
+#### The break record
+
+**What the break is and is not.** Facts, each measured from the record, with no new call made:
+
+1. **The product code is the code the prediction was committed on.** Nothing under `lib/`, `content/`, `app/`, `components/`, `hooks/`, `test/fixtures/` or `test/helpers/` changed after `de0373c`. Regenerated on it, A1's recording and replay and A2's recording are byte-identical to their committed values (`af9cef2e…`, `87b6a4d6…`, `10c536f3…`).
+2. **Every broken cell comes from the model's own verdict.**
+   - `A2-F20.priority` and `A2-F40.priority`: missing on all six raw verdicts, no span, no reason code, the order dot absent — the same as battle 3, after the added priority passage.
+   - `A2-F30.primary` run 1: uncertain, no span, method present, what-or-who unclear. Runs 2 and 3: satisfied, quoting "I will give a questionnaire to the classmates in my form class.", both dots present. In battle 3 it was satisfied ×3.
+   - `A2-F21b.primary` run 3: uncertain, with a span (the same sentence runs 1 and 2 quoted when satisfied), method present, what-or-who unclear. In battle 3 it was satisfied ×3.
+   - Merged as returned: uncertain takes the `model_uncertain` cause; missing keeps no cause.
+3. **The tripwire message is the gate's own, transcribed.** `A2_TRIPWIRES` names, for `A2-F21b`, the position rule ("Within the research plan"; prompt rule 5) as the sentence it protects. That sentence did not change in addendum 2; the passage added in the primary definition did.
+
+**Attribution, and it is not a ruling.** Under the rule declared in the prediction, the two new primary breaks fall on a cell whose definition changed and are listed against the new sentences. The two priority cells did not move under the added priority passage. Single-run drops on cells that were satisfied ×3 one battle earlier are also what sampling variance on a changed prompt looks like. The record alone cannot separate the two. **That is an attribution, not a verdict, and it is not mine to rule.** The declared rule was "a broken gate stops the battle and every later one; no re-roll, no change to an exam set, an expectation, a definition or a gate, no push". Battles 4 and 5 were not fired.
+
+**What a student would be told**, rendered through the real pipeline (`runQuickScan` with the model returning the recorded raw verdict, then the view model and the row's sentence choice):
+- `A2-F30.primary` run 1, and `A2-F21b.primary` run 3 — en: "Partly complete" · "Confirmed from what you have written: what you will do yourself. Not yet confirmed: what it will find out or who it will ask." zh: 「完成了一部分」· 「已从你写下的内容中确认：自己去做的研究。还没能确认：会得到什么或问谁。」 The plans name who will be asked ("the classmates in my form class"; 「去问同学」).
+- `A2-F20.priority` and `A2-F40.priority`, every run — en: "Not yet" · "No order or priority between pieces of research was detected." zh: 「还没完成」· 「没检测到研究之间的先后或轻重。」 The plans say "First…" and "After that…" / "After,…".
+
+**Disposition: stopped at battle 3 re-fired, pending the architect's ruling.** Battles 4 and 5 not fired; the walkthrough, the independent re-read, the baselines and the push not done. Nothing pushed, nothing deployed.
