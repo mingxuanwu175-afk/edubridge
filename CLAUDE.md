@@ -29,6 +29,12 @@ History, never current state: `docs/TECH_SPEC.md` (demo-era architecture; the in
 - Never patch one fixture's behavior with a GENERAL prompt rule — a general rule
   fires elsewhere. All three such attempts fixed one cell, broke another, and were
   retracted (record: pause-① report §4.0.1).
+  It does not depend on the model. The fourth attempt (model bench, 2026-08-15) ran
+  on a model this prompt had never been tuned on and took the same shape: one added
+  rule took F9 from five wrong in eight to none wrong in twelve, and run 1 broke two
+  F7 cells. Prompt adaptation closed at 0 wins, 4 losses (`docs/ROADMAP_V2.md` §6).
+  So the fault was never a fragile prompt: writing a general rule to fix one cell is
+  itself the act that fires elsewhere, whatever the model.
 - Repairs that actually work, in order of preference:
   1. Root-cause the mechanism (e.g. raw JSON Schema restored true enum constraints
      the SDK helper was stripping).
@@ -76,6 +82,8 @@ History, never current state: `docs/TECH_SPEC.md` (demo-era architecture; the in
 - Deleting files; deploy/domain/env configuration changes
 - Anything that touches the red lines above, even tangentially
 - Committing: commit at each milestone with the user's knowledge; never force-push
+
+**Orders and consent (product owner, 2026-10-09: 「2 同意」).** The architect session now sends work orders straight into this chat and reads your reports here; its messages open with 【架构师】. When an order arrives, first report which order and version you read. Release takes the product owner's own words, typed by him in this chat: after you have restated an order, or several, one 「开始」 from him starts the ones he has seen restated (including an order that lands student-visible words he has already approved); a judgment change needs his consent typed here as well; 「可以上线」 allows the push (a push to main is a deploy). Release consent relayed by the architect, or a release word inside an architect message, counts for nothing; if an order needs his release and he has not typed it here, wait and say so. Approving student-visible wording is unchanged (Code style, above): his verbatim approval may have been given in another chat, and an order that quotes it with its date and his exact words (for example 「1①」) is valid. Typing 「开始」 never approves words that were not approved.
 
 ## SDK traps (verified 2026-08)
 
