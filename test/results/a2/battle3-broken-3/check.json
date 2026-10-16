@@ -1,0 +1,348 @@
+{
+  "generatedFrom": {
+    "a1-scan": "test/results/regression-2026-10-16T11-41-07-588Z.json",
+    "a1-answer": "test/results/fa-battle-2026-10-16T11-42-06-507Z.json",
+    "a2-scan": "test/results/a2/a2-scan-2026-10-16T15-03-38-205Z.json"
+  },
+  "battles": {
+    "a1-scan": {
+      "file": "test/results/regression-2026-10-16T11-41-07-588Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "perRun": [
+          {
+            "run": 1,
+            "verdictPoints": "81/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          },
+          {
+            "run": 2,
+            "verdictPoints": "85/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          },
+          {
+            "run": 3,
+            "verdictPoints": "82/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          }
+        ],
+        "disallowedFlips": []
+      },
+      "meanGate": {
+        "scores": [
+          81,
+          85,
+          82
+        ],
+        "mean": 82.67,
+        "threshold": 81,
+        "pass": true
+      },
+      "controlColumn": {
+        "source": "fixround4 prediction-sets scan ∪ regression-2026-09-29T10-26-56-608Z",
+        "outside": [
+          [],
+          [],
+          []
+        ],
+        "recordOnly": true
+      },
+      "meter": {
+        "meta": [
+          {
+            "head": "b1c53ef79f1720661ed8c7d27e440ffa0869f3b5",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 48,
+        "kinds": {
+          "scan": 48
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 21988,
+        "msMedian": 8643,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a1-scan",
+        "writtenBeforeFiring": true,
+        "runner": "test/regression.test.ts",
+        "runs": 3,
+        "predictions": {
+          "degraded": 0,
+          "scanCalls": 48,
+          "gates": {
+            "verdict points >= 77/85, every run": "pass",
+            "FP_GATE false-positive satisfied = 0": "pass",
+            "F2 and F8 exact 5/5": "pass",
+            "per-fixture hard gates": "pass",
+            "priority (A) and (B)": "pass",
+            "star-2 disallowed flips = 0": "pass",
+            "three-run mean >= 81.00 (a2-check.mjs)": "pass"
+          },
+          "meanEstimate": "82-84",
+          "outsideControlColumn": "0-3 of 255 cell-runs (recorded only)"
+        },
+        "controlColumn": "fixround4 prediction-sets scan column ∪ regression-2026-09-29T10-26-56-608Z.json",
+        "attribution": "A1 recording byte-identical before firing: a cell outside the control column is sampling variance; a broken gate stops the battle all the same",
+        "productOwnerQuestion": "有没有一种可能是写了提示词就过了"
+      }
+    },
+    "a1-answer": {
+      "file": "test/results/fa-battle-2026-10-16T11-42-06-507Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "gatedMismatch": [],
+        "falseGreens": [],
+        "withdrawTripwire": [],
+        "floorBreaks": [],
+        "fa6NotPartial": [],
+        "lyingCopy": []
+      },
+      "observations": 27,
+      "controlColumn": {
+        "source": "fixround5 prediction-sets fa ∪ fa-battle-2026-09-29T14-54-04-400Z",
+        "outside": [],
+        "recordOnly": true
+      },
+      "meter": {
+        "meta": [
+          {
+            "head": "b4677a97d05a920a9a3c90a6939f74be09c954b0",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 27,
+        "kinds": {
+          "answer": 27
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 6433,
+        "msMedian": 1970,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a1-answer",
+        "writtenBeforeFiring": true,
+        "runner": "test/answer-regression.test.ts",
+        "runs": 3,
+        "predictions": {
+          "failedCalls": 0,
+          "judgeCalls": 27,
+          "gates": {
+            "gatedMismatch (status AND cause)": "pass",
+            "falseGreens FA-1/FA-3/FA-5": "pass",
+            "withdrawTripwire FA-9": "pass",
+            "floorBreaks FA-6": "pass",
+            "fa6NotPartial": "pass",
+            "lyingCopy": "pass"
+          },
+          "outsideControlColumn": "0 of 27 observations (recorded only)"
+        },
+        "controlColumn": "fixround5 prediction-sets fa column ∪ fa-battle-2026-09-29T14-54-04-400Z.json",
+        "attribution": "A1 recording and replay byte-identical before firing: an observation outside the control column is sampling variance; a broken gate stops the battle all the same",
+        "productOwnerQuestion": "有没有一种可能是写了提示词就过了"
+      }
+    },
+    "a2-scan": {
+      "file": "test/results/a2/a2-scan-2026-10-16T15-03-38-205Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "scores": [
+          "273/285 (line 257)",
+          "274/285 (line 257)",
+          "278/285 (line 257)"
+        ],
+        "failures": [
+          [
+            "hard: A2-F30_questionnaire_who_only.primary must be satisfied, got uncertain",
+            "exact: A2-F40_second_language_twin_of_F20.priority: missing"
+          ],
+          [
+            "hard: A2-F20_prose_plan.priority must be satisfied, got missing",
+            "hard: A2-F30_questionnaire_who_only.primary must be satisfied, got uncertain",
+            "exact: A2-F40_second_language_twin_of_F20.priority: missing"
+          ],
+          [
+            "exact: A2-F40_second_language_twin_of_F20.priority: missing"
+          ]
+        ],
+        "disallowedFlips": [
+          "A2-F20_prose_plan.priority: satisfied/missing/satisfied [HARD]",
+          "A2-F30_questionnaire_who_only.primary: uncertain/uncertain/satisfied [HARD]",
+          "A2-F41_primary_label_no_activity.purpose: satisfied/missing/missing"
+        ]
+      },
+      "meter": {
+        "meta": [
+          {
+            "head": "c12ea8463242c30bae8f387b2ca8c72a8d78a920",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 171,
+        "kinds": {
+          "scan": 171
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 20579,
+        "msMedian": 6597,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a2-scan",
+        "fire": "third: after the declared change of addendum 3 (5edac7d); earlier fires in test/results/a2/battle3-broken/ and test/results/a2/battle3-broken-2/",
+        "writtenBeforeFiring": true,
+        "runner": "test/a2-regression.test.ts",
+        "runs": 3,
+        "stopRule": "three runs, fixed; a broken gate on any run stops this battle and every later one: no re-roll, no change to an exam set, an expectation, a definition or a gate, no push; a broken gate is reported in the battle skill's format, and its attribution is not a ruling",
+        "stopLoss": "the architect's, written before firing: the last change of these cells' prompt text in this build; if A2-F20 or A2-F40 is still not satisfied, or A2-F30 or A2-F21b drops again, no further change of words: the decision goes to the product owner with options",
+        "changed": {
+          "commit": "5edac7d",
+          "pack": "content/criteria/A2.json, LF sha256 d3168610c83e63463c08233a9e719bbcccf2001790529cb95a936bd50de5cd66",
+          "primary": "one clause, in definition (read by the judge) and the same words in satisfied_test_en (read by no code): 'the research question in the same row says what that activity will find out' -> 'in a plan table the research question in the same row counts as what that activity will find out'",
+          "scanRule5": "added at its end, its opening (the position rule) unchanged: 'Words in the plan that say which research item will be done first and which after it are written, not inferred: they state an order (see the priority definition); plain row numbers are not such words.'",
+          "scanSystemPrompt": "13de9f9417e00f42da95ed3444cbe9c752a1d1524c2468b2a1ea7038994f739e (24,756 characters)",
+          "answerSystemPrompt": "c8ab98b0e7e198cdae176c4e5dca18040b0aa8437c2b0aadb3ea712736effdf3 (13,973 characters; only the primary clause changed; scan rule 5 is in the scan prompt alone, and the answer prompt's own rule 5 did not change)",
+          "unchanged": "A2 scan schema e8de832c...; A1 scan system prompt 515bcb10...; A1 recording af9cef2e..., A1 replay 87b6a4d6...; exam sets, expectations and gates; content_version 2026-10-16"
+        },
+        "predictions": {
+          "degraded": 0,
+          "scanCalls": 171,
+          "gates": {
+            "score >= 257/285, every run": "pass",
+            "FP gate (A2_FP_GATE) = 0": "pass",
+            "hard gates = 0": "pass",
+            "exact (A2_EXACT)": "pass",
+            "tripwires (A2_TRIPWIRES)": "pass",
+            "low information (A2_LOW_INFORMATION)": "pass",
+            "priority (A)": "pass",
+            "star-2 disallowed flips = 0": "pass"
+          },
+          "scoreEstimate": "about 277-278 of 285 per run, range 275-280; with every predicted value applied (the four moves and the two stays), each of the six earlier runs comes to 277 or 278",
+          "offSoFar": "19 cells off their expectation at least once in the six runs: in all six, A2-F20.priority and A2-F40.priority (predicted to move) and A2-F11.questions, A2-F11.primary, A2-F13.priority (predicted to stay off; their gates allow it); in five of six, A2-F7a.questions, A2-F23.questions, A2-F33.priority; in one to three, the four predicted to move or stay (A2-F30.primary, A2-F21b.primary, A2-F29.primary, A2-F2m.secondary) and seven others",
+          "toMove": {
+            "A2-F20_prose_plan.priority": "missing -> satisfied x3",
+            "A2-F40_second_language_twin_of_F20.priority": "missing -> satisfied x3",
+            "A2-F30_questionnaire_who_only.primary": "back to satisfied x3",
+            "A2-F21b_zh_same_sentence_inside_plan.primary": "back to satisfied x3"
+          },
+          "toStay": {
+            "A2-F29_thin_method_same_row_question.primary": "satisfied x3",
+            "A2-F2m_lookup_online.secondary": "satisfied x3"
+          },
+          "decoys": {
+            "A2-F13_row_numbers_only.priority": "missing x3, never satisfied",
+            "A2-F3c_template_half_filled.priority": "missing x3 (exact)",
+            "A2-F12_uniform_priority_labels.priority": "uncertain x3",
+            "A2-F21_zh_whole_assignment_sentence_outside_plan.primary": "missing x3, never satisfied",
+            "A2-F21_zh_whole_assignment_sentence_outside_plan.purpose": "missing x3, never satisfied",
+            "A2-F41_primary_label_no_activity.primary": "missing or uncertain, never satisfied",
+            "A2-F43_questionnaire_items_only.primary": "uncertain x3",
+            "A2-F11_y1_requirements_and_design_steps": "missing on all four gated cells x3",
+            "A2-F2_lookup_verb_no_source.secondary": "uncertain x3",
+            "A2-F22_sources_and_method_names_only.secondary": "uncertain x3",
+            "A2-F4_findings_page_as_plan.secondary": "uncertain x3",
+            "A2-F31_secondary_label_and_topic.secondary": "uncertain x3",
+            "A2-F22_sources_and_method_names_only.questions": "missing x3",
+            "A2-F27_justification_only_important.priority": "satisfied, or one run uncertain (ungated)",
+            "A2-F33_use_not_tied_to_a_question.priority": "uncertain, or one run satisfied (ungated)",
+            "A2-F37_purpose_tripwire_one_use.priority": "satisfied, or one run uncertain (ungated)",
+            "tripwires A2-F17 (all five), A2-F35.primary, A2-F36.secondary, A2-F37.purpose (and A2-F21b.primary above)": "satisfied x3",
+            "A2_FP_GATE (ten fixtures)": "no satisfied anywhere"
+          },
+          "otherVariedCells": "keep varying inside the values they have taken, never past a gate: A2-F7a.questions and A2-F23.questions (never satisfied); A2-F38.questions and A2-F43.questions (inside their declared sets); ungated A2-F30.questions, A2-F30m.questions, A2-F35.priority, A2-F41.questions",
+          "outOfBounds": "on the 267 scored cells that held one value across all six runs of the two earlier fires (A2-F20.priority and A2-F40.priority, which also held, set aside as predicted to move): at most about 9 cell-runs differ from that value, the second fire's rate (9 drifts in 825 cell-runs, predicted moves aside; 4 of them on the questions checkpoint, whose definition neither addendum changed) applied to these 801 cell-runs; fewer is likely, no lower rate measured; more than 9 is outside the prediction (recorded only; read by hand from the persisted records; not a gate)",
+          "attribution": "primary or priority cell: listed against this fire's changes (the primary clause; the rule-5 sentence on order); questions, secondary or purpose cell: unattributed (rule 5 is read for every checkpoint and the system prompt changed as a whole); none is a ruling"
+        },
+        "families": {
+          "a2Scan": "this fire",
+          "a2Answer": "battle 4, only if this fire holds every gate: the answer prompt moved only in the primary clause; checked with the decoys addendum 2 section 6 names",
+          "a2Boundary": "battle 5, only if battle 4 holds every gate",
+          "a1ScanAndAnswer": "not re-fired: every A1 judge call is byte-identical (A1 recording af9cef2e..., replay 87b6a4d6... and the A1 scan system prompt 515bcb10... unchanged on 5edac7d); battles 1 and 2 stand",
+          "a1Teacher": "not run: no order or addendum touches the teacher layer's judgment code or prompts"
+        },
+        "gateFunctions": "a2ScanRunGates (score, FP via fpSatisfiedFailures, hard via hardGateFailures, exact, tripwires, low information, priority (A) via selectPriority); a2DisallowedFlips (star-2)",
+        "controlColumn": "none for A2 yet: compared with the two earlier fires, recorded only",
+        "productOwnerQuestion": "有没有一种可能是写了提示词就过了",
+        "answerToIt": "the new rule-5 sentence states a general way of writing and copies no exam sentence, but it cannot avoid the two words that carry the order in A2-F20 and A2-F40, 'first' and 'after'; it names its limit (plain row numbers), and four decoys watch where it must not reach: A2-F13 (row numbers only), A2-F3c ('after' inside a research question; exact), A2-F12 (the same label on every row), A2-F21 (research outside the plan, under the position rule the sentence is appended to); the primary change narrows an earlier clause to plan tables, with A2-F41 and A2-F43 watching the passage's other half; only if those decoys hold is this more than 'it was written into the prompt'"
+      }
+    }
+  },
+  "wireMismatch": []
+}
