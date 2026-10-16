@@ -61,3 +61,24 @@ The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgme
 Cells off their expectation (all inside the control column, all adjacent-tier, none across a gate): run 1 — `F3.context` uncertain, `F3.evidence` uncertain, `F7.evidence` uncertain, `F10.problem` uncertain; run 3 — `F3.context`, `F7.evidence`, `F10.problem` uncertain. Cross-run flips, all legal: `F3.context` U/S/U, `F3.evidence` U/M/M, `F7.context` U/M/U, `F7.evidence` U/S/U, `F10.problem` U/S/U.
 
 **Disposition: every gate held; battle 2's prediction follows.**
+
+## Battle 2 · A1 answer family
+
+### Prediction (written before firing)
+
+**What changed for A1's answer path.** The route's continuation moved into `lib/answer-continuation.ts` and the route can make a second call, the "still missing" hint; `selectAnswerRevise` takes an optional hint. None of it reaches A1's answer judgment:
+- the hint call is made only for a question with parts, and no A1 question has any (`no_parts` is the first condition `planAnswerTurn` checks; pinned in `test/answer-hint.test.ts` and through the route in `test/answer-hint-route.test.ts`);
+- A1's answer system prompt and schemas are pinned in `test/prompt-dump.test.ts` and did not move; the recording's answer requests and route replies are byte-identical;
+- `test/answer-regression.test.ts` calls `callAnswerJudgment`, `applyAnswerGates` and `selectAnswerRevise` directly, as before, with no hint.
+
+**Predicted gate surface: no difference from the accepted FA battle** (fix round 5, `fa-battle-2026-09-29T14-54-04-400Z.json`: 27/27 inside its column, every gate green). The indirect risk is the model alone.
+
+**Gates, every run independently, as `test/answer-regression.test.ts` persists them** (CLAUDE.md "Testing requirements"): each gated fixture's status AND cause (`gatedMismatch`); FA-1 / FA-3 / FA-5 never satisfied (`falseGreens`); the FA-9 withdraw-and-rewrite tripwire (`withdrawTripwire`); FA-6's declared sub-element floor (`floorBreaks`) and its sentence from the partial-credit branch (`fa6NotPartial`); no sentence contradicting its cause (`lyingCopy`).
+
+**Predictions.**
+1. Zero failed calls; 27 judge calls (9 fixtures × 3); every gate green; FA-6 renders the partial-credit sentence in all three runs.
+2. Control column, recorded only: the union of `test/results/fixround5/prediction-sets.json`'s FA column and `fa-battle-2026-09-29T14-54-04-400Z.json`. **Estimate: 27/27 inside it**; base rate: no September Sonnet 5 FA battle left the previous column.
+3. **Attribution, declared now:** A1's recording and replay are byte-identical before firing, so an observation outside the control column is sampling variance. A broken gate stops the battle all the same.
+
+**Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing):
+`$env:BENCH_COLUMN="a2build-a1-answer"; $env:BENCH_METER_OUT="test/results/a2/a1-answer.meter.jsonl"; $env:RUN_ANSWER_BATTLE="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/answer-regression.test.ts`

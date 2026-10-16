@@ -1,0 +1,22 @@
+{
+  "battle": "a1-answer",
+  "writtenBeforeFiring": true,
+  "runner": "test/answer-regression.test.ts",
+  "runs": 3,
+  "predictions": {
+    "failedCalls": 0,
+    "judgeCalls": 27,
+    "gates": {
+      "gatedMismatch (status AND cause)": "pass",
+      "falseGreens FA-1/FA-3/FA-5": "pass",
+      "withdrawTripwire FA-9": "pass",
+      "floorBreaks FA-6": "pass",
+      "fa6NotPartial": "pass",
+      "lyingCopy": "pass"
+    },
+    "outsideControlColumn": "0 of 27 observations (recorded only)"
+  },
+  "controlColumn": "fixround5 prediction-sets fa column ∪ fa-battle-2026-09-29T14-54-04-400Z.json",
+  "attribution": "A1 recording and replay byte-identical before firing: an observation outside the control column is sampling variance; a broken gate stops the battle all the same",
+  "productOwnerQuestion": "有没有一种可能是写了提示词就过了"
+}
