@@ -38,6 +38,7 @@ import { TeacherItems } from "./TeacherItems";
 import { TeacherLegend } from "./TeacherLegend";
 import { CelebrationDialog } from "./CelebrationDialog";
 import { BoardPicker } from "./BoardPicker";
+import { languageHref } from "@/lib/boards";
 
 export interface ChromeCopy {
   title: string;
@@ -264,7 +265,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
           onClick={() => {
             const next = state.lang === "zh" ? "en" : "zh";
             dispatch({ type: "SET_LANG", lang: next });
-            const url = next === "zh" ? "/?lang=zh" : "/";
+            // A2 code order, item 4: the board in the URL survives the switch
+            const url = languageHref(window.location.search, next);
             window.history.replaceState(null, "", url);
           }}
           className="shrink-0 text-sm text-neutral-500 underline-offset-2 hover:underline"

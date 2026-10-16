@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getUiCopy } from "@/content/registry";
-import { DEFAULT_BOARD, boardHref, pickBoard } from "@/lib/boards";
+import { DEFAULT_BOARD, boardHref, languageHref, pickBoard } from "@/lib/boards";
 import { BoardPicker } from "@/components/BoardPicker";
 
 /**
@@ -36,6 +36,17 @@ describe("each board's own URL", () => {
     expect(boardHref(DEFAULT_BOARD, "zh")).toBe("/?lang=zh");
     expect(boardHref("Z9", "en")).toBe("/?board=Z9");
     expect(boardHref("Z9", "zh")).toBe("/?board=Z9&lang=zh");
+  });
+});
+
+describe("the language switch keeps the board in the URL (item 4)", () => {
+  it.each([
+    ["/?board=A2", "zh", "/?board=A2&lang=zh"],
+    ["/?board=A2&lang=zh", "en", "/?board=A2"],
+    ["", "zh", "/?lang=zh"],
+    ["?lang=zh", "en", "/"],
+  ] as const)("%s → %s gives %s", (search, next, want) => {
+    expect(languageHref(search.replace(/^\//, ""), next)).toBe(want);
   });
 });
 

@@ -29,3 +29,18 @@ export function boardHref(board: string, lang: "en" | "zh"): string {
   const q = params.toString();
   return q ? `/?${q}` : "/";
 }
+
+/**
+ * The URL after a language switch (A2 code order, item 4): the board stays when
+ * the current URL names one; lang=zh is added for Chinese and dropped for
+ * English. Other parameters are dropped, as before (?mock included). The
+ * default board's two URLs are still "/" and "/?lang=zh".
+ */
+export function languageHref(currentSearch: string, next: "en" | "zh"): string {
+  const board = new URLSearchParams(currentSearch).get("board");
+  const params = new URLSearchParams();
+  if (board) params.set("board", board);
+  if (next === "zh") params.set("lang", "zh");
+  const q = params.toString();
+  return q ? `/?${q}` : "/";
+}
