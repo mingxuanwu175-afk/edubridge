@@ -4,10 +4,10 @@ import { runMockScan } from "@/lib/mock";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { buildTeacherCatalog } from "@/lib/chrome";
 import { buildSubmitReport } from "@/lib/submit";
-import { celebrationStep, pageAllGreen, pageAllGreenFor } from "@/lib/celebrate";
+import { celebrationBody, celebrationStep, pageAllGreen, pageAllGreenFor } from "@/lib/celebrate";
 import { initialTeacher, teacherAllClearInsert, teacherAllClearState, type TeacherSlice } from "@/lib/teacher-view";
 import type { AnalyzeResponse, ScanViewModel, TeacherResponse } from "@/lib/types";
-import { initialState, reducer, type Action, type QuickCheckState } from "@/hooks/useQuickCheck";
+import { celebrationFocusTarget, initialState, reducer, type Action, type QuickCheckState } from "@/hooks/useQuickCheck";
 import { FIXTURES } from "./fixtures/student-samples";
 
 /**
@@ -220,5 +220,85 @@ describe("walking an exam draft (F4) through the reducer", () => {
     s = run(s, { type: "SET_LANG", lang: "zh" });
     expect(greenOf(s)).toBe(true);
     expect(s.celebrating).toBe(false);
+  });
+});
+
+// ── The follow-up order (2026-10-10, 「1①」): one sentence, focus on close ──
+
+describe("the dialog's body: the all-clear line's first sentence only", () => {
+  it("is the lead in both languages, never the closing sentence; the Summary keeps both", () => {
+    for (const lang of ["en", "zh"] as const) {
+      const line = ALL_CLEAR[lang];
+      expect(celebrationBody(line)).toBe(line.lead);
+      expect(celebrationBody(line)).not.toContain(line.close);
+      // the Summary's line is untouched: lead + sep + close, as before
+      const ui = lang === "zh" ? zh : en;
+      const view = buildScanViewModel(pack, ui, runMockScan(pack, F4.text, {}, lang), lang);
+      const allGreen = Object.fromEntries(view.rows.map((r) => [r.pointId, "satisfied" as const]));
+      expect(buildSubmitReport(view, ui, allGreen, null, {}, { allClear: line }).allClear).toBe(line.lead + line.sep + line.close);
+    }
+    expect(celebrationBody(null)).toBeNull();
+  });
+});
+
+describe("where focus goes when the dialog closes (celebrationFocusTarget)", () => {
+  const page = (over: Partial<{ itemOnPage: (id: string) => boolean; progressOnPage: boolean; openerConnected: boolean }> = {}) => ({
+    itemOnPage: () => true,
+    progressOnPage: true,
+    openerConnected: true,
+    ...over,
+  });
+  /** a teacher slice after answers were confirmed (or not) at the given times */
+  const answered = (entries: [string, "met" | "not_met", string][], lit: string[]): TeacherSlice => {
+    const answers: TeacherSlice["answers"] = {};
+    for (const [id, status, at] of entries) (answers[id] ??= []).push({ text: "an answer", status, evidence: status === "met" ? "x" : null, at });
+    return slice({ answers, litByAnswer: Object.fromEntries(lit.map((id) => [id, "x"])) });
+  };
+
+  it("the scan path keeps the element that had focus when it opened", () => {
+    expect(celebrationFocusTarget(slice(), page())).toEqual({ kind: "opener" });
+    expect(celebrationFocusTarget(initialTeacher, page())).toEqual({ kind: "opener" });
+  });
+
+  it("the teacher-answer path goes to the requirement just confirmed: the latest met answer still lit", () => {
+    const t = answered(
+      [
+        [MACHINE[0], "met", "2026-10-10T01:00:00.000Z"],
+        [MACHINE[1], "not_met", "2026-10-10T01:05:00.000Z"],
+        [MACHINE[1], "met", "2026-10-10T01:06:00.000Z"],
+      ],
+      [MACHINE[0], MACHINE[1]]
+    );
+    expect(celebrationFocusTarget(t, page())).toEqual({ kind: "teacherItem", itemId: MACHINE[1] });
+  });
+
+  it("an answer from before the last scan is not this celebration's: its item is no longer lit", () => {
+    const t = answered([[MACHINE[0], "met", "2026-10-10T01:00:00.000Z"]], []);
+    expect(celebrationFocusTarget(t, page())).toEqual({ kind: "opener" });
+  });
+
+  it("fallback: the item is not on the page, or the opener has left it, so the progress line takes focus", () => {
+    const t = answered([[MACHINE[0], "met", "2026-10-10T01:00:00.000Z"]], [MACHINE[0]]);
+    expect(celebrationFocusTarget(t, page({ itemOnPage: () => false }))).toEqual({ kind: "progress" });
+    // an answer button that left the page with its checkpoint (the official answer path)
+    expect(celebrationFocusTarget(slice(), page({ openerConnected: false }))).toEqual({ kind: "progress" });
+    // nothing to land on at all
+    expect(celebrationFocusTarget(slice(), page({ openerConnected: false, progressOnPage: false }))).toEqual({ kind: "none" });
+  });
+
+  it("walking the reducer: a teacher answer that turns the page green points at its item; a re-scan clears it", () => {
+    let s = run(fresh(), { type: "TEACHER_SET_TASK", taskId: TASK });
+    s = scan(s, true);
+    s = teacherReply(s, judged(MACHINE.slice(1)));
+    const aseq = s.teacher.answerSeq + 1;
+    s = run(
+      s,
+      { type: "TEACHER_ANSWER_START", seq: aseq, itemId: MACHINE[0] },
+      { type: "TEACHER_ANSWER_OK", seq: aseq, itemId: MACHINE[0], text: "an answer", response: judged([MACHINE[0]]) }
+    );
+    expect(s.celebrating).toBe(true);
+    expect(celebrationFocusTarget(s.teacher, page())).toEqual({ kind: "teacherItem", itemId: MACHINE[0] });
+    s = scan(close(s), true);
+    expect(celebrationFocusTarget(s.teacher, page())).toEqual({ kind: "opener" });
   });
 });

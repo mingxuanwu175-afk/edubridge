@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { UiCopy } from "@/lib/types";
-import { parkedPointIds, useQuickCheck } from "@/hooks/useQuickCheck";
+import { celebrationFocusTarget, parkedPointIds, useQuickCheck } from "@/hooks/useQuickCheck";
 import { useTeacherSelection } from "@/hooks/useTeacherSelection";
 import {
   activeTeacher,
@@ -21,7 +21,7 @@ import { isEntryScreen } from "@/lib/screens";
 import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT } from "@/lib/limits";
 import { buildSubmitReport } from "@/lib/submit";
-import { pageAllGreenFor } from "@/lib/celebrate";
+import { celebrationBody, pageAllGreenFor } from "@/lib/celebrate";
 import { IntegrityNotice } from "./IntegrityNotice";
 import { DraftInput } from "./DraftInput";
 import { ScanningStages } from "./ScanningStages";
@@ -151,6 +151,21 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
   useEffect(() => {
     if (greenNow !== null) dispatch({ type: "ALL_GREEN_SEEN", green: greenNow });
   }, [greenNow, dispatch]);
+  const celebrationText = celebrationBody(allClear);
+  // On close: the teacher requirement just confirmed, else the progress line,
+  // else where focus was (hooks/useQuickCheck.ts celebrationFocusTarget).
+  const celebrationReturnFocus = (opener: HTMLElement | null): HTMLElement | null => {
+    const itemEl = (id: string) => document.querySelector<HTMLElement>(`[data-teacher-item="${CSS.escape(id)}"]`);
+    const progressEl = document.querySelector<HTMLElement>("[data-progress-line]");
+    const f = celebrationFocusTarget(state.teacher, {
+      itemOnPage: (id) => itemEl(id) !== null,
+      progressOnPage: progressEl !== null,
+      openerConnected: opener?.isConnected ?? false,
+    });
+    if (f.kind === "teacherItem") return itemEl(f.itemId);
+    if (f.kind === "progress") return progressEl;
+    return f.kind === "opener" ? opener : null;
+  };
   // F12 (product owner's ruling 6): the draft and the answers go; the school
   // and teacher stay chosen (the hook keeps their storage key).
   const startOver = () => {
@@ -689,12 +704,13 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
         )}
       </main>
 
-      {state.celebrating && submitReport?.allClear && (
+      {state.celebrating && submitReport?.allClear && celebrationText && (
         <CelebrationDialog
           title={ui.celebrate.title}
-          body={submitReport.allClear}
+          body={celebrationText}
           closeLabel={ui.celebrate.close}
           onClose={() => dispatch({ type: "CELEBRATION_CLOSED" })}
+          returnFocus={celebrationReturnFocus}
         />
       )}
 

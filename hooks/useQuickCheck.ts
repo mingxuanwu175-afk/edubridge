@@ -930,6 +930,38 @@ export function parkedPointIds(state: QuickCheckState): Set<string> {
   return new Set(state.stoppedThisGen.filter((id) => state.statuses[id] !== "satisfied"));
 }
 
+export type CelebrationFocus =
+  | { kind: "teacherItem"; itemId: string }
+  | { kind: "progress" }
+  | { kind: "opener" }
+  | { kind: "none" };
+
+/**
+ * Where focus goes when the all-green celebration closes (popup follow-up
+ * order). On the teacher-answer path the page turns green on the answer that
+ * confirmed the last requirement, and that requirement's answer form leaves
+ * the page with it — so focus goes to the requirement itself: the latest
+ * answer logged as met whose item is still lit by an answer (a scan opens a
+ * new generation and clears those, so a scan's celebration never lands here).
+ * Not on the page: the checklist's progress line. Any other path keeps the
+ * element that had focus when the dialog opened; if that one has left the
+ * page, the progress line again.
+ */
+export function celebrationFocusTarget(
+  teacher: TeacherSlice,
+  page: { itemOnPage: (itemId: string) => boolean; progressOnPage: boolean; openerConnected: boolean }
+): CelebrationFocus {
+  let latest: { itemId: string; at: string } | null = null;
+  for (const [itemId, log] of Object.entries(teacher.answers)) {
+    if (teacher.litByAnswer[itemId] === undefined) continue;
+    for (const a of log) if (a.status === "met" && (latest === null || a.at > latest.at)) latest = { itemId, at: a.at };
+  }
+  if (latest !== null && page.itemOnPage(latest.itemId)) return { kind: "teacherItem", itemId: latest.itemId };
+  if (latest === null && page.openerConnected) return { kind: "opener" };
+  if (page.progressOnPage) return { kind: "progress" };
+  return page.openerConnected ? { kind: "opener" } : { kind: "none" };
+}
+
 /**
  * The official /api/answer body for the checkpoint now in focus — the exact
  * function submitAnswer sends. It reads official fields only and hands them to

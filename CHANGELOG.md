@@ -4,6 +4,17 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### The all-green dialog's follow-up: one sentence, and focus back to the confirmed requirement (2026-10-16)
+
+Display only: no judgment, prompt, merge, gate or content JSON changed, so no battle ran. The architect sent the order; it went ahead under the product owner's 2026-10-16 authorization, typed in the builder's chat, that the architect's 「开始」 releases this build's orders.
+- **The dialog's body is the all-clear line's first sentence only** (the product owner, 2026-10-10: 「1①」): "All five checkpoints are confirmed, and each one has words in your draft behind it." / 「五个检查点都确认了，每一项在草稿里都有对应的话。」 The Summary keeps both sentences; `content/feedback/A1.json` is unchanged. The title and 「关闭」/"Close" stay as they were.
+- **Focus on close.** On the teacher-answer path the page turns green on the answer that confirms the last requirement, and that requirement's answer form leaves the page with it. Focus now goes to the requirement itself (its list item takes focus; nothing about how it looks or reads changed). If it is not on the page, focus goes to the checklist's progress line. The scan path keeps the element that had focus when the dialog opened, as before; if that element has left the page, the progress line again. The choice is one pure function, `celebrationFocusTarget` in `hooks/useQuickCheck.ts`; the official answer path cannot turn the page green (confirmed-by-answer rows keep the all-clear line off), so its branch is covered by a unit test only.
+- **Checks:**
+  - `test/celebrate.test.ts` gains 6 tests (18 in all). Five deliberate breakages each turned it red.
+  - The full suite passed: 1711. Type-check, lint (no new warnings) and build passed.
+  - In a browser on the local server: the dialog's accessible description is the first sentence only, with "Close"/"关闭"; screenshots at 1280 and 390, light and dark, English and Chinese, plus one under reduced motion.
+  - With the G9 teacher chosen and exam draft F4 scanned, the seven teacher requirements were answered with the teacher-answer exam set's should-meet answers; the last one turned the page green, the dialog popped, and after Esc focus was on that requirement.
+
 ### Roadmap sync: the decision records catch up to 2026-10-10 (2026-10-10)
 
 Docs only. No code, content JSON, prompt, merge or gate changed, so no battle ran. The architect sent this order straight into the builder's chat, the first one sent that way. The product owner first typed 「开始」 there for an earlier version; this version went ahead under his 2026-10-16 authorization, typed in the builder's chat, that the architect's 「开始」 releases this build's orders. The builder stopped two earlier versions over facts and wording that did not hold up, and each stop was answered with a corrected version.

@@ -79,7 +79,9 @@ export function TeacherItems({
             // tries left is no longer askable, but still says so
             const exhausted = mark === "ring" && item.question !== null && left === 0;
             return (
-              <li key={item.id} className="flex items-start gap-2">
+              // tabIndex -1: the all-green dialog returns focus here once this
+              // item's answer form has left the page (celebrationFocusTarget)
+              <li key={item.id} data-teacher-item={item.id} tabIndex={-1} className="flex items-start gap-2">
                 <TeacherGlyph mark={mark} label={markLabel[mark]} />
                 <div className="min-w-0 flex-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
                   <span>{item.label}</span>

@@ -53,7 +53,10 @@ export function ProgressChecklist({
   const official = (
     <>
       <div className="flex items-baseline justify-between">
-        <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">{progressLabel}</p>
+        {/* the all-green dialog's fallback focus target (celebrationFocusTarget) */}
+        <p data-progress-line tabIndex={-1} className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+          {progressLabel}
+        </p>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
         <div

@@ -42,6 +42,14 @@ export function pageAllGreenFor(officialAllClear: string | null, items: TeacherI
   return pageAllGreen({ officialAllClear, teacherInForce: teacherCopyOn(t), teacher: teacherAllClearState(items, t) });
 }
 
+/**
+ * The dialog's body: the board's all-clear line, first sentence only (the
+ * product owner, 2026-10-10: 「1①」). The Summary keeps both sentences.
+ */
+export function celebrationBody(allClear: { lead: string } | null): string | null {
+  return allClear?.lead ?? null;
+}
+
 /** One step: does it pop now, and what is the last known state after this step. */
 export function celebrationStep(lastAllGreen: boolean, now: boolean | null): { pop: boolean; lastAllGreen: boolean } {
   if (now === null) return { pop: false, lastAllGreen };

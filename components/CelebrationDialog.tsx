@@ -4,21 +4,27 @@ import { useEffect, useId, useRef } from "react";
 
 interface Props {
   title: string;
-  /** the Summary's all-clear line, as it stands */
+  /** the all-clear line's first sentence (lib/celebrate.ts celebrationBody) */
   body: string;
   /** the close button's screen-reader label */
   closeLabel: string;
   onClose: () => void;
+  /**
+   * Where focus goes on close, given the element that had it when the dialog
+   * opened (hooks/useQuickCheck.ts celebrationFocusTarget decides); null
+   * leaves it. Without it, focus goes back to that element if still there.
+   */
+  returnFocus?: (opener: HTMLElement | null) => HTMLElement | null;
 }
 
 /**
- * The all-green celebration (lib/celebrate.ts decides when). A trophy and about
+ * The all-green celebration (lib/celebrate.ts decides when). A trophy and
  * under three seconds of confetti; the confetti is skipped and the trophy
  * holds still under prefers-reduced-motion (app/globals.css). Closes on ×, Esc
- * or a click outside; focus moves in on open and back to where it was on close.
- * The close button is its only control, so Tab stays on it.
+ * or a click outside; focus moves in on open and, on close, to where
+ * returnFocus says. The close button is its only control, so Tab stays on it.
  */
-export function CelebrationDialog({ title, body, closeLabel, onClose }: Props) {
+export function CelebrationDialog({ title, body, closeLabel, onClose, returnFocus }: Props) {
   const titleId = useId();
   const bodyId = useId();
   const gold = useId();
@@ -29,6 +35,11 @@ export function CelebrationDialog({ title, body, closeLabel, onClose }: Props) {
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
+  // read at close time, so it sees the page as it is then
+  const returnFocusRef = useRef(returnFocus);
+  useEffect(() => {
+    returnFocusRef.current = returnFocus;
+  }, [returnFocus]);
 
   useEffect(() => {
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -45,7 +56,9 @@ export function CelebrationDialog({ title, body, closeLabel, onClose }: Props) {
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
-      if (opener?.isConnected) opener.focus();
+      const pick = returnFocusRef.current;
+      const target = pick ? pick(opener) : opener?.isConnected ? opener : null;
+      target?.focus();
     };
   }, []);
 
