@@ -1,0 +1,550 @@
+{
+  "criterion_id": "A2",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. A2 adds one step before the next angle (product owner 2026-10-09, still-missing parts; architect 2026-10-16, #7-2): after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests, and it is what id inheritance is judged on - a question whose primary target changed is a different question and takes a new id. `targets` may carry extra labels to widen reach, but a question only ever CONSUMES the label it was selected for. Same-point questions are parallel angles (direct -> situational -> more specific). A2 tags each question with its own point only, except secondary.q04, whose clause names the drift it answers (results already found are not what to look for: findings_not_plan). The parts of each clause that may be named as still missing are listed in the A2 question master's parts table, not in this file, until the bank format has a field for them (design v5, code work item 16).",
+  "sets": {
+    "questions": [
+      {
+        "id": "A2.questions.q01",
+        "en": "A research plan simply means: the research you're going to do in order to design your product. So, before you design your product, what do you need to find out through research?",
+        "zh": "research plan（研究计划）说的是：为了设计出你的产品，你打算去做哪些研究。那么，设计你的产品之前，你需要通过研究弄清楚哪些事？",
+        "in_answer_en": "① one thing related to your product that you need to find out through research ② another thing related to your product that you need to find out through research.",
+        "in_answer_zh": "① 一件和你的产品有关、要通过研究去弄清楚的事 ② 另一件和你的产品有关、要通过研究去弄清楚的事。",
+        "primary_target": "sub:questions.two_unknowns",
+        "targets": [
+          "sub:questions.two_unknowns"
+        ],
+        "in_answer_parts_en": [
+          "one thing related to your product that you need to find out through research",
+          "another thing related to your product that you need to find out through research"
+        ],
+        "in_answer_parts_zh": [
+          "一件和你的产品有关、要通过研究去弄清楚的事",
+          "另一件和你的产品有关、要通过研究去弄清楚的事"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.questions.q02",
+        "en": "Imagine your user is using your finished product. Looking at that picture, what don't you know yet that you need to find out through research?",
+        "zh": "想象你的使用者正在用你做好的产品。看着这个画面，你还有哪些事不知道，需要通过研究弄清楚？",
+        "in_answer_en": "① one thing related to your product that you need to find out through research ② another thing related to your product that you need to find out through research.",
+        "in_answer_zh": "① 一件和你的产品有关、要通过研究去弄清楚的事 ② 另一件和你的产品有关、要通过研究去弄清楚的事。",
+        "primary_target": "sub:questions.two_unknowns",
+        "targets": [
+          "sub:questions.two_unknowns"
+        ],
+        "in_answer_parts_en": [
+          "one thing related to your product that you need to find out through research",
+          "another thing related to your product that you need to find out through research"
+        ],
+        "in_answer_parts_zh": [
+          "一件和你的产品有关、要通过研究去弄清楚的事",
+          "另一件和你的产品有关、要通过研究去弄清楚的事"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.questions.q03",
+        "en": "Suppose you're about to start making the first version of your product. Finish these two sentences in your own words: \"Before I start, I need to find out…\" \"I also need to find out…\"",
+        "zh": "假设现在就要动手做你的产品的第一版。用你自己的话补完这两句：「动手之前，我得先弄清楚……」「我还得弄清楚……」",
+        "in_answer_en": "① one thing related to your product that you need to find out through research ② another thing related to your product that you need to find out through research.",
+        "in_answer_zh": "① 一件和你的产品有关、要通过研究去弄清楚的事 ② 另一件和你的产品有关、要通过研究去弄清楚的事。",
+        "primary_target": "sub:questions.two_unknowns",
+        "targets": [
+          "sub:questions.two_unknowns"
+        ],
+        "in_answer_parts_en": [
+          "one thing related to your product that you need to find out through research",
+          "another thing related to your product that you need to find out through research"
+        ],
+        "in_answer_parts_zh": [
+          "一件和你的产品有关、要通过研究去弄清楚的事",
+          "另一件和你的产品有关、要通过研究去弄清楚的事"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "primary": [
+      {
+        "id": "A2.primary.q01",
+        "en": "Primary research simply means: research you do yourself to get new information first-hand. To design your product, what research are you going to do yourself?",
+        "zh": "Primary research（一手研究）说的是：你自己动手去做、亲自拿到新信息的研究。为了设计出你的产品，你打算自己动手去做哪一项研究？",
+        "in_answer_en": "one research activity you plan to do yourself — what you'll do.",
+        "in_answer_zh": "你打算自己动手去做的一项研究，写出要做什么。",
+        "primary_target": "sub:primary.method",
+        "targets": [
+          "sub:primary.method"
+        ],
+        "in_answer_parts_en": [
+          "one research activity you plan to do yourself — what you'll do"
+        ],
+        "in_answer_parts_zh": [
+          "你打算自己动手去做的一项研究，写出要做什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.primary.q02",
+        "en": "Suppose there's a lesson this week just for you to get new information for your product yourself. What are you going to do in that lesson?",
+        "zh": "假设这周专门留出一节课，让你自己动手为你的产品拿到新信息。这节课上，你打算做什么？",
+        "in_answer_en": "one research activity you plan to do yourself — what you'll do.",
+        "in_answer_zh": "你打算自己动手去做的一项研究，写出要做什么。",
+        "primary_target": "sub:primary.method",
+        "targets": [
+          "sub:primary.method"
+        ],
+        "in_answer_parts_en": [
+          "one research activity you plan to do yourself — what you'll do"
+        ],
+        "in_answer_parts_zh": [
+          "你打算自己动手去做的一项研究，写出要做什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.primary.q03",
+        "en": "Finish this sentence in your own words: \"To design my product, one research activity I'm going to do myself is…\"",
+        "zh": "用你自己的话补完这句：「为了设计我的产品，我要自己动手去做的一项研究是……」",
+        "in_answer_en": "one research activity you plan to do yourself — what you'll do.",
+        "in_answer_zh": "你打算自己动手去做的一项研究，写出要做什么。",
+        "primary_target": "sub:primary.method",
+        "targets": [
+          "sub:primary.method"
+        ],
+        "in_answer_parts_en": [
+          "one research activity you plan to do yourself — what you'll do"
+        ],
+        "in_answer_parts_zh": [
+          "你打算自己动手去做的一项研究，写出要做什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.primary.q04",
+        "en": "If you do some research yourself for your product, what will you measure or test, who will you ask, or what will you count?",
+        "zh": "如果你要为你的产品自己动手去做一项研究，你打算测或量什么、问谁，或者数什么？",
+        "in_answer_en": "what you'll measure or test, who you'll ask, or what you'll count.",
+        "in_answer_zh": "要测或量的是什么、要问的是谁，或者要数的是什么。",
+        "primary_target": "sub:primary.what_or_who",
+        "targets": [
+          "sub:primary.what_or_who"
+        ],
+        "in_answer_parts_en": [
+          "what you'll measure or test",
+          "who you'll ask",
+          "what you'll count"
+        ],
+        "in_answer_parts_zh": [
+          "要测或量的是什么",
+          "要问的是谁",
+          "要数的是什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "any_of",
+            "group": "g1"
+          },
+          {
+            "rule": "any_of",
+            "group": "g1"
+          },
+          {
+            "rule": "any_of",
+            "group": "g1"
+          }
+        ]
+      },
+      {
+        "id": "A2.primary.q05",
+        "en": "Suppose that next week you're going to ask some people questions to get new information for your product. Who are you going to ask?",
+        "zh": "假设下周你要去问一些人，为你的产品拿到新信息。你打算去问谁？",
+        "in_answer_en": "who you'll ask.",
+        "in_answer_zh": "要问的是谁。",
+        "primary_target": "sub:primary.what_or_who",
+        "targets": [
+          "sub:primary.what_or_who"
+        ],
+        "in_answer_parts_en": [
+          "who you'll ask"
+        ],
+        "in_answer_parts_zh": [
+          "要问的是谁"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.primary.q06",
+        "en": "Finish this sentence in your own words: \"To design my product, what I'm going to measure or test myself is…\"",
+        "zh": "用你自己的话补完这句：「为了设计我的产品，我要亲自去测或量的是……」",
+        "in_answer_en": "what you'll measure or test.",
+        "in_answer_zh": "要测或量的是什么。",
+        "primary_target": "sub:primary.what_or_who",
+        "targets": [
+          "sub:primary.what_or_who"
+        ],
+        "in_answer_parts_en": [
+          "what you'll measure or test"
+        ],
+        "in_answer_parts_zh": [
+          "要测或量的是什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "id": "A2.secondary.q01",
+        "en": "Secondary research simply means: looking things up in information other people have already put together. To design your product, what kind of source are you going to look things up in?",
+        "zh": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
+        "in_answer_en": "one kind of source you plan to look things up in — which kind it is.",
+        "in_answer_zh": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。",
+        "primary_target": "sub:secondary.source_type",
+        "targets": [
+          "sub:secondary.source_type"
+        ],
+        "in_answer_parts_en": [
+          "one kind of source you plan to look things up in — which kind it is"
+        ],
+        "in_answer_parts_zh": [
+          "一类你打算去查的、别人已经整理好的资料，写出是哪一类"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.secondary.q02",
+        "en": "Suppose that while designing your product, you come across something other people have probably already researched and written down. What kind of source would you look it up in?",
+        "zh": "假设设计你的产品时，你碰上一件别人很可能已经研究过、写下来的事。你会去哪一类资料里查？",
+        "in_answer_en": "one kind of source you plan to look things up in — which kind it is.",
+        "in_answer_zh": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。",
+        "primary_target": "sub:secondary.source_type",
+        "targets": [
+          "sub:secondary.source_type"
+        ],
+        "in_answer_parts_en": [
+          "one kind of source you plan to look things up in — which kind it is"
+        ],
+        "in_answer_parts_zh": [
+          "一类你打算去查的、别人已经整理好的资料，写出是哪一类"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.secondary.q03",
+        "en": "Finish this sentence in your own words: \"To design my product, I'll look things up in…\"",
+        "zh": "用你自己的话补完这句：「为了设计我的产品，我会去……里查资料。」",
+        "in_answer_en": "one kind of source you plan to look things up in — which kind it is.",
+        "in_answer_zh": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。",
+        "primary_target": "sub:secondary.source_type",
+        "targets": [
+          "sub:secondary.source_type"
+        ],
+        "in_answer_parts_en": [
+          "one kind of source you plan to look things up in — which kind it is"
+        ],
+        "in_answer_parts_zh": [
+          "一类你打算去查的、别人已经整理好的资料，写出是哪一类"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.secondary.q04",
+        "en": "If you look things up for your product in information other people have already put together, what are you going to look for?",
+        "zh": "如果你为了设计你的产品，去查别人已经整理好的资料，你打算从里面查什么？",
+        "in_answer_en": "what you'll look for. Results you've already found don't count.",
+        "in_answer_zh": "要从资料里查的是什么。已经查到的结果不算。",
+        "primary_target": "sub:secondary.what_to_look_up",
+        "targets": [
+          "sub:secondary.what_to_look_up",
+          "findings_not_plan"
+        ],
+        "in_answer_parts_en": [
+          "what you'll look for"
+        ],
+        "in_answer_parts_zh": [
+          "要从资料里查的是什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.secondary.q05",
+        "en": "Imagine some information other people have already put together is right in front of you. To design your product, what are you going to look for in it?",
+        "zh": "想象一份别人已经整理好的资料就摆在你面前。为了设计你的产品，你要在里面查什么？",
+        "in_answer_en": "what you'll look for.",
+        "in_answer_zh": "要从资料里查的是什么。",
+        "primary_target": "sub:secondary.what_to_look_up",
+        "targets": [
+          "sub:secondary.what_to_look_up"
+        ],
+        "in_answer_parts_en": [
+          "what you'll look for"
+        ],
+        "in_answer_parts_zh": [
+          "要从资料里查的是什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.secondary.q06",
+        "en": "Finish this sentence in your own words: \"To design my product, I'm going to look things up to find out…\"",
+        "zh": "用你自己的话补完这句：「为了设计我的产品，我去查资料，是想查清楚……」",
+        "in_answer_en": "what you'll look for.",
+        "in_answer_zh": "要从资料里查的是什么。",
+        "primary_target": "sub:secondary.what_to_look_up",
+        "targets": [
+          "sub:secondary.what_to_look_up"
+        ],
+        "in_answer_parts_en": [
+          "what you'll look for"
+        ],
+        "in_answer_parts_zh": [
+          "要从资料里查的是什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "purpose": [
+      {
+        "id": "A2.purpose.q01",
+        "en": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
+        "zh": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
+        "in_answer_en": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method.",
+        "in_answer_zh": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。",
+        "primary_target": "sub:purpose.use_for_solution",
+        "targets": [
+          "sub:purpose.use_for_solution"
+        ],
+        "in_answer_parts_en": [
+          "what the answer will help you decide about your product (including sizes and amounts)",
+          "which option it will help you choose or rule out",
+          "which part of the problem it will help you solve"
+        ],
+        "in_answer_parts_zh": [
+          "这个答案会帮你定下产品的哪一样（包括尺寸、数量）",
+          "帮你在几种做法里选出或排除哪一种",
+          "帮你解决你要解决的问题的哪一部分"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "any_of",
+            "group": "g1"
+          },
+          {
+            "rule": "any_of",
+            "group": "g1"
+          },
+          {
+            "rule": "any_of",
+            "group": "g1"
+          }
+        ]
+      },
+      {
+        "id": "A2.purpose.q02",
+        "en": "Suppose you're halfway through designing your product and can't decide between a few options. If research helps you find something out, which option will that answer help you choose or rule out?",
+        "zh": "假设你的产品设计到一半，你在几种做法之间拿不定主意。如果研究帮你弄清了一件事，这个答案会帮你选出或者排除哪一种做法？",
+        "in_answer_en": "which option the answer will help you choose or rule out.",
+        "in_answer_zh": "这个答案会帮你在几种做法里选出或排除哪一种。",
+        "primary_target": "sub:purpose.use_for_solution",
+        "targets": [
+          "sub:purpose.use_for_solution"
+        ],
+        "in_answer_parts_en": [
+          "which option the answer will help you choose or rule out"
+        ],
+        "in_answer_parts_zh": [
+          "这个答案会帮你在几种做法里选出或排除哪一种"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.purpose.q03",
+        "en": "Finish this sentence in your own words: \"Once research helps me find out…, I'll be able to decide my product's…\"",
+        "zh": "用你自己的话补完这句：「等研究帮我弄清了……，我就能定下我的产品的……」",
+        "in_answer_en": "what the answer will help you decide about your product (including sizes and amounts).",
+        "in_answer_zh": "这个答案会帮你定下产品的哪一样（包括尺寸、数量）。",
+        "primary_target": "sub:purpose.use_for_solution",
+        "targets": [
+          "sub:purpose.use_for_solution"
+        ],
+        "in_answer_parts_en": [
+          "what the answer will help you decide about your product (including sizes and amounts)"
+        ],
+        "in_answer_parts_zh": [
+          "这个答案会帮你定下产品的哪一样（包括尺寸、数量）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "priority": [
+      {
+        "id": "A2.priority.q01",
+        "en": "To prioritize simply means: to decide which research activity comes first, or which one matters more. If you're going to do several research activities for your product, which one comes first, or matters more?",
+        "zh": "Prioritize（排出先后或轻重）说的是：分出哪项研究先做、哪项更要紧。如果你要为你的产品做几项研究，哪一项要先做，或者更要紧？",
+        "in_answer_en": "which research activity comes first and which comes later, or which research activity matters more and which matters less.",
+        "in_answer_zh": "哪项研究先做、哪项后做，或者哪项研究更要紧、哪项没那么要紧。",
+        "primary_target": "sub:priority.order",
+        "targets": [
+          "sub:priority.order"
+        ],
+        "in_answer_parts_en": [
+          "which research activity comes first and which comes later",
+          "which research activity matters more and which matters less"
+        ],
+        "in_answer_parts_zh": [
+          "哪项研究先做、哪项后做",
+          "哪项研究更要紧、哪项没那么要紧"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "any_of",
+            "group": "g1"
+          },
+          {
+            "rule": "any_of",
+            "group": "g1"
+          }
+        ]
+      },
+      {
+        "id": "A2.priority.q02",
+        "en": "Suppose you have more than one research activity to do for your product, but there's only time to do one of them first. Which one will you do first, and which one after that?",
+        "zh": "假设你要为你的产品做的研究不止一项，可时间只够你先做其中一项。你会先做哪一项，之后再做哪一项？",
+        "in_answer_en": "which research activity comes first and which comes later.",
+        "in_answer_zh": "哪项研究先做、哪项后做。",
+        "primary_target": "sub:priority.order",
+        "targets": [
+          "sub:priority.order"
+        ],
+        "in_answer_parts_en": [
+          "which research activity comes first and which comes later"
+        ],
+        "in_answer_parts_zh": [
+          "哪项研究先做、哪项后做"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A2.priority.q03",
+        "en": "Finish this sentence in your own words: \"Of the research I'm going to do, the one that matters most is…, and one that matters less is…\"",
+        "zh": "用你自己的话补完这句：「我要做的几项研究里，最要紧的是……，没那么要紧的是……」",
+        "in_answer_en": "which research activity matters more and which matters less.",
+        "in_answer_zh": "哪项研究更要紧、哪项没那么要紧。",
+        "primary_target": "sub:priority.order",
+        "targets": [
+          "sub:priority.order"
+        ],
+        "in_answer_parts_en": [
+          "which research activity matters more and which matters less"
+        ],
+        "in_answer_parts_zh": [
+          "哪项研究更要紧、哪项没那么要紧"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}

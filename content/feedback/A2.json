@@ -1,0 +1,426 @@
+{
+  "criterion_id": "A2",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "A2 scan-path rows. Each line states only what its trigger guarantees (design v5, section 5). No row asserts anything about the root checkpoint: the two anchor branches carry the same sentence on purpose, because the root can be skipped or confirmed from an answer. The uncertain branches are reached only when no judgment ran (AI unavailable, or the demo channel), so they say exactly that.",
+      "by_cause": {
+        "questions.model_uncertain": "Things that might need finding out were mentioned, but two things to find out through research weren't confirmed.",
+        "primary.model_uncertain": "Something that might be first-hand research was mentioned, but a piece of research you plan to do, saying what it will find out or who it will ask, wasn't confirmed.",
+        "secondary.model_uncertain": "Looking things up was mentioned, but one item that names both the kind of source and what you'll look for wasn't confirmed.",
+        "purpose.model_uncertain": "Why an answer matters was mentioned, but what a research answer will be used for in your design wasn't confirmed.",
+        "priority.model_uncertain": "Something about order or importance was detected, but which research comes first or matters more wasn't confirmed.",
+        "primary.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "secondary.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "*.span_verification_failed": "The sentence this judgment quoted wasn't found in the draft you scanned, so this checkpoint counts as not confirmed.",
+        "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
+        "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "The sentence this judgment quoted wasn't found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "all five checkpoints missing on a draft that is not short; overrides every other row line. The questions row adds one conditional next step.",
+        "questions": "Nothing to find out through research was detected. If what you pasted isn't the text of your research plan, or the plan is in a screenshot, copy the plan's text in and scan again.",
+        "primary": "No research you plan to do yourself was detected.",
+        "secondary": "No plan to look things up was detected.",
+        "purpose": "Nothing was detected about what the research answers will be used for in your design.",
+        "priority": "No order or priority between pieces of research was detected."
+      },
+      "questions": {
+        "missing": {
+          "anchor_na": "Nothing to find out through research was detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+          "findings_not_plan": "Research results were detected; a result doesn't count as something to find out.",
+          "not_research": "A design requirement, or a choice that's yours to make, was detected; neither counts as something to find out through research.",
+          "off_project": "Questions that don't mention your product, your user or where it's used were detected; questions like that don't count."
+        }
+      },
+      "primary": {
+        "missing": {
+          "anchor_satisfied": "No research you plan to do yourself was detected.",
+          "anchor_unsatisfied": "No research you plan to do yourself was detected."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+          "findings_not_plan": "Research results were detected; results don't count as research you plan to do.",
+          "not_research": "A design requirement or a design step was detected; that doesn't count as research to do."
+        }
+      },
+      "secondary": {
+        "missing": {
+          "anchor_satisfied": "No plan to look things up was detected.",
+          "anchor_unsatisfied": "No plan to look things up was detected."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+          "findings_not_plan": "Research results were detected; results don't count as research you plan to do."
+        }
+      },
+      "purpose": {
+        "missing": {
+          "anchor_satisfied": "Nothing was detected about what the research answers will be used for in your design.",
+          "anchor_unsatisfied": "Nothing was detected about what the research answers will be used for in your design."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+          "findings_not_plan": "A use that rests on a result already found was detected; a use like that doesn't count for this checkpoint.",
+          "off_project": "A use that isn't about designing your product was detected; a use like that doesn't count."
+        }
+      },
+      "priority": {
+        "missing": {
+          "anchor_satisfied": "No order or priority between pieces of research was detected.",
+          "anchor_unsatisfied": "No order or priority between pieces of research was detected."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+          "findings_not_plan": "Research results were detected; results don't count as research you plan to do."
+        }
+      }
+    },
+    "zh": {
+      "_when": "A2 扫描路径的行句。每句只说触发条件保证的事（设计 v5 第五节）。行句不对第 1 格的状态下断言：两支锚点句故意写成同一句，因为第 1 格可能被跳过，或者靠回答确认。uncertain 那几支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。",
+      "by_cause": {
+        "questions.model_uncertain": "提到了可能要去弄清的事，但没能确认有两件要通过研究去弄清楚的事。",
+        "primary.model_uncertain": "提到了可能算自己动手的研究，但没能确认有一项你打算去做、也写出了会得到什么或问谁的研究。",
+        "secondary.model_uncertain": "提到了查资料，但没能确认有一项同时写出了去哪类资料里查、要查什么。",
+        "purpose.model_uncertain": "提到了答案为什么要紧，但没能确认研究的答案拿来在设计里做什么。",
+        "priority.model_uncertain": "检测到了和先后或重要程度有关的写法，但没能确认研究之间分出了先后或轻重。",
+        "primary.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "secondary.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "*.span_verification_failed": "这次判断引用的那句话，在扫描的那份草稿里没找到，这一格按没确认算。",
+        "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",
+        "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这次判断引用的那句话在你的回答里没找到，这一格按没确认算。",
+        "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "五格全是还没完成、草稿又不算短时出这一套，盖过别的行句；第 1 格那句多一句「如果贴进来的不是研究计划那部分」的下一步。",
+        "questions": "没检测到要通过研究去弄清楚的事。如果贴进来的不是研究计划的文字，或者计划在截图里，把计划那部分的文字复制进来再扫描一次。",
+        "primary": "没检测到你打算自己去做的研究。",
+        "secondary": "没检测到你打算去查的资料。",
+        "purpose": "没检测到研究的答案拿来在设计里做什么。",
+        "priority": "没检测到研究之间的先后或轻重。"
+      },
+      "questions": {
+        "missing": {
+          "anchor_na": "没检测到要通过研究去弄清楚的事。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+          "findings_not_plan": "检测到了研究结果，结果不算要去弄清的事。",
+          "not_research": "检测到了设计要求，或者自己就能决定的选择，这些不是要通过研究去弄清楚的事。",
+          "off_project": "检测到了没有提到你的产品、使用者或使用场景的问题，这样的问题不算。"
+        }
+      },
+      "primary": {
+        "missing": {
+          "anchor_satisfied": "没检测到你打算自己去做的研究。",
+          "anchor_unsatisfied": "没检测到你打算自己去做的研究。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+          "findings_not_plan": "检测到了研究结果，这些不算打算做的研究。",
+          "not_research": "检测到了设计要求或设计上要做的事，这些不算要去做的研究。"
+        }
+      },
+      "secondary": {
+        "missing": {
+          "anchor_satisfied": "没检测到你打算去查的资料。",
+          "anchor_unsatisfied": "没检测到你打算去查的资料。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+          "findings_not_plan": "检测到了研究结果，这些不算打算做的研究。"
+        }
+      },
+      "purpose": {
+        "missing": {
+          "anchor_satisfied": "没检测到研究的答案拿来在设计里做什么。",
+          "anchor_unsatisfied": "没检测到研究的答案拿来在设计里做什么。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+          "findings_not_plan": "检测到了从已经查到的结果推出来的用处，这样的用处不算这一格要的。",
+          "off_project": "检测到了不是用在设计你的产品上的用处，这样的用处不算。"
+        }
+      },
+      "priority": {
+        "missing": {
+          "anchor_satisfied": "没检测到研究之间的先后或轻重。",
+          "anchor_unsatisfied": "没检测到研究之间的先后或轻重。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+          "findings_not_plan": "检测到了研究结果，这些不算打算做的研究。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "A2 answer-path line per checkpoint. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "questions": "Your answer was read, but two things to find out through research aren't confirmed yet. The checkpoint stays open.",
+      "primary": "Your answer was read, but a piece of research you plan to do yourself, with what it will find out or who it will ask, isn't confirmed yet. The checkpoint stays open.",
+      "secondary": "Your answer was read, but the kind of source you'll look things up in, and what you'll look for, aren't confirmed yet. The checkpoint stays open.",
+      "purpose": "Your answer was read, but what a research answer will be used for in your design isn't confirmed yet. The checkpoint stays open.",
+      "priority": "Your answer was read, but which research comes first or matters more isn't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "questions": "已读取你的回答，其中还没能确认两件要通过研究去弄清楚的事。这一格还开着。",
+      "primary": "已读取你的回答，其中还没能确认一项你打算自己去做的研究，以及它会得到什么或问谁。这一格还开着。",
+      "secondary": "已读取你的回答，其中还没能确认你打算去哪类资料里查、要查什么。这一格还开着。",
+      "purpose": "已读取你的回答，其中还没能确认研究的答案拿来在设计里做什么。这一格还开着。",
+      "priority": "已读取你的回答，其中还没能确认研究之间的先后或轻重。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "A2 Summary line under each open row: what the research plan needs to show for this checkpoint. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "questions": "The research plan first needs to say what you plan to find out through research.",
+      "primary": "The research plan needs a piece of research you'll do yourself, and what it will find out or who it will ask.",
+      "secondary": "The research plan needs to say what kind of source you'll look things up in, and what you'll look for.",
+      "purpose": "The research plan needs to say what the research answers will be used for in your design.",
+      "priority": "The research plan needs to show which research comes first, or which matters more."
+    },
+    "zh": {
+      "questions": "研究计划先要写出你要通过研究弄清哪些事。",
+      "primary": "研究计划里要有一项你打算自己去做的研究，并写出它会得到什么或问谁。",
+      "secondary": "去哪类资料里查、要查什么，研究计划里都要写出来。",
+      "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
+      "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "questions": "✅  Research Questions complete\nYou've written more than one thing related to your product that you need to find out through research.\nThe criterion wants a research plan to start from what needs finding out, so the research has a direction.",
+      "primary": "✅  Primary Research complete\nYou've written a piece of research you'll do yourself, and what it will find out or who it will ask.\nThe criterion wants primary research in the plan: getting new information first-hand.",
+      "secondary": "✅  Secondary Research complete\nYou've written what kind of source you'll look things up in, and what you'll look for.\nThe criterion also wants secondary research: looking things up in what others have already put together.",
+      "purpose": "✅  Why You Need the Answer complete\nYou've written what an answer from your research will be used for in your design.\nThe criterion wants research that's needed to develop a solution, and saying what the answer is for shows why it's needed.",
+      "priority": "✅  What Comes First complete\nYou've shown which research comes first or matters more.\nThe criterion wants more than a list of research: it wants it prioritized."
+    },
+    "zh": {
+      "questions": "✅  要弄清什么问题 已完成\n你写出了要通过研究去弄清楚、和你的产品有关的事，不止一件。\n标准要研究计划先说出需要靠研究弄清的事，研究才有方向。",
+      "primary": "✅  自己动手的研究 已完成\n你写出了一项你打算自己去做的研究，也写出了它会得到什么或问谁。\n标准要计划里有一手研究（primary research），也就是亲自去拿到新信息的研究。",
+      "secondary": "✅  查资料 已完成\n你写出了打算去哪类资料里查，也写出了要查什么。\n标准也要二手研究（secondary research），也就是去查别人已经整理好的资料。",
+      "purpose": "✅  为什么需要这个答案 已完成\n你写出了研究的答案拿来在设计里做什么。\n标准要的是做出方案需要的研究；说清答案用在哪，才看得出为什么需要它。",
+      "priority": "✅  哪个先做 已完成\n你分出了研究之间的先后或轻重。\n标准不只要列出研究，还要排出先后轻重（prioritize）。"
+    }
+  },
+  "answer_copy_table": {
+    "questions": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all five checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "primary": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all five checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "secondary": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all five checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "purpose": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all five checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "priority": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all five checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "All five checkpoints for your research plan are confirmed, and each one has words in your draft behind it.",
+      "sep": " ",
+      "close": "Read it through once more, and check that each piece of research in it is one you really plan to do."
+    },
+    "zh": {
+      "lead": "研究计划的五个检查点都确认了，每一项在草稿里都有对应的话。",
+      "sep": "",
+      "close": "自己再从头读一遍，看看计划里的每一项研究，是不是你真打算去做的。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.questions.model_uncertain": [
+      "sub:questions.two_unknowns"
+    ],
+    "by_cause.primary.model_uncertain": [
+      "sub:primary.method",
+      "sub:primary.what_or_who"
+    ],
+    "by_cause.secondary.model_uncertain": [
+      "sub:secondary.source_type",
+      "sub:secondary.what_to_look_up"
+    ],
+    "by_cause.purpose.model_uncertain": [
+      "sub:purpose.use_for_solution"
+    ],
+    "by_cause.priority.model_uncertain": [
+      "sub:priority.order"
+    ],
+    "by_cause.primary.elements_unlinked": [],
+    "by_cause.secondary.elements_unlinked": [],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.artifact_reference": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.shared.artifact_reference": [],
+    "low_information_row": [],
+    "cold_start.questions": [
+      "sub:questions.two_unknowns"
+    ],
+    "cold_start.primary": [
+      "sub:primary.method",
+      "sub:primary.what_or_who"
+    ],
+    "cold_start.secondary": [
+      "sub:secondary.source_type",
+      "sub:secondary.what_to_look_up"
+    ],
+    "cold_start.purpose": [
+      "sub:purpose.use_for_solution"
+    ],
+    "cold_start.priority": [
+      "sub:priority.order"
+    ],
+    "questions.missing.anchor_na": [
+      "sub:questions.two_unknowns"
+    ],
+    "questions.uncertain.anchor_na": [],
+    "questions.reason_codes.template_echo": [],
+    "questions.reason_codes.findings_not_plan": [],
+    "questions.reason_codes.not_research": [],
+    "questions.reason_codes.off_project": [],
+    "primary.missing.anchor_satisfied": [
+      "sub:primary.method",
+      "sub:primary.what_or_who"
+    ],
+    "primary.uncertain.anchor_satisfied": [],
+    "primary.missing.anchor_unsatisfied": [
+      "sub:primary.method",
+      "sub:primary.what_or_who"
+    ],
+    "primary.uncertain.anchor_unsatisfied": [],
+    "primary.reason_codes.template_echo": [],
+    "primary.reason_codes.findings_not_plan": [],
+    "primary.reason_codes.not_research": [],
+    "secondary.missing.anchor_satisfied": [
+      "sub:secondary.source_type",
+      "sub:secondary.what_to_look_up"
+    ],
+    "secondary.uncertain.anchor_satisfied": [],
+    "secondary.missing.anchor_unsatisfied": [
+      "sub:secondary.source_type",
+      "sub:secondary.what_to_look_up"
+    ],
+    "secondary.uncertain.anchor_unsatisfied": [],
+    "secondary.reason_codes.template_echo": [],
+    "secondary.reason_codes.findings_not_plan": [],
+    "purpose.missing.anchor_satisfied": [
+      "sub:purpose.use_for_solution"
+    ],
+    "purpose.uncertain.anchor_satisfied": [],
+    "purpose.missing.anchor_unsatisfied": [
+      "sub:purpose.use_for_solution"
+    ],
+    "purpose.uncertain.anchor_unsatisfied": [],
+    "purpose.reason_codes.template_echo": [],
+    "purpose.reason_codes.findings_not_plan": [],
+    "purpose.reason_codes.off_project": [],
+    "priority.missing.anchor_satisfied": [
+      "sub:priority.order"
+    ],
+    "priority.uncertain.anchor_satisfied": [],
+    "priority.missing.anchor_unsatisfied": [
+      "sub:priority.order"
+    ],
+    "priority.uncertain.anchor_unsatisfied": [],
+    "priority.reason_codes.template_echo": [],
+    "priority.reason_codes.findings_not_plan": [],
+    "revise.questions": [
+      "sub:questions.two_unknowns"
+    ],
+    "revise.primary": [
+      "sub:primary.method",
+      "sub:primary.what_or_who"
+    ],
+    "revise.secondary": [
+      "sub:secondary.source_type",
+      "sub:secondary.what_to_look_up"
+    ],
+    "revise.purpose": [
+      "sub:purpose.use_for_solution"
+    ],
+    "revise.priority": [
+      "sub:priority.order"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

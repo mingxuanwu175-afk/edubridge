@@ -5,7 +5,7 @@ import { CriterionSchema, JudgmentRulesSchema } from "@/lib/types";
 import { allClearHits, anchorBranchHits, anchorHits, angleHits, thresholdHits } from "./helpers/pack-guards";
 
 /** Each registered board's question total. A board missing here fails the build (A2 code order, item 1). */
-const QUESTION_TOTALS: Record<string, number> = { A1: 34 };
+const QUESTION_TOTALS: Record<string, number> = { A1: 34, A2: 21 };
 
 /**
  * Content integrity: the registry zod-parses every JSON at import, so simply
