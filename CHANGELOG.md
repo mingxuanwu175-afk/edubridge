@@ -4,6 +4,22 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### A2 code base: boards side by side, a fuse that counts only new dots, and the "still missing" hint (2026-10-16)
+
+The architect's A2 code order (third version, with its first addendum), released by the architect's 「开始」 under the product owner's two 2026-10-16 messages in the builder's chat: 10:36 (this build's four orders; push once each order's gates pass) and 17:10 (the judgment changes those orders name). Nothing here registers A2 — the next order lands its pack — so A1 is still the only board: its page reads as before, and its recording and replay were byte-identical after every item. Item 11 is a judgment change, for questions with parts only (A1 has none); items 1–10 are not. The A1 regression battle (scan ×3, answers ×3) runs in the next order, after every shared change and before A2's battles. Not pushed: these commits go out with the next order's, once its gate table passes.
+- **1 · Shared guards run on every board** (`badac86`). The red lines, content checks, answer copy table and denial table each live once in `test/helpers/pack-guards.ts` and run over every registered board; A1's assertions are unchanged. The FP gate takes the gate set and points as arguments; regate read every historical column again (5/5, the three regate files unchanged apart from line endings).
+- **2 · Each board keeps its own session** (`ac604b2`): its own storage key (A1 keeps the old one), a restored session takes the URL's language, and Start over clears only the current board.
+- **3 · Board picker and 15 interface keys** (`f22594d`): `?board=` picks the board (an unknown id opens A1); the picker renders only with two or more boards. The 15 keys were landed by the staging merge script, hash-checked before and after.
+- **4 · The language switch keeps the board in the URL** (`732d0be`).
+- **5 · Per-board tab title and page description** (`bbf17b9`).
+- **6 · Per-board genre note, teacher-selector line and degraded banner** (`7bbe157`).
+- **7 · A board's two standing lines** — green is not the teacher's mark, and what this tool cannot see — under the progress bar and at the top of the Summary, never in the all-green dialog (`ac174db`).
+- **8 · The all-green celebration across two boards**: two walk tests, no product code (`4c8f0ab`).
+- **9 · A lit single dot on a row that is not confirmed** says the dot is confirmed and the checkpoint as a whole is not (`f90666a`). Display only.
+- **10 · The steps after a judgment move to `lib/answer-continuation.ts`** (`fcc3375`), so the route and the next order's answer runner run the same code. A per-board switch, `orchestration.fuse_newly_lit_only`, counts only a dot the board did not already show as progress, stops a checkpoint after three answers in a row without one, and lets stopped checkpoints step aside from "start here". A1 does not set it.
+- **11 · 「19细」甲, the "still missing" hint** (`7473a96`). A question may carry its "what to include" split into parts. After a plain miss on its first answer, while the checkpoint is still asked about and is the next card, its target not yet lit and with time left, a second call (`lib/ai/answer-hint.ts`) names which parts are missing, by id. The host shows those parts word for word in a fixed frame, and the same question comes back once. The judgment call is untouched. **Judgment change** for questions with parts; its battle is the A2 answer family in the next order.
+- **Checks:** `npm test` passed (1904; the 6 skipped are the paid battle runners, as before); `npm run typecheck`, `npm run lint` (no new warnings) and `npm run build` passed. Every new test was shown to bite, either red on the code before it or under a deliberate breakage that was then restored. The privacy scan of every line these commits add found 0 hits.
+
 ### The all-green dialog's follow-up: one sentence, and focus back to the confirmed requirement (2026-10-16)
 
 Display only: no judgment, prompt, merge, gate or content JSON changed, so no battle ran. The architect sent the order; it went ahead under the product owner's 2026-10-16 authorization, typed in the builder's chat, that the architect's 「开始」 releases this build's orders.
