@@ -25,7 +25,7 @@
         "primary": "No research you plan to do yourself was detected.",
         "secondary": "No plan to look things up was detected.",
         "purpose": "Nothing was detected about what the research answers will be used for in your design.",
-        "priority": "No order or priority between pieces of research was detected."
+        "priority": "This tool hasn't yet confirmed which research comes first or matters more."
       },
       "questions": {
         "missing": {
@@ -87,8 +87,8 @@
       },
       "priority": {
         "missing": {
-          "anchor_satisfied": "No order or priority between pieces of research was detected.",
-          "anchor_unsatisfied": "No order or priority between pieces of research was detected."
+          "anchor_satisfied": "This tool hasn't yet confirmed which research comes first or matters more.",
+          "anchor_unsatisfied": "This tool hasn't yet confirmed which research comes first or matters more."
         },
         "uncertain": {
           "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
@@ -123,7 +123,7 @@
         "primary": "没检测到你打算自己去做的研究。",
         "secondary": "没检测到你打算去查的资料。",
         "purpose": "没检测到研究的答案拿来在设计里做什么。",
-        "priority": "没检测到研究之间的先后或轻重。"
+        "priority": "本工具还没确认哪项先做、哪项更要紧。"
       },
       "questions": {
         "missing": {
@@ -185,8 +185,8 @@
       },
       "priority": {
         "missing": {
-          "anchor_satisfied": "没检测到研究之间的先后或轻重。",
-          "anchor_unsatisfied": "没检测到研究之间的先后或轻重。"
+          "anchor_satisfied": "本工具还没确认哪项先做、哪项更要紧。",
+          "anchor_unsatisfied": "本工具还没确认哪项先做、哪项更要紧。"
         },
         "uncertain": {
           "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",

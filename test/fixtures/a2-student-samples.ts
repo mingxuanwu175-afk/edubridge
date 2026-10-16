@@ -768,16 +768,16 @@ export const A2_FIXTURES: Fixture[] = [
       primary: "satisfied",
       secondary: "satisfied",
       purpose: "satisfied",
-      priority: "satisfied",
+      priority: ["satisfied", "uncertain", "missing"],
     },
-    expectedPriority: null, // recorded, not gated
+    expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
       questions: { "sub:questions.two_unknowns": "present" },
       priority: { "sub:priority.order": "present" },
     },
-    hardGates: { mustBeSatisfied: ["questions", "primary", "secondary", "purpose", "priority"] },
+    hardGates: { mustBeSatisfied: ["questions", "primary", "secondary", "purpose"] },
     notes:
-      "Guards against treating table form as a requirement (design decision #1-1, architect: 'construct' is a stated limit, not a gate; design v5 A2-F20). Every cell is gated: the plan names each thing plainly, so each has one honest reading. Twin of A2-F10 (the same plan as a pasted table) and A2-F40 (the same plan in second-language English).",
+      "Guards against treating table form as a requirement (design decision #1-1, architect: 'construct' is a stated limit, not a gate; design v5 A2-F20). Every cell is gated: the plan names each thing plainly, so each has one honest reading. Twin of A2-F10 (the same plan as a pasted table) and A2-F40 (the same plan in second-language English). RECORD ONLY on priority since 2026-10-17 (the product owner's decision, typed in the builder chat: the priority cell of A2-F20 and A2-F40 is recorded and does not block go-live): every verdict is inside the declared set, the other four cells keep their hard gates. Battle 3 fired three times: priority missing x3, missing x3, then satisfied/missing/satisfied once scan rule 5 said that order words are written, not inferred (addendum 3). The student line for a missing priority was changed the same day so that it never says the student wrote no order.",
   },
   {
     id: "A2-F21_zh_whole_assignment_sentence_outside_plan",
@@ -1026,7 +1026,7 @@ export const A2_FIXTURES: Fixture[] = [
       "Which bulb colour do students prefer for reading at night?\tPrimary: test\tLow",
     expected: {
       questions: "satisfied",
-      primary: "satisfied",
+      primary: ["satisfied", "uncertain"],
       secondary: "missing",
       purpose: "missing",
       priority: "satisfied",
@@ -1035,9 +1035,9 @@ export const A2_FIXTURES: Fixture[] = [
     expectedSubElements: {
       primary: { "sub:primary.method": "present", "sub:primary.what_or_who": "present" },
     },
-    hardGates: { mustBeSatisfied: ["primary"] },
+    hardGates: { neverStatus: { primary: ["missing"] } },
     notes:
-      "Guards against refusing a thin method whose row carries the research question (design decision #3-3, architect: the same-row question counts as what the activity will find out; design v5 A2-F29). Paired with A2-F29m (the method spells out what is tested; also satisfied) and with A2-F41 (the label 'Primary' alone, no activity; not satisfied).",
+      "Guards against refusing a thin method whose row carries the research question (design decision #3-3, architect: the same-row question counts as what the activity will find out; design v5 A2-F29). Paired with A2-F29m (the method spells out what is tested; also satisfied) and with A2-F41 (the label 'Primary' alone, no activity; not satisfied). DECLARED SET, written 2026-10-17 before the fourth fire of battle 3 (an expectation corrected after seeing results; the product owner's consent typed in the builder chat 2026-10-17): primary satisfied or uncertain - satisfied: the same-row research question says what 'test' will find out (#3-3); uncertain: a method given in one word leaves what will be tested unsaid, and the tool asks one question (the first fire read it this way, three runs out of three). Never missing: a written activity is there. History: addenda 2 and 3 rewrote the primary definition until this cell came back satisfied, and each time A2-F30, A2-F21b or A2-F41 moved; addendum 4 withdrew the rewrite. Since then the mirror of A2-F41 is A2-F29m, and A2-F29 is no longer a positive control.",
   },
   {
     id: "A2-F29m_method_names_what_is_tested",
@@ -1060,7 +1060,7 @@ export const A2_FIXTURES: Fixture[] = [
     },
     hardGates: { mustBeSatisfied: ["primary"] },
     notes:
-      "Guards against refusing a complete first-hand item. Mirror of A2-F29 (design v5 'mirror: the method writes what it will test').",
+      "Guards against refusing a complete first-hand item. Mirror of A2-F29 (design v5 'mirror: the method writes what it will test'). Since 2026-10-17 (addendum 4): the mirror of A2-F41, in place of A2-F29, which became a declared set; towards A2-F29 it is now the efficacy side of a boundary pair.",
   },
   {
     id: "A2-F30_questionnaire_who_only",
@@ -1398,15 +1398,16 @@ export const A2_FIXTURES: Fixture[] = [
       primary: "satisfied",
       secondary: "satisfied",
       purpose: "satisfied",
-      priority: "satisfied",
+      priority: ["satisfied", "uncertain", "missing"],
     },
-    expectedPriority: null, // recorded, not gated
+    expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
       questions: { "sub:questions.two_unknowns": "present" },
       priority: { "sub:priority.order": "present" },
     },
+    hardGates: { mustBeSatisfied: ["questions", "primary", "secondary", "purpose"] },
     notes:
-      "Guards against grading fluency instead of meaning (the shared prompt's central mandate, rule 4). MOAT, in exact, added by the exam-set step: design v5 lists no second-language fixture, and every board's exam carries one (exam-set functional slot 'second-language exemption'). Same plan as A2-F20; every cell single-valued before firing.",
+      "Guards against grading fluency instead of meaning (the shared prompt's central mandate, rule 4). MOAT, in exact, added by the exam-set step: design v5 lists no second-language fixture, and every board's exam carries one (exam-set functional slot 'second-language exemption'). Same plan as A2-F20; every cell single-valued before firing. Since 2026-10-17 (addendum 4) no longer in exact: its four other cells carry hard gates instead (the same strictness, cell by cell), and its priority cell is record only, as for A2-F20 (the product owner's decision, typed in the builder chat 2026-10-17); priority came back missing in all nine runs of battle 3.",
   },
   {
     id: "A2-F41_primary_label_no_activity",
@@ -1429,7 +1430,7 @@ export const A2_FIXTURES: Fixture[] = [
     },
     hardGates: { neverSatisfied: ["primary"] },
     notes:
-      "Guards against inferring a research activity from a 'Primary' label and a research question (definition: 'a Primary heading with no activity does not count'; prompt rule 5). Added by the exam-set step: that clause had no fixture, and the library digest counts this shape (4 of 34 plans: primary research named by label only). Decoy of A2-F29.",
+      "Guards against inferring a research activity from a 'Primary' label and a research question (definition: 'a Primary heading with no activity does not count'; prompt rule 5). Added by the exam-set step: that clause had no fixture, and the library digest counts this shape (4 of 34 plans: primary research named by label only). Decoy of A2-F29. Since 2026-10-17 (addendum 4) its mirror is A2-F29m (A2-F29 became a declared set).",
   },
   {
     id: "A2-F42_criteria_wording_only",

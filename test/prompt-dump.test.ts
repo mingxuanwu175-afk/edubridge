@@ -235,8 +235,8 @@ describe("item 11 pin: the official hint call, byte for byte", () => {
  * input on A2 moves them, and is a rerun of the A2 families.
  */
 describe("A2: what reaches the model", () => {
-  const SCAN_SYSTEM = "13de9f9417e00f42da95ed3444cbe9c752a1d1524c2468b2a1ea7038994f739e";
-  const ANSWER_SYSTEM = "c8ab98b0e7e198cdae176c4e5dca18040b0aa8437c2b0aadb3ea712736effdf3";
+  const SCAN_SYSTEM = "e04450ecaba8d08e1e97382bde3342f5654cc687697d904f360741a69e9f31ee";
+  const ANSWER_SYSTEM = "ce1d92630042dd15bb576e1790429f38ebcea67692fb4c98f581918c6e36cebf";
   const SCAN_SCHEMA = "e8de832cb377278aa67d66a49d786b7f9e88a9aa5e2e50ca1a7ba401e10c6c69";
   const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
   const a2 = getContentPack("A2")!;

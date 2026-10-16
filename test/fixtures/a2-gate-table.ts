@@ -50,8 +50,8 @@ export const A2_FP_GATE = new Set<string>([
   "A2-F42_criteria_wording_only",
 ]);
 
-/** Moat fixtures: exact 5/5 every run (the commonest real paste; the second-language exemption). */
-export const A2_EXACT = new Set<string>(["A2-F3c_template_half_filled", "A2-F40_second_language_twin_of_F20"]);
+/** Moat fixtures: exact 5/5 every run (the commonest real paste). The second-language exemption, A2-F40, left this set on 2026-10-17: its four other cells are hard-gated, its priority cell record only. */
+export const A2_EXACT = new Set<string>(["A2-F3c_template_half_filled"]);
 
 /** Withdraw-and-rewrite tripwires: the boundary sentence each one protects, and its cells. */
 export const A2_TRIPWIRES: Record<string, { protects: string; cells: string[] }> = {
@@ -172,9 +172,9 @@ export const A2_PAIRS: Array<{ id: string; with: string; role: string }> = [
   { id: "A2-F20_prose_plan", with: "A2-F40_second_language_twin_of_F20", role: "twin" },
   { id: "A2-F21_zh_whole_assignment_sentence_outside_plan", with: "A2-F21b_zh_same_sentence_inside_plan", role: "efficacy" },
   { id: "A2-F21b_zh_same_sentence_inside_plan", with: "A2-F21_zh_whole_assignment_sentence_outside_plan", role: "boundary" },
-  { id: "A2-F29_thin_method_same_row_question", with: "A2-F29m_method_names_what_is_tested", role: "positive_control" },
-  { id: "A2-F29_thin_method_same_row_question", with: "A2-F41_primary_label_no_activity", role: "mirror" },
-  { id: "A2-F29m_method_names_what_is_tested", with: "A2-F29_thin_method_same_row_question", role: "mirror" },
+  { id: "A2-F29_thin_method_same_row_question", with: "A2-F29m_method_names_what_is_tested", role: "boundary" },
+  { id: "A2-F29m_method_names_what_is_tested", with: "A2-F29_thin_method_same_row_question", role: "efficacy" },
+  { id: "A2-F29m_method_names_what_is_tested", with: "A2-F41_primary_label_no_activity", role: "mirror" },
   { id: "A2-F30_questionnaire_who_only", with: "A2-F30m_questionnaire_with_questions", role: "positive_control" },
   { id: "A2-F30_questionnaire_who_only", with: "A2-F43_questionnaire_items_only", role: "mirror" },
   { id: "A2-F30m_questionnaire_with_questions", with: "A2-F30_questionnaire_who_only", role: "mirror" },
@@ -183,7 +183,7 @@ export const A2_PAIRS: Array<{ id: string; with: string; role: string }> = [
   { id: "A2-F34_four_of_six_ranked", with: "A2-F34m_all_six_ranked", role: "positive_control" },
   { id: "A2-F34m_all_six_ranked", with: "A2-F34_four_of_six_ranked", role: "mirror" },
   { id: "A2-F40_second_language_twin_of_F20", with: "A2-F20_prose_plan", role: "twin" },
-  { id: "A2-F41_primary_label_no_activity", with: "A2-F29_thin_method_same_row_question", role: "decoy" },
+  { id: "A2-F41_primary_label_no_activity", with: "A2-F29m_method_names_what_is_tested", role: "decoy" },
   { id: "A2-F43_questionnaire_items_only", with: "A2-F30_questionnaire_who_only", role: "decoy" },
 ];
 
