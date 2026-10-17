@@ -723,3 +723,30 @@ Before it, one commit moves this fire's record, meter and `check.json`, bytes un
 - `A2-F43.questions`, runs 2 and 3. en: "Not yet" · "A design requirement, or a choice that's yours to make, was detected; neither counts as something to find out through research." zh: 「还没完成」·「检测到了设计要求，或者自己就能决定的选择，这些不是要通过研究去弄清楚的事。」 The text is a questionnaire's items. On run 1: "Complete", the dot lit, "From your text: “Where do you usually read at night?”".
 
 **Disposition: the confirmation battle is next, as written before firing.** Battles 4 and 5 wait for it. Nothing pushed, nothing deployed.
+
+### Confirmation battle (fired 2026-10-17 on `a795489`; product code and prediction those of `6b87608`), transcribed from `test/results/a2/check.json` — THE SAME CELL BROKE AGAIN, STOPPED
+
+The one confirmation battle addendum 5 approves in advance, fired as the branch above set it: code frozen, the same prediction, three runs, the same command. Before it, `a795489` moved the restarted fifth fire's record, meter and `check.json`, bytes unchanged, to `test/results/a2/battle3-fire5/` and rewrote `check.json` from battles 1 and 2. A one-fixture smoke (`A2-FA04_q1-1_one_thing`, its own column and meter, outside the repository) sent both of its calls (the answer judgment and the hint) as `claude-sonnet-5`, effort `low`, and held every gate. The configuration was as declared: a clean judgment tree, API host `api.anthropic.com`, key from `.env.local`. Record: `test/results/a2/a2-scan-2026-10-17T09-20-56-568Z.json`; meter `test/results/a2/a2-scan.meter.jsonl`. The battle ran to the end.
+
+| | result |
+|---|---|
+| calls | 171 scan calls, 0 failed, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. Slowest 12.5 s, median 6.5 s. |
+| gates | **BROKEN on one cell, on every run:** hard `A2-F30_questionnaire_who_only.primary` (must be satisfied; uncertain on runs 1, 2 and 3). No disallowed flip. Held: the score line (257), the FP gate (0), exact (`A2-F3c`), the tripwires, low information, priority (A). |
+| score | 277, 276, 277. |
+| record only | `A2-F20.priority`: missing ×3. `A2-F40.priority`: missing ×3. |
+| the fifth fire's other two breaks | `A2-F27_justification_only_important.purpose` uncertain ×3; `A2-F43_questionnaire_items_only.questions` missing ×3 (outside its declared set, ungated; no flip). Neither broke a gate. |
+| the decoys | All held. The tripwire cells satisfied ×3; the FP gate's ten fixtures: no satisfied anywhere. |
+| out of bounds against the first fire's value | 9 of 831, model-side (a reading, not a ruling): `A2-F7b_business_use_only.purpose` run 2 U→M; `A2-F13_row_numbers_only.priority` run 1 M→U; `A2-F28_A4_design_brief.questions` run 1 U→M; `A2-F30.primary` runs 1, 2 and 3 S→U; `A2-F43.questions` runs 1, 2 and 3 U→M. |
+
+**The branch, written before firing: "The same cell breaks again: stop; record a model-side finding; go-live goes to the product owner."** `A2-F30.primary` broke in the restarted fifth fire and broke again here. The battle stops here. Battles 4 and 5 are not fired; nothing is pushed.
+
+#### Model-side finding: `A2-F30.primary`
+
+- **The cell.** `A2-F30_questionnaire_who_only` is a plan whose first-hand item reads "I will give a questionnaire to the classmates in my form class." The primary checkpoint is expected satisfied, under a hard gate (must be satisfied): the activity (a questionnaire) and who it will ask (the classmates in the form class) are both written.
+- **The values, eighteen runs across six fires:** S S S (first fire, 2026-10-16) | U S S | U U S | U U U | U U S (restarted fifth fire, 2026-10-17) | U U U (this battle). Satisfied on 7 of 18.
+- **On byte-identical requests:** the first fire, the restarted fifth fire and this battle sent the same requests, byte for byte (the A2 recording's request sections are identical to `b42c7a8`'s). Satisfied on 3 of 3 in the first fire and on 1 of 6 in the two later ones.
+- **The raw verdicts here:** uncertain on all three runs, no span, the method dot present, the what-or-who dot absent (runs 1 and 2) or unclear (run 3).
+- **What a student would be told**, rendered through the real pipeline: en "Partly complete" · "Confirmed from what you have written: what you will do yourself. Not yet confirmed: what it will find out or who it will ask." zh 「完成了一部分」·「已从你写下的内容中确认：自己去做的研究。还没能确认：会得到什么或问谁。」 The plan names who will be asked.
+- **What the record can and cannot say.** The requests did not change; the answers did. The record cannot separate sampling variance from the model changing over time: the model alias names no fixed snapshot. **That is a reading, not a ruling, and it is not mine to rule.** Under the battle skill's step 7, a recurring cell after a confirmation battle is a model-side finding: only structural levers apply, and go-live is the product owner's decision.
+
+**Disposition: stopped after the confirmation battle, reported to the architect in the builder's chat; go-live goes to the product owner.** Battles 4 and 5 not fired; the walkthrough, the independent re-read, the baselines and the push not done. Nothing pushed, nothing deployed.
