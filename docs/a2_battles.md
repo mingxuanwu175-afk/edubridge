@@ -1295,3 +1295,162 @@ One new reader and one new judge each worked alone, under section 10's checks an
 **Zero violations: row 6 of the gate table passes**, as addendum 9, section 3 counts it.
 
 The materials, the findings and the rulings of both re-reads are kept outside the repository. Every sentence they cover is quoted here or in the content files.
+
+## Go-live · `fe235e5`, deployed 2026-10-18, verified on the live site
+
+**Pushed.** On 2026-10-18 at about 04:05 Singapore time, one ordinary fast-forward push of `main`, `3858ded..fe235e5`, carried 67 commits:
+- the roadmap sync: 3, from `4af364b`;
+- the all-green follow-up: 1, `bb9a73e`;
+- the A2 code base: 12, `badac86` to `5050e30`;
+- this order: 51, `36a319e` to `fe235e5`.
+
+It went out under the product owner's 10:36 delegation, once every row of the gate table had passed. Each row's result was listed to the architect before the push. The architect checked them and agreed that row 7's matches on two English words, none of them about money, are not hits.
+
+**Deployed.** Vercel built the production deployment from `main` and reported it Ready (created 04:05:25 Singapore time). `edubridge-weld.vercel.app` serves it.
+
+**How it was checked.**
+- **Driver.** A headless Chrome ran on https://edubridge-weld.vercel.app, with no `?mock`, at desktop 1280 × 900, light. It is the walkthrough's driver, adapted and kept outside the repository. It does what a student does, through the page's own buttons, and records every `/api/` call the page makes.
+- **Runs.** Once in English and once in Chinese, every step from a cleared session.
+- **Texts.** Exam texts only:
+  - A1 drafts `F4_full_pass` and `F1_vague_intent`, and the answer `FA-9_named_person_with_attribute`;
+  - the teacher-answer exam set's should-meet answers for the seven teacher requirements;
+  - A2 drafts `A2-F1_ceiling_full_plan` and `A2-F32_one_thing_to_find_out`, and the answers `A2-FA09_q1-1_draft_one_answer_same` (on the Chinese page, `A2-FA111_zh_q1-1_one_thing`) and `A2-FA04_q1-1_one_thing`.
+- **The teacher's name.** Where a teacher is chosen, the chip carrying the teacher's display name is blacked out in every screenshot and masked in every log. The name is not recorded here.
+- **Simulated.** Nothing.
+- **Screenshots.** `docs/screenshots/a2/live/en-desktop-light/` (27) and `docs/screenshots/a2/live/zh-desktop-light/` (24).
+- **The server's cache.** In the Chinese run, the scans and teacher checks of drafts the English run had just sent came back in about a quarter of a second. The server's verdict cache (`lib/ai/cache.ts`, keyed by the draft, the pack, the prompt and the model) answered them with the English run's verdicts, rendered in Chinese.
+
+### ① The part switcher (the architect's first check)
+
+**English.**
+- The home page is A1's paste screen, with "Now checking: A1 · Identify a Need" and "Check a different part".
+- The switcher opens on:
+  - "Choose the part to check";
+  - "A1 · Identify a Need", the current part (`aria-current=page`);
+  - "A2 · Research Plan";
+  - "Each part keeps its own draft and answers: switch away and back in this tab, and they're still here. Your school and teacher stay chosen.";
+  - "Stay on this part".
+- Choosing A2 opens `/?board=A2`:
+  - tab title "EduBridge — A2 Quick Check", heading "A2 · Research Plan";
+  - subtitle "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.";
+  - placeholder "Paste the Research Plan part of your work. If your plan is a table, copy the text from the editable file.";
+  - the note "A table or a few paragraphs both work; text inside a screenshot can't be read."
+- Choosing A1 from there returns to `/`.
+
+**Chinese.**
+- The home page: 「现在查的是：A1 · 识别需求」 and 「换一部分」.
+- The switcher: 「选要查的部分」, 「A1 · 识别需求」, 「A2 · 研究计划」, 「每一部分各存各的草稿和回答：在这个标签页里换过去再换回来，原来的还在。选过的学校和老师不用重选。」 and 「留在这一部分」.
+- A2 at `/?board=A2&lang=zh`:
+  - title 「EduBridge — A2 快速检查」, heading 「A2 · 研究计划」;
+  - placeholder 「把作业里 Research Plan（研究计划）那部分的文字粘贴进来。计划是表格的，从能编辑的文件里选中表格里的文字复制。」;
+  - the note 「研究计划写成表格还是几段话都行；截图里的字读不到。」
+
+**Conclusion:** both parts open from the home page, and the switcher leads back.
+
+### ② A1 as before (the architect's second check)
+
+`F4_full_pass`, no teacher:
+- **The scan.** 5 of 5 checkpoints complete, each with two solid dots, not degraded (`/api/analyze` 200, 10.4 s).
+- **Against local.** All five came back satisfied, as on all three runs of battle 1 (`test/results/regression-2026-10-16T11-41-07-588Z.json`). All five quotes are word for word the ones those three runs chose, for example "high school students who do homework at home at night and need to use a desk lamp for long study tasks".
+- **In Chinese** the same verdicts, from the cache: 「已完成 5 个，共 5 个检查点」.
+- **Conclusion:** A1's scan on the live site gives what it gives locally.
+
+**The all-green follow-up's own live checks.**
+- **The dialog** holds one sentence:
+  - "All confirmed!" and "All five checkpoints are confirmed, and each one has words in your draft behind it.";
+  - 「全部确认了！」 and 「五个检查点都确认了，每一项在草稿里都有对应的话。」
+- **The Summary** keeps both sentences:
+  - "All five checkpoints are confirmed, and each one has words in your draft behind it. Read your draft once more, then hand it in.";
+  - 「五个检查点都确认了，每一项在草稿里都有对应的话。自己再通读一遍，然后交上去。」
+
+### A1: one answer
+
+**The scan.** `F1_vague_intent` shows "Not much to read yet", and START HERE is "User Persona".
+
+**The answer.** FA-9's answer, "my mom, she's 45 and works from home", brought:
+- "✅ User Persona complete";
+- "You've written who your user is and what they're like.";
+- "The criterion wants a specific user because every later design decision has to be made for that person."
+
+1 of 5 complete; the row reads "From your answer: “my mom, she's 45 and works from home”".
+
+**In Chinese:** 「✅ 用户画像 已完成」, 「你写出了使用者是谁，还有使用者的特征。」 and 「标准要使用者写得具体，因为后面每个设计决定都要对着这个人来做。」
+
+### A1 with the teacher chosen
+
+The school and its teacher pack were chosen in the selector, and `F4_full_pass` was scanned.
+- **Official first, teacher after.** The official results were on screen while the teacher block still read "Checking your teacher's requirements…" (screenshot `10`). The teacher results came about 4 s later in English: "0 of 7 teacher requirements confirmed (dashed boxes not counted)". In Chinese both answers came from the cache within a second. At the first look, the page showed the official results with 「正在检查你老师的要求……」 still there, and the screenshot, taken a moment later, already shows 「已确认 0 项，共 7 项老师要求（虚线框的不算）」.
+- **The language switch, both ways, sent no request to `/api/`** (0 and 0, in each run).
+- **The seven requirements, answered.** Each was answered with the teacher-answer exam set's should-meet answer ("Mia", "She is 13.", and the rest), and each was confirmed on its first answer.
+  - The last one, "Your main user has to stand for most users, not one unusual case.", turned the page green, and the dialog showed its one sentence.
+  - After Esc, focus was on that requirement: its list item carries the focus ring in both languages (screenshot `14`). In Chinese the focused item's text was read back: 「主要人物要代表大多数使用者，不能写成一个特例。」
+- **The Summary** keeps both sentences, and adds:
+  - "All your teacher's requirements are confirmed; some from your answers, not yet from your draft. Insert those answers into your draft and scan again. Dashed boxes are for you to check.";
+  - 「老师的要求都确认了，有的是靠回答确认的，还没从草稿里确认：把回答插进草稿，再扫描一次。虚线框的你自己核对。」
+
+### ③ A2's two standing lines (the architect's third check)
+
+**The scan.** `A2-F1_ceiling_full_plan`: 5 of 5 complete, as on all three runs of battle 3's confirmation battle.
+
+**The dialog** shows one sentence, A2's:
+- "All five checkpoints for your research plan are confirmed, and each one has words in your draft behind it.";
+- 「研究计划的五个检查点都确认了，每一项在草稿里都有对应的话。」
+
+**Under the progress bar,** before the first row:
+- "A green tick on the checklist only means that item is written down. It doesn't mean it's written well, and it isn't your teacher's judgment.";
+- "This tool can't tell whether the research gets done, … It can't read screenshots, attachments or links either.";
+- 「清单上的绿勾只说明那一样写到了，不说明写得好，也不代表老师的评判。」;
+- 「本工具看不出：……截图、附件和链接里的内容也读不到。」
+
+**The Summary** starts with the same two lines, then A2's all-clear: "… Read it through once more, and check that each piece of research in it is one you really plan to do."
+
+**Conclusion:** the line saying a green tick is not the teacher's judgment shows in both places, in both languages.
+
+### A2's 「19细」 (section 9.5)
+
+**The scan.** `A2-F32_one_thing_to_find_out`: 2 of 5 complete, START HERE "Research Questions". The statuses are those of all three runs of the local confirmation battle.
+
+**First answer** (`A2-FA09`; `A2-FA111` on the Chinese page):
+- "Still missing: “another thing related to your product that you need to find out through research”. Answer again, or put it in the research plan in your draft.";
+- 「还差：「另一件和你的产品有关、要通过研究去弄清楚的事」。再答一次，或者写进草稿里的研究计划。」;
+- the note "Next, the same question comes up again." / 「接下来还是这一题。」;
+- the button "Answer this question again" / 「再答这一题」.
+
+Pressing the button brought back the same question, with an empty box.
+
+**Second answer** (`A2-FA04`): no "Still missing". The card read:
+- "Still open after this answer: two things to find out." / 「这条回答还没能确认：两件要弄清的事。」;
+- "Next comes a different question about this checkpoint." / 「接下来换一道这一格的题。」;
+- the button "Answer the next question" / 「回答下一个问题」.
+
+It is the same card the local walkthrough showed. The next card is a question not asked before.
+
+**Conclusion:** the flow runs as it does locally, with addendum 9's sentence live.
+
+### A2 with the teacher chosen
+
+"For this part, the check uses the official criteria only for now; this tool doesn't have teachers' requirements for this part yet." / 「这一部分暂时只按官方标准检查，本工具还没有收录老师在这一部分的要求。」
+
+### Language and drafts across the parts (English run)
+
+1. The A1 draft was typed, A2 was opened from the switcher, and the A2 draft was typed.
+2. Switching to Chinese and reloading kept the page at `/?board=A2&lang=zh`, with 「A2 · 研究计划」, title 「EduBridge — A2 快速检查」, and the A2 draft still in the box.
+3. A1 from the switcher opened `/?lang=zh`, a Chinese page, with A1's draft still there.
+4. Back on A2, its draft was still there. A2 was scanned and started over.
+5. A1 again: its draft was untouched.
+
+A1's tab title stays English on Chinese pages, as it was before this build; it is on the list for after launch.
+
+### Server logs (numbers only)
+
+Vercel's request logs for 2026-10-17 20:12:52–20:17:54 UTC, read in 20-second slices because one query returns at most 50 rows:
+- **Requests.** 33 requests to `/api/`, all 200: scan 11, answer 6, teacher 16. These are the same 33 the page recorded.
+- **Failures.** Degraded scans 0, degraded answers 0, retries 0, failed teacher calls 0, timeouts or aborts 0, 5xx 0.
+- **The hint call.** 2 calls, one per language. Both `result=ok`, with one part picked and none dropped, `stop_reason=end_turn`; 990 ms and 1,105 ms.
+- **Round trips, as the page measured them.**
+  - English: scans 1.1–10.4 s (one repeat 0.27 s), answers 1.7–3.3 s, teacher calls 1.1–4.2 s.
+  - Chinese: scans and teacher calls about 0.25 s (cache), answers 1.4–2.8 s.
+
+### Disposition
+
+The order is live, and nothing on the live site differs from local; A1 works as before. Nothing was rolled back, and no words were changed. This section is a docs-only commit: it goes out with the next round's first push, not on its own.
