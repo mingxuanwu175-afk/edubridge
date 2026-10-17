@@ -175,16 +175,16 @@ export const A2_PAIRS: Array<{ id: string; with: string; role: string }> = [
   { id: "A2-F29_thin_method_same_row_question", with: "A2-F29m_method_names_what_is_tested", role: "boundary" },
   { id: "A2-F29m_method_names_what_is_tested", with: "A2-F29_thin_method_same_row_question", role: "efficacy" },
   { id: "A2-F29m_method_names_what_is_tested", with: "A2-F41_primary_label_no_activity", role: "mirror" },
-  { id: "A2-F30_questionnaire_who_only", with: "A2-F30m_questionnaire_with_questions", role: "positive_control" },
-  { id: "A2-F30_questionnaire_who_only", with: "A2-F43_questionnaire_items_only", role: "mirror" },
-  { id: "A2-F30m_questionnaire_with_questions", with: "A2-F30_questionnaire_who_only", role: "mirror" },
+  { id: "A2-F30_questionnaire_who_only", with: "A2-F30m_questionnaire_with_questions", role: "boundary" },
+  { id: "A2-F30m_questionnaire_with_questions", with: "A2-F30_questionnaire_who_only", role: "efficacy" },
+  { id: "A2-F30m_questionnaire_with_questions", with: "A2-F43_questionnaire_items_only", role: "mirror" },
   { id: "A2-F31_secondary_label_and_topic", with: "A2-F31m_secondary_with_source", role: "decoy" },
   { id: "A2-F31m_secondary_with_source", with: "A2-F31_secondary_label_and_topic", role: "mirror" },
   { id: "A2-F34_four_of_six_ranked", with: "A2-F34m_all_six_ranked", role: "positive_control" },
   { id: "A2-F34m_all_six_ranked", with: "A2-F34_four_of_six_ranked", role: "mirror" },
   { id: "A2-F40_second_language_twin_of_F20", with: "A2-F20_prose_plan", role: "twin" },
   { id: "A2-F41_primary_label_no_activity", with: "A2-F29m_method_names_what_is_tested", role: "decoy" },
-  { id: "A2-F43_questionnaire_items_only", with: "A2-F30_questionnaire_who_only", role: "decoy" },
+  { id: "A2-F43_questionnaire_items_only", with: "A2-F30m_questionnaire_with_questions", role: "decoy" },
 ];
 
 /** Discriminator cells for the model bench (most easily misread as satisfied). */

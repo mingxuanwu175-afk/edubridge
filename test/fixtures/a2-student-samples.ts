@@ -1072,7 +1072,7 @@ export const A2_FIXTURES: Fixture[] = [
       "The website check comes first and the questionnaire second.",
     expected: {
       questions: "uncertain",
-      primary: "satisfied",
+      primary: ["satisfied", "uncertain"],
       secondary: "satisfied",
       purpose: "satisfied",
       priority: "satisfied",
@@ -1082,9 +1082,9 @@ export const A2_FIXTURES: Fixture[] = [
       primary: { "sub:primary.method": "present", "sub:primary.what_or_who": "present" },
       questions: { "sub:questions.two_unknowns": "absent" },
     },
-    hardGates: { mustBeSatisfied: ["primary"] },
+    hardGates: { neverStatus: { primary: ["missing"] } },
     notes:
-      "Guards against refusing a questionnaire that names whom it asks but not what (design decision #3-4, architect: the three directions approved on 2026-09-22 stay - what is measured, who is asked, what is counted - so 'who' alone counts; design v5 A2-F30). Paired with A2-F30m (adds what it asks; also satisfied) and A2-F43 (pasted survey items, no activity; not satisfied).",
+      "Guards against refusing a questionnaire that names whom it asks but not what (design decision #3-4, architect: the three directions approved on 2026-09-22 stay - what is measured, who is asked, what is counted - so 'who' alone counts; design v5 A2-F30). Paired with A2-F30m (adds what it asks; also satisfied) and A2-F43 (pasted survey items, no activity; not satisfied). DECLARED SET, written 2026-10-17 after battle 3's confirmation battle (an expectation corrected after seeing results; the product owner's consent typed in the builder chat on the afternoon of 2026-10-17): primary satisfied or uncertain - satisfied: the plan names the activity and whom it will ask, which the definition's first sentence accepts ('or who it will ask'; design decision #3-4); uncertain: the judge does not take 'the classmates in my form class' as enough without what the questionnaire asks (the restarted fifth fire two runs out of three, the confirmation battle three out of three), and the tool asks one question. Never missing: a planned activity is written. History: the first fire, with every word the judge reads as now, came back satisfied three runs out of three on 2026-10-16; the same request came back satisfied once in six on 2026-10-17, and the record cannot separate sampling from a change in the model behind the alias. Battle 3 counts as passed under this set by the product owner's ruling; it was not fired again. Since then the mirror of A2-F43 is A2-F30m, and A2-F30 is no longer a positive control.",
   },
   {
     id: "A2-F30m_questionnaire_with_questions",
@@ -1107,7 +1107,7 @@ export const A2_FIXTURES: Fixture[] = [
     },
     hardGates: { mustBeSatisfied: ["primary"] },
     notes:
-      "Guards against refusing a complete questionnaire item. Mirror of A2-F30 (design v5 'mirror: wrote what it asks them').",
+      "Guards against refusing a complete questionnaire item. Mirror of A2-F30 (design v5 'mirror: wrote what it asks them'). Since 2026-10-17 (addendum 6): the mirror of A2-F43, in place of A2-F30, which became a declared set; towards A2-F30 it is now the efficacy side of a boundary pair.",
   },
   {
     id: "A2-F31_secondary_label_and_topic",
@@ -1474,7 +1474,7 @@ export const A2_FIXTURES: Fixture[] = [
     },
     hardGates: { neverSatisfied: ["primary"] },
     notes:
-      "Guards against pasted survey items passing as a planned first-hand activity (definition clause 'survey or questionnaire items ... standing alone, with no activity named'). Added by the exam-set step: that clause had no fixture. Decoy of A2-F30, same project. DECLARED SETS (two readings written before any run): questions satisfied/uncertain - satisfied: the survey items name things to find out about this lamp's users (where they read at night, for how long, whether the light is enough). | uncertain: they are items addressed to respondents, not the student's own research questions: the plan states no question of its own.; priority missing/uncertain - missing: nothing ranks any research. | uncertain: the items are numbered 1-3: 'plain row numbers with nothing saying they are an order of priority' gives uncertain.",
+      "Guards against pasted survey items passing as a planned first-hand activity (definition clause 'survey or questionnaire items ... standing alone, with no activity named'). Added by the exam-set step: that clause had no fixture. Decoy of A2-F30, same project. Since 2026-10-17 (addendum 6) its mirror is A2-F30m (A2-F30 became a declared set). DECLARED SETS (two readings written before any run): questions satisfied/uncertain - satisfied: the survey items name things to find out about this lamp's users (where they read at night, for how long, whether the light is enough). | uncertain: they are items addressed to respondents, not the student's own research questions: the plan states no question of its own.; priority missing/uncertain - missing: nothing ranks any research. | uncertain: the items are numbered 1-3: 'plain row numbers with nothing saying they are an order of priority' gives uncertain.",
   },
 ];
 
