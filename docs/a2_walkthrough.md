@@ -148,3 +148,29 @@ Every state section 9 lists, including the degraded A1 and A2 runs, has screensh
 | `deg-zh-phone-dark/09b-a1-degraded-answer.png` | §9.9 degraded: A1 answer | `FA-9_named_person_with_attribute` (A1 answer bank) | as 09a | The degraded sentence (`ui.revise.degraded_body`); no "still missing"; no hint call in the server log. |
 | `deg-zh-phone-dark/09c-a2-degraded-scan.png` | §9.9 degraded: A2 scan | `A2-F1_ceiling_full_plan` | as 09a | A2's own banner sentence; every row 「这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。」; no row green. |
 | `deg-zh-phone-dark/09d-a2-degraded-answer.png` | §9.9 degraded: A2 answer | `A2-FA04_q1-1_one_thing` | as 09a | The degraded sentence; no "still missing"; no hint call in the server log; dots unchanged. |
+
+## Addendum 9 · the hint card, shot again
+
+2026-10-18, on `7200002`. Addendum 9 changed the last sentence of the three "still missing" hint frames:
+- **Was:** "Answer again, or put it in your draft." / 「再答一次，或者写进草稿。」
+- **Now:** "Answer again, or put it in the research plan in your draft." / 「再答一次，或者写进草稿里的研究计划。」
+
+Why it changed, where the change came from and its status are in `docs/a2_battles.md`, "Independent re-read (the content order's section 10) and addendum 9". In short:
+- **Why.** The re-read's F1: the old sentence was false for a student who had already written the missing thing in the draft, outside the research plan.
+- **Status.** Authorized to land, to be reviewed with the rest after launch (已授权落地、上线后统一审), not approved.
+
+The `05b` shots in the four runs above were taken before the change and show the old sentence. As addendum 9 asks, only that state was shot again:
+- §9.5's first answer, desktop 1280 × 900, light, in English and in Chinese;
+- the same driver, exam texts and steps, from a cleared session, with real routes and the real model, on a dev server restarted after the change.
+
+| image | state (§9 item) | exam text | simulated | conclusion |
+|---|---|---|---|---|
+| `addendum9/en-desktop-light-05b-a2-still-missing.png` | §9.5 first answer | `A2-FA09_q1-1_draft_one_answer_same` | — | Card: "Still missing: “another thing related to your product that you need to find out through research”. Answer again, or put it in the research plan in your draft.", the note "Next, the same question comes up again.", the button "Answer this question again". |
+| `addendum9/zh-desktop-light-05b-a2-still-missing.png` | §9.5 first answer | `A2-FA111_zh_q1-1_one_thing` | — | Card: 「还差：「另一件和你的产品有关、要通过研究去弄清楚的事」。再答一次，或者写进草稿里的研究计划。」, the note 「接下来还是这一题。」, the button 「再答这一题」. |
+
+**Conclusion.** In both languages the card ends with the new sentence. Nothing else on it moved, and nothing on the screen contradicts it: the draft has a research plan, which the checklist below quotes. The rest of §9.5 ran as before in both runs:
+- the same question came back with an empty answer box;
+- `A2-FA04_q1-1_one_thing`'s answer brought no hint and offered the next question;
+- the next question was one not asked before.
+
+Those screenshots were not kept.

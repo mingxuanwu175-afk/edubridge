@@ -1209,3 +1209,89 @@ The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgme
 - battle 4 (A2 answer) is counted as passed by the product owner's ruling on the re-fire's re-read (addendum 8);
 - battle 5 (A2 boundary) held every gate on every run;
 - none of the records of measure is PARTIAL.
+
+## Independent re-read (the content order's section 10) and addendum 9
+
+### The re-read (2026-10-18, on `c4f6744`, after the walkthrough)
+
+**How it ran**, as section 10 sets out. Three new readers and one judge each worked alone. Each was a fresh agent with no part in this build, and all four had the same materials:
+- every "still missing" hint a student saw in battle 4's re-fire (`test/results/a2/a2-answer-2026-10-17T17-30-21-269Z.json`, three runs), in English and Chinese, de-duplicated: 14 hints, shown 96 times on 35 exams. Each hint came with every place it appeared: the question, any earlier answers to that checkpoint, the answer and the draft;
+- the sentences new with A2 on the walkthrough's screens, with the screenshots they appear in:
+  - the two lines under the progress bar and at the top of the Summary;
+  - the note on the paste screen;
+  - the line under the selector when a teacher is chosen;
+  - the degraded banner and row line;
+  - the part switcher's five items;
+  - the answer card's notes and buttons;
+  - the one-dot row line.
+
+The four checks were:
+- (a) the sentence is true on its screen;
+- (b) it makes no content suggestion and gives no example (red line 1);
+- (c) it uses no score or grade language (red line 2);
+- (d) the English and the Chinese say the same thing.
+
+A violation is a finding a reader raised and the judge upheld. Findings the judge did not uphold are recorded and not counted.
+
+One fault was in the builder's materials: the listing of the degraded banner's Chinese dropped "AI". The judge was told, and ruled on the shipped string (A2's `degraded_note_zh`, as on the screenshot).
+
+**Result: the readers raised ten findings, and the judge upheld one.** Recorded as the judge ruled:
+
+| # | where | check | raised by | ruling |
+|---|---|---|---|---|
+| F1 | the hint on `A2-FA11_q1-1_draft_item_outside_plan`, all three runs | (a) | readers 1, 2, 3 | **upheld.** The draft already says, under its problem statement, "I still need to find out how tall his desk is.", a second thing to find out. The hint called that part missing and said "put it in your draft", where it already was, and nothing on the screen said that only the research plan counts. |
+| F2 | the hint on `A2-FA67_w1-3_first_blank_only`, run 1 | (a) | readers 1, 2, 3 | not upheld. The part the hint names is the frame's second blank, and it is empty. Whether the first blank's lamp property also names the decision is a reading, and one run in three marks this as boundary text. |
+| F3 | the hint on `A2-FA84_f1-2_one_item` | (a) | readers 1, 2 | not upheld. The part is an order between research activities. One activity named, with no research rows in the draft, is no order. |
+| F4 | the hint on `A2-FA86_f1-3_one_item` | (a) | readers 1, 2 | not upheld, as F3, for "matters more and matters less". |
+| F5 | the hint on `A2-FA89_f1-1_levels_on_area_names`, run 2 | (a) | readers 2, 3 | not upheld. Area names are not research activities, and the draft lists none, so nothing has been ordered or ranked. The hint's own words name that gap. |
+| F6 | the one-dot row line, with the START HERE card on the same screen | (a) | readers 1, 2, 3 | not upheld. The line agrees with the row's dot and status. The card shows the question's standing list and does not say those parts are missing. The judge noted that asking again for parts the row calls confirmed is a gap in how the card picks its question, not a false sentence. |
+| F7 | the degraded banner | (d) | readers 1, 2, 3 | not upheld. It was raised on the builder's mistranscription; the shipped Chinese keeps "AI" and matches the English point for point. |
+| F8 | the secondary-research hint, whose Chinese has 别人已经整理好的 | (d) | reader 1 | not upheld. In both languages, every secondary-research question defines looking things up as using information other people have already put together, and both versions name the same missing part. |
+| F9 | the note on the paste screen | (d) | reader 3 | not upheld. Both languages say that a plan in a table or in paragraphs is fine to paste, and that text in a screenshot can't be read. |
+| F10 | the part text "(including sizes and amounts)" | (b) | reader 2 | not upheld. It sets the scope of the missing part with kinds of decision every product has. It is not an example answer and points to nothing specific. |
+
+**With one violation, row 6 of the gate table did not pass.** The builder stopped, changed no sentence, and reported F1 to the architect with options (the content order's stop condition 6).
+
+### Addendum 9: the hint's last sentence names the research plan (`7200002`)
+
+**The architect's ruling** (addendum 9, version 1, 2026-10-18): F1 holds.
+- **Why the old sentence was false.** For a student like `A2-FA11`'s, it was false: the second thing was already in the draft, but outside the research plan. This board counts only the research plan (the product owner's ruling #1-2).
+- **The fix** is the builder's option (1): the sentence names the research plan. It is then true in every case, with no code to pick a sentence by case.
+
+**What changed.** The three answer-section keys that `lib/answer-hint-parts.ts` reads, in `content/ui.json` and `content/ui.zh.json`, word for word as the addendum gives them. Only the last sentence changed. The teacher section's `hint_template` and `answer_not_confirmed`, which A1's teacher layer uses, were not touched.
+
+| key | was | now |
+|---|---|---|
+| `revise.hint_template` | `Still missing: {parts}. Answer again, or put it in your draft.` / `还差：{parts}。再答一次，或者写进草稿。` | `Still missing: {parts}. Answer again, or put it in the research plan in your draft.` / `还差：{parts}。再答一次，或者写进草稿里的研究计划。` |
+| `revise.hint_template_any` | `Still missing (any one will do): {parts}. Answer again, or put it in your draft.` / `还差（任写一样就行）：{parts}。再答一次，或者写进草稿。` | `Still missing (any one will do): {parts}. Answer again, or put it in the research plan in your draft.` / `还差（任写一样就行）：{parts}。再答一次，或者写进草稿里的研究计划。` |
+| `revise.hint_template_mixed` | `Still missing: {parts}; and any one of {group}. Answer again, or put it in your draft.` / `还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿。` | `Still missing: {parts}; and any one of {group}. Answer again, or put it in the research plan in your draft.` / `还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿里的研究计划。` |
+
+**Status: authorized to land, to be reviewed with the rest after launch (已授权落地、上线后统一审), not approved.**
+- **Authority.** The product owner's authorization of 2026-10-16 night in the architect's chat, quoted in addendum 9. The product owner's 10:36 delegation still governs the push.
+- **Source.** The re-read's F1 and addendum 9.
+- **Follow-up.** The change is on the product owner's list after launch (`docs/a2_after_launch_list.md`).
+
+**Checked** (addendum 9, section 3):
+- **Only A2's hint path renders these keys.** No A1 question has parts, and A1 never calls the hint. A1's recording and replay are byte-identical to the previous commit (`scripts/recording-compare.mjs`: IDENTICAL).
+- **Tests.** The full suite passed (2666), the redlines test included, and so did the other three commands (typecheck, lint, build). No test pinned the old wording, so no expectation changed.
+- **A2's recording** differs only where the three sentences appear: the rendered hint, English and Chinese, in its two hint scenarios, and that section's hash.
+- **Walkthrough.** The hint card was shot again, in English and Chinese, desktop light (`docs/a2_walkthrough.md`, "Addendum 9").
+- **The supplementary re-read** follows.
+
+### The supplementary re-read (addendum 9, section 3)
+
+One new reader and one new judge each worked alone, under section 10's checks and count. Their materials:
+- the three changed frames, in English and Chinese;
+- the card a student sees at `A2-FA11`, with the question, the answer and the draft.
+
+**The reader raised three findings, and the judge upheld none.**
+
+| # | where | check | ruling |
+|---|---|---|---|
+| G1 | the `A2-FA11` card: the plan holds no research item yet, so "another" assumes a first item there | (a) | not upheld. "Another" refers back to the item the answer gave, which is on the same screen. The second sentence only says where the item can go, and claims nothing about what the plan holds. The student wrote "I have not filled in my research rows yet", so nothing on the card is false. |
+| G2 | all three frames: "the research plan in your draft" assumes the draft has one | (a) | not upheld. The phrase names where the item belongs, the research plan of the coursework this tool checks. It reads like "put it in your conclusion" before the conclusion is written, and writing the item there starts that part. |
+| G3 | the mixed frame: the English "it" is singular after a list | (d) | not upheld. "It" points back to all that is still missing, the same scope as the Chinese, which names no object. The narrow reading would leave the first-named parts with no instruction. "Them" may read more smoothly, but that is a matter of style. |
+
+**Zero violations: row 6 of the gate table passes**, as addendum 9, section 3 counts it.
+
+The materials, the findings and the rulings of both re-reads are kept outside the repository. Every sentence they cover is quoted here or in the content files.
