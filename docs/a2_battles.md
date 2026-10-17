@@ -668,3 +668,17 @@ Unchanged: the six student-visible sentences addendum 4 changed, and addendum 4'
 
 **Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing; a smoke first, with its own column and meter, outside the repository):
 `$env:BENCH_COLUMN="a2build-a2-scan"; $env:BENCH_METER_OUT="test/results/a2/a2-scan.meter.jsonl"; $env:RUN_A2_REGRESSION="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-regression.test.ts`
+
+### Result (fired 2026-10-17 on `6b87608`, after the prediction commit) — PARTIAL, not a judgment; the whole battle restarts under the same prediction
+
+A one-fixture smoke before firing (`A2-FA04_q1-1_one_thing` through the A2 answer runner's smoke switch, its own column and meter, outside the repository) sent both calls as `claude-sonnet-5`, effort `low`, and held every gate. The fire ran from `6b87608` with a clean judgment tree.
+
+Runs 1 and 2 completed, 59 fixtures each. Run 3 stopped after 31 fixtures: the next call, for `A2-F21_zh_whole_assignment_sentence_outside_plan`, was refused twice by the API (HTTP 400, `invalid_request_error`). The refusal came from the API account side (the error points to the console's account page); it was not the code, the network or the request. The pipeline degraded and the runner aborted as designed, writing a PARTIAL record. Meter: 145 calls, 143 answered (`claude-sonnet-5`, effort `low`), 2 refused.
+
+No gate was computed, and none is read from the partial runs: a PARTIAL is not a judgment (this ledger's top rules; the content order's section 7).
+
+Records, in `test/results/a2/partial-20261017/`:
+- `a2-scan-PARTIAL-2026-10-17T05-07-10-137Z.json`, the runner's PARTIAL record;
+- `a2-scan.meter.redacted.jsonl`, the meter with the two refused calls' error text replaced by `[account-side refusal, text kept outside the repo]`; every other field and line is unchanged. The meter as written is kept in the staging folder, outside the repository.
+
+**Restart.** When the architect reports that the product owner has the account side working: a one-fixture smoke first to confirm calls go through, then the whole battle again with the same command and this same prediction (`6b87608`), the meter file absent. Until then nothing is fired and no other file changes.
