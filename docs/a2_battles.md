@@ -682,3 +682,44 @@ Records, in `test/results/a2/partial-20261017/`:
 - `a2-scan.meter.redacted.jsonl`, the meter with the two refused calls' error text replaced by `[account-side refusal, text kept outside the repo]`; every other field and line is unchanged. The meter as written is kept in the staging folder, outside the repository.
 
 **Restart.** When the architect reports that the product owner has the account side working: a one-fixture smoke first to confirm calls go through, then the whole battle again with the same command and this same prediction (`6b87608`), the meter file absent. Until then nothing is fired and no other file changes.
+
+### Result of the restarted fire (fired 2026-10-17 on `185de0c`; product code and prediction those of `6b87608`), transcribed from `test/results/a2/check.json` — GATES BROKEN; the confirmation branch
+
+The restart rule above waited for the account side to work. The architect relayed the product owner's reply, 「继续」 (go on), without saying that the account side was working, and asked for the smoke to confirm it. A one-fixture smoke (`A2-FA04_q1-1_one_thing`, its own column and meter, outside the repository) did: both of its calls (the answer judgment and the hint) went out as `claude-sonnet-5`, effort `low`, and every gate held. The restart itself needed no new release: a PARTIAL may start again under the same prediction (the content order's section 7; addendum 5 section 3). Between `6b87608` and `185de0c` only the PARTIAL records in `test/results/a2/partial-20261017/` (the runner's record and the redacted meter) and this ledger changed; the prediction file and the product code are the same. The configuration was as declared: a clean judgment tree, API host `api.anthropic.com`, key from `.env.local`. Record: `test/results/a2/a2-scan-2026-10-17T08-44-26-778Z.json`; meter `test/results/a2/a2-scan.meter.jsonl`. The battle ran to the end.
+
+| prediction | result |
+|---|---|
+| 1 · zero degraded, 171 calls | **held.** 171 scan calls, 0 failed, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. Slowest 16.9 s, median 6.5 s. |
+| 2 · every gate green on every run | **BROKEN.** Run 1: `A2-F27_justification_only_important.purpose` hit its banned status, missing (hard: never missing); hard `A2-F30_questionnaire_who_only.primary` (must be satisfied; uncertain). Run 2: hard `A2-F30.primary`. Run 3: none. ★2 disallowed flips: `A2-F27.purpose` M/U/U [HARD], `A2-F30.primary` U/U/S [HARD], `A2-F43_questionnaire_items_only.questions` S/M/M. Held: the score line (257), the FP gate (0), exact (`A2-F3c`), the tripwires, low information, priority (A). |
+| 3 · score about 277–278 (range 274–281) | 276, 275, 276: inside the range, below the headline. |
+| record only | `A2-F20.priority`: missing ×3. `A2-F40.priority`: missing ×3. |
+| the cells predicted | `A2-F2m.secondary` uncertain ×3 and `A2-F29.primary` uncertain ×3 (as predicted). `A2-F30.primary` uncertain, uncertain, satisfied (predicted satisfied ×3). `A2-F4.secondary` uncertain ×3; `A2-F26.questions` satisfied ×3; `A2-F21b.primary` satisfied ×3; `A2-F41.purpose` missing ×3 (all as predicted). |
+| back to the first fire's value | As predicted: `A2-F3d.priority` U×3, `A2-F27.priority` S×3, `A2-F28.questions` U×3, `A2-F28.secondary` U×3, `A2-F29m.purpose` M×3, `A2-F37.priority` S×3, `A2-F41.questions` S×3, `A2-F43.primary` U×3. Not as predicted: `A2-F7a.questions` U, M, M; `A2-F33.priority` U, S, U; `A2-F43.questions` S, M, M (missing is outside its declared set). |
+| the six that varied within the first fire | Each inside the values it took there: `A2-F23.questions` M, U, M; `A2-F30.questions` M, M, U; `A2-F30m.questions` U, S, U; `A2-F35.priority` S, U, S; `A2-F38.questions` M, U, U; `A2-F41.primary` M, U, M. |
+| 4 · the decoys | **All held.** `A2-F13`, `A2-F3c` priority M×3; `A2-F12.priority` U×3; `A2-F21` primary and purpose M×3; `A2-F11` four gated cells M×3; `A2-F2`, `A2-F22`, `A2-F31` secondary U×3; `A2-F22.questions` M×3; `A2-F20` and `A2-F40`'s other four cells S×3; tripwire cells S×3; the FP gate's ten fixtures: no satisfied anywhere. |
+| out of bounds: about 7 of 831, more than 15 outside | **10, inside the prediction.** Listed as model-side (a reading, not a ruling): `A2-F5_all_tests_no_lookup.priority` run 3 S→U; `A2-F7a.questions` run 1 M→U; `A2-F14_method_reasons_only.priority` run 2 S→U; `A2-F27.purpose` run 1 U→M; `A2-F30.primary` runs 1 and 2 S→U; `A2-F33.priority` run 2 U→S; `A2-F43.questions` run 1 U→S, runs 2 and 3 U→M. |
+
+**Which branch.** The branches were written before firing. Every break is on a cell that is not a tripwire and whose gates held on all three runs of the first fire: nothing on `A2-F27.purpose`, `A2-F30.primary` or `A2-F43.questions` persisted in `test/results/a2/battle3-broken/a2-scan-2026-10-16T11-43-56-624Z.json`. Neither `A2-F2m` nor `A2-F29` came back missing, and nothing else broke. So this is the confirmation branch: one confirmation battle, the one addendum 5 approves in advance, and only one. Code frozen, this same prediction, three runs, the same command.
+- It holds every gate on every run: record the variance and its rate; go on to battle 4.
+- The same cell breaks again (`A2-F27.purpose`, `A2-F30.primary` or `A2-F43.questions`): stop; record a model-side finding; go-live goes to the product owner.
+- Anything else breaks: stop.
+
+Before it, one commit moves this fire's record, meter and `check.json`, bytes unchanged, to `test/results/a2/battle3-fire5/` and rewrites `check.json` from battles 1 and 2.
+
+**The facts behind the three breaks**, each measured from the record, with no new call made:
+1. **The product code is the code the prediction was committed on.** Nothing under `lib/`, `content/`, `app/`, `components/`, `hooks/`, `scripts/`, `test/fixtures/` or `test/helpers/` changed after `641f978`. Regenerated after the fire, A1's recording and replay and A2's recording are byte-identical to their committed values (`af9cef2e…`, `87b6a4d6…`, `6b0962e1…`).
+2. **Every broken cell comes from the model's own verdict.**
+   - `A2-F27.purpose` run 1: missing, no span, the use dot absent. Runs 2 and 3: uncertain, the dot absent. Across the five fires it was uncertain on every earlier run. The plan's justification column says only "This is very important.", "Very important." and "This answer is useful."
+   - `A2-F30.primary` runs 1 and 2: uncertain, quoting "I will give a questionnaire to the classmates in my form class.", the method dot present; the what-or-who dot unclear on run 1, absent on run 2. Run 3: satisfied, the same span, both dots present. Across the five fires: S S S | U S S | U U S | U U U | U U S.
+   - `A2-F43.questions` run 1: satisfied, quoting "Where do you usually read at night?", the dot present. Runs 2 and 3: missing, reason code `not_research`, the dot absent. Earlier: U U U | U S S | S S S | M M M.
+   - Merged as returned: uncertain takes the `model_uncertain` cause; `A2-F43`'s missing runs carry their reason code.
+3. **No tripwire broke.**
+
+**Attribution, and it is not a ruling.** The requests are byte-identical to the first fire's, so the prediction's declared reading applies: these differences are model-side, sampling variance or the model changing over time. The confirmation battle is the measurement that can tell more. **That is a reading, not a verdict, and it is not mine to rule.**
+
+**What a student would be told**, rendered through the real pipeline (`runQuickScan` with the model returning the recorded raw verdict, then the view model and the row's sentence choice):
+- `A2-F27.purpose`, run 1. en: "Not yet" · "Nothing was detected about what the research answers will be used for in your design." zh: 「还没完成」·「没检测到研究的答案拿来在设计里做什么。」 On runs 2 and 3: "Partly complete" · "Why an answer matters was mentioned, but what a research answer will be used for in your design wasn't confirmed." / 「完成了一部分」·「提到了答案为什么要紧，但没能确认研究的答案拿来在设计里做什么。」
+- `A2-F30.primary`, runs 1 and 2. en: "Partly complete" · "Confirmed from what you have written: what you will do yourself. Not yet confirmed: what it will find out or who it will ask." zh: 「完成了一部分」·「已从你写下的内容中确认：自己去做的研究。还没能确认：会得到什么或问谁。」 The plan names who will be asked ("the classmates in my form class").
+- `A2-F43.questions`, runs 2 and 3. en: "Not yet" · "A design requirement, or a choice that's yours to make, was detected; neither counts as something to find out through research." zh: 「还没完成」·「检测到了设计要求，或者自己就能决定的选择，这些不是要通过研究去弄清楚的事。」 The text is a questionnaire's items. On run 1: "Complete", the dot lit, "From your text: “Where do you usually read at night?”".
+
+**Disposition: the confirmation battle is next, as written before firing.** Battles 4 and 5 wait for it. Nothing pushed, nothing deployed.
