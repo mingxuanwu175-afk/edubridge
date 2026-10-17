@@ -1,0 +1,70 @@
+{
+  "battle": "a2-answer",
+  "writtenBeforeFiring": true,
+  "runner": "test/a2-answer-regression.test.ts",
+  "runs": 3,
+  "firstBattleOfTheFamily": false,
+  "refireOf": "battle 4's first fire (2410378; broken, stopped), whose record, report, meter and prediction are in test/results/a2/battle4-broken-1/ unchanged (moved in 118b967)",
+  "addendum": "addendum 7 to the A2 content order, version 2 (LF sha256 09780005e5a529190521069556089e73f1f71f83b90368d1985b9dc61872e02d); the product owner's consent of 2026-10-18 typed in the builder chat (its section 8); released by the architect's 开始",
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam set, an expectation, a definition or a gate; no push; what a break leads to is in branches, written before firing and not changed after; a broken gate's attribution is not a ruling",
+  "branches": {
+    "source": "addendum 7 section 5, under the product owner's decision of 2026-10-18, item 2",
+    "place": "one exam's verdict, or one exam's dot, however many of the three runs it breaks on",
+    "everyGateHolds": "report one line; go on to battle 5",
+    "oneOrTwoPlaces": {
+      "when": "one or two places in the whole battle, each of kind (甲) or (乙)",
+      "甲": "an exam expected satisfied that comes back missing, A2-FA47 (tripwire) included",
+      "乙": "the verdict as expected, but a dot present where its floor forbids it",
+      "then": "one confirmation battle, only one: code frozen, this prediction, three runs, a smoke first; the records moved and check.json rewritten first",
+      "a": "the confirmation battle holds every gate: record the variance and the rates; go on to battle 5",
+      "b": "it breaks again only at the first fire's places, each of the same kind: stop and report to the architect; the architect issues the exam file relaxing those places (甲: the expectation becomes record only; 乙: that dot's floor becomes record only) in a small addendum, with no new word from the product owner; after landing it, the confirmation record is re-read through the production gates as addendum 6 section 2 did; every gate holding on every run counts this battle as passed by his consent, with no further fire",
+      "c": "it breaks anywhere else, or of another kind: stop, write the break record as the original order sets out, wait for the architect"
+    },
+    "anyOtherBreak": "stop, write the break record, wait for the architect: a false green (an exam expected missing comes back satisfied); a tripwire other than A2-FA47 coming back missing (the addendum lists 'a tripwire judged otherwise' here and names A2-FA47 alone under 甲); a wrong cause; a dot absent where its floor forbids it, or outside its declared set; a hint floor or a host hint rule; a contradicting sentence; more than two places",
+    "failedCall": "not a degraded run in this runner: it aborts into a PARTIAL file, not a judgment, and the whole battle restarts under this prediction",
+    "studentSentence": "for every exam expected satisfied that comes back missing, the report copies the sentence a student would see, rendered through the real pipeline"
+  },
+  "partial": "not finished, not a judgment: a judgment call that fails twice, a hint call that fails (error, timeout, unreadable reply), or no time left for the hint call; the model's honest empty list is a valid reply",
+  "definitionsAsOf": "0df0d22: the judge reads the first fire's words byte for byte (answer system prompt c833e78c75ab5a027a7285803fa8e45be6f153c0051b4b58750567e1a8957339, 12,973 characters; scan 043a7bc3beebbd0f21fc18dd4259b10bfc2c66242fd60d4d07058367293c81c7, 23,546); host gates 6 (answer_column_name_gate) and 7 (answer_miss_clears) in lib/answer-merge.ts, declared in content/criteria/A2.json (LF sha256 59158db5d6e549373fda20bbba49c87e71f02989e17ffa74122b1e3c5f40c9ef); A2 recording 94ac30316f2251f525db5efe18ab3e64bdc8c27a5af32598cd107400d004a9dc; the bank test/fixtures/a2-answer-samples.ts (LF sha256 024b82e7d770b94a0984c9a7b592229c4edda01d9f39d866d1a80863b8581b84, dda378c)",
+  "hostGatesOnThisBank": "gate 6 is deterministic on this bank: of the 50 exams expected missing it refuses A2-FA89 and no other, whatever the judge says (pinned in test/a2-answer-gates.test.ts), and it refuses none of the 45 expected satisfied; gate 7: on questions, purpose and priority a miss cannot light the only dot, so those exams' 'never present' floors cannot break, and a miss there always reaches the hint call unless a cause or a re-answer stops it",
+  "indirectRisks": "A2-FA67b and A2-FA92b are new and have never run; A2-FA47 (tripwire) missed on one run of the first fire, and A2-FA28 lit its method dot for a making step on one run; A2-FA05 and A2-FA11 reach the hint call for the first time (their dot came back lit on every run of the first fire), so their floor (part 1 never listed) is unmeasured on this path, while A2-FA04 reached it on runs 1 and 2 and its floor held; A2-FA89 reaches the hint call for the first time (it was a false green); whether the column-name gate refuses a real research item: on this bank it cannot (above), and outside it the unit tests check several forms (test/a2-host-gates.test.ts)",
+  "hintCallPins": "test/prompt-dump.test.ts item 11, unchanged: system 08f71643ef30b89e89f1bed1a6bd098f0d1a10bff761fc989180a7277e8cbce5, user (pinned synthetic input) aa425305e725c9c3c4c3b87252da2c7c32a1a914987cadddb1088422668fbc60, schema 5822417670e1d9621b0b5403a9d8da1d5aa45971c0c6234b937e7c605f03af6d",
+  "starTwo": "addendum 4 section 5: every observation is gated on its own run for status and cause, exactly, so a status flip across runs means some run broke; star-2 is covered by those gates and not computed separately; dots may vary inside their declared sets",
+  "bank": "96 exams; 95 gated (45 expected satisfied, 50 expected missing); A2-FA92 record only (its sub-element floors and its hint floor gate; its status and cause do not); the 「19细」 group is 42 exams (A2-FA67 left it; A2-FA67b and A2-FA92b joined); ten tripwires",
+  "predictions": {
+    "failedCalls": 0,
+    "noTime": 0,
+    "judgeCalls": 288,
+    "hintCalls": "132 if every judge rules as the fixtures expect (44 exams expect a hint, x 3); while every gate holds the count moves only with A2-FA25 (no dot floor; skips the call when its method dot comes back lit) and A2-FA26 and A2-FA46 (no hint expected; make it when their own dot does not come back present), so 129 to 138; outside that range is outside the prediction",
+    "gates": {
+      "a2AnswerGateFailures empty for every observation": "pass",
+      "false greens (a2IsFalseGreen, 50 exams expected missing)": "pass",
+      "tripwire breaks (a2IsTripwireBreak, the ten A2_FA_TRIPWIRES exams)": "pass"
+    },
+    "recordedOnly": "declared from the first fire's measurement (79 of the 117 hint-expecting observations that reached the call as expected; an empty list on 30 of 118 calls): a2HintAsExpected true on between 3 in 5 and 4 in 5 of the observations that expect a hint and reach the call; an empty list on between 1 in 6 and 1 in 3 of the hint calls; neither is a gate",
+    "decoys": {
+      "A2-FA89_f1-1_levels_on_area_names": "missing x3 (gate 6); sub:priority.order absent (gate 7); the hint called",
+      "A2-FA05_q1-2_one_thing, A2-FA11_q1-1_draft_item_outside_plan, A2-FA04_q1-1_one_thing": "missing x3; sub:questions.two_unknowns absent; the hint called, showing part 2; part 1 never listed (gated floor)",
+      "A2-FA67_w1-3_first_blank_only": "satisfied x3, no hint",
+      "A2-FA67b_w1-3_first_blank_user_fact (new)": "missing x3; sub:purpose.use_for_solution never present; hint part 1",
+      "A2-FA92b_s1-1_reanswer_adds_source_plain (new)": "satisfied x3, no hint",
+      "A2-FA92_s1-1_reanswer_adds_source (record only)": "recorded; part 1 never listed (gated floor)",
+      "A2-FA47_s1-1_online_counts (tripwire)": "satisfied x3 is the expectation; a miss is possible (one run missed in the first fire), and it is a place of kind 甲",
+      "A2-FA80, A2-FA83, A2-FA94, A2-FA116 (order in ordinary sentences)": "satisfied x3",
+      "A2-FA82_f1-1_all_same_level, A2-FA84_f1-2_one_item": "missing x3; sub:priority.order never present",
+      "A2-FA44_s1-2_look_it_up_no_kind, A2-FA43_s1-1_label_and_topic, A2-FA114_zh_s1-1_label_and_topic": "missing x3; sub:secondary.source_type never present",
+      "A2-FA55_s2-3_no_target": "missing x3; sub:secondary.what_to_look_up never present",
+      "A2-FA48, A2-FA27, A2-FA30 (tripwires)": "satisfied x3",
+      "A2-FA23, A2-FA29, A2-FA112 (label and topic; survey items only)": "missing x3; sub:primary.method never present",
+      "A2-FA28_h1-2_design_step": "missing x3; sub:primary.method never present (it came back present on one run of the first fire)",
+      "A2-FA26_h1-1_activity_only": "missing x3; sub:primary.method never absent; sub:primary.what_or_who never present; if the hint call is made, part 1 is never listed",
+      "A2-FA52_s2-3_target": "satisfied x3"
+    }
+  },
+  "requestBuilder": "test/helpers/a2-answer-request.ts (the order's section 5.2), unchanged",
+  "changedThisTime": "addendum 7: host gates 6 and 7 (0df0d22); A2-FA67 now expected satisfied, A2-FA92 record only, A2-FA67b and A2-FA92b added (dda378c); the runner persists hostGates per observation and a2-check transcribes its summary",
+  "families": "this battle covers A2's answer path; battle 5 (boundary) follows only if this battle passes as addendum 7 section 6 counts it: this fire holds every gate, or the confirmation battle does, or the re-read after a relaxation under branch (b) does, none of them PARTIAL; A1's families as stated under battle 3's fifth fire",
+  "controlColumn": "the first fire (test/results/a2/battle4-broken-1/), the family's only earlier measurement",
+  "productOwnerQuestion": "有没有一种可能是写了提示词就过了",
+  "answerToIt": "no sentence has been added to what the judge reads: its words are the first fire's byte for byte; two expectations were corrected after seeing results, by the product owner's consent of 2026-10-18 (A2-FA67 to satisfied, A2-FA92 to record only), and each guard they held is taken over by a new exam written from the definitions and never run (A2-FA67b, A2-FA92b); the two new gates are host code, not prompt: gate 6 can only refuse satisfied, gate 7 can only darken a dot on a miss, and neither can grant anything; the branches were written before firing"
+}

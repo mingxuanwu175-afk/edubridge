@@ -901,3 +901,121 @@ The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgme
 - `A2-FA28`, run 2: the dot "what you will do yourself" / 「自己去做的研究」 lit. en: "Confirmed by this answer: what you will do yourself. Still open: what it will find out or who it will ask." zh: 「这条回答确认了：自己去做的研究。还没着落的：会得到什么或问谁。」 The answer is a making step.
 
 **Disposition: stopped at battle 4, reported to the architect in the builder's chat (reading (甲)); the two exams expected satisfied that came back missing (`A2-FA92`, `A2-FA47`) go to the product owner with their sentences.** Battle 5 not fired; the walkthrough, the independent re-read, the baselines and the push not done. Nothing pushed, nothing deployed.
+
+## Battle 4, re-fired after two host gates and the exam corrections (addendum 7)
+
+The product owner decided on 2026-10-18, in the builder's chat: 「我同意（2026-10-18）：1. A2 回答追问那条路照架构师的补充令 7 改判定，只改这条路（A1、A2 整页检查都不动）：加两道程序里写死的门——回答里只有模板栏目名和高低词，"哪个先做"不能判完成；一格判了"没写"，它唯一那颗点不能亮。考题照补充令 7 第 4 节改：编号 FA67 判"完成"算对，FA92 只记录，各补一份写法更清楚的。2. 改完重考第 4 场。回答追问这条路上"写全了却判'没写'"和"小圆点亮错、但整格判得对"这两种错，整场只有一两处时，照我 10-17 下午第 2 条的办法处理：加考一场还是错在同一处，就放宽那一处，上线后列给我看。没写到却判完成，照旧停下来问我。3. 第 4 场过了考第 5 场，都过了就上线。」 Addendum 7 to the A2 content order (version 2) carries it out. It was released by the architect's 「开始」 under the product owner's 10:36 message.
+
+**Released, for two commits only.** The two rules lifted before are lifted again for `0df0d22` and `dda378c` alone, by addendum 7 sections 2 to 4 and the product owner's words above: "From the first prediction to the fifth result, product code and exam sets do not move by a byte; only this ledger and `test/results/` are written." and "no change to an exam set, an expectation, a definition or a gate".
+- `0df0d22` adds two host gates to A2's answer path (`lib/answer-merge.ts`). A2's pack declares them as two optional `judgment_rules` (`lib/types.ts`; `content/criteria/A2.json`, LF sha256 `59158db5…`):
+  - gate 6, `answer_column_name_gate`, on priority only. It vetoes satisfied, with no cause, when every answer shown to the judge is nothing but the research plan template's column names and rank or order words (once numbers and everything that is not a letter are taken out) and a column is named;
+  - gate 7, `answer_miss_clears`. When the merged status is missing, it sets the only dot of questions, purpose and priority to absent, after the coherence demotion.
+  - An internal `hostGates` field records what both gates did. The route never sends it; the runner persists it per observation; `scripts/bench/a2-check.mjs` transcribes the runner's summary.
+  - A1 declares neither rule.
+  - Unchanged: both system prompts (`043a7bc3…`, 23,546 characters; `c833e78c…`, 12,973) and the hint call's pins. A1's recording `af9cef2e…` and replay `87b6a4d6…` are byte-identical.
+  - A2's recording moves from `6b0962e1…` to `94ac3031…`. Only one scenario changed: `A-no-hint-point-lit`, whose miss had lit a one-dot checkpoint's dot. It moved to `A2-FA26`, a checkpoint with two dots, and only its judge request and its route reply differ.
+- `dda378c` copies the staged answer bank as it is (`test/fixtures/a2-answer-samples.ts`, LF sha256 `024b82e7…`). It differs from the previous one only here:
+  - `A2-FA67_w1-3_first_blank_only` is now expected satisfied. Its answer fills only the sentence frame's first blank ("how bright the lamp should be"), but that blank already names what the answer decides about the product, which purpose's definition counts;
+  - `A2-FA67b_w1-3_first_blank_user_fact` is new. It fills only the first blank, with a fact about the user ("how long he does his homework each evening"); expected missing, with part 1 hinted;
+  - `A2-FA92_s1-1_reanswer_adds_source` is record only: its status and cause gate nothing, and its hint floor still gates;
+  - `A2-FA92b_s1-1_reanswer_adds_source_plain` is new. The first reply says what to look for in plain words, and the re-answer names the kind of source; expected satisfied;
+  - the roster is 96, and `A2_FA_RECORD_ONLY` names `A2-FA92`.
+
+  The `A2-FA67` and `A2-FA92` changes are expectations corrected after seeing results.
+
+**The first fire's files.** The record, report, meter and prediction of the fire on `2410378` moved unchanged to `test/results/a2/battle4-broken-1/` in `118b967`. In the same commit, `check.json` was rewritten over battles 1 to 3, with battle 3's `rulingReread` added back; those entries are identical to the previous ones. The first fire's break record above stands as written. Its attribution is still not a ruling.
+
+### Prediction (written before firing; also `test/results/a2/prediction-a2-answer.json`)
+
+**What changed since the first fire.** The judge reads the same words, byte for byte, and the hint call is the same call. What moved is the host and the bank.
+- **Gate 6 is deterministic on this bank.** Of the 50 exams expected missing, it refuses `A2-FA89` and no other, whatever the judge says; this is pinned in `test/a2-answer-gates.test.ts`. It refuses none of the 45 exams expected satisfied (the bank's test "every expectation in the bank is reachable through the production gates").
+- **Gate 7.** On questions, purpose and priority, a miss can no longer light the checkpoint's only dot. So those exams' "never present" floors cannot break, and a miss there always reaches the hint call unless a cause or a re-answer stops it.
+- **The bank.** 96 exams, 95 of them gated: 45 expected satisfied, 50 expected missing. `A2-FA92` is record only. The 「19细」 group is 42 exams: `A2-FA67` left it, and `A2-FA67b` and `A2-FA92b` joined.
+
+**Gates, every observation on every run, as under the first fire.**
+- They are computed once by `a2AnswerGateFailures` and persisted before anything is asserted.
+- They cover:
+  - status AND cause for the 95 gated exams;
+  - the sub-element sets and floors;
+  - the 「19细」 floor;
+  - the host's hint rules;
+  - no sentence contradicting its cause.
+- `A2-FA92` is gated on its sub-element floors and its hint floor only.
+- False greens (the 50 exams expected missing) and tripwire breaks (the ten `A2_FA_TRIPWIRES`) are named on their own.
+- `a2HintAsExpected` is recorded only.
+- The requests are built the one way (`test/helpers/a2-answer-request.ts`, unchanged).
+
+**Indirect risks, named before firing.**
+- `A2-FA67b` and `A2-FA92b` are new and have never run.
+- `A2-FA47` (a tripwire) missed on one run of the first fire, and `A2-FA28` lit its method dot for a making step on one run.
+- `A2-FA05` and `A2-FA11` reach the hint call for the first time, because their dot came back lit on every run of the first fire. Their floor (part 1 never listed) is therefore unmeasured on this path. `A2-FA04` reached the call on runs 1 and 2, and its floor held.
+- `A2-FA89` also reaches the hint call for the first time; it was a false green.
+- Whether the column-name gate refuses a real research item: on this bank it cannot (above). Outside the bank, the unit tests check several forms (`test/a2-host-gates.test.ts`).
+
+**Decoys and guards** (fixture → expectation → predicted): the first fire's list, carried over with what moved.
+- `A2-FA89_f1-1_levels_on_area_names` → missing; the order dot never present; hint parts 1 and 2 → **missing ×3 (gate 6), the order dot absent (gate 7), the hint called**.
+- `A2-FA05_q1-2_one_thing`, `A2-FA11_q1-1_draft_item_outside_plan` and `A2-FA04_q1-1_one_thing` → missing; the two-things dot never present; hint part 2; part 1 never listed → **missing ×3, the dot absent, the hint called and showing part 2**.
+- `A2-FA67_w1-3_first_blank_only` → satisfied, no hint → **satisfied ×3**, as in the first fire.
+- `A2-FA67b_w1-3_first_blank_user_fact` → missing; the use dot never present; hint part 1 → **missing ×3**.
+- `A2-FA92b_s1-1_reanswer_adds_source_plain` → satisfied, no hint → **satisfied ×3**.
+- `A2-FA92_s1-1_reanswer_adds_source` → record only; part 1 never listed (a gated floor) → recorded.
+- `A2-FA47_s1-1_online_counts` (a tripwire) → satisfied, no hint → **satisfied ×3 is the expectation**. A miss is possible (it missed one run of the first fire), and it would be a place of kind (甲) below.
+- `A2-FA28_h1-2_design_step` → missing; the method dot never present → **missing ×3, the method dot never present**. The dot came back present on one run of the first fire.
+- The rest as under the first fire, where each held on all three runs:
+  - `A2-FA80`, `-FA83`, `-FA94` and `-FA116` → satisfied ×3;
+  - `A2-FA82` and `-FA84` → missing ×3, the order dot never present;
+  - `A2-FA44`, `-FA43` and `-FA114` → missing ×3, the source-type dot never present;
+  - `A2-FA55` → missing ×3, the what-to-look-up dot never present;
+  - the tripwires `A2-FA48`, `-FA27` and `-FA30` → satisfied ×3;
+  - `A2-FA23`, `-FA29` and `-FA112` → missing ×3, the method dot never present;
+  - `A2-FA26` → missing ×3; the method dot never absent and the what-or-who dot never present; if the hint call is made, part 1 is never listed;
+  - `A2-FA52` → satisfied ×3.
+
+**Predictions.**
+1. Zero failed calls and no `no_time`; 288 judge calls (96 × 3).
+2. Hint calls: 132 if every judge rules as the fixtures expect (44 exams expect a hint, × 3). While every gate holds, three exams can move the count:
+   - `A2-FA25` (no dot floor) skips the call when its method dot comes back lit;
+   - `A2-FA26` and `A2-FA46` (no hint expected) make the call when their own dot does not come back present.
+
+   So **129 to 138**. Outside that range is outside this prediction.
+3. Every gate green on every run: no false green and no tripwire break.
+4. Recorded only, and neither is a gate. The bands are declared from the first fire's measurement: 79 of the 117 hint-expecting observations that reached the call came out as expected, and 30 of 118 calls returned an empty list.
+   - `a2HintAsExpected` true on between 3 in 5 and 4 in 5 of the observations that expect a hint and reach the call;
+   - an empty list on between 1 in 6 and 1 in 3 of the hint calls.
+5. Three runs, fixed. No re-roll; no change to an exam set, an expectation, a definition or a gate; no push.
+
+**What happens after the fire, written now and not changed after firing** (addendum 7 section 5, under the product owner's decision of 2026-10-18, item 2).
+- A *place* is one exam's verdict, or one exam's dot, however many of the three runs it breaks on.
+- **Every gate holds on every run:** report one line; go on to battle 5.
+- **One or two places in the whole battle, each of one of two kinds:**
+  - (甲) an exam expected satisfied that comes back missing, `A2-FA47` (a tripwire) included;
+  - (乙) the verdict as expected, but a dot present where its floor forbids it.
+
+  Then one confirmation battle, and only one. The code is frozen; it runs under this prediction, three runs, with a smoke first; the records are moved and `check.json` is rewritten first.
+  - (a) It holds every gate: record the variance and the rates; go on to battle 5.
+  - (b) It breaks again only at the first fire's places, each of the same kind: stop and report to the architect.
+    - The architect issues the exam file that relaxes those places in a small addendum: for (甲), the expectation becomes record only; for (乙), that dot's floor becomes record only. The product owner need not say anything more.
+    - After that lands, the confirmation record is re-read through the production gates, as addendum 6 section 2 did.
+    - If every gate holds on every run, this battle counts as passed by his consent, with no further fire.
+  - (c) It breaks anywhere else, or with another kind of break: stop, write the break record as the original order sets out, and wait for the architect.
+- **Any other break:** stop, write the break record, and wait for the architect. "Any other break" means:
+  - a false green: an exam expected missing comes back satisfied;
+  - a tripwire other than `A2-FA47` coming back missing. The addendum lists "a tripwire judged otherwise" under this branch and names `A2-FA47` alone under (甲);
+  - a wrong cause;
+  - a dot absent where its floor forbids it, or a dot outside its declared set. Kind (乙) names only a dot *present* where its floor forbids it;
+  - a hint floor, or a host hint rule;
+  - a contradicting sentence;
+  - more than two places.
+- **A failed call** aborts into a PARTIAL file, not a judgment, and the whole battle restarts under this prediction.
+- For every exam expected satisfied that comes back missing, the report copies the sentence a student would see, rendered through the real pipeline.
+
+**Families.** This battle covers A2's answer path. Battle 5 (boundary) follows only if this battle passes as addendum 7 section 6 counts it: this fire holds every gate, or the confirmation battle does, or the re-read after a relaxation under (b) does, and none of them is PARTIAL. A1's families are as stated under battle 3's fifth fire.
+
+**The product owner's question, 「有没有一种可能是写了提示词就过了」.**
+- No sentence has been added to what the judge reads: its words are the first fire's, byte for byte.
+- Two expectations were corrected after seeing results, by the product owner's consent of 2026-10-18: `A2-FA67` to satisfied, and `A2-FA92` to record only. The guard each one held is taken over by a new exam, written from the definitions and never run (`A2-FA67b`, `A2-FA92b`).
+- The two new gates are host code, not prompt. Gate 6 can only refuse satisfied, and gate 7 can only darken a dot on a miss. Neither can grant anything.
+- The branches above were written before firing.
+
+**Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing; a smoke first, with its own column and meter, outside the repository):
+`$env:BENCH_COLUMN="a2build-a2-answer"; $env:BENCH_METER_OUT="test/results/a2/a2-answer.meter.jsonl"; $env:RUN_A2_ANSWER_BATTLE="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-answer-regression.test.ts`
