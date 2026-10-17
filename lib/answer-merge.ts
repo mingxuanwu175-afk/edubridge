@@ -163,6 +163,21 @@ export interface AnswerAssessment {
   cause: AnswerCause | null;
   /** every cause that applied, before priority resolution — for battle reports */
   applied: AnswerCause[];
+  /**
+   * A2 addendum 7: what its two gates did, which `applied` cannot hold (gate 6
+   * vetoes with no cause; gate 7 changes dots, not the verdict). Internal: the
+   * route never sends it and no component reads it; the battle runner
+   * persists it, so a report transcribes it rather than re-deriving it from
+   * the raw verdict. Present only for a pack that declares either gate, so a
+   * board without them (A1, whose replay serializes this object whole) keeps
+   * its exact shape.
+   */
+  hostGates?: {
+    /** gate 6's condition held: the answers were column names and rank words only */
+    columnNamesOnly: boolean;
+    /** the dots gate 7 set to absent */
+    clearedOnMiss: string[];
+  };
 }
 
 /**
@@ -197,6 +212,75 @@ export function demoteOnCoherence(
   const out = { ...subElements };
   for (const id of demotes) if (out[id] === "present") out[id] = "unclear";
   return out;
+}
+
+type ColumnNameGate = NonNullable<JudgmentRules["answer_column_name_gate"]>;
+
+/**
+ * A2 addendum 7, its first gate: true when EVERY answer is empty once the
+ * pack's column names and rank words, every number (full-width included) and
+ * everything that is not a letter (Han characters are letters) are taken out,
+ * and at least one answer named a column.
+ *
+ * "Materials: high. Function: medium. User: low." puts levels on the research
+ * plan template's pre-printed area names. The judge cannot see that template,
+ * so it read the three names as research items, three runs out of three (A2
+ * battle 4, A2-FA89). An answer with anything else left in it is not this
+ * gate's business: the judge's verdict stands.
+ *
+ * A word is a maximal run of Latin letters, so `words` match whole and
+ * case-insensitive whatever surrounds them. `substrings` match anywhere,
+ * longest first so that 等级 goes before 级 and 然后 before 后. Each removal
+ * leaves a space, so taking one term out never joins its neighbours into
+ * another.
+ */
+export function columnNamesOnly(answers: readonly AnswerSource[], gate: ColumnNameGate): boolean {
+  const columnWords = new Set(gate.column_names.words.map((w) => w.toLowerCase()));
+  const rankWords = new Set(gate.rank_words.words.map((w) => w.toLowerCase()));
+  const columnSubstrings = new Set(gate.column_names.substrings);
+  const substrings = [...gate.column_names.substrings, ...gate.rank_words.substrings].sort((a, b) => b.length - a.length);
+  let named = false;
+  for (const a of answers) {
+    let rest = a.text.replace(/[A-Za-z]+/g, (w) => {
+      const lower = w.toLowerCase();
+      if (columnWords.has(lower)) named = true;
+      return columnWords.has(lower) || rankWords.has(lower) ? " " : w;
+    });
+    for (const s of substrings) {
+      if (!rest.includes(s)) continue;
+      if (columnSubstrings.has(s)) named = true;
+      rest = rest.split(s).join(" ");
+    }
+    if (rest.replace(/\p{N}/gu, "").replace(/[^\p{L}]/gu, "") !== "") return false;
+  }
+  return named;
+}
+
+/**
+ * A2 addendum 7, its second gate. On a checkpoint with one dot, that dot lit
+ * claims the same as the checkpoint met, so a missing verdict cannot also
+ * light it: each listed dot this answer reports becomes absent. It runs after
+ * demoteOnCoherence. A satisfied answer, and the dots of checkpoints with two
+ * (never listed), are left alone. A dot the draft already lit stays lit,
+ * because the board merge never lowers a state; what changes is what THIS
+ * answer contributes, and with it the hint (lib/answer-continuation.ts skips
+ * the hint when the question's own dot is lit) and the fuse (a miss that
+ * lights nothing new no longer buys the checkpoint more road).
+ */
+export function clearOnMiss(
+  subElements: Record<string, "present" | "absent" | "unclear">,
+  status: "satisfied" | "missing",
+  clears: readonly string[] | undefined
+): { subElements: Record<string, "present" | "absent" | "unclear">; cleared: string[] } {
+  if (status !== "missing" || !clears?.length) return { subElements, cleared: [] };
+  const out = { ...subElements };
+  const cleared: string[] = [];
+  for (const id of clears) {
+    if (out[id] === undefined || out[id] === "absent") continue;
+    out[id] = "absent";
+    cleared.push(id);
+  }
+  return { subElements: out, cleared };
 }
 
 export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
@@ -272,6 +356,16 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
     veto = true;
   }
 
+  // ── Gate 6 · column names only (A2 addendum 7, its first gate) ──────────
+  // Every answer shown to the judge on this checkpoint is the template's
+  // column names and rank words, nothing of the student's own: satisfied is
+  // vetoed. It names no cause: the student gets the plain-miss sentence and
+  // the hint, and no new words. It can only take satisfied away, never grant
+  // it (red line: a rule may only prove missing).
+  const columnGate = rules.answer_column_name_gate;
+  const columnNames = columnGate?.checkpoint === checkpointId && columnNamesOnly(answers, columnGate);
+  if (columnNames) veto = true;
+
   // NOTE: model_uncertain is in ANSWER_CAUSE_PRIORITY because the ruling lists
   // it, but no gate here produces it, deliberately. On this path "missing"
   // means "not confirmed by this answer" — for a genuinely empty answer that
@@ -285,14 +379,26 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
 
   const cause = status === "satisfied" ? null : pickAnswerCause(applied);
 
+  // ── Gate 7 · the one dot of a missed checkpoint (A2 addendum 7, its second gate)
+  // Reported whatever the verdict: a refused answer that supplied one half
+  // is exactly the case the rejection copy and the next question need. The
+  // exception is a checkpoint whose only dot IS the checkpoint: a miss there
+  // cannot light it (clearOnMiss).
+  const { subElements, cleared } = clearOnMiss(
+    demoteOnCoherence(ai.sub_elements ?? {}, cause, rules.answer_coherence_demotes),
+    status,
+    rules.answer_miss_clears
+  );
+
   return {
     status,
     span: status === "satisfied" ? ai.evidence_span : null,
     sourceAnswerId: status === "satisfied" ? source?.id ?? null : null,
-    // Reported whatever the verdict: a refused answer that supplied one half
-    // is exactly the case the rejection copy and the next question need.
-    subElements: demoteOnCoherence(ai.sub_elements ?? {}, cause, rules.answer_coherence_demotes),
+    subElements,
     cause,
     applied,
+    ...(rules.answer_column_name_gate || rules.answer_miss_clears
+      ? { hostGates: { columnNamesOnly: columnNames, clearedOnMiss: cleared } }
+      : {}),
   };
 }

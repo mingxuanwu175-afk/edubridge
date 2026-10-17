@@ -351,11 +351,20 @@ describe("A2 answer gates on the A2 pack (production lib/answer-merge.ts, no mod
     }
   });
 
-  it("no host veto refuses a false satisfied on these answers: only the judge, and so the battle, guards them", () => {
+  // A2 addendum 7 (2026-10-18): the column-name gate refuses A2-FA89's
+  // levels on the template's area names whatever the judge says. Every other
+  // expected miss still has no host veto: only the judge, and so the battle,
+  // guards it. The set is pinned, so a gate that starts refusing more shows here.
+  it("no host veto refuses a false satisfied on these answers except A2-FA89 (addendum 7's column-name gate): only the judge, and so the battle, guards the rest", () => {
+    const refusedByHost: string[] = [];
     for (const f of A2_ANSWER_FIXTURES.filter((x) => x.expect?.status === "missing")) {
       const claimed = gate(f, { verdict: "satisfied", evidence_span: f.answer.trim().slice(0, 200), reason_code: null });
-      expect(claimed.status, f.id).toBe("satisfied");
+      if (claimed.status !== "satisfied") {
+        refusedByHost.push(f.id);
+        expect(claimed.hostGates?.columnNamesOnly, f.id).toBe(true);
+      }
     }
+    expect(refusedByHost).toEqual(["A2-FA89_f1-1_levels_on_area_names"]);
   });
 
   it("the screenshot code vetoes a satisfied on all five checkpoints and becomes the cause", () => {

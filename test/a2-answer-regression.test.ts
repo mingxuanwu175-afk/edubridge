@@ -9,7 +9,7 @@ import { clearVerdictCache } from "@/lib/ai/cache";
 import { analysisModel } from "@/lib/ai/client";
 import { analysisEffort } from "@/lib/ai/effort";
 import { isMockForced } from "@/lib/env";
-import { applyAnswerGates } from "@/lib/answer-merge";
+import { applyAnswerGates, type AnswerAssessment } from "@/lib/answer-merge";
 import { finishAnswerTurn, planAnswerTurn, type AnswerTurnInput, type HintSkip } from "@/lib/answer-continuation";
 import { renderAnswerHint } from "@/lib/answer-hint-parts";
 import { resolveAnswerRevise, selectAnswerRevise } from "@/lib/answer-copy";
@@ -87,6 +87,8 @@ interface Record_ extends A2AnswerObservation {
   copyFrom: string;
   copyText: string;
   rawVerdict: AnswerVerdict;
+  /** addendum 7's two gates, as lib/answer-merge.ts reported them (transcribed, never re-derived) */
+  hostGates: AnswerAssessment["hostGates"] | null;
   /** the request as built, for the report's table */
   knownStatuses: unknown;
   generationAttempts: unknown;
@@ -204,6 +206,7 @@ async function observe(f: A2AnswerFixture, run: number): Promise<Record_> {
     copyFrom: selected.from,
     copyText: selected.text,
     rawVerdict: verdict,
+    hostGates: assessed.hostGates ?? null,
     knownStatuses: req.knownStatuses,
     generationAttempts: req.generationAttempts,
   };
@@ -279,21 +282,28 @@ describe.runIf(enabled && smokeId === "")("A2 answer battle (real pipeline)", ()
           [...new Set(records.flatMap((r) => (r.hintCall.made ? [] : [r.hintCall.why])))].map((w) => [w, records.filter((r) => !r.hintCall.made && r.hintCall.why === w).length])
         ),
       };
+      // Addendum 7's two gates, gathered from what each observation persisted.
+      const hostGates = {
+        columnNamesOnly: records.filter((r) => r.hostGates?.columnNamesOnly).map((r) => `${r.id} run ${r.run}`),
+        clearedOnMiss: records.filter((r) => r.hostGates?.clearedOnMiss.length).map((r) => `${r.id} run ${r.run}: ${r.hostGates!.clearedOnMiss.join(", ")}`),
+      };
       const file = join(DIR, `a2-answer-${stamp}.json`);
-      writeFileSync(file, JSON.stringify({ model, effort, durationMs, gates, hintStats, records }, null, 2), { flag: "wx" });
+      writeFileSync(file, JSON.stringify({ model, effort, durationMs, gates, hintStats, hostGates, records }, null, 2), { flag: "wx" });
 
       const row = (r: Record_) =>
         `| ${r.run} | ${r.id} | ${r.status} | ${r.cause ?? "—"} | ${
           r.hintCall.made ? (r.hintCall.ok ? `made: [${r.hintCall.missing.join(",")}] dropped ${r.hintCall.dropped}, ${r.hintCall.ms} ms` : "failed") : `not made: ${r.hintCall.why}`
         } | ${r.hintParts ? `[${r.hintParts.join(",")}]` : "—"} | ${r.hintExpect ? `[${r.hintExpect.join(",")}]` : "—"} | ${r.sameQuestionNext} | ${
-          r.gateFailures.length === 0 ? "pass" : `**FAIL** ${r.gateFailures.join("; ")}`
-        } |`;
+          [r.hostGates?.columnNamesOnly ? "column names only" : "", r.hostGates?.clearedOnMiss.length ? `cleared ${r.hostGates.clearedOnMiss.join(", ")}` : ""].filter(Boolean).join("; ") || "—"
+        } | ${r.gateFailures.length === 0 ? "pass" : `**FAIL** ${r.gateFailures.join("; ")}`} |`;
       const lines = [
         "# A2 answer battle",
         "",
         `runs: ${RUNS} · fixtures: ${A2_ANSWER_FIXTURES.length} · model: ${model} · effort: ${effort} · ${Math.round(durationMs / 1000)}s`,
         "",
         `hint calls: made ${hintStats.made}, ok ${hintStats.ok} (empty list ${hintStats.emptyList}); not made: ${JSON.stringify(hintStats.notMade)}`,
+        "",
+        `host gates (addendum 7): column names only on ${hostGates.columnNamesOnly.length} observations; a missed checkpoint's only dot cleared on ${hostGates.clearedOnMiss.length}`,
         "",
         "## The requests as built (test/helpers/a2-answer-request.ts)",
         "",
@@ -303,14 +313,14 @@ describe.runIf(enabled && smokeId === "")("A2 answer battle (real pipeline)", ()
         "",
         "## 「19细」 group",
         "",
-        "| run | fixture | status | cause | hint call | shown | expected (record only) | same question next | gates |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| run | fixture | status | cause | hint call | shown | expected (record only) | same question next | host gates | gates |",
+        "|---|---|---|---|---|---|---|---|---|---|",
         ...parts.map(row),
         "",
         "## Every observation",
         "",
-        "| run | fixture | status | cause | hint call | shown | expected (record only) | same question next | gates |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| run | fixture | status | cause | hint call | shown | expected (record only) | same question next | host gates | gates |",
+        "|---|---|---|---|---|---|---|---|---|---|",
         ...records.map(row),
       ];
       writeFileSync(join(DIR, `a2-answer-${stamp}.md`), lines.join("\n"), { encoding: "utf8", flag: "wx" });

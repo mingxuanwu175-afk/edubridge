@@ -17737,7 +17737,7 @@ sha256: 2455013d731885be3a9ec4dd8788637ee182cf97392923a2a71108b624c2c47b
 }
 
 == answer.requests (the judge: verbatim messages.create params) ==
-sha256: 21d32f866b38a9e7d4f03c7c94ecdd649ec57b115e46603f203a139dbfeb1825
+sha256: b041cfb02bef9d474883dc0d78286962b7b52a9ae228319c0145dd4b67ff01d3
 {
   "n": 1,
   "request": {
@@ -18210,7 +18210,15 @@ sha256: 21d32f866b38a9e7d4f03c7c94ecdd649ec57b115e46603f203a139dbfeb1825
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "sub:questions.two_unknowns": {
+                "sub:primary.method": {
+                  "type": "string",
+                  "enum": [
+                    "present",
+                    "absent",
+                    "unclear"
+                  ]
+                },
+                "sub:primary.what_or_who": {
                   "type": "string",
                   "enum": [
                     "present",
@@ -18233,7 +18241,7 @@ sha256: 21d32f866b38a9e7d4f03c7c94ecdd649ec57b115e46603f203a139dbfeb1825
     "messages": [
       {
         "role": "user",
-        "content": "target_checkpoint: questions\n\nanswer 1 of 1 (the newest)\nquestion asked:\n\"\"\"\nA research plan simply means: the research you're going to do in order to design your product. So, before you design your product, what do you need to find out through research?\n\"\"\"\nstudent_answer (spans must come from ONE answer, whole):\n\"\"\"\nHow bright the light on his page has to be.\n\"\"\"\n\nsub_element ids for this checkpoint:\n  sub:questions.two_unknowns\n\nproject_frame: none available. Set frame_link to \"unclear\".\n\ndraft_context (background only — spans must NOT come from here):\n\"\"\"\nResearch Plan\nMy product is a desk lamp for my younger brother. He is nine and does his homework at a small desk in the corner of our bedroom every evening. The ceiling light is behind his chair, so his own shadow falls across the page and he has to lean to one side to see it.\nI have not filled in my research rows yet.\n\"\"\""
+        "content": "target_checkpoint: primary\n\nanswer 1 of 1 (the newest)\nquestion asked:\n\"\"\"\nPrimary research simply means: research you do yourself to get new information first-hand. To design your product, what research are you going to do yourself?\n\"\"\"\nstudent_answer (spans must come from ONE answer, whole):\n\"\"\"\nsome interviews\n\"\"\"\n\nsub_element ids for this checkpoint:\n  sub:primary.method\n  sub:primary.what_or_who\n\nproject_frame: none available. Set frame_link to \"unclear\".\n\ndraft_context (background only — spans must NOT come from here):\n\"\"\"\nResearch Plan\nMy product is a desk lamp for my younger brother. He is nine and does his homework at a small desk in the corner of our bedroom every evening. The ceiling light is behind his chair, so his own shadow falls across the page and he has to lean to one side to see it.\nI have not filled in my research rows yet.\n\"\"\""
       }
     ]
   }
@@ -19116,7 +19124,7 @@ sha256: ea3493817b8b8b27bdb7994348d4c3b9bd68cd7069a626069ba51ff8484fc4cb
 }
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: f3224c8155fcc388bd14c6c419c2617f7d4152e68405964df3f59e4259289085
+sha256: c96ba4d3cb90ba76c36c93f9fb0968da1d66841978512cc1ef7533c1ecd0e27b
 {
   "scenario": "A-span-from-draft",
   "request": {
@@ -19862,9 +19870,9 @@ sha256: f3224c8155fcc388bd14c6c419c2617f7d4152e68405964df3f59e4259289085
   "scenario": "A-no-hint-point-lit",
   "request": {
     "criterionId": "A2",
-    "pointId": "questions",
-    "questionId": "A2.questions.q01",
-    "answer": "How bright the light on his page has to be.",
+    "pointId": "primary",
+    "questionId": "A2.primary.q01",
+    "answer": "some interviews",
     "draftText": "Research Plan\nMy product is a desk lamp for my younger brother. He is nine and does his homework at a small desk in the corner of our bedroom every evening. The ceiling light is behind his chair, so his own shadow falls across the page and he has to lean to one side to see it.\nI have not filled in my research rows yet.",
     "lang": "en",
     "mock": false,
@@ -19873,106 +19881,71 @@ sha256: f3224c8155fcc388bd14c6c419c2617f7d4152e68405964df3f59e4259289085
     "targetLabels": {},
     "priorAnswers": [],
     "boardSubElements": {
-      "questions": {}
+      "primary": {}
     },
-    "knownStatuses": {},
-    "targetSubId": "sub:questions.two_unknowns",
+    "knownStatuses": {
+      "questions": "satisfied",
+      "secondary": "satisfied",
+      "purpose": "satisfied",
+      "priority": "satisfied"
+    },
+    "targetSubId": "sub:primary.method",
     "generationAttempts": [],
     "questionHistory": {
       "askedIds": [],
       "timesTargeted": {
-        "questions": 0
+        "primary": 0
       }
     }
   },
   "httpStatus": 200,
   "reply": {
-    "pointId": "questions",
+    "pointId": "primary",
     "status": "missing",
     "cause": null,
     "subElements": {
-      "sub:questions.two_unknowns": "present"
+      "sub:primary.method": "present"
     },
     "subElementRows": {
       "en": [
         {
-          "id": "sub:questions.two_unknowns",
-          "label": "two things to find out",
+          "id": "sub:primary.method",
+          "label": "what you will do yourself",
           "present": true
         }
       ],
       "zh": [
         {
-          "id": "sub:questions.two_unknowns",
-          "label": "两件要弄清的事",
+          "id": "sub:primary.method",
+          "label": "自己去做的研究",
           "present": true
         }
       ]
     },
-    "nextTargetSubId": null,
+    "nextTargetSubId": "sub:primary.what_or_who",
     "stopped": false,
     "litUp": true,
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
-      "zh": "已读取你的回答，这一格整体还没能确认。"
+      "en": "Still open after this answer: what it will find out or who it will ask.",
+      "zh": "这条回答还没能确认：会得到什么或问谁。"
     },
     "degraded": false,
     "updatedRow": null,
     "refreshedQuestions": {
       "en": {
-        "questions": {
-          "id": "A2.questions.q02",
-          "text": "Imagine your user is using your finished product. Looking at that picture, what don't you know yet that you need to find out through research?",
-          "inAnswer": "① one thing related to your product that you need to find out through research ② another thing related to your product that you need to find out through research."
-        },
         "primary": {
-          "id": "A2.primary.q01",
-          "text": "Primary research simply means: research you do yourself to get new information first-hand. To design your product, what research are you going to do yourself?",
-          "inAnswer": "one research activity you plan to do yourself — what you'll do."
-        },
-        "secondary": {
-          "id": "A2.secondary.q01",
-          "text": "Secondary research simply means: looking things up in information other people have already put together. To design your product, what kind of source are you going to look things up in?",
-          "inAnswer": "one kind of source you plan to look things up in — which kind it is."
-        },
-        "purpose": {
-          "id": "A2.purpose.q01",
-          "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
-        },
-        "priority": {
-          "id": "A2.priority.q01",
-          "text": "To prioritize simply means: to decide which research activity comes first, or which one matters more. If you're going to do several research activities for your product, which one comes first, or matters more?",
-          "inAnswer": "which research activity comes first and which comes later, or which research activity matters more and which matters less."
+          "id": "A2.primary.q04",
+          "text": "If you do some research yourself for your product, what will you measure or test, who will you ask, or what will you count?",
+          "inAnswer": "what you'll measure or test, who you'll ask, or what you'll count."
         }
       },
       "zh": {
-        "questions": {
-          "id": "A2.questions.q02",
-          "text": "想象你的使用者正在用你做好的产品。看着这个画面，你还有哪些事不知道，需要通过研究弄清楚？",
-          "inAnswer": "① 一件和你的产品有关、要通过研究去弄清楚的事 ② 另一件和你的产品有关、要通过研究去弄清楚的事。"
-        },
         "primary": {
-          "id": "A2.primary.q01",
-          "text": "Primary research（一手研究）说的是：你自己动手去做、亲自拿到新信息的研究。为了设计出你的产品，你打算自己动手去做哪一项研究？",
-          "inAnswer": "你打算自己动手去做的一项研究，写出要做什么。"
-        },
-        "secondary": {
-          "id": "A2.secondary.q01",
-          "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
-        },
-        "purpose": {
-          "id": "A2.purpose.q01",
-          "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
-        },
-        "priority": {
-          "id": "A2.priority.q01",
-          "text": "Prioritize（排出先后或轻重）说的是：分出哪项研究先做、哪项更要紧。如果你要为你的产品做几项研究，哪一项要先做，或者更要紧？",
-          "inAnswer": "哪项研究先做、哪项后做，或者哪项研究更要紧、哪项没那么要紧。"
+          "id": "A2.primary.q04",
+          "text": "如果你要为你的产品自己动手去做一项研究，你打算测或量什么、问谁，或者数什么？",
+          "inAnswer": "要测或量的是什么、要问的是谁，或者要数的是什么。"
         }
       }
     },
@@ -19980,21 +19953,31 @@ sha256: f3224c8155fcc388bd14c6c419c2617f7d4152e68405964df3f59e4259289085
     "next": {
       "en": {
         "priority": {
-          "pointId": "questions",
-          "name": "Research Questions",
-          "why": "Settle what you need to find out first; then each piece of research in your plan has a question to answer.",
+          "pointId": "primary",
+          "name": "Primary Research",
+          "why": "Some answers only come from testing, asking or counting things yourself. Saying what you'll do and what it will find out turns that into a plan.",
           "estimatedMinutes": 2
         },
-        "question": null
+        "question": {
+          "id": "A2.primary.q04",
+          "pointId": "primary",
+          "text": "If you do some research yourself for your product, what will you measure or test, who will you ask, or what will you count?",
+          "inAnswer": "what you'll measure or test, who you'll ask, or what you'll count."
+        }
       },
       "zh": {
         "priority": {
-          "pointId": "questions",
-          "name": "要弄清什么问题",
-          "why": "先定下要靠研究弄清哪些事，你才知道后面每一项研究是为了弄清哪一件。",
+          "pointId": "primary",
+          "name": "自己动手的研究",
+          "why": "有些事只有自己去测、去问、去数才弄得清；写清要做什么、会得到什么，这项研究才有着落。",
           "estimatedMinutes": 2
         },
-        "question": null
+        "question": {
+          "id": "A2.primary.q04",
+          "pointId": "primary",
+          "text": "如果你要为你的产品自己动手去做一项研究，你打算测或量什么、问谁，或者数什么？",
+          "inAnswer": "要测或量的是什么、要问的是谁，或者要数的是什么。"
+        }
       }
     }
   }

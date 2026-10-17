@@ -479,8 +479,12 @@ describe("A2 recording", () => {
     // the hint: must parts, and a whole any-of group
     await run("A-hint-must", a2AnswerRequest(fa("A2-FA04")), () => av({}), () => ({ missing: ["p2"] }));
     await run("A-hint-group", a2AnswerRequest(fa("A2-FA33")), () => av({}), () => ({ missing: ["p1", "p2", "p3"] }));
-    // no hint: the point lit by this answer
-    await run("A-no-hint-point-lit", a2AnswerRequest(fa("A2-FA04")), () => av({ sub_elements: allPresent("questions") }), () => ({ missing: ["p2"] }));
+    // no hint: the point lit by this answer. On a checkpoint with two dots
+    // since A2 addendum 7: a miss can no longer light the only dot of a
+    // one-dot checkpoint (lib/answer-merge.ts clearOnMiss), so A2-FA04, the
+    // scenario's fixture until then, now gets its hint.
+    const fa26 = fa("A2-FA26");
+    await run("A-no-hint-point-lit", a2AnswerRequest(fa26), () => av({ sub_elements: { [questionOf(fa26.questionId).primary_target]: "present" } }), () => ({ missing: ["p2"] }));
     // no hint: the second answer to the same question
     await run("A-no-hint-reanswer", a2AnswerRequest(fa("A2-FA96")), () => av({}), () => ({ missing: ["p2"] }));
     // no hint: "start here" is another checkpoint (the one field changed: knownStatuses left empty)

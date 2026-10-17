@@ -167,6 +167,8 @@ if (files["a2-answer"]) {
     stamped: { model: r.model, effort: r.effort },
     gatesTranscribed: r.gates,
     hintStats: r.hintStats,
+    // addendum 7's two gates, as the runner gathered them (absent before it)
+    ...(r.hostGates ? { hostGates: r.hostGates } : {}),
     observations: r.records.length,
     meter: meterFacts(readMeter("a2-answer"), { model: r.model, effort: r.effort }),
     prediction: prediction("a2-answer"),

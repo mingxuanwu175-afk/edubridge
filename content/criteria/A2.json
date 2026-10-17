@@ -172,7 +172,97 @@
       "priority": [
         "artifact_reference"
       ]
-    }
+    },
+    "answer_column_name_gate": {
+      "checkpoint": "priority",
+      "column_names": {
+        "words": [
+          "Materials",
+          "Material",
+          "Function",
+          "Functions",
+          "User",
+          "Users"
+        ],
+        "substrings": [
+          "材料",
+          "功能",
+          "用户",
+          "使用者"
+        ]
+      },
+      "rank_words": {
+        "words": [
+          "high",
+          "higher",
+          "highest",
+          "medium",
+          "mid",
+          "middle",
+          "low",
+          "lower",
+          "lowest",
+          "top",
+          "most",
+          "more",
+          "less",
+          "least",
+          "important",
+          "importance",
+          "priority",
+          "first",
+          "second",
+          "third",
+          "last",
+          "then",
+          "next",
+          "after",
+          "before",
+          "and",
+          "the",
+          "a",
+          "is",
+          "are",
+          "comes",
+          "come",
+          "matters",
+          "matter",
+          "research"
+        ],
+        "substrings": [
+          "高",
+          "中",
+          "低",
+          "最",
+          "很",
+          "比较",
+          "重要",
+          "次要",
+          "一般",
+          "优先",
+          "先",
+          "后",
+          "再",
+          "然后",
+          "接着",
+          "第一",
+          "第二",
+          "第三",
+          "是",
+          "的",
+          "和",
+          "研究",
+          "级",
+          "等级",
+          "级别"
+        ]
+      }
+    },
+    "answer_miss_clears": [
+      "sub:questions.two_unknowns",
+      "sub:purpose.use_for_solution",
+      "sub:priority.order"
+    ]
   },
   "checkpoints": [
     {

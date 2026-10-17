@@ -279,6 +279,29 @@ export const JudgmentRulesSchema = z
     scan_extra_reason_codes: z.record(z.string(), z.array(z.string())).optional(),
     /** answer path: the only codes each checkpoint may carry */
     answer_reason_codes: z.record(z.string(), z.array(z.string())).optional(),
+    /**
+     * A2 addendum 7, its first gate (answer path only). On `checkpoint`, when
+     * every answer shown to the judge is empty once these words, every number
+     * and everything that is not a letter or a Han character are taken out,
+     * and at least one answer names a column, satisfied is vetoed with no
+     * cause: levels put on a template's pre-printed column names are not an
+     * order among the student's own research items. `words` match whole and
+     * case-insensitive; `substrings` match anywhere (written for Chinese).
+     */
+    answer_column_name_gate: z
+      .object({
+        checkpoint: z.string(),
+        column_names: z.object({ words: z.array(z.string()), substrings: z.array(z.string()) }),
+        rank_words: z.object({ words: z.array(z.string()), substrings: z.array(z.string()) }),
+      })
+      .optional(),
+    /**
+     * A2 addendum 7, its second gate (answer path only): the dots of
+     * checkpoints that have only one. Lighting such a dot claims the same as
+     * meeting the checkpoint, so when an answer's merged status is missing, a
+     * listed dot it reports becomes absent (after the coherence demotion).
+     */
+    answer_miss_clears: z.array(z.string()).optional(),
   })
   .strict();
 export type JudgmentRules = z.infer<typeof JudgmentRulesSchema>;

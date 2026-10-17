@@ -53,7 +53,7 @@ describe("content registry", () => {
     const raw = structuredClone(pack.criterion) as Record<string, unknown>;
     raw.judgment_rules = { ...(raw.judgment_rules as object), made_up_rule: ["persona"] };
     expect(CriterionSchema.safeParse(raw).success).toBe(false);
-    expect(Object.keys(JudgmentRulesSchema.shape).length).toBe(14);
+    expect(Object.keys(JudgmentRulesSchema.shape).length).toBe(16);
   });
 
   it("every checkpoint a judgment rule names exists in its pack", () => {
@@ -68,7 +68,8 @@ describe("content registry", () => {
         ...(jr.distinct_span ?? []).flatMap((d) => [d.dependent, d.base]),
         ...[jr.consequence_veto?.checkpoint, jr.label_domain?.checkpoint, jr.anchor_gate?.checkpoint, jr.anchor_gate?.anchor,
             jr.dual_role?.checkpoint, jr.cold_start_variant?.source_checkpoint, jr.cold_start_variant?.target,
-            jr.priority_exception?.checkpoint, jr.evidence_strictness_key?.checkpoint].filter((x): x is string => Boolean(x)),
+            jr.priority_exception?.checkpoint, jr.evidence_strictness_key?.checkpoint,
+            jr.answer_column_name_gate?.checkpoint].filter((x): x is string => Boolean(x)),
         ...Object.keys(jr.scan_extra_reason_codes ?? {}),
         ...Object.keys(jr.answer_reason_codes ?? {}),
       ];
@@ -85,6 +86,20 @@ describe("content registry", () => {
       for (const half of jr.answer_coherence_demotes ?? []) {
         expect(owner.has(half), `${id}: unknown half ${half}`).toBe(true);
         expect(jr.coherence_scope_answer ?? [], `${id}: ${half}`).toContain(owner.get(half));
+      }
+    }
+  });
+
+  // A2 addendum 7, its second gate: a missing answer cannot light these dots,
+  // because each is its checkpoint's only one (lit = met). A dot of a
+  // checkpoint with two would be a different claim, so it may not be listed.
+  it("every dot answer_miss_clears names exists and is the only dot of its checkpoint", () => {
+    for (const id of listCriterionIds()) {
+      const crit = getContentPack(id)!.criterion;
+      for (const dot of crit.judgment_rules.answer_miss_clears ?? []) {
+        const owner = crit.checkpoints.find((c) => (c.sub_elements ?? []).some((s) => s.id === dot));
+        expect(owner, `${id}: unknown dot ${dot}`).toBeDefined();
+        expect(owner!.sub_elements!.length, `${id}: ${dot} is not its checkpoint's only dot`).toBe(1);
       }
     }
   });
