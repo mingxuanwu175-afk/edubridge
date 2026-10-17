@@ -30,3 +30,9 @@ $env:RUN_REGRESSION="1"; npx vitest run test/regression.test.ts   # paid scan ba
 ```
 
 `.env.local` needs `ANTHROPIC_API_KEY` for the real pipeline; without it the app runs degraded by design.
+
+## Rollback (added with A2's first go-live)
+
+1. Preferred: `git revert <sha>` as a NEW commit (never reset, never force-push), then an ordinary fast-forward push to `main`; Vercel redeploys from `main`. A revert goes through the same release rule as any push, and the live checks of the order that shipped `<sha>` are walked again afterwards.
+2. Promoting an earlier deployment in the Vercel dashboard is an account-level action: the product owner does it himself; the builder only writes down the steps.
+3. After any rollback, the battle ledger gets a section: what was reverted, why, and the live check results.
