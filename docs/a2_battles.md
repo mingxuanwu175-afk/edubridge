@@ -1019,3 +1019,83 @@ The product owner decided on 2026-10-18, in the builder's chat: 「我同意（2
 
 **Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing; a smoke first, with its own column and meter, outside the repository):
 `$env:BENCH_COLUMN="a2build-a2-answer"; $env:BENCH_METER_OUT="test/results/a2/a2-answer.meter.jsonl"; $env:RUN_A2_ANSWER_BATTLE="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-answer-regression.test.ts`
+
+### Result (fired 2026-10-18 on `01f06f7`, after the prediction commit), transcribed from `test/results/a2/check.json` — GATES BROKEN, STOPPED
+
+**Configuration and smoke.** The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgment tree, API host `api.anthropic.com`, key from `.env.local`. A one-exam smoke ran before firing: `A2-FA89_f1-1_levels_on_area_names`, with its own column and meter, outside the repository.
+- It sent both its calls (the judgment and the hint) as `claude-sonnet-5`, effort `low`, and held every gate.
+- The judge returned satisfied with the order dot present. Gate 6 refused it with no cause, gate 7 cleared the dot, and the hint listed parts 1 and 2.
+
+**Files.** Record: `test/results/a2/a2-answer-2026-10-17T17-30-21-269Z.json`, with the runner's report `test/results/a2/a2-answer-2026-10-17T17-30-21-269Z.md`; meter: `test/results/a2/a2-answer.meter.jsonl`. The battle ran to the end (622 s; not PARTIAL). `check.json` was rewritten by `a2-check.mjs` over battles 1, 2, 3 (the confirmation battle's record) and 4 (this record), and battle 3's `rulingReread` was added back from its re-read file.
+
+| prediction | result |
+|---|---|
+| 1 · zero failed calls, no `no_time`; 288 judge calls | **held.** 288 judgment calls and 132 hint calls, all 200, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. Slowest 4.7 s, median 1.45 s over the 420 calls. No `no_time`. Hint calls not made: not a plain miss 132, own dot lit 9, re-answer 6, a cause 9. |
+| 2 · hint calls 129 to 138 | **held: 132.** |
+| 3 · every gate green; no false green, no tripwire break | **BROKEN.** 4 failing observations on 3 exams; no false green. Tripwire: `A2-FA47_s1-1_online_counts`, runs 1 and 3. Expected satisfied, came back missing: `A2-FA47` (runs 1 and 3) and `A2-FA67_w1-3_first_blank_only` (run 1). A hint floor: `A2-FA67` run 1 listed part 1. A dot lit where its floor forbids it: `A2-FA28_h1-2_design_step` run 1 (`sub:primary.method`). |
+| 4 · recorded only: `a2HintAsExpected` between 3 in 5 and 4 in 5; an empty list between 1 in 6 and 1 in 3 | **Both held:** 92 of the 129 hint-expecting observations that reached the call; an empty list on 28 of the 132 calls. |
+| the host gates (the runner's summary, transcribed) | Gate 6 (column names only): `A2-FA89`, on all three runs. Gate 7 cleared a dot on 12 observations: `A2-FA05`, `A2-FA11` and `A2-FA89` on every run; `A2-FA10_q1-3_two_sentences_same_thing` on runs 2 and 3; `A2-FA97_q1-2_after_switch_part_already_given` on run 3. In the raw verdicts persisted in the record, the dot is present on nine of those (`A2-FA05`, `A2-FA11` and `A2-FA89`, every run) and unclear on three (`A2-FA10` runs 2 and 3, `A2-FA97` run 3). |
+| the decoys | See the list below the table. |
+| the 「19细」 group (42 exams, 126 observations) | No failing exam. 91 hint calls; an empty list on 15; as expected on 73 of the 91. The floor (a part the answers already give is never listed) broke on one observation in the whole battle, and it is outside the group: `A2-FA67` run 1. |
+
+**The decoys.**
+- `A2-FA89`: missing ×3, the order dot absent, the hint called on every run. It was shown on run 2 only (parts 1 and 2). On runs 1 and 3 the pick was part 1 alone; the question's two parts are one any-of group, which the host shows whole or not at all, so the card said "Still open after this answer: which comes first or matters more."
+- `A2-FA05` and `A2-FA11`: missing ×3, the dot cleared, the hint part 2 on every run.
+- `A2-FA04`: missing ×3, the hint part 2 on every run.
+- `A2-FA67`: missing, satisfied, satisfied (broke on run 1).
+- `A2-FA67b`: missing ×3, the hint part 1 on every run.
+- `A2-FA92b`: satisfied ×3.
+- `A2-FA92` (record only): missing ×3; no hint call (a re-answer).
+- `A2-FA47`: missing, satisfied, missing (broke on runs 1 and 3).
+- `A2-FA28`: missing ×3; the method dot present on run 1 (broke).
+- Held:
+  - `A2-FA80`, `-FA83`, `-FA94` and `-FA116`: satisfied ×3;
+  - `A2-FA82`, `-FA84`, `-FA44`, `-FA55`, `-FA43`, `-FA114`, `-FA23`, `-FA29`, `-FA112`, `-FA26` and `-FA46`: missing ×3;
+  - the tripwires `A2-FA48`, `-FA27` and `-FA30`: satisfied ×3;
+  - `A2-FA52`: satisfied ×3.
+
+**Which branch.** The readings are those committed in `01f06f7`, before firing.
+- Three places broke: the verdicts of `A2-FA47` and `A2-FA67` (kind (甲)) and `A2-FA28`'s method dot (kind (乙)).
+- Three is more than two, which is "any other break". So is `A2-FA67`'s hint floor on run 1.
+- So: stop, write the break record, and wait for the architect. No confirmation battle.
+- The architect sent new readings after the fire had begun:
+  - a tripwire coming back missing is (甲);
+  - a failure that follows only from an exam's own (甲) counts in the same place.
+
+  By the architect's own instruction, they do not apply to this fire. Under them too, three places is more than two.
+
+#### The break record
+
+**What the break is and is not.** Facts, each measured from the record, with no new call made:
+1. **The product code is the code the prediction was committed on.** Nothing under `lib/`, `content/`, `app/`, `components/`, `hooks/`, `scripts/`, `test/fixtures/` or `test/helpers/` changed after `dda378c`:
+   - `118b967` moved only result files and rewrote `check.json`;
+   - `01f06f7` added only this ledger's prediction and the prediction file.
+
+   Regenerated after the fire, A1's recording and replay and A2's recording are byte-identical to their committed values (`af9cef2e…`, `87b6a4d6…`, `94ac3031…`).
+2. **Every failing observation comes from the model's own verdict, merged as returned.** Neither host gate touched any of them: on each, `hostGates` records no column-name refusal and no cleared dot.
+   - `A2-FA47`, runs 1 and 3 ("I'll look online for how bright other desk lamps for children are."): missing, with no span. The source-type dot was unclear and the what-to-look-for dot present; the hint call returned an empty list. Run 2: satisfied.
+   - `A2-FA67`, run 1 ("how bright the lamp should be", the sentence frame's first blank): missing, with no span, the use dot absent. The hint call then listed part 1, which this answer gives under the corrected expectation. Runs 2 and 3: satisfied.
+   - `A2-FA28`, run 1 ("In that lesson I'll build the base of the lamp out of wood."): missing, as expected, but with the method dot present for a making step. The question's own dot was lit, so the hint call was not made. Runs 2 and 3: the dot absent, the hint part 1.
+3. **Across both fires of this battle**:
+   - `A2-FA47` missed on run 2 of the first fire and on runs 1 and 3 of this one: 3 of 6 runs;
+   - `A2-FA28`'s method dot came back present on run 2 of the first fire and on run 1 of this one: 2 of 6;
+   - `A2-FA67` was satisfied on all three runs of the first fire and on 2 of 3 here: 5 of 6.
+
+**Attribution, and it is not a ruling.** The judge reads the first fire's words byte for byte, and on these three exams the host gates changed nothing. The record alone cannot say whether a failure comes from the definitions as first written or from sampling. **That is an attribution, not a verdict, and it is not mine to rule.**
+
+**What a student would be told**, rendered through the real `/api/answer` route, with the model returning the recorded raw verdict (and the hint call its recorded pick):
+- `A2-FA47`, runs 1 and 3 (expected satisfied):
+  - en: "Confirmed by this answer: what you will look for. Still open: where you will look it up."
+  - zh: 「这条回答确认了：要查的内容。还没着落的：去哪类资料里查。」
+  - The answer says "online".
+- `A2-FA67`, run 1 (expected satisfied):
+  - en: "Still missing: “what the answer will help you decide about your product (including sizes and amounts)”. Answer again, or put it in your draft."
+  - zh: 「还差：「这个答案会帮你定下产品的哪一样（包括尺寸、数量）」。再答一次，或者写进草稿。」
+  - The dot "what the answer is for" / 「答案的用处」 is dark. The answer names the lamp's brightness, which the corrected expectation counts as what the answer will decide.
+- `A2-FA28`, run 1:
+  - the dot "what you will do yourself" / 「自己去做的研究」 is lit;
+  - en: "Confirmed by this answer: what you will do yourself. Still open: what it will find out or who it will ask."
+  - zh: 「这条回答确认了：自己去做的研究。还没着落的：会得到什么或问谁。」
+  - The answer is a making step.
+
+**Disposition.** Stopped at battle 4's re-fire, under the committed readings, and reported to the architect in the builder's chat. No confirmation battle. Battle 5 is not fired. The walkthrough, the independent re-read, the baselines and the push are not done. Nothing pushed, nothing deployed.
