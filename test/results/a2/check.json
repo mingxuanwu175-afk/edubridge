@@ -3,7 +3,8 @@
     "a1-scan": "test/results/regression-2026-10-16T11-41-07-588Z.json",
     "a1-answer": "test/results/fa-battle-2026-10-16T11-42-06-507Z.json",
     "a2-scan": "test/results/a2/a2-scan-2026-10-17T09-20-56-568Z.json",
-    "a2-answer": "test/results/a2/a2-answer-2026-10-17T17-30-21-269Z.json"
+    "a2-answer": "test/results/a2/a2-answer-2026-10-17T17-30-21-269Z.json",
+    "a2-boundary": "test/results/a2/a2-boundary-2026-10-17T18-03-01-859Z.json"
   },
   "battles": {
     "a1-scan": {
@@ -582,6 +583,84 @@
               "tripwireBreaks": []
             }
           ]
+        }
+      }
+    },
+    "a2-boundary": {
+      "file": "test/results/a2/a2-boundary-2026-10-17T18-03-01-859Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "gateDefinition": "A2 boundary: a2BoundaryGateFailures empty for every observation on every run (test/fixtures/a2-boundary-gates.ts)",
+        "failures": []
+      },
+      "observations": 30,
+      "meter": {
+        "meta": [
+          {
+            "head": "1722d24b033c1fa31bc61db47f1234e3397c81c6",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 18,
+        "kinds": {
+          "scan": 18
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 14284,
+        "msMedian": 5433,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a2-boundary",
+        "writtenBeforeFiring": true,
+        "runner": "test/a2-boundary-regression.test.ts",
+        "runs": 3,
+        "firstBattleOfTheFamily": true,
+        "stopRule": "three runs, fixed; no re-roll; no change to an exam set, an expectation, a definition or a gate; no push; a broken gate's attribution is not a ruling; a degraded scan aborts into a PARTIAL file, not a judgment, and the battle restarts under this prediction",
+        "definitionsAsOf": "641f978 (addendum 5): every word the judge reads is the first scan fire's again; scan system prompt 043a7bc3beebbd0f21fc18dd4259b10bfc2c66242fd60d4d07058367293c81c7 (23,546 characters); scan schema e8de832c...; unchanged by addenda 7 and 8, which changed only the answer path (0df0d22) and the answer bank: A2's recording 94ac3031... differs from 6b0962e1... only in one answer scenario, its scan, analyze, layer-1, cache-key and prompt sections byte-identical",
+        "starTwo": "addendum 4 section 5: no code computes star-2 for this family and none is added; a recorded-only cell that flips across the three runs is listed in the result, not gated",
+        "predictions": {
+          "degraded": 0,
+          "scanCalls": "18 (the six inputs at or above the threshold x 3; B-A2-4001-chars through /api/analyze)",
+          "gates": {
+            "a2BoundaryGateFailures empty for every observation (test/fixtures/a2-boundary-gates.ts)": "pass"
+          },
+          "recordedOnly": {
+            "B-A2-zh-no-spaces.priority": "satisfied on every run (the plan says which item comes first, with 先 and 再, and the priority definition counts a stated order); this may not hold: under these words battle 3's two orders stated in prose, A2-F20.priority and A2-F40.priority, came back missing on all nine runs",
+            "B-A2-4001-chars": "judged with no error on every run, after the route cuts it to 4,000 characters"
+          },
+          "outOfBounds": "the gates are the bounds; recorded-only cells are listed run by run, and one that differs across the three runs is listed too; neither is a gate or a ruling"
+        },
+        "indirectRisks": "the empty template at exactly the threshold; nine student words over the template; the priority definition as first written counts a stated order (B-A2-one-row-plan and B-A2-25-words carry no order words, priority never satisfied; B-A2-zh-no-spaces states an order with 先 and 再, recorded only); the truncation path",
+        "families": "the last of the five battles; it follows battle 4, counted as passed by the product owner's ruling of 2026-10-18 on its re-fire's re-read (addendum 8 section 2); A1's families as stated under battle 3's fifth fire; after it, node scripts/bench/a2-check.mjs a1-scan=<record> a1-answer=<record> a2-scan=<the confirmation battle's record> a2-answer=<battle 4's re-fire record> a2-boundary=<record> transcribes all five into test/results/a2/check.json, and the rulingReread entries of battle 3 (a2-scan) and battle 4 (a2-answer) are added back, each from its own re-read file, in its own commit",
+        "controlColumn": "none: the first A2 boundary battle; it starts A2's boundary control column and variance base",
+        "productOwnerQuestion": "有没有一种可能是写了提示词就过了",
+        "answerToIt": "the boundary inputs have no expectation field (one comment records ruling #2-2's reading for B-A2-one-row-plan) and their gates were set by the architect before any run, in the dangerous direction only; no sentence has been added to what the judge reads (every definition as first written); where a stated order must not be read in, it is gated (B-A2-one-row-plan, B-A2-25-words: priority never satisfied), and where an order is stated it is recorded only (B-A2-zh-no-spaces)",
+        "branches": {
+          "definitions": "addendum 6 section 3: one place is one input's one cell; one notch stricter needs an expectation that is the single value satisfied, observed uncertain; the boundary gates guard only the dangerous direction and no boundary cell is expected satisfied, so no break here can be one notch stricter",
+          "everyGateHolds": "report one line; go on to the walkthrough and the rest of the content order",
+          "anyBreak": "stop; break record; wait for the architect (addendum 6 section 3, branch 3; addendum 8 section 3)",
+          "partial": "a degraded run aborts into a PARTIAL file; the whole battle restarts under this prediction"
         }
       }
     }

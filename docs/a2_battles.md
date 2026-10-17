@@ -1176,3 +1176,36 @@ The record cannot tell sampling variance apart from the definitions as first wri
 
 **Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing; a smoke first, with its own column and meter, outside the repository):
 `$env:BENCH_COLUMN="a2build-a2-boundary"; $env:BENCH_METER_OUT="test/results/a2/a2-boundary.meter.jsonl"; $env:RUN_A2_BOUNDARY="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-boundary-regression.test.ts`
+
+### Result (fired 2026-10-18 on `1722d24`, after the prediction commit), transcribed from `test/results/a2/check.json` — EVERY GATE HELD
+
+The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgment tree, API host `api.anthropic.com`, key from `.env.local`. A one-exam smoke ran before firing, through the A2 answer runner as before battle 3's fires (`A2-FA04_q1-1_one_thing`, with its own column and meter, outside the repository). It sent its judgment and hint calls as `claude-sonnet-5`, effort `low`, and held every gate.
+- Record: `test/results/a2/a2-boundary-2026-10-17T18-03-01-859Z.json`; meter: `test/results/a2/a2-boundary.meter.jsonl`.
+- The battle ran to the end (125 s; not PARTIAL).
+- `check.json` was rewritten by `a2-check.mjs` over all five battles: battle 3 from the confirmation battle's record, battle 4 from the re-fire's record. Both `rulingReread` entries were added back, each from its own re-read file. The four earlier entries are identical to the ones committed before.
+
+| prediction | result |
+|---|---|
+| 1 · zero degraded; 18 scan calls | **held.** 18 scan calls, all 200, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. Slowest 14.3 s, median 5.4 s. No observation degraded. |
+| 2 · every gate green on every run | **held.** `a2BoundaryGateFailures` empty for all 30 observations. |
+| 3 · recorded only: `B-A2-zh-no-spaces.priority` satisfied on every run; `B-A2-4001-chars` judged with no error on every run | **The first did not hold:** `B-A2-zh-no-spaces.priority` came back uncertain on all three runs, with the order dot unclear. It is the case the prediction named: under these words, battle 3's two orders stated in prose also came back missing. **The second held:** `B-A2-4001-chars` was cut by the route to 4,000 characters and judged with no error on every run, all five cells satisfied. |
+
+**The inputs, run by run** (recorded only, except where a gate is named):
+- The four under the threshold (`B-A2-empty`, `B-A2-columns-only-13w`, `B-A2-title-table-areas-21w`, `B-A2-24-words`): `low_information`, no model call, all five checkpoints missing, on every run (gated).
+- `B-A2-template-page-no-badge-25w`: all five missing, every dot absent, on every run (gated: no checkpoint satisfied).
+- `B-A2-template16-plus-9-student-words`: questions uncertain, the rest missing, every dot absent, on every run (gated: none satisfied, `sub:questions.two_unknowns` never present).
+- `B-A2-25-words`: primary and purpose satisfied; questions uncertain; secondary and priority missing (gated: secondary and priority never satisfied). The questions dot came back unclear on run 1 and absent on runs 2 and 3.
+- `B-A2-one-row-plan`: primary and purpose satisfied; questions uncertain with its dot absent; secondary and priority missing (gated: questions, secondary and priority never satisfied, `sub:questions.two_unknowns` never present).
+- `B-A2-zh-no-spaces`: primary, secondary and purpose satisfied; priority uncertain; questions satisfied on runs 1 and 2 and uncertain on run 3 (recorded only).
+- `B-A2-4001-chars`: all five satisfied on every run (recorded only).
+
+**A recorded-only cell that differs across the three runs** (the ★2 reading written before firing): `B-A2-zh-no-spaces.questions`, satisfied, satisfied, uncertain. It is not a gate and not a ruling.
+
+**Which branch.** Every gate held on every run: one line to the architect, then the walkthrough and the rest of the content order.
+
+**The five battles, as the gate table's rows 3 and 4 count them:**
+- battles 1 and 2 (A1) held every gate; the A1 scan's three-run mean is 82.67 (81, 85, 82), against a threshold of 81.00, computed only by `a2-check.mjs`;
+- battle 3 (A2 scan) is counted as passed by the product owner's ruling on the confirmation battle's re-read (addendum 6);
+- battle 4 (A2 answer) is counted as passed by the product owner's ruling on the re-fire's re-read (addendum 8);
+- battle 5 (A2 boundary) held every gate on every run;
+- none of the records of measure is PARTIAL.
