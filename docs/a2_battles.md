@@ -750,3 +750,29 @@ The one confirmation battle addendum 5 approves in advance, fired as the branch 
 - **What the record can and cannot say.** The requests did not change; the answers did. The record cannot separate sampling variance from the model changing over time: the model alias names no fixed snapshot. **That is a reading, not a ruling, and it is not mine to rule.** Under the battle skill's step 7, a recurring cell after a confirmation battle is a model-side finding: only structural levers apply, and go-live is the product owner's decision.
 
 **Disposition: stopped after the confirmation battle, reported to the architect in the builder's chat; go-live goes to the product owner.** Battles 4 and 5 not fired; the walkthrough, the independent re-read, the baselines and the push not done. Nothing pushed, nothing deployed.
+
+## Battle 3, counted as passed by the product owner's ruling (addendum 6)
+
+The product owner decided on the afternoon of 2026-10-17, in the builder's chat: 「我同意（2026-10-17 下午）：1. A2 第 3 场到此为止，不再重考。问卷只写了"问谁"、没写"问什么"的那份考题（编号 F30），"一手调研"这一行判"完成"或"还不确定"都算对，判"没写"算错；第 3 场按这样算过，接着考第 4、5 场，都过了就上线。2. 第 4、5 场如果整场只错一两处，而且每一处都是"该判'完成'的判成了'还不确定'"，加考一场还是错在同一处：照第 1 条放宽那一处，接着做，上线后列给我看。只要出现别的错（比如没写到却判完成、写了却判"没写"），照旧停下来问我。」 Addendum 6 to the A2 content order carries it out. It was released by the architect's 「开始」 under the product owner's 10:36 message. Battle 3 is not fired again.
+
+**Released, for one commit only.** The two rules lifted before are lifted again for `52a0dcd` alone, by addendum 6 section 1 and the product owner's words above: "From the first prediction to the fifth result, product code and exam sets do not move by a byte; only this ledger and `test/results/` are written." and "no change to an exam set, an expectation, a definition or a gate". `52a0dcd` touches only `test/fixtures/a2-student-samples.ts` (LF sha256 `93ab734c…`) and `test/fixtures/a2-gate-table.ts` (`766382e2…`), copied as they are from the staging generator:
+- `A2-F30_questionnaire_who_only.primary` is expected satisfied or uncertain, and its hard gate is now "never missing" (it was "must be satisfied");
+- its pairs move to `A2-F30m_questionnaire_with_questions`: `A2-F30` and `A2-F30m` become boundary and efficacy, and `A2-F30m` becomes `A2-F43`'s mirror and decoy partner;
+- notes are appended to `A2-F30`, `A2-F30m` and `A2-F43`.
+
+No exam text, content file, prompt, schema or A1 file changed; A1's recording and replay and A2's recording are byte-identical. It is an expectation corrected after seeing results.
+
+**The measurement of record is the confirmation battle.** Its only broken gate was `A2-F30.primary`, uncertain on all three runs. Its record, its meter and the gates `check.json` already held for it are unchanged, byte for byte.
+
+**The re-read** (in the commit that adds this section). A new offline test, `test/a2-battle3-ruling.test.ts`, after `scripts/bench/regate.test.ts`, reads the confirmation record's persisted `runs` and `modelCalled` and calls only `a2ScanRunGates`, `a2ScanRunFailures` and `a2DisallowedFlips` (`test/helpers/a2-scan-gates.ts`), as the runner does when it fires. It computes no gate of its own.
+- Under the exam files of `52a0dcd`: scores 278, 277, 278 of 285; no failure on any run; no disallowed flip.
+- It runs on every `npm test`, with no skip. It was proved to bite before this commit: with the exam files as they were before `52a0dcd`, it fails on `A2-F30.primary` ("must be satisfied, got uncertain").
+- With `A2_REGATE_OUT=1` it wrote `test/results/a2/a2-scan-2026-10-17T09-20-56-568Z.regate-after-ruling.json`: the record's and both exam files' LF sha256, the functions it called, and the gates.
+
+**`check.json`.** Its a2-scan entry keeps the gates computed at firing under `gatesTranscribed`, unchanged. Beside them, `rulingReread` carries the ruling's source and the re-read's gates, transcribed from the re-read file. `a2-check.mjs` rewrites `check.json` whole; after every later run of it, `rulingReread` is added back the same way, from the same file.
+
+**Battle 3 is counted as passed**, by the product owner's ruling, on the confirmation battle's re-read. It was not fired again. The model-side finding stands as recorded above: `A2-F30.primary` was satisfied on 7 of 18 runs across the six fires, and on byte-identical requests on 3 of 3 runs on 2026-10-16 and on 1 of 6 on 2026-10-17; the record cannot separate sampling variance from the model changing over time.
+
+**The restarted fifth fire's other two breaks**, recorded as variance under addendum 5 section 3. They are not battle 3's gates: the confirmation battle took over from that fire, which is not re-read.
+- `A2-F27_justification_only_important.purpose`: missing on 1 of the 3 runs there; uncertain on the other two, on all three of the confirmation battle, and on every one of the twelve earlier runs. Missing on 1 of the 18 runs since the first fire.
+- `A2-F43_questionnaire_items_only.questions`: satisfied, missing, missing there, and missing ×3 in the confirmation battle: missing on 5 of those 6 runs, a value outside its declared set; the cell is ungated.

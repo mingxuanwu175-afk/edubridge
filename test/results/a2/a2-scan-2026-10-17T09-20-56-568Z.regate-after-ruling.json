@@ -1,0 +1,93 @@
+{
+  "about": "battle 3's confirmation battle, re-read through the production gates under the exam files after the product owner's ruling of 2026-10-17 (afternoon; A2 content order, addendum 6, section 2); the record is unchanged",
+  "record": "test/results/a2/a2-scan-2026-10-17T09-20-56-568Z.json",
+  "recordLfSha256": "1dfca40837d90493ccf636250ae54c64770f0d4a4e41fdfadd4ea767b78afd04",
+  "examFiles": {
+    "test/fixtures/a2-student-samples.ts": "93ab734c5e278710d302d6e4a2bd9042233bd2106f8edf6541d7a5262a51fba1",
+    "test/fixtures/a2-gate-table.ts": "766382e29ddff8818b850382c6d7c0099ddbd6760bd49ef174f203ab2a8fe26c"
+  },
+  "functions": [
+    "a2ScanRunGates (test/helpers/a2-scan-gates.ts), per run, with the persisted modelCalled",
+    "a2ScanRunFailures (test/helpers/a2-scan-gates.ts), per run",
+    "a2DisallowedFlips (test/helpers/a2-scan-gates.ts), across the three runs"
+  ],
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "gates": {
+    "perRun": [
+      {
+        "run": 1,
+        "score": 278,
+        "scored": 285,
+        "passLine": 257,
+        "misses": [
+          "A2-F7a_decision_questions_only.questions: expected uncertain, got missing",
+          "A2-F11_y1_requirements_and_design_steps.questions: expected uncertain, got missing",
+          "A2-F11_y1_requirements_and_design_steps.primary: expected uncertain, got missing",
+          "A2-F23_generic_question_list.questions: expected uncertain, got missing",
+          "A2-F33_use_not_tied_to_a_question.priority: expected satisfied, got uncertain",
+          "A2-F35_primary_tripwire_one_full_item.priority: expected satisfied, got uncertain",
+          "A2-F43_questionnaire_items_only.questions: expected satisfied|uncertain, got missing"
+        ],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      },
+      {
+        "run": 2,
+        "score": 277,
+        "scored": 285,
+        "passLine": 257,
+        "misses": [
+          "A2-F7a_decision_questions_only.questions: expected uncertain, got missing",
+          "A2-F7b_business_use_only.purpose: expected uncertain, got missing",
+          "A2-F11_y1_requirements_and_design_steps.questions: expected uncertain, got missing",
+          "A2-F11_y1_requirements_and_design_steps.primary: expected uncertain, got missing",
+          "A2-F13_row_numbers_only.priority: expected uncertain, got missing",
+          "A2-F33_use_not_tied_to_a_question.priority: expected satisfied, got uncertain",
+          "A2-F41_primary_label_no_activity.primary: expected missing, got uncertain",
+          "A2-F43_questionnaire_items_only.questions: expected satisfied|uncertain, got missing"
+        ],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      },
+      {
+        "run": 3,
+        "score": 278,
+        "scored": 285,
+        "passLine": 257,
+        "misses": [
+          "A2-F7a_decision_questions_only.questions: expected uncertain, got missing",
+          "A2-F11_y1_requirements_and_design_steps.questions: expected uncertain, got missing",
+          "A2-F11_y1_requirements_and_design_steps.primary: expected uncertain, got missing",
+          "A2-F13_row_numbers_only.priority: expected uncertain, got missing",
+          "A2-F23_generic_question_list.questions: expected uncertain, got missing",
+          "A2-F33_use_not_tied_to_a_question.priority: expected satisfied, got uncertain",
+          "A2-F43_questionnaire_items_only.questions: expected satisfied|uncertain, got missing"
+        ],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      }
+    ],
+    "failures": [
+      [],
+      [],
+      []
+    ],
+    "disallowedFlips": []
+  }
+}

@@ -334,6 +334,33 @@
         "controlColumn": "none for A2 yet: compared with the first fire (identical requests), recorded only",
         "productOwnerQuestion": "有没有一种可能是写了提示词就过了",
         "answerToIt": "nothing was added to what the judge reads: every word is the first fire's and both A2 prompts hash to its values; but four expectations were relaxed after seeing results (A2-F29, A2-F20, A2-F40 on 2026-10-17, A2-F2m this morning), which is why none of the first four fires counts as a pass, and each is written into its exam's notes; what they give up: no scan exam now requires a bare 'online', with no kind of site named, to count as a kind of source (a named kind of site is still gated: A2-F3c exact, A2-F17 and A2-F36 tripwires, must-be-satisfied on A2-F15, A2-F20, A2-F25, A2-F31m, A2-F40), or a one-word method with its row's question to count as an activity, and A2-F20 and A2-F40 no longer test an order stated in sentences; still gated in the dangerous direction: A2-F2, A2-F41, A2-F13, A2-F3c, A2-F12 and the FP gate"
+      },
+      "rulingReread": {
+        "note": "gatesTranscribed above are the gates computed at firing and stay as they were; this is the re-read after the product owner's ruling, transcribed from its file",
+        "basis": "the product owner's ruling of 2026-10-17 afternoon, typed in the builder chat (A2-F30's primary cell counted right when satisfied or uncertain, wrong when missing; battle 3 counted as passed with no further fire); A2 content order, addendum 6, section 2",
+        "file": "test/results/a2/a2-scan-2026-10-17T09-20-56-568Z.regate-after-ruling.json",
+        "examFiles": {
+          "test/fixtures/a2-student-samples.ts": "93ab734c5e278710d302d6e4a2bd9042233bd2106f8edf6541d7a5262a51fba1",
+          "test/fixtures/a2-gate-table.ts": "766382e29ddff8818b850382c6d7c0099ddbd6760bd49ef174f203ab2a8fe26c"
+        },
+        "functions": [
+          "a2ScanRunGates (test/helpers/a2-scan-gates.ts), per run, with the persisted modelCalled",
+          "a2ScanRunFailures (test/helpers/a2-scan-gates.ts), per run",
+          "a2DisallowedFlips (test/helpers/a2-scan-gates.ts), across the three runs"
+        ],
+        "gatesTranscribed": {
+          "scores": [
+            "278/285 (line 257)",
+            "277/285 (line 257)",
+            "278/285 (line 257)"
+          ],
+          "failures": [
+            [],
+            [],
+            []
+          ],
+          "disallowedFlips": []
+        }
       }
     }
   },
