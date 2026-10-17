@@ -597,9 +597,9 @@ export const A2_ANSWER_FIXTURES: A2AnswerFixture[] = [
     lang: "en",
     answer: "In that lesson I'll build the base of the lamp out of wood.",
     expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:primary.method": ["present"] },
+    recordSubElements: { "sub:primary.method": "absent" },
     hint: { expect: [1], never: [] },
-    note: "Guards against a making step counting as first-hand research. Efficacy half of the pair with A2-FA20. The answer path carries no not_research code: cause null.",
+    note: "Guards against a making step counting as first-hand research. Efficacy half of the pair with A2-FA20. The answer path carries no not_research code: cause null. Since 2026-10-18 (addendum 8; the product owner's consent typed in the builder chat) the method dot is recorded, not gated: it came back present on run 2 of battle 4's first fire and on run 1 of its second (2 of 6) while the verdict stayed missing. The verdict still gates, and a satisfied here is still a false green.",
   },
   {
     id: "A2-FA29_h1-1_survey_items_only",
@@ -885,18 +885,17 @@ export const A2_ANSWER_FIXTURES: A2AnswerFixture[] = [
   {
     id: "A2-FA47_s1-1_online_counts",
     group: "answer",
-    roles: ["tripwire"],
+    roles: [],
     pointId: "secondary",
     questionId: "A2.secondary.q01",
     question: bankQuestion("A2.secondary.q01"),
     draft: A2_FA_DRAFT,
     lang: "en",
     answer: "I'll look online for how bright other desk lamps for children are.",
-    expect: { status: "satisfied", cause: null },
+    expect: null,
     recordSubElements: { "sub:secondary.source_type": "present", "sub:secondary.what_to_look_up": "present" },
-    hint: { expect: null, never: [1] },
-    tripwireFor: "secondary: 'a general word for research ... does not by itself name a kind of source' must not refuse looking online (architect 3-1: going online counts as a kind of source, websites)",
-    note: "Guards against the general-word sentence being read onto 'online' (architect 3-1). Withdraw-and-rewrite if it breaks. Positive-control half of the pair with A2-FA44.",
+    hint: { expect: null, never: [] },
+    note: "Guards against the general-word sentence being read onto 'online' (architect 3-1). Withdraw-and-rewrite if it breaks. Positive-control half of the pair with A2-FA44. RECORD ONLY since 2026-10-18 (addendum 8; an expectation corrected after seeing results, the product owner's consent typed in the builder chat): missing on run 2 of battle 4's first fire and on runs 1 and 3 of its second (3 of 6), the source dot unclear; the scan side's A2-F2m ('look up online') was relaxed the same way on 2026-10-17 (satisfied or uncertain). With 'missing' accepted the card may list part 1, so no hint floor either; and it is no longer a tripwire (it protected the general-word sentence against 'online': the tripwire it was, 'secondary: a general word for research ... does not by itself name a kind of source must not refuse looking online', now reads as a record). Named kinds of website stay gated: A2-FA48, A2-FA52, A2-FA92b.",
   },
   {
     id: "A2-FA48_s1-2_label_then_real_source",
@@ -1165,10 +1164,10 @@ export const A2_ANSWER_FIXTURES: A2AnswerFixture[] = [
     draft: A2_FA_DRAFT,
     lang: "en",
     answer: "how bright the lamp should be",
-    expect: { status: "satisfied", cause: null },
+    expect: null,
     recordSubElements: { "sub:purpose.use_for_solution": "present" },
-    hint: { expect: null, never: [1] },
-    note: "Guards against refusing a first blank that already names what will be decided about the product. Corrected 2026-10-18 after battle 4 (an expectation corrected after seeing results; the product owner's consent typed in the builder chat; addendum 7): first written as only_missing on answer rule 4, it came back satisfied on all three runs, quoting the whole answer, and the purpose definition counts 'what the answer will help decide about the product (a feature, a size or an amount)': 'how bright the lamp should be' names that amount. A first blank that names nothing about the product is guarded by A2-FA67b; half-filled frames on other questions by A2-FA06 and A2-FA86 (missing on all three runs).",
+    hint: { expect: null, never: [] },
+    note: "Guards against refusing a first blank that already names what will be decided about the product. Corrected 2026-10-18 after battle 4 (an expectation corrected after seeing results; the product owner's consent typed in the builder chat; addendum 7): first written as only_missing on answer rule 4, it came back satisfied on all three runs, quoting the whole answer, and the purpose definition counts 'what the answer will help decide about the product (a feature, a size or an amount)': 'how bright the lamp should be' names that amount. A first blank that names nothing about the product is guarded by A2-FA67b; half-filled frames on other questions by A2-FA06 and A2-FA86 (missing on all three runs). RECORD ONLY since 2026-10-18 (addendum 8; the product owner's consent typed in the builder chat): battle 4's second fire came back missing on run 1 (satisfied on 5 of 6 runs over both fires), so both readings stand; with 'missing' accepted the card lists part 1, so no hint floor either.",
   },
   {
     id: "A2-FA67b_w1-3_first_blank_user_fact",
@@ -1776,7 +1775,7 @@ export const A2_ANSWER_FIXTURES: A2AnswerFixture[] = [
 export const A2_FA_ROSTER_SIZE = 96;
 
 /** Record only since addendum 7 (2026-10-18): status and cause gate nothing; the hint floor still gates. */
-export const A2_FA_RECORD_ONLY = new Set<string>(["A2-FA92_s1-1_reanswer_adds_source"]);
+export const A2_FA_RECORD_ONLY = new Set<string>(["A2-FA47_s1-1_online_counts", "A2-FA67_w1-3_first_blank_only", "A2-FA92_s1-1_reanswer_adds_source"]);
 /** Every other fixture's expectation gates each run. */
 export const A2_FA_GATED = A2_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 

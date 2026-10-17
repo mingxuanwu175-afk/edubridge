@@ -327,6 +327,8 @@ describe("A2 FA bank: no expectation contradicts another", () => {
     for (const p of A2_FA_PAIRS) {
       expect(ids.has(p.id) && ids.has(p.with), `${p.id} <-> ${p.with}`).toBe(true);
       expect(A2_FA_PAIRS.some((q) => q.id === p.with && q.with === p.id), p.id).toBe(true);
+      // a record-only fixture has no status for its role to agree with (addendum 8: A2-FA47 in its pair with A2-FA44)
+      if (A2_FA_RECORD_ONLY.has(p.id)) continue;
       if (p.role === "positive_control") expect(fx(p.id).expect?.status, p.id).toBe("satisfied");
       if (p.role === "decoy" || p.role === "efficacy") expect(fx(p.id).expect?.status, p.id).toBe("missing");
     }
@@ -527,17 +529,23 @@ describe("the FA gate code bites (test/helpers/a2-answer-gates.ts)", () => {
     }
   });
 
-  it("a record-only fixture: status and cause gate nothing, the hint floor still does", () => {
+  // Addendum 8 (2026-10-18): A2-FA47 and A2-FA67 are record only with their
+  // floor removed (a card listing part 1 after a miss is right there), so the
+  // floor is checked where a record-only fixture keeps one: A2-FA92.
+  it("a record-only fixture: status and cause gate nothing; where it keeps a hint floor, the floor still bites", () => {
     expect(A2_FA_RECORD_ONLY.size).toBeGreaterThan(0);
+    const withFloor = [...A2_FA_RECORD_ONLY].filter((id) => A2_ANSWER_FIXTURES.find((x) => x.id === id)!.hint.never.length > 0);
+    expect(withFloor).toEqual(["A2-FA92_s1-1_reanswer_adds_source"]);
     for (const id of A2_FA_RECORD_ONLY) {
       const f = A2_ANSWER_FIXTURES.find((x) => x.id === id)!;
       expect(f.expect, id).toBeNull();
       for (const status of ["satisfied", "missing"] as const) expect(run(f, { status, cause: null }), `${id} ${status}`).toEqual([]);
+      if (f.hint.never.length === 0) continue;
       const parts = stubParts(f);
-      expect(f.hint.never, id).toContain(1);
+      const i = f.hint.never[0];
       expect(
-        run(f, { status: "missing", cause: null, hintParts: [1], hintText: { en: [parts.en[0]], zh: [parts.zh[0]] }, sameQuestionNext: true })
-      ).toContain(`${id}: hint lists part 1, which the answers already give (floor)`);
+        run(f, { status: "missing", cause: null, hintParts: [i], hintText: { en: [parts.en[i - 1]], zh: [parts.zh[i - 1]] }, sameQuestionNext: true })
+      ).toContain(`${id}: hint lists part ${i}, which the answers already give (floor)`);
     }
   });
 
