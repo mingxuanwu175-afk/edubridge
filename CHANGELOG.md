@@ -4,6 +4,82 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### A2 · Research Plan, the second board: content, five battles, walkthrough, re-read (2026-10-18)
+
+The architect's A2 content order (third version) with its addenda 1 to 9.
+- **Release.** Each step was released by the architect's 「开始」 under the product owner's 2026-10-16 10:36 message in the builder's chat.
+- **Judgment changes.** These rest on the product owner's consents typed there: 2026-10-16 17:10, three on 2026-10-17 (night, morning, afternoon), and two on 2026-10-18 (addendum 7 section 8, addendum 8 section 5).
+- **Records.** Every battle, break, ruling and re-read is in `docs/a2_battles.md`; `test/results/a2/check.json` transcribes the five battles of measure.
+
+**What landed.**
+- **The A2 board** (`36a319e`, `3b954f7`). The research-plan criterion's three packs, its question bank and its exam sets are registered beside A1:
+  - 59 scan exams;
+  - 96 answer exams, 42 of them in the 「19细」 group;
+  - 10 boundary inputs.
+
+  Its prompts carry nothing of A1's, and its recording pins every request.
+- **The battle instrument** (`6a80ec0`). Three A2 runners whose gates are computed once and persisted with the record. A check script transcribes all five battles. Every battle was metered on the wire.
+
+**The five battles** (transcribed from `check.json`, not recomputed):
+- **1 · A1 scan** (`2aabde6`): every gate held. The three-run mean is 82.67 (81, 85, 82), threshold 81.00.
+- **2 · A1 answer** (`f9945b4`): every gate held.
+- **3 · A2 scan:** counted as passed by the product owner's ruling of 2026-10-17 afternoon (`ce9508d`). The fires before it:
+  - the first fire, four gates broken on every run (`b42c7a8`);
+  - definitions clarified (`6ff4635`, `5edac7d`), then withdrawn, so the judge reads the first fire's words again (`dd655ed`, `641f978`);
+  - five more fires and a confirmation battle. The confirmation battle, re-read through the production gates under the corrected exam files, scored 278, 277 and 278 of 285, with no failure and no disallowed flip.
+
+  Model-side finding: `A2-F30.primary` was satisfied on 7 of 18 runs across six fires. On byte-identical requests it was satisfied 3 of 3 on 2026-10-16 and 1 of 6 on 2026-10-17. The record cannot separate sampling from the model changing over time.
+- **4 · A2 answer:** counted as passed by the product owner's ruling of 2026-10-18 (`c6ab4cf`).
+  - The first fire broke (`f4c9db6`). Two host gates went in (`0df0d22`, below) and four exams were corrected (`dda378c`).
+  - The re-fire broke at three places (`075ebf6`). Three exams then became record only or had their dot recorded (`ebc834f`).
+  - Re-read through the production gates under that bank, the re-fire holds: no failure, no false green, no tripwire break on any run.
+- **5 · A2 boundary** (`65fd9e5`): every gate held. Recorded only: the Chinese input with no spaces had its priority uncertain on all three runs, against the "satisfied" its prediction declared.
+
+**The branch written before battles 4 and 5** (addendum 6 section 3). For battle 4's re-fire, addendum 7 section 6 widened it under the product owner's consent of 2026-10-18.
+- **When it applies.** A battle broke at only one or two places, and each was one notch stricter than expected: only "satisfied" expected, "uncertain" came back. On the answer path it also covers an answer written in full but judged missing, and a dot lit wrongly on a checkpoint judged right.
+- **What follows.** One confirmation battle. If that broke again only at those places, they would be relaxed and the confirmation battle re-read through the production gates, with no further fire.
+- **Anything else stops.**
+- **In the event, neither battle took it.** Battle 4's first fire stopped under reading (甲). Its re-fire broke at three places, more than two, and stopped. Battle 5 held every gate.
+
+**Judgment changes.**
+- **The judge's words** are the first fire's: scan system prompt `043a7bc3…` (23,546 characters), answer `c833e78c…` (12,973). Addenda 2 and 3 clarified definitions; addenda 4 and 5 withdrew those clarifications.
+- **Two host gates on A2's answer path** (`0df0d22`, addendum 7). Both are host code in `lib/answer-merge.ts`, declared in A2's `judgment_rules`; A1 declares neither.
+  - **Column names only** (`answer_column_name_gate`, priority only). If every answer shown to the judge is nothing but the research plan template's column names and rank or order words, satisfied is vetoed with no cause; the student gets the plain-miss sentence and the hint.
+    - Why: "Materials: high. Function: medium. User: low." was granted priority three runs out of three.
+    - What it does not block: any answer with a word of the student's own left in it, and any other checkpoint.
+  - **The only dot of a missed checkpoint** (`answer_miss_clears`). On questions, purpose and priority, a missing verdict cannot light the checkpoint's only dot, so the hint comes and the fuse counts the answer.
+    - Why: three exams came back missing with that dot lit, so the hint never came.
+    - It leaves alone satisfied answers, the two-dot checkpoints, and any dot the draft already lit.
+- **The priority sentence a student sees when that checkpoint is judged missing** is the product owner's own, 2026-10-17 night: "This tool hasn't yet confirmed which research comes first or matters more." / 「本工具还没确认哪项先做、哪项更要紧。」 (`dd655ed`).
+
+**Expectations corrected after seeing results**, each by the product owner's consent:
+- **Scan:**
+  - `A2-F29.primary` (`dd655ed`), `A2-F2m.secondary` (`641f978`) and `A2-F30.primary` (`52a0dcd`) were "satisfied". Each is now satisfied or uncertain, and never missing.
+  - `A2-F20.priority` and `A2-F40.priority` are record only; `A2-F40` left the exact set (`dd655ed`).
+- **Answer:**
+  - `A2-FA92` is record only (`dda378c`).
+  - `A2-FA67` went to satisfied (`dda378c`), then became record only (`ebc834f`).
+  - `A2-FA47` is record only and no longer a tripwire (`ebc834f`).
+  - `A2-FA28`'s method dot is recorded rather than gated (`ebc834f`).
+  - Two exams were added: `A2-FA67b` (first blank only, naming a fact about the user: missing) and `A2-FA92b` (a re-answer adding the kind of source to a plain-words topic: satisfied).
+
+**What a student sees that is new.** The A2 board, at `?board=A2` from the part switcher, has five checkpoints:
+- Research Questions, Primary Research, Secondary Research, Why You Need the Answer, What Comes First;
+- dots: 1, 2, 2, 1, 1;
+- the "still missing" hint on questions with parts, and the A2 all-green popup and Summary lines.
+
+The hint's last sentence names where a missing part goes (`7200002`, addendum 9): "Answer again, or put it in the research plan in your draft." / 「再答一次，或者写进草稿里的研究计划。」. It replaces "Answer again, or put it in your draft." / 「再答一次，或者写进草稿。」, which the re-read found false for a student who had written the missing part in the draft, outside the research plan. It is recorded as authorized to land and reviewed after launch, not approved.
+
+A1's screens are word for word what they were, apart from the part line. The other A2 sentences are in the A2 code base's section below.
+
+**Checked.**
+- **Walkthrough** (`9bc536a`, `c4f6744`): every section 9 state in four configurations plus two degraded runs, 92 screenshots, in `docs/a2_walkthrough.md`. One state was simulated. After the architect's ruling, nothing contradicts the code. The hint card was shot again after addendum 9, in English and Chinese, desktop light (`3b39c9c`).
+- **Independent re-read** (`3b39c9c`, section 10):
+  - Three readers and a judge read every hint battle 4's re-fire showed and the sentences new with A2. Ten findings; one upheld, F1, the hint's last sentence. Addendum 9 changed that sentence.
+  - The supplementary re-read (one reader, one judge) raised three findings and upheld none.
+- **Replay base** (`d47b8b1`, `06bdf08`): `test/a2-replay.test.ts` feeds the accepted battles' raw replies back through the host side and the real answer route. It writes `test/recording/a2-replay.txt`, and `test/recording/baseline-a2.json` sets the A2 recording and replay base at `d47b8b1`. A1's recording and replay are byte-identical throughout.
+- **On the product owner's list for after launch:** `docs/a2_after_launch_list.md`.
+
 ### A2 code base: boards side by side, a fuse that counts only new dots, and the "still missing" hint (2026-10-16)
 
 The architect's A2 code order (third version, with its first addendum), released by the architect's 「开始」 under the product owner's two 2026-10-16 messages in the builder's chat: 10:36 (this build's four orders; push once each order's gates pass) and 17:10 (the judgment changes those orders name). Nothing here registers A2 — the next order lands its pack — so A1 is still the only board: its page reads as before, and its recording and replay were byte-identical after every item. Item 11 is a judgment change, for questions with parts only (A1 has none); items 1–10 are not. The A1 regression battle (scan ×3, answers ×3) runs in the next order, after every shared change and before A2's battles. Not pushed: these commits go out with the next order's, once its gate table passes.
