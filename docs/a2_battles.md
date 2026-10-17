@@ -860,3 +860,44 @@ False greens (`a2IsFalseGreen`, the 50 fixtures expected missing) and tripwire b
 
 **Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing; a smoke first, with its own column and meter, outside the repository):
 `$env:BENCH_COLUMN="a2build-a2-answer"; $env:BENCH_METER_OUT="test/results/a2/a2-answer.meter.jsonl"; $env:RUN_A2_ANSWER_BATTLE="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-answer-regression.test.ts`
+
+### Result (fired 2026-10-18 on `2410378`, after the prediction commit), transcribed from `test/results/a2/check.json` — GATES BROKEN, STOPPED
+
+The configuration was as declared: `claude-sonnet-5`, effort low, a clean judgment tree, API host `api.anthropic.com`, key from `.env.local`. A one-fixture smoke before firing (`A2-FA04_q1-1_one_thing`, its own column and meter, outside the repository) sent both of its calls (the judgment and the hint) as `claude-sonnet-5`, effort `low`, and held every gate. Record: `test/results/a2/a2-answer-2026-10-17T16-20-45-297Z.json`, with the runner's report `test/results/a2/a2-answer-2026-10-17T16-20-45-297Z.md` (the requests as built, the 「19细」 group in its own section, every observation); meter `test/results/a2/a2-answer.meter.jsonl`. The battle ran to the end (not PARTIAL). `check.json` was rewritten by `a2-check.mjs` over battles 1, 2, 3 (the confirmation battle's record) and 4, and battle 3's `rulingReread` was added back from its re-read file.
+
+| prediction | result |
+|---|---|
+| 1 · zero failed calls, no `no_time`; 282 judge calls | **held.** 282 judgment calls and 118 hint calls, all 200, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. Slowest 3.7 s, median 1.5 s. No `no_time`; hint calls not made: not a plain miss 134, own dot lit 15, re-answer 6, a cause 9. |
+| 2 · hint calls 129 to 138 | **118, outside the prediction.** |
+| 3 · every gate green; no false green, no tripwire break | **BROKEN.** 18 failing observations on 8 exams. False greens: `A2-FA67_w1-3_first_blank_only` and `A2-FA89_f1-1_levels_on_area_names`, on all three runs. Tripwire: `A2-FA47_s1-1_online_counts`, run 2. Expected satisfied, came back missing: `A2-FA92_s1-1_reanswer_adds_source` on all three runs, and `A2-FA47` run 2. A dot lit where it must not: `A2-FA05_q1-2_one_thing` and `A2-FA11_q1-1_draft_item_outside_plan` (`sub:questions.two_unknowns`, all three runs), `A2-FA04_q1-1_one_thing` (the same dot, run 3), `A2-FA28_h1-2_design_step` (`sub:primary.method`, run 2). |
+| 4 · recorded only: `a2HintAsExpected` on at least 9 in 10; an empty list on at most 1 in 20 | **Both outside the prediction:** 79 of the 117 hint-expecting observations that reached the call; an empty list on 30 of the 118 calls. |
+| the decoys | `A2-FA47`: S, M, S (broke on run 2). Held: `A2-FA80`, `-FA83`, `-FA94`, `-FA116` satisfied ×3; `A2-FA82`, `-FA84`, `-FA44`, `-FA55`, `-FA43`, `-FA114` missing ×3; `A2-FA48` satisfied ×3; `A2-FA23`, `-FA29`, `-FA112` missing ×3; `A2-FA27`, `-FA30` satisfied ×3; `A2-FA26` missing ×3; `A2-FA52` satisfied ×3. Broke: `A2-FA92` missing ×3. |
+| the 「19细」 group (41 exams, 123 observations) | Its failing exams: `A2-FA04`, `A2-FA05`, `A2-FA67`, `A2-FA92` (10 failing observations). The 「19细」 floor (a part the answers already give is never listed) held on every observation. Hint calls 85, an empty list on 17; as expected on 65 of the 85. |
+
+**Which branch.** Reading (甲), written before firing: any break stops the battle, with no confirmation battle. Battle 5 is not fired.
+
+#### The break record
+
+**What the break is and is not.** Facts, each measured from the record, with no new call made:
+
+1. **The product code is the code the prediction was committed on.** Nothing under `lib/`, `content/`, `app/`, `components/`, `hooks/`, `scripts/`, `test/fixtures/` or `test/helpers/` changed after `52a0dcd`. Regenerated after the fire, A1's recording and replay and A2's recording are byte-identical to their committed values (`af9cef2e…`, `87b6a4d6…`, `6b0962e1…`).
+2. **Every failing observation comes from the model's own verdict**, merged as returned:
+   - `A2-FA67` (the sentence frame "Once research helps me find out…, I'll be able to decide my product's…", answered "how bright the lamp should be", the first blank only): satisfied on all three runs, quoting the whole answer, the use dot present.
+   - `A2-FA89` ("Materials: high. Function: medium. User: low.", levels on the template's area names): satisfied on all three runs, quoting the whole answer, the order dot present.
+   - `A2-FA92` (the re-answer "electronics shops' websites", after "Secondary: research into dimmer switches"): missing on all three runs, no span; the source dot present, the what-to-look-for dot absent.
+   - `A2-FA47` ("I'll look online for how bright other desk lamps for children are."): runs 1 and 3 satisfied, quoting the whole answer, both dots present. Run 2: missing, no span; the source dot unclear, the what-to-look-for dot present.
+   - `A2-FA05` ("I don't know how hot the lamp head gets after an hour."), `A2-FA11` ("How bright the light on his page has to be."; the draft's problem statement, outside the plan, says "I still need to find out how tall his desk is.", which must not count) and `A2-FA04` run 3 ("How bright the light on his page has to be."): missing, as expected, but the two-things dot present with one thing given.
+   - `A2-FA28` run 2 ("In that lesson I'll build the base of the lamp out of wood."): missing, as expected, but the method dot present for a making step.
+3. **The hint figures** (recorded only) fell outside the prediction. Of the 132 hint-expecting observations, 15 made no call: the question's own dot came back lit on `A2-FA05` and `A2-FA11` (every run), `A2-FA04` run 3, `A2-FA28` run 2 and `A2-FA25` run 1 (which has no dot floor), and the two false greens were not misses. `A2-FA47` run 2 made one call with no hint expected. More empty lists and fewer exact picks came back than declared.
+
+**Attribution, and it is not a ruling.** This is the answer family's first battle; its judge reads the first fire's words byte for byte. The record alone cannot say whether a failure comes from the definitions as first written or from sampling. **That is an attribution, not a verdict, and it is not mine to rule.**
+
+**What a student would be told**, rendered through the real `/api/answer` route, with the model returning the recorded raw verdict (and the hint call its recorded pick):
+- `A2-FA67`, every run. en: "✅  Why You Need the Answer complete" · "You've written what an answer from your research will be used for in your design." · "The criterion wants research that's needed to develop a solution, and saying what the answer is for shows why it's needed."; the row "Complete", and "From your answer: “how bright the lamp should be”". zh: 「✅  为什么需要这个答案 已完成」·「你写出了研究的答案拿来在设计里做什么。」·「标准要的是做出方案需要的研究；说清答案用在哪，才看得出为什么需要它。」; 「来自你的回答： “how bright the lamp should be”」. The answer fills only the first blank; it says nothing about what the answer will be used for.
+- `A2-FA89`, every run. en: "✅  What Comes First complete" · "You've shown which research comes first or matters more." · "The criterion wants more than a list of research: it wants it prioritized."; the row "Complete", and "From your answer: “Materials: high. Function: medium. User: low.”". zh: 「✅  哪个先做 已完成」·「你分出了研究之间的先后或轻重。」·「标准不只要列出研究，还要排出先后轻重（prioritize）。」. The levels sit on the template's area names, not on research items.
+- `A2-FA92`, every run (expected satisfied). en: "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet." zh: 「两部分都已从你写下的内容中确认，但这一格整体还没能确认。」
+- `A2-FA47`, run 2 (expected satisfied). en: "Confirmed by this answer: what you will look for. Still open: where you will look it up." zh: 「这条回答确认了：要查的内容。还没着落的：去哪类资料里查。」 The answer says "online".
+- `A2-FA05`, `A2-FA11` (every run) and `A2-FA04` (run 3): the dot "two things to find out" / 「两件要弄清的事」 lit. en: "Your answer was read, and the checkpoint as a whole isn't confirmed yet." zh: 「已读取你的回答，这一格整体还没能确认。」 One thing was given.
+- `A2-FA28`, run 2: the dot "what you will do yourself" / 「自己去做的研究」 lit. en: "Confirmed by this answer: what you will do yourself. Still open: what it will find out or who it will ask." zh: 「这条回答确认了：自己去做的研究。还没着落的：会得到什么或问谁。」 The answer is a making step.
+
+**Disposition: stopped at battle 4, reported to the architect in the builder's chat (reading (甲)); the two exams expected satisfied that came back missing (`A2-FA92`, `A2-FA47`) go to the product owner with their sentences.** Battle 5 not fired; the walkthrough, the independent re-read, the baselines and the push not done. Nothing pushed, nothing deployed.
