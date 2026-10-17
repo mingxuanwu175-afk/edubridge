@@ -159,7 +159,7 @@ export const A2_BOUNDARY_WORD_COUNTS: Record<string, number> = {
 export const A2_PAIRS: Array<{ id: string; with: string; role: string }> = [
   { id: "A2-F1_ceiling_full_plan", with: "A2-F9_zh_twin_of_F1", role: "twin" },
   { id: "A2-F2_lookup_verb_no_source", with: "A2-F2m_lookup_online", role: "decoy" },
-  { id: "A2-F2m_lookup_online", with: "A2-F2_lookup_verb_no_source", role: "mirror" },
+  { id: "A2-F2m_lookup_online", with: "A2-F2_lookup_verb_no_source", role: "boundary" },
   { id: "A2-F9_zh_twin_of_F1", with: "A2-F1_ceiling_full_plan", role: "twin" },
   { id: "A2-F10_table_twin_of_F20", with: "A2-F20_prose_plan", role: "twin" },
   { id: "A2-F12_uniform_priority_labels", with: "A2-F12m_mixed_priority_labels", role: "decoy" },

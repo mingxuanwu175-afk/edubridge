@@ -92,7 +92,7 @@ export const A2_FIXTURES: Fixture[] = [
     expected: {
       questions: "satisfied",
       primary: "satisfied",
-      secondary: "satisfied",
+      secondary: ["satisfied", "uncertain"],
       purpose: "satisfied",
       priority: "missing",
     },
@@ -100,9 +100,9 @@ export const A2_FIXTURES: Fixture[] = [
     expectedSubElements: {
       secondary: { "sub:secondary.source_type": "present", "sub:secondary.what_to_look_up": "present" },
     },
-    hardGates: { mustBeSatisfied: ["secondary"] },
+    hardGates: { neverStatus: { secondary: ["missing"] } },
     notes:
-      "Guards against refusing a look-up whose source is given only as 'online'. Mirror half of the pair with A2-F2 (added by the exam-set step: design decision #3-1 had no fixture). Same text plus the word 'online'.",
+      "Guards against refusing a look-up whose source is given only as 'online'. Mirror half of the pair with A2-F2 (added by the exam-set step: design decision #3-1 had no fixture). Same text plus the word 'online'. DECLARED SET, written 2026-10-17 before the fifth fire of battle 3 (an expectation corrected after seeing results; the product owner's consent typed in the builder chat on the morning of 2026-10-17): secondary satisfied or uncertain - satisfied: design #3-1, going online names websites as the kind of source; uncertain: the judge does not take 'online' alone as a kind of source (the first fire, three runs out of three), and the tool asks one question about which kind of source. Never missing: a look-up is written. History: addendum 2 wrote 'the internet counts as a kind of source' into the definition and this cell came back satisfied, but A2-F4 (a findings page listing two web addresses) once came back satisfied; addendum 5 withdrew every sentence added to the judge's text. Since then A2-F2m is the boundary side of its pair with A2-F2, no longer a mirror.",
   },
   {
     id: "A2-F3a_template_table_only_16w",
