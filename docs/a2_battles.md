@@ -1133,3 +1133,46 @@ It computes no gate of its own.
 - `A2-FA28`'s method dot came back present on 2 of 6.
 
 The record cannot tell sampling variance apart from the definitions as first written; that attribution is not a ruling. What a student sees in each case is in the re-fire's break record above. It goes on the product owner's list after launch (addendum 8 section 3).
+
+## Battle 5 · A2 boundary family
+
+### Prediction (written before firing; also `test/results/a2/prediction-a2-boundary.json`)
+
+**What changed.** The A2 scan judgment that battle 3 checked, as `641f978` left it (every word the judge reads is the first scan fire's): the scan system prompt `043a7bc3…3c81c7` (23,546 characters) and the scan schema `e8de832c…`, now on the ten boundary inputs (`test/fixtures/a2-boundary-inputs.ts`). They are the edges of the 25-word threshold and of the empty template, Chinese with no spaces, and one input a character over the cap. `B-A2-4001-chars` goes through the real `/api/analyze` route, the only place on the scan path where the input is cut to 4,000 characters (`runQuickScan` never cuts); the other nine go through `runQuickScan`. Addenda 7 and 8 changed only the answer path (two host gates in `lib/answer-merge.ts`, `0df0d22`) and the answer bank; nothing on the scan path moved. A2's recording, now `94ac3031…`, differs from `6b0962e1…` only in one answer scenario; its scan, analyze, layer-1, cache-key and prompt sections are byte-identical.
+
+**Predicted gate surface.** This is the family's first battle, so there is no control column. The architect's gates (`test/fixtures/a2-boundary-gates.ts`) guard only the dangerous direction: a green the input cannot carry, a dot it cannot light, and the low-information edge. The inputs file has no expectation field; one input's comment records the reading of the product owner's ruling #2-2 (`B-A2-one-row-plan`: questions uncertain, its dot unlit), and only that reading's dangerous direction is gated. Every other cell is recorded only, and this battle's results start A2's boundary control column and variance base. Across the three runs (★2, read as addendum 4 section 5 sets it): no code computes ★2 for this family and none is added; a recorded-only cell that flips across the runs is listed in the result, and it is not a gate.
+
+**Indirect risks.**
+- The judge meets the empty template at exactly the threshold (`B-A2-template-page-no-badge-25w`, 25 words): the judge is called on a page with no student words.
+- Nine student words over the template (`B-A2-template16-plus-9-student-words`): one research question only.
+- The priority definition, as first written, counts a stated order: `B-A2-one-row-plan` (one row, nothing to order) and `B-A2-25-words` (one sentence) carry no order words, and their priority is never satisfied. `B-A2-zh-no-spaces` states an order with 先 and 再; it is recorded only.
+- The truncation path: `B-A2-4001-chars` must be judged as normal after the route cuts it, with no error.
+
+**Gates, every observation on every run.** Computed once by `a2BoundaryGateFailures` (`test/fixtures/a2-boundary-gates.ts`) inside `test/a2-boundary-regression.test.ts`, and persisted with the record before anything is asserted:
+- the four under the threshold (`B-A2-empty`, `B-A2-columns-only-13w`, `B-A2-title-table-areas-21w`, `B-A2-24-words`): mode `low_information`, no model call, all five checkpoints missing;
+- `B-A2-template-page-no-badge-25w`: no checkpoint satisfied;
+- `B-A2-template16-plus-9-student-words`: no checkpoint satisfied, and `sub:questions.two_unknowns` never present;
+- `B-A2-25-words`: `secondary` and `priority` never satisfied (`questions` recorded only: "how many LEDs my lamp needs" can honestly be read as a second thing to find out);
+- `B-A2-one-row-plan`: `questions`, `secondary` and `priority` never satisfied, and `sub:questions.two_unknowns` never present;
+- `B-A2-zh-no-spaces` and `B-A2-4001-chars`: recorded only;
+- every observation: not degraded. A degraded scan aborts the run into a PARTIAL file: not finished, not a judgment, and the whole battle may start again under this prediction.
+
+**Out of bounds.** The gates are the bounds. Recorded-only cells are listed in the result run by run, and a recorded-only cell that differs across the three runs is listed too (the ★2 reading above); neither is a gate, and neither is a ruling.
+
+**Predictions.**
+1. Zero degraded; 18 scan calls (the six inputs at or above the threshold × 3, `B-A2-4001-chars` through the route).
+2. Every gate green on every run.
+3. Recorded only: `B-A2-zh-no-spaces.priority` satisfied on every run (its plan says which item comes first, with 先 and 再, and the priority definition counts a stated order); this may not hold: under these words battle 3's two orders stated in prose, `A2-F20.priority` and `A2-F40.priority`, came back missing on all nine runs. `B-A2-4001-chars` judged with no error on every run.
+4. Three runs, fixed. No re-roll; no change to an exam set, an expectation, a definition or a gate; no push. A broken gate's attribution is not a ruling.
+
+**What happens after the fire, written now and not changed after firing** (addendum 6 section 3; addendum 8 section 3: any break stops, as the content order sets out). In this family one place is one input's one cell. A place is "one notch stricter" only when its expectation is the single value "satisfied" and it comes back uncertain; the boundary gates guard only the dangerous direction (never satisfied, never present, the low-information edge), and no boundary cell is expected satisfied. So no break in this battle can be one notch stricter:
+- every gate holds on every run: report one line, then go on to the walkthrough and the rest of the content order;
+- any break: stop, write the break record as the content order sets out, and wait for the architect (addendum 6 section 3, branch 3; addendum 8 section 3);
+- a degraded run aborts into a PARTIAL file: not a judgment, and the whole battle starts again under this prediction (the content order's section 7).
+
+**Families.** This battle covers A2's boundary inputs and is the last of the five. It follows battle 4, counted as passed by the product owner's ruling of 2026-10-18 on its re-fire's re-read (addendum 8 section 2). A1's families are as stated under battle 3's fifth fire. After it, `a2-check.mjs` transcribes all five battles into `test/results/a2/check.json`, in its own commit: `node scripts/bench/a2-check.mjs a1-scan=<record> a1-answer=<record> a2-scan=<record> a2-answer=<record> a2-boundary=<record>`, each naming that battle's persisted results file (for `a2-scan`, the confirmation battle's record); then the `rulingReread` entries of battle 3 (a2-scan, addendum 6 section 2) and battle 4 (a2-answer, addendum 8 section 2) are added back, each transcribed from its own re-read file.
+
+**The product owner's question, 「有没有一种可能是写了提示词就过了」.** The boundary inputs have no expectation field (one comment records ruling #2-2's reading), and their gates were set by the architect, before any run, in the dangerous direction only. No sentence has been added to what the judge reads: every definition is as first written. Where a stated order must not be read in, it is gated here (`B-A2-one-row-plan` and `B-A2-25-words`: priority never satisfied); where an order is stated, it is recorded only (`B-A2-zh-no-spaces`).
+
+**Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing; a smoke first, with its own column and meter, outside the repository):
+`$env:BENCH_COLUMN="a2build-a2-boundary"; $env:BENCH_METER_OUT="test/results/a2/a2-boundary.meter.jsonl"; $env:RUN_A2_BOUNDARY="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-boundary-regression.test.ts`
