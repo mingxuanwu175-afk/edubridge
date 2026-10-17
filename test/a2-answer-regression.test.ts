@@ -26,7 +26,7 @@ import {
 } from "./helpers/a2-answer-gates";
 
 /**
- * The A2 answer battle (A2 content order, sections 5.2 and 7.4): the 94 A2
+ * The A2 answer battle (A2 content order, sections 5.2 and 7.4): the 96 A2
  * answer fixtures × 3 runs, the 「19细」 group reported in its own section.
  * Costs real API calls, so it only runs when asked:
  *
@@ -337,7 +337,7 @@ describe.runIf(enabled && smokeId === "")("A2 answer battle (real pipeline)", ()
 });
 
 describe.runIf(!enabled && smokeId === "")("A2 answer battle (skipped)", () => {
-  it("set RUN_A2_ANSWER_BATTLE=1 to run the paid A2 answer battle (94 fixtures × 3 runs), or A2_ANSWER_SMOKE=<id> with A2_SMOKE_OUT for a one-fixture smoke", () => {
+  it("set RUN_A2_ANSWER_BATTLE=1 to run the paid A2 answer battle (96 fixtures × 3 runs), or A2_ANSWER_SMOKE=<id> with A2_SMOKE_OUT for a one-fixture smoke", () => {
     expect(true).toBe(true);
   });
 });

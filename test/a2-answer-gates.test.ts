@@ -18,6 +18,7 @@ import {
   A2_FA_PAIRS,
   A2_FA_PARTS_GROUP,
   A2_FA_PARTS_NEVER_ALONE,
+  A2_FA_RECORD_ONLY,
   A2_FA_ROSTER_SIZE,
   A2_FA_TRIPWIRES,
   A2_PART_RULES,
@@ -108,7 +109,8 @@ describe("A2 FA bank: roster, bank references, drafts", () => {
     expect(A2_ANSWER_FIXTURES.length).toBe(A2_FA_ROSTER_SIZE);
     expect(new Set(A2_ANSWER_FIXTURES.map((f) => f.id)).size).toBe(A2_FA_ROSTER_SIZE);
     for (const f of A2_ANSWER_FIXTURES) {
-      expect(f.id, f.id).toMatch(/^A2-FA\d+_/);
+      // a letter after the number marks a fixture added beside its namesake (A2-FA67b, A2-FA92b: addendum 7)
+      expect(f.id, f.id).toMatch(/^A2-FA\d+[a-z]?_/);
       expect(f.note, f.id).toMatch(/^Guards /);
     }
   });
@@ -259,9 +261,16 @@ describe("A2 FA bank: the families the design and the task ask for", () => {
 });
 
 describe("A2 FA bank: no expectation contradicts another", () => {
-  it("roles agree with the expected status; every fixture is gated; the false-green set is every expected miss", () => {
-    expect(A2_FA_GATED.length).toBe(A2_FA_ROSTER_SIZE);
+  // Addendum 7 (2026-10-18): A2-FA92 is record only. Its status and cause gate
+  // nothing, so it has no role to agree with and cannot be a false green.
+  it("roles agree with the expected status; every fixture but the record-only ones is gated; the false-green set is every expected miss", () => {
+    expect(A2_FA_GATED.length).toBe(A2_FA_ROSTER_SIZE - A2_FA_RECORD_ONLY.size);
+    expect(A2_ANSWER_FIXTURES.filter((f) => f.expect === null).map((f) => f.id)).toEqual([...A2_FA_RECORD_ONLY]);
     for (const f of A2_ANSWER_FIXTURES) {
+      if (A2_FA_RECORD_ONLY.has(f.id)) {
+        expect(A2_FA_FALSE_GREEN_GUARDS.has(f.id), f.id).toBe(false);
+        continue;
+      }
       const s = f.expect!.status;
       if (f.roles.some((r) => ["pass", "group_control", "tripwire"].includes(r))) expect(s, f.id).toBe("satisfied");
       if (f.roles.some((r) => ["only_missing", "none_counted", "group_missing", "dot_written", "cross_question", "artifact", "shape"].includes(r))) {
@@ -340,7 +349,7 @@ describe("A2 answer gates on the A2 pack (production lib/answer-merge.ts, no mod
   });
 
   it("every expectation in the bank is reachable through the production gates", () => {
-    for (const f of A2_ANSWER_FIXTURES) {
+    for (const f of A2_ANSWER_FIXTURES.filter((x) => !A2_FA_RECORD_ONLY.has(x.id))) {
       const e = f.expect!;
       const r =
         e.status === "satisfied"
@@ -497,8 +506,9 @@ describe("the FA gate code bites (test/helpers/a2-answer-gates.ts)", () => {
     return {
       run,
       id: f.id,
-      status: f.expect!.status,
-      cause: f.expect!.cause,
+      // a record-only fixture has no expectation; either status meets it
+      status: f.expect?.status ?? "satisfied",
+      cause: f.expect?.cause ?? null,
       subElements: subs,
       degraded: false,
       hintParts: shown,
@@ -514,6 +524,20 @@ describe("the FA gate code bites (test/helpers/a2-answer-gates.ts)", () => {
     for (const f of A2_ANSWER_FIXTURES) {
       expect(a2AnswerGateFailures(f, honest(f), stubParts(f)), f.id).toEqual([]);
       expect(a2HintAsExpected(f, honest(f)), f.id).toBe(true);
+    }
+  });
+
+  it("a record-only fixture: status and cause gate nothing, the hint floor still does", () => {
+    expect(A2_FA_RECORD_ONLY.size).toBeGreaterThan(0);
+    for (const id of A2_FA_RECORD_ONLY) {
+      const f = A2_ANSWER_FIXTURES.find((x) => x.id === id)!;
+      expect(f.expect, id).toBeNull();
+      for (const status of ["satisfied", "missing"] as const) expect(run(f, { status, cause: null }), `${id} ${status}`).toEqual([]);
+      const parts = stubParts(f);
+      expect(f.hint.never, id).toContain(1);
+      expect(
+        run(f, { status: "missing", cause: null, hintParts: [1], hintText: { en: [parts.en[0]], zh: [parts.zh[0]] }, sameQuestionNext: true })
+      ).toContain(`${id}: hint lists part 1, which the answers already give (floor)`);
     }
   });
 

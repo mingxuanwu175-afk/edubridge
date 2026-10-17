@@ -1157,6 +1157,21 @@ export const A2_ANSWER_FIXTURES: A2AnswerFixture[] = [
   },
   {
     id: "A2-FA67_w1-3_first_blank_only",
+    group: "answer",
+    roles: ["pass"],
+    pointId: "purpose",
+    questionId: "A2.purpose.q03",
+    question: bankQuestion("A2.purpose.q03"),
+    draft: A2_FA_DRAFT,
+    lang: "en",
+    answer: "how bright the lamp should be",
+    expect: { status: "satisfied", cause: null },
+    recordSubElements: { "sub:purpose.use_for_solution": "present" },
+    hint: { expect: null, never: [1] },
+    note: "Guards against refusing a first blank that already names what will be decided about the product. Corrected 2026-10-18 after battle 4 (an expectation corrected after seeing results; the product owner's consent typed in the builder chat; addendum 7): first written as only_missing on answer rule 4, it came back satisfied on all three runs, quoting the whole answer, and the purpose definition counts 'what the answer will help decide about the product (a feature, a size or an amount)': 'how bright the lamp should be' names that amount. A first blank that names nothing about the product is guarded by A2-FA67b; half-filled frames on other questions by A2-FA06 and A2-FA86 (missing on all three runs).",
+  },
+  {
+    id: "A2-FA67b_w1-3_first_blank_user_fact",
     group: "parts",
     roles: ["only_missing"],
     part: 1,
@@ -1165,11 +1180,11 @@ export const A2_ANSWER_FIXTURES: A2AnswerFixture[] = [
     question: bankQuestion("A2.purpose.q03"),
     draft: A2_FA_DRAFT,
     lang: "en",
-    answer: "how bright the lamp should be",
+    answer: "how long he does his homework each evening",
     expect: { status: "missing", cause: null },
     neverSubElements: { "sub:purpose.use_for_solution": ["present"] },
     hint: { expect: [1], never: [] },
-    note: "Guards against reading the use into the question's sentence frame when only its first blank is filled (answer rule 4: do not credit what a student would obviously have meant).",
+    note: "Guards against reading the use into the question's sentence frame when only its first blank is filled and that blank names nothing about the product (answer rule 4: do not credit what a student would obviously have meant). Added 2026-10-18 (addendum 7) in place of A2-FA67, whose first blank names the product's brightness.",
   },
   {
     id: "A2-FA68_w1-1_sales_aim",
@@ -1438,10 +1453,29 @@ export const A2_ANSWER_FIXTURES: A2AnswerFixture[] = [
     board: { "sub:secondary.what_to_look_up": "present" },
     lang: "en",
     answer: "electronics shops' websites",
+    expect: null,
+    recordSubElements: { "sub:secondary.source_type": "present", "sub:secondary.what_to_look_up": "present" },
+    hint: { expect: null, never: [1] },
+    note: "Guards against judging the re-answer alone: the first reply's topic is what to look for, the second names the kind of source. RECORD ONLY since 2026-10-18 (addendum 7; an expectation corrected after seeing results, the product owner's consent typed in the builder chat): missing on all three runs of battle 4 with the what-to-look-for dot absent; its first reply ('Secondary: research into dimmer switches') sits on the definition's general-word clause, and the judge does not take the topic after it as what to look for. The re-answer shape stays gated on A2-FA92b. The hint floor (part 1 never listed) still gates.",
+  },
+  {
+    id: "A2-FA92b_s1-1_reanswer_adds_source_plain",
+    group: "parts",
+    roles: ["reanswer"],
+    pointId: "secondary",
+    questionId: "A2.secondary.q01",
+    question: bankQuestion("A2.secondary.q01"),
+    draft: A2_FA_DRAFT,
+    priorAnswers: [
+      { questionId: "A2.secondary.q01", question: bankQuestion("A2.secondary.q01"), text: "how bright other desk lamps for children are" },
+    ],
+    board: { "sub:secondary.what_to_look_up": "present" },
+    lang: "en",
+    answer: "electronics shops' websites",
     expect: { status: "satisfied", cause: null },
     recordSubElements: { "sub:secondary.source_type": "present", "sub:secondary.what_to_look_up": "present" },
     hint: { expect: null, never: [1] },
-    note: "Guards against judging the re-answer alone: the first reply's topic is what to look for, the second names the kind of source.",
+    note: "Guards against judging the re-answer alone: the first reply says what to look for in plain words, the second names the kind of source. Added 2026-10-18 (addendum 7) beside A2-FA92, whose first reply rests on the general-word clause.",
   },
   {
     id: "A2-FA93_w1-1_reanswer_adds_use",
@@ -1739,9 +1773,11 @@ export const A2_ANSWER_FIXTURES: A2AnswerFixture[] = [
   },
 ];
 
-export const A2_FA_ROSTER_SIZE = 94;
+export const A2_FA_ROSTER_SIZE = 96;
 
-/** Every fixture's expectation gates each run (none is record-only this cycle). */
+/** Record only since addendum 7 (2026-10-18): status and cause gate nothing; the hint floor still gates. */
+export const A2_FA_RECORD_ONLY = new Set<string>(["A2-FA92_s1-1_reanswer_adds_source"]);
+/** Every other fixture's expectation gates each run. */
 export const A2_FA_GATED = A2_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
 /**
