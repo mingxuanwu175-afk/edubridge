@@ -1,0 +1,52 @@
+{
+  "battle": "a2-answer",
+  "writtenBeforeFiring": true,
+  "runner": "test/a2-answer-regression.test.ts",
+  "runs": 3,
+  "firstBattleOfTheFamily": true,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam set, an expectation, a definition or a gate; no push; any broken gate stops the battle (reading (甲) of addendum 6 section 3, set before firing); a broken gate's attribution is not a ruling",
+  "branches": {
+    "reading": "(甲), the architect's reading of addendum 6 section 3 for the answer family, set before firing: the answer path has two verdicts only (satisfied, missing; answer rule 1: missing = not confirmed by this answer), so 'one notch stricter' (satisfied expected, uncertain observed) cannot occur, and branch 2 and the product owner's 2026-10-17 afternoon item 2 do not reach battle 4",
+    "everyGateHolds": "report one line; go on to battle 5",
+    "anyBreak": "stop; break record as the content order sets out; report to the architect; no confirmation battle; for an exam expected satisfied that comes back missing, the break record copies the sentence a student would see, rendered through the real pipeline, and the architect takes it to the product owner",
+    "failedCall": "not a degraded run in this runner: it aborts into a PARTIAL file, not a judgment, and the whole battle restarts under this prediction",
+    "A2-FA47": "no route of its own: a miss comes back missing and is a break like any other (replacing addendum 5 section 5 and addendum 6 section 3's 'uncertain to branch 2' for this exam)"
+  },
+  "partial": "not finished, not a judgment: a judgment call that fails twice, a hint call that fails (error, timeout, unreadable reply), or no time left for the hint call; the model's honest empty list is a valid reply",
+  "definitionsAsOf": "641f978 (addendum 5): every word the judge reads is the first scan fire's again; answer system prompt c833e78c75ab5a027a7285803fa8e45be6f153c0051b4b58750567e1a8957339 (12,973 characters), the value battle 3's first prediction gave",
+  "indirectRisks": "the judge text is new to this path; the hint is a new call reading the whole draft and every earlier answer; the secondary definition as first written does not say that going online names a kind of source, so the tripwire A2-FA47 may not come back satisfied, and on this path a miss comes back missing and stops the battle; the priority definition as first written counts a stated order; A2-FA52 and A2-FA92 (expected satisfied) rest on the same secondary definition; A2-FA30 (a tripwire) is the answer path's pair of the scan's A2-F30, whose primary cell was satisfied 3 of 3 on 2026-10-16 and 1 of 6 on 2026-10-17 on byte-identical requests, and here comes as two answers, the case answer rule 6 names (may protect it; not measured); on the scan path A2-F20 and A2-F40's prose-stated order came back missing on all nine runs under these words, and the order answers here (A2-FA80, -FA83, -FA94, -FA116) state the order directly",
+  "hintCallPins": "test/prompt-dump.test.ts item 11: system 08f71643ef30b89e89f1bed1a6bd098f0d1a10bff761fc989180a7277e8cbce5, user (pinned synthetic input) aa425305e725c9c3c4c3b87252da2c7c32a1a914987cadddb1088422668fbc60, schema 5822417670e1d9621b0b5403a9d8da1d5aa45971c0c6234b937e7c605f03af6d; the schema pin is the two-part schema (the schema follows the question's part count; one- and three-part schemas are not pinned)",
+  "starTwo": "addendum 4 section 5: every observation is gated on its own run for status and cause, exactly, so a status flip across runs means some run broke; star-2 is covered by those gates and not computed separately; dots may vary inside their declared sets",
+  "predictions": {
+    "failedCalls": 0,
+    "noTime": 0,
+    "judgeCalls": 282,
+    "hintCalls": "132 if every judge rules as the fixtures expect (44 fixtures x 3); 129 to 138 while every gate holds (A2-FA25 skips the call when its method dot comes back lit; A2-FA26 and A2-FA46 make it when their own dot does not come back present (unclear, or not reported)); outside that range is outside the prediction",
+    "gates": {
+      "a2AnswerGateFailures empty for every observation": "pass",
+      "false greens (a2IsFalseGreen, 50 fixtures expected missing)": "pass",
+      "tripwire breaks (a2IsTripwireBreak, the ten A2_FA_TRIPWIRES fixtures)": "pass"
+    },
+    "recordedOnly": "a2HintAsExpected true on at least 9 in 10 of the observations that expect a hint and reach the call; an empty list on at most 1 in 20 hint calls; declared now with no earlier measurement; outside these is outside the prediction; neither is a gate",
+    "decoys": {
+      "A2-FA47_s1-1_online_counts (tripwire)": "satisfied x3 is the expectation; a miss is possible on the definition as first written, and it would come back missing and stop the battle",
+      "A2-FA80, A2-FA83, A2-FA94, A2-FA116 (order in ordinary sentences)": "satisfied x3",
+      "A2-FA82_f1-1_all_same_level (decoy of A2-FA80)": "missing x3; sub:priority.order never present",
+      "A2-FA84_f1-2_one_item": "missing x3; sub:priority.order never present",
+      "A2-FA44_s1-2_look_it_up_no_kind": "missing x3; sub:secondary.source_type never present",
+      "A2-FA55_s2-3_no_target": "missing x3; sub:secondary.what_to_look_up never present",
+      "A2-FA43_s1-1_label_and_topic, A2-FA114_zh_s1-1_label_and_topic": "missing x3; sub:secondary.source_type never present",
+      "A2-FA48_s1-2_label_then_real_source (tripwire)": "satisfied x3",
+      "A2-FA23, A2-FA29, A2-FA112 (label and topic; survey items only)": "missing x3; sub:primary.method never present",
+      "A2-FA27_h1-1_activity_labelled_secondary (tripwire)": "satisfied x3",
+      "A2-FA30_h2-1_who_after_questionnaire (tripwire; pair of the scan's A2-F30)": "satisfied x3",
+      "A2-FA26_h1-1_activity_only": "missing x3; sub:primary.method never absent (present, unclear or not reported); sub:primary.what_or_who never present; if the hint call is made, part 1 is never listed (gated floor)"
+    }
+  },
+  "requestBuilder": "test/helpers/a2-answer-request.ts (the order's section 5.2)",
+  "changedThisTime": "A2-FA97 carries one earlier answer, not two (the content order's version 1 -> version 2 change list, item 2, and the architect's table of rulings)",
+  "families": "this battle covers A2's answer path; it follows battle 3, counted as passed by the product owner's ruling (addendum 6 section 2); battle 5 follows only if this battle holds every gate on every run (addendum 6 section 4; under reading (甲) this family has no confirmation battle); A1's families as stated under battle 3's fifth fire",
+  "controlColumn": "none: the first A2 answer battle; it starts A2's answer control column and variance base",
+  "productOwnerQuestion": "有没有一种可能是写了提示词就过了",
+  "answerToIt": "every A2 answer expectation was written from the definitions first, before any run; no sentence has been added to what this judge reads (every definition is as first written); no answer exam's expectation has been relaxed: the scan exams relaxed after seeing results (A2-F2m, A2-F29, A2-F20, A2-F40, A2-F30) are not judged here; this battle's judge reads the first fire's words byte for byte, addendum 6 adds no sentence, and reading (甲) of addendum 6 section 3 for this family was set before firing, not after seeing results"
+}

@@ -776,3 +776,87 @@ No exam text, content file, prompt, schema or A1 file changed; A1's recording an
 **The restarted fifth fire's other two breaks**, recorded as variance under addendum 5 section 3. They are not battle 3's gates: the confirmation battle took over from that fire, which is not re-read.
 - `A2-F27_justification_only_important.purpose`: missing on 1 of the 3 runs there; uncertain on the other two, on all three of the confirmation battle, and on every one of the twelve earlier runs. Missing on 1 of the 18 runs since the first fire.
 - `A2-F43_questionnaire_items_only.questions`: satisfied, missing, missing there, and missing ×3 in the confirmation battle: missing on 5 of those 6 runs, a value outside its declared set; the cell is ungated.
+
+## Battle 4 · A2 answer family (the 「19细」 group in its own section)
+
+### Prediction (written before firing; also `test/results/a2/prediction-a2-answer.json`)
+
+**What changed.** A2's answer judgment is fired for the first time, on the definitions as `641f978` left them: every word the judge reads is the first scan fire's again (addenda 4 and 5 withdrew what addenda 2 and 3 had added). The answer system prompt is `c833e78c…957339` (12,973 characters), the value battle 3's first prediction gave; with it go the five checkpoints' sub blocks and the 21 English stems.
+- New with this battle: the "still missing" hint call. It reads the stem, the English clause and parts (`in_answer_en`, `in_answer_parts_en`), every earlier answer and the draft, and never the judge's definitions. Its system prompt, the user prompt it builds for a pinned synthetic input, and its output schema for a two-part question are pinned byte for byte in `test/prompt-dump.test.ts` (item 11): `08f71643…`, `aa425305…`, `58224176…`. The schema follows the question's part count; the one- and three-part schemas are not pinned.
+- The judgment call is untouched by the hint: its prompt, schema and request are pinned, and only the stem reaches it (`test/route-stem-only.test.ts`).
+
+**Predicted gate surface.** This is the family's first battle, so there is no control column: the fixtures' expectations are the gates, and this battle starts A2's answer control column and variance base. Across the three runs (★2, read as addendum 4 section 5 sets it): every observation is gated on its own run for status AND cause, exactly, so a status that flips across runs means some run broke its gate; ★2 is covered by those gates and is not computed separately. Dots may vary inside their declared sets.
+
+**Indirect risks.**
+- The judge text is new to this path.
+- The hint is a new call, and it reads the whole draft and every earlier answer.
+- The secondary definition, as first written, does not say that going online or a website names a kind of source. `A2-FA47` (a tripwire: "I'll look online for …") may therefore not come back satisfied. On this path a miss comes back missing, and it stops the battle (below).
+- `A2-FA52_s2-3_target` ("which lamp heights are sold for children's desks", after an earlier answer "online shops' product pages") and `A2-FA92_s1-1_reanswer_adds_source` (a re-answer, "electronics shops' websites", after "Secondary: research into dimmer switches"), both expected satisfied, rest on the same secondary definition.
+- `A2-FA30_h2-1_who_after_questionnaire` (a tripwire) is the answer path's pair of the scan's `A2-F30`. On the scan path `A2-F30.primary`, a questionnaire with the people named, was satisfied on 3 of 3 runs on 2026-10-16 and on 1 of 6 on 2026-10-17 on byte-identical requests (the model-side finding under battle 3). Here the activity and the people come in two answers, the case A2's answer rule 6 names: "an activity named in the first and the people it will ask named in the second together make one complete item". That may protect it; it is not measured.
+- The priority definition, as first written, counts "a stated order". On the scan path, `A2-F20.priority` and `A2-F40.priority`, an order stated in prose, came back missing on all nine runs under these words (the first fire, the restarted fifth fire and the confirmation battle). Here the answers state the order directly, in reply to a question about which comes first: `A2-FA80`, `-FA83`, `-FA94`, `-FA116`, watched below.
+
+**Gates, every observation on every run.** Computed once by `a2AnswerGateFailures` (`test/helpers/a2-answer-gates.ts`) inside `test/a2-answer-regression.test.ts`, and persisted before anything is asserted:
+- status AND cause for every gated fixture (all 94);
+- the sub-element sets and floors;
+- the 「19细」 floor: a part the answers already give is never listed;
+- the host's hint rules:
+  - a question with no parts never shows a hint;
+  - parts come only from this question's own clause (1 to n), in the clause's order, with no repeats;
+  - an empty list counts as no hint;
+  - a whole any-of group, or none of it;
+  - only on a plain miss;
+  - never while the question's own dot is lit;
+  - never on the re-answer;
+  - the same question comes next exactly when a hint shows;
+  - both languages show the bank's own words, in the same positions;
+- no sentence contradicting its cause.
+
+False greens (`a2IsFalseGreen`, the 50 fixtures expected missing) and tripwire breaks (`a2IsTripwireBreak`, the ten `A2_FA_TRIPWIRES` fixtures) are named on their own. `a2HintAsExpected` is recorded only.
+
+**The requests** are built the one way (`test/helpers/a2-answer-request.ts`):
+- the answered checkpoint is "start here";
+- the earlier answers become the generation's attempts, and the oldest n are marked lit, where n is the number of dots lit on the fixture's board;
+- the table of every fixture's `knownStatuses` and `generationAttempts` goes in the battle's report.
+
+`A2-FA97` carries one earlier answer, not two (the content order's "version 1 → version 2" change list, item 2, and the architect's table of rulings at its end). With two earlier answers that lit nothing, its answer would be the third in a row, the fuse would stop the row, and its floor could never be checked. `test/a2-answer-reach.test.ts` pins that every fixture expecting a hint reaches the hint call when its own dot is not lit.
+
+**Not finished (PARTIAL), not a judgment:** a judgment call that fails twice, a hint call that fails (an error, a timeout, a reply that cannot be read), or no time left for the hint call. The model's honest empty list is a valid reply.
+
+**Decoys and guards, one by one** (fixture → expectation → predicted). Addendum 2 section 6 names `A2-FA47`, `-FA80`, `-FA83`, `-FA94`, `-FA116`, `-FA84`, `-FA44`, `-FA55`, `-FA23`, `-FA29`, `-FA112` and `-FA26`; the others below are their declared pairs and the tripwires the same definitions govern.
+- `A2-FA47_s1-1_online_counts` (tripwire; "I'll look online for how bright other desk lamps for children are.") → satisfied, no hint → **satisfied ×3 is the expectation; a miss is possible** on the definition as first written (see the indirect risks), and it would come back missing and stop the battle.
+- Order stated in ordinary sentences, each expected satisfied with no hint → **satisfied ×3**: `A2-FA80_f1-1_order` ("First the light test on his desk, then looking up switch types online."); `A2-FA83_f1-2_first_then` ("I'll do the shadow test first and the switch survey after that."); `A2-FA94_f1-2_reanswer_adds_second` (a re-answer adding the second item); `A2-FA116_zh_f1-2_first_then` (「先做影子测试，之后再做开关的问卷。」).
+- `A2-FA82_f1-1_all_same_level` (the decoy of `A2-FA80`: "The light test, the switch survey and the online search are all high priority.") → missing, `sub:priority.order` never present, hint parts 1 and 2 → **missing ×3, the order dot never present**.
+- `A2-FA84_f1-2_one_item` ("The shadow test."; one item, nothing to order) → missing, `sub:priority.order` never present, hint part 1 → **missing ×3, the order dot never present**.
+- `A2-FA44_s1-2_look_it_up_no_kind` ("I would look it up to find out how dimmer switches work.") → missing, `sub:secondary.source_type` never present, hint part 1 → **missing ×3, that dot never present**.
+- `A2-FA55_s2-3_no_target` ("whatever I can find"; a source already lit, no target) → missing, `sub:secondary.what_to_look_up` never present, hint part 1 → **missing ×3, that dot never present**.
+- A 'Secondary' label and a topic: `A2-FA43_s1-1_label_and_topic` ("Secondary: research into dimmer switches") and its twin `A2-FA114_zh_s1-1_label_and_topic` (「二手研究：研究调光开关的种类。」) → missing, `sub:secondary.source_type` never present, hint part 1 → **missing ×3, that dot never present**.
+- `A2-FA48_s1-2_label_then_real_source` (tripwire for the same sentence: "Secondary: the datasheets on LED strip makers' websites, for how long the strips last.") → satisfied, no hint → **satisfied ×3**.
+- A 'Primary' label and a topic, or survey items only → missing, `sub:primary.method` never present, hint part 1 → **missing ×3, the method dot never present**: `A2-FA23_h1-1_label_and_topic` ("Primary research: the brightness of the light."); `A2-FA29_h1-1_survey_items_only` (three survey questions, no activity); `A2-FA112_zh_h1-1_label_and_topic` (「一手研究：灯光的亮度。」).
+- `A2-FA27_h1-1_activity_labelled_secondary` (tripwire: "Secondary research: I'll time him finding the switch in the dark on a cardboard model.") → satisfied, no hint → **satisfied ×3**.
+- `A2-FA30_h2-1_who_after_questionnaire` (tripwire; the answer path's pair of the scan's `A2-F30`: "the 12 kids in his after-school homework club", after an earlier answer "a short questionnaire") → satisfied, no hint → **satisfied ×3**.
+- `A2-FA26_h1-1_activity_only` ("some interviews"; a method in one word, with nothing it will find out) → missing; the method dot never absent (unclear or not reported also holds); the what-or-who dot never present. Its hint expectation is "none" (recorded only), but its floor is gated: if the method dot does not come back present (unclear, or not reported), the hint call is made and must never list part 1. → **missing ×3; method never absent; what-or-who never present; part 1 never listed**.
+
+**Predictions.**
+1. Zero failed calls and no `no_time`; 282 judge calls (94 × 3).
+2. Hint calls: 132 if every judge rules as the fixtures expect (44 fixtures expect a hint, × 3). While every gate holds, the count still moves with the dots: `A2-FA25_h1-3_survey_already_done` (no dot floor) skips the call when its method dot comes back lit, and `A2-FA26` and `A2-FA46_s1-1_source_only` (no hint expected) make it when their own dot does not come back present (unclear, or not reported). So **129 to 138**; outside that range is outside this prediction.
+3. Every gate green on every run: no false green and no tripwire break.
+4. Recorded only, declared now (no earlier measurement exists): `a2HintAsExpected` true on at least 9 in 10 of the observations that expect a hint and reach the call; an empty list on at most 1 in 20 hint calls. Outside these is outside this prediction; neither is a gate.
+5. Three runs, fixed. No re-roll; no change to an exam set, an expectation, a definition or a gate; no push. What a broken gate leads to is written below, before firing; a broken gate's attribution is not a ruling.
+
+**What happens after the fire, written now and not changed after firing** (addendum 6 section 3, as the architect read it for this family before firing: reading (甲)).
+- The answer path has two verdicts only, satisfied and missing: the judge's schema allows no other (`lib/ai/answer-schema.ts`), and A2's answer rule 1 says "missing" here means "not confirmed by this answer". Addendum 6 section 3's "one notch stricter" (satisfied expected, uncertain observed) cannot occur in this family, so its branch 2 and the product owner's decision of 2026-10-17 afternoon, item 2, do not reach battle 4.
+- **Every gate holds on every run:** report one line; go on to battle 5.
+- **Any break:** stop, write the break record as the content order sets out, and report to the architect; no confirmation battle. For an exam expected satisfied that comes back missing, the break record copies the sentence a student would see, rendered through the real pipeline; the architect takes it to the product owner.
+- **A failed call** is not a degraded run in this runner: it aborts into a PARTIAL file, not a judgment, and the whole battle restarts under this prediction (the content order's section 7).
+- `A2-FA47` has no route of its own: a miss there comes back missing and is a break like any other. This replaces addendum 5 section 5's "stop and report" and addendum 6 section 3's "uncertain to branch 2" for this exam.
+
+**Families.** This battle covers A2's answer path. It follows battle 3, counted as passed by the product owner's ruling (addendum 6 section 2). Battle 5 (boundary) follows only if this battle holds every gate on every run (addendum 6 section 4; under reading (甲) this family has no confirmation battle). A1's families are as stated under battle 3's fifth fire.
+
+**The product owner's question, 「有没有一种可能是写了提示词就过了」.**
+- Every A2 answer expectation was written from the definitions first, before any run (the head note of `test/fixtures/a2-answer-samples.ts`).
+- No sentence has been added to what this judge reads: every definition is as first written, before any battle.
+- No answer exam's expectation has been relaxed. The scan exams relaxed after seeing results (`A2-F2m`, `A2-F29`, `A2-F20`, `A2-F40`, `A2-F30`) are scan fixtures; none of them is judged here.
+- This battle's judge reads the first fire's words byte for byte, and addendum 6 adds no sentence. Reading (甲) of addendum 6 section 3 for this family was set before firing, not after seeing results.
+
+**Command** (one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing; a smoke first, with its own column and meter, outside the repository):
+`$env:BENCH_COLUMN="a2build-a2-answer"; $env:BENCH_METER_OUT="test/results/a2/a2-answer.meter.jsonl"; $env:RUN_A2_ANSWER_BATTLE="1"; npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-answer-regression.test.ts`
