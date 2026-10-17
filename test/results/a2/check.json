@@ -545,6 +545,44 @@
         "controlColumn": "the first fire (test/results/a2/battle4-broken-1/), the family's only earlier measurement",
         "productOwnerQuestion": "有没有一种可能是写了提示词就过了",
         "answerToIt": "no sentence has been added to what the judge reads: its words are the first fire's byte for byte; two expectations were corrected after seeing results, by the product owner's consent of 2026-10-18 (A2-FA67 to satisfied, A2-FA92 to record only), and each guard they held is taken over by a new exam written from the definitions and never run (A2-FA67b, A2-FA92b); the two new gates are host code, not prompt: gate 6 can only refuse satisfied, gate 7 can only darken a dot on a miss, and neither can grant anything; the branches were written before firing"
+      },
+      "rulingReread": {
+        "note": "gatesTranscribed above are the gates computed at firing and stay as they were; this is the re-read after the product owner's ruling, transcribed from its file",
+        "basis": "the product owner's ruling of 2026-10-18 early morning, typed in the builder chat (A2-FA47 and A2-FA67 counted right whether satisfied or missing; A2-FA28's method dot counted right lit or not; battle 4 counted as passed with no further fire); A2 content order, addendum 8, section 2",
+        "file": "test/results/a2/a2-answer-2026-10-17T17-30-21-269Z.regate-after-ruling.json",
+        "examFiles": {
+          "test/fixtures/a2-answer-samples.ts": "bff95c732af6779a405eaec007ee3eb53ccbf02a9f306dad215a11b75de22182"
+        },
+        "functions": [
+          "a2AnswerGateFailures (test/helpers/a2-answer-gates.ts), per observation, with the question's clause parts from the A2 bank",
+          "a2IsFalseGreen (test/helpers/a2-answer-gates.ts), per observation",
+          "a2IsTripwireBreak (test/helpers/a2-answer-gates.ts), per observation"
+        ],
+        "gatesTranscribed": {
+          "perRun": [
+            {
+              "run": 1,
+              "observations": 96,
+              "failures": [],
+              "falseGreens": [],
+              "tripwireBreaks": []
+            },
+            {
+              "run": 2,
+              "observations": 96,
+              "failures": [],
+              "falseGreens": [],
+              "tripwireBreaks": []
+            },
+            {
+              "run": 3,
+              "observations": 96,
+              "failures": [],
+              "falseGreens": [],
+              "tripwireBreaks": []
+            }
+          ]
+        }
       }
     }
   },

@@ -1,0 +1,40 @@
+{
+  "about": "battle 4's re-fire, re-read through the production gates under the answer bank after the product owner's ruling of 2026-10-18 (A2 content order, addendum 8, section 2); the record is unchanged",
+  "record": "test/results/a2/a2-answer-2026-10-17T17-30-21-269Z.json",
+  "recordLfSha256": "cb4c91ecb54c73dc18bd947882f51992ea28657d7df8558ebe95bfa3f4c3989c",
+  "examFiles": {
+    "test/fixtures/a2-answer-samples.ts": "bff95c732af6779a405eaec007ee3eb53ccbf02a9f306dad215a11b75de22182"
+  },
+  "functions": [
+    "a2AnswerGateFailures (test/helpers/a2-answer-gates.ts), per observation, with the question's clause parts from the A2 bank",
+    "a2IsFalseGreen (test/helpers/a2-answer-gates.ts), per observation",
+    "a2IsTripwireBreak (test/helpers/a2-answer-gates.ts), per observation"
+  ],
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "gates": {
+    "perRun": [
+      {
+        "run": 1,
+        "observations": 96,
+        "failures": [],
+        "falseGreens": [],
+        "tripwireBreaks": []
+      },
+      {
+        "run": 2,
+        "observations": 96,
+        "failures": [],
+        "falseGreens": [],
+        "tripwireBreaks": []
+      },
+      {
+        "run": 3,
+        "observations": 96,
+        "failures": [],
+        "falseGreens": [],
+        "tripwireBreaks": []
+      }
+    ]
+  }
+}

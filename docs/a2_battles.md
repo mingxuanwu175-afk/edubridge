@@ -1099,3 +1099,37 @@ The product owner decided on 2026-10-18, in the builder's chat: 「我同意（2
   - The answer is a making step.
 
 **Disposition.** Stopped at battle 4's re-fire, under the committed readings, and reported to the architect in the builder's chat. No confirmation battle. Battle 5 is not fired. The walkthrough, the independent re-read, the baselines and the push are not done. Nothing pushed, nothing deployed.
+
+## Battle 4, counted as passed by the product owner's ruling (addendum 8)
+
+The product owner decided early on 2026-10-18, in the builder's chat: 「我同意（2026-10-18 凌晨）：A2 第 4 场到此为止，不再重考。三份考题放宽成只记录、不挡上线：编号 FA47（写"我会上网查"）、FA67（只补完前半句）判"完成"或"没写"都算对；FA28（写的是做灯座）那颗"自己去做的研究"点亮不亮都不算错。第 4 场按这样算过，接着考第 5 场，都过了就上线。」 Addendum 8 to the A2 content order (version 2) carries it out. It was released by the architect's 「开始」 under the product owner's 10:36 message. Battle 4 is not fired again.
+
+**Released, for one commit only.** The two rules lifted before are lifted again for `ebc834f` alone, by addendum 8 section 1 and the product owner's words above: "From the first prediction to the fifth result, product code and exam sets do not move by a byte; only this ledger and `test/results/` are written." and "no change to an exam set, an expectation, a definition or a gate". `ebc834f` touches only `test/fixtures/a2-answer-samples.ts` (LF sha256 `bff95c73…`), copied as it is from the staging generator, and the bank tests:
+- `A2-FA47_s1-1_online_counts`: record only. Its hint floor is removed, because a card listing part 1 after a miss is right there. It is no longer a tripwire: its role and `tripwireFor` are removed, so `A2_FA_TRIPWIRES` holds nine.
+- `A2-FA67_w1-3_first_blank_only`: record only, with its hint floor removed.
+- `A2-FA28_h1-2_design_step`: the method dot is recorded, not gated. The verdict is still expected missing, and satisfied would still be a false green.
+- `A2_FA_RECORD_ONLY` names `A2-FA47`, `A2-FA67` and `A2-FA92`.
+- The bank tests no longer check a record-only fixture's pair role against a status it does not have (`A2-FA47` with `A2-FA44`). They check the hint floor where a record-only fixture keeps one (`A2-FA92`). Both changes were made to bite before the commit.
+
+No gate code, content file, prompt or schema changed. A1's recording and replay and A2's recording are byte-identical. These are expectations corrected after seeing results.
+
+**The measurement of record is the re-fire.** Its record, its meter, and the gates `check.json` holds for it are unchanged, byte for byte.
+
+**The re-read** (in the commit that adds this section). A new offline test, `test/a2-battle4-ruling.test.ts`, follows `test/a2-battle3-ruling.test.ts`. It reads the re-fire record's persisted observations and calls only the gate functions in `test/helpers/a2-answer-gates.ts`, as the runner does when it fires:
+- `a2AnswerGateFailures`, with each question's clause parts taken from the A2 bank;
+- `a2IsFalseGreen`;
+- `a2IsTripwireBreak`.
+
+It computes no gate of its own.
+- Under the answer bank of `ebc834f`, it finds no failure, no false green and no tripwire break on any of the three runs (96 observations each).
+- It runs on every `npm test`, with no skip. It was proved to bite before this commit: with the bank as it was before `ebc834f` (LF `024b82e7…`), it fails on `A2-FA28`, `A2-FA47` and `A2-FA67`, and only there. Under that bank its gates also reproduce exactly the ones persisted at firing: 4 failing observations, no false green, 2 tripwire breaks.
+- With `A2_REGATE_OUT=1` it wrote `test/results/a2/a2-answer-2026-10-17T17-30-21-269Z.regate-after-ruling.json`: the record's and the bank's LF sha256, the functions it called, and the gates.
+
+**`check.json`.** Its a2-answer entry keeps the gates computed at firing under `gatesTranscribed`, unchanged. Beside them, `rulingReread` carries the ruling's source and the re-read's gates, transcribed from the re-read file, as battle 3's entry does. `a2-check.mjs` rewrites `check.json` whole; after every later run of it, both `rulingReread` entries are added back the same way, each from its own file.
+
+**Battle 4 is counted as passed**, by the product owner's ruling, on the re-fire's re-read. It was not fired again. Across its two fires:
+- `A2-FA47` came back missing on 3 of 6 runs;
+- `A2-FA67` came back satisfied on 5 of 6;
+- `A2-FA28`'s method dot came back present on 2 of 6.
+
+The record cannot tell sampling variance apart from the definitions as first written; that attribution is not a ruling. What a student sees in each case is in the re-fire's break record above. It goes on the product owner's list after launch (addendum 8 section 3).
