@@ -19124,7 +19124,7 @@ sha256: ea3493817b8b8b27bdb7994348d4c3b9bd68cd7069a626069ba51ff8484fc4cb
 }
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: c96ba4d3cb90ba76c36c93f9fb0968da1d66841978512cc1ef7533c1ecd0e27b
+sha256: d35d7e656de5404555127e76e1428c85a1ed4bb3c46edc42bab6219692a6bcaf
 {
   "scenario": "A-span-from-draft",
   "request": {
@@ -19654,8 +19654,8 @@ sha256: c96ba4d3cb90ba76c36c93f9fb0968da1d66841978512cc1ef7533c1ecd0e27b
     "sameQuestionNext": true,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Still missing: “another thing related to your product that you need to find out through research”. Answer again, or put it in your draft.",
-      "zh": "还差：「另一件和你的产品有关、要通过研究去弄清楚的事」。再答一次，或者写进草稿。"
+      "en": "Still missing: “another thing related to your product that you need to find out through research”. Answer again, or put it in the research plan in your draft.",
+      "zh": "还差：「另一件和你的产品有关、要通过研究去弄清楚的事」。再答一次，或者写进草稿里的研究计划。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -19812,8 +19812,8 @@ sha256: c96ba4d3cb90ba76c36c93f9fb0968da1d66841978512cc1ef7533c1ecd0e27b
     "sameQuestionNext": true,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Still missing (any one will do): “what you'll measure or test”, “who you'll ask”, “what you'll count”. Answer again, or put it in your draft.",
-      "zh": "还差（任写一样就行）：「要测或量的是什么」、「要问的是谁」、「要数的是什么」。再答一次，或者写进草稿。"
+      "en": "Still missing (any one will do): “what you'll measure or test”, “who you'll ask”, “what you'll count”. Answer again, or put it in the research plan in your draft.",
+      "zh": "还差（任写一样就行）：「要测或量的是什么」、「要问的是谁」、「要数的是什么」。再答一次，或者写进草稿里的研究计划。"
     },
     "degraded": false,
     "updatedRow": null,
