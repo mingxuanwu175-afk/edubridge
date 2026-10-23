@@ -61,3 +61,65 @@ The order's count, made the same way over every JSON file under `test/results/a2
 **The string `span_verification_failed`** appears 12 times in these 4 files: once as the cause and once as the rationale key of each cell.
 
 **The quotes.** Each failed quote joins rank words from the last cell of neighbouring table rows: "High", "Medium", "Low", separated by tabs, and in one case by a newline and a tab. None contains `|`, `¦` or `│`.
+
+## The content version (the architect, 2026-10-23, after addendum 1)
+
+The order's section 1 item 6 bumped A2's content version once, in JB's commit. With JB withdrawn, the architect ruled: **not bumped this round.**
+- The scan cache key carries the system prompt's hash (`lib/ai/cache.ts`, promptRev), and J1 and J5 do not change the scan system prompt.
+- The hint call's cache key carries its whole user prompt's hash, so J5's new parts and stem change that key by themselves.
+- The answer judge has no verdict cache.
+
+Carry anchors keep their version, so a session in use at go-live keeps its ticks. The one leftover: a scan reply that a tab cached before go-live replays its old view for the same unchanged draft, until the draft changes or the session restarts. So what the release sentence warns of, 「上线那一刻正在用的会话，重扫时那几格会按草稿重新判」, will not happen.
+
+## Batch JA (J1 + B2) · prediction (written before firing)
+
+**What changed for the judge: nothing it reads.**
+- J1 (`bff4a32`) is copy selection after the merge: which sentence a template_echo row shows, and a second sentence after it. The verdict, the cause, the reason code and every model input are unchanged; the prompt pins in `test/prompt-dump.test.ts` hold on `5bc8987`.
+- W1 and the U items changed no prompt either.
+- So the 59 fixtures of the accepted A2 scan battle send the same requests as then; B2 (`A2-F44_interview_maybe_under_secondary`, `5bc8987`) is the one new request.
+- A1 sends the same requests as in every A1 battle this year: its recording and replay have been byte-identical on every commit of this round.
+
+### A2 scan family ×3 (`test/a2-regression.test.ts`, 60 fixtures, three record-only)
+
+1. Zero degraded; the runner completes; **174 scan calls** (60 × 3, minus the six of the two low-information fixtures); every call `claude-sonnet-5`, effort `low`.
+2. **Every gate on every run**, as the runner computes them (`test/helpers/a2-scan-gates.ts`, `test/fixtures/a2-gate-table.ts`):
+   - the score line, 257 of 285;
+   - the FP gate;
+   - the hard gates;
+   - exact (`A2-F3c`);
+   - the tripwires;
+   - low information;
+   - priority (A);
+   - no disallowed flip.
+
+   **Score 276–279 a run.** The accepted battle, re-read under the product owner's ruling, scored 278, 277 and 278.
+3. **The risk, named now.** Three cells have changed value on byte-identical requests before, two of them gated:
+   - `A2-F27_justification_only_important.purpose` (hard: never satisfied, never missing): missing on 1 of the 18 runs since the first fire. A missing here breaks a hard gate.
+   - `A2-F30_questionnaire_who_only.primary` (satisfied or uncertain; hard: never missing): satisfied 7 of 18, never missing. Either value holds.
+   - `A2-F43_questionnaire_items_only.questions` (ungated): missing on 5 of its last 6 runs; recorded, not gated.
+4. **B2, recorded only** (J6): every cell recorded; primary's three runs go to the closing report. No gate depends on it.
+5. **J1's host count, recorded only** (the order: counted and reported, not a gate). Per run, every row that shows the template line after its own sentence must be a template_echo row that is not satisfied, has no cause, is not a cold start and comes from a full scan. Expect about 9–10 such rows a run in English (battle 3's raw replies gave 9, 10, 10).
+6. **Attribution, declared now.** The requests are the accepted battle's, bar B2's, so a cell outside its expectation comes from the model's sampling or drift, not from J1, W1 or a U item. A broken gate stops the battle all the same (the order's section 9 item 1): no re-run, and the facts, the sentence a student would see, the options and their consequences go to the architect.
+
+### A1 scan family ×3 (`test/regression.test.ts`; J1 is in shared `lib/copy.ts`)
+
+1. Zero degraded; **48 scan calls** (17 × 3, minus the three of the low-information path).
+2. **Every gate on every run**, as `docs/TESTING.md` and the runner set them:
+   - verdict points ≥ 77/85;
+   - no false-positive satisfied on `FP_GATE`;
+   - F2 and F8 exact 5/5;
+   - the hard gates;
+   - priority (A) and (B);
+   - no disallowed ★2 flip.
+
+   Mean about 82–84, transcribed only: the A2 build's mean gate does not apply in this round.
+3. **Control column, recorded only:** the union of fix round 4's scan sets and `regression-2026-09-29T10-26-56-608Z.json`. **0–3 of 255 cell-runs outside it.** Base: September's eight battles had 3, 1, 1, 0, 0, 3, 3 and 1 outside; the A2 build's A1 battle on 2026-10-16 had 0.
+4. **Attribution.** A1's recording is byte-identical before firing, so a cell outside the control column is sampling variance. A broken gate stops the battle all the same.
+
+### Order and commands
+
+Firing conditions: one writer, a clean tree, no `MOCK_MODE`, and each meter file absent before firing. The A2 family fires first.
+
+After each battle, the runner's new result files move, bytes unchanged, to `test/results/a2/fixround1/ja/`, with a manifest. Then `node scripts/bench/a2-check.mjs dir=test/results/a2/fixround1/ja …` transcribes them.
+- `BENCH_COLUMN=fr1-ja-a2-scan BENCH_METER_OUT=test/results/a2/fixround1/ja/a2-scan.meter.jsonl RUN_A2_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-regression.test.ts`
+- `BENCH_COLUMN=fr1-ja-a1-scan BENCH_METER_OUT=test/results/a2/fixround1/ja/a1-scan.meter.jsonl RUN_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/regression.test.ts`

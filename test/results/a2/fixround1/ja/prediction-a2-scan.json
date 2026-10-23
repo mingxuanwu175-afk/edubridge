@@ -1,0 +1,27 @@
+{
+  "battle": "a2-scan",
+  "batch": "A2 fix round 1, JA (J1 + B2)",
+  "writtenBeforeFiring": true,
+  "runner": "test/a2-regression.test.ts",
+  "runs": 3,
+  "predictions": {
+    "degraded": 0,
+    "scanCalls": 174,
+    "gates": {
+      "score >= 257 of 285, every run": "pass",
+      "FP gate = 0": "pass",
+      "hard gates": "pass",
+      "exact (A2-F3c)": "pass",
+      "tripwires": "pass",
+      "low information": "pass",
+      "priority (A)": "pass",
+      "no disallowed flip": "pass"
+    },
+    "scoreEstimate": "276-279 a run",
+    "risk": "A2-F27.purpose missing breaks a hard gate (1 of 18 runs since the first fire); A2-F30.primary satisfied or uncertain both hold (satisfied 7 of 18, never missing); A2-F43.questions ungated (missing 5 of its last 6 runs)",
+    "recordOnly": "A2-F44 (B2, J6): every cell; primary's three runs go to the closing report",
+    "hostCount": "J1 rows a run (the template line after the row's own sentence), each a template_echo row, not satisfied, no cause, not a cold start, a full scan; about 9-10 a run in English"
+  },
+  "varianceBase": "the accepted battle re-read under the product owner's ruling (test/results/a2/a2-scan-2026-10-17T09-20-56-568Z.regate-after-ruling.json: 278, 277, 278; no failure; no disallowed flip) and the cells' values across the eighteen runs since the first fire (docs/a2_battles.md)",
+  "attribution": "requests byte-identical to the accepted battle's, bar B2's (the prompt pins hold): a cell outside its expectation is the model's sampling or drift, not J1, W1 or a U item; a broken gate stops the battle all the same, no re-run"
+}
