@@ -172,6 +172,15 @@ export const SubElementSchema = z.object({
    * a definition on screen would be a menu of content directions (red line 3).
    */
   note: z.string().optional(),
+  /**
+   * A2 fix round 1, U17: a definition line for the student, without examples,
+   * shown on the answer card while this half is still open after an answer
+   * (lib/open-note.ts). Student-visible, so red-line checked
+   * (test/helpers/pack-guards.ts); like `note`, never a judgment input: no
+   * prompt reads it. A1 writes none.
+   */
+  student_open_note_en: z.string().optional(),
+  student_open_note_zh: z.string().optional(),
 });
 export type SubElement = z.infer<typeof SubElementSchema>;
 
@@ -1250,7 +1259,16 @@ export const ChecklistRowVMSchema = z.object({
    * this is what "every half is lit" is measured against, so one reported and
    * lit half of two can no longer read as all of them.
    */
-  subElementsDefined: z.array(z.object({ id: z.string(), label: z.string() })).default([]),
+  subElementsDefined: z
+    .array(
+      z.object({
+        id: z.string(),
+        label: z.string(),
+        /** A2 fix round 1, U17: the half's definition line for the student, where the pack gives one */
+        openNote: z.string().optional(),
+      })
+    )
+    .default([]),
   /** Fix round 4, item 5: the halves `rationale` says were not found or confirmed. */
   rationaleDenies: z.array(z.string()).default([]),
   /**

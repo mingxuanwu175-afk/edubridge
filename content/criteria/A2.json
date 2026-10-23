@@ -391,7 +391,9 @@
           "weight": 2,
           "label_en": "what you will do yourself",
           "label_zh": "自己去做的研究",
-          "note": "An activity the student will carry out to get information first-hand; judged by what will be done, not by the label."
+          "note": "An activity the student will carry out to get information first-hand; judged by what will be done, not by the label.",
+          "student_open_note_zh": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。",
+          "student_open_note_en": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
         },
         {
           "id": "sub:primary.what_or_who",

@@ -30,8 +30,9 @@ export function collect(obj: unknown, path: string, out: Entry[]) {
  * Every student-visible string of one pack, the same perimeter A1 has always
  * had in test/redlines.test.ts: the whole feedback pack, the whole question
  * bank (parts included), the criterion's display block, relations, both state
- * label sets, the task layer, each checkpoint's six fields and each dot's two
- * labels. `prefix` keeps the paths of different boards apart ("A2:").
+ * label sets, the task layer, each checkpoint's six fields, each dot's two
+ * labels and, where a dot has one, its definition line for the student (A2 fix
+ * round 1, U17). `prefix` keeps the paths of different boards apart ("A2:").
  */
 export function packEntries(pack: ContentPack, prefix = ""): Entry[] {
   const out: Entry[] = [];
@@ -57,6 +58,11 @@ export function packEntries(pack: ContentPack, prefix = ""): Entry[] {
     for (const se of cp.sub_elements ?? []) {
       out.push({ path: `${prefix}criteria.${cp.id}.sub_elements.${se.id}.label_en`, value: se.label_en });
       out.push({ path: `${prefix}criteria.${cp.id}.sub_elements.${se.id}.label_zh`, value: se.label_zh });
+      // A2 fix round 1, U17: the student-visible definition line, where a dot has one
+      for (const field of ["student_open_note_en", "student_open_note_zh"] as const) {
+        const value = se[field];
+        if (value !== undefined) out.push({ path: `${prefix}criteria.${cp.id}.sub_elements.${se.id}.${field}`, value });
+      }
     }
   }
   return out;

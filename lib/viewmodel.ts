@@ -149,10 +149,11 @@ export function buildScanViewModel(
       // Fix round 4, items 4-5: what "every half" means, which halves the
       // sentence above denies, and what to say instead when a mark it denies is
       // lit (lib/rowtext.ts). All server-resolved: the client stays criterion-blind.
-      subElementsDefined: (cp.sub_elements ?? []).map((se) => ({
-        id: se.id,
-        label: lang === "zh" ? se.label_zh : se.label_en,
-      })),
+      subElementsDefined: (cp.sub_elements ?? []).map((se) => {
+        // A2 fix round 1, U17: absent where the pack gives none (all of A1)
+        const openNote = lang === "zh" ? se.student_open_note_zh : se.student_open_note_en;
+        return { id: se.id, label: lang === "zh" ? se.label_zh : se.label_en, ...(openNote ? { openNote } : {}) };
+      }),
       // Never over a coherence_mismatch, for the reason rationaleAllLit is
       // withheld there (fix round 2, item 1): that sentence is the sharper
       // truth and wins; the answer path puts it first for the same reason.

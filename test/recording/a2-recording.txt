@@ -8623,7 +8623,7 @@ sha256: 15b618714ce19293af7b03d11813b2588e468a88fa9744c19f918efeb0008a8a
 }
 
 == scan.viewmodels (buildScanViewModel, and the sentence each row shows) ==
-sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
+sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
 {
   "input": "S-span",
   "lang": "en",
@@ -8685,7 +8685,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -8906,7 +8907,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -9127,7 +9129,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -9343,7 +9346,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -9559,7 +9563,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -9775,7 +9780,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -9991,7 +9997,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -10213,7 +10220,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -10435,7 +10443,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -10663,7 +10672,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -10891,7 +10901,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -11107,7 +11118,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -11337,7 +11349,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -11584,7 +11597,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -11826,7 +11840,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -12075,7 +12090,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -12318,7 +12334,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -12549,7 +12566,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -12777,7 +12795,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -12993,7 +13012,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -13209,7 +13229,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -13425,7 +13446,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -13641,7 +13663,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -13857,7 +13880,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -14073,7 +14097,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -14289,7 +14314,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -14508,7 +14534,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -14739,7 +14766,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -14970,7 +14998,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -15201,7 +15230,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -15429,7 +15459,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -15645,7 +15676,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -15864,7 +15896,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -16095,7 +16128,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -16326,7 +16360,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -16557,7 +16592,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -16788,7 +16824,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -17019,7 +17056,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",
@@ -17250,7 +17288,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "what you will do yourself"
+            "label": "what you will do yourself",
+            "openNote": "Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research."
           },
           {
             "id": "sub:primary.what_or_who",
@@ -17481,7 +17520,8 @@ sha256: 3586cce8b1a3dc5b8d55d5694f945845e509b197998a85df8d8197c5beb2f2d7
         "subElementsDefined": [
           {
             "id": "sub:primary.method",
-            "label": "自己去做的研究"
+            "label": "自己去做的研究",
+            "openNote": "一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。"
           },
           {
             "id": "sub:primary.what_or_who",

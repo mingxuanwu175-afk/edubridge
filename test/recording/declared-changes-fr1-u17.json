@@ -1,0 +1,15 @@
+{
+  "_note": "A2 fix round 1, U17: A2's sub:primary.method gains its definition line for the student (batch 11, student_open_note_*), carried into every view-model row's subElementsDefined as openNote, so each A2 view model's primary row gains it once. Counts from the base recordings: the primary rows whose first defined half is sub:primary.method (40 in a2-recording, 354 in a2-replay). A1 unchanged.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "U17: subElementsDefined[sub:primary.method].openNote, added on A2 only (both languages)",
+      "added": true,
+      "path": "\\.subElementsDefined\\.0\\.openNote$",
+      "count": {
+        "test/recording/a2-recording.txt": 40,
+        "test/recording/a2-replay.txt": 354
+      }
+    }
+  ]
+}

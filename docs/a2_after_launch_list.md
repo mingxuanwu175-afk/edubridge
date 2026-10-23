@@ -46,3 +46,7 @@
 
 - "哪个先做"判没写时，学生看到的句子换成你 10-17 晚上亲自定的：「本工具还没确认哪项先做、哪项更要紧。」/ "This tool hasn't yet confirmed which research comes first or matters more."（同一句用在开局、锚点已满足、锚点未满足三处，中英各三处）
 - **"还差"提示的最后一句（补充令 9）。** 三种写法的句尾都改了：原来是「再答一次，或者写进草稿。」/ "Answer again, or put it in your draft."，现在是「再答一次，或者写进草稿里的研究计划。」/ "Answer again, or put it in the research plan in your draft."。为什么：独立复读查出一处假话。考题 A2-FA11 的学生已经把第二件要弄清的事写进了草稿，只是写在研究计划外面，旧句还叫学生"写进草稿"；这一部分只认研究计划（你的裁定 #1-2）。新字是架构师在补充令 9 里定的，记作"已授权落地、上线后统一审"，等你看。改完以后又请一位新读者和一位裁判复读了一遍，裁判判成立 0 处。
+
+## 六、修复轮 1 加的一句定义（U17）
+
+- A2 答题卡上，学生答过至少一次、"自己去做的研究"那颗点还没亮时，回馈下面另起一行：「一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。」／"Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research." 这是学生看得到的定义句，不是 DESIGN_LAWS §七说的内部注解，等你看。

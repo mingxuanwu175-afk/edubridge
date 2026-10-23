@@ -59,6 +59,12 @@ describe("each guard catches its own breakage", () => {
     expect(forbiddenDisplayHits(p, packEntries(p, "Z9:"))).toContain('"detailed" in Z9:criteria.display.subtitle_en');
   });
 
+  it("a content-suggestion word in a dot's definition line for the student (A2 fix round 1, U17)", () => {
+    const p = synthetic();
+    p.criterion.checkpoints[0].sub_elements![0].student_open_note_en = "You could ask a friend.";
+    expect(allBanned(p)).toContain('"you could"');
+  });
+
   it("a content-suggestion word in Chinese copy", () => {
     const p = synthetic();
     p.feedback.confirmation.zh.persona += "建议再写一点。";

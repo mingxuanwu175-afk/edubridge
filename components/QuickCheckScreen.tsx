@@ -22,6 +22,7 @@ import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT } from "@/lib/limits";
 import { truncationLine } from "@/lib/scan-tail";
 import { chineseAnswerInDraft } from "@/lib/langmix";
+import { reviseOpenNote } from "@/lib/open-note";
 import { buildSubmitReport } from "@/lib/submit";
 import { entryNoteKey, summaryHolds } from "@/lib/summary-entry";
 import { celebrationBody, pageAllGreenFor } from "@/lib/celebrate";
@@ -279,6 +280,10 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
     active.priority !== null ? state.stopRevise?.[active.priority.pointId]?.[state.lang] ?? null : null;
   // A2 code order, item 11: the miss card's note and button (the reply decided which)
   const reviseCard = reviseCardCopy(state.reviseFollowUp ?? "ladder", ui.revise);
+  // A2 fix round 1, U17: a still-open half's definition line under the miss
+  // card's feedback, for the checkpoint just answered (lib/open-note.ts)
+  const openNote =
+    state.phase === "revise" && view ? reviseOpenNote(state.answers, state.boardSubElements, view.rows) : null;
   // P5: five session-wide attempts float the Summary entry up to a primary action.
   const totalAttempts = Object.values(state.answers).reduce((s, a) => s + a.length, 0);
 
@@ -509,6 +514,9 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
                   {revisePrompt ?? ui.revise.generic_body}
                 </p>
+                {openNote && (
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{openNote}</p>
+                )}
                 {/* Batch 0 item 2: the question ladder is real (a miss queues a
                     sharper question) but was invisible — say so, and lead with
                     answering again rather than leaving the loop. A2 code order,
