@@ -243,3 +243,35 @@ Stopped.
 - JA's A1 scan battle is not fired, and JC is not fired.
 - Nothing is pushed or deployed.
 - Reported to the architect in the builder's chat. The product owner has been told in the same chat that go-live now waits for a ruling and his 「可以上线」.
+
+## Batch JA's A2 scan battle, counted as passed by the product owner's ruling
+
+On 2026-10-23 at about 13:34 Singapore time (05:34 UTC), the product owner typed this in the builder's chat. It is word for word the sentence the architect proposed:
+
+> JA 按裁定算过：F43 那一格的摇摆记成模型侧发现，下一轮处理；接着打 A1 扫描和 JC，这两场按工单第十一节的口径都过了，就可以上线。
+
+It covers three things:
+1. **JA's A2 scan battle counts as passed by his ruling.**
+   - It is not fired again.
+   - No exam file, expectation or gate changes.
+   - Its record and `check.json` keep the gates computed at firing.
+2. **`A2-F43_questionnaire_items_only.questions` is recorded as a model-side finding** (below) and handled next round: R27.
+3. **JA's A1 scan battle fires, then JC.** If both pass as the order's section 11 counts them, go-live follows without another word from him.
+
+### Model-side finding: `A2-F43_questionnaire_items_only.questions`
+
+- **The values on byte-identical requests** (measured at `d9fdc0c`, `a795489`, `ee259a6` and `fe235e5`):
+
+  | fire | values |
+  |---|---|
+  | first fire | U U U |
+  | PARTIAL | M M |
+  | restarted fifth fire | S M M |
+  | confirmation battle | M M M |
+  | JA | M S M |
+
+  Fourteen runs: missing 9, satisfied 2, uncertain 3. Since 2026-10-17: missing 9 of 11, satisfied 2.
+- **Breaks.** Of the four complete fires on these requests, two broke ★2 on this cell: the restarted fifth fire and JA.
+- **What a student is told** (live today too, since the live commit builds the same requests). On one scan: "Complete", with a quote. On another: "Not yet", with either "Nothing to find out through research was detected." or the `not_research` sentence. See the break record above.
+- **What the record cannot say.** The record cannot separate sampling variance from the model changing over time; the model alias names no fixed snapshot.
+- **Registered: R27** (architect, 2026-10-23). Next round either changes this cell's declared set or changes the judgment; the product owner decides.
