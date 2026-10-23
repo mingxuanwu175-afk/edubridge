@@ -123,3 +123,123 @@ Firing conditions: one writer, a clean tree, no `MOCK_MODE`, and each meter file
 After each battle, the runner's new result files move, bytes unchanged, to `test/results/a2/fixround1/ja/`, with a manifest. Then `node scripts/bench/a2-check.mjs dir=test/results/a2/fixround1/ja …` transcribes them.
 - `BENCH_COLUMN=fr1-ja-a2-scan BENCH_METER_OUT=test/results/a2/fixround1/ja/a2-scan.meter.jsonl RUN_A2_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-regression.test.ts`
 - `BENCH_COLUMN=fr1-ja-a1-scan BENCH_METER_OUT=test/results/a2/fixround1/ja/a1-scan.meter.jsonl RUN_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/regression.test.ts`
+
+## Batch JA · A2 scan family, fired 2026-10-23 on `ee259a6`: A GATE BROKE, STOPPED
+
+Fired at 04:04 UTC (12:04 Singapore time) on `ee259a6`, the commit that holds the prediction above, with the command above. The firing conditions held: one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing. It ran to the end in 1,227 s.
+- The runner's record moved from `test/results/a2/` to `test/results/a2/fixround1/ja/a2-scan-2026-10-23T04-04-37-752Z.json`, bytes unchanged (sha256 `c1cf949b…`, the same before and after the move).
+- The meter was written in place: `test/results/a2/fixround1/ja/a2-scan.meter.jsonl`.
+- `node scripts/bench/a2-check.mjs dir=test/results/a2/fixround1/ja a2-scan=test/results/a2/fixround1/ja/a2-scan-2026-10-23T04-04-37-752Z.json` wrote `check.json` beside them.
+- The folder's manifest: `test/results/a2/fixround1/ja/MANIFEST.md`.
+
+Every gate below is transcribed from the gates the runner computed at firing and persisted with the record.
+
+| prediction | result |
+|---|---|
+| 1 · zero degraded; 174 scan calls, all `claude-sonnet-5`, effort `low` | **Held.** 174 scan calls, 0 failed, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. Slowest 17.5 s, median 6.7 s. The meter's header: head `ee259a6`, judgment tree clean, host `api.anthropic.com`, key from `.env.local`. |
+| 2 · every gate on every run | **BROKEN on one gate.** ★2: one disallowed flip, `A2-F43_questionnaire_items_only.questions` missing/satisfied/missing. Held on all three runs: the score line (257), the FP gate (0), the hard gates (0), exact (`A2-F3c`), the tripwires, low information, priority (A). |
+| score 276–279 a run | 278, 276, 277. |
+| 3 · the named risks | `A2-F27.purpose`: uncertain ×3 (held). `A2-F30.primary`: uncertain ×3 (held). `A2-F43.questions`: missing, satisfied, missing. **The prediction called this cell ungated; it is not** (see "Where my prediction went wrong"). |
+| 4 · B2, recorded only | Every cell inside its declared set: questions satisfied ×3, primary uncertain ×3, secondary satisfied ×3, purpose missing ×3, priority satisfied ×3. |
+| 5 · J1's host count, recorded only | 8, 8 and 9 rows a run, the same in English and in Chinese: below the 9–10 expected on runs 1 and 2. Every one of the 25 English rows is a template_echo row that is not satisfied, has no cause, is not a cold start and comes from a full scan; 0 exceptions. |
+| 6 · attribution | Measured, not only argued: see "The requests, measured". |
+
+**How the host-side figures were read.** The J1 count, the sentences below and B2's rows were read by replaying the record's raw replies through the host side, as `test/a2-replay.test.ts` does: `mergeVerdicts` on each recorded raw reply (`runQuickScan` on the no-call path), then `buildScanViewModel` and the sentence each row shows, in English and in Chinese. Every replayed status equals the status the record holds. The test was temporary: copied into `test/` only to run, then deleted.
+
+**Recorded, not predicted.** Against the accepted battle 3 record, run by run, 13 of 885 cell-runs differ, on 10 cells, all inside the gates except the broken one:
+- `A2-F4.questions`: U U U → S U U;
+- `A2-F7b.purpose`: U M U → U U U;
+- `A2-F14.priority`: S S S → S S U;
+- `A2-F23.questions`: M U M → M M U;
+- `A2-F26.primary`: M M M → M U M;
+- `A2-F28.questions`: M U U → U U U;
+- `A2-F28.secondary`: U U U → M U U;
+- `A2-F30m.questions`: S S S → U U S;
+- `A2-F35.priority`: U S S → S S U;
+- `A2-F43.questions`: M M M → M S M.
+
+### The requests, measured
+
+A temporary test captured the verbatim `messages.create` params that `runQuickScan` builds for every A2 exam, with the client mocked, and hashed them per exam. Like the replay test, it was copied into `test/` only to run, then deleted. It ran at four commits:
+- `d9fdc0c`, where battle 3's first fire was fired;
+- `a795489`, where the confirmation battle (battle 3's accepted record) was fired. The PARTIAL and the restarted fifth fire ran on `6b87608`'s product code, which battle 3's ledger records as unchanged up to `a795489`;
+- `ee259a6`, this fire;
+- `fe235e5`, the live commit.
+
+The other three commits were checked out in a temporary worktree, removed afterwards. Results:
+- The 59 exams of the accepted battle send byte-identical requests at all four commits.
+- `A2-F44` is the one new request.
+- `package.json` and `package-lock.json` are unchanged since `d9fdc0c`.
+
+So the flip comes from the model's answers to unchanged requests, and the live commit builds these same requests.
+
+### The broken cell: `A2-F43_questionnaire_items_only.questions`
+
+- **The exam.** A questionnaire's title over three numbered tick-box items, and nothing else. Its own guard is on primary (hard: never satisfied), and that held: uncertain ×3.
+- **Its declared set, written before any run:** questions satisfied or uncertain. Missing is outside it.
+- **The gate that broke.** The cell has no hard gate and no FP gate. ★2 covers it, as it covers every cell of every scored exam (`a2DisallowedFlips`, `test/helpers/a2-scan-gates.ts`): across the three runs, the values must stay inside the declared set or one step apart. Missing ↔ satisfied is two steps, and missing is outside the set.
+- **The raw verdicts.**
+  - Run 1: missing, no span, no reason code, the dot absent.
+  - Run 2: satisfied, quoting "Where do you usually read at night?", the dot present.
+  - Run 3: missing, reason code `not_research`, the dot absent.
+- **Its values on byte-identical requests.** Fourteen runs: missing 9, satisfied 2, uncertain 3. Since 2026-10-17, eleven runs: missing 9, satisfied 2.
+
+  | fire | values |
+  |---|---|
+  | first fire, 2026-10-16 | U U U |
+  | PARTIAL, 2026-10-17 | M M |
+  | restarted fifth fire | S M M: **the same disallowed flip**, listed then among that fire's breaks |
+  | confirmation battle | M M M |
+  | this fire | M S M |
+- **A rough figure, from eleven runs only.** At the rates since 2026-10-17, a three-run battle holds both a missing and a satisfied on this cell close to half the time: 1 − (2/11)³ − (9/11)³ ≈ 0.45.
+
+**What a student would be told**, rendered through the real host side (above), in English and Chinese:
+- **Run 1:** "Not yet" · "Nothing to find out through research was detected." 「还没完成」·「没检测到要通过研究去弄清楚的事。」 Start here: Research Questions.
+- **Run 2:** "Complete", the dot "two things to find out" lit, "From your text: “Where do you usually read at night?”". 「已完成」, the dot 「两件要弄清的事」 lit, 「来自你的草稿： “Where do you usually read at night?”」. Start here: Secondary Research.
+- **Run 3:** "Not yet" · "A design requirement, or a choice that's yours to make, was detected; neither counts as something to find out through research." 「还没完成」·「检测到了设计要求，或者自己就能决定的选择，这些不是要通过研究去弄清楚的事。」 Start here: Research Questions. The exam holds no design requirement and no choice; it is a questionnaire's items.
+
+So the same plan, scanned in two sessions, can be told "Complete" or "Not yet" on this checkpoint, with a different place to start.
+
+### B2's primary, three runs, as a student would see it (for the closing report's section 5)
+
+- **Runs 1 and 3.** "Partly complete" · "Confirmed from what you have written: what you will do yourself. Not yet confirmed: what it will find out or who it will ask." 「完成了一部分」·「已从你写下的内容中确认：自己去做的研究。还没能确认：会得到什么或问谁。」 The method dot is lit.
+- **Run 2.** "Partly complete" · "Something that might be first-hand research was mentioned, but a piece of research you plan to do, saying what it will find out or who it will ask, wasn't confirmed." 「完成了一部分」·「提到了可能算自己动手的研究，但没能确认有一项你打算去做、也写出了会得到什么或问谁的研究。」 No dot is lit.
+- **The what-or-who dot** came back unclear on all three runs, so it is not lit.
+- **The record's own `rationales` field** holds the second sentence on all three runs. Where a dot is lit, the row shows the composed sentence first.
+
+### Where my prediction went wrong
+
+**What the prediction said.** Its risk list called this cell "ungated", "recorded, not gated". It is gated: ★2 checks every cell of every scored exam, and skips only the record-only exams.
+
+**Where the mistake came from.** I took "the cell is ungated" from battle 3's ledger, where it meant no hard gate and no FP gate. I did not check it against the flip rule, though the restarted fifth fire had already listed this very flip among its breaks.
+
+**What it should have said.** One satisfied beside a missing breaks the battle, and the eleven runs since 2026-10-17 had already shown both values.
+
+The prediction file and the prediction section above stay as written.
+
+### Options (not mine to rule; none taken)
+
+Re-firing JA is not one of them (the order's section 9 item 1).
+
+1. **Count JA as passed by ruling, with the cell recorded as a model-side finding**, as addendum 6 did for battle 3.
+   - Then JA's A1 scan battle fires, then JC.
+   - Go-live waits for the product owner's 「可以上线」: section 11's "every batch passed" no longer holds by itself (「有一样要靠他裁定才算过……就不算"都过了"」).
+   - For students: nothing changes from this round. The flip is live today and stays live.
+2. **Correct the cell's expectation after seeing results**, with the product owner's typed consent: add missing to the declared set, and re-read the record the way `test/a2-battle3-ruling.test.ts` re-reads battle 3.
+   - Later A2 scan battles stop breaking on this cell.
+   - The exam then accepts "Nothing to find out through research was detected" on a plan whose items name three things to find out: the reading its authors ruled out.
+   - For students: nothing changes.
+3. **A judgment change aimed at this text**, for example in how the questions definition reads survey items.
+   - Not in this round: it needs its own order, the product owner's consent and a full battle.
+   - The discipline's record: a general rule written for one cell fires elsewhere (0 wins, 4 losses).
+   - This round waits for it, or ships without it. The live flip stays until then.
+4. **Hold this round's go-live** until one of the above.
+   - The live site keeps the same flip, because it builds the same requests.
+   - It also goes without this round's fixes.
+
+### Disposition
+
+Stopped.
+- JA's A1 scan battle is not fired, and JC is not fired.
+- Nothing is pushed or deployed.
+- Reported to the architect in the builder's chat. The product owner has been told in the same chat that go-live now waits for a ruling and his 「可以上线」.
