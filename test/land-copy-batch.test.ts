@@ -154,21 +154,31 @@ describe("land-copy-batch: a wrong row stops the script", () => {
 });
 
 describe("land-copy-batch: one declaration per old→new pair", () => {
-  it("secondary q01–q03 share one Chinese pair: one entry, counted once against the base", () => {
-    const out = join(tmp, "declared-zh.json");
-    const r = run(["zh", HEADING.zh, "--new", NEW("zh"), "--base", "18e069e", "--declared", out]);
+  // A1's three all-lit lines share one sentence, and A1's content does not
+  // change in A2 fix round 1, so this probe holds however far batch 11 has
+  // landed (it used batch 11's own shared pair until W1 landed it).
+  const SHARED = "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.";
+  const CELLS = ["problem", "justification", "evidence"];
+
+  it("three keys sharing one old line and one new line: one entry, counted once against the base", () => {
+    const doc = join(tmp, "doc-shared.md");
+    const rows = CELLS.map((c) => `| \`by_cause.${c}.elements_unlinked\` | Probe words for a shared line. | probe |`);
+    writeFileSync(
+      doc,
+      ["# test", "", "## T1 probe", "", "`content/feedback/A1.json` › `rationale.en`", "", "| key | text | why |", "|---|---|---|", ...rows, ""].join("\n")
+    );
+    const out = join(tmp, "declared-shared.json");
+    const r = run(["en", "T1 probe", "--doc", doc, "--base", "18e069e", "--declared", out]);
     expect(r.ok, r.out).toBe(true);
     const { changes } = JSON.parse(readFileSync(out, "utf8")) as { changes: Array<{ why: string; from: string; to: string; count: Record<string, number> }> };
-    const pairs = changes.map((c) => `${c.from}→${c.to}`);
-    expect(new Set(pairs).size).toBe(pairs.length);
-    const shared = changes.filter((c) => c.why.includes("A2.secondary.q01.in_answer_zh"));
-    expect(shared).toHaveLength(1);
-    expect(shared[0].why).toMatch(/A2\.secondary\.q02\.in_answer_zh/);
-    expect(shared[0].why).toMatch(/A2\.secondary\.q03\.in_answer_zh/);
-    // the counts are the base's own totals, over A2's recordings as well as A1's
-    for (const [f, n] of Object.entries(shared[0].count)) {
+    expect(changes).toHaveLength(1);
+    expect(changes[0].from).toBe(JSON.stringify(SHARED));
+    for (const c of CELLS) expect(changes[0].why).toContain(`${c}.elements_unlinked`);
+    // the counts are the base's own totals, and the line is really in the base recordings
+    expect(Object.values(changes[0].count).some((n) => n > 0)).toBe(true);
+    for (const [f, n] of Object.entries(changes[0].count)) {
       const base = execFileSync("git", ["show", `18e069e:${f}`], { maxBuffer: 1 << 27 }).toString("utf8");
-      expect(base.split(shared[0].from).length - 1).toBe(n);
+      expect(base.split(changes[0].from).length - 1).toBe(n);
     }
   });
 });
