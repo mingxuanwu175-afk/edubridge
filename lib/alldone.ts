@@ -14,7 +14,7 @@ export function allDoneCopy(
   fixnext: UiCopy["fixnext"],
   scanLabel: string,
   state: { setAside: boolean; teacherOpen: boolean; answersPending: boolean }
-): { title: string; lines: string[] } {
+): { title: string; lines: string[]; summaryButton: boolean } {
   const title = state.teacherOpen
     ? fixnext.all_done_teacher_title
     : state.setAside
@@ -24,5 +24,7 @@ export function allDoneCopy(
   if (state.answersPending) {
     lines.push(fillTemplate(fixnext.all_done_answers_note, { scan: scanLabel }));
   }
-  return { title, lines };
+  // A2 fix round 1, U4: that line tells the student to open the Summary, so
+  // the card carries the button that does (the parked card's own label).
+  return { title, lines, summaryButton: state.answersPending };
 }

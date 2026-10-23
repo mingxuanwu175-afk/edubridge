@@ -565,6 +565,17 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                         {line}
                       </p>
                     ))}
+                    {done.summaryButton && (
+                      <div className="mt-3">
+                        <button
+                          type="button"
+                          onClick={() => dispatch({ type: "OPEN_SUBMIT" })}
+                          className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+                        >
+                          {ui.parked.summary_button}
+                        </button>
+                      </div>
+                    )}
                   </section>
                 );
               })()
