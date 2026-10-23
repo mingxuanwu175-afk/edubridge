@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { ScanViewModel } from "@/lib/types";
+import { answerFocusScrolls } from "@/lib/focus";
 
 interface Props {
   priority: NonNullable<ScanViewModel["priority"]>;
@@ -51,10 +52,17 @@ export function FixNextCard({
   onEditDraft,
 }: Props) {
   const ref = useRef<HTMLTextAreaElement>(null);
+  // A2 fix round 1, U9: the focus on page load and on a restored session does
+  // not move the page; after an answer, a new question is brought into view
+  // as before (lib/focus.ts).
+  const lastQuestion = useRef<string | null>(null);
   useEffect(() => {
+    const key = `${priority.pointId}|${question?.id ?? ""}`;
+    const scroll = answerFocusScrolls(lastQuestion.current, key);
+    lastQuestion.current = key;
     if (window.matchMedia("(pointer: fine)").matches) {
-      ref.current?.focus();
-    } else {
+      ref.current?.focus(scroll ? undefined : { preventScroll: true });
+    } else if (scroll) {
       ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
   }, [priority.pointId, question?.id]);

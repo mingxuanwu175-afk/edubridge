@@ -39,9 +39,10 @@ export function DraftInput({
   const ref = useRef<HTMLTextAreaElement>(null);
 
   // Desktop gets focus for free; touch devices do not — a popped-up keyboard
-  // would bury the checklist (R7.2).
+  // would bury the checklist (R7.2). A2 fix round 1, U9: without moving the
+  // page, so the title stays on the first screen.
   useEffect(() => {
-    if (window.matchMedia("(pointer: fine)").matches) ref.current?.focus();
+    if (window.matchMedia("(pointer: fine)").matches) ref.current?.focus({ preventScroll: true });
   }, []);
 
   return (
