@@ -465,3 +465,23 @@ Rows that land with another item (the order says which commit): the five `templa
 | `A2.purpose.q03.in_answer_parts_en[0]` | what the answer will help you decide about your product (a size, an amount or a feature it needs) | 同上 |
 
 Every line above has been run through the same ban lists as `lib/redlines.ts`, with 0 hits (version 1 skipped that and said otherwise; see the top of this batch). **If any line trips a test, or you find a line that doesn't match what the code really does, stop and report; do not edit the wording yourself.** Each line still gets the per-line truth check before landing; apart from the English question rows (J5), grep the prompt builders to confirm none of it reaches a prompt.
+
+---
+
+## Batch 11b · A2 fix round 1, addendum 1 (after the truth check held five lines of Batch 11) — **pending the product owner's own typed authorisation in the builder chat (once he types it, the status is "authorised to land, reviewed after launch"; his words and the time go into the builder's ledger and the closing report — this heading and the rows stay as they are)**
+
+From the Batch 11 truth check, which held five lines (see `docs/A2_fixround1_battles.md`). Only two of them are rewritten here, each against what the checkers found; the other three (`display.scanned_up_to_*`, `display.draft_too_long_*`, `display.pointer_notice_*`) are registered for the next round with J3 and U11 and are not in this batch. Chinese: `docs/copy_batches_zh.md`, 第十一批之二. Both lines have been run through the same ban lists as `lib/redlines.ts`, with 0 hits.
+
+`content/ui.json`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `ui.submit.answer_lit_parts` | Confirmed when you sent this answer: {landed}. | "this answer confirmed" credited the answer with dots a judge reading all the answers together may have lit from an earlier one; this says only when they were confirmed, as the Chinese line already does |
+
+`content/feedback/A2.json` › `all_clear.en`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `close` | Read it through once more: move any answers you added to where they belong in your plan, and check that each piece of research is one you really plan to do. Then copy your draft back into your own document. | the last clause of the Batch 11 line ("once this tab is closed, the draft is gone") is not guaranteed: the browser's "reopen closed tab" brings the draft back; that clause is removed and nothing else changes |
+
+**If any line trips a test, or you find a line that doesn't match what the code really does, stop and report; do not edit the wording yourself.** Each line still gets the per-line truth check before landing; neither reaches a prompt.
