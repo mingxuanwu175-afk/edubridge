@@ -1,0 +1,96 @@
+{
+  "_note": "A2 fix round 1, JC (J5), hand-declared as the order asks (W1's way): batch 11's nine English rows for A2.secondary.q04 and A2.purpose.q01-q03 (in_answer_en, in_answer_parts_en, and A2.purpose.q02.en). Each entry is one recorded value before and after; every one was checked to be the base value with only those nine rows' old text replaced by their new text (also inside prompts and composed hint lines). Counted from the base. A1's recordings are unchanged.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "J5: a question field as the view model or route shows it; every difference is the nine landed rows' old text replaced by their new text",
+      "from": "\"what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method.\"",
+      "to": "\"what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research.\"",
+      "count": {
+        "test/recording/a2-recording.txt": 28,
+        "test/recording/a2-replay.txt": 285
+      }
+    },
+    {
+      "why": "J5: a question field as the view model or route shows it; every difference is the nine landed rows' old text replaced by their new text",
+      "from": "\"what you'll look for. Results you've already found don't count.\"",
+      "to": "\"what you'll look for (not something you've already found out).\"",
+      "count": {
+        "test/recording/a2-recording.txt": 1,
+        "test/recording/a2-replay.txt": 39
+      }
+    },
+    {
+      "why": "J5: a question field as the view model or route shows it; every difference is the nine landed rows' old text replaced by their new text",
+      "from": "\"what the answer will help you decide about your product (including sizes and amounts)\"",
+      "to": "\"what the answer will help you decide about your product (a size, an amount or a feature it needs)\"",
+      "count": {
+        "test/recording/a2-replay.txt": 10
+      }
+    },
+    {
+      "why": "J5: a question field as the view model or route shows it; every difference is the nine landed rows' old text replaced by their new text",
+      "from": "\"which option it will help you choose or rule out\"",
+      "to": "\"which option it will help you choose or drop\"",
+      "count": {
+        "test/recording/a2-replay.txt": 6
+      }
+    },
+    {
+      "why": "J5: a composed \"still missing\" line (lib/answer-hint-parts.ts); every difference is the nine landed rows' old text replaced by their new text",
+      "from": "\"Still missing (any one will do): “what the answer will help you decide about your product (including sizes and amounts)”, “which option it will help you choose or rule out”, “which part of the problem it will help you solve”. Answer again, or put it in the research plan in your draft.\"",
+      "to": "\"Still missing (any one will do): “what the answer will help you decide about your product (a size, an amount or a feature it needs)”, “which option it will help you choose or drop”, “which part of the problem it will help you solve”. Answer again, or put it in the research plan in your draft.\"",
+      "count": {
+        "test/recording/a2-replay.txt": 18
+      }
+    },
+    {
+      "why": "J5: a question field as the view model or route shows it; every difference is the nine landed rows' old text replaced by their new text",
+      "from": "\"which option the answer will help you choose or rule out\"",
+      "to": "\"which option the answer will help you choose or drop\"",
+      "count": {
+        "test/recording/a2-replay.txt": 3
+      }
+    },
+    {
+      "why": "J5: a composed \"still missing\" line (lib/answer-hint-parts.ts); every difference is the nine landed rows' old text replaced by their new text",
+      "from": "\"Still missing: “which option the answer will help you choose or rule out”. Answer again, or put it in the research plan in your draft.\"",
+      "to": "\"Still missing: “which option the answer will help you choose or drop”. Answer again, or put it in the research plan in your draft.\"",
+      "count": {
+        "test/recording/a2-replay.txt": 9
+      }
+    },
+    {
+      "why": "J5: a question field as the view model or route shows it; every difference is the nine landed rows' old text replaced by their new text",
+      "from": "\"Suppose you're halfway through designing your product and can't decide between a few options. If research helps you find something out, which option will that answer help you choose or rule out?\"",
+      "to": "\"Suppose you're halfway through designing your product and can't decide between a few options. If research helps you find something out, which option will that answer help you choose or drop?\"",
+      "count": {
+        "test/recording/a2-replay.txt": 36
+      }
+    },
+    {
+      "why": "J5: a question field as the view model or route shows it; every difference is the nine landed rows' old text replaced by their new text",
+      "from": "\"which option the answer will help you choose or rule out.\"",
+      "to": "\"which option the answer will help you choose or drop.\"",
+      "count": {
+        "test/recording/a2-replay.txt": 36
+      }
+    },
+    {
+      "why": "J5: a composed \"still missing\" line (lib/answer-hint-parts.ts); every difference is the nine landed rows' old text replaced by their new text",
+      "from": "\"Still missing: “what the answer will help you decide about your product (including sizes and amounts)”. Answer again, or put it in the research plan in your draft.\"",
+      "to": "\"Still missing: “what the answer will help you decide about your product (a size, an amount or a feature it needs)”. Answer again, or put it in the research plan in your draft.\"",
+      "count": {
+        "test/recording/a2-replay.txt": 12
+      }
+    },
+    {
+      "why": "J5: a question field as the view model or route shows it; every difference is the nine landed rows' old text replaced by their new text",
+      "from": "\"what the answer will help you decide about your product (including sizes and amounts).\"",
+      "to": "\"what the answer will help you decide about your product (a size, an amount or a feature it needs).\"",
+      "count": {
+        "test/recording/a2-replay.txt": 16
+      }
+    }
+  ]
+}

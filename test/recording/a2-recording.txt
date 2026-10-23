@@ -8623,7 +8623,7 @@ sha256: ec1602b16fc923b1a9a49bea568d9dab6c1939cad29067ce1f53c5adc028bf8e
 }
 
 == scan.viewmodels (buildScanViewModel, and the sentence each row shows) ==
-sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
+sha256: 06c61dc08bba2d9e719055da81dc9192e00ab43e73c6634a3e989f83ce0c773e
 {
   "input": "S-span",
   "lang": "en",
@@ -8773,7 +8773,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -9243,7 +9243,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -9719,7 +9719,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -10156,7 +10156,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -10608,7 +10608,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -11057,7 +11057,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -11519,7 +11519,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -12011,7 +12011,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -12499,7 +12499,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -12951,7 +12951,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -13385,7 +13385,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -13819,7 +13819,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -14253,7 +14253,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -14699,7 +14699,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -15163,7 +15163,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -15615,7 +15615,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -16061,7 +16061,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -16525,7 +16525,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -16989,7 +16989,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -17453,7 +17453,7 @@ sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
         "question": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         }
       },
       {
@@ -19234,7 +19234,7 @@ sha256: ea3493817b8b8b27bdb7994348d4c3b9bd68cd7069a626069ba51ff8484fc4cb
 }
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: e12c3cd0d4fd9e7cd1ef5d8e8e97c4b9a0ca2edfe43619c57e2e05e45addc3f4
+sha256: 4a67509d74f7d875d9f6ffaa16cf0c7a1ee7753acaaa024fa7f9bfa42e17e0ab
 {
   "scenario": "A-span-from-draft",
   "request": {
@@ -19303,7 +19303,7 @@ sha256: e12c3cd0d4fd9e7cd1ef5d8e8e97c4b9a0ca2edfe43619c57e2e05e45addc3f4
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -19440,7 +19440,7 @@ sha256: e12c3cd0d4fd9e7cd1ef5d8e8e97c4b9a0ca2edfe43619c57e2e05e45addc3f4
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -19653,7 +19653,7 @@ sha256: e12c3cd0d4fd9e7cd1ef5d8e8e97c4b9a0ca2edfe43619c57e2e05e45addc3f4
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -19789,7 +19789,7 @@ sha256: e12c3cd0d4fd9e7cd1ef5d8e8e97c4b9a0ca2edfe43619c57e2e05e45addc3f4
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -20174,7 +20174,7 @@ sha256: e12c3cd0d4fd9e7cd1ef5d8e8e97c4b9a0ca2edfe43619c57e2e05e45addc3f4
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -20306,12 +20306,12 @@ sha256: e12c3cd0d4fd9e7cd1ef5d8e8e97c4b9a0ca2edfe43619c57e2e05e45addc3f4
         "secondary": {
           "id": "A2.secondary.q04",
           "text": "If you look things up for your product in information other people have already put together, what are you going to look for?",
-          "inAnswer": "what you'll look for. Results you've already found don't count."
+          "inAnswer": "what you'll look for (not something you've already found out)."
         },
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -20448,7 +20448,7 @@ sha256: e12c3cd0d4fd9e7cd1ef5d8e8e97c4b9a0ca2edfe43619c57e2e05e45addc3f4
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -20585,7 +20585,7 @@ sha256: e12c3cd0d4fd9e7cd1ef5d8e8e97c4b9a0ca2edfe43619c57e2e05e45addc3f4
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
-          "inAnswer": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method."
+          "inAnswer": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research."
         },
         "priority": {
           "id": "A2.priority.q01",

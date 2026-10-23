@@ -319,7 +319,7 @@
         "id": "A2.secondary.q04",
         "en": "If you look things up for your product in information other people have already put together, what are you going to look for?",
         "zh": "如果你为了设计你的产品，去查别人已经整理好的资料，你打算从里面查什么？",
-        "in_answer_en": "what you'll look for. Results you've already found don't count.",
+        "in_answer_en": "what you'll look for (not something you've already found out).",
         "in_answer_zh": "要从资料里查的是什么（不是已经查到的东西）。",
         "primary_target": "sub:secondary.what_to_look_up",
         "targets": [
@@ -391,15 +391,15 @@
         "id": "A2.purpose.q01",
         "en": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
         "zh": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-        "in_answer_en": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method.",
+        "in_answer_en": "what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research.",
         "in_answer_zh": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。",
         "primary_target": "sub:purpose.use_for_solution",
         "targets": [
           "sub:purpose.use_for_solution"
         ],
         "in_answer_parts_en": [
-          "what the answer will help you decide about your product (including sizes and amounts)",
-          "which option it will help you choose or rule out",
+          "what the answer will help you decide about your product (a size, an amount or a feature it needs)",
+          "which option it will help you choose or drop",
           "which part of the problem it will help you solve"
         ],
         "in_answer_parts_zh": [
@@ -424,16 +424,16 @@
       },
       {
         "id": "A2.purpose.q02",
-        "en": "Suppose you're halfway through designing your product and can't decide between a few options. If research helps you find something out, which option will that answer help you choose or rule out?",
+        "en": "Suppose you're halfway through designing your product and can't decide between a few options. If research helps you find something out, which option will that answer help you choose or drop?",
         "zh": "假设你的产品设计到一半，你在几种做法之间拿不定主意。如果研究帮你弄清了一件事，这个答案会帮你选出或者排除哪一种做法？",
-        "in_answer_en": "which option the answer will help you choose or rule out.",
+        "in_answer_en": "which option the answer will help you choose or drop.",
         "in_answer_zh": "这个答案会帮你在几种做法里选出或排除哪一种。",
         "primary_target": "sub:purpose.use_for_solution",
         "targets": [
           "sub:purpose.use_for_solution"
         ],
         "in_answer_parts_en": [
-          "which option the answer will help you choose or rule out"
+          "which option the answer will help you choose or drop"
         ],
         "in_answer_parts_zh": [
           "这个答案会帮你在几种做法里选出或排除哪一种"
@@ -449,14 +449,14 @@
         "id": "A2.purpose.q03",
         "en": "Finish this sentence in your own words: \"Once research helps me find out…, I'll be able to decide my product's…\"",
         "zh": "用你自己的话补完这句：「等研究帮我弄清了……，我就能定下我的产品的……」",
-        "in_answer_en": "what the answer will help you decide about your product (including sizes and amounts).",
+        "in_answer_en": "what the answer will help you decide about your product (a size, an amount or a feature it needs).",
         "in_answer_zh": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能）。",
         "primary_target": "sub:purpose.use_for_solution",
         "targets": [
           "sub:purpose.use_for_solution"
         ],
         "in_answer_parts_en": [
-          "what the answer will help you decide about your product (including sizes and amounts)"
+          "what the answer will help you decide about your product (a size, an amount or a feature it needs)"
         ],
         "in_answer_parts_zh": [
           "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能）"

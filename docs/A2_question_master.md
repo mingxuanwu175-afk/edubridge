@@ -1,5 +1,6 @@
 状态：草稿（架构师子代理，2026-10-16），已授权落地、上线后统一审
 > 2026-10-23 A2 修复轮 1（第十一批，第一步）：只改中文"回答里说清"——点 S1 三题、点 S2 的 S2-1、W1-1 和 W1-3（W1-2 的中文没改），小条表的中文跟着改。这几处中文只显示、不进任何模型调用。起因：七个 AI 角色测试里，用中文界面的小雨读不顺 S1 的中文（S1-1、S1-2、S1-3 是同一句，一起改）；S2-1、W1-1 是用英文界面的 Leo、Omar、Kai、Jun 读不懂英文那几处，中文同一句一起改（W1-3 和 W1-1 第 1 样是同一句，一起改）。"查资料""为什么需要这个答案"两段设计记录里引的旧说法、小条表下面"还差"那条示例跟着改。状态照旧：已授权落地、上线后统一审（产品负责人在执行者对话里打字授权后才落）。
+> 2026-10-23 A2 修复轮 1（第十一批，第二步，跟 J5 一起落）：英文"Your answer should include"——S2-1、W1-1、W1-2、W1-3 四处，W1-2 的英文题干（"rule out" 改 "drop"），小条表的英文跟着改。英文说清和英文题干都进"还差"提示调用，W1-2 的英文题干还进判官，算判定改动，跑 A2 答题族。起因：用英文界面的四个学生在这几处卡住：Leo 不认识 "rule out"，读不懂 W1-1 最后一句和 S2-1 那句 "Results you've already found don't count."；Omar 跳过了 "(including sizes and amounts)" 和最后一句；Jun 把 "rule out" 猜成"不选"，另两处看不懂；Kai 做视频，觉得 "(including sizes and amounts)" 不关他的事。
 
 # A2 题库 · 研究计划 · 第一版（架构师按已定设计写；已授权落地，上线后产品负责人统一审）
 
@@ -117,7 +118,7 @@
 - ZH：如果你为了设计你的产品，去查别人已经整理好的资料，你打算从里面查什么？
   - 回答里说清：要从资料里查的是什么（不是已经查到的东西）。
 - EN：If you look things up for your product in information other people have already put together, what are you going to look for?
-  - Your answer should include: what you'll look for. Results you've already found don't count.
+  - Your answer should include: what you'll look for (not something you've already found out).
 
 **S2-2【情景】**
 - ZH：想象一份别人已经整理好的资料就摆在你面前。为了设计你的产品，你要在里面查什么？
@@ -144,19 +145,19 @@
 - ZH：研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？
   - 回答里说清：这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。
 - EN：The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?
-  - Your answer should include: what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method.
+  - Your answer should include: what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research.
 
 **W1-2【情景】**
 - ZH：假设你的产品设计到一半，你在几种做法之间拿不定主意。如果研究帮你弄清了一件事，这个答案会帮你选出或者排除哪一种做法？
   - 回答里说清：这个答案会帮你在几种做法里选出或排除哪一种。
-- EN：Suppose you're halfway through designing your product and can't decide between a few options. If research helps you find something out, which option will that answer help you choose or rule out?
-  - Your answer should include: which option the answer will help you choose or rule out.
+- EN：Suppose you're halfway through designing your product and can't decide between a few options. If research helps you find something out, which option will that answer help you choose or drop?
+  - Your answer should include: which option the answer will help you choose or drop.
 
 **W1-3【更具体】**
 - ZH：用你自己的话补完这句：「等研究帮我弄清了……，我就能定下我的产品的……」
   - 回答里说清：这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能）。
 - EN：Finish this sentence in your own words: "Once research helps me find out…, I'll be able to decide my product's…"
-  - Your answer should include: what the answer will help you decide about your product (including sizes and amounts).
+  - Your answer should include: what the answer will help you decide about your product (a size, an amount or a feature it needs).
 
 ---
 
@@ -224,11 +225,11 @@
 
 | 题号·小条 | 中文（逐字） | English（逐字） | 规则 |
 |---|---|---|---|
-| W1-1 第 1 样 | 这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能） | what the answer will help you decide about your product (including sizes and amounts) | 任一即可（组 1） |
-| W1-1 第 2 样 | 帮你在几种做法里选出或排除哪一种 | which option it will help you choose or rule out | 任一即可（组 1） |
+| W1-1 第 1 样 | 这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能） | what the answer will help you decide about your product (a size, an amount or a feature it needs) | 任一即可（组 1） |
+| W1-1 第 2 样 | 帮你在几种做法里选出或排除哪一种 | which option it will help you choose or drop | 任一即可（组 1） |
 | W1-1 第 3 样 | 帮你解决你要解决的问题的哪一部分 | which part of the problem it will help you solve | 任一即可（组 1） |
-| W1-2 | 这个答案会帮你在几种做法里选出或排除哪一种 | which option the answer will help you choose or rule out | 必须（这道题只问这一样） |
-| W1-3 | 这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能） | what the answer will help you decide about your product (including sizes and amounts) | 必须（这道题只问这一样） |
+| W1-2 | 这个答案会帮你在几种做法里选出或排除哪一种 | which option the answer will help you choose or drop | 必须（这道题只问这一样） |
+| W1-3 | 这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能） | what the answer will help you decide about your product (a size, an amount or a feature it needs) | 必须（这道题只问这一样） |
 
 ### 第 5 行 哪个先做（圆点：先后或轻重）
 
