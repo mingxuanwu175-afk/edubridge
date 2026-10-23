@@ -31,3 +31,18 @@ function mostly(text: string): "zh" | "en" | "mixed" {
 export function answerNeedsEnglishReminder(answer: string, draft: string): boolean {
   return mostly(answer) === "zh" && mostly(draft) === "en";
 }
+
+/**
+ * A2 fix round 1, U15: an answer of this session that is mostly Chinese still
+ * sits, word for word, in a draft that is mostly English. 小雨 answered in
+ * Chinese, inserted it and scanned again; the all-confirmed Summary said
+ * nothing about it, and the reminder under each answer is far down the page.
+ * Word for word means the test the insert itself uses (lib/insert.ts).
+ */
+export function chineseAnswerInDraft(answers: readonly { text: string }[], draft: string): boolean {
+  if (mostly(draft) !== "en") return false;
+  return answers.some((a) => {
+    const text = a.text.trim();
+    return text.length > 0 && mostly(text) === "zh" && draft.includes(text);
+  });
+}

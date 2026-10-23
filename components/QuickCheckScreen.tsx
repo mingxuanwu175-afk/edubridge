@@ -21,6 +21,7 @@ import { isEntryScreen, mainPanel } from "@/lib/screens";
 import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT } from "@/lib/limits";
 import { truncationLine } from "@/lib/scan-tail";
+import { chineseAnswerInDraft } from "@/lib/langmix";
 import { buildSubmitReport } from "@/lib/submit";
 import { entryNoteKey, summaryHolds } from "@/lib/summary-entry";
 import { celebrationBody, pageAllGreenFor } from "@/lib/celebrate";
@@ -77,6 +78,8 @@ export interface ChromeCopy {
   partsNote?: string;
   /** A2 fix round 1, U14: the paste screen's over-the-limit line, {tail} to fill. Absent on A1. */
   truncationTemplate?: string;
+  /** A2 fix round 1, U15: a Chinese answer still in an English draft, said in the all-confirmed block. Absent on A1. */
+  zhInDraft?: string;
   boards: { id: string; label: string }[];
   ui: UiCopy;
 }
@@ -116,6 +119,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
     dotNames,
     partsNote,
     truncationTemplate,
+    zhInDraft,
     ui,
   } = chrome[state.lang];
   // the reducer records which request failed; it is worded here, in the
@@ -414,6 +418,9 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 dotNames={dotNames}
                 tooLongNote={state.draft.length > INPUT_CHAR_LIMIT ? ui.submit.draft_too_long : null}
                 englishReminder={ui.submit.english_reminder}
+                zhInDraftNote={
+                  zhInDraft && chineseAnswerInDraft(Object.values(state.answers).flat(), state.draft) ? zhInDraft : null
+                }
                 copyFailedNote={ui.submit.copy_failed}
                 teacher={teacherSummary}
                 mapHeading={ui.submit.map_heading}

@@ -16,6 +16,8 @@ interface Props {
   report: SubmitReport;
   /** A2 fix round 1, U16: the map draws solid dots in the checklist's green (A2) */
   dotNames?: boolean;
+  /** A2 fix round 1, U15: said in the all-confirmed block while a Chinese answer sits in an English draft */
+  zhInDraftNote?: string | null;
   /** A2 code order, item 7: the board's two standing lines, at the very top, scanning or not */
   coverageNote?: string | null;
   limitsNote?: string | null;
@@ -69,6 +71,7 @@ interface Props {
 export function SubmitReadiness({
   report,
   dotNames = false,
+  zhInDraftNote = null,
   mapHeading,
   mapLegend,
   openHeading,
@@ -184,9 +187,15 @@ export function SubmitReadiness({
       {!scanning && (
         <>
           {report.allClear ? (
-            <p className="mt-4 rounded-lg border border-green-200 bg-green-50/60 px-4 py-3 text-sm leading-relaxed text-green-950/90 dark:border-green-900 dark:bg-green-950/40 dark:text-green-100">
-              {report.allClear}
-            </p>
+            <>
+              <p className="mt-4 rounded-lg border border-green-200 bg-green-50/60 px-4 py-3 text-sm leading-relaxed text-green-950/90 dark:border-green-900 dark:bg-green-950/40 dark:text-green-100">
+                {report.allClear}
+              </p>
+              {/* A2 fix round 1, U15: a Chinese answer still in an English draft */}
+              {zhInDraftNote && (
+                <p className="mt-2 text-sm leading-relaxed text-amber-700 dark:text-amber-400">{zhInDraftNote}</p>
+              )}
+            </>
           ) : (
             report.strongerLine && (
               <p className="mt-4 text-sm font-medium leading-relaxed text-neutral-800 dark:text-neutral-200">

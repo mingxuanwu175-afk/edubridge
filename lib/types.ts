@@ -432,6 +432,10 @@ export const CriterionSchema = z.object({
     // over the limit, with {tail} quoting where the scan will stop.
     truncation_notice_en: z.string().optional(),
     truncation_notice_zh: z.string().optional(),
+    // A2 fix round 1, U15: in the Summary's all-confirmed block while a
+    // Chinese answer still sits in an English draft (lib/langmix.ts).
+    zh_in_draft_en: z.string().optional(),
+    zh_in_draft_zh: z.string().optional(),
   }),
   naming_policy: z.object({
     forbidden_display_strings: z.array(z.string()),

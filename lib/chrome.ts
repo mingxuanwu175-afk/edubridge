@@ -76,12 +76,15 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
   const parts = partsNote(zh ? d.parts_note_zh : d.parts_note_en, listCriterionIds(), ui.submit.names_join);
   // A2 fix round 1, U14: the paste screen's line over the limit, absent on A1
   const truncationTemplate = zh ? d.truncation_notice_zh : d.truncation_notice_en;
+  // A2 fix round 1, U15: absent on A1
+  const zhInDraft = zh ? d.zh_in_draft_zh : d.zh_in_draft_en;
   return {
     ...(tabTitle ? { tabTitle } : {}),
     // A2 fix round 1, U16: the board's switch, absent where it is not set (A1)
     ...(d.dot_names_inline ? { dotNames: true as const } : {}),
     ...(parts ? { partsNote: parts } : {}),
     ...(truncationTemplate ? { truncationTemplate } : {}),
+    ...(zhInDraft ? { zhInDraft } : {}),
     title: zh ? d.label_zh : d.label_en,
     subtitle: zh ? d.subtitle_zh : d.subtitle_en,
     provenance: zh ? d.provenance_zh : d.provenance_en,
