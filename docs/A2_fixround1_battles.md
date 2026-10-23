@@ -369,3 +369,14 @@ Recorded only: `hint.expect` (`a2HintAsExpected`), the empty-list rate, and the 
 **The rule.** The order's section 1 item 4: a failed call that aborts before the gates is a PARTIAL. Record why, then restart the whole battle under the same prediction; it is not a break.
 
 **Files.** The PARTIAL record and its meter moved, bytes unchanged, to `test/results/a2/fixround1/jc/partial-1/`, with a manifest. The restart's meter starts absent.
+
+### Result of the restart (fired 2026-10-23 on `6fba988`; product code and prediction those of `df54fe4`): PARTIAL again, not a judgment
+
+The restart began at 06:02 UTC, about a minute and a half after the first fire stopped. After 18 s it aborted the same way: "A2-FA04_q1-1_one_thing run 1: the hint call failed (timeout, 8017 ms)".
+- **The calls.** Four judge calls, all 200 in 1.8–2.9 s; then the first hint call, sent with the 8,000 ms timeout and no retry, timed out at 8,014 ms.
+- **The pattern.** In the first fire the slow hint calls came at the end: 2.7 s at 05:59:28, 4.1 s at 06:00:02, 5.3 s at 06:00:18, then the timeout at 06:00:27. Judge calls stayed at their usual speed throughout.
+- **Not J5.** Neither exam whose hint timed out (`A2-FA88`, priority; `A2-FA04`, research questions) asks a question J5 rewords.
+- **Recorded.** Three observations, no gate failure.
+- **Files.** The record and meter moved, bytes unchanged, to `test/results/a2/fixround1/jc/partial-2/`, with a manifest.
+
+**Next.** The same prediction, the whole battle again, as the rule says. First a one-exam smoke (`A2-FA04`, the exam whose hint just timed out), with its own column and meter outside the repository, to see that hint calls are back to their usual speed (median 1.39 s in the first fire).

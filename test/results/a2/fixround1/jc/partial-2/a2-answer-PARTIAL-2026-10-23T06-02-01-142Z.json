@@ -1,0 +1,134 @@
+{
+  "aborted": "A2-FA04_q1-1_one_thing run 1: the hint call failed (timeout, 8017 ms)",
+  "notFinished": true,
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "records": [
+    {
+      "run": 1,
+      "id": "A2-FA01_q1-1_two_things",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:questions.two_unknowns": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A2.questions.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:questions.two_unknowns": "present"
+        },
+        "evidence_span": "How bright the light on his page has to be, and how high the lamp head must sit so his writing hand doesn't cast a shadow."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A2-FA02_q1-2_two_things",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:questions.two_unknowns": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A2.questions.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:questions.two_unknowns": "present"
+        },
+        "evidence_span": "Whether the light reaches the far corner of his desk, and how hot the lamp head gets after an hour."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A2-FA03_q1-3_two_sentences",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:questions.two_unknowns": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A2.questions.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:questions.two_unknowns": "present"
+        },
+        "evidence_span": "Before I start, I need to find out how much space is free on his desk. I also need to find out which colour of light he finds easiest to read under."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    }
+  ]
+}
