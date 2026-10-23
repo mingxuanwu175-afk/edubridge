@@ -1,0 +1,159 @@
+import { describe, expect, it } from "vitest";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+/**
+ * scripts/land-copy-batch.mjs, dry run only (A2 fix round 1, T1): every row of
+ * copy batch 11, Chinese and English, must resolve to the file and path below
+ * before any of it is landed, a wrong row must stop the script, and one
+ * old→new pair must be declared once, however many keys share it. Nothing is
+ * written to the content files: the script runs without --write.
+ */
+
+const SCRIPT = "scripts/land-copy-batch.mjs";
+const tmp = mkdtempSync(join(tmpdir(), "land-copy-batch-"));
+
+function run(args: string[]): { ok: boolean; out: string } {
+  try {
+    return { ok: true, out: execFileSync("node", [SCRIPT, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }) };
+  } catch (e) {
+    const err = e as { stdout?: string; stderr?: string };
+    return { ok: false, out: `${err.stdout ?? ""}${err.stderr ?? ""}` };
+  }
+}
+
+type PlanRow = { file: string; key: string; path: string; created: boolean; skipped: boolean };
+function plan(lang: "zh" | "en", heading: string, extra: string[] = []): PlanRow[] {
+  const out = join(tmp, `plan-${lang}-${Math.random().toString(36).slice(2)}.json`);
+  const r = run([lang, heading, "--plan-json", out, ...extra]);
+  expect(r.ok, r.out).toBe(true);
+  return JSON.parse(readFileSync(out, "utf8")).rows;
+}
+
+const UI_NEW = [
+  "submit.entry_note_answers_only",
+  "submit.entry_note_open_only",
+  "submit.entry_note_map_only",
+  "submit.draft_hint_no_answers",
+  "submit.answer_lit_parts",
+  "submit.answers_note_plain",
+  "fixnext.why_line_template",
+  "fixnext.in_answer_line_template",
+  "selector.chip_not_listed",
+  "selector.no_pack_tag",
+];
+const DISPLAY_NEW = ["truncation_notice", "scanned_up_to", "draft_too_long", "pointer_notice", "parts_note", "zh_in_draft"];
+const SUB = "checkpoints[primary].sub_elements[sub:primary.method]";
+const ECHO = ["questions", "primary", "secondary", "purpose", "priority"].map((c) => `${c}.reason_codes.template_echo`);
+
+function expected(lang: "zh" | "en"): Array<[string, string, boolean]> {
+  const ui = lang === "zh" ? "content/ui.zh.json" : "content/ui.json";
+  const C = "content/criteria/A2.json";
+  const F = "content/feedback/A2.json";
+  const Q = "content/questions/A2.json";
+  const q = (set: string, n: string, field: string): [string, string, boolean] => [Q, `sets.${set}[A2.${set}.${n}].${field}`, false];
+  return [
+    ...UI_NEW.map((k): [string, string, boolean] => [ui, k, true]),
+    ...DISPLAY_NEW.map((k): [string, string, boolean] => [C, `display.${k}_${lang}`, true]),
+    [C, `display.limits_note_${lang}`, false],
+    [C, `display.provenance_${lang}`, false],
+    [C, `task_layer.input_guidance_${lang}`, false],
+    [C, `${SUB}.student_open_note_${lang}`, true],
+    ...(lang === "en" ? [[C, "checkpoints[purpose].student_description_en", false] as [string, string, boolean]] : []),
+    [F, `confirmation.${lang}.secondary`, false],
+    ...ECHO.map((k): [string, string, boolean] => [F, `rationale.${lang}.${k}`, false]),
+    [F, `rationale.${lang}.by_cause[*.span_verification_failed]`, false],
+    [F, `all_clear.${lang}.close`, false],
+    ...(lang === "zh"
+      ? [
+          ...["q01", "q02", "q03"].flatMap((n) => [q("secondary", n, "in_answer_zh"), q("secondary", n, "in_answer_parts_zh[0]")]),
+          q("secondary", "q04", "in_answer_zh"),
+          q("purpose", "q01", "in_answer_zh"),
+          q("purpose", "q01", "in_answer_parts_zh[0]"),
+          q("purpose", "q03", "in_answer_zh"),
+          q("purpose", "q03", "in_answer_parts_zh[0]"),
+        ]
+      : [
+          q("secondary", "q04", "in_answer_en"),
+          q("purpose", "q01", "in_answer_en"),
+          q("purpose", "q01", "in_answer_parts_en[0]"),
+          q("purpose", "q01", "in_answer_parts_en[1]"),
+          q("purpose", "q02", "en"),
+          q("purpose", "q02", "in_answer_en"),
+          q("purpose", "q02", "in_answer_parts_en[0]"),
+          q("purpose", "q03", "in_answer_en"),
+          q("purpose", "q03", "in_answer_parts_en[0]"),
+        ]),
+  ];
+}
+
+const NEW = (lang: "zh" | "en") =>
+  [...UI_NEW.map((k) => `ui.${k}`), ...DISPLAY_NEW.map((k) => `${k}_${lang}`), `student_open_note_${lang}`].join(",");
+const HEADING = { zh: "第十一批", en: "Batch 11" } as const;
+
+describe("land-copy-batch: copy batch 11 resolves row by row (dry run)", () => {
+  for (const lang of ["zh", "en"] as const) {
+    it(`${lang}: every row lands on the file and path the order names`, () => {
+      const rows = plan(lang, HEADING[lang], ["--new", NEW(lang)]);
+      expect(rows.map((r) => [r.file, r.path, r.created])).toEqual(expected(lang));
+    });
+  }
+
+  it("--only lands the named rows and holds every other row unresolved", () => {
+    const rows = plan("zh", HEADING.zh, ["--only", "limits_note_zh,A2.secondary.q04.in_answer_zh"]);
+    expect(rows.filter((r) => !r.skipped).map((r) => r.path)).toEqual(["display.limits_note_zh", "sets.secondary[A2.secondary.q04].in_answer_zh"]);
+    expect(rows.filter((r) => r.skipped)).toHaveLength(expected("zh").length - 2);
+  });
+
+  it("a table cell's escaped pipe lands as a plain pipe", () => {
+    const rows = plan("en", HEADING.en, ["--new", NEW("en")]) as Array<PlanRow & { new: string }>;
+    expect(rows.find((r) => r.path === "selector.chip_not_listed")?.new).toBe("Official criteria | My school isn't listed");
+  });
+});
+
+describe("land-copy-batch: a wrong row stops the script", () => {
+  const doc = (body: string) => {
+    const p = join(tmp, `doc-${Math.random().toString(36).slice(2)}.md`);
+    writeFileSync(p, `# test\n\n## T1 probe\n\n${body}\n`);
+    return p;
+  };
+  it("a key that does not exist, not named in --new", () => {
+    const r = run(["en", "T1 probe", "--doc", doc("`content/criteria/A2.json` › `display`\n\n| key | text | why |\n|---|---|---|\n| `no_such_field_en` | Some words. | probe |")]);
+    expect(r.ok).toBe(false);
+    expect(r.out).toMatch(/key does not exist/);
+  });
+  it("a note naming a file the key does not resolve to", () => {
+    const r = run(["en", "T1 probe", "--doc", doc("| key | text | why |\n|---|---|---|\n| `ui.submit.entry_note` (`content/ui.zh.json`) | Some words. | probe |")]);
+    expect(r.ok).toBe(false);
+    expect(r.out).toMatch(/note names content\/ui\.zh\.json/);
+  });
+  it("a rationale prefix under an A2 feedback context resolves in A2's pack", () => {
+    const p = join(tmp, "plan-prefix.json");
+    const r = run(["zh", "T1 probe", "--doc", doc("`content/feedback/A2.json` › `confirmation.zh`\n\n| 键 | 新文案 | 为什么 |\n|---|---|---|\n| `rationale.zh.questions.reason_codes.template_echo` | 一句话。 | probe |"), "--plan-json", p]);
+    expect(r.ok, r.out).toBe(true);
+    const rows: PlanRow[] = JSON.parse(readFileSync(p, "utf8")).rows;
+    expect(rows.map((x) => [x.file, x.path])).toEqual([["content/feedback/A2.json", "rationale.zh.questions.reason_codes.template_echo"]]);
+  });
+});
+
+describe("land-copy-batch: one declaration per old→new pair", () => {
+  it("secondary q01–q03 share one Chinese pair: one entry, counted once against the base", () => {
+    const out = join(tmp, "declared-zh.json");
+    const r = run(["zh", HEADING.zh, "--new", NEW("zh"), "--base", "18e069e", "--declared", out]);
+    expect(r.ok, r.out).toBe(true);
+    const { changes } = JSON.parse(readFileSync(out, "utf8")) as { changes: Array<{ why: string; from: string; to: string; count: Record<string, number> }> };
+    const pairs = changes.map((c) => `${c.from}→${c.to}`);
+    expect(new Set(pairs).size).toBe(pairs.length);
+    const shared = changes.filter((c) => c.why.includes("A2.secondary.q01.in_answer_zh"));
+    expect(shared).toHaveLength(1);
+    expect(shared[0].why).toMatch(/A2\.secondary\.q02\.in_answer_zh/);
+    expect(shared[0].why).toMatch(/A2\.secondary\.q03\.in_answer_zh/);
+    // the counts are the base's own totals, over A2's recordings as well as A1's
+    for (const [f, n] of Object.entries(shared[0].count)) {
+      const base = execFileSync("git", ["show", `18e069e:${f}`], { maxBuffer: 1 << 27 }).toString("utf8");
+      expect(base.split(shared[0].from).length - 1).toBe(n);
+    }
+  });
+});
