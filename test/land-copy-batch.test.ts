@@ -6,10 +6,12 @@ import { join } from "node:path";
 
 /**
  * scripts/land-copy-batch.mjs, dry run only (A2 fix round 1, T1): every row of
- * copy batch 11, Chinese and English, must resolve to the file and path below
- * before any of it is landed, a wrong row must stop the script, and one
- * old→new pair must be declared once, however many keys share it. Nothing is
- * written to the content files: the script runs without --write.
+ * copy batch 11, Chinese and English, must resolve to the file and path below,
+ * a wrong row must stop the script, and one old→new pair must be declared
+ * once, however many keys share it. Nothing is written to the content files:
+ * the script runs without --write. The batch lands one item at a time, so a
+ * key the batch adds is expected to be created only while it is still absent
+ * from its file (`has` below reads the file as it is now).
  */
 
 const SCRIPT = "scripts/land-copy-batch.mjs";
@@ -48,6 +50,19 @@ const DISPLAY_NEW = ["truncation_notice", "scanned_up_to", "draft_too_long", "po
 const SUB = "checkpoints[primary].sub_elements[sub:primary.method]";
 const ECHO = ["questions", "primary", "secondary", "purpose", "priority"].map((c) => `${c}.reason_codes.template_echo`);
 
+/** Is this new key already in its file? Only the three shapes the batch adds. */
+function has(file: string, path: string): boolean {
+  const json = JSON.parse(readFileSync(file, "utf8"));
+  if (file.startsWith("content/ui")) {
+    const [block, key] = path.split(".");
+    return json[block]?.[key] !== undefined;
+  }
+  if (path.startsWith("display.")) return json.display?.[path.slice("display.".length)] !== undefined;
+  const primary = json.checkpoints.find((c: { id: string }) => c.id === "primary");
+  const method = primary.sub_elements.find((s: { id: string }) => s.id === "sub:primary.method");
+  return method[path.split(".").pop()!] !== undefined;
+}
+
 function expected(lang: "zh" | "en"): Array<[string, string, boolean]> {
   const ui = lang === "zh" ? "content/ui.zh.json" : "content/ui.json";
   const C = "content/criteria/A2.json";
@@ -55,12 +70,12 @@ function expected(lang: "zh" | "en"): Array<[string, string, boolean]> {
   const Q = "content/questions/A2.json";
   const q = (set: string, n: string, field: string): [string, string, boolean] => [Q, `sets.${set}[A2.${set}.${n}].${field}`, false];
   return [
-    ...UI_NEW.map((k): [string, string, boolean] => [ui, k, true]),
-    ...DISPLAY_NEW.map((k): [string, string, boolean] => [C, `display.${k}_${lang}`, true]),
+    ...UI_NEW.map((k): [string, string, boolean] => [ui, k, !has(ui, k)]),
+    ...DISPLAY_NEW.map((k): [string, string, boolean] => [C, `display.${k}_${lang}`, !has(C, `display.${k}_${lang}`)]),
     [C, `display.limits_note_${lang}`, false],
     [C, `display.provenance_${lang}`, false],
     [C, `task_layer.input_guidance_${lang}`, false],
-    [C, `${SUB}.student_open_note_${lang}`, true],
+    [C, `${SUB}.student_open_note_${lang}`, !has(C, `${SUB}.student_open_note_${lang}`)],
     ...(lang === "en" ? [[C, "checkpoints[purpose].student_description_en", false] as [string, string, boolean]] : []),
     [F, `confirmation.${lang}.secondary`, false],
     ...ECHO.map((k): [string, string, boolean] => [F, `rationale.${lang}.${k}`, false]),
