@@ -58,7 +58,10 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
   const d = pack.criterion.display;
   const taskLayer = pack.criterion.task_layer;
   const zh = lang === "zh";
+  // A2 fix round 1, U7: the title the tab takes on an in-page language switch
+  const tabTitle = zh ? d.tab_title_zh : d.tab_title_en;
   return {
+    ...(tabTitle ? { tabTitle } : {}),
     title: zh ? d.label_zh : d.label_en,
     subtitle: zh ? d.subtitle_zh : d.subtitle_en,
     provenance: zh ? d.provenance_zh : d.provenance_en,

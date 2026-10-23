@@ -39,6 +39,7 @@ import { TeacherLegend } from "./TeacherLegend";
 import { CelebrationDialog } from "./CelebrationDialog";
 import { BoardPicker } from "./BoardPicker";
 import { languageHref } from "@/lib/boards";
+import { tabTitleFor } from "@/lib/tab-title";
 
 export interface ChromeCopy {
   title: string;
@@ -62,6 +63,12 @@ export interface ChromeCopy {
   limitsNote: string | null;
   /** A2 code order, item 3: the board this page checks, and every registered board by name */
   board: string;
+  /**
+   * A2 fix round 1, U7: the board's tab title in this language, for the
+   * in-page language switch (lib/tab-title.ts). Absent for a board that
+   * declares none (A1).
+   */
+  tabTitle?: string;
   boards: { id: string; label: string }[];
   ui: UiCopy;
 }
@@ -275,6 +282,9 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
             // A2 code order, item 4: the board in the URL survives the switch
             const url = languageHref(window.location.search, next);
             window.history.replaceState(null, "", url);
+            // A2 fix round 1, U7: and so does a board's own tab title
+            const title = tabTitleFor(chrome, next);
+            if (title) document.title = title;
           }}
           className="shrink-0 text-sm text-neutral-500 underline-offset-2 hover:underline"
         >
