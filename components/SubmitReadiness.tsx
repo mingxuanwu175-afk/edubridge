@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { SubmitReport } from "@/lib/submit";
+import { answerInsertKey, type SubmitReport } from "@/lib/submit";
 import { planInsert } from "@/lib/insert";
 import { copyText } from "@/lib/clipboard";
 import { answerNeedsEnglishReminder } from "@/lib/langmix";
@@ -324,13 +324,17 @@ export function SubmitReadiness({
                 <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
                   {g.name}
                 </p>
-                {g.entries.map((e, i) => {
-                  const key = `${g.pointId}:${i}`;
+                {g.entries.map((e) => {
+                  // A2 fix round 1, U2b: a key that names the answer, not its place
+                  const key = answerInsertKey(g.pointId, e.text);
                   return (
-                    <div key={i} className="mt-2">
+                    <div key={key} className="mt-2">
                       <p className="whitespace-pre-wrap text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
                         <HighlightedAnswer text={e.text} span={e.span} />
                       </p>
+                      {e.litLine && (
+                        <p className="mt-1 text-xs leading-relaxed text-neutral-500">{e.litLine}</p>
+                      )}
                       {answerNeedsEnglishReminder(e.text, draftValue) && (
                         <p className="mt-1 text-xs leading-relaxed text-amber-700 dark:text-amber-400">{englishReminder}</p>
                       )}

@@ -142,7 +142,9 @@
     "entry_note_answers_only": "你的回答和草稿的结构图。",
     "entry_note_open_only": "草稿的结构图，以及还没完成的部分。",
     "entry_note_map_only": "草稿的结构图。",
-    "draft_hint_no_answers": "在这里改草稿，改完重新扫描。"
+    "draft_hint_no_answers": "在这里改草稿，改完重新扫描。",
+    "answers_note_plain": "这是你这次自己打的字，一字未改。",
+    "answer_lit_parts": "发出这条回答时确认了：{landed}。"
   },
   "skip_dialog": {
     "title_template": "跳过 {name}？",

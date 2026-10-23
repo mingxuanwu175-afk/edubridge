@@ -1032,6 +1032,10 @@ export const UiCopySchema = z.object({
     stronger_template: z.string(),
     answers_heading: z.string(),
     answers_note: z.string(),
+    /** A2 fix round 1, U2b: the note when no listed answer has a highlight */
+    answers_note_plain: z.string(),
+    /** U2b: under an answer that newly lit dots and carried nothing; {landed} */
+    answer_lit_parts: z.string(),
     copy_button: z.string(),
     copied_note: z.string(),
     final_scan_button: z.string(),

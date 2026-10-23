@@ -142,7 +142,9 @@
     "entry_note_answers_only": "Your answers and your draft as a map.",
     "entry_note_open_only": "Your draft as a map, and what is still open.",
     "entry_note_map_only": "Your draft as a map.",
-    "draft_hint_no_answers": "Edit your draft here, then scan again."
+    "draft_hint_no_answers": "Edit your draft here, then scan again.",
+    "answers_note_plain": "Your own words from this session, exactly as you typed them.",
+    "answer_lit_parts": "Confirmed when you sent this answer: {landed}."
   },
   "skip_dialog": {
     "title_template": "Skip {name}?",

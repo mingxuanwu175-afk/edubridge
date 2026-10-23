@@ -72,11 +72,13 @@ export interface QuickCheckState {
    * full verbatim answer; `span` is the server-verified excerpt that carried
    * the checkpoint (null for attempts that did not confirm it), set on the
    * answer that holds it — which may be an earlier one than the answer that
-   * completed the checkpoint (A2 fix round 1, U2a).
+   * completed the checkpoint (A2 fix round 1, U2a). `lit`: the dots this
+   * answer newly lit on the board when it was sent (U2b); absent in a session
+   * saved before U2b, which then lists only highlighted answers.
    */
   answers: Record<
     string,
-    { questionId: string; text: string; span: string | null; at: string }[]
+    { questionId: string; text: string; span: string | null; at: string; lit?: string[] }[]
   >;
   /**
    * J3②: sentence anchors for satisfied checkpoints — echoed to the server as
@@ -527,9 +529,17 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       // Verbatim answer log for the submit read — every attempt, the
       // student's own words, never rewritten. The verified span records
       // WHICH sentences carried the checkpoint (the green part).
+      // A2 fix round 1, U2b: `lit` is what this answer newly lit — reported
+      // present here and not yet lit on the board before this merge (the
+      // measure fuse_newly_lit_only uses), so the Summary can offer an answer
+      // that confirmed a part without carrying the whole checkpoint.
+      const boardBefore = state.boardSubElements[r.pointId] ?? {};
+      const lit = Object.entries(r.subElements ?? {})
+        .filter(([id, v]) => v === "present" && boardBefore[id] !== "present")
+        .map(([id]) => id);
       const own: QuickCheckState["answers"][string] = [
         ...(state.answers[r.pointId] ?? []),
-        { questionId, text: action.answerText, span: null, at: new Date().toISOString() },
+        { questionId, text: action.answerText, span: null, at: new Date().toISOString(), lit },
       ];
       // A2 fix round 1, U2a: the highlight goes on the answer that holds the
       // quote. The judge reads a checkpoint's answers together, so the quote

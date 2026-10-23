@@ -32,7 +32,15 @@ export interface AnswerGroup {
    * shows the whole answer and highlights the part that carried).
    * Attempts that confirmed nothing are still not collected.
    */
-  entries: { text: string; span: string | null }[];
+  entries: {
+    text: string;
+    span: string | null;
+    /**
+     * A2 fix round 1, U2b: for an answer with no highlight that newly lit dots
+     * when it was sent, the line saying which. Absent otherwise (never null).
+     */
+    litLine?: string;
+  }[];
 }
 
 /** P4 / S2-P3: one branch of the zero-AI structure map. */
@@ -98,6 +106,17 @@ export interface SubmitReport {
   } | null;
 }
 
+/**
+ * A2 fix round 1, U2b: an answer's insert key names the answer, not its place
+ * in the list — the list now grows with answers that only lit a part, and an
+ * index would move under the student. Keys saved before ("<point>:<i>") never
+ * match one, so those buttons read "Insert into draft" again; an answer
+ * already in the draft is only selected, never inserted twice (lib/insert.ts).
+ */
+export function answerInsertKey(pointId: string, text: string): string {
+  return `ans:${pointId}:${text}`;
+}
+
 export function buildSubmitReport(
   view: ScanViewModel,
   ui: UiCopy,
@@ -105,7 +124,7 @@ export function buildSubmitReport(
   priorityPointId: string | null,
   sessionAnswers: Record<
     string,
-    { questionId: string; text: string; span?: string | null; at: string }[]
+    { questionId: string; text: string; span?: string | null; at: string; lit?: string[] }[]
   > = {},
   /** board copy the page assembled (round 4): the all-clear line in parts */
   board: {
@@ -184,17 +203,35 @@ export function buildSubmitReport(
           (view.weightOrder ?? []).indexOf(b.pointId)
       )[0];
 
+  // A2 fix round 1, U2b: the whole session's answers that carried a
+  // checkpoint (highlighted) or newly lit a dot when they were sent (a line
+  // says which, about then only). The judge reads a checkpoint's answers
+  // together, so an answer that only lit a part belongs in the draft too.
+  // Attempts that did neither are still not collected; a session saved before
+  // U2b has no `lit` and lists the highlighted answers only.
   const groups: AnswerGroup[] = view.rows
     .map((row) => {
-      const seen = new Set<string>();
+      const labels = new Map<string, string>();
+      for (const se of [...(row.subElementsDefined ?? []), ...(row.subElements ?? [])]) {
+        if (!labels.has(se.id)) labels.set(se.id, se.label);
+      }
+      const place = new Map<string, number>();
       const entries: AnswerGroup["entries"] = [];
       for (const a of sessionAnswers[row.pointId] ?? []) {
-        // only attempts that carried the checkpoint; dedupe by full text
-        if (!a.span || a.span.trim().length === 0) continue;
         const text = a.text.trim();
-        if (text.length === 0 || seen.has(text)) continue;
-        seen.add(text);
-        entries.push({ text, span: a.span });
+        if (text.length === 0) continue;
+        const span = a.span && a.span.trim().length > 0 ? a.span : null;
+        const landed = span ? [] : (a.lit ?? []).flatMap((id) => labels.get(id) ?? []);
+        if (!span && landed.length === 0) continue;
+        const entry: AnswerGroup["entries"][number] = span
+          ? { text, span }
+          : { text, span: null, litLine: fillTemplate(ui.submit.answer_lit_parts, { landed: landed.join(ui.submit.names_join) }) };
+        // the same words twice: one entry, the highlighted one if either is
+        const at = place.get(text);
+        if (at === undefined) {
+          place.set(text, entries.length);
+          entries.push(entry);
+        } else if (span && !entries[at].span) entries[at] = entry;
       }
       return { pointId: row.pointId, name: row.name, entries };
     })
@@ -204,7 +241,10 @@ export function buildSubmitReport(
     groups.length > 0
       ? {
           heading: ui.submit.answers_heading,
-          note: ui.submit.answers_note,
+          // U2b: the note speaks of the highlight only when one is on the page
+          note: groups.some((g) => g.entries.some((e) => e.span))
+            ? ui.submit.answers_note
+            : ui.submit.answers_note_plain,
           copyLabel: ui.submit.copy_button,
           groups,
           plainText: [
