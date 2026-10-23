@@ -20,6 +20,7 @@ import { allDoneCopy } from "@/lib/alldone";
 import { isEntryScreen, mainPanel } from "@/lib/screens";
 import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT } from "@/lib/limits";
+import { truncationLine } from "@/lib/scan-tail";
 import { buildSubmitReport } from "@/lib/submit";
 import { entryNoteKey, summaryHolds } from "@/lib/summary-entry";
 import { celebrationBody, pageAllGreenFor } from "@/lib/celebrate";
@@ -74,6 +75,8 @@ export interface ChromeCopy {
   dotNames?: true;
   /** A2 fix round 1, U13: which parts this tool checks, in the part picker. Absent on A1. */
   partsNote?: string;
+  /** A2 fix round 1, U14: the paste screen's over-the-limit line, {tail} to fill. Absent on A1. */
+  truncationTemplate?: string;
   boards: { id: string; label: string }[];
   ui: UiCopy;
 }
@@ -112,6 +115,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
     limitsNote,
     dotNames,
     partsNote,
+    truncationTemplate,
     ui,
   } = chrome[state.lang];
   // the reducer records which request failed; it is worded here, in the
@@ -336,7 +340,10 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
               label={ui.input.label}
               placeholder={inputPlaceholder}
               charLimitNote={ui.input.char_limit_note}
-              truncationNotice={ui.input.truncation_notice}
+              truncationNotice={
+                // A2 fix round 1, U14: a board's own line says where the scan will stop
+                (truncationTemplate && truncationLine(truncationTemplate, state.draft)) || ui.input.truncation_notice
+              }
               genreNote={ui.input.genre_note}
               noUploadNote={ui.input.no_upload_note}
               scanLabel={ui.input.scan_button}

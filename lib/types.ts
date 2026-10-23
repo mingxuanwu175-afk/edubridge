@@ -428,6 +428,10 @@ export const CriterionSchema = z.object({
     // ({parts}, from the registry) while fewer than Criterion A's four exist.
     parts_note_en: z.string().optional(),
     parts_note_zh: z.string().optional(),
+    // A2 fix round 1, U14 (addendum 1: the paste screen only): the amber line
+    // over the limit, with {tail} quoting where the scan will stop.
+    truncation_notice_en: z.string().optional(),
+    truncation_notice_zh: z.string().optional(),
   }),
   naming_policy: z.object({
     forbidden_display_strings: z.array(z.string()),
