@@ -18,6 +18,8 @@ interface Props {
    * never in the official progress, the all-clear test, priority or the map.
    */
   teacher?: ReactNode;
+  /** A2 fix round 1, U16: write each dot's name after it */
+  dotNames?: boolean;
 }
 
 function StatusGlyph({ status }: { status: ChecklistRowVM["status"] }) {
@@ -51,8 +53,32 @@ function StatusGlyph({ status }: { status: ChecklistRowVM["status"] }) {
  * in the screen-reader label, so a student can find out what a mark means
  * without the row ever displaying a tally.
  */
-function SubElementDots({ subElements }: { subElements: ChecklistRowVM["subElements"] }) {
+function SubElementDots({ subElements, named = false }: { subElements: ChecklistRowVM["subElements"]; named?: boolean }) {
   if (!subElements?.length) return null;
+  // A2 fix round 1, U16: six testers of seven could not tell what the dots
+  // meant, and the name rode only on a hover title a phone never shows. On a
+  // board that sets the switch, each dot's name follows it in small text (the
+  // dot labels, nothing new); the title and the screen-reader label stay.
+  if (named) {
+    return (
+      <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+        {subElements.map((se) => (
+          <span key={se.id} className="inline-flex items-center gap-1">
+            <span
+              title={se.label}
+              aria-label={se.label}
+              className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                se.present
+                  ? "bg-green-600 dark:bg-green-500"
+                  : "border border-neutral-300 dark:border-neutral-600"
+              }`}
+            />
+            <span className="text-xs text-neutral-500 dark:text-neutral-400">{se.label}</span>
+          </span>
+        ))}
+      </span>
+    );
+  }
   return (
     <span className="inline-flex items-center gap-1" aria-hidden={false}>
       {subElements.map((se) => (
@@ -80,6 +106,7 @@ export function ChecklistRow({
   revealDelayMs = 0,
   onPick,
   teacher,
+  dotNames = false,
 }: Props) {
   const satisfied = row.status === "satisfied";
   const skipped = row.status === "skipped";
@@ -115,7 +142,7 @@ export function ChecklistRow({
             >
               {row.statusLabel}
             </span>
-            <SubElementDots subElements={row.subElements} />
+            <SubElementDots subElements={row.subElements} named={dotNames} />
           </div>
           {!satisfied && !skipped && rowRationale && (
             <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">

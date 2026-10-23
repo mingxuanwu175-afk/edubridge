@@ -10,6 +10,8 @@ interface Props {
   legend: string;
   /** jump back into the loop on an open node */
   onPick: (pointId: string) => void;
+  /** A2 fix round 1, U16: solid dots in the checklist's green, as on the board's checklist */
+  greenDots?: boolean;
 }
 
 /**
@@ -34,7 +36,7 @@ interface Props {
  * mobile. Wide content scrolls inside its own container so the page never
  * scrolls sideways.
  */
-export function StructureMap({ heading, root, nodes, legend, onPick }: Props) {
+export function StructureMap({ heading, root, nodes, legend, onPick, greenDots = false }: Props) {
   return (
     <section>
       <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
@@ -113,7 +115,9 @@ export function StructureMap({ heading, root, nodes, legend, onPick }: Props) {
                               aria-label={se.label}
                               className={`h-1.5 w-1.5 rounded-full ${
                                 se.present
-                                  ? "bg-neutral-700 dark:bg-neutral-200"
+                                  ? greenDots
+                                    ? "bg-green-600 dark:bg-green-500"
+                                    : "bg-neutral-700 dark:bg-neutral-200"
                                   : "border border-neutral-400 dark:border-neutral-500"
                               }`}
                             />

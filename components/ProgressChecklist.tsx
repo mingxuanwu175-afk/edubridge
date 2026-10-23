@@ -30,6 +30,8 @@ interface Props {
   /** A2 code order, item 7: the board's two standing lines, under the whole progress block */
   coverageNote?: string | null;
   limitsNote?: string | null;
+  /** A2 fix round 1, U16: write each dot's name after it (A2) */
+  dotNames?: boolean;
 }
 
 export function ProgressChecklist({
@@ -50,6 +52,7 @@ export function ProgressChecklist({
   subElementLegend = null,
   coverageNote = null,
   limitsNote = null,
+  dotNames = false,
 }: Props) {
   const pct = totalCount > 0 ? (satisfiedCount / totalCount) * 100 : 0;
   const teacherPct =
@@ -117,6 +120,7 @@ export function ProgressChecklist({
             revealDelayMs={animateReveal ? i * 120 : 0}
             onPick={onPick}
             teacher={teacherFor?.(row.pointId)}
+            dotNames={dotNames}
           />
         ))}
         {teacherTrailing}

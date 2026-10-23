@@ -14,6 +14,8 @@ import { BoardNotes } from "./BoardNotes";
 
 interface Props {
   report: SubmitReport;
+  /** A2 fix round 1, U16: the map draws solid dots in the checklist's green (A2) */
+  dotNames?: boolean;
   /** A2 code order, item 7: the board's two standing lines, at the very top, scanning or not */
   coverageNote?: string | null;
   limitsNote?: string | null;
@@ -66,6 +68,7 @@ interface Props {
  */
 export function SubmitReadiness({
   report,
+  dotNames = false,
   mapHeading,
   mapLegend,
   openHeading,
@@ -272,6 +275,7 @@ export function SubmitReadiness({
           nodes={report.map.nodes}
           legend={mapLegend}
           onPick={onPickGap}
+          greenDots={dotNames}
         />
       </div>
 

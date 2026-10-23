@@ -421,6 +421,9 @@ export const CriterionSchema = z.object({
     // (lib/subdisplay.ts solidWhenSatisfied). Only a board whose definitions
     // ask for every dot before "satisfied" may set it; A1 does not.
     solid_dots_when_satisfied: z.boolean().optional(),
+    // A2 fix round 1, U16: the checklist writes each dot's name after it (the
+    // dot labels), and the map draws solid dots in the checklist's green.
+    dot_names_inline: z.boolean().optional(),
   }),
   naming_policy: z.object({
     forbidden_display_strings: z.array(z.string()),

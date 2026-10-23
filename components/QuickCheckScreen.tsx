@@ -69,6 +69,8 @@ export interface ChromeCopy {
    * declares none (A1).
    */
   tabTitle?: string;
+  /** A2 fix round 1, U16: each dot named on the checklist, the map's dots green. Absent on A1. */
+  dotNames?: true;
   boards: { id: string; label: string }[];
   ui: UiCopy;
 }
@@ -105,6 +107,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
     boards,
     coverageNote,
     limitsNote,
+    dotNames,
     ui,
   } = chrome[state.lang];
   // the reducer records which request failed; it is worded here, in the
@@ -379,6 +382,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 report={submitReport}
                 coverageNote={coverageNote}
                 limitsNote={limitsNote}
+                dotNames={dotNames}
                 tooLongNote={state.draft.length > INPUT_CHAR_LIMIT ? ui.submit.draft_too_long : null}
                 englishReminder={ui.submit.english_reminder}
                 copyFailedNote={ui.submit.copy_failed}
@@ -666,6 +670,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 onPick={(pointId) => dispatch({ type: "CHOOSE_GAP", pointId })}
                 coverageNote={coverageNote}
                 limitsNote={limitsNote}
+                dotNames={dotNames}
                 teacherProgressValue={teacherBar}
                 teacherProgressLabel={
                   teacherBar
