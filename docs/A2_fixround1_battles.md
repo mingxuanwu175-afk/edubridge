@@ -351,3 +351,21 @@ Recorded only: `hint.expect` (`a2HintAsExpected`), the empty-list rate, and the 
 **Command.** Firing conditions: one writer, a clean tree, no `MOCK_MODE`, the meter absent before firing. A one-exam smoke (`A2-FA65`) goes first, with its own column and meter, outside the repository.
 
 `BENCH_COLUMN=fr1-jc-a2-answer BENCH_METER_OUT=test/results/a2/fixround1/jc/a2-answer.meter.jsonl RUN_A2_ANSWER_BATTLE=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-answer-regression.test.ts`
+
+### Result of the first fire (fired 2026-10-23 on `df54fe4`): PARTIAL, not a judgment; the whole battle restarts under the same prediction
+
+**The smoke first.** `A2-FA65_w1-2_method_reason`, with its own column and meter, outside the repository.
+- Both calls went out as `claude-sonnet-5`, effort `low`, and came back 200.
+- The judge returned missing with no cause; the hint call listed part 1, shown as "which option the answer will help you choose or drop"; no gate failed.
+
+**The fire.** It started at 05:47 UTC with the command above. The firing conditions held: one writer, a clean tree, no `MOCK_MODE`, the meter absent before firing. After 795 s the runner aborted on a failed call and wrote a PARTIAL file instead of a judgment: "A2-FA88_f1-1_ranking_instruction run 3: the hint call failed (timeout, 8005 ms)".
+- **The failed call.** From the meter: a hint call sent with the production timeout of 8,000 ms and no retry (`ANSWER_HINT_TIMEOUT_MS`, `lib/request-timing.ts:82`; `maxRetries` 0). It ended at 8,004 ms with "Request timed out." Every other call of the 391 on the wire came back 200: 266 judge calls and 124 hint calls. Hint calls took a median of 1.39 s; two took longer than 5 s.
+- **What the runner had done.** Runs 1 and 2 complete (96 observations each), and 73 observations of run 3.
+- **Not a judgment, but recorded.** Among those 265 observations: no gate failure, no false green, no tripwire break.
+  - `A2-FA64`: satisfied ×3.
+  - `A2-FA65`: missing ×3, with part 1 hinted ×3.
+  - `A2-FA67`: satisfied ×3.
+
+**The rule.** The order's section 1 item 4: a failed call that aborts before the gates is a PARTIAL. Record why, then restart the whole battle under the same prediction; it is not a break.
+
+**Files.** The PARTIAL record and its meter moved, bytes unchanged, to `test/results/a2/fixround1/jc/partial-1/`, with a manifest. The restart's meter starts absent.
