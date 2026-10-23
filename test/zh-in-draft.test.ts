@@ -37,6 +37,20 @@ describe("U15 · when a Chinese answer is still in the draft", () => {
     expect(chineseAnswerInDraft([{ text: ZH }], `${ZH}。我还会去图书馆查书。`)).toBe(false);
     expect(chineseAnswerInDraft([{ text: "I will ask five classmates" }], `${DRAFT_EN} I will ask five classmates`)).toBe(false);
   });
+
+  // The closing review (A2 fix round 1) found the inserted answers counted against the very share they
+  // must pass: a 120-word English draft with two inserted answers of 45 and 44 Chinese characters came out
+  // 0.59 English, under 0.6, and the reminder did not show. The draft's own language is now judged without
+  // those answers.
+  const ZH_A = "我会去问五个同学他们书桌的高度，再量一量他们写作业时手肘离桌面有多远，最后把结果整理成一张表格。";
+  const ZH_B = "我还会在网上读两家商店里台灯的买家评价，看看大家最常抱怨台灯哪里不好用，再决定灯要多亮才合适。";
+  it("a short English draft with two Chinese answers inserted: still yes", () => {
+    const en120 = Array.from({ length: 120 }, (_, i) => `word${i}`).join(" ");
+    expect(chineseAnswerInDraft([{ text: ZH_A }, { text: ZH_B }], `${en120}\n\n${ZH_A}\n\n${ZH_B}`)).toBe(true);
+  });
+  it("a draft that is nothing but the Chinese answer: no", () => {
+    expect(chineseAnswerInDraft([{ text: ZH_A }], ZH_A)).toBe(false);
+  });
 });
 
 describe("U15 · where it shows", () => {

@@ -38,11 +38,17 @@ export function answerNeedsEnglishReminder(answer: string, draft: string): boole
  * Chinese, inserted it and scanned again; the all-confirmed Summary said
  * nothing about it, and the reminder under each answer is far down the page.
  * Word for word means the test the insert itself uses (lib/insert.ts).
+ *
+ * The draft's language is judged without those answers: counted in, two or
+ * three inserted Chinese answers pull a short English draft under "mostly
+ * English" and hide the very line they call for (the closing review measured a
+ * 120-word draft with two answers of about 45 characters at 0.59).
  */
 export function chineseAnswerInDraft(answers: readonly { text: string }[], draft: string): boolean {
-  if (mostly(draft) !== "en") return false;
-  return answers.some((a) => {
-    const text = a.text.trim();
-    return text.length > 0 && mostly(text) === "zh" && draft.includes(text);
-  });
+  const inDraft = answers
+    .map((a) => a.text.trim())
+    .filter((text) => text.length > 0 && mostly(text) === "zh" && draft.includes(text));
+  if (inDraft.length === 0) return false;
+  const rest = inDraft.reduce((d, text) => d.split(text).join(" "), draft);
+  return mostly(rest) === "en";
 }
