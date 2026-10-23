@@ -1,0 +1,189 @@
+{
+  "_about": "Every A2 question's clause parts (in_answer_parts_en / in_answer_parts_zh) exactly as content/questions/A2.json held them at 18e069e, the bank battle 4 was judged with. test/a2-battle4-ruling.test.ts re-reads that battle's record with these, so a later change to the bank's parts (A2 fix round 1, W1 and J5) cannot change the re-read. Frozen; never edited.",
+  "parts": {
+    "A2.questions.q01": {
+      "en": [
+        "one thing related to your product that you need to find out through research",
+        "another thing related to your product that you need to find out through research"
+      ],
+      "zh": [
+        "一件和你的产品有关、要通过研究去弄清楚的事",
+        "另一件和你的产品有关、要通过研究去弄清楚的事"
+      ]
+    },
+    "A2.questions.q02": {
+      "en": [
+        "one thing related to your product that you need to find out through research",
+        "another thing related to your product that you need to find out through research"
+      ],
+      "zh": [
+        "一件和你的产品有关、要通过研究去弄清楚的事",
+        "另一件和你的产品有关、要通过研究去弄清楚的事"
+      ]
+    },
+    "A2.questions.q03": {
+      "en": [
+        "one thing related to your product that you need to find out through research",
+        "another thing related to your product that you need to find out through research"
+      ],
+      "zh": [
+        "一件和你的产品有关、要通过研究去弄清楚的事",
+        "另一件和你的产品有关、要通过研究去弄清楚的事"
+      ]
+    },
+    "A2.primary.q01": {
+      "en": [
+        "one research activity you plan to do yourself — what you'll do"
+      ],
+      "zh": [
+        "你打算自己动手去做的一项研究，写出要做什么"
+      ]
+    },
+    "A2.primary.q02": {
+      "en": [
+        "one research activity you plan to do yourself — what you'll do"
+      ],
+      "zh": [
+        "你打算自己动手去做的一项研究，写出要做什么"
+      ]
+    },
+    "A2.primary.q03": {
+      "en": [
+        "one research activity you plan to do yourself — what you'll do"
+      ],
+      "zh": [
+        "你打算自己动手去做的一项研究，写出要做什么"
+      ]
+    },
+    "A2.primary.q04": {
+      "en": [
+        "what you'll measure or test",
+        "who you'll ask",
+        "what you'll count"
+      ],
+      "zh": [
+        "要测或量的是什么",
+        "要问的是谁",
+        "要数的是什么"
+      ]
+    },
+    "A2.primary.q05": {
+      "en": [
+        "who you'll ask"
+      ],
+      "zh": [
+        "要问的是谁"
+      ]
+    },
+    "A2.primary.q06": {
+      "en": [
+        "what you'll measure or test"
+      ],
+      "zh": [
+        "要测或量的是什么"
+      ]
+    },
+    "A2.secondary.q01": {
+      "en": [
+        "one kind of source you plan to look things up in — which kind it is"
+      ],
+      "zh": [
+        "一类你打算去查的、别人已经整理好的资料，写出是哪一类"
+      ]
+    },
+    "A2.secondary.q02": {
+      "en": [
+        "one kind of source you plan to look things up in — which kind it is"
+      ],
+      "zh": [
+        "一类你打算去查的、别人已经整理好的资料，写出是哪一类"
+      ]
+    },
+    "A2.secondary.q03": {
+      "en": [
+        "one kind of source you plan to look things up in — which kind it is"
+      ],
+      "zh": [
+        "一类你打算去查的、别人已经整理好的资料，写出是哪一类"
+      ]
+    },
+    "A2.secondary.q04": {
+      "en": [
+        "what you'll look for"
+      ],
+      "zh": [
+        "要从资料里查的是什么"
+      ]
+    },
+    "A2.secondary.q05": {
+      "en": [
+        "what you'll look for"
+      ],
+      "zh": [
+        "要从资料里查的是什么"
+      ]
+    },
+    "A2.secondary.q06": {
+      "en": [
+        "what you'll look for"
+      ],
+      "zh": [
+        "要从资料里查的是什么"
+      ]
+    },
+    "A2.purpose.q01": {
+      "en": [
+        "what the answer will help you decide about your product (including sizes and amounts)",
+        "which option it will help you choose or rule out",
+        "which part of the problem it will help you solve"
+      ],
+      "zh": [
+        "这个答案会帮你定下产品的哪一样（包括尺寸、数量）",
+        "帮你在几种做法里选出或排除哪一种",
+        "帮你解决你要解决的问题的哪一部分"
+      ]
+    },
+    "A2.purpose.q02": {
+      "en": [
+        "which option the answer will help you choose or rule out"
+      ],
+      "zh": [
+        "这个答案会帮你在几种做法里选出或排除哪一种"
+      ]
+    },
+    "A2.purpose.q03": {
+      "en": [
+        "what the answer will help you decide about your product (including sizes and amounts)"
+      ],
+      "zh": [
+        "这个答案会帮你定下产品的哪一样（包括尺寸、数量）"
+      ]
+    },
+    "A2.priority.q01": {
+      "en": [
+        "which research activity comes first and which comes later",
+        "which research activity matters more and which matters less"
+      ],
+      "zh": [
+        "哪项研究先做、哪项后做",
+        "哪项研究更要紧、哪项没那么要紧"
+      ]
+    },
+    "A2.priority.q02": {
+      "en": [
+        "which research activity comes first and which comes later"
+      ],
+      "zh": [
+        "哪项研究先做、哪项后做"
+      ]
+    },
+    "A2.priority.q03": {
+      "en": [
+        "which research activity matters more and which matters less"
+      ],
+      "zh": [
+        "哪项研究更要紧、哪项没那么要紧"
+      ]
+    }
+  }
+}

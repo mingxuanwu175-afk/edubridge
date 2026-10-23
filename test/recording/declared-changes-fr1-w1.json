@@ -1,0 +1,164 @@
+{
+  "_note": "A2 fix round 1, W1: batch 11's lines that land on their own (A2's display, task layer, feedback, the purpose description, and the question bank's Chinese rows; all_clear.*.close was held by the truth check and stays). The first entries are written by scripts/land-copy-batch.mjs --declared (counts from the base recordings); the last three are the composed 'still missing' lines the script cannot count, declared by hand from recording-cells' values, counted from the base.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "zh copy \"第十一批\": criteria/A2.json limits_note_zh",
+      "count": {},
+      "from": "\"本工具看不出：研究做没做、资料来源是真是假、是不是你自己想的、写得够不够细、需要的研究列全没有、每项研究都分了先后或轻重没有、计划有没有摆成表格或图；截图、附件和链接里的内容也读不到。\"",
+      "to": "\"本工具看不出：研究有没有真去做、资料来源是不是真的、想法是不是你自己的、每一项写得够不够细、需要的研究列全了没有、是不是每一项研究都各排了先后或轻重、计划有没有照老师要的样子摆。截图、附件和链接里的内容，本工具也读不到。\""
+    },
+    {
+      "why": "zh copy \"第十一批\": criteria/A2.json provenance_zh",
+      "count": {
+        "test/recording/a2-recording.txt": 20,
+        "test/recording/a2-replay.txt": 177
+      },
+      "from": "\"标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。\"",
+      "to": "\"页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。\""
+    },
+    {
+      "why": "zh copy \"第十一批\": criteria/A2.json input_guidance_zh",
+      "count": {},
+      "from": "\"把作业里 Research Plan（研究计划）那部分的文字粘贴进来。计划是表格的，从能编辑的文件里选中表格里的文字复制。\"",
+      "to": "\"把作业里 Research Plan（研究计划）那部分的文字粘贴进来。如果计划是表格，就打开表格所在的原文件（PPT 或文档），选中表格里的文字复制。\""
+    },
+    {
+      "why": "zh copy \"第十一批\": feedback/A2.json secondary",
+      "count": {
+        "test/recording/a2-replay.txt": 25
+      },
+      "from": "\"✅  查资料 已完成\\n你写出了打算去哪类资料里查，也写出了要查什么。\\n标准也要二手研究（secondary research），也就是去查别人已经整理好的资料。\"",
+      "to": "\"✅  查资料 已完成\\n你写出了打算去哪类资料里查，也写出了要查什么。\\n标准要计划里有二手研究（secondary research），也就是去查别人已经整理好的资料。\""
+    },
+    {
+      "why": "zh copy \"第十一批\": feedback/A2.json by_cause.*.span_verification_failed",
+      "count": {
+        "test/recording/a2-recording.txt": 3
+      },
+      "from": "\"这次判断引用的那句话，在扫描的那份草稿里没找到，这一格按没确认算。\"",
+      "to": "\"引用的那句话在扫描的那份草稿里没找到，这一格整体还没能确认。\""
+    },
+    {
+      "why": "zh copy \"第十一批\": questions/A2.json A2.secondary.q01.in_answer_zh; questions/A2.json A2.secondary.q02.in_answer_zh; questions/A2.json A2.secondary.q03.in_answer_zh",
+      "count": {
+        "test/recording/a2-recording.txt": 28,
+        "test/recording/a2-replay.txt": 386
+      },
+      "from": "\"一类你打算去查的、别人已经整理好的资料，写出是哪一类。\"",
+      "to": "\"你打算去查的是哪一类资料（别人已经整理好的那种）。\""
+    },
+    {
+      "why": "zh copy \"第十一批\": questions/A2.json A2.secondary.q01.in_answer_parts_zh[0]; questions/A2.json A2.secondary.q02.in_answer_parts_zh[0]; questions/A2.json A2.secondary.q03.in_answer_parts_zh[0]",
+      "count": {
+        "test/recording/a2-replay.txt": 15
+      },
+      "from": "\"一类你打算去查的、别人已经整理好的资料，写出是哪一类\"",
+      "to": "\"你打算去查的是哪一类资料（别人已经整理好的那种）\""
+    },
+    {
+      "why": "zh copy \"第十一批\": questions/A2.json A2.secondary.q04.in_answer_zh",
+      "count": {
+        "test/recording/a2-recording.txt": 1,
+        "test/recording/a2-replay.txt": 39
+      },
+      "from": "\"要从资料里查的是什么。已经查到的结果不算。\"",
+      "to": "\"要从资料里查的是什么（不是已经查到的东西）。\""
+    },
+    {
+      "why": "zh copy \"第十一批\": questions/A2.json A2.purpose.q01.in_answer_zh",
+      "count": {
+        "test/recording/a2-recording.txt": 28,
+        "test/recording/a2-replay.txt": 285
+      },
+      "from": "\"这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。\"",
+      "to": "\"这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。\""
+    },
+    {
+      "why": "zh copy \"第十一批\": questions/A2.json A2.purpose.q01.in_answer_parts_zh[0]; questions/A2.json A2.purpose.q03.in_answer_parts_zh[0]",
+      "count": {
+        "test/recording/a2-replay.txt": 10
+      },
+      "from": "\"这个答案会帮你定下产品的哪一样（包括尺寸、数量）\"",
+      "to": "\"这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能）\""
+    },
+    {
+      "why": "zh copy \"第十一批\": questions/A2.json A2.purpose.q03.in_answer_zh",
+      "count": {
+        "test/recording/a2-replay.txt": 16
+      },
+      "from": "\"这个答案会帮你定下产品的哪一样（包括尺寸、数量）。\"",
+      "to": "\"这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能）。\""
+    },
+    {
+      "why": "en copy \"Batch 11\": criteria/A2.json limits_note_en",
+      "count": {},
+      "from": "\"This tool can't tell whether the research gets done, whether sources are real, whether the ideas are your own, whether each part says enough, whether all the research needed is listed, whether every piece has an order or priority, or whether the plan is laid out as a table or diagram. It can't read screenshots, attachments or links either.\"",
+      "to": "\"This tool can't tell whether the research gets done, whether sources are real, whether the ideas are your own, whether each item says enough, whether all the research needed is listed, whether every piece of research has its own order or priority, or whether the plan is laid out the way your teacher asks. It can't read screenshots, attachments or links either.\""
+    },
+    {
+      "why": "en copy \"Batch 11\": criteria/A2.json provenance_en",
+      "count": {
+        "test/recording/a2-recording.txt": 20,
+        "test/recording/a2-replay.txt": 177
+      },
+      "from": "\"The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.\"",
+      "to": "\"The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.\""
+    },
+    {
+      "why": "en copy \"Batch 11\": criteria/A2.json input_guidance_en",
+      "count": {},
+      "from": "\"Paste the Research Plan part of your work. If your plan is a table, copy the text from the editable file.\"",
+      "to": "\"Paste the Research Plan part of your work. If your plan is a table, open the original file it's in (your slides or document) and copy the text in the table.\""
+    },
+    {
+      "why": "en copy \"Batch 11\": criteria/A2.json student_description_en",
+      "count": {
+        "test/recording/a2-recording.txt": 20,
+        "test/recording/a2-replay.txt": 203
+      },
+      "from": "\"What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.\"",
+      "to": "\"What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.\""
+    },
+    {
+      "why": "en copy \"Batch 11\": feedback/A2.json secondary",
+      "count": {
+        "test/recording/a2-replay.txt": 25
+      },
+      "from": "\"✅  Secondary Research complete\\nYou've written what kind of source you'll look things up in, and what you'll look for.\\nThe criterion also wants secondary research: looking things up in what others have already put together.\"",
+      "to": "\"✅  Secondary Research complete\\nYou've written what kind of source you'll look things up in, and what you'll look for.\\nThe criterion wants secondary research in the plan: looking things up in what others have already put together.\""
+    },
+    {
+      "why": "en copy \"Batch 11\": feedback/A2.json by_cause.*.span_verification_failed",
+      "count": {
+        "test/recording/a2-recording.txt": 3
+      },
+      "from": "\"The sentence this judgment quoted wasn't found in the draft you scanned, so this checkpoint counts as not confirmed.\"",
+      "to": "\"The sentence quoted for this checkpoint wasn't found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.\""
+    },
+    {
+      "why": "W1, composed by lib/answer-hint-parts.ts: secondary q01–q03's part p1 (in_answer_parts_zh[0]), shown as a must part",
+      "count": {
+        "test/recording/a2-replay.txt": 45
+      },
+      "from": "\"还差：「一类你打算去查的、别人已经整理好的资料，写出是哪一类」。再答一次，或者写进草稿里的研究计划。\"",
+      "to": "\"还差：「你打算去查的是哪一类资料（别人已经整理好的那种）」。再答一次，或者写进草稿里的研究计划。\""
+    },
+    {
+      "why": "W1, composed by lib/answer-hint-parts.ts: purpose q01's any-of group, its p1 (in_answer_parts_zh[0]) changed, p2 and p3 unchanged",
+      "count": {
+        "test/recording/a2-replay.txt": 18
+      },
+      "from": "\"还差（任写一样就行）：「这个答案会帮你定下产品的哪一样（包括尺寸、数量）」、「帮你在几种做法里选出或排除哪一种」、「帮你解决你要解决的问题的哪一部分」。再答一次，或者写进草稿里的研究计划。\"",
+      "to": "\"还差（任写一样就行）：「这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能）」、「帮你在几种做法里选出或排除哪一种」、「帮你解决你要解决的问题的哪一部分」。再答一次，或者写进草稿里的研究计划。\""
+    },
+    {
+      "why": "W1, composed by lib/answer-hint-parts.ts: purpose q03's part p1 (in_answer_parts_zh[0]), shown as a must part",
+      "count": {
+        "test/recording/a2-replay.txt": 12
+      },
+      "from": "\"还差：「这个答案会帮你定下产品的哪一样（包括尺寸、数量）」。再答一次，或者写进草稿里的研究计划。\"",
+      "to": "\"还差：「这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能）」。再答一次，或者写进草稿里的研究计划。\""
+    }
+  ]
+}

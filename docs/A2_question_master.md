@@ -1,4 +1,5 @@
 状态：草稿（架构师子代理，2026-10-16），已授权落地、上线后统一审
+> 2026-10-23 A2 修复轮 1（第十一批，第一步）：只改中文"回答里说清"——点 S1 三题、点 S2 的 S2-1、W1-1 和 W1-3（W1-2 的中文没改），小条表的中文跟着改。这几处中文只显示、不进任何模型调用。起因：七个 AI 角色测试里，用中文界面的小雨读不顺 S1 的中文（S1-1、S1-2、S1-3 是同一句，一起改）；S2-1、W1-1 是用英文界面的 Leo、Omar、Kai、Jun 读不懂英文那几处，中文同一句一起改（W1-3 和 W1-1 第 1 样是同一句，一起改）。"查资料""为什么需要这个答案"两段设计记录里引的旧说法、小条表下面"还差"那条示例跟着改。状态照旧：已授权落地、上线后统一审（产品负责人在执行者对话里打字授权后才落）。
 
 # A2 题库 · 研究计划 · 第一版（架构师按已定设计写；已授权落地，上线后产品负责人统一审）
 
@@ -88,25 +89,25 @@
 ## 查资料 板块（6 题 = 点1×3 + 点2×3）· 已授权落地，上线后统一审
 
 计分：两颗都要；点 1（去哪类资料里查）先问；点 2 写查的目标，不写查到的结果。
-（设计记录：二手研究的白话解释只用这一行名字"查资料"的意思（去查别人已经整理好的资料），不列来源清单。只写"Secondary"标签加话题不算写出了是哪一类资料（架构师 10-16 定），所以点 1 的说清都要"写出是哪一类"。全板只有点 2 的直问 S2-1 带一句"已经查到的结果不算"：它的问法最容易引出查到的结果，这一句也是这颗圆点自己的一层（查的目标，不是查到的结果）。）
+（设计记录：二手研究的白话解释只用这一行名字"查资料"的意思（去查别人已经整理好的资料），不列来源清单。只写"Secondary"标签加话题不算写出了是哪一类资料（架构师 10-16 定），所以点 1 的说清都要"写出是哪一类"。全板只有点 2 的直问 S2-1 带一句"（不是已经查到的东西）"：它的问法最容易引出查到的结果，这一句也是这颗圆点自己的一层（查的目标，不是查到的结果）。）
 
 ### 点 1 · 去哪类资料里查（必填，先问）
 
 **S1-1【直问】**
 - ZH：Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？
-  - 回答里说清：一类你打算去查的、别人已经整理好的资料，写出是哪一类。
+  - 回答里说清：你打算去查的是哪一类资料（别人已经整理好的那种）。
 - EN：Secondary research simply means: looking things up in information other people have already put together. To design your product, what kind of source are you going to look things up in?
   - Your answer should include: one kind of source you plan to look things up in — which kind it is.
 
 **S1-2【情景】**
 - ZH：假设设计你的产品时，你碰上一件别人很可能已经研究过、写下来的事。你会去哪一类资料里查？
-  - 回答里说清：一类你打算去查的、别人已经整理好的资料，写出是哪一类。
+  - 回答里说清：你打算去查的是哪一类资料（别人已经整理好的那种）。
 - EN：Suppose that while designing your product, you come across something other people have probably already researched and written down. What kind of source would you look it up in?
   - Your answer should include: one kind of source you plan to look things up in — which kind it is.
 
 **S1-3【更具体】**
 - ZH：用你自己的话补完这句：「为了设计我的产品，我会去……里查资料。」
-  - 回答里说清：一类你打算去查的、别人已经整理好的资料，写出是哪一类。
+  - 回答里说清：你打算去查的是哪一类资料（别人已经整理好的那种）。
 - EN：Finish this sentence in your own words: "To design my product, I'll look things up in…"
   - Your answer should include: one kind of source you plan to look things up in — which kind it is.
 
@@ -114,7 +115,7 @@
 
 **S2-1【直问】**
 - ZH：如果你为了设计你的产品，去查别人已经整理好的资料，你打算从里面查什么？
-  - 回答里说清：要从资料里查的是什么。已经查到的结果不算。
+  - 回答里说清：要从资料里查的是什么（不是已经查到的东西）。
 - EN：If you look things up for your product in information other people have already put together, what are you going to look for?
   - Your answer should include: what you'll look for. Results you've already found don't count.
 
@@ -135,13 +136,13 @@
 ## 为什么需要这个答案 板块（3 题 = 点1×3）· 已授权落地，上线后统一审
 
 计分：一颗点；格子：定下哪一样／选出或排除哪一种／解决问题的哪一部分，任一即可。
-（设计记录：这一行的官方原文没有可以当术语的名词（只有"needed to develop a solution to the problem"这一句话），所以直问不带英文术语，第一句用一个对每个学生都成立的事实开头。直问的题干改成问"拿来做什么"，和说清的三个方向用同一个说法（设计稿样题问的是"定下产品的什么"，只对上三个方向里的一个）。"解决问题的哪一部分"写全成"你要解决的问题"，和要弄清的事分开。全板只有直问 W1-1 带一句"注意……不是选研究方法的理由"：这一行判分不认"为什么选这个方法"，老师模板的这一栏又正好要学生写它。情景题和更具体题各只问一个方向。）
+（设计记录：这一行的官方原文没有可以当术语的名词（只有"needed to develop a solution to the problem"这一句话），所以直问不带英文术语，第一句用一个对每个学生都成立的事实开头。直问的题干改成问"拿来做什么"，和说清的三个方向用同一个说法（设计稿样题问的是"定下产品的什么"，只对上三个方向里的一个）。"解决问题的哪一部分"写全成"你要解决的问题"，和要弄清的事分开。全板只有直问 W1-1 带一句"写的是你拿这个答案来做什么，不是你为什么选了某种研究方法"：这一行判分不认"为什么选这个方法"，老师模板的这一栏又正好要学生写它。情景题和更具体题各只问一个方向。）
 
 ### 点 1 · 答案的用处（必填）
 
 **W1-1【直问】**
 - ZH：研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？
-  - 回答里说清：这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。
+  - 回答里说清：这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。
 - EN：The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?
   - Your answer should include: what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method.
 
@@ -153,7 +154,7 @@
 
 **W1-3【更具体】**
 - ZH：用你自己的话补完这句：「等研究帮我弄清了……，我就能定下我的产品的……」
-  - 回答里说清：这个答案会帮你定下产品的哪一样（包括尺寸、数量）。
+  - 回答里说清：这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能）。
 - EN：Finish this sentence in your own words: "Once research helps me find out…, I'll be able to decide my product's…"
   - Your answer should include: what the answer will help you decide about your product (including sizes and amounts).
 
@@ -216,18 +217,18 @@
 
 | 题号·小条 | 中文（逐字） | English（逐字） | 规则 |
 |---|---|---|---|
-| S1-1／S1-2／S1-3（圆点：去哪类资料里查） | 一类你打算去查的、别人已经整理好的资料，写出是哪一类 | one kind of source you plan to look things up in — which kind it is | 必须 |
+| S1-1／S1-2／S1-3（圆点：去哪类资料里查） | 你打算去查的是哪一类资料（别人已经整理好的那种） | one kind of source you plan to look things up in — which kind it is | 必须 |
 | S2-1／S2-2／S2-3（圆点：要查的内容） | 要从资料里查的是什么 | what you'll look for | 必须 |
 
 ### 第 4 行 为什么需要这个答案（圆点：答案的用处）
 
 | 题号·小条 | 中文（逐字） | English（逐字） | 规则 |
 |---|---|---|---|
-| W1-1 第 1 样 | 这个答案会帮你定下产品的哪一样（包括尺寸、数量） | what the answer will help you decide about your product (including sizes and amounts) | 任一即可（组 1） |
+| W1-1 第 1 样 | 这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能） | what the answer will help you decide about your product (including sizes and amounts) | 任一即可（组 1） |
 | W1-1 第 2 样 | 帮你在几种做法里选出或排除哪一种 | which option it will help you choose or rule out | 任一即可（组 1） |
 | W1-1 第 3 样 | 帮你解决你要解决的问题的哪一部分 | which part of the problem it will help you solve | 任一即可（组 1） |
 | W1-2 | 这个答案会帮你在几种做法里选出或排除哪一种 | which option the answer will help you choose or rule out | 必须（这道题只问这一样） |
-| W1-3 | 这个答案会帮你定下产品的哪一样（包括尺寸、数量） | what the answer will help you decide about your product (including sizes and amounts) | 必须（这道题只问这一样） |
+| W1-3 | 这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能） | what the answer will help you decide about your product (including sizes and amounts) | 必须（这道题只问这一样） |
 
 ### 第 5 行 哪个先做（圆点：先后或轻重）
 
@@ -244,7 +245,7 @@
 - Q1-1 只写了一件：还差：「另一件和你的产品有关、要通过研究去弄清楚的事」。再答一次，或者写进草稿。
 - H1-1 只写了"Primary：使用者"这样的标签和话题、没写要做什么：还差：「你打算自己动手去做的一项研究，写出要做什么」。再答一次，或者写进草稿。
 - H2-1 三样都没写到：还差（任写一样就行）：「要测或量的是什么」、「要问的是谁」、「要数的是什么」。再答一次，或者写进草稿。
-- S1-1 只写了"Secondary"和要查的话题：还差：「一类你打算去查的、别人已经整理好的资料，写出是哪一类」。再答一次，或者写进草稿。
+- S1-1 只写了"Secondary"和要查的话题：还差：「你打算去查的是哪一类资料（别人已经整理好的那种）」。再答一次，或者写进草稿。
 - F1-1 每项都标了同一个重要程度：还差（任写一样就行）：「哪项研究先做、哪项后做」、「哪项研究更要紧、哪项没那么要紧」。再答一次，或者写进草稿。
 
 *（五行全部写完，已授权落地，上线后统一审。本文件为 A2 题库 v1.0.0 落地的唯一交付源。）*

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { getContentPack } from "@/content/registry";
 import { A2_ANSWER_FIXTURES } from "./fixtures/a2-answer-samples";
+import FROZEN from "./fixtures/a2-bank-parts-battle4.json";
 import {
   a2AnswerGateFailures,
   a2IsFalseGreen,
@@ -22,8 +22,10 @@ import {
  * Nothing here computes a gate. It reads each persisted observation and calls
  * a2AnswerGateFailures, a2IsFalseGreen and a2IsTripwireBreak exactly as
  * test/a2-answer-regression.test.ts does when it fires, with the question's
- * clause parts taken from the A2 bank the same way. The record itself is never
- * rewritten.
+ * clause parts as the bank held them when battle 4 was judged (18e069e),
+ * frozen in test/fixtures/a2-bank-parts-battle4.json: the hint gate compares
+ * the shown text with the parts word for word, and A2 fix round 1 (W1, J5)
+ * rewrites some of them. The record itself is never rewritten.
  *
  * It runs on every `npm test`, with no skip: a later change to A2's answer
  * bank or gates that would undo the ruling turns it red. A2_REGATE_OUT=1
@@ -43,8 +45,7 @@ interface PersistedAnswerRecord {
   records: PersistedObservation[];
 }
 
-const pack = getContentPack("A2")!;
-const bank = Object.values(pack.questions.sets).flat();
+const frozenParts: Record<string, { en: string[]; zh: string[] }> = FROZEN.parts;
 
 describe("A2 battle 4, counted as passed by the product owner's ruling", () => {
   it("re-reads the re-fire's record through the production gates: every gate holds on every run", () => {
@@ -71,9 +72,8 @@ describe("A2 battle 4, counted as passed by the product owner's ruling", () => {
           sameQuestionNext: r.sameQuestionNext,
           copyContradicts: r.copyContradicts,
         };
-        const q = bank.find((x) => x.id === f!.questionId)!;
-        const parts: A2ClauseParts | undefined =
-          q.in_answer_parts_en && q.in_answer_parts_zh ? { en: q.in_answer_parts_en, zh: q.in_answer_parts_zh } : undefined;
+        const frozen = frozenParts[f!.questionId];
+        const parts: A2ClauseParts | undefined = frozen ? { en: frozen.en, zh: frozen.zh } : undefined;
         const fs = a2AnswerGateFailures(f!, o, parts);
         if (fs.length > 0) failures.push({ id: r.id, failures: fs });
         if (a2IsFalseGreen(f!, o)) falseGreens.push(r.id);
@@ -93,7 +93,7 @@ describe("A2 battle 4, counted as passed by the product owner's ruling", () => {
             recordLfSha256: lfSha256(RECORD),
             examFiles: Object.fromEntries(EXAM_FILES.map((p) => [p, lfSha256(p)])),
             functions: [
-              "a2AnswerGateFailures (test/helpers/a2-answer-gates.ts), per observation, with the question's clause parts from the A2 bank",
+              "a2AnswerGateFailures (test/helpers/a2-answer-gates.ts), per observation, with the question's clause parts as the A2 bank held them at 18e069e (test/fixtures/a2-bank-parts-battle4.json)",
               "a2IsFalseGreen (test/helpers/a2-answer-gates.ts), per observation",
               "a2IsTripwireBreak (test/helpers/a2-answer-gates.ts), per observation",
             ],

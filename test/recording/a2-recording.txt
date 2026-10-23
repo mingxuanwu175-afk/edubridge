@@ -5196,7 +5196,7 @@ sha256: 32822bff44917527b83139a0b45e37a23ce263ca471f90477dcd632aeb03e74a
 }
 
 == scan.results (runQuickScan output, en then zh) ==
-sha256: 15b618714ce19293af7b03d11813b2588e468a88fa9744c19f918efeb0008a8a
+sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
 {
   "input": "S-span",
   "lang": "en",
@@ -5213,7 +5213,7 @@ sha256: 15b618714ce19293af7b03d11813b2588e468a88fa9744c19f918efeb0008a8a
         "status": "uncertain",
         "confidence": null,
         "source": "ai_downgraded",
-        "rationale": "The sentence this judgment quoted wasn't found in the draft you scanned, so this checkpoint counts as not confirmed.",
+        "rationale": "The sentence quoted for this checkpoint wasn't found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -5298,7 +5298,7 @@ sha256: 15b618714ce19293af7b03d11813b2588e468a88fa9744c19f918efeb0008a8a
         "status": "uncertain",
         "confidence": null,
         "source": "ai_downgraded",
-        "rationale": "这次判断引用的那句话，在扫描的那份草稿里没找到，这一格按没确认算。",
+        "rationale": "引用的那句话在扫描的那份草稿里没找到，这一格整体还没能确认。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -8623,7 +8623,7 @@ sha256: 15b618714ce19293af7b03d11813b2588e468a88fa9744c19f918efeb0008a8a
 }
 
 == scan.viewmodels (buildScanViewModel, and the sentence each row shows) ==
-sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
+sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
 {
   "input": "S-span",
   "lang": "en",
@@ -8633,7 +8633,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -8651,7 +8651,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
-        "rationale": "The sentence this judgment quoted wasn't found in the draft you scanned, so this checkpoint counts as not confirmed.",
+        "rationale": "The sentence quoted for this checkpoint wasn't found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -8748,7 +8748,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -8839,7 +8839,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     ]
   },
   "shown": [
-    "The sentence this judgment quoted wasn't found in the draft you scanned, so this checkpoint counts as not confirmed.",
+    "The sentence quoted for this checkpoint wasn't found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
     "",
     "No plan to look things up was detected.",
     "Nothing was detected about what the research answers will be used for in your design.",
@@ -8855,7 +8855,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -8873,7 +8873,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "status": "uncertain",
         "statusLabel": "完成了一部分",
         "subElements": [],
-        "rationale": "这次判断引用的那句话，在扫描的那份草稿里没找到，这一格按没确认算。",
+        "rationale": "引用的那句话在扫描的那份草稿里没找到，这一格整体还没能确认。",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -8963,7 +8963,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -8995,7 +8995,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -9061,7 +9061,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     ]
   },
   "shown": [
-    "这次判断引用的那句话，在扫描的那份草稿里没找到，这一格按没确认算。",
+    "引用的那句话在扫描的那份草稿里没找到，这一格整体还没能确认。",
     "",
     "没检测到你打算去查的资料。",
     "没检测到研究的答案拿来在设计里做什么。",
@@ -9077,7 +9077,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -9193,7 +9193,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
@@ -9294,7 +9294,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -9403,7 +9403,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -9432,7 +9432,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -9511,7 +9511,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -9627,7 +9627,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
@@ -9728,7 +9728,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -9837,7 +9837,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -9866,7 +9866,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -9945,7 +9945,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -10064,7 +10064,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
@@ -10168,7 +10168,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -10280,7 +10280,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -10309,7 +10309,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -10391,7 +10391,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -10513,7 +10513,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -10620,7 +10620,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -10735,7 +10735,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -10767,7 +10767,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -10849,7 +10849,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -10965,7 +10965,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
@@ -11066,7 +11066,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -11175,7 +11175,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -11204,7 +11204,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -11283,7 +11283,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -11424,7 +11424,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -11531,7 +11531,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -11665,7 +11665,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -11697,7 +11697,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -11779,7 +11779,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -11910,7 +11910,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [
@@ -12029,7 +12029,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -12153,7 +12153,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -12191,7 +12191,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -12279,7 +12279,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -12404,7 +12404,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -12511,7 +12511,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -12629,7 +12629,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -12661,7 +12661,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -12743,7 +12743,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": true,
     "statusLabels": {
@@ -12859,7 +12859,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
@@ -12960,7 +12960,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": true,
     "statusLabels": {
@@ -13069,7 +13069,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -13098,7 +13098,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -13177,7 +13177,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -13293,7 +13293,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -13394,7 +13394,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -13503,7 +13503,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -13532,7 +13532,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -13611,7 +13611,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -13727,7 +13727,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -13828,7 +13828,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -13937,7 +13937,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -13966,7 +13966,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -14045,7 +14045,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -14161,7 +14161,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -14262,7 +14262,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -14371,7 +14371,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -14400,7 +14400,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -14479,7 +14479,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -14604,7 +14604,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -14711,7 +14711,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -14829,7 +14829,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -14861,7 +14861,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -14943,7 +14943,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -15068,7 +15068,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -15175,7 +15175,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -15293,7 +15293,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -15325,7 +15325,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -15407,7 +15407,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -15523,7 +15523,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -15624,7 +15624,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "low_information",
     "degraded": false,
     "statusLabels": {
@@ -15733,7 +15733,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -15762,7 +15762,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -15841,7 +15841,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -15966,7 +15966,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -16073,7 +16073,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16191,7 +16191,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -16223,7 +16223,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -16305,7 +16305,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16430,7 +16430,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -16537,7 +16537,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16655,7 +16655,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -16687,7 +16687,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -16769,7 +16769,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -16894,7 +16894,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -17001,7 +17001,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17119,7 +17119,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -17151,7 +17151,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -17233,7 +17233,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
     "artifact": "Research Plan",
     "unitNoun": "checkpoint",
-    "provenance": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17358,7 +17358,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "pointId": "purpose",
         "order": 4,
         "name": "Why You Need the Answer",
-        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+        "description": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
         "status": "missing",
         "statusLabel": "Not yet",
         "subElements": [],
@@ -17465,7 +17465,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
     "subtitle": "为了做出解决问题的方案，指出需要做哪些一手研究（自己动手做）和二手研究（查资料），并排出先后轻重。",
     "artifact": "研究计划",
     "unitNoun": "检查点",
-    "provenance": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "mode": "full",
     "degraded": false,
     "statusLabels": {
@@ -17583,7 +17583,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       },
       {
@@ -17615,7 +17615,7 @@ sha256: 0324b5be4c5eaa2b74dee20229f7a5b9584fed1dc9ef2bbf232fa89ccf277755
         "question": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         }
       },
       {
@@ -19164,7 +19164,7 @@ sha256: ea3493817b8b8b27bdb7994348d4c3b9bd68cd7069a626069ba51ff8484fc4cb
 }
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: d35d7e656de5404555127e76e1428c85a1ed4bb3c46edc42bab6219692a6bcaf
+sha256: e12c3cd0d4fd9e7cd1ef5d8e8e97c4b9a0ca2edfe43619c57e2e05e45addc3f4
 {
   "scenario": "A-span-from-draft",
   "request": {
@@ -19255,12 +19255,12 @@ sha256: d35d7e656de5404555127e76e1428c85a1ed4bb3c46edc42bab6219692a6bcaf
         "secondary": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         },
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -19392,12 +19392,12 @@ sha256: d35d7e656de5404555127e76e1428c85a1ed4bb3c46edc42bab6219692a6bcaf
         "secondary": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         },
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -19600,12 +19600,12 @@ sha256: d35d7e656de5404555127e76e1428c85a1ed4bb3c46edc42bab6219692a6bcaf
         "secondary": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         },
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -19645,7 +19645,7 @@ sha256: d35d7e656de5404555127e76e1428c85a1ed4bb3c46edc42bab6219692a6bcaf
           "id": "A2.secondary.q01",
           "pointId": "secondary",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         }
       }
     }
@@ -19741,12 +19741,12 @@ sha256: d35d7e656de5404555127e76e1428c85a1ed4bb3c46edc42bab6219692a6bcaf
         "secondary": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         },
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -20126,12 +20126,12 @@ sha256: d35d7e656de5404555127e76e1428c85a1ed4bb3c46edc42bab6219692a6bcaf
         "secondary": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         },
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -20263,12 +20263,12 @@ sha256: d35d7e656de5404555127e76e1428c85a1ed4bb3c46edc42bab6219692a6bcaf
         "secondary": {
           "id": "A2.secondary.q04",
           "text": "如果你为了设计你的产品，去查别人已经整理好的资料，你打算从里面查什么？",
-          "inAnswer": "要从资料里查的是什么。已经查到的结果不算。"
+          "inAnswer": "要从资料里查的是什么（不是已经查到的东西）。"
         },
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -20400,12 +20400,12 @@ sha256: d35d7e656de5404555127e76e1428c85a1ed4bb3c46edc42bab6219692a6bcaf
         "secondary": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         },
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         },
         "priority": {
           "id": "A2.priority.q01",
@@ -20537,12 +20537,12 @@ sha256: d35d7e656de5404555127e76e1428c85a1ed4bb3c46edc42bab6219692a6bcaf
         "secondary": {
           "id": "A2.secondary.q01",
           "text": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
-          "inAnswer": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。"
+          "inAnswer": "你打算去查的是哪一类资料（别人已经整理好的那种）。"
         },
         "purpose": {
           "id": "A2.purpose.q01",
           "text": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
-          "inAnswer": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。"
+          "inAnswer": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。"
         },
         "priority": {
           "id": "A2.priority.q01",

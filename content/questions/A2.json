@@ -251,7 +251,7 @@
         "en": "Secondary research simply means: looking things up in information other people have already put together. To design your product, what kind of source are you going to look things up in?",
         "zh": "Secondary research（二手研究）说的是：去查别人已经整理好的资料。为了设计出你的产品，你打算去哪一类资料里查？",
         "in_answer_en": "one kind of source you plan to look things up in — which kind it is.",
-        "in_answer_zh": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。",
+        "in_answer_zh": "你打算去查的是哪一类资料（别人已经整理好的那种）。",
         "primary_target": "sub:secondary.source_type",
         "targets": [
           "sub:secondary.source_type"
@@ -260,7 +260,7 @@
           "one kind of source you plan to look things up in — which kind it is"
         ],
         "in_answer_parts_zh": [
-          "一类你打算去查的、别人已经整理好的资料，写出是哪一类"
+          "你打算去查的是哪一类资料（别人已经整理好的那种）"
         ],
         "in_answer_parts_rules": [
           {
@@ -274,7 +274,7 @@
         "en": "Suppose that while designing your product, you come across something other people have probably already researched and written down. What kind of source would you look it up in?",
         "zh": "假设设计你的产品时，你碰上一件别人很可能已经研究过、写下来的事。你会去哪一类资料里查？",
         "in_answer_en": "one kind of source you plan to look things up in — which kind it is.",
-        "in_answer_zh": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。",
+        "in_answer_zh": "你打算去查的是哪一类资料（别人已经整理好的那种）。",
         "primary_target": "sub:secondary.source_type",
         "targets": [
           "sub:secondary.source_type"
@@ -283,7 +283,7 @@
           "one kind of source you plan to look things up in — which kind it is"
         ],
         "in_answer_parts_zh": [
-          "一类你打算去查的、别人已经整理好的资料，写出是哪一类"
+          "你打算去查的是哪一类资料（别人已经整理好的那种）"
         ],
         "in_answer_parts_rules": [
           {
@@ -297,7 +297,7 @@
         "en": "Finish this sentence in your own words: \"To design my product, I'll look things up in…\"",
         "zh": "用你自己的话补完这句：「为了设计我的产品，我会去……里查资料。」",
         "in_answer_en": "one kind of source you plan to look things up in — which kind it is.",
-        "in_answer_zh": "一类你打算去查的、别人已经整理好的资料，写出是哪一类。",
+        "in_answer_zh": "你打算去查的是哪一类资料（别人已经整理好的那种）。",
         "primary_target": "sub:secondary.source_type",
         "targets": [
           "sub:secondary.source_type"
@@ -306,7 +306,7 @@
           "one kind of source you plan to look things up in — which kind it is"
         ],
         "in_answer_parts_zh": [
-          "一类你打算去查的、别人已经整理好的资料，写出是哪一类"
+          "你打算去查的是哪一类资料（别人已经整理好的那种）"
         ],
         "in_answer_parts_rules": [
           {
@@ -320,7 +320,7 @@
         "en": "If you look things up for your product in information other people have already put together, what are you going to look for?",
         "zh": "如果你为了设计你的产品，去查别人已经整理好的资料，你打算从里面查什么？",
         "in_answer_en": "what you'll look for. Results you've already found don't count.",
-        "in_answer_zh": "要从资料里查的是什么。已经查到的结果不算。",
+        "in_answer_zh": "要从资料里查的是什么（不是已经查到的东西）。",
         "primary_target": "sub:secondary.what_to_look_up",
         "targets": [
           "sub:secondary.what_to_look_up",
@@ -392,7 +392,7 @@
         "en": "The research in a research plan is done to help you design your product. If research helps you find something out, what will that answer be used for when you design your product?",
         "zh": "研究计划里的研究，是为了设计出你的产品才做的。如果研究帮你弄清了一件事，这个答案会在设计你的产品时拿来做什么？",
         "in_answer_en": "what the answer will help you decide about your product (including sizes and amounts), which option it will help you choose or rule out, or which part of the problem it will help you solve. Note that this is about what the answer is for — not your reason for choosing a research method.",
-        "in_answer_zh": "这个答案会帮你定下产品的哪一样（包括尺寸、数量），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。注意写的是答案拿来做什么，不是选研究方法的理由。",
+        "in_answer_zh": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。",
         "primary_target": "sub:purpose.use_for_solution",
         "targets": [
           "sub:purpose.use_for_solution"
@@ -403,7 +403,7 @@
           "which part of the problem it will help you solve"
         ],
         "in_answer_parts_zh": [
-          "这个答案会帮你定下产品的哪一样（包括尺寸、数量）",
+          "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能）",
           "帮你在几种做法里选出或排除哪一种",
           "帮你解决你要解决的问题的哪一部分"
         ],
@@ -450,7 +450,7 @@
         "en": "Finish this sentence in your own words: \"Once research helps me find out…, I'll be able to decide my product's…\"",
         "zh": "用你自己的话补完这句：「等研究帮我弄清了……，我就能定下我的产品的……」",
         "in_answer_en": "what the answer will help you decide about your product (including sizes and amounts).",
-        "in_answer_zh": "这个答案会帮你定下产品的哪一样（包括尺寸、数量）。",
+        "in_answer_zh": "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能）。",
         "primary_target": "sub:purpose.use_for_solution",
         "targets": [
           "sub:purpose.use_for_solution"
@@ -459,7 +459,7 @@
           "what the answer will help you decide about your product (including sizes and amounts)"
         ],
         "in_answer_parts_zh": [
-          "这个答案会帮你定下产品的哪一样（包括尺寸、数量）"
+          "这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能）"
         ],
         "in_answer_parts_rules": [
           {

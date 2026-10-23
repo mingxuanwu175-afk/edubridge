@@ -18,8 +18,8 @@
     "artifact_zh": "研究计划",
     "unit_noun_en": "checkpoint",
     "unit_noun_zh": "检查点",
-    "provenance_en": "The criterion sentence is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
-    "provenance_zh": "标准原句译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
+    "provenance_en": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it.",
+    "provenance_zh": "页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。",
     "based_on_en": "Based on the official MYP Design assessment criteria, Criterion A.",
     "based_on_zh": "依据官方 MYP Design 评估标准 A。",
     "genre_note_en": "A table or a few paragraphs both work; text inside a screenshot can't be read.",
@@ -28,8 +28,8 @@
     "no_pack_zh": "这一部分暂时只按官方标准检查，本工具还没有收录老师在这一部分的要求。",
     "coverage_note_en": "A green tick on the checklist only means that item is written down. It doesn't mean it's written well, and it isn't your teacher's judgment.",
     "coverage_note_zh": "清单上的绿勾只说明那一样写到了，不说明写得好，也不代表老师的评判。",
-    "limits_note_en": "This tool can't tell whether the research gets done, whether sources are real, whether the ideas are your own, whether each part says enough, whether all the research needed is listed, whether every piece has an order or priority, or whether the plan is laid out as a table or diagram. It can't read screenshots, attachments or links either.",
-    "limits_note_zh": "本工具看不出：研究做没做、资料来源是真是假、是不是你自己想的、写得够不够细、需要的研究列全没有、每项研究都分了先后或轻重没有、计划有没有摆成表格或图；截图、附件和链接里的内容也读不到。",
+    "limits_note_en": "This tool can't tell whether the research gets done, whether sources are real, whether the ideas are your own, whether each item says enough, whether all the research needed is listed, whether every piece of research has its own order or priority, or whether the plan is laid out the way your teacher asks. It can't read screenshots, attachments or links either.",
+    "limits_note_zh": "本工具看不出：研究有没有真去做、资料来源是不是真的、想法是不是你自己的、每一项写得够不够细、需要的研究列全了没有、是不是每一项研究都各排了先后或轻重、计划有没有照老师要的样子摆。截图、附件和链接里的内容，本工具也读不到。",
     "tab_title_en": "EduBridge — A2 Quick Check",
     "tab_title_zh": "EduBridge — A2 快速检查",
     "page_description_en": "Checks your research plan for IB MYP Design Criterion A: what it covers, quoted from your own words, and what isn't confirmed yet.",
@@ -473,7 +473,7 @@
       "estimated_minutes": 1,
       "why_it_matters_en": "Research is there to help you make your product. Saying what an answer will help you decide or choose links the research to your design.",
       "why_it_matters_zh": "研究是为了把你的产品做出来；写清答案会帮你定下什么、选哪种做法，研究才连得上你的设计。",
-      "student_description_en": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or rule out, or a part of the problem it helps you solve.",
+      "student_description_en": "What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve.",
       "student_description_zh": "计划要找的某个答案，在设计你的产品时拿来做什么：帮你定下产品的哪一样，帮你在几种做法里选出或排除哪一种，或者帮你解决问题的哪一部分。",
       "satisfied_test_en": "Within the research plan, the plan says what an answer it is seeking will be used for in developing this product: what the answer will help decide about the product (a feature, a size or an amount), which option it will help choose or rule out, or which part of the problem it will help solve. On the answer path, the student's answers count as part of the research plan. These do not count as a use: saying only that an answer is important or useful; a use that is not about developing this product (a business aim, another project); a use that rests on a result already found ('the research showed X, so the product will be Y'), which is a finding, not a plan; a reason why a research method was chosen; instructions addressed to the reader or a column heading. An answer written next to a planned item (an answers column in the plan, or an answer after a research question) is neither credited nor held against the use stated for that item. If the student's own writing says why an answer matters only in the first three of these ways, with no counting use anywhere, the checkpoint is uncertain. If the plan says nothing anywhere about why any answer is needed, and has at most reasons for choosing methods, instructions or headings, the checkpoint is missing: a reason for choosing a method is about the method, not about the use of the answer.",
       "definition": "purpose — Within the research plan, the plan says what an answer it is seeking\n  will be used for in developing this product: what the answer will help\n  decide about the product (a feature, a size or an amount), which option it\n  will help choose or rule out, or which part of the problem it will help\n  solve.\n  On the answer path, the student's answers count as part of the research\n  plan.\n  These do not count as a use: saying only that an answer is important or\n  useful; a use that is not about developing this product (a business aim,\n  another project); a use that rests on a result already found ('the research\n  showed X, so the product will be Y'), which is a finding, not a plan; a\n  reason why a research method was chosen; instructions addressed to the\n  reader or a column heading.\n  An answer written next to a planned item (an answers column in the plan, or\n  an answer after a research question) is neither credited nor held against\n  the use stated for that item.\n  If the student's own writing says why an answer matters only in the first\n  three of these ways, with no counting use anywhere, the checkpoint is\n  uncertain. If the plan says nothing anywhere about why any answer is needed,\n  and has at most reasons for choosing methods, instructions or headings, the\n  checkpoint is missing: a reason for choosing a method is about the method,\n  not about the use of the answer.",
@@ -575,8 +575,8 @@
     }
   ],
   "task_layer": {
-    "input_guidance_en": "Paste the Research Plan part of your work. If your plan is a table, copy the text from the editable file.",
-    "input_guidance_zh": "把作业里 Research Plan（研究计划）那部分的文字粘贴进来。计划是表格的，从能编辑的文件里选中表格里的文字复制。"
+    "input_guidance_en": "Paste the Research Plan part of your work. If your plan is a table, open the original file it's in (your slides or document) and copy the text in the table.",
+    "input_guidance_zh": "把作业里 Research Plan（研究计划）那部分的文字粘贴进来。如果计划是表格，就打开表格所在的原文件（PPT 或文档），选中表格里的文字复制。"
   },
   "orchestration": {
     "fuse_newly_lit_only": true
