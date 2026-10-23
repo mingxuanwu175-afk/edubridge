@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { labelLine } from "@/lib/labelline";
 
 /**
  * D5 — the teacher layer's own question, opened under one unconfirmed teacher
@@ -12,6 +13,7 @@ import { useState } from "react";
 export function TeacherQuestionCard({
   stem,
   inAnswerLabel,
+  inAnswerLineTemplate,
   inAnswer,
   placeholder,
   submitLabel,
@@ -21,6 +23,8 @@ export function TeacherQuestionCard({
 }: {
   stem: string;
   inAnswerLabel: string;
+  /** A2 fix round 1, U6: "{label} {items}" / 「{label}{items}」 */
+  inAnswerLineTemplate: string;
   inAnswer: string;
   placeholder: string;
   submitLabel: string;
@@ -30,11 +34,14 @@ export function TeacherQuestionCard({
   onSubmit: (text: string) => void;
 }) {
   const [text, setText] = useState("");
+  const line = labelLine(inAnswerLineTemplate, "items", inAnswerLabel);
   return (
     <div className="mt-2 rounded-lg border border-blue-200 bg-white p-3 dark:border-blue-900 dark:bg-neutral-900">
       <p className="text-sm leading-relaxed text-neutral-900 dark:text-neutral-100">{stem}</p>
       <p className="mt-1 text-xs leading-relaxed text-neutral-500">
-        <span className="font-medium">{inAnswerLabel}</span> {inAnswer}
+        <span className="font-medium">{line.head}</span>
+        {inAnswer}
+        {line.tail}
       </p>
       <textarea
         value={text}

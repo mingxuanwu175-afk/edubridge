@@ -928,6 +928,9 @@ export const UiCopySchema = z.object({
     skip_link: z.string(),
     /** S2-P1 裁定 4: label above every question's "what to include" clause */
     in_answer_label: z.string(),
+    /** A2 fix round 1, U6: "{label}…{why}" and "{label}…{items}", the language's own punctuation */
+    why_line_template: z.string(),
+    in_answer_line_template: z.string(),
     all_done_title: z.string(),
     all_done_body: z.string(),
     /** C25: the all-done state when some checkpoint was set aside */

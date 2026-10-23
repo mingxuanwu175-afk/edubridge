@@ -31,6 +31,7 @@ export function TeacherItems({
   noPack,
   answerCaption,
   inAnswerLabel,
+  inAnswerLineTemplate,
   answerPlaceholder,
   onSubmitAnswer,
 }: {
@@ -44,6 +45,7 @@ export function TeacherItems({
   /** "From your answer:" — the official caption, reused (10.5) */
   answerCaption: string;
   inAnswerLabel: string;
+  inAnswerLineTemplate: string;
   answerPlaceholder: string;
   onSubmitAnswer: (itemId: string, text: string) => void;
 }) {
@@ -112,6 +114,7 @@ export function TeacherItems({
                         <TeacherQuestionCard
                           stem={item.question.text}
                           inAnswerLabel={inAnswerLabel}
+                          inAnswerLineTemplate={inAnswerLineTemplate}
                           inAnswer={item.question.inAnswer}
                           placeholder={answerPlaceholder}
                           submitLabel={copy.answer_submit}

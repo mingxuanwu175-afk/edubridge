@@ -61,7 +61,9 @@
     "all_done_set_aside_title": "暂时没有要问的问题了",
     "all_done_set_aside_body": "除了你先放一边的，其余检查点都已确认。",
     "all_done_answers_note": "有的是靠回答确认的，还没从草稿里确认。打开总结，点「插入草稿」，再点「{scan}」。",
-    "all_done_teacher_title": "官方的题问完了，老师的要求还有题"
+    "all_done_teacher_title": "官方的题问完了，老师的要求还有题",
+    "why_line_template": "{label}：{why}",
+    "in_answer_line_template": "{label}{items}"
   },
   "confirmation": {
     "continue_button": "回到清单"

@@ -3,15 +3,19 @@
 import { useEffect, useRef } from "react";
 import type { ScanViewModel } from "@/lib/types";
 import { answerFocusScrolls } from "@/lib/focus";
+import { labelLine } from "@/lib/labelline";
 
 interface Props {
   priority: NonNullable<ScanViewModel["priority"]>;
   question: ScanViewModel["question"];
   recommendLabel: string;
   whyLabel: string;
+  /** A2 fix round 1, U6: the why line, in the language's own punctuation */
+  whyLineTemplate: string;
   questionLabel: string;
   /** S2-P1 ruling 4: the label above every question's "what to include" clause */
   inAnswerLabel: string;
+  inAnswerLineTemplate: string;
   answerPlaceholder: string;
   fixButtonText: string; // pre-filled template
   chooseDifferentLabel: string;
@@ -36,8 +40,10 @@ export function FixNextCard({
   question,
   recommendLabel,
   whyLabel,
+  whyLineTemplate,
   questionLabel,
   inAnswerLabel,
+  inAnswerLineTemplate,
   answerPlaceholder,
   fixButtonText,
   chooseDifferentLabel,
@@ -52,6 +58,8 @@ export function FixNextCard({
   onEditDraft,
 }: Props) {
   const ref = useRef<HTMLTextAreaElement>(null);
+  const why = labelLine(whyLineTemplate, "why", whyLabel);
+  const inAnswer = labelLine(inAnswerLineTemplate, "items", inAnswerLabel);
   // A2 fix round 1, U9: the focus on page load and on a restored session does
   // not move the page; after an answer, a new question is brought into view
   // as before (lib/focus.ts).
@@ -76,8 +84,9 @@ export function FixNextCard({
         {priority.name}
       </h2>
       <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-        <span className="font-medium text-neutral-500 dark:text-neutral-500">{whyLabel}: </span>
+        <span className="font-medium text-neutral-500 dark:text-neutral-500">{why.head}</span>
         {priority.why}
+        {why.tail}
       </p>
 
       {question ? (
@@ -92,8 +101,9 @@ export function FixNextCard({
               with a yes/no clause, and this is what tells the student what a
               complete answer actually contains. */}
           <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-            <span className="font-medium text-neutral-500">{inAnswerLabel}</span>{" "}
+            <span className="font-medium text-neutral-500">{inAnswer.head}</span>
             {question.inAnswer}
+            {inAnswer.tail}
           </p>
           <textarea
             ref={ref}

@@ -219,6 +219,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
       noPack={ui.selector.no_pack}
       answerCaption={ui.checklist.evidence_prefix_answer}
       inAnswerLabel={ui.fixnext.in_answer_label}
+      inAnswerLineTemplate={ui.fixnext.in_answer_line_template}
       answerPlaceholder={ui.fixnext.answer_placeholder}
       onSubmitAnswer={submitTeacherAnswer}
     />
@@ -525,8 +526,10 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 question={active.question}
                 recommendLabel={ui.fixnext.recommend_label}
                 whyLabel={ui.fixnext.why_label}
+                whyLineTemplate={ui.fixnext.why_line_template}
                 questionLabel={ui.fixnext.question_label}
                 inAnswerLabel={ui.fixnext.in_answer_label}
+                inAnswerLineTemplate={ui.fixnext.in_answer_line_template}
                 answerPlaceholder={ui.fixnext.answer_placeholder}
                 fixButtonText={fillTemplate(ui.fixnext.fix_button_template, {
                   name: active.priority.name,
