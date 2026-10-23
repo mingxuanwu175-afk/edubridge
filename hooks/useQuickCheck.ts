@@ -19,6 +19,7 @@ import { ANSWER_CLIENT_TIMEOUT_MS, SCAN_CLIENT_TIMEOUT_MS, TEACHER_CHECK_CLIENT_
 import { scanCacheKey } from "@/lib/scan-cache";
 import { celebrationStep } from "@/lib/celebrate";
 import { DEFAULT_BOARD } from "@/lib/boards";
+import { normalizeForSpan } from "@/lib/rules/normalize";
 
 /**
  * Front-end state machine (TECH_SPEC §6).
@@ -69,7 +70,9 @@ export interface QuickCheckState {
   /**
    * Every answer attempt this session, grouped by checkpoint. `text` is the
    * full verbatim answer; `span` is the server-verified excerpt that carried
-   * the checkpoint (null for attempts that did not confirm it).
+   * the checkpoint (null for attempts that did not confirm it), set on the
+   * answer that holds it — which may be an earlier one than the answer that
+   * completed the checkpoint (A2 fix round 1, U2a).
    */
   answers: Record<
     string,
@@ -524,18 +527,28 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
       // Verbatim answer log for the submit read — every attempt, the
       // student's own words, never rewritten. The verified span records
       // WHICH sentences carried the checkpoint (the green part).
-      const answers = {
-        ...state.answers,
-        [r.pointId]: [
-          ...(state.answers[r.pointId] ?? []),
-          {
-            questionId,
-            text: action.answerText,
-            span: r.updatedRow?.en.evidenceQuote ?? null,
-            at: new Date().toISOString(),
-          },
-        ],
-      };
+      const own: QuickCheckState["answers"][string] = [
+        ...(state.answers[r.pointId] ?? []),
+        { questionId, text: action.answerText, span: null, at: new Date().toISOString() },
+      ];
+      // A2 fix round 1, U2a: the highlight goes on the answer that holds the
+      // quote. The judge reads a checkpoint's answers together, so the quote
+      // may come from an earlier one, and the server takes its carry anchor
+      // from that answer (newest first, app/api/answer/route.ts): a student
+      // who inserts the highlighted answer must keep the tick on the next scan.
+      const quote = r.updatedRow?.en.evidenceQuote ?? null;
+      if (quote) {
+        const needle = normalizeForSpan(quote);
+        let holder = own.length - 1;
+        for (let i = own.length - 1; i >= 0; i--) {
+          if (needle && normalizeForSpan(own[i].text).includes(needle)) {
+            holder = i;
+            break;
+          }
+        }
+        own[holder] = { ...own[holder], span: quote };
+      }
+      const answers = { ...state.answers, [r.pointId]: own };
 
       // The board takes the answer as an INPUT to the merge, never as the world
       // (lib/subdisplay.ts). This is the single store the dots, the sentences
@@ -1015,6 +1028,23 @@ export function celebrationFocusTarget(
  * function submitAnswer sends. It reads official fields only and hands them to
  * buildOfficialAnswerBody, whose input type cannot carry the teacher block.
  */
+/**
+ * J3②: the satisfied checkpoints' sentence anchors, echoed to the server on a
+ * scan as previousAssessments — the server decides carry. Exported so a test
+ * can check carry through the request the page actually sends.
+ */
+export function previousAssessmentsOf(state: QuickCheckState) {
+  return Object.entries(state.carryAnchors)
+    .filter(([id]) => state.statuses[id] === "satisfied")
+    .map(([pointId, a]) => ({
+      pointId,
+      status: "satisfied" as const,
+      evidenceQuote: a.evidenceQuote,
+      evidenceSentence: a.evidenceSentence,
+      contentVersion: a.contentVersion,
+    }));
+}
+
 export function officialAnswerBody(state: QuickCheckState, criterionId: string, mock: boolean) {
   const active = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);
   const pointId = active.priority?.pointId ?? "";
@@ -1274,15 +1304,7 @@ export function useQuickCheck(
       // previousAssessments with sentence anchors — the server decides carry.
       const knownStatuses: Record<string, PointStatus> = {};
       for (const id of state.skipped) knownStatuses[id] = "skipped";
-      const previousAssessments = Object.entries(state.carryAnchors)
-        .filter(([id]) => state.statuses[id] === "satisfied")
-        .map(([pointId, a]) => ({
-          pointId,
-          status: "satisfied" as const,
-          evidenceQuote: a.evidenceQuote,
-          evidenceSentence: a.evidenceSentence,
-          contentVersion: a.contentVersion,
-        }));
+      const previousAssessments = previousAssessmentsOf(state);
       const mock = new URLSearchParams(window.location.search).has("mock");
       const body = {
         criterionId,
