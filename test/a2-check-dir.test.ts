@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -47,5 +47,20 @@ describe("a2-check.mjs dir=<batch directory>", () => {
     // the A1 mean is the A2 build's gate; in another round's directory it is transcribed, not a gate
     expect({ ...meanGate, recordOnly: undefined, note: undefined }).toEqual({ ...archivedMean, recordOnly: undefined, note: undefined });
     expect(meanGate.recordOnly).toBe(true);
+  });
+
+  // The closing review (A2 fix round 1) found the test above cannot tell the directory's files from the
+  // archive's, since they are byte-identical copies: here the directory's prediction carries a marker and
+  // its meter one call fewer, so reading the archive's instead turns this red.
+  it("reads the directory's own meter and prediction, not the archive's", () => {
+    const dir = mkdtempSync(join(tmpdir(), "a2-check-own-"));
+    const prediction = JSON.parse(readFileSync(`${ARCHIVE}/prediction-a1-scan.json`, "utf8"));
+    writeFileSync(join(dir, "prediction-a1-scan.json"), JSON.stringify({ ...prediction, marker: "this directory's" }));
+    const meter = readFileSync(`${ARCHIVE}/a1-scan.meter.jsonl`, "utf8").trimEnd().split("\n");
+    writeFileSync(join(dir, "a1-scan.meter.jsonl"), meter.slice(0, -1).join("\n") + "\n");
+    execFileSync("node", ["scripts/bench/a2-check.mjs", `dir=${dir}`, `a1-scan=${archived["a1-scan"].file}`], { stdio: "pipe" });
+    const out = JSON.parse(readFileSync(join(dir, "check.json"), "utf8")).battles["a1-scan"];
+    expect(out.prediction.marker).toBe("this directory's");
+    expect(out.meter.calls).toBe(archived["a1-scan"].meter.calls - 1);
   });
 });

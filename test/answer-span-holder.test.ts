@@ -121,7 +121,10 @@ describe("U2a · the quote sits in the earlier answer", () => {
 
   it("inserting the highlighted answer keeps the tick on the next scan; the other answer would not", async () => {
     const s = await quoteInFirst();
-    const [entry] = listed(s);
+    // the entry that carries the highlight, not merely the first one listed: since U2b an answer that only
+    // lit a part is listed too, so "first" no longer means "highlighted" (closing review, A2 fix round 1)
+    const entry = listed(s).find((e) => e.span !== null)!;
+    expect(entry.text).toBe(FIRST);
     const highlighted = planInsert(s.draft, entry.text, null);
     expect(highlighted.kind).toBe("insert");
     const withHighlighted = highlighted.kind === "insert" ? highlighted.next : s.draft;

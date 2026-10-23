@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getContentPack } from "@/content/registry";
 import { buildChrome } from "@/lib/chrome";
-import { INPUT_CHAR_LIMIT } from "@/lib/limits";
+import { INPUT_CHAR_LIMIT, truncateInput } from "@/lib/limits";
 import { scanTail, truncationLine } from "@/lib/scan-tail";
 
 /**
@@ -28,6 +28,25 @@ describe("U14 · where the scan stops", () => {
   it("Chinese: no space in the last 30 characters, so the last 12 characters", () => {
     const text = "我".repeat(INPUT_CHAR_LIMIT - 20) + "第一个研究问题是书桌应该多高才适合学生写作业再往后是别的";
     expect(scanTail(text)).toBe("…书桌应该多高才适合学生写");
+  });
+
+  // The closing review (A2 fix round 1) found nothing tying the quote to the cut the scan route really
+  // makes (truncateInput, lib/limits.ts): scanTail cuts on its own. The quote must be the end of exactly the
+  // text the route keeps, whitespace folded, less the lone half of a pair that the route keeps and the quote
+  // drops (half a character cannot be shown).
+  it("quotes the end of exactly the text the scan route keeps", () => {
+    const texts = [
+      `${filler(INPUT_CHAR_LIMIT - 38)}first research question: how high is the desk in\tcentimetres for each pupil`,
+      "我".repeat(INPUT_CHAR_LIMIT - 20) + "第一个研究问题是书桌应该多高才适合学生写作业再往后是别的",
+      `${filler(INPUT_CHAR_LIMIT - 20)}one\t\ttwo\nthree\r\nfour five six seven eight nine ten`,
+      `${"b".repeat(INPUT_CHAR_LIMIT - 1)}😀 and more text after the cut`,
+    ];
+    for (const text of texts) {
+      const kept = truncateInput(text).text.replace(/[\ud800-\udbff]$/, "");
+      const flat = kept.replace(/\s+/g, " ").trimEnd();
+      const quoted = scanTail(text).slice(1);
+      expect(flat.endsWith(quoted), quoted).toBe(true);
+    }
   });
 
   it("a cut through a surrogate pair drops the lone half", () => {

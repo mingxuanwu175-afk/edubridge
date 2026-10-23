@@ -174,8 +174,15 @@ describe("land-copy-batch: one declaration per old→new pair", () => {
     expect(changes).toHaveLength(1);
     expect(changes[0].from).toBe(JSON.stringify(SHARED));
     for (const c of CELLS) expect(changes[0].why).toContain(`${c}.elements_unlinked`);
-    // the counts are the base's own totals, and the line is really in the base recordings
-    expect(Object.values(changes[0].count).some((n) => n > 0)).toBe(true);
+    // the counts are the base's own totals, and the line is really in the base recordings. The closing review
+    // (A2 fix round 1) found the old "counted only A1's two recordings" defect unpinned: the line is in all
+    // four at the base, so every one of them must be counted
+    expect(changes[0].count).toEqual({
+      "test/recording/a1-recording.txt": 84,
+      "test/recording/a1-replay.txt": 167,
+      "test/recording/a2-recording.txt": 46,
+      "test/recording/a2-replay.txt": 430,
+    });
     for (const [f, n] of Object.entries(changes[0].count)) {
       const base = execFileSync("git", ["show", `18e069e:${f}`], { maxBuffer: 1 << 27 }).toString("utf8");
       expect(base.split(changes[0].from).length - 1).toBe(n);

@@ -128,6 +128,19 @@ describe("J1 · rows it leaves as they were", () => {
     expect(r.a.rationaleKey).toMatch(/span_verification_failed$/);
     expect("rationaleAfter" in r.en).toBe(false);
   });
+  // The closing review (A2 fix round 1) found the A1 case below never reaches the rule (A1 has no
+  // template_echo and that scan is a cold start), so nothing showed that the declaration gates J1: this is
+  // A2's own pack with only the declaration taken out.
+  it("A2 without the declaration: the reason-code sentence alone, no template line after it", () => {
+    const undeclared = structuredClone(A2);
+    delete (undeclared.criterion.judgment_rules as Record<string, unknown>).template_echo_after_base;
+    const r = scan(undeclared, "questions", { verdict: "missing", code: "template_echo" });
+    expect(r.a.reasonCode).toBe("template_echo");
+    expect(r.a.rationaleKey).toBe("questions.reason_codes.template_echo");
+    expect("rationaleAfter" in r.en).toBe(false);
+    expect("rationaleAfter" in r.zh).toBe(false);
+    expect(checklistRowRationale(r.en)).toBe(echo("en", "questions"));
+  });
   it("A1, which does not declare it: the reason-code sentence alone, no new key", () => {
     const A1 = getContentPack("A1")!;
     const cp = A1.criterion.checkpoints.find((c) => Object.keys(A1.feedback.rationale.en[c.id] ?? {}).length > 0)!;
