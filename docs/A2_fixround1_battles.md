@@ -429,3 +429,64 @@ The fire began at 06:14 UTC and ran to the end in 697 s; not PARTIAL. The firing
 **Batch JC is done.** Every batch fired this round now counts as passed:
 - JA's A2 scan battle, by the product owner's ruling;
 - JA's A1 scan battle and JC's A2 answer battle, on every gate.
+
+## Go-live (order section 11)
+
+**The conditions, checked before the push.** Section 11 makes a batch that passed by ruling wait for the product owner's 「可以上线」. His words of about 13:34 (above) settled that for this round: JA's A2 scan battle counts as passed, and go-live follows once JA's A1 scan battle and JC pass as section 11 counts them.
+- **Batches.**
+  - JA's A2 scan battle passed by his ruling.
+  - JA's A1 scan battle and JC held every gate.
+  - JB was withdrawn by addendum 1 and never fired; addendum 1 item 6 counts it as withdrawn, not as failed.
+- **Checks.**
+  - Full suite: 2,814 passed, 10 skipped.
+  - `tsc`: no errors.
+  - Lint: no errors. Its 8 warnings are all on lines last changed before this round, in August and September.
+  - `next build`: built.
+- **Held lines.** Handled as section 9 item 3 says; the closing report lists them first.
+- **The closing report's adversarial fact check.** Done: 57 proposed, 42 confirmed and changed, 15 refuted.
+
+**The push.**
+- On 2026-10-23 at 15:35 Singapore time, `main` was pushed as a plain fast-forward: `fe235e5..8da84c6`, 47 commits. `origin/main` was an ancestor of `HEAD`, and nothing was forced.
+- Before it, each of the 47 commits was scanned on its own. Its added lines were checked against the privacy name list and the three money words.
+  - No name hit.
+  - One money-word line, in `b479164`: the order's own rules block, quoting the rule that bans those words.
+- After it, the four checks above ran again on `8da84c6` and gave the same results.
+
+**The live check** (https://edubridge-weld.vercel.app). It used exam drafts and test text written for this check, nothing else. Every item on section 11's list that landed was checked, in English and in Chinese:
+1. **The walkthrough's states, replayed on the live site** (15:36–15:41).
+   - It ran the same 25 scenes in the same four runs: English desktop light, English phone dark, Chinese desktop dark, Chinese phone light. Each scene was reached as the walkthrough reached it: a reducer-state snapshot injected into sessionStorage, then the student's clicks, in headless Chrome.
+   - All 100 page probes are identical to the walkthrough's. The walkthrough ran on the production build of `432c931`; from `432c931` to `8da84c6`, only docs and screenshots changed.
+   - Covered: U1, U2 (both answers listed), U3, U4, U5, U6, U7, U9, U10, U12, U13, U14 (the shared paste line), U15, U16, U17, J1 and J5, plus A1's question card and Summary.
+2. **"Insert into draft", pressed** (U2; the same four runs, no model call).
+   - On U2b's Summary, both answers went into the draft once each, as their own paragraphs at the end. Both buttons then read "Inserted." / 「已插入。」.
+   - On U2a's Summary, the one answer listed, the one holding the quote, went in once.
+3. **Flows with real model calls** (15:43–15:45; English desktop light, Chinese phone dark). All 12 calls returned 200: 8 to `/api/analyze`, 4 to `/api/answer`.
+   - **A1, exam `F4_full_pass`.**
+     - The first screen opens at the top (U9).
+     - The scan confirms all five. The card reads "Nothing left to answer" and has no answers note, so it has no button, as U4 specifies.
+     - The Summary shows the all-confirmed line. Under the draft box is the no-answers hint, "Edit your draft here, then scan again." (U3).
+   - **A1, test text leaving two checkpoints open.**
+     - One test answer to Justification's question came back "Not confirmed yet", with the line saying what is still open.
+     - That answer confirmed nothing, so the Summary shows the no-answers hint (U3) and says to start with Justification. Its Chinese line still has the space registered as R29.
+   - **A2, exam `A2-F1_ceiling_full_plan`.** All five confirmed, with every dot named beside it (U16). The two limit lines show, and the A2 all-confirmed Summary carries the no-answers hint (U3).
+   - **A2, test text with one research question.**
+     - The low-information banner shows.
+     - Primary Research was chosen out of turn and answered "Look it up online." / 「上网查一查。」. It came back "Not confirmed yet", with the definition line (U17).
+     - Why You Need the Answer's card shows J5's clause (J5).
+   - **In Chinese**, the cards have no space after 「回答里说清：」 (U6), and the A2 tab title is 「EduBridge — A2 快速检查」 (U7).
+   - **A long paste** (constructed text past 4,000 characters) shows the shared paste line, since U14's own line was withdrawn.
+   - **The part picker** shows U13's note.
+   - **"My school isn't listed"**: the selector row reads "Official criteria | My school isn't listed" / 「官方标准｜我的学校不在列表里」 (U10).
+   - **A1 works as before** in both languages: first screen, scan, answer, Summary.
+4. **The served HTML** (U7, U8).
+   - `/`, `/?board=A2` and `/?board=A2&lang=zh` each serve the placeholder, with no paste box, in the first frame.
+   - Their titles are "EduBridge — A1 Quick Check", "EduBridge — A2 Quick Check" and 「EduBridge — A2 快速检查」.
+
+**Not checked, because nothing landed:**
+- J3 (addendum 1; R19);
+- U11 (addendum 1; R20);
+- U14's own line (withdrawn, `24af3ce`; R19).
+
+The live screenshots are kept outside the repository; U12's show a teacher's name.
+
+This record is a commit of its own. It goes out with the next push, as `18e069e` did.
