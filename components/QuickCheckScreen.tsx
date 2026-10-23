@@ -118,7 +118,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
   // Round 4: the teacher selection. Ids only, so one catalog validates it for
   // both languages. A chosen teacher with no pack for this board is the C12
   // fallback: official only, decided here from the catalog.
-  const { selection, choose, ready } = useTeacherSelection(chrome.en.teacherCatalog);
+  const { selection, notListed, choose, chooseNotListed, ready } = useTeacherSelection(chrome.en.teacherCatalog);
   const { taskId: activeTaskId, noPack } = activeTeacher(selection, teacherCatalog);
   useEffect(() => {
     if (ready && state.teacher.taskId !== activeTaskId) {
@@ -205,9 +205,11 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
       copy={ui.selector}
       catalog={teacherCatalog}
       selection={selection}
+      notListed={notListed}
       noPack={noPack}
       variant={variant}
       onChoose={choose}
+      onNotListed={chooseNotListed}
     />
   );
   const teacherBlock = (items: typeof teacherItems) => (

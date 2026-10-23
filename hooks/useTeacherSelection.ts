@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { SELECTION_KEY } from "./useQuickCheck";
-import { validateSelection, type TeacherCatalogVM, type TeacherSelection } from "@/lib/teacher-view";
+import { NOT_LISTED, readStoredSelection, type TeacherCatalogVM, type TeacherSelection } from "@/lib/teacher-view";
 
 /**
  * The teacher selection (round 4, 10.1): its own sessionStorage key, checked
@@ -35,25 +35,21 @@ export function useTeacherSelection(catalog: TeacherCatalogVM) {
   const raw = useSyncExternalStore(subscribe, readStored, () => null);
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
 
-  const selection = useMemo(() => {
-    if (!raw) return null;
-    try {
-      return validateSelection(JSON.parse(raw), catalog);
-    } catch {
-      return null;
-    }
-  }, [raw, catalog]);
+  const { selection, notListed } = useMemo(() => readStoredSelection(raw, catalog), [raw, catalog]);
 
-  const choose = useCallback((next: TeacherSelection | null) => {
-    memory = next ? JSON.stringify(next) : null;
+  const store = useCallback((value: string | null) => {
+    memory = value;
     try {
-      if (next) sessionStorage.setItem(SELECTION_KEY, JSON.stringify(next));
+      if (value) sessionStorage.setItem(SELECTION_KEY, value);
       else sessionStorage.removeItem(SELECTION_KEY);
     } catch {
       // storage unavailable: the in-memory copy above carries it
     }
     for (const l of listeners) l();
   }, []);
+  const choose = useCallback((next: TeacherSelection | null) => store(next ? JSON.stringify(next) : null), [store]);
+  // A2 fix round 1, U10: "My school isn't listed", kept in this tab only
+  const chooseNotListed = useCallback(() => store(JSON.stringify(NOT_LISTED)), [store]);
 
-  return { selection, choose, ready };
+  return { selection, notListed, choose, chooseNotListed, ready };
 }

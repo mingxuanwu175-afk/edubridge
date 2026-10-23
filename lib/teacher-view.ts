@@ -123,6 +123,31 @@ export function validateSelection(raw: unknown, catalog: TeacherCatalogVM): Teac
 }
 
 /**
+ * A2 fix round 1, U10: "My school isn't listed" is kept under the selection's
+ * own key, in this tab only, as this marker. Nothing is sent anywhere: the
+ * check runs on the official criteria, as with no selection at all. Choosing
+ * a school afterwards overwrites it.
+ */
+export const NOT_LISTED = { notListed: true } as const;
+
+/** The stored value read back: a validated choice, the marker, or nothing. */
+export function readStoredSelection(
+  raw: string | null,
+  catalog: TeacherCatalogVM
+): { selection: TeacherSelection | null; notListed: boolean } {
+  if (!raw) return { selection: null, notListed: false };
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (value && typeof value === "object" && (value as { notListed?: unknown }).notListed === true) {
+      return { selection: null, notListed: true };
+    }
+    return { selection: validateSelection(value, catalog), notListed: false };
+  } catch {
+    return { selection: null, notListed: false };
+  }
+}
+
+/**
  * Which teacher pack is in force for this board. A chosen task with no pack
  * for this board is the C12 case: the check runs on the official criteria
  * only, decided here from the catalog (the server's no_pack is the backstop).
@@ -372,9 +397,13 @@ export function teacherProgress(items: TeacherItemVM[], t: TeacherSlice): { met:
 export function selectorRow(
   selection: TeacherSelection | null,
   catalog: TeacherCatalogVM,
-  copy: { collapsed: string; expand: string; change: string; chip_official: string; chip_template: string },
-  variant: "input" | "chip"
+  copy: { collapsed: string; expand: string; change: string; chip_official: string; chip_template: string; chip_not_listed: string },
+  variant: "input" | "chip",
+  notListed = false
 ): { line: string | null; chip: string | null; button: string } {
+  // A2 fix round 1, U10: after "My school isn't listed" the folded row says
+  // so, and the button reads Change, as it does once a teacher is chosen.
+  if (notListed && !selection) return { line: null, chip: copy.chip_not_listed, button: copy.change };
   const hasTeacher = Boolean(selection?.taskId);
   const showLine = variant === "input" && !hasTeacher;
   return {

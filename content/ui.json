@@ -180,7 +180,8 @@
     "chip_template": "Official criteria | {school} | {task}",
     "no_pack": "This teacher has no extra requirements for this part, so this check uses the official criteria only.",
     "done": "Done",
-    "not_listed": "My school isn't listed"
+    "not_listed": "My school isn't listed",
+    "chip_not_listed": "Official criteria | My school isn't listed"
   },
   "teacher": {
     "heading": "Your teacher also asked for",

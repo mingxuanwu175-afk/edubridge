@@ -22,23 +22,28 @@ export function TeacherSelector({
   copy,
   catalog,
   selection,
+  notListed,
   noPack,
   variant,
   onChoose,
+  onNotListed,
 }: {
   copy: UiCopy["selector"];
   catalog: TeacherCatalogVM;
   selection: TeacherSelection | null;
+  /** A2 fix round 1, U10: "My school isn't listed" was chosen in this tab */
+  notListed: boolean;
   /** C12: the chosen teacher's notes do not cover this board */
   noPack: boolean;
   variant: "input" | "chip";
   onChoose: (next: TeacherSelection | null) => void;
+  onNotListed: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
   const panelId = useId();
   const toggle = useRef<HTMLButtonElement>(null);
   const school = catalog.schools.find((s) => s.id === selection?.schoolId) ?? null;
-  const row = selectorRow(selection, catalog, copy, variant);
+  const row = selectorRow(selection, catalog, copy, variant, notListed);
 
   const close = () => {
     setExpanded(false);
@@ -121,16 +126,18 @@ export function TeacherSelector({
                   </button>
                 ))}
                 {/* F7: a student from another school needs a way out that does
-                    not ask them to name their school. Nothing is collected. */}
+                    not ask them to name their school. Nothing is collected.
+                    U10: it now stays chosen, in this tab only. */}
                 <button
                   type="button"
+                  aria-pressed={notListed && !school}
                   onClick={() => {
-                    onChoose(null);
+                    onNotListed();
                     close();
                   }}
-                  className={option(false)}
+                  className={option(notListed && !school)}
                 >
-                  {radio(false)}
+                  {radio(notListed && !school)}
                   <span className="min-w-0 break-words">{copy.not_listed}</span>
                 </button>
               </div>
