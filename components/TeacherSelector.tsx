@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import type { UiCopy } from "@/lib/types";
-import { selectSchool, selectorRow, type TeacherCatalogVM, type TeacherSelection } from "@/lib/teacher-view";
+import { noPackTag, selectSchool, selectorRow, type TeacherCatalogVM, type TeacherSelection } from "@/lib/teacher-view";
 
 /**
  * The teacher selector (round 4, 10.1; fix round F7).
@@ -157,20 +157,26 @@ export function TeacherSelector({
                   >
                     <span className="min-w-0 break-words">{copy.teacher_none}</span>
                   </button>
-                  {school.tasks.map((t) => (
-                    <button
-                      key={t.id}
-                      type="button"
-                      aria-pressed={selection?.taskId === t.id}
-                      onClick={() => {
-                        onChoose({ schoolId: school.id, taskId: t.id });
-                        close();
-                      }}
-                      className={option(selection?.taskId === t.id)}
-                    >
-                      <span className="min-w-0 break-words">{t.name}</span>
-                    </button>
-                  ))}
+                  {school.tasks.map((t) => {
+                    const tag = noPackTag(catalog, t.id, copy.no_pack_tag);
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        aria-pressed={selection?.taskId === t.id}
+                        onClick={() => {
+                          onChoose({ schoolId: school.id, taskId: t.id });
+                          close();
+                        }}
+                        className={option(selection?.taskId === t.id)}
+                      >
+                        <span className="min-w-0 break-words">
+                          {t.name}
+                          {tag && <span className="block text-xs text-neutral-500 dark:text-neutral-400">{tag}</span>}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               ) : (
                 <p className="mt-2 text-sm text-neutral-500">{copy.choose_school_first}</p>

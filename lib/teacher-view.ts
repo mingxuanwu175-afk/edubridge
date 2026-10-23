@@ -161,6 +161,16 @@ export function activeTeacher(
   return { taskId: selection.taskId, noPack: false };
 }
 
+/**
+ * A2 fix round 1, U12: the small line under a teacher whose notes do not
+ * cover this board, shown before it is chosen. Three testers chose their own
+ * teacher on A2 and only then read that the check stays on the official
+ * criteria. Same test as activeTeacher's no-pack case: no catalog items.
+ */
+export function noPackTag(catalog: TeacherCatalogVM, taskId: string, tag: string): string | null {
+  return catalog.items[taskId] ? null : tag;
+}
+
 /** C10 / C11. The "Change" button is separate and never part of this text. */
 export function chipText(
   selection: TeacherSelection | null,

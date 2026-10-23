@@ -1072,6 +1072,8 @@ export const UiCopySchema = z.object({
     not_listed: z.string(),
     /** A2 fix round 1, U10: the folded row once that way out was taken */
     chip_not_listed: z.string(),
+    /** A2 fix round 1, U12: under a teacher whose notes do not cover this part */
+    no_pack_tag: z.string(),
     done: z.string(),
   }),
   /** Round 4 (D4, D5): the teacher block, its legend and its questions (C13-C19, C24, C30-C33). */

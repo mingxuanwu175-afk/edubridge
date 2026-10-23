@@ -181,7 +181,8 @@
     "no_pack": "这位老师在这一部分没有额外要求，这次只按官方标准检查。",
     "done": "完成",
     "not_listed": "我的学校不在列表里",
-    "chip_not_listed": "官方标准｜我的学校不在列表里"
+    "chip_not_listed": "官方标准｜我的学校不在列表里",
+    "no_pack_tag": "这一部分只按官方标准"
   },
   "teacher": {
     "heading": "你老师另外要求的",
