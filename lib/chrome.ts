@@ -41,6 +41,18 @@ export function buildTeacherCatalog(criterionId: string, lang: "en" | "zh"): Tea
 }
 
 /**
+ * A2 fix round 1, U13: Criterion A has four parts. While fewer are registered,
+ * a board that declares the note names the parts this tool checks, from the
+ * registry, so a student does not wonder whether the others are checked
+ * somewhere else. A count, never a board id (test/boards.test.ts).
+ */
+const CRITERION_A_PARTS = 4;
+export function partsNote(template: string | undefined, ids: readonly string[], join: string): string | null {
+  if (!template || ids.length >= CRITERION_A_PARTS) return null;
+  return fillTemplate(template, { parts: ids.join(join) });
+}
+
+/**
  * The page's metadata for this board (A2 code order, item 5): its tab title and
  * description in the URL's language, when the board declares them. A board
  * that does not (A1) gets nothing, so app/layout.tsx's title and description
@@ -60,10 +72,13 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
   const zh = lang === "zh";
   // A2 fix round 1, U7: the title the tab takes on an in-page language switch
   const tabTitle = zh ? d.tab_title_zh : d.tab_title_en;
+  // A2 fix round 1, U13: absent where the board declares none (A1)
+  const parts = partsNote(zh ? d.parts_note_zh : d.parts_note_en, listCriterionIds(), ui.submit.names_join);
   return {
     ...(tabTitle ? { tabTitle } : {}),
     // A2 fix round 1, U16: the board's switch, absent where it is not set (A1)
     ...(d.dot_names_inline ? { dotNames: true as const } : {}),
+    ...(parts ? { partsNote: parts } : {}),
     title: zh ? d.label_zh : d.label_en,
     subtitle: zh ? d.subtitle_zh : d.subtitle_en,
     provenance: zh ? d.provenance_zh : d.provenance_en,

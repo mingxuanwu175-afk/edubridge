@@ -37,7 +37,9 @@
     "degraded_note_en": "AI checking didn't run this time, so this part's checkpoints couldn't be checked. Scan again later.",
     "degraded_note_zh": "AI 检查这次没能用上，这一部分的检查点都没能检查。稍后再扫描一次。",
     "solid_dots_when_satisfied": true,
-    "dot_names_inline": true
+    "dot_names_inline": true,
+    "parts_note_zh": "本工具现在只查 Criterion A 的 {parts}。",
+    "parts_note_en": "For now this tool checks only {parts} of Criterion A."
   },
   "naming_policy": {
     "forbidden_display_strings": [

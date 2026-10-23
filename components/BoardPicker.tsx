@@ -12,6 +12,8 @@ interface Props {
   /** the board this page is checking */
   current: string;
   lang: "en" | "zh";
+  /** A2 fix round 1, U13: which parts this tool checks, under the note (lib/chrome.ts partsNote) */
+  partsNote?: string | null;
 }
 
 /**
@@ -21,7 +23,7 @@ interface Props {
  * from the last board comes along. With one board registered it renders
  * nothing, so A1's page is unchanged until a second board exists.
  */
-export function BoardPicker({ copy, boards, current, lang }: Props) {
+export function BoardPicker({ copy, boards, current, lang, partsNote = null }: Props) {
   const [open, setOpen] = useState(false);
   const listId = useId();
   if (boards.length <= 1) return null;
@@ -67,6 +69,7 @@ export function BoardPicker({ copy, boards, current, lang }: Props) {
             ))}
           </ul>
           <p className="mt-2 text-xs leading-relaxed text-neutral-500">{copy.note}</p>
+          {partsNote && <p className="mt-1 text-xs leading-relaxed text-neutral-500">{partsNote}</p>}
           <button
             type="button"
             onClick={() => setOpen(false)}

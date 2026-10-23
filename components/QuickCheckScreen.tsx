@@ -72,6 +72,8 @@ export interface ChromeCopy {
   tabTitle?: string;
   /** A2 fix round 1, U16: each dot named on the checklist, the map's dots green. Absent on A1. */
   dotNames?: true;
+  /** A2 fix round 1, U13: which parts this tool checks, in the part picker. Absent on A1. */
+  partsNote?: string;
   boards: { id: string; label: string }[];
   ui: UiCopy;
 }
@@ -109,6 +111,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
     coverageNote,
     limitsNote,
     dotNames,
+    partsNote,
     ui,
   } = chrome[state.lang];
   // the reducer records which request failed; it is worded here, in the
@@ -284,7 +287,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
             {title}
           </h1>
           <p className="mt-1 text-sm leading-relaxed text-neutral-500">{subtitle}</p>
-          <BoardPicker copy={ui.board} boards={boards} current={board} lang={state.lang} />
+          <BoardPicker copy={ui.board} boards={boards} current={board} lang={state.lang} partsNote={partsNote ?? null} />
         </div>
         {/* W1: a pure client re-render — both languages are already in state,
             so the toggle cannot reach the server and therefore cannot move a
