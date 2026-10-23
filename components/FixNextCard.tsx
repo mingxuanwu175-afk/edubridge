@@ -21,6 +21,8 @@ interface Props {
   chooseDifferentLabel: string;
   skipLabel: string;
   reviseAction: string;
+  /** U9: the student has moved the card since the page loaded (QuickCheckScreen); only then may a fresh card scroll */
+  studentMoved: boolean;
   answerDraft: string;
   busy: boolean;
   onAnswerChange: (text: string) => void;
@@ -49,6 +51,7 @@ export function FixNextCard({
   chooseDifferentLabel,
   skipLabel,
   reviseAction,
+  studentMoved,
   answerDraft,
   busy,
   onAnswerChange,
@@ -62,18 +65,19 @@ export function FixNextCard({
   const inAnswer = labelLine(inAnswerLineTemplate, "items", inAnswerLabel);
   // A2 fix round 1, U9: the focus on page load and on a restored session does
   // not move the page; after an answer, a new question is brought into view
-  // as before (lib/focus.ts).
+  // as before (lib/focus.ts). After an answer this card has just mounted again
+  // (the result panel stood in its place), so `studentMoved` decides its first run.
   const lastQuestion = useRef<string | null>(null);
   useEffect(() => {
     const key = `${priority.pointId}|${question?.id ?? ""}`;
-    const scroll = answerFocusScrolls(lastQuestion.current, key);
+    const scroll = answerFocusScrolls(lastQuestion.current, key, studentMoved);
     lastQuestion.current = key;
     if (window.matchMedia("(pointer: fine)").matches) {
       ref.current?.focus(scroll ? undefined : { preventScroll: true });
     } else if (scroll) {
       ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
-  }, [priority.pointId, question?.id]);
+  }, [priority.pointId, question?.id, studentMoved]);
 
   return (
     <section className="rounded-xl border-2 border-blue-200 bg-white p-5 shadow-sm dark:border-blue-900 dark:bg-neutral-900">

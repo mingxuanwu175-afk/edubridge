@@ -40,6 +40,7 @@ function card(lang: "en" | "zh") {
         chooseDifferentLabel: "",
         skipLabel: "",
         reviseAction: "",
+        studentMoved: false,
         answerDraft: "",
         busy: false,
         onAnswerChange: noop,

@@ -239,6 +239,11 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
     />
   );
   const [gapPickerOpen, setGapPickerOpen] = useState(false);
+  // A2 fix round 1, U9: whether the student has moved the answer card since the
+  // page loaded or a session was restored. The card unmounts while a result
+  // panel or the Summary takes its place, so a card that mounts after one of
+  // these actions must still bring its question into view (lib/focus.ts).
+  const [studentMoved, setStudentMoved] = useState(false);
   // F8: after a scan the results replace the paste screen further down the
   // page; on a phone the student was left looking at the old scroll position.
   // Only a scan the student pressed scrolls — never a restored session.
@@ -434,6 +439,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 copiedNote={ui.submit.copied_note}
                 backLabel={ui.submit.back_button}
                 onPickGap={(pointId) => {
+                  setStudentMoved(true);
                   dispatch({ type: "CLOSE_SUBMIT" });
                   dispatch({ type: "CHOOSE_GAP", pointId });
                 }}
@@ -467,7 +473,10 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
               <ConfirmationPanel
                 text={confirmation}
                 continueLabel={ui.confirmation.continue_button}
-                onContinue={() => dispatch({ type: "ACK_CONFIRM" })}
+                onContinue={() => {
+                  setStudentMoved(true);
+                  dispatch({ type: "ACK_CONFIRM" });
+                }}
               />
             ) : activeParked && active.priority ? (
               <section className="rounded-xl border-2 border-neutral-300 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900">
@@ -530,7 +539,10 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 <div className="mt-4 flex flex-wrap items-center gap-4">
                   <button
                     type="button"
-                    onClick={() => dispatch({ type: "ACK_REVISE" })}
+                    onClick={() => {
+                      setStudentMoved(true);
+                      dispatch({ type: "ACK_REVISE" });
+                    }}
                     className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
                   >
                     {reviseCard.button}
@@ -538,6 +550,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                   <button
                     type="button"
                     onClick={() => {
+                      setStudentMoved(true);
                       dispatch({ type: "ACK_REVISE" });
                       dispatch({ type: "EDIT_DRAFT" });
                     }}
@@ -565,6 +578,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 chooseDifferentLabel={ui.fixnext.choose_different}
                 skipLabel={ui.fixnext.skip_link}
                 reviseAction={ui.revise.action}
+                studentMoved={studentMoved}
                 answerDraft={state.answerDraft}
                 busy={state.phase === "verifying"}
                 onAnswerChange={(text) => dispatch({ type: "SET_ANSWER_DRAFT", text })}
@@ -644,6 +658,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 rows={view.rows}
                 activePointId={active.priority?.pointId ?? null}
                 onPick={(pointId) => {
+                  setStudentMoved(true);
                   dispatch({ type: "CHOOSE_GAP", pointId });
                   setGapPickerOpen(false);
                 }}
@@ -709,7 +724,10 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 skippedAction={ui.checklist.skipped_action}
                 activePointId={active.priority?.pointId ?? null}
                 animateReveal={state.phase === "reviewing"}
-                onPick={(pointId) => dispatch({ type: "CHOOSE_GAP", pointId })}
+                onPick={(pointId) => {
+                  setStudentMoved(true);
+                  dispatch({ type: "CHOOSE_GAP", pointId });
+                }}
                 coverageNote={coverageNote}
                 limitsNote={limitsNote}
                 dotNames={dotNames}
@@ -787,6 +805,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 confirmLabel={ui.skip_dialog.confirm_button}
                 onKeep={() => setSkipTarget(null)}
                 onConfirm={() => {
+                  setStudentMoved(true);
                   dispatch({ type: "SKIP_POINT", pointId: skipTarget.pointId });
                   setSkipTarget(null);
                 }}
