@@ -149,7 +149,7 @@ Every gate below is transcribed from the gates the runner computed at firing and
 **Recorded, not predicted.** Against the accepted battle 3 record, run by run, 13 of 885 cell-runs differ, on 10 cells, all inside the gates except the broken one:
 - `A2-F4.questions`: U U U → S U U;
 - `A2-F7b.purpose`: U M U → U U U;
-- `A2-F14.priority`: S S S → S S U;
+- `A2-F14.priority`: S S S → S S U. Run 3 came back with the cause `span_verification_failed`: its failed quote joins the rank words "High", "Medium" and "Low" with tabs, J2's shape, with no bar (the closing report, section 4; R16);
 - `A2-F23.questions`: M U M → M M U;
 - `A2-F26.primary`: M M M → M U M;
 - `A2-F28.questions`: M U U → U U U;

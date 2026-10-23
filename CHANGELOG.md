@@ -4,6 +4,64 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### A2 FIX ROUND 1: what seven AI testers hit on A2, fixed or registered (2026-10-23)
+
+Ledger: docs/A2_fixround1_battles.md
+
+**Sources.** The architect's order `docs/A2_fixround1_order.md` (third version) and its addendum 1. Walkthrough: `docs/A2_fixround1_walkthrough.md`. Closing report: `docs/A2_fixround1_closing_report.md`.
+
+**Release.** The product owner typed each step in the builder's chat on 2026-10-23:
+- about 09:12: the release, with five consents;
+- 11:49: addendum 1;
+- about 13:34: his ruling on batch JA.
+
+**What the testers hit, and what changed** ("shared" means A1 changes too):
+- **Hollow dots on complete rows** (Amara, Leo). On A2 every reported dot of a complete row is now solid (U1).
+- **The Summary lost an answer** (Leo). An answer that only lit a part was missing from it. The order's own review also found that the highlight could sit on an answer without the quote, so inserting it could lose the tick on the next scan.
+  - The highlight now goes on the answer that holds the quote (U2a). Shared.
+  - Answers that lit a part are listed, with what they confirmed when sent (U2b). Shared.
+- **The Summary spoke of answers no one had given** (Sophie). Its two lines now follow what the Summary holds (U3). Shared.
+- **"Open the Summary" with nothing to press** (Jun, Amara, Leo, Kai). The card has a "Go to Summary" button (U4). Shared.
+- **A long Chinese quote pushed the map sideways** (小雨). It is clipped at 24 characters (U5). Shared.
+- **A half-width colon and a stray space in Chinese.** Both lines are built from copy templates (U6). Shared.
+- **The tab title stayed English in Chinese.** On A2 it follows the language (U7).
+- **A blank paste screen flashed when switching parts** (Sophie, Jun). A placeholder holds until the saved session is read (U8). Shared.
+- **The page opened scrolled to the middle** (Amara). It loads at the top, and a new question after an answer is still brought into view (U9, with the closing review's follow-up). Shared.
+- **"My school isn't listed" did nothing visible** (Amara, Omar, Jun, Sophie). It now shows and stays chosen (U10). Shared.
+- **A teacher with no notes for this part, found out only after choosing** (Leo, 小雨, Sophie). The teacher is tagged before choosing (U12).
+- **Unsure whether A3 and A4 were checked somewhere else** (Kai, Sophie). The part picker says which parts this tool checks (U13).
+- **A Chinese answer left in an English draft was mentioned only under each answer, far down the Summary** (小雨); the dialog and the all-confirmed block said nothing. A line in that block now says so (U15), also when the inserted answers make a short draft look mixed (the closing review).
+- **Six of seven testers could not read the dots.** On A2 every checklist dot is named beside it, and the Summary map's solid dots turn the checklist's green (U16).
+- **"Look it up online" under Primary Research got back only a part's name** (Omar). The miss card shows what primary and secondary research are (U17).
+- **"Wording from the template…" read as an accusation** (Amara, Omar). The row now says first what is really missing (J1, a judgment change).
+- **Clause words testers stumbled on.**
+  - In English (Leo, Omar, Kai, Jun): "rule out", "(including sizes and amounts)", and, for Leo, "Results you've already found don't count". These are now plainer English clauses and one plainer stem (J5, a judgment change).
+  - In Chinese (小雨): the rows behind them, now plainer (W1).
+  - The question master is at v2b.
+- **The copy.** The lines of batches 11 and 11b that passed the truth check landed word for word, authorised to land and reviewed after launch. Not landed:
+  - five batch-11 lines and batch 11b's closing line, held by the truth check;
+  - U14's paste-screen line, withdrawn after the closing review.
+
+**Not done this round**, each registered:
+- J3: an inserted answer past 4,000 characters, kept by carry (R19).
+- U11: the pointer line (R20).
+- U14's paste-screen line, withdrawn after the closing review found it false as written (R19).
+- R1–R32 in the closing report.
+
+**Battles** (transcribed, not recomputed):
+- **JA · A2 scan ×3:** 278, 276 and 277 of 285. Every gate held except one ★2 flip: `A2-F43.questions` came back missing, satisfied, missing, on requests byte-identical to the accepted battle 3 and to live. Counted as passed by the product owner's ruling; a model-side finding (R27).
+- **JA · A1 scan ×3:** every gate held, 83 of 85 on every run.
+- **JC · A2 answer ×3:** every gate held. This was the third fire. The first two ended PARTIAL when "still missing" hint calls slowed past their 8 s limit; judge calls kept their usual speed, and the API status page reported no incident.
+
+**What the walkthrough and the closing review caught:**
+- The no-key walkthrough: A1's degraded rows assert absences that rules alone never detected (R28), and an approved Chinese line carries a stray space (R29). Both are registered.
+- U9 never scrolled after an answer: fixed.
+- U14's line was false as written: withdrawn.
+- U15's check hid itself on short drafts: fixed. The shared per-answer reminder has the same flaw: registered (R31).
+- Five tests could not catch the regression they named: each now fails on it.
+- No unit test reaches U4's button: it was clicked in headless Chrome instead (R32).
+- A latent gap on the Summary: registered (R30).
+
 ### A2 · Research Plan, the second board: content, five battles, walkthrough, re-read (2026-10-18)
 
 The architect's A2 content order (third version) with its addenda 1 to 9.
