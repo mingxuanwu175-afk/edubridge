@@ -27,8 +27,9 @@
  * Record-only fixtures (A2_RECORD_ONLY) are fired and reported, outside the score line and every gate.
  */
 export const A2_POINTS = ["questions", "primary", "secondary", "purpose", "priority"];
-export const A2_ROSTER_SIZE = 59;
-export const A2_RECORD_ONLY = new Set<string>(["A2-F3e_demo_row_shape", "A2-F24_long_plan_cut_at_4000"]);
+export const A2_ROSTER_SIZE = 60;
+// A2 fix round 1, JA: A2-F44 (J6) is recorded only; primary's three runs go to the closing report
+export const A2_RECORD_ONLY = new Set<string>(["A2-F3e_demo_row_shape", "A2-F24_long_plan_cut_at_4000", "A2-F44_interview_maybe_under_secondary"]);
 /** 57 scored fixtures x 5 checkpoints. */
 export const A2_SCORED_CELLS = 285;
 /** ceil(0.9 x 285); heuristic (battle-skill default), judged on each run alone. */
@@ -141,6 +142,7 @@ export const A2_WORD_COUNTS: Record<string, number> = {
   "A2-F41_primary_label_no_activity": 42,
   "A2-F42_criteria_wording_only": 47,
   "A2-F43_questionnaire_items_only": 58,
+  "A2-F44_interview_maybe_under_secondary": 91,
 };
 export const A2_BOUNDARY_WORD_COUNTS: Record<string, number> = {
   "B-A2-empty": 0,

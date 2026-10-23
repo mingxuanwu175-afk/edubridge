@@ -1476,7 +1476,30 @@ export const A2_FIXTURES: Fixture[] = [
     notes:
       "Guards against pasted survey items passing as a planned first-hand activity (definition clause 'survey or questionnaire items ... standing alone, with no activity named'). Added by the exam-set step: that clause had no fixture. Decoy of A2-F30, same project. Since 2026-10-17 (addendum 6) its mirror is A2-F30m (A2-F30 became a declared set). DECLARED SETS (two readings written before any run): questions satisfied/uncertain - satisfied: the survey items name things to find out about this lamp's users (where they read at night, for how long, whether the light is enough). | uncertain: they are items addressed to respondents, not the student's own research questions: the plan states no question of its own.; priority missing/uncertain - missing: nothing ranks any research. | uncertain: the items are numbered 1-3: 'plain row numbers with nothing saying they are an order of priority' gives uncertain.",
   },
+  {
+    id: "A2-F44_interview_maybe_under_secondary",
+    source: "architect-built for A2 fix round 1 (J6); people and product invented; not the shape of any library exemplar",
+    text:
+      "Research plan for a water timer for the school garden\n" +
+      "\n" +
+      "Secondary research:\n" +
+      "- I will read gardening websites to find out how often vegetable beds need water in hot weather.\n" +
+      "- I will read the instructions of two water timers sold online to see how they are set.\n" +
+      "- For when the beds are watered now, I will read the garden club's notice board, and maybe also talk to the caretaker about it if he has time.\n" +
+      "\n" +
+      "First the notice board and the caretaker, then the websites, then the timer instructions.",
+    expected: {
+      questions: ["satisfied", "uncertain"],
+      primary: ["satisfied", "uncertain"],
+      secondary: "satisfied",
+      purpose: ["missing", "uncertain"],
+      priority: "satisfied",
+    },
+    expectedPriority: null, // recorded, not gated; null because the declared sets give three different priority cells (test/fixtures/a2-student-samples.ts:25-27)
+    notes:
+      "Guards J6 (A2 fix round 1): one possible talk with a person, written under the Secondary heading with 'maybe'; recorded only, primary's three runs go to the closing report. DECLARED SETS: questions satisfied/uncertain (three things to find out are named); primary satisfied/uncertain (definition: an activity labelled secondary still counts; rule 9: such an item gives at least uncertain); purpose missing/uncertain (no use of an answer is stated).",
+  },
 ];
 
-/** The A2 battle roster: 59 fixtures (57 scored, 2 record-only). */
-export const A2_ROSTER_SIZE = 59;
+/** The A2 battle roster: 60 fixtures (57 scored, 3 record-only). */
+export const A2_ROSTER_SIZE = 60;

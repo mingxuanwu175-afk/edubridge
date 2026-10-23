@@ -25,7 +25,7 @@ import { fpSatisfiedFailures, hardGateFailures, type FixtureRun } from "./gates"
  * come from ./gates.ts.
  *
  *   score line      each run, cells inside their expectation ≥ A2_PASS_LINE of
- *                   A2_SCORED_CELLS (the two record-only fixtures not counted)
+ *                   A2_SCORED_CELLS (the three record-only fixtures not counted)
  *   FP gate         no unexpected satisfied on the A2_FP_GATE fixtures
  *   hard gates      the bank's per-fixture gates
  *   exact           every cell of an A2_EXACT fixture inside its expectation

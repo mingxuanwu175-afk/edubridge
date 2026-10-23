@@ -97,6 +97,9 @@ describe("A2 replay of the accepted battles' raw replies", () => {
     expect(scanBattle.rawVerdicts.length).toBe(3);
     for (const [i, run] of scanBattle.rawVerdicts.entries()) {
       for (const f of A2_FIXTURES) {
+        // A2 fix round 1, JA: only the fixtures this record has (A2-F44 came after it);
+        // a null value is the battle's no-call path and is replayed as such
+        if (!Object.hasOwn(run, f.id)) continue;
         const raw = run[f.id];
         for (const lang of ["en", "zh"] as const) {
           // null = the battle made no call (the low-information path): replay that path
