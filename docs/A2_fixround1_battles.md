@@ -294,3 +294,60 @@ The manifest lists every file.
 | 4 · attribution | A1's recording and replay were byte-identical on every commit of this round, so the one cell outside the control column is sampling variance. |
 
 **Batch JA is done.** The A2 scan battle counts as passed by the product owner's ruling, and the A1 scan battle held every gate. JC is next.
+
+## Batch JC (J5) · prediction (written before firing; also `test/results/a2/fixround1/jc/prediction-a2-answer.json`)
+
+**What changed for the judge and the hint.** J5 (`6b9ee4a`) lands batch 11's nine English rows word for word: the clause and parts of `A2.secondary.q04`, `A2.purpose.q01`, `q02` and `q03`, and the stem of `A2.purpose.q02`, where "choose or rule out" becomes "choose or drop". The question-bank master is now v2b (sha256 `23563a04…`, checked against the staging file before the swap).
+- **The part numbering is unchanged.** `test/j5-part-mapping.test.ts` pins three things: the counts as at `18e069e`, the rules, and what each position means in both languages. It was red on the bank before J5 and is green after; it was also shown to catch a dropped part, a changed rule and two swapped parts.
+- **The judge reads only the stem** (`test/route-stem-only.test.ts`), and its system prompt is pinned and unchanged (`test/prompt-dump.test.ts`).
+- **The requests, measured.** A temporary test captured the verbatim judge and hint requests that the real `/api/answer` route sends for all 96 exams. The model was mocked so that every judgment is a plain miss, which makes the route send the hint call wherever it sends one after a miss. Compared with `01f06f7`, the commit battle 4's accepted re-fire was fired on:
+  - before J5 (`927a846`): every request byte-identical;
+  - after J5 (`6b9ee4a`), judge requests: only `A2-FA64_w1-2_rule_out` and `A2-FA65_w1-2_method_reason` differ, the two exams that ask `A2.purpose.q02`;
+  - after J5, hint requests: 17 exams ask one of the four questions. The 16 of them that make a hint call differ (`A2-FA50`, `-FA53`, `-FA60` to `-FA71`, `-FA115`); `A2-FA93`, a re-answer, makes none;
+  - no other exam's request moved.
+
+**Gates, every observation on every run.** The runner computes them with `test/helpers/a2-answer-gates.ts`, unchanged, and persists them before anything is asserted:
+- status AND cause for the 93 exams whose `expect` is not null; a changed value is a break (the order's section 9 item 1);
+- the sub-element sets and floors;
+- the hint floor (`hint.never`: a part the answers already give is never listed) and the host's hint rules;
+- no sentence contradicting its cause;
+- false greens and tripwire breaks, named on their own.
+
+Recorded only: `hint.expect` (`a2HintAsExpected`), the empty-list rate, and the three record-only exams (`A2-FA47`, `A2-FA67`, `A2-FA92`).
+
+**The exams J5 reaches**, with what battle 4's accepted re-fire returned:
+- **The judge's request changes.**
+  - `A2-FA64` → satisfied (S S S there). Its answer says "rule out a clamp base"; the stem now says "choose or drop".
+  - `A2-FA65` → missing, hint part 1 (M M M there, part 1 on every run).
+- **Only the hint's request changes**, and it is sent only after a miss:
+  - `A2-FA53` (M ×3, part 1); `A2-FA63` (M ×3, parts 1–3); `A2-FA67b` (M ×3, part 1); `A2-FA68` (M ×3, parts 2 and 3); `A2-FA69` (M ×3, parts 1–3); `A2-FA71` (M ×3, parts 2 and 3);
+  - the exams expected satisfied make no hint call: `A2-FA50`, `-FA60`, `-FA61`, `-FA62`, `-FA66`, `-FA70`, `-FA93`, `-FA115`. Their hint floors can break only if their verdict breaks first.
+- **`A2-FA67_w1-3_first_blank_only`** (record only, W1-3).
+  - Its judge request is unchanged: W1-3's stem is not reworded.
+  - Predicted: satisfied on most runs, as in battle 4 (5 of 6).
+  - On a miss, the hint call reads the new clause; whatever it lists is recorded.
+
+**Predictions.**
+1. Zero failed calls and no `no_time`; 288 judge calls (96 × 3).
+2. Hint calls: battle 4's re-fire made 132 on these judge requests (94 of 96 identical). Six exams can move the count while every gate holds:
+   - four moved it there: `A2-FA25` (1 call of 3), `A2-FA28` (2 of 3), `A2-FA47` (2 of 3), `A2-FA67` (1 of 3);
+   - two made no call there and make one whenever their own dot does not come back present: `A2-FA26`, `A2-FA46`.
+
+   Every other exam made the same calls on every run, 126 in all. So **126 to 144**; outside that range is outside this prediction. This count is recorded, not a gate.
+3. Every gate green on every run: no false green and no tripwire break.
+4. Recorded only. The bands are declared from battle 4's re-fire, where 92 of 129 observations and 28 of 132 calls fell this way:
+   - `a2HintAsExpected` true on between 3 in 5 and 4 in 5 of the observations that expect a hint and reach the call;
+   - an empty list on between 1 in 6 and 1 in 3 of the calls.
+5. Three runs, fixed. No re-run; no change to an exam set, an expectation, a definition or a gate.
+
+**Attribution, declared now.**
+- 94 exams send the judge battle 4's requests byte for byte, so a verdict outside its expectation there is the model's sampling or drift, not J5.
+- On `A2-FA64` and `A2-FA65`, J5's stem is the only change.
+- A hint pick that differs is recorded, not gated. A hint floor that breaks is a break, whatever its cause.
+- Any broken gate stops the batch (the order's section 9 item 1): no re-run. The facts, the sentence a student would see, the options and their consequences go to the architect.
+
+**Families.** Only the A2 answer family fires. J5 does not touch the scan path, because the scan prompt reads no question. It does not touch A1 either: A1's code and content are unchanged and A1's recordings are byte-identical, so no A1 answer battle (the order).
+
+**Command.** Firing conditions: one writer, a clean tree, no `MOCK_MODE`, the meter absent before firing. A one-exam smoke (`A2-FA65`) goes first, with its own column and meter, outside the repository.
+
+`BENCH_COLUMN=fr1-jc-a2-answer BENCH_METER_OUT=test/results/a2/fixround1/jc/a2-answer.meter.jsonl RUN_A2_ANSWER_BATTLE=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-answer-regression.test.ts`
