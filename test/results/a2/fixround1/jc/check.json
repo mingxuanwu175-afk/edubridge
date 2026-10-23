@@ -1,0 +1,123 @@
+{
+  "dir": "test/results/a2/fixround1/jc",
+  "generatedFrom": {
+    "a2-answer": "test/results/a2/fixround1/jc/a2-answer-2026-10-23T06-14-34-953Z.json"
+  },
+  "battles": {
+    "a2-answer": {
+      "file": "test/results/a2/fixround1/jc/a2-answer-2026-10-23T06-14-34-953Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "gateDefinition": "A2 answer: a2AnswerGateFailures empty for every observation on every run (status AND cause, sub-element sets and floors, the 「19细」 floor, the host's hint rules, no contradicting sentence); false greens and tripwire breaks named on their own; a2HintAsExpected recorded only",
+        "failures": [],
+        "falseGreens": [],
+        "tripwireBreaks": []
+      },
+      "hintStats": {
+        "made": 131,
+        "ok": 131,
+        "emptyList": 29,
+        "notMade": {
+          "not_missing": 134,
+          "point_lit": 8,
+          "answered_this_generation": 6,
+          "cause": 9
+        }
+      },
+      "hostGates": {
+        "columnNamesOnly": [
+          "A2-FA89_f1-1_levels_on_area_names run 1",
+          "A2-FA89_f1-1_levels_on_area_names run 2",
+          "A2-FA89_f1-1_levels_on_area_names run 3"
+        ],
+        "clearedOnMiss": [
+          "A2-FA05_q1-2_one_thing run 1: sub:questions.two_unknowns",
+          "A2-FA11_q1-1_draft_item_outside_plan run 1: sub:questions.two_unknowns",
+          "A2-FA89_f1-1_levels_on_area_names run 1: sub:priority.order",
+          "A2-FA05_q1-2_one_thing run 2: sub:questions.two_unknowns",
+          "A2-FA11_q1-1_draft_item_outside_plan run 2: sub:questions.two_unknowns",
+          "A2-FA89_f1-1_levels_on_area_names run 2: sub:priority.order",
+          "A2-FA05_q1-2_one_thing run 3: sub:questions.two_unknowns",
+          "A2-FA11_q1-1_draft_item_outside_plan run 3: sub:questions.two_unknowns",
+          "A2-FA89_f1-1_levels_on_area_names run 3: sub:priority.order"
+        ]
+      },
+      "observations": 288,
+      "meter": {
+        "meta": [
+          {
+            "head": "000f4b5b1443dc4729dbfa4abac5f88fb107f302",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 419,
+        "kinds": {
+          "answer": 288,
+          "hint": 131
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 7830,
+        "msMedian": 1619,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a2-answer",
+        "batch": "A2 fix round 1, JC (J5)",
+        "writtenBeforeFiring": true,
+        "runner": "test/a2-answer-regression.test.ts",
+        "runs": 3,
+        "predictions": {
+          "failedCalls": 0,
+          "noTime": 0,
+          "judgeCalls": 288,
+          "hintCalls": "126-144 (recorded, not a gate): 132 in battle 4's re-fire; A2-FA25, -FA28, -FA47, -FA67 moved it there, A2-FA26 and -FA46 can add calls",
+          "gates": {
+            "status and cause for the 93 exams whose expect is not null, every run": "pass",
+            "sub-element sets and floors": "pass",
+            "hint floor (hint.never) and the host's hint rules": "pass",
+            "no sentence contradicting its cause": "pass",
+            "false greens": 0,
+            "tripwire breaks": 0
+          },
+          "recordOnly": {
+            "a2HintAsExpected": "between 3 in 5 and 4 in 5 of the observations that expect a hint and reach the call",
+            "emptyList": "between 1 in 6 and 1 in 3 of the hint calls",
+            "A2-FA67_w1-3_first_blank_only": "judge request unchanged (W1-3's stem not reworded): satisfied on most runs, as in battle 4 (5 of 6); on a miss the hint reads the new clause, recorded",
+            "A2-FA47 and A2-FA92": "recorded as battle 4's ruling set them"
+          },
+          "j5Reach": {
+            "judgeRequestChanged": [
+              "A2-FA64_w1-2_rule_out (expected satisfied; S S S in battle 4's re-fire)",
+              "A2-FA65_w1-2_method_reason (expected missing, hint part 1; M M M there)"
+            ],
+            "hintRequestChangedOnly": "17 exams ask A2.secondary.q04 or A2.purpose.q01-q03; the 16 that make a hint call differ, A2-FA93 (a re-answer) makes none"
+          }
+        },
+        "measured": "verbatim judge and hint requests from the real /api/answer route (model mocked to a plain miss), all 96 exams: identical to 01f06f7 before J5 (927a846); after J5 (6b9ee4a) the judge requests differ only for A2-FA64 and A2-FA65, the hint requests only for the 16 exams that ask the four reworded questions and make a hint call",
+        "varianceBase": "battle 4's accepted re-fire, test/results/a2/a2-answer-2026-10-17T17-30-21-269Z.json, re-read under the product owner's ruling (addendum 8): no failure, no false green, no tripwire break",
+        "attribution": "94 exams send the judge battle 4's requests byte for byte: a verdict outside its expectation there is sampling or drift, not J5; on A2-FA64 and A2-FA65 J5's stem is the only change; any broken gate stops the batch, no re-run"
+      }
+    }
+  },
+  "wireMismatch": []
+}

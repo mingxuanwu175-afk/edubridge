@@ -380,3 +380,52 @@ The restart began at 06:02 UTC, about a minute and a half after the first fire s
 - **Files.** The record and meter moved, bytes unchanged, to `test/results/a2/fixround1/jc/partial-2/`, with a manifest.
 
 **Next.** The same prediction, the whole battle again, as the rule says. First a one-exam smoke (`A2-FA04`, the exam whose hint just timed out), with its own column and meter outside the repository, to see that hint calls are back to their usual speed (median 1.39 s in the first fire).
+
+### Waiting for the hint calls to recover, then the smoke
+
+**The first smoke.** At 06:03 UTC the smoke on `A2-FA04` timed out on its hint call as well (8,014 ms); its judge call took 2.3 s. The status page of the API reported no incident that day.
+
+**A diagnostic, not a battle.** The real route built `A2-FA04`'s hint request (the judge mocked to a plain miss), and that exact request was sent once with a 60 s ceiling. It came back in 5.1 s, with 14 output tokens, no thinking, and a valid pick. So the call was slow, not hung.
+
+**The latency watch.** The same request was then probed every two minutes, until three probes in a row came back under 3 s:
+
+| time (UTC) | ms |
+|---|---|
+| 06:05 | 4,925 |
+| 06:07 | 4,717 |
+| 06:09 | 1,924 |
+| 06:11 | 1,791 |
+| 06:14 | 1,439 |
+
+**The second smoke.** Run on `A2-FA04` again, it passed. The judge call took 6.3 s and the hint call 1.2 s. The verdict was missing with no cause, the hint picked part 2, and no gate failed.
+
+### Result of the third fire (fired 2026-10-23 on `000f4b5`; product code and prediction those of `df54fe4`), transcribed from `test/results/a2/fixround1/jc/check.json`: EVERY GATE HELD
+
+The fire began at 06:14 UTC and ran to the end in 697 s; not PARTIAL. The firing conditions held: one writer, a clean judgment tree, no `MOCK_MODE`, the meter absent before firing.
+- The runner's record and its report moved, bytes unchanged, from `test/results/a2/` to `test/results/a2/fixround1/jc/` (record sha256 `8850a4a4…`).
+- The meter was written in place.
+- `node scripts/bench/a2-check.mjs dir=test/results/a2/fixround1/jc a2-answer=…` wrote `check.json`.
+- The folder's manifest lists every file.
+
+| prediction | result |
+|---|---|
+| 1 · zero failed calls, no `no_time`; 288 judge calls | **Held.** 419 calls: 288 judge, 131 hint. 0 failed, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. Slowest 7.8 s, median 1.6 s. The meter's header: head `000f4b5`, judgment tree clean, host `api.anthropic.com`, key from `.env.local`. |
+| 2 · hint calls 126 to 144 | **Held: 131.** Not made: 134 not a plain miss, 8 own dot lit, 6 re-answer, 9 a cause. |
+| 3 · every gate green on every run | **Held.** No failing observation on any of the 288; no false green; no tripwire break. |
+| 4 · recorded only: `a2HintAsExpected` between 3 in 5 and 4 in 5; an empty list between 1 in 6 and 1 in 3 | **Both inside:** 95 of the 130 hint-expecting observations that reached the call (0.73); an empty list on 29 of the 131 calls (0.22). |
+| the host gates, transcribed | Gate 6 (column names only): `A2-FA89`, all three runs. Gate 7 cleared a dot on 9 observations: `A2-FA05`, `A2-FA11` and `A2-FA89` on every run. |
+
+**The exams J5 reaches.**
+- **The judge's request changed.**
+  - `A2-FA64`: satisfied ×3, as before.
+  - `A2-FA65`: missing ×3; the hint picked part 1 on every run, now shown as "which option the answer will help you choose or drop".
+- **Only the hint's request changed.** Every verdict is as before.
+  - Picks as in battle 4's re-fire: `A2-FA53` part 1; `A2-FA63` and `A2-FA69` parts 1–3; `A2-FA67b` part 1; `A2-FA71` parts 2 and 3 (its expectation lists 1–3; recorded only, as there).
+  - One pick moved: `A2-FA68` now picks parts 1–3 on every run (parts 2 and 3 in battle 4's re-fire), which is what its expectation lists.
+- **`A2-FA67`** (record only): satisfied ×3, as predicted.
+
+**Against battle 4's re-fire.** Of the 288 verdicts, 2 differ, both on record-only exams: `A2-FA47` run 1 and `A2-FA67` run 1, each missing then and satisfied now. Every gated exam returned the verdict it returned there.
+
+**Batch JC is done.** Every batch fired this round now counts as passed:
+- JA's A2 scan battle, by the product owner's ruling;
+- JA's A1 scan battle and JC's A2 answer battle, on every gate.
