@@ -19,16 +19,28 @@
  * Meter files: test/results/a2/<battle>.meter.jsonl (the commands in section 7).
  * A record whose stamped model or effort differs from what the meter saw on
  * the wire is listed under `wireMismatch` — an instrument stop.
+ *
+ *   node scripts/bench/a2-check.mjs dir=test/results/a2/fixround1/<batch> <battle>=<results file> …
+ *
+ * dir= (A2 fix round 1, T2): a later round's batch directory. Meters
+ * (<battle>.meter.jsonl) and predictions (prediction-<battle>.json) are read
+ * from it and check.json is written to it, so the A2 build's
+ * test/results/a2/check.json is never rewritten. There the A1 mean is
+ * transcribed only: it was the A2 build's gate, and A1's gates in another
+ * round are docs/TESTING.md's, persisted per run by the A1 runner.
  */
 import fs from "node:fs";
 
 const BATTLES = ["a1-scan", "a1-answer", "a2-scan", "a2-answer", "a2-boundary"];
-const D = "test/results/a2";
+const DEFAULT_D = "test/results/a2";
+let D = DEFAULT_D;
 const A1_MEAN_THRESHOLD = 81.0;
 
 const files = {};
 for (const arg of process.argv.slice(2)) {
-  const [k, v] = arg.split("=");
+  const at = arg.indexOf("=");
+  const [k, v] = at < 0 ? [arg, ""] : [arg.slice(0, at), arg.slice(at + 1)];
+  if (k === "dir" && v) { D = v; continue; }
   if (!BATTLES.includes(k) || !v) {
     console.error(`usage: node scripts/bench/a2-check.mjs <battle>=<results file> …  (battles: ${BATTLES.join(", ")})`);
     process.exit(2);
@@ -85,7 +97,7 @@ function prediction(battle) {
   return fs.existsSync(p) ? readJson(p) : null;
 }
 
-const check = { generatedFrom: files, battles: {} };
+const check = { ...(D !== DEFAULT_D ? { dir: D } : {}), generatedFrom: files, battles: {} };
 
 // ── A1 scan (test/regression.test.ts, unchanged): its persisted gates, the mean gate, the control column ──
 if (files["a1-scan"]) {
@@ -116,7 +128,13 @@ if (files["a1-scan"]) {
     file: files["a1-scan"],
     stamped: { model: r.model, effort: r.effort },
     gatesTranscribed: { perRun, disallowedFlips: r.gates.disallowedFlips },
-    meanGate: { scores, mean: Number(mean.toFixed(2)), threshold: A1_MEAN_THRESHOLD, pass: mean >= A1_MEAN_THRESHOLD },
+    meanGate: {
+      scores,
+      mean: Number(mean.toFixed(2)),
+      threshold: A1_MEAN_THRESHOLD,
+      pass: mean >= A1_MEAN_THRESHOLD,
+      ...(D !== DEFAULT_D ? { recordOnly: true, note: "the A2 build's gate; in this round it is transcribed only (A1's gates: docs/TESTING.md, persisted per run above)" } : {}),
+    },
     controlColumn: { source: "fixround4 prediction-sets scan ∪ regression-2026-09-29T10-26-56-608Z", outside: outsideControl, recordOnly: true },
     meter: meterFacts(readMeter("a1-scan"), { model: r.model, effort: r.effort }),
     prediction: prediction("a1-scan"),
