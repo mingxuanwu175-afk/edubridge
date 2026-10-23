@@ -1033,7 +1033,7 @@ export function celebrationFocusTarget(
  * scan as previousAssessments — the server decides carry. Exported so a test
  * can check carry through the request the page actually sends.
  */
-export function previousAssessmentsOf(state: QuickCheckState) {
+export function previousAssessmentsOf(state: Pick<QuickCheckState, "carryAnchors" | "statuses">) {
   return Object.entries(state.carryAnchors)
     .filter(([id]) => state.statuses[id] === "satisfied")
     .map(([pointId, a]) => ({
@@ -1304,7 +1304,7 @@ export function useQuickCheck(
       // previousAssessments with sentence anchors — the server decides carry.
       const knownStatuses: Record<string, PointStatus> = {};
       for (const id of state.skipped) knownStatuses[id] = "skipped";
-      const previousAssessments = previousAssessmentsOf(state);
+      const previousAssessments = previousAssessmentsOf({ carryAnchors: state.carryAnchors, statuses: state.statuses });
       const mock = new URLSearchParams(window.location.search).has("mock");
       const body = {
         criterionId,
