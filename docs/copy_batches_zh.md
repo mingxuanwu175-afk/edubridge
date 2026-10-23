@@ -357,3 +357,94 @@ E1-1 是 FA 族考题的题干之一，但改的是说清、不是题干，说�
 ## 撤回 · 第九批 context 那句全亮句（架构师，2026-09-29）
 
 `by_cause.context.elements_unlinked` 的第九批新句（"两部分都已从你写下的内容中确认，但还没能确认是同一个使用的时刻。"）**撤回，永久保留现行句**（第八批："分别检测到了地点和时间，但没能确认是同一个使用的时刻。"）。理由：当初改它只为五句统一；现行句不否认任何子点（它说的"同一个时刻"不是子点），也不和 coherence 句冲突；新句碰上跑题回答自己点亮"在哪儿／什么时候"时会和卡片矛盾（修复轮五核查）。不需要再处理。
+
+---
+
+## 第十一批 · A2 修复轮 1（七个 AI 角色测试之后）——**待产品负责人在执行者对话里打字授权落地（他打了以后状态是"已授权落地，上线后统一审"；授权的原话和时刻记在执行者的账本和收工报告里，本节标题和正文都不改）**
+
+来源：2026-10-23 A2 角色测试（7 个 AI 角色）、两份只读代码核查、三路对抗审查，见 `docs/A2_fixround1_order.md`（第 3 版）和 `docs/A2_fixround1_design_notes.md`。产品负责人 2026-10-23 在架构师对话里把这一轮的方案交给架构师定；这些字是架构师照那句写的，落地要他本人在执行者对话里打字授权，上线后他统一看。中文先定，英文见 `docs/copy_batches_en.md` Batch 11。
+
+这一批第 1 版有 16 句撞了网站自己的禁用词（"比如""for example""such as""you can"，还有"point"），架构师当时写了"已逐条过了红线正则"，其实没跑——架构师的错。第 2、3 版每一句都按 `lib/redlines.ts` 的同一套词表跑过，0 处命中。
+
+几组要和别的项同一笔落（工单写明）：五格 `template_echo` 跟 J1；英文的"回答里说清"和那一处英文题干跟 J5（以题库母本 v2b 为准；中文以 v2a 为准，随 W1）。带 `{tail}`、`{line}`、`{landed}`、`{parts}` 的句子跟填空的代码同一笔落。`content/criteria/A2.json` › `display` 里的新字段只在 A2 显示，A1 照旧用原来的字。
+
+`content/ui.zh.json`（新键；随共用的 bug 修复一起落，A1 也会显示）
+
+| 键 | 新文案（逐字） | 为什么 |
+|---|---|---|
+| `ui.submit.entry_note_answers_only`（新键，`content/ui.zh.json`） | 你的回答和草稿的结构图。 | 有回答、没有没完成的格时（U3） |
+| `ui.submit.entry_note_open_only`（新键，`content/ui.zh.json`） | 草稿的结构图，以及还没完成的部分。 | 没有回答、有没完成的格时（U3） |
+| `ui.submit.entry_note_map_only`（新键，`content/ui.zh.json`） | 草稿的结构图。 | 既没回答、也全完成时（U3，Sophie） |
+| `ui.submit.draft_hint_no_answers`（新键，`content/ui.zh.json`） | 在这里改草稿，改完重新扫描。 | 页面上没有可插的回答时（U3） |
+| `ui.submit.answer_lit_parts`（新键，`content/ui.zh.json`） | 发出这条回答时确认了：{landed}。 | 只点亮了点、没完成整格的回答下面，只说当时（U2，Leo） |
+| `ui.submit.answers_note_plain`（新键，`content/ui.zh.json`） | 这是你这次自己打的字，一字未改。 | 列出的回答里一条高亮都没有时（U2） |
+| `ui.fixnext.why_line_template`（新键，`content/ui.zh.json`） | {label}：{why} | 冒号写进文字、不写死在组件里（U6，小雨） |
+| `ui.fixnext.in_answer_line_template`（新键，`content/ui.zh.json`） | {label}{items} | "回答里说清："后面不再多一个空格（U6，小雨） |
+| `ui.selector.chip_not_listed`（新键，`content/ui.zh.json`） | 官方标准｜我的学校不在列表里 | 点了"我的学校不在列表里"以后收起的那一行（U10） |
+| `ui.selector.no_pack_tag`（新键，`content/ui.zh.json`） | 这一部分只按官方标准 | 这一部分没有要求的老师名字下面（U12） |
+
+`content/criteria/A2.json` › `display`（新字段，只在 A2 显示）
+
+| 键 | 新文案（逐字） | 为什么 |
+|---|---|---|
+| `truncation_notice_zh`（新字段） | 贴进来的内容超过 4,000 个字符，只会检查前 4,000 个，到“{tail}”为止。研究计划要是在这之后，就只把研究计划那部分贴进来。 | 原来那句在还没扫描时就说"本次只扫描了"（英文那句 Kai 读到）；补上停在哪一句，下一步按这一部分说（U14） |
+| `scanned_up_to_zh`（新字段） | 这次扫描只判断了前 4,000 个字符，到“{tail}”为止。 | 结果页：扫描的那份草稿超过 4,000 时（U14） |
+| `draft_too_long_zh`（新字段） | 草稿超过 4,000 个字符了。扫描只判断前 4,000 个，到“{tail}”为止。 | 总结页；A2 不再说"插在末尾的回答也不检查"（J3 以后对 A2 不成立），也不许诺插进去一定算（U14） |
+| `pointer_notice_zh`（新字段） | 扫描的那份草稿里有一行提到了本工具打不开的东西：“{line}”。这里只读得到文字；计划要是在那里面，就把计划的文字复制进来。 | U11（Sophie 的照片说明、Omar 指向思维导图的那一行） |
+| `parts_note_zh`（新字段） | 本工具现在只查 Criterion A 的 {parts}。 | 选部分的框里；`{parts}` 从注册表填（U13，Kai、Sophie） |
+| `zh_in_draft_zh`（新字段） | 草稿里还有中文的回答，交之前记得自己把它写成英文。 | 总结页全部确认那一块（不进弹窗，照「1①」）（U15，小雨） |
+| `limits_note_zh` | 本工具看不出：研究有没有真去做、资料来源是不是真的、想法是不是你自己的、每一项写得够不够细、需要的研究列全了没有、是不是每一项研究都各排了先后或轻重、计划有没有照老师要的样子摆。截图、附件和链接里的内容，本工具也读不到。 | 英文那句三人读成"看不出优先级却给'哪个先做'打了勾"，Sophie 读成"看不出我做的是表格"；中文这句小雨嫌一口气列七件事（W1） |
+| `provenance_zh` | 页面最上面那句标准，译自官方 MYP Design 指南里标准 A 的第二条目标；五个检查点是本工具按这一条拆出来的。 | 小雨不知道"标准原句"指哪句（W1） |
+
+`content/criteria/A2.json` › `task_layer`
+
+| 键 | 新文案（逐字） | 为什么 |
+|---|---|---|
+| `input_guidance_zh` | 把作业里 Research Plan（研究计划）那部分的文字粘贴进来。如果计划是表格，就打开表格所在的原文件（PPT 或文档），选中表格里的文字复制。 | 小雨："少了'如果'；'能编辑的文件'不知道指什么"（W1） |
+
+`content/criteria/A2.json` › `checkpoints[primary].sub_elements[sub:primary.method]`
+
+| 键 | 新文案（逐字） | 为什么 |
+|---|---|---|
+| `student_open_note_zh`（新字段） | 一手研究是你自己去做、亲自拿到新信息的研究；去查别人已经整理好的资料，算二手研究。 | 答题卡上这颗点还没着落时，另起一行；字段挂在子点上，客户端按包里的声明显示，不写死格名（U17，Omar） |
+
+`content/feedback/A2.json` › `confirmation.zh`
+
+| 键 | 新文案（逐字） | 为什么 |
+|---|---|---|
+| `secondary` | ✅  查资料 已完成⏎你写出了打算去哪类资料里查，也写出了要查什么。⏎标准要计划里有二手研究（secondary research），也就是去查别人已经整理好的资料。 | 英文 "also wants"（Amara）和中文"标准也要"（小雨）都读着像还要再写一条；照一手研究那句的说法，前两行不变（W1） |
+
+`content/feedback/A2.json` › `rationale.zh`
+
+| 键 | 新文案（逐字） | 为什么 |
+|---|---|---|
+| `questions.reason_codes.template_echo` | 模板、任务单或官方标准里原有的字，不算这一格的内容。 | 跟 J1 同一笔：接在说真缺口的那句后面，不再单独出现（英文那句 Amara、Omar 读成"网站说我抄了模板"） |
+| `primary.reason_codes.template_echo` | 同上 | 同上 |
+| `secondary.reason_codes.template_echo` | 同上 | 同上 |
+| `purpose.reason_codes.template_echo` | 同上 | 同上 |
+| `priority.reason_codes.template_echo` | 同上 | 同上 |
+| `by_cause.*.span_verification_failed` | 引用的那句话在扫描的那份草稿里没找到，这一格整体还没能确认。 | 旧句"这次判断……按没确认算"读着像报错，又和"完成了一部分"打架（英文那句 Kai 读到）（W1） |
+
+`content/feedback/A2.json` › `all_clear.zh`
+
+| 键 | 新文案（逐字） | 为什么 |
+|---|---|---|
+| `close` | 自己再从头读一遍：要是加进过回答，把它挪到计划里该放的地方，再看看每一项研究是不是你真打算去做的。读完把草稿复制回你自己的文档：这个标签页一关，草稿就没了。 | 插进去的回答是零散的一段段（Leo、Amara）；没提醒复制回去（Omar）。`lead`（弹窗那一句）不动，照「1①」（W1） |
+
+`content/questions/A2.json`（中文这几行只显示、不进任何模型调用，随 W1 落；以题库母本 v2a 为准）
+
+| 键 | 新文案（逐字） | 为什么 |
+|---|---|---|
+| `A2.secondary.q01.in_answer_zh` | 你打算去查的是哪一类资料（别人已经整理好的那种）。 | 小雨："'类'说了两遍，像没写完"；三道题本来就一样，一起改 |
+| `A2.secondary.q01.in_answer_parts_zh[0]` | 你打算去查的是哪一类资料（别人已经整理好的那种） | 同上 |
+| `A2.secondary.q02.in_answer_zh` | 你打算去查的是哪一类资料（别人已经整理好的那种）。 | 同上 |
+| `A2.secondary.q02.in_answer_parts_zh[0]` | 你打算去查的是哪一类资料（别人已经整理好的那种） | 同上 |
+| `A2.secondary.q03.in_answer_zh` | 你打算去查的是哪一类资料（别人已经整理好的那种）。 | 同上 |
+| `A2.secondary.q03.in_answer_parts_zh[0]` | 你打算去查的是哪一类资料（别人已经整理好的那种） | 同上 |
+| `A2.secondary.q04.in_answer_zh` | 要从资料里查的是什么（不是已经查到的东西）。 | 英文那句 Leo 读不懂（他还没开始查）；中文同一句一起改 |
+| `A2.purpose.q01.in_answer_zh` | 这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能），或者帮你在几种做法里选出或排除哪一种，或者帮你解决你要解决的问题的哪一部分。写的是你拿这个答案来做什么，不是你为什么选了某种研究方法。 | 英文那几处 Leo、Omar、Kai、Jun 读不懂（Kai 做视频，觉得尺寸、数量不关他的事；Leo、Omar、Jun 读不懂最后一句），中文同一句一起改（判官定义本来就写了功能、尺寸、数量）；中文"排除"本身好懂，不改 |
+| `A2.purpose.q01.in_answer_parts_zh[0]` | 这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能） | 同上 |
+| `A2.purpose.q03.in_answer_zh` | 这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能）。 | 同上 |
+| `A2.purpose.q03.in_answer_parts_zh[0]` | 这个答案会帮你定下产品的哪一样（尺寸、数量，或者要有的功能） | 同上 |
+
+以上文案已由架构师用 `lib/redlines.ts` 的同一套词表逐句跑过，0 处命中（第 1 版漏跑、写了不实的话，见本批开头）。**任何一条撞了测试，或者你发现某句与代码的实际行为不符，停手上报，不许自己改字。** 落地前照常逐句真值核查；除了英文题库那几行（J5），执行者 grep 提示词构建器确认这些字不进任何提示词。

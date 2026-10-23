@@ -370,3 +370,98 @@ Red lines to be re-run on landing. Not judgment input.
 ## Withdrawn · batch 9's context all-lit line (architect, 2026-09-29)
 
 Batch 9's `by_cause.context.elements_unlinked` ("Both parts were confirmed from what you have written, but not that they're the same moment of use.") is **withdrawn; the live line stays for good** (batch 8: "A place and a time were each detected, but they weren't confirmed as the same moment of use."). It was changed only for uniformity; the live line denies no half ("the same moment" is not a half) and doesn't clash with the coherence line, while the new one contradicts the card when an off-frame answer lights where/when itself (fix round 5 read). Nothing left to do here.
+
+---
+
+## Batch 11 · A2 fix round 1 (after the seven AI personas) — **pending the product owner's own typed authorisation in the builder chat (once he types it, the status is "authorised to land, reviewed after launch"; his words and the time go into the builder's ledger and the closing report — this heading and the rows stay as they are)**
+
+From the 2026-10-23 A2 persona test (7 AI personas), two read-only code audits and a three-way adversarial review; see `docs/A2_fixround1_order.md` (version 3) and `docs/A2_fixround1_design_notes.md`. On 2026-10-23 the product owner handed this round's design to the architect in the architect chat; the architect wrote these lines on that basis, landing needs his own typed words in the builder chat, and he reviews them after launch. Chinese first: `docs/copy_batches_zh.md`, 第十一批.
+
+Version 1 of this batch had 16 lines that tripped the site's own ban list ("比如", "for example", "such as", "you can", and "point"), while it claimed the architect had run the red-line check; that claim was untrue — the architect's error. Every line in versions 2 and 3 has been run through the same lists as `lib/redlines.ts`, with 0 hits.
+
+Rows that land with another item (the order says which commit): the five `template_echo` lines with J1; the English "Your answer should include" rows and the one English question stem with J5 (question master v2b is the source; the Chinese rows follow v2a and land with W1). Lines with `{tail}`, `{line}`, `{landed}` or `{parts}` land with the code that fills them. The new `content/criteria/A2.json` › `display` fields show on A2 only; A1 keeps its own lines.
+
+`content/ui.json` (new keys; they land with the shared bug fixes, so A1 shows them too)
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `ui.submit.entry_note_answers_only` (new key, `content/ui.json`) | Your answers and your draft as a map. | answers, nothing open (U3) |
+| `ui.submit.entry_note_open_only` (new key, `content/ui.json`) | Your draft as a map, and what is still open. | no answers, something open (U3) |
+| `ui.submit.entry_note_map_only` (new key, `content/ui.json`) | Your draft as a map. | no answers, nothing open (U3, Sophie) |
+| `ui.submit.draft_hint_no_answers` (new key, `content/ui.json`) | Edit your draft here, then scan again. | no insertable answer on the page (U3) |
+| `ui.submit.answer_lit_parts` (new key, `content/ui.json`) | When you sent it, this answer confirmed: {landed}. | under an answer that lit dots but didn't complete the checkpoint; says only what happened then (U2, Leo) |
+| `ui.submit.answers_note_plain` (new key, `content/ui.json`) | Your own words from this session, exactly as you typed them. | when no listed answer has a highlight (U2) |
+| `ui.fixnext.why_line_template` (new key, `content/ui.json`) | {label}: {why} | the colon lives in the copy, not in the component (U6) |
+| `ui.fixnext.in_answer_line_template` (new key, `content/ui.json`) | {label} {items} | the space after the label lives in the copy (U6) |
+| `ui.selector.chip_not_listed` (new key, `content/ui.json`) | Official criteria \| My school isn't listed | the folded line after "My school isn't listed" (U10) |
+| `ui.selector.no_pack_tag` (new key, `content/ui.json`) | this part: official criteria only | under a teacher with no requirements for this part (U12) |
+
+`content/criteria/A2.json` › `display` (new fields, A2 only)
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `truncation_notice_en` (new field) | Your paste is longer than 4,000 characters, so only the first 4,000 will be checked, up to “{tail}”. If your research plan comes after that, paste only the research plan. | the shared line says "were scanned" before any scan; this one says where it stops and gives the next step for this part (U14, Kai) |
+| `scanned_up_to_en` (new field) | This scan judged only the first 4,000 characters, up to “{tail}”. | results page, when the scanned draft was over 4,000 (U14) |
+| `draft_too_long_en` (new field) | Your draft is over 4,000 characters. A scan judges only the first 4,000, up to “{tail}”. | Summary; A2 no longer says "neither are answers inserted at the end" (untrue on A2 after J3) and promises nothing about inserted answers (U14) |
+| `pointer_notice_en` (new field) | One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your plan is in there, copy the plan's text in. | U11 (Sophie's photo line, Omar's line about his mind map) |
+| `parts_note_en` (new field) | For now this tool checks only {parts} of Criterion A. | the part picker; `{parts}` from the registry (U13; Kai, Sophie) |
+| `zh_in_draft_en` (new field) | Part of your draft is still in Chinese. Write it in English yourself before you hand it in. | the Summary's all-confirmed block (not the dialog, per「1①」) (U15) |
+| `limits_note_en` | This tool can't tell whether the research gets done, whether sources are real, whether the ideas are your own, whether each item says enough, whether all the research needed is listed, whether every piece of research has its own order or priority, or whether the plan is laid out the way your teacher asks. It can't read screenshots, attachments or links either. | three personas read "can't tell … order or priority" against the ticked "What Comes First"; Sophie read "can't tell … table" as "it didn't see my table" (W1) |
+| `provenance_en` | The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion A, second strand. The five checkpoints are this tool's breakdown of it. | which sentence "the criterion sentence" is (W1) |
+
+`content/criteria/A2.json` › `task_layer`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `input_guidance_en` | Paste the Research Plan part of your work. If your plan is a table, open the original file it's in (your slides or document) and copy the text in the table. | 小雨, on the Chinese page, couldn't tell what the line meant by "the editable file"; the English line says the same, so it changes too (W1) |
+
+`content/criteria/A2.json` › `checkpoints[primary].sub_elements[sub:primary.method]`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `student_open_note_en` (new field) | Primary research is research you do yourself to get new information first-hand. Looking things up in what others have already put together is secondary research. | its own line on the answer card while this dot is open; the field sits on the sub-element and the client shows it from the pack, with no checkpoint named in code (U17, Omar) |
+
+`content/criteria/A2.json` › `checkpoints[purpose]`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `student_description_en` | What an answer your plan is looking for will be used for in designing your product: something it helps you decide, an option it helps you choose or drop, or a part of the problem it helps you solve. | "rule out" changed with J5's wording; display only — the builder confirms by grep that no prompt reads it (W1) |
+
+`content/feedback/A2.json` › `confirmation.en`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `secondary` | ✅  Secondary Research complete⏎You've written what kind of source you'll look things up in, and what you'll look for.⏎The criterion wants secondary research in the plan: looking things up in what others have already put together. | "also wants" read as "write one more" (Amara); now worded like the primary line; the first two lines are unchanged (W1) |
+
+`content/feedback/A2.json` › `rationale.en`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `questions.reason_codes.template_echo` | Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint. | lands with J1: follows the line that names the real gap, never alone (Amara, Omar) |
+| `primary.reason_codes.template_echo` | 同上 | 同上 |
+| `secondary.reason_codes.template_echo` | 同上 | 同上 |
+| `purpose.reason_codes.template_echo` | 同上 | 同上 |
+| `priority.reason_codes.template_echo` | 同上 | 同上 |
+| `by_cause.*.span_verification_failed` | The sentence quoted for this checkpoint wasn't found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet. | "this judgment quoted … counts as not confirmed" read like an error and clashed with "Partly complete" (Kai) (W1) |
+
+`content/feedback/A2.json` › `all_clear.en`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `close` | Read it through once more: move any answers you added to where they belong in your plan, and check that each piece of research is one you really plan to do. Then copy your draft back into your own document; once this tab is closed, the draft is gone. | inserted answers sit as loose lines (Leo, Amara); no reminder to copy it back (Omar). `lead` (the dialog's sentence) is unchanged, per「1①」 (W1) |
+
+`content/questions/A2.json` (land with J5; these English rows feed the "still missing" hint call, and the q02 stem feeds the judge; question master v2b is the source)
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `A2.secondary.q04.in_answer_en` | what you'll look for (not something you've already found out). | Leo: "Results you've already found don't count" made no sense before he had searched |
+| `A2.purpose.q01.in_answer_en` | what the answer will help you decide about your product (a size, an amount or a feature it needs), which option it will help you choose or drop, or which part of the problem it will help you solve. This is about what you'll use the answer for, not why you picked a way to do the research. | Leo and Omar couldn't read "rule out" or the last sentence; Kai, making a video, took "sizes and amounts" as not his (the judge's definition already names a feature, a size or an amount) |
+| `A2.purpose.q01.in_answer_parts_en[0]` | what the answer will help you decide about your product (a size, an amount or a feature it needs) | 同上 |
+| `A2.purpose.q01.in_answer_parts_en[1]` | which option it will help you choose or drop | 同上 |
+| `A2.purpose.q02.en` | Suppose you're halfway through designing your product and can't decide between a few options. If research helps you find something out, which option will that answer help you choose or drop? | the stem used "rule out" too; judge input, so it fires with J5 |
+| `A2.purpose.q02.in_answer_en` | which option the answer will help you choose or drop. | 同上 |
+| `A2.purpose.q02.in_answer_parts_en[0]` | which option the answer will help you choose or drop | 同上 |
+| `A2.purpose.q03.in_answer_en` | what the answer will help you decide about your product (a size, an amount or a feature it needs). | 同上 |
+| `A2.purpose.q03.in_answer_parts_en[0]` | what the answer will help you decide about your product (a size, an amount or a feature it needs) | 同上 |
+
+Every line above has been run through the same ban lists as `lib/redlines.ts`, with 0 hits (version 1 skipped that and said otherwise; see the top of this batch). **If any line trips a test, or you find a line that doesn't match what the code really does, stop and report; do not edit the wording yourself.** Each line still gets the per-line truth check before landing; apart from the English question rows (J5), grep the prompt builders to confirm none of it reaches a prompt.
