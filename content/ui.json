@@ -136,7 +136,11 @@
     "names_join": ", ",
     "draft_too_long": "Your draft is over 4,000 characters. Only the first 4,000 are scanned; the rest isn't checked, and neither are answers inserted at the end.",
     "english_reminder": "This answer is in Chinese and your draft is in English. Put it into English yourself before you hand it in.",
-    "copy_failed": "Copying doesn't work in this browser. Select the text and copy it yourself."
+    "copy_failed": "Copying doesn't work in this browser. Select the text and copy it yourself.",
+    "entry_note_answers_only": "Your answers and your draft as a map.",
+    "entry_note_open_only": "Your draft as a map, and what is still open.",
+    "entry_note_map_only": "Your draft as a map.",
+    "draft_hint_no_answers": "Edit your draft here, then scan again."
   },
   "skip_dialog": {
     "title_template": "Skip {name}?",

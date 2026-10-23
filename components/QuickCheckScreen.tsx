@@ -21,6 +21,7 @@ import { isEntryScreen, mainPanel } from "@/lib/screens";
 import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT } from "@/lib/limits";
 import { buildSubmitReport } from "@/lib/submit";
+import { entryNoteKey, summaryHolds } from "@/lib/summary-entry";
 import { celebrationBody, pageAllGreenFor } from "@/lib/celebrate";
 import { IntegrityNotice } from "./IntegrityNotice";
 import { DraftInput } from "./DraftInput";
@@ -166,6 +167,12 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
           .filter((g) => g.entries.length > 0)
       )
     : null;
+  // The Summary's teacher block, built once: the Summary renders it, and the
+  // two lines about what the Summary holds read it (A2 fix round 1, U3).
+  const teacherSummary = teacherOn
+    ? teacherSummaryData(teacherItems, state.teacher, { ...ui.teacher, no_pack: ui.selector.no_pack })
+    : null;
+  const summaryHas = submitReport ? summaryHolds(submitReport, teacherSummary) : null;
   // The celebration (lib/celebrate.ts). No scan result is "not known yet",
   // not "not green": a reload restores the session after the first render,
   // and reading that first render as not-green would pop it again.
@@ -395,11 +402,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 tooLongNote={state.draft.length > INPUT_CHAR_LIMIT ? ui.submit.draft_too_long : null}
                 englishReminder={ui.submit.english_reminder}
                 copyFailedNote={ui.submit.copy_failed}
-                teacher={
-                  teacherOn
-                    ? teacherSummaryData(teacherItems, state.teacher, { ...ui.teacher, no_pack: ui.selector.no_pack })
-                    : null
-                }
+                teacher={teacherSummary}
                 mapHeading={ui.submit.map_heading}
                 mapLegend={ui.checklist.sub_element_legend}
                 openHeading={ui.submit.open_heading}
@@ -411,7 +414,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 }}
                 onBack={() => dispatch({ type: "CLOSE_SUBMIT" })}
                 draftLabel={ui.input.label}
-                draftHint={ui.submit.draft_hint}
+                draftHint={summaryHas?.answers ? ui.submit.draft_hint : ui.submit.draft_hint_no_answers}
                 draftValue={state.draft}
                 onDraftChange={(text) =>
                   dispatch({
@@ -734,7 +737,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                     say what was behind it, and Start over destroys the draft and
                     every answer with no warning at all. */}
                 <p className="mt-1.5 text-xs leading-relaxed text-neutral-500">
-                  {ui.submit.entry_note}
+                  {summaryHas ? ui.submit[entryNoteKey(summaryHas)] : ui.submit.entry_note}
                 </p>
                 <p className="mt-0.5 text-xs leading-relaxed text-neutral-400">
                   {ui.checklist.start_over_note}

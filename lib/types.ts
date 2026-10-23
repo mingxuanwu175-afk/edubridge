@@ -996,6 +996,10 @@ export const UiCopySchema = z.object({
     entry_button: z.string(),
     /** S2-P1 §2: what is behind the Summary button */
     entry_note: z.string(),
+    /** A2 fix round 1, U3: the same line when the Summary holds less (lib/summary-entry.ts) */
+    entry_note_answers_only: z.string(),
+    entry_note_open_only: z.string(),
+    entry_note_map_only: z.string(),
     back_button: z.string(),
     title: z.string(),
     map_heading: z.string(),
@@ -1009,6 +1013,8 @@ export const UiCopySchema = z.object({
     final_scan_button: z.string(),
     // S2-P2 workbench
     draft_hint: z.string(),
+    /** A2 fix round 1, U3: the hint when no answer on the Summary can be inserted */
+    draft_hint_no_answers: z.string(),
     insert_button: z.string(),
     inserted_note: z.string(),
     copy_entry_button: z.string(),

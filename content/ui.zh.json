@@ -136,7 +136,11 @@
     "names_join": "、",
     "draft_too_long": "草稿超过 4,000 个字符了。只扫描前 4,000 个，后面的不检查，插在末尾的回答也不检查。",
     "english_reminder": "这条回答是中文，你的草稿是英文。交之前记得自己把它写成英文。",
-    "copy_failed": "这个浏览器复制不了。自己选中文字复制。"
+    "copy_failed": "这个浏览器复制不了。自己选中文字复制。",
+    "entry_note_answers_only": "你的回答和草稿的结构图。",
+    "entry_note_open_only": "草稿的结构图，以及还没完成的部分。",
+    "entry_note_map_only": "草稿的结构图。",
+    "draft_hint_no_answers": "在这里改草稿，改完重新扫描。"
   },
   "skip_dialog": {
     "title_template": "跳过 {name}？",
