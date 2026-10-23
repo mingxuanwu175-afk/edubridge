@@ -40,8 +40,6 @@
     "dot_names_inline": true,
     "parts_note_zh": "本工具现在只查 Criterion A 的 {parts}。",
     "parts_note_en": "For now this tool checks only {parts} of Criterion A.",
-    "truncation_notice_zh": "贴进来的内容超过 4,000 个字符，只会检查前 4,000 个，到“{tail}”为止。研究计划要是在这之后，就只把研究计划那部分贴进来。",
-    "truncation_notice_en": "Your paste is longer than 4,000 characters, so only the first 4,000 will be checked, up to “{tail}”. If your research plan comes after that, paste only the research plan.",
     "zh_in_draft_zh": "草稿里还有中文的回答，交之前记得自己把它写成英文。",
     "zh_in_draft_en": "Part of your draft is still in Chinese. Write it in English yourself before you hand it in."
   },

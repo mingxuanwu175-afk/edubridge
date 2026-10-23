@@ -67,9 +67,15 @@ describe("U14 · the paste screen's line", () => {
     const draft = `${filler(INPUT_CHAR_LIMIT - 10)}stop here please`;
     expect(truncationLine(T, draft)).toBe(T.replace("{tail}", scanTail(draft)));
   });
-  it("reaches the page on A2 only, both languages", () => {
-    expect(buildChrome(getContentPack("A2")!, "en").truncationTemplate).toContain("{tail}");
-    expect(buildChrome(getContentPack("A2")!, "zh").truncationTemplate).toContain("{tail}");
-    expect("truncationTemplate" in buildChrome(getContentPack("A1")!, "en")).toBe(false);
+  // Withdrawn this round (the architect's ruling after the closing review, under the order's section 9
+  // item 3): the line said the paste "will be checked" only up to the cut, while the answer judge reads the
+  // whole draft. No board declares it now, so every paste screen keeps the shared line, which speaks of
+  // the scan; the code stays for R19.
+  it("reaches no page this round: no board declares it", () => {
+    for (const board of ["A1", "A2"]) {
+      for (const lang of ["en", "zh"] as const) {
+        expect("truncationTemplate" in buildChrome(getContentPack(board)!, lang)).toBe(false);
+      }
+    }
   });
 });
