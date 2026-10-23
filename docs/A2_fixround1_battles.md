@@ -15,6 +15,19 @@ It covers the order's release (「开始」) and its five consents:
 4. batch 11 landing first, reviewed after launch, A1's new lines included;
 5. go-live under the conditional authorization of section 11.
 
+## Addendum 1 (the product owner, in the builder's chat)
+
+The batch 11 truth check held five lines, and J3 conflicted with a live line on A2's Summary; the builder stopped and reported. The architect answered with addendum 1 (`docs/A2_fixround1_addendum1.md`, committed `373e549`): J3 withdrawn this round (JB is not fired), U14 reduced to the paste-screen line, U11 not done, U2 split into U2a (now) and U2b (with batch 11b), the judgment work reordered to JA then JC, R19–R24 registered. Batch 11b's truth check then held its all-clear closing line as well (R25).
+
+On 2026-10-23 at 11:49 Singapore time, the product owner typed this in the builder's chat, word for word the sentence the architect proposed after that second hold:
+
+> 补充令 1 我同意：J3 这一轮先不做；第十一批之二里"发出这条回答时确认了"那一行先落地、上线后我统一看，收尾句照旧；按补充令第 6 条的口径都过了，就可以上线。
+
+It covers:
+1. J3 not done this round (JB withdrawn, not fired);
+2. batch 11b's `submit.answer_lit_parts` landing first, reviewed after launch (with U2b), and the all-clear closing line staying as it is live;
+3. go-live under addendum 1 item 6: section 11's "every batch passed" with JB counted as withdrawn, not fired.
+
 ## Opening (section 2)
 
 - **0.1** (`b479164`): the architect's four documents in one commit. Privacy scan of the added lines: names 0, user paths 0, user name 0, e-mail 0, key-like 0. The three words of the standing rules appear once, in the order's own copy of that block, which is exempt.
