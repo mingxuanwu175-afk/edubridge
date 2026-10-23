@@ -1,5 +1,6 @@
 import type { ChecklistRowVM, PointStatus, ScanViewModel, UiCopy } from "./types";
 import { fillTemplate } from "./viewmodel";
+import { clipForMap } from "./mapclip";
 
 /**
  * Can I Submit — a PURE CLIENT function (TECH_SPEC §3): no route, no AI, no
@@ -148,11 +149,8 @@ export function buildSubmitReport(
     (r) => (statuses[r.pointId] ?? r.status) === "satisfied" && r.evidenceSource === "answer"
   );
 
-  // P4 map — student's own words only, clipped to ~8 words per node.
-  const clip8 = (text: string): string => {
-    const words = text.trim().split(/\s+/);
-    return words.length <= 8 ? text.trim() : `${words.slice(0, 8).join(" ")}…`;
-  };
+  // P4 map — student's own words only, clipped to ~8 words per node, or 24
+  // characters when the text is mostly Chinese (A2 fix round 1, U5).
   const map = {
     // 增补 H: the criterion's display name. It is already in the content pack
     // and already through the red-line linter, so it costs no approval.
@@ -163,7 +161,7 @@ export function buildSubmitReport(
         pointId: r.pointId,
         name: r.name,
         status: r.status,
-        quote: r.evidenceQuote ? clip8(r.evidenceQuote) : null,
+        quote: r.evidenceQuote ? clipForMap(r.evidenceQuote) : null,
         subElements: vm?.subElements ?? [],
         typeLabels: vm?.typeLabels ?? [],
       };

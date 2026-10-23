@@ -78,8 +78,9 @@ export function StructureMap({ heading, root, nodes, legend, onPick, greenDots =
             })}
           </svg>
 
-          {/* branches */}
-          <ul className="flex-1 space-y-2 sm:space-y-0">
+          {/* branches; min-w-0 lets this flex child shrink, so sm:truncate
+              can clip a long quote instead of the map scrolling sideways (U5) */}
+          <ul className="min-w-0 flex-1 space-y-2 sm:space-y-0">
             {nodes.map((n) => {
               const satisfied = n.status === "satisfied";
               const skipped = n.status === "skipped";
