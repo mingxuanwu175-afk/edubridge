@@ -270,7 +270,8 @@
       "sub:questions.two_unknowns",
       "sub:purpose.use_for_solution",
       "sub:priority.order"
-    ]
+    ],
+    "template_echo_after_base": true
   },
   "checkpoints": [
     {

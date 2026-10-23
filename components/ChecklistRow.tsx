@@ -149,6 +149,12 @@ export function ChecklistRow({
               {rowRationale}
             </p>
           )}
+          {/* A2 fix round 1, J1: the template line, after the row's own sentence */}
+          {!satisfied && !skipped && rowRationale && row.rationaleAfter && (
+            <p className="mt-0.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+              {row.rationaleAfter.text}
+            </p>
+          )}
           {satisfied && row.evidenceQuote && (
             <p className="mt-1 text-sm leading-relaxed text-neutral-500">
               {row.evidenceSource === "answer" ? evidencePrefixAnswer : evidencePrefix}{" "}

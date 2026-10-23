@@ -38,12 +38,40 @@ export interface RationaleContext {
    * (and deny what the page shows, e.g. a user the draft names).
    */
   lowInformation?: boolean;
+  /** A2 fix round 1, J1: the board declares judgment_rules.template_echo_after_base */
+  templateEchoAfterBase?: boolean;
 }
 
 export interface ResolvedRationale {
   /** canonical lang-independent key of the chosen string; null when no copy renders */
   key: string | null;
   text: string;
+  /** A2 fix round 1, J1: the key of the sentence that follows this one (templateEchoFollows) */
+  after?: string;
+}
+
+/**
+ * A2 fix round 1, J1. Amara and Omar saw only "Wording from the template, the
+ * task sheet or the official criteria was detected; …" and read it as "the
+ * site says I copied the template", while what was really missing went
+ * unsaid. On a board that declares it, a row that is not satisfied, not a cold
+ * start, not a short draft and has no cause, lowered by template_echo, shows
+ * the sentence it would show without the code, and the template line after
+ * it. One rule, read by the copy layer when it picks the sentence and by the
+ * view model when it adds the second one.
+ */
+export function templateEchoFollows(
+  declared: boolean | undefined,
+  ctx: Pick<RationaleContext, "status" | "reasonCode" | "cause" | "coldStart" | "lowInformation">
+): boolean {
+  return (
+    declared === true &&
+    (ctx.status === "missing" || ctx.status === "uncertain") &&
+    ctx.reasonCode === "template_echo" &&
+    !ctx.cause &&
+    !ctx.coldStart &&
+    !ctx.lowInformation
+  );
 }
 
 export function resolveRationale(
@@ -100,6 +128,19 @@ export function resolveRationale(
     | { missing: Record<string, string>; uncertain: Record<string, string>; reason_codes?: Record<string, string | { default: string; quantified: string }> }
     | undefined;
   if (!point) return { key: null, text: "" };
+
+  // J1: the row's own sentence first — the status sentence when missing, the
+  // could-not-tell sentence when uncertain (as for an uncertain row with no
+  // code) — and the template line after it (templateEchoFollows).
+  if (templateEchoFollows(ctx.templateEchoAfterBase, ctx)) {
+    const after = `${ctx.pointId}.reason_codes.template_echo`;
+    const uncertainKey = `${ctx.pointId}.model_uncertain`;
+    const couldNotTell = pack.by_cause?.[uncertainKey];
+    if (ctx.status === "uncertain" && typeof couldNotTell === "string") {
+      return { key: `by_cause.${uncertainKey}`, text: couldNotTell, after };
+    }
+    return { ...resolveRationale(feedback, lang, { ...ctx, reasonCode: null, templateEchoAfterBase: false }), after };
+  }
 
   if (ctx.reasonCode && point.reason_codes) {
     const rc = point.reason_codes[ctx.reasonCode];

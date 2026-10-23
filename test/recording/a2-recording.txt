@@ -5196,7 +5196,7 @@ sha256: 32822bff44917527b83139a0b45e37a23ce263ca471f90477dcd632aeb03e74a
 }
 
 == scan.results (runQuickScan output, en then zh) ==
-sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
+sha256: ec1602b16fc923b1a9a49bea568d9dab6c1939cad29067ce1f53c5adc028bf8e
 {
   "input": "S-span",
   "lang": "en",
@@ -5383,12 +5383,12 @@ sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+        "rationale": "Things that might need finding out were mentioned, but two things to find out through research weren't confirmed.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "template_echo",
         "cause": null,
-        "rationaleKey": "questions.reason_codes.template_echo",
+        "rationaleKey": "by_cause.questions.model_uncertain",
         "subElements": {}
       },
       {
@@ -5396,12 +5396,12 @@ sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+        "rationale": "Something that might be first-hand research was mentioned, but a piece of research you plan to do, saying what it will find out or who it will ask, wasn't confirmed.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "template_echo",
         "cause": null,
-        "rationaleKey": "primary.reason_codes.template_echo",
+        "rationaleKey": "by_cause.primary.model_uncertain",
         "subElements": {}
       },
       {
@@ -5409,12 +5409,12 @@ sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+        "rationale": "Looking things up was mentioned, but one item that names both the kind of source and what you'll look for wasn't confirmed.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "template_echo",
         "cause": null,
-        "rationaleKey": "secondary.reason_codes.template_echo",
+        "rationaleKey": "by_cause.secondary.model_uncertain",
         "subElements": {}
       },
       {
@@ -5422,12 +5422,12 @@ sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+        "rationale": "Why an answer matters was mentioned, but what a research answer will be used for in your design wasn't confirmed.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "template_echo",
         "cause": null,
-        "rationaleKey": "purpose.reason_codes.template_echo",
+        "rationaleKey": "by_cause.purpose.model_uncertain",
         "subElements": {}
       },
       {
@@ -5435,12 +5435,12 @@ sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+        "rationale": "Something about order or importance was detected, but which research comes first or matters more wasn't confirmed.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "template_echo",
         "cause": null,
-        "rationaleKey": "priority.reason_codes.template_echo",
+        "rationaleKey": "by_cause.priority.model_uncertain",
         "subElements": {}
       }
     ],
@@ -5468,12 +5468,12 @@ sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+        "rationale": "提到了可能要去弄清的事，但没能确认有两件要通过研究去弄清楚的事。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "template_echo",
         "cause": null,
-        "rationaleKey": "questions.reason_codes.template_echo",
+        "rationaleKey": "by_cause.questions.model_uncertain",
         "subElements": {}
       },
       {
@@ -5481,12 +5481,12 @@ sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+        "rationale": "提到了可能算自己动手的研究，但没能确认有一项你打算去做、也写出了会得到什么或问谁的研究。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "template_echo",
         "cause": null,
-        "rationaleKey": "primary.reason_codes.template_echo",
+        "rationaleKey": "by_cause.primary.model_uncertain",
         "subElements": {}
       },
       {
@@ -5494,12 +5494,12 @@ sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+        "rationale": "提到了查资料，但没能确认有一项同时写出了去哪类资料里查、要查什么。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "template_echo",
         "cause": null,
-        "rationaleKey": "secondary.reason_codes.template_echo",
+        "rationaleKey": "by_cause.secondary.model_uncertain",
         "subElements": {}
       },
       {
@@ -5507,12 +5507,12 @@ sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+        "rationale": "提到了答案为什么要紧，但没能确认研究的答案拿来在设计里做什么。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "template_echo",
         "cause": null,
-        "rationaleKey": "purpose.reason_codes.template_echo",
+        "rationaleKey": "by_cause.purpose.model_uncertain",
         "subElements": {}
       },
       {
@@ -5520,12 +5520,12 @@ sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
         "status": "uncertain",
         "confidence": null,
         "source": "ai",
-        "rationale": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+        "rationale": "检测到了和先后或重要程度有关的写法，但没能确认研究之间分出了先后或轻重。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": "template_echo",
         "cause": null,
-        "rationaleKey": "priority.reason_codes.template_echo",
+        "rationaleKey": "by_cause.priority.model_uncertain",
         "subElements": {}
       }
     ],
@@ -8623,7 +8623,7 @@ sha256: 071db28d32e18a037647a46add1a4e27ca3d989bba57293b05dee109d2d001b3
 }
 
 == scan.viewmodels (buildScanViewModel, and the sentence each row shows) ==
-sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
+sha256: ef7eb69905b4b9cbdb3095e319a2904777b64c866793e5ee9f330d6c79a5adc1
 {
   "input": "S-span",
   "lang": "en",
@@ -9095,7 +9095,7 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
-        "rationale": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+        "rationale": "Things that might need finding out were mentioned, but two things to find out through research weren't confirmed.",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -9103,8 +9103,15 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
             "label": "two things to find out"
           }
         ],
-        "rationaleDenies": [],
+        "rationaleDenies": [
+          "sub:questions.two_unknowns"
+        ],
         "rationalePartial": null,
+        "rationaleAfter": {
+          "key": "questions.reason_codes.template_echo",
+          "text": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint."
+        },
+        "rationaleWholeUnconfirmed": "Confirmed from what you have written: {landed}. The checkpoint as a whole isn't confirmed yet.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -9124,7 +9131,7 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
-        "rationale": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+        "rationale": "Something that might be first-hand research was mentioned, but a piece of research you plan to do, saying what it will find out or who it will ask, wasn't confirmed.",
         "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
@@ -9137,10 +9144,17 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
             "label": "what it will find out or who it will ask"
           }
         ],
-        "rationaleDenies": [],
+        "rationaleDenies": [
+          "sub:primary.method",
+          "sub:primary.what_or_who"
+        ],
         "rationalePartial": {
           "template": "Confirmed from what you have written: {landed}. Not yet confirmed: {open}.",
           "join": " and "
+        },
+        "rationaleAfter": {
+          "key": "primary.reason_codes.template_echo",
+          "text": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint."
         },
         "evidenceQuote": null,
         "typeLabels": [],
@@ -9161,7 +9175,7 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
-        "rationale": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+        "rationale": "Looking things up was mentioned, but one item that names both the kind of source and what you'll look for wasn't confirmed.",
         "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
         "subElementsDefined": [
           {
@@ -9173,10 +9187,17 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
             "label": "what you will look for"
           }
         ],
-        "rationaleDenies": [],
+        "rationaleDenies": [
+          "sub:secondary.source_type",
+          "sub:secondary.what_to_look_up"
+        ],
         "rationalePartial": {
           "template": "Confirmed from what you have written: {landed}. Not yet confirmed: {open}.",
           "join": " and "
+        },
+        "rationaleAfter": {
+          "key": "secondary.reason_codes.template_echo",
+          "text": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint."
         },
         "evidenceQuote": null,
         "typeLabels": [],
@@ -9197,7 +9218,7 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
-        "rationale": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+        "rationale": "Why an answer matters was mentioned, but what a research answer will be used for in your design wasn't confirmed.",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -9205,8 +9226,15 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
             "label": "what the answer is for"
           }
         ],
-        "rationaleDenies": [],
+        "rationaleDenies": [
+          "sub:purpose.use_for_solution"
+        ],
         "rationalePartial": null,
+        "rationaleAfter": {
+          "key": "purpose.reason_codes.template_echo",
+          "text": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint."
+        },
+        "rationaleWholeUnconfirmed": "Confirmed from what you have written: {landed}. The checkpoint as a whole isn't confirmed yet.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -9226,7 +9254,7 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
-        "rationale": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+        "rationale": "Something about order or importance was detected, but which research comes first or matters more wasn't confirmed.",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -9234,8 +9262,15 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
             "label": "which comes first or matters more"
           }
         ],
-        "rationaleDenies": [],
+        "rationaleDenies": [
+          "sub:priority.order"
+        ],
         "rationalePartial": null,
+        "rationaleAfter": {
+          "key": "priority.reason_codes.template_echo",
+          "text": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint."
+        },
+        "rationaleWholeUnconfirmed": "Confirmed from what you have written: {landed}. The checkpoint as a whole isn't confirmed yet.",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -9278,11 +9313,11 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
     ]
   },
   "shown": [
-    "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
-    "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
-    "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
-    "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
-    "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint."
+    "Things that might need finding out were mentioned, but two things to find out through research weren't confirmed.",
+    "Something that might be first-hand research was mentioned, but a piece of research you plan to do, saying what it will find out or who it will ask, wasn't confirmed.",
+    "Looking things up was mentioned, but one item that names both the kind of source and what you'll look for wasn't confirmed.",
+    "Why an answer matters was mentioned, but what a research answer will be used for in your design wasn't confirmed.",
+    "Something about order or importance was detected, but which research comes first or matters more wasn't confirmed."
   ]
 }
 {
@@ -9312,7 +9347,7 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
         "status": "uncertain",
         "statusLabel": "完成了一部分",
         "subElements": [],
-        "rationale": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+        "rationale": "提到了可能要去弄清的事，但没能确认有两件要通过研究去弄清楚的事。",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -9320,8 +9355,15 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
             "label": "两件要弄清的事"
           }
         ],
-        "rationaleDenies": [],
+        "rationaleDenies": [
+          "sub:questions.two_unknowns"
+        ],
         "rationalePartial": null,
+        "rationaleAfter": {
+          "key": "questions.reason_codes.template_echo",
+          "text": "模板、任务单或官方标准里原有的字，不算这一格的内容。"
+        },
+        "rationaleWholeUnconfirmed": "已从你写下的内容中确认：{landed}。这一格整体还没能确认。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -9341,7 +9383,7 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
         "status": "uncertain",
         "statusLabel": "完成了一部分",
         "subElements": [],
-        "rationale": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+        "rationale": "提到了可能算自己动手的研究，但没能确认有一项你打算去做、也写出了会得到什么或问谁的研究。",
         "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
@@ -9354,10 +9396,17 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
             "label": "会得到什么或问谁"
           }
         ],
-        "rationaleDenies": [],
+        "rationaleDenies": [
+          "sub:primary.method",
+          "sub:primary.what_or_who"
+        ],
         "rationalePartial": {
           "template": "已从你写下的内容中确认：{landed}。还没能确认：{open}。",
           "join": "、"
+        },
+        "rationaleAfter": {
+          "key": "primary.reason_codes.template_echo",
+          "text": "模板、任务单或官方标准里原有的字，不算这一格的内容。"
         },
         "evidenceQuote": null,
         "typeLabels": [],
@@ -9378,7 +9427,7 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
         "status": "uncertain",
         "statusLabel": "完成了一部分",
         "subElements": [],
-        "rationale": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+        "rationale": "提到了查资料，但没能确认有一项同时写出了去哪类资料里查、要查什么。",
         "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
         "subElementsDefined": [
           {
@@ -9390,10 +9439,17 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
             "label": "要查的内容"
           }
         ],
-        "rationaleDenies": [],
+        "rationaleDenies": [
+          "sub:secondary.source_type",
+          "sub:secondary.what_to_look_up"
+        ],
         "rationalePartial": {
           "template": "已从你写下的内容中确认：{landed}。还没能确认：{open}。",
           "join": "、"
+        },
+        "rationaleAfter": {
+          "key": "secondary.reason_codes.template_echo",
+          "text": "模板、任务单或官方标准里原有的字，不算这一格的内容。"
         },
         "evidenceQuote": null,
         "typeLabels": [],
@@ -9414,7 +9470,7 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
         "status": "uncertain",
         "statusLabel": "完成了一部分",
         "subElements": [],
-        "rationale": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+        "rationale": "提到了答案为什么要紧，但没能确认研究的答案拿来在设计里做什么。",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -9422,8 +9478,15 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
             "label": "答案的用处"
           }
         ],
-        "rationaleDenies": [],
+        "rationaleDenies": [
+          "sub:purpose.use_for_solution"
+        ],
         "rationalePartial": null,
+        "rationaleAfter": {
+          "key": "purpose.reason_codes.template_echo",
+          "text": "模板、任务单或官方标准里原有的字，不算这一格的内容。"
+        },
+        "rationaleWholeUnconfirmed": "已从你写下的内容中确认：{landed}。这一格整体还没能确认。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -9443,7 +9506,7 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
         "status": "uncertain",
         "statusLabel": "完成了一部分",
         "subElements": [],
-        "rationale": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+        "rationale": "检测到了和先后或重要程度有关的写法，但没能确认研究之间分出了先后或轻重。",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -9451,8 +9514,15 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
             "label": "先后或轻重"
           }
         ],
-        "rationaleDenies": [],
+        "rationaleDenies": [
+          "sub:priority.order"
+        ],
         "rationalePartial": null,
+        "rationaleAfter": {
+          "key": "priority.reason_codes.template_echo",
+          "text": "模板、任务单或官方标准里原有的字，不算这一格的内容。"
+        },
+        "rationaleWholeUnconfirmed": "已从你写下的内容中确认：{landed}。这一格整体还没能确认。",
         "evidenceQuote": null,
         "typeLabels": [],
         "evidenceSource": "draft",
@@ -9495,11 +9565,11 @@ sha256: d231206a357bda7e776bc8cb8d286ad1c1efecc20e5cb6839b8cd862ad60f2b0
     ]
   },
   "shown": [
-    "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
-    "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
-    "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
-    "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
-    "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。"
+    "提到了可能要去弄清的事，但没能确认有两件要通过研究去弄清楚的事。",
+    "提到了可能算自己动手的研究，但没能确认有一项你打算去做、也写出了会得到什么或问谁的研究。",
+    "提到了查资料，但没能确认有一项同时写出了去哪类资料里查、要查什么。",
+    "提到了答案为什么要紧，但没能确认研究的答案拿来在设计里做什么。",
+    "检测到了和先后或重要程度有关的写法，但没能确认研究之间分出了先后或轻重。"
   ]
 }
 {

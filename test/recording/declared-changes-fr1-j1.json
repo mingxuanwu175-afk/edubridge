@@ -1,0 +1,330 @@
+{
+  "_note": "A2 fix round 1, JA (J1), hand-declared as the order asks (not the landing script's five template_echo entries: after J1 the old line becomes the base sentence and the new line appears only in rationaleAfter). Every changed row is one the base shows as not satisfied, reason code template_echo, no cause, not a cold start, a full scan; the count of such rows in the base equals the count of changed rationale keys in each file (see the builder's ledger). A1's recordings are unchanged.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.\"",
+      "to": "\"Things that might need finding out were mentioned, but two things to find out through research weren't confirmed.\"",
+      "count": {
+        "test/recording/a2-recording.txt": 3
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"questions.reason_codes.template_echo\"",
+      "to": "\"by_cause.questions.model_uncertain\"",
+      "count": {
+        "test/recording/a2-recording.txt": 2
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.\"",
+      "to": "\"Something that might be first-hand research was mentioned, but a piece of research you plan to do, saying what it will find out or who it will ask, wasn't confirmed.\"",
+      "count": {
+        "test/recording/a2-recording.txt": 3,
+        "test/recording/a2-replay.txt": 3
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"primary.reason_codes.template_echo\"",
+      "to": "\"by_cause.primary.model_uncertain\"",
+      "count": {
+        "test/recording/a2-recording.txt": 2,
+        "test/recording/a2-replay.txt": 2
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.\"",
+      "to": "\"Looking things up was mentioned, but one item that names both the kind of source and what you'll look for wasn't confirmed.\"",
+      "count": {
+        "test/recording/a2-recording.txt": 3,
+        "test/recording/a2-replay.txt": 6
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"secondary.reason_codes.template_echo\"",
+      "to": "\"by_cause.secondary.model_uncertain\"",
+      "count": {
+        "test/recording/a2-recording.txt": 2,
+        "test/recording/a2-replay.txt": 6
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.\"",
+      "to": "\"Why an answer matters was mentioned, but what a research answer will be used for in your design wasn't confirmed.\"",
+      "count": {
+        "test/recording/a2-recording.txt": 3
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"purpose.reason_codes.template_echo\"",
+      "to": "\"by_cause.purpose.model_uncertain\"",
+      "count": {
+        "test/recording/a2-recording.txt": 2
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.\"",
+      "to": "\"Something about order or importance was detected, but which research comes first or matters more wasn't confirmed.\"",
+      "count": {
+        "test/recording/a2-recording.txt": 3,
+        "test/recording/a2-replay.txt": 8
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"priority.reason_codes.template_echo\"",
+      "to": "\"by_cause.priority.model_uncertain\"",
+      "count": {
+        "test/recording/a2-recording.txt": 2,
+        "test/recording/a2-replay.txt": 6
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。\"",
+      "to": "\"提到了可能要去弄清的事，但没能确认有两件要通过研究去弄清楚的事。\"",
+      "count": {
+        "test/recording/a2-recording.txt": 3
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。\"",
+      "to": "\"提到了可能算自己动手的研究，但没能确认有一项你打算去做、也写出了会得到什么或问谁的研究。\"",
+      "count": {
+        "test/recording/a2-recording.txt": 3,
+        "test/recording/a2-replay.txt": 3
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。\"",
+      "to": "\"提到了查资料，但没能确认有一项同时写出了去哪类资料里查、要查什么。\"",
+      "count": {
+        "test/recording/a2-recording.txt": 3,
+        "test/recording/a2-replay.txt": 6
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。\"",
+      "to": "\"提到了答案为什么要紧，但没能确认研究的答案拿来在设计里做什么。\"",
+      "count": {
+        "test/recording/a2-recording.txt": 3
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。\"",
+      "to": "\"检测到了和先后或重要程度有关的写法，但没能确认研究之间分出了先后或轻重。\"",
+      "count": {
+        "test/recording/a2-recording.txt": 3,
+        "test/recording/a2-replay.txt": 8
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.\"",
+      "to": "\"Nothing was detected about what the research answers will be used for in your design.\"",
+      "count": {
+        "test/recording/a2-replay.txt": 24
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"purpose.reason_codes.template_echo\"",
+      "to": "\"purpose.missing.anchor_satisfied\"",
+      "count": {
+        "test/recording/a2-replay.txt": 10
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.\"",
+      "to": "\"This tool hasn't yet confirmed which research comes first or matters more.\"",
+      "count": {
+        "test/recording/a2-replay.txt": 9
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"priority.reason_codes.template_echo\"",
+      "to": "\"priority.missing.anchor_satisfied\"",
+      "count": {
+        "test/recording/a2-replay.txt": 6
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。\"",
+      "to": "\"没检测到研究的答案拿来在设计里做什么。\"",
+      "count": {
+        "test/recording/a2-replay.txt": 24
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。\"",
+      "to": "\"本工具还没确认哪项先做、哪项更要紧。\"",
+      "count": {
+        "test/recording/a2-replay.txt": 9
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.\"",
+      "to": "\"Nothing to find out through research was detected.\"",
+      "count": {
+        "test/recording/a2-replay.txt": 9
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"questions.reason_codes.template_echo\"",
+      "to": "\"questions.missing.anchor_na\"",
+      "count": {
+        "test/recording/a2-replay.txt": 6
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.\"",
+      "to": "\"No research you plan to do yourself was detected.\"",
+      "count": {
+        "test/recording/a2-replay.txt": 15
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"primary.reason_codes.template_echo\"",
+      "to": "\"primary.missing.anchor_unsatisfied\"",
+      "count": {
+        "test/recording/a2-replay.txt": 6
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.\"",
+      "to": "\"No plan to look things up was detected.\"",
+      "count": {
+        "test/recording/a2-replay.txt": 9
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"secondary.reason_codes.template_echo\"",
+      "to": "\"secondary.missing.anchor_unsatisfied\"",
+      "count": {
+        "test/recording/a2-replay.txt": 6
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"purpose.reason_codes.template_echo\"",
+      "to": "\"purpose.missing.anchor_unsatisfied\"",
+      "count": {
+        "test/recording/a2-replay.txt": 6
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。\"",
+      "to": "\"没检测到要通过研究去弄清楚的事。\"",
+      "count": {
+        "test/recording/a2-replay.txt": 9
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。\"",
+      "to": "\"没检测到你打算自己去做的研究。\"",
+      "count": {
+        "test/recording/a2-replay.txt": 15
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。\"",
+      "to": "\"没检测到你打算去查的资料。\"",
+      "count": {
+        "test/recording/a2-replay.txt": 9
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.\"",
+      "to": "\"Confirmed from what you have written: what you will look for. Not yet confirmed: where you will look it up.\"",
+      "count": {
+        "test/recording/a2-replay.txt": 3
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。\"",
+      "to": "\"已从你写下的内容中确认：要查的内容。还没能确认：去哪类资料里查。\"",
+      "count": {
+        "test/recording/a2-replay.txt": 3
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"primary.reason_codes.template_echo\"",
+      "to": "\"primary.missing.anchor_satisfied\"",
+      "count": {
+        "test/recording/a2-replay.txt": 4
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.\"",
+      "to": "\"Confirmed from what you have written: which comes first or matters more. The checkpoint as a whole isn't confirmed yet.\"",
+      "count": {
+        "test/recording/a2-replay.txt": 1
+      }
+    },
+    {
+      "why": "J1: a template_echo row (not satisfied, no cause, not a cold start, a full scan) shows the sentence it shows without the code, or its key; the old reason-code line moves to rationaleAfter",
+      "from": "\"检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。\"",
+      "to": "\"已从你写下的内容中确认：先后或轻重。这一格整体还没能确认。\"",
+      "count": {
+        "test/recording/a2-replay.txt": 1
+      }
+    },
+    {
+      "why": "J1: rationaleDenies.N added on those rows (rationaleAfter: the template line in this view's language; rationaleDenies / rationaleWholeUnconfirmed: what the base sentence's denial table gives)",
+      "added": true,
+      "path": "\\.rationaleDenies\\.\\d+$",
+      "count": {
+        "test/recording/a2-recording.txt": 14,
+        "test/recording/a2-replay.txt": 82
+      }
+    },
+    {
+      "why": "J1: rationaleAfter added on those rows (rationaleAfter: the template line in this view's language; rationaleDenies / rationaleWholeUnconfirmed: what the base sentence's denial table gives)",
+      "added": true,
+      "path": "\\.rationaleAfter$",
+      "count": {
+        "test/recording/a2-recording.txt": 10,
+        "test/recording/a2-replay.txt": 58
+      }
+    },
+    {
+      "why": "J1: rationaleWholeUnconfirmed added on those rows (rationaleAfter: the template line in this view's language; rationaleDenies / rationaleWholeUnconfirmed: what the base sentence's denial table gives)",
+      "added": true,
+      "path": "\\.rationaleWholeUnconfirmed$",
+      "count": {
+        "test/recording/a2-recording.txt": 6,
+        "test/recording/a2-replay.txt": 34
+      }
+    }
+  ]
+}

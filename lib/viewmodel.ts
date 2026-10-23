@@ -1,5 +1,5 @@
 import type { ContentPack } from "@/content/registry";
-import { rationaleTextForKey, type Lang } from "./copy";
+import { rationaleTextForKey, templateEchoFollows, type Lang } from "./copy";
 import type {
   AnalysisResult,
   ChecklistRowVM,
@@ -52,6 +52,8 @@ export function buildScanViewModel(
 ): ScanViewModel {
   const { criterion, questions } = pack;
   const ordered = [...criterion.checkpoints].sort((a, b) => a.order - b.order);
+  // A2 fix round 1, J1: a cold start as lib/merge.ts reads it, every checkpoint missing
+  const coldStart = result.assessments.every((x) => x.status === "missing");
 
   const history = questionHistory ?? { askedIds: [], timesTargeted: {} };
 
@@ -165,6 +167,22 @@ export function buildScanViewModel(
         (cp.sub_elements ?? []).length >= 2
           ? { template: ui.checklist.sub_element_partial, join: ui.revise.sub_element_join }
           : null,
+      // A2 fix round 1, J1: the template line after the row's own sentence, in
+      // this language. Absent where it does not apply, so A1 is unchanged.
+      ...(a &&
+      templateEchoFollows(criterion.judgment_rules.template_echo_after_base, {
+        status: a.status,
+        reasonCode: a.reasonCode,
+        cause: a.cause,
+        coldStart,
+        lowInformation: result.mode === "low_information",
+      })
+        ? (() => {
+            const key = `${cp.id}.reason_codes.template_echo`;
+            const text = rationaleTextForKey(pack.feedback, lang, key);
+            return text ? { rationaleAfter: { key, text } } : {};
+          })()
+        : {}),
       // A2 code order, item 9: one dot, and the row's sentence denies it (the
       // denial table) or says the scan could not tell (model_uncertain) — once
       // that dot is lit and the row still is not confirmed, the sentence would

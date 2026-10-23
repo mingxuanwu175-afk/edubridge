@@ -449,6 +449,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       coldStart,
       coldStartReasonCode: coldStartReason,
       textHasQuantifiedClaim: numerals,
+      templateEchoAfterBase: jr.template_echo_after_base,
     });
     // Carried points RETAIN their earned quote and sentence anchor (J3②) —
     // the judgment transports, not just the checkmark.

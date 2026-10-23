@@ -311,6 +311,15 @@ export const JudgmentRulesSchema = z
      * listed dot it reports becomes absent (after the coherence demotion).
      */
     answer_miss_clears: z.array(z.string()).optional(),
+    /**
+     * A2 fix round 1, J1: on a row that is not satisfied, not a cold start,
+     * not a short draft and has no cause, a template_echo reason code no
+     * longer replaces the row's sentence: the sentence the row shows without
+     * the code comes first, and the board's template_echo line follows it
+     * (lib/copy.ts templateEchoFollows). Copy only: no verdict, cause or model
+     * input moves.
+     */
+    template_echo_after_base: z.boolean().optional(),
   })
   .strict();
 export type JudgmentRules = z.infer<typeof JudgmentRulesSchema>;
@@ -1275,6 +1284,12 @@ export const ChecklistRowVMSchema = z.object({
     .default([]),
   /** Fix round 4, item 5: the halves `rationale` says were not found or confirmed. */
   rationaleDenies: z.array(z.string()).default([]),
+  /**
+   * A2 fix round 1, J1: the sentence that follows the row's own on a row
+   * lowered by template_echo (lib/copy.ts templateEchoFollows): its key, and
+   * the sentence in this view's language. Absent otherwise — never null.
+   */
+  rationaleAfter: z.object({ key: z.string(), text: z.string() }).optional(),
   /**
    * Fix round 4, item 5: the sentence that replaces `rationale` when it would
    * deny a lit mark — {landed}/{open} over the labels above, joined by `join`.

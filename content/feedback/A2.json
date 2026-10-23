@@ -35,7 +35,7 @@
           "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
         },
         "reason_codes": {
-          "template_echo": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
           "findings_not_plan": "Research results were detected; a result doesn't count as something to find out.",
           "not_research": "A design requirement, or a choice that's yours to make, was detected; neither counts as something to find out through research.",
           "off_project": "Questions that don't mention your product, your user or where it's used were detected; questions like that don't count."
@@ -51,7 +51,7 @@
           "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
         },
         "reason_codes": {
-          "template_echo": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
           "findings_not_plan": "Research results were detected; results don't count as research you plan to do.",
           "not_research": "A design requirement or a design step was detected; that doesn't count as research to do."
         }
@@ -66,7 +66,7 @@
           "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
         },
         "reason_codes": {
-          "template_echo": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
           "findings_not_plan": "Research results were detected; results don't count as research you plan to do."
         }
       },
@@ -80,7 +80,7 @@
           "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
         },
         "reason_codes": {
-          "template_echo": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
           "findings_not_plan": "A use that rests on a result already found was detected; a use like that doesn't count for this checkpoint.",
           "off_project": "A use that isn't about designing your product was detected; a use like that doesn't count."
         }
@@ -95,7 +95,7 @@
           "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
         },
         "reason_codes": {
-          "template_echo": "Wording from the template, the task sheet or the official criteria was detected; that wording doesn't count for this checkpoint.",
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
           "findings_not_plan": "Research results were detected; results don't count as research you plan to do."
         }
       }
@@ -133,7 +133,7 @@
           "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
         },
         "reason_codes": {
-          "template_echo": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
           "findings_not_plan": "检测到了研究结果，结果不算要去弄清的事。",
           "not_research": "检测到了设计要求，或者自己就能决定的选择，这些不是要通过研究去弄清楚的事。",
           "off_project": "检测到了没有提到你的产品、使用者或使用场景的问题，这样的问题不算。"
@@ -149,7 +149,7 @@
           "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
         },
         "reason_codes": {
-          "template_echo": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
           "findings_not_plan": "检测到了研究结果，这些不算打算做的研究。",
           "not_research": "检测到了设计要求或设计上要做的事，这些不算要去做的研究。"
         }
@@ -164,7 +164,7 @@
           "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
         },
         "reason_codes": {
-          "template_echo": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
           "findings_not_plan": "检测到了研究结果，这些不算打算做的研究。"
         }
       },
@@ -178,7 +178,7 @@
           "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
         },
         "reason_codes": {
-          "template_echo": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
           "findings_not_plan": "检测到了从已经查到的结果推出来的用处，这样的用处不算这一格要的。",
           "off_project": "检测到了不是用在设计你的产品上的用处，这样的用处不算。"
         }
@@ -193,7 +193,7 @@
           "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
         },
         "reason_codes": {
-          "template_echo": "检测到了模板、任务单或官方标准里原有的字，这些字不算这一格的内容。",
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
           "findings_not_plan": "检测到了研究结果，这些不算打算做的研究。"
         }
       }
