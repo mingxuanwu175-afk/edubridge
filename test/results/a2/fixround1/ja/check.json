@@ -1,9 +1,131 @@
 {
   "dir": "test/results/a2/fixround1/ja",
   "generatedFrom": {
+    "a1-scan": "test/results/a2/fixround1/ja/regression-2026-10-23T05-43-11-967Z.json",
     "a2-scan": "test/results/a2/fixround1/ja/a2-scan-2026-10-23T04-04-37-752Z.json"
   },
   "battles": {
+    "a1-scan": {
+      "file": "test/results/a2/fixround1/ja/regression-2026-10-23T05-43-11-967Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "perRun": [
+          {
+            "run": 1,
+            "verdictPoints": "83/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          },
+          {
+            "run": 2,
+            "verdictPoints": "83/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          },
+          {
+            "run": 3,
+            "verdictPoints": "83/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          }
+        ],
+        "disallowedFlips": []
+      },
+      "meanGate": {
+        "scores": [
+          83,
+          83,
+          83
+        ],
+        "mean": 83,
+        "threshold": 81,
+        "pass": true,
+        "recordOnly": true,
+        "note": "the A2 build's gate; in this round it is transcribed only (A1's gates: docs/TESTING.md, persisted per run above)"
+      },
+      "controlColumn": {
+        "source": "fixround4 prediction-sets scan ∪ regression-2026-09-29T10-26-56-608Z",
+        "outside": [
+          [],
+          [
+            "run 2: F11_narrative_consequence.justification satisfied"
+          ],
+          []
+        ],
+        "recordOnly": true
+      },
+      "meter": {
+        "meta": [
+          {
+            "head": "927a8463fe564314f1aa3606dd0ad2ef3e89c865",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 48,
+        "kinds": {
+          "scan": 48
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 17589,
+        "msMedian": 8832,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a1-scan",
+        "batch": "A2 fix round 1, JA (J1 is in shared lib/copy.ts; A1 does not declare it)",
+        "writtenBeforeFiring": true,
+        "runner": "test/regression.test.ts",
+        "runs": 3,
+        "predictions": {
+          "degraded": 0,
+          "scanCalls": 48,
+          "gates": {
+            "verdict points >= 77/85, every run": "pass",
+            "FP_GATE false-positive satisfied = 0": "pass",
+            "F2 and F8 exact 5/5": "pass",
+            "per-fixture hard gates": "pass",
+            "priority (A) and (B)": "pass",
+            "star-2 disallowed flips = 0": "pass"
+          },
+          "meanEstimate": "82-84 (transcribed only)",
+          "outsideControlColumn": "0-3 of 255 cell-runs (recorded only)"
+        },
+        "controlColumn": "fixround4 prediction-sets scan column ∪ regression-2026-09-29T10-26-56-608Z.json",
+        "attribution": "A1 recording and replay byte-identical on every commit of this round: a cell outside the control column is sampling variance; a broken gate stops the battle all the same"
+      }
+    },
     "a2-scan": {
       "file": "test/results/a2/fixround1/ja/a2-scan-2026-10-23T04-04-37-752Z.json",
       "stamped": {

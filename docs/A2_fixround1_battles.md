@@ -275,3 +275,22 @@ It covers three things:
 - **What a student is told** (live today too, since the live commit builds the same requests). On one scan: "Complete", with a quote. On another: "Not yet", with either "Nothing to find out through research was detected." or the `not_research` sentence. See the break record above.
 - **What the record cannot say.** The record cannot separate sampling variance from the model changing over time; the model alias names no fixed snapshot.
 - **Registered: R27** (architect, 2026-10-23). Next round either changes this cell's declared set or changes the judgment; the product owner decides.
+
+## Batch JA · A1 scan family, fired 2026-10-23 on `927a846`: EVERY GATE HELD
+
+Fired at 05:43 UTC (13:43 Singapore time) on `927a846`, the commit that records the ruling above. Its product code and prediction are those of `ee259a6`: only the ledger changed in between. The firing conditions held: one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing. It ran to the end in 442 s.
+- The runner's record moved from `test/results/` to `test/results/a2/fixround1/ja/regression-2026-10-23T05-43-11-967Z.json`, bytes unchanged (sha256 `91b98006…`).
+- The meter was written in place: `test/results/a2/fixround1/ja/a1-scan.meter.jsonl`.
+- `node scripts/bench/a2-check.mjs dir=test/results/a2/fixround1/ja a1-scan=… a2-scan=…` rewrote `check.json` over both of this batch's battles; the A2 scan battle's transcription is unchanged.
+
+The manifest lists every file.
+
+| prediction | result |
+|---|---|
+| 1 · zero degraded; 48 scan calls | **Held.** 48 scan calls, 0 failed, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. 0 of 51 fixture-runs degraded. Slowest 17.6 s, median 8.8 s. The meter's header: head `927a846`, judgment tree clean, host `api.anthropic.com`, key from `.env.local`. |
+| 2 · every gate on every run | **Held on all three runs:** verdict points 83, 83 and 83 of 85 (gate 77); no false-positive satisfied on `FP_GATE`; F2 and F8 5/5; no hard-gate failure; priority (A) clean, 17 of 17; priority (B) no failure; no disallowed ★2 flip. |
+| mean about 82–84, transcribed only | 83. The A2 build's mean gate (81) is transcribed only in this round. |
+| 3 · control column, 0–3 of 255 cell-runs outside, recorded only | **1:** run 2, `F11_narrative_consequence.justification` satisfied. |
+| 4 · attribution | A1's recording and replay were byte-identical on every commit of this round, so the one cell outside the control column is sampling variance. |
+
+**Batch JA is done.** The A2 scan battle counts as passed by the product owner's ruling, and the A1 scan battle held every gate. JC is next.
