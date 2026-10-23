@@ -417,6 +417,10 @@ export const CriterionSchema = z.object({
     coverage_note_zh: z.string().optional(),
     limits_note_en: z.string().optional(),
     limits_note_zh: z.string().optional(),
+    // A2 fix round 1, U1: a complete checkpoint draws every reported dot solid
+    // (lib/subdisplay.ts solidWhenSatisfied). Only a board whose definitions
+    // ask for every dot before "satisfied" may set it; A1 does not.
+    solid_dots_when_satisfied: z.boolean().optional(),
   }),
   naming_policy: z.object({
     forbidden_display_strings: z.array(z.string()),

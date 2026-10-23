@@ -35,7 +35,8 @@
     "page_description_en": "Checks your research plan for IB MYP Design Criterion A: what it covers, quoted from your own words, and what isn't confirmed yet.",
     "page_description_zh": "检查你的研究计划（IB MYP Design 评估标准 A）：写到了的引你自己的原话为证，也说出哪些还没能确认。",
     "degraded_note_en": "AI checking didn't run this time, so this part's checkpoints couldn't be checked. Scan again later.",
-    "degraded_note_zh": "AI 检查这次没能用上，这一部分的检查点都没能检查。稍后再扫描一次。"
+    "degraded_note_zh": "AI 检查这次没能用上，这一部分的检查点都没能检查。稍后再扫描一次。",
+    "solid_dots_when_satisfied": true
   },
   "naming_policy": {
     "forbidden_display_strings": [

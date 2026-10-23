@@ -30,6 +30,26 @@ export interface SubElementRow {
 
 export type SubState = "present" | "absent" | "unclear";
 
+/**
+ * A2 fix round 1, U1: on a board whose pack sets `display.solid_dots_when_satisfied`,
+ * a complete checkpoint shows every dot the pipeline REPORTED as solid. On such
+ * a board (A2) the definitions require every dot before a checkpoint is
+ * satisfied, so a complete row beside a hollow dot contradicts the legend
+ * ("Outline = not yet confirmed"): the tick comes from the verdict or the
+ * carry, the dots from the model's description of this one reply. A dot nobody
+ * reported stays undrawn (no data, no dot: a degraded scan's carried row). Not
+ * complete, or the switch off (A1, where a checkpoint can be complete on one of
+ * its dots): the states are returned as given. Display only.
+ */
+export function solidWhenSatisfied<T extends string>(
+  enabled: boolean | undefined,
+  status: string,
+  states: Readonly<Record<string, T>> | undefined
+): Readonly<Record<string, T | "present">> | undefined {
+  if (!enabled || status !== "satisfied" || !states) return states;
+  return Object.fromEntries(Object.keys(states).map((id) => [id, "present" as const]));
+}
+
 /** present beats unclear beats absent; anything beats never-reported. */
 const RANK: Record<SubState, number> = { present: 3, unclear: 2, absent: 1 };
 

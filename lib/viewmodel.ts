@@ -10,6 +10,7 @@ import type {
 import { selectQuestion, type TargetSignal } from "./questions";
 import { typeLabelsFor } from "./maptypes";
 import { selectTarget, type GenerationAttempt } from "./orchestration";
+import { solidWhenSatisfied } from "./subdisplay";
 import type { QuestionHistory } from "./types";
 
 /**
@@ -61,6 +62,8 @@ export function buildScanViewModel(
   const rows: ChecklistRowVM[] = ordered.map((cp) => {
     const a = result.assessments.find((x) => x.pointId === cp.id);
     const status = a?.status ?? "missing";
+    // A2 fix round 1, U1: the dots a complete row draws (lib/subdisplay.ts).
+    const marks = solidWhenSatisfied(criterion.display.solid_dots_when_satisfied, status, a?.subElements);
     let question: ChecklistRowVM["question"] = null;
     if (status !== "satisfied") {
       // S2-J2: two target signals, ordered by freshness inside selectQuestion.
@@ -115,11 +118,11 @@ export function buildScanViewModel(
       // claimed — the same defect class as copy that says "not detected" when
       // the verdict was "unclear".
       subElements: (cp.sub_elements ?? [])
-        .filter((se) => a?.subElements?.[se.id] !== undefined)
+        .filter((se) => marks?.[se.id] !== undefined)
         .map((se) => ({
           id: se.id,
           label: lang === "zh" ? se.label_zh : se.label_en,
-          present: a?.subElements?.[se.id] === "present",
+          present: marks?.[se.id] === "present",
         })),
       // W1: the pipeline baked ONE language into `rationale`; re-resolve the
       // SAME chosen sentence (same key) for this view's language, so switching

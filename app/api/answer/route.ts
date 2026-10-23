@@ -18,6 +18,7 @@ import { finishAnswerTurn, planAnswerTurn, type AnswerTurnInput } from "@/lib/an
 import { callAnswerHint } from "@/lib/ai/answer-hint";
 import { renderAnswerHint, type RenderedAnswerHint } from "@/lib/answer-hint-parts";
 import { SERVER_DEADLINE_MS } from "@/lib/request-timing";
+import { solidWhenSatisfied } from "@/lib/subdisplay";
 
 export const maxDuration = 30;
 export const runtime = "nodejs";
@@ -191,6 +192,7 @@ export async function POST(req: Request) {
 
   // W1: everything user-facing below is built for BOTH languages from the one
   // verdict above, so a language toggle is a pure client re-render.
+  const completeMarks = solidWhenSatisfied(pack.criterion.display.solid_dots_when_satisfied, "satisfied", subElements);
   const rowFor = (l: "en" | "zh"): ChecklistRowVM => ({
     pointId,
     order: cp.order,
@@ -201,12 +203,14 @@ export async function POST(req: Request) {
     // S2-J3: the answer path reports its own sub-elements now, so the row's
     // marks describe what the ANSWERS supplied rather than the last scan.
     // No data → no marks: only what the answer path actually reported.
+    // A2 fix round 1, U1: on a board that declares it, every reported mark of
+    // this complete row is solid (lib/subdisplay.ts solidWhenSatisfied).
     subElements: (cp.sub_elements ?? [])
-      .filter((se) => subElements[se.id] !== undefined)
+      .filter((se) => completeMarks?.[se.id] !== undefined)
       .map((se) => ({
         id: se.id,
         label: l === "zh" ? se.label_zh : se.label_en,
-        present: subElements[se.id] === "present",
+        present: completeMarks?.[se.id] === "present",
       })),
     statusLabel:
       (l === "zh"
