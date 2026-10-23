@@ -17,7 +17,7 @@ import {
   type TeacherCatalogVM,
 } from "@/lib/teacher-view";
 import { allDoneCopy } from "@/lib/alldone";
-import { isEntryScreen } from "@/lib/screens";
+import { isEntryScreen, mainPanel } from "@/lib/screens";
 import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT } from "@/lib/limits";
 import { buildSubmitReport } from "@/lib/submit";
@@ -87,7 +87,7 @@ interface Props {
 }
 
 export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: Props) {
-  const { state, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(
+  const { state, sessionChecked, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(
     criterionId,
     { lang },
     contentVersion
@@ -243,6 +243,9 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
   // F8/F11: one rule for "the entry screen" — the paste screen, and a scan
   // fired from it. A scan fired from the Summary keeps the workbench.
   const inScan = isEntryScreen(state.phase, state.scanOrigin);
+  // A2 fix round 1, U8: the main panel waits for the restore check, so a saved
+  // session is not preceded by a frame of empty paste screen.
+  const panel = mainPanel(sessionChecked, state.phase, state.scanOrigin);
 
   // The server stopped questioning this point for this generation (fix
   // round 2, item 9) — a DERIVED state, never a PointStatus. A fresh scan
@@ -307,7 +310,13 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
       </div>
 
       <main ref={mainRef} className="mt-8 space-y-6">
-        {inScan && (
+        {/* about the paste screen's own height (591px at 375 wide, 501px at
+            1280), so a first visit, with nothing to restore, barely moves */}
+        {panel === "placeholder" && (
+          <div data-restore-placeholder aria-hidden="true" className="min-h-[37rem] sm:min-h-[31rem]" />
+        )}
+
+        {panel === "entry" && (
           <>
             {selector("input")}
             <DraftInput
@@ -346,7 +355,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
           </>
         )}
 
-        {!inScan && view && (
+        {panel === "workbench" && view && (
           <>
             {/* Batch 0 item 1: an answer that failed to send must be visible
                 here — before this, ANSWER_FAIL set an error nothing rendered. */}

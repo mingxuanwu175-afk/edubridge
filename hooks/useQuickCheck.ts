@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type {
   AnalyzeResponse,
   AnswerResponse,
@@ -1247,12 +1247,16 @@ export function useQuickCheck(
   });
   const seqRef = useRef(0);
   const restored = useRef(false);
+  // A2 fix round 1, U8: the restore check has run. A plain state outside the
+  // reducer and never saved — the ref above cannot trigger a render.
+  const [sessionChecked, setSessionChecked] = useState(false);
 
   useEffect(() => {
     if (restored.current) return;
     restored.current = true;
     const saved = loadSession(criterionId, initial.lang ?? "en");
     if (saved && saved.draft) dispatch({ type: "RESTORE", state: saved });
+    setSessionChecked(true);
     // the page's board and language are fixed for its lifetime (a board switch
     // is a whole-page navigation), so this runs once
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1444,5 +1448,5 @@ export function useQuickCheck(
   const confirmation = state.confirmation?.[state.lang] ?? null;
   const revisePrompt = state.revisePrompt?.[state.lang] ?? null;
 
-  return { state, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, submitTeacherAnswer, reset };
+  return { state, sessionChecked, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, submitTeacherAnswer, reset };
 }

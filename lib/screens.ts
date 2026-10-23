@@ -11,3 +11,19 @@ export function isEntryScreen(phase: string, scanOrigin: string): boolean {
   if (phase === "input") return true;
   return phase === "scanning" && scanOrigin === "input";
 }
+
+/**
+ * A2 fix round 1, U8: which main panel to draw. Until the mount-time restore
+ * check has run, the reducer still holds its empty initial state: drawing from
+ * it flashed an empty paste screen before a saved session replaced it
+ * (switching boards is a whole-page load). Until then the panel is an empty
+ * placeholder; after it, the entry screen or the workbench as before.
+ */
+export function mainPanel(
+  restoreChecked: boolean,
+  phase: string,
+  scanOrigin: string
+): "placeholder" | "entry" | "workbench" {
+  if (!restoreChecked) return "placeholder";
+  return isEntryScreen(phase, scanOrigin) ? "entry" : "workbench";
+}
