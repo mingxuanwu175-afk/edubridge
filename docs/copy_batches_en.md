@@ -485,3 +485,52 @@ From the Batch 11 truth check, which held five lines (see `docs/A2_fixround1_bat
 | `close` | Read it through once more: move any answers you added to where they belong in your plan, and check that each piece of research is one you really plan to do. Then copy your draft back into your own document. | the last clause of the Batch 11 line ("once this tab is closed, the draft is gone") is not guaranteed: the browser's "reopen closed tab" brings the draft back; that clause is removed and nothing else changes |
 
 **If any line trips a test, or you find a line that doesn't match what the code really does, stop and report; do not edit the wording yourself.** Each line still gets the per-line truth check before landing; neither reaches a prompt.
+
+---
+
+## Batch 12 · A2 fix round 2 — **pending the product owner's own typed authorisation in the builder chat (once he types it, the status is "authorised to land, reviewed after launch"; his words and the time go into the builder's ledger and the closing report — this heading and the rows stay as they are)**
+
+From the product owner's rulings of 2026-10-26 in the architect chat (raise the limit to 20,000 characters; point out a "Primary" label on research that isn't first-hand) and from A2 fix round 1's registrations R20–R26 and R30–R32. See `docs/A2_fixround2_order.md`. Chinese: `docs/copy_batches_zh.md`, 第十二批. Every line has been run through the same ban lists as `lib/redlines.ts`, with 0 hits.
+
+Rows marked "shared" also show on A1 (they fix a fault in code both boards use); the rest show on A2 only.
+
+`content/criteria/A2.json` › `display` (A2 only)
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `char_limit_note_en` (new field) | A scan reads at most the first 20,000 characters. | A2's limit goes to 20,000; the shared line says 4,000 |
+| `truncation_notice_en` | Your paste is longer than 20,000 characters, so a scan will judge at most the first 20,000. If your research plan comes after that, paste only the research plan. | the paste screen, before any scan: future tense, about the scan only (last round's line was held for not saying "scan") |
+| `draft_too_long_en` (new field) | Your draft is over 20,000 characters. The next scan will judge at most the first 20,000. | the Summary: about the current draft and the next scan; "at most" covers a degraded or low-information scan, which judges nothing |
+| `pointer_notice_en` (new field; Batch 11's line, new trigger) | One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your plan is in there, copy the plan's text in. | R20: shows only when what the line points at isn't pasted in the text (order item V2) |
+
+`content/criteria/A2.json` › `checkpoints[primary].sub_elements[sub:primary.method]`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `label_only_note_en` (new field) | A label by itself doesn't count as research you'll do yourself. | R13: on the scan's Primary Research row, when a table cell in the plan holds only a Primary label, the row isn't complete and the "what you will do yourself" dot is reported absent; it comes before U17's definition line (order item V1). U17's definition keeps its words and now also shows on this row |
+
+`content/feedback/A2.json` › `rationale.en`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `by_cause.*.span_verification_failed` | No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet. | R22: a satisfied verdict with no quote lands here too; "The sentence quoted" assumed a quote |
+| `by_cause.answer.shared.span_verification_failed` | No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed. | the same, on the answer path |
+
+`content/feedback/A2.json` › `all_clear.en`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `close_after_answers` (new field) | Read it through once more: move any answers you added to where they belong in your plan, and check that each piece of research is one you really plan to do. Then copy your draft back into your own document. | R25: Batch 11b's line, used only when an answer from this session is still in the draft word for word (the box then holds words the student's file doesn't); otherwise the live closing line stays |
+
+`content/ui.json` (shared, A1 shows them too)
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `ui.revise.sub_element_partial` | Confirmed when you sent this answer: {landed}. Still open: {open}. | R23: the judge reads all of a checkpoint's answers together, so a dot it lights may come from an earlier answer; worded by time, as Batch 11b's Summary line is |
+| `ui.footer.session_note` | Nothing you paste here is stored on a server. Your session is kept in this browser only. | R24: "reopen closed tab" and "duplicate tab" both bring the session back, so "gone when you close it" isn't true |
+| `ui.revise.mock_answer_complete` (new key) | Demo mode: this answer wasn't judged, so it counts as complete. | R21: the `?mock` demo channel completes an answer by its space-separated word count, and its confirmation line claimed what the student wrote; the new lines say nothing about length (a Chinese answer has no spaces) |
+| `ui.revise.mock_answer_not_confirmed` (new key) | Demo mode: this answer wasn't judged, so it counts as not confirmed. | the same |
+| `ui.checklist.evidence_line_template` (new key) | {label} {quote} | R26: the space after the quote prefix lives in the copy, not in the component |
+| `ui.checklist.delta_line_template` (new key) | {label} {items} | the same family: the space after the "newly complete" and "confirmed last time" prefixes |
+
+**If any line trips a test, or you find a line that doesn't match what the code really does, stop and report; do not edit the wording yourself.** Each line still gets the per-line truth check before landing; none of it reaches a prompt (the builder confirms by grep of the prompt builders).
