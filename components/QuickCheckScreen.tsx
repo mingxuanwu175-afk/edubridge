@@ -17,6 +17,7 @@ import {
   type TeacherCatalogVM,
 } from "@/lib/teacher-view";
 import { allDoneCopy } from "@/lib/alldone";
+import { allClearForDraft } from "@/lib/insert";
 import { AllDoneCard } from "./AllDoneCard";
 import { isEntryScreen, mainPanel } from "@/lib/screens";
 import { fillTemplate } from "@/lib/viewmodel";
@@ -61,7 +62,7 @@ export interface ChromeCopy {
   /** round 4: schools, teachers and each pack's student-visible items, for this board */
   teacherCatalog: TeacherCatalogVM;
   /** the Summary's all-clear line in parts — the board's (round 4) */
-  allClear: { lead: string; sep: string; close: string } | null;
+  allClear: { lead: string; sep: string; close: string; close_after_answers?: string } | null;
   inputPlaceholder: string;
   /** A2 code order, item 7: the board's two standing lines, or null (A1 has neither) */
   coverageNote: string | null;
@@ -165,7 +166,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
         active.priority?.pointId ?? null,
         state.answers,
         {
-          allClear,
+          // A2 fix round 2, V7: the close that sends the draft back, while it holds an answer word for word
+          allClear: allClearForDraft(allClear, Object.values(state.answers).flat(), state.draft),
           // F4: the sentence follows the marks — a ring, then an
           // answer-lit tick, then all-confirmed.
           teacherInsert: teacherAllClearInsert(teacherItems, state.teacher, ui.teacher),

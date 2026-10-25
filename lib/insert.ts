@@ -35,6 +35,29 @@ function leadingNewlines(s: string): number {
   return 0;
 }
 
+/**
+ * A2 fix round 2, V7: an answer of this session still sits in the draft word
+ * for word — the test planInsert below makes before it inserts ("already").
+ * The all-confirmed close then reminds the student to move it and to copy the
+ * draft back into their own document.
+ */
+export function answerStillInDraft(answers: readonly { text: string }[], draft: string): boolean {
+  return answers.some((a) => {
+    const text = a.text.trim();
+    return text.length > 0 && draft.indexOf(text) !== -1;
+  });
+}
+
+/** The board's all-clear line with the close V7 picks: the after-answers one where the board has it and it applies. */
+export function allClearForDraft<T extends { close: string; close_after_answers?: string }>(
+  allClear: T | null,
+  answers: readonly { text: string }[],
+  draft: string
+): T | null {
+  if (!allClear?.close_after_answers || !answerStillInDraft(answers, draft)) return allClear;
+  return { ...allClear, close: allClear.close_after_answers };
+}
+
 export function planInsert(draft: string, text: string, caret: number | null): InsertPlan {
   const already = draft.indexOf(text);
   if (text.length > 0 && already !== -1) {

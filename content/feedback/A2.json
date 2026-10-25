@@ -300,12 +300,14 @@
     "en": {
       "lead": "All five checkpoints for your research plan are confirmed, and each one has words in your draft behind it.",
       "sep": " ",
-      "close": "Read it through once more, and check that each piece of research in it is one you really plan to do."
+      "close": "Read it through once more, and check that each piece of research in it is one you really plan to do.",
+      "close_after_answers": "Read it through once more: move any answers you added to where they belong in your plan, and check that each piece of research is one you really plan to do. Then copy your draft back into your own document."
     },
     "zh": {
       "lead": "研究计划的五个检查点都确认了，每一项在草稿里都有对应的话。",
       "sep": "",
-      "close": "自己再从头读一遍，看看计划里的每一项研究，是不是你真打算去做的。"
+      "close": "自己再从头读一遍，看看计划里的每一项研究，是不是你真打算去做的。",
+      "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到计划里该放的地方，再看看每一项研究是不是你真打算去做的。读完把草稿复制回你自己的文档。"
     }
   },
   "rationale_denies": {

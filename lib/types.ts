@@ -837,7 +837,14 @@ export const AnswerCopyEntrySchema = z.union([
 export type AnswerCopyEntry = z.infer<typeof AnswerCopyEntrySchema>;
 
 /** The Summary's all-clear line, split so a teacher line can sit before the close. */
-const AllClearSchema = z.object({ lead: z.string(), sep: z.string(), close: z.string() });
+const AllClearSchema = z.object({
+  lead: z.string(),
+  sep: z.string(),
+  close: z.string(),
+  // A2 fix round 2, V7: the close to use while an answer of this session is
+  // still in the draft word for word (lib/insert.ts answerStillInDraft); A1 has none.
+  close_after_answers: z.string().optional(),
+});
 
 export const FeedbackPackSchema = z.object({
   criterion_id: z.string(),
