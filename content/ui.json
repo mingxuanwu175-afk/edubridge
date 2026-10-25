@@ -166,7 +166,7 @@
   },
   "footer": {
     "about_standards_label": "About the standards",
-    "session_note": "Nothing you paste here is stored on a server. Your session lives in this browser tab and is gone when you close it."
+    "session_note": "Nothing you paste here is stored on a server. Your session is kept in this browser only."
   },
   "selector": {
     "collapsed": "Checking against the official MYP Design criteria",

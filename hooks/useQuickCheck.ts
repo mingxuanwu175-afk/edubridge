@@ -1112,7 +1112,9 @@ const SCAN_CACHE_MAX = 6;
 // Round 4: the teacher reply has its own cache key, and an "unavailable"
 // reply is never stored (the scan cache keeps degraded results; this one
 // must not). The selection has its own key too, in sessionStorage, never
-// localStorage — the footer says the session lives in this tab.
+// localStorage — the session stays in this browser's sessionStorage, which a
+// reopened or duplicated tab brings back (A2 fix round 2, V6: the footer says
+// it is kept in this browser).
 const TEACHER_CACHE_KEY = "edubridge.teachercache.v1";
 export const SELECTION_KEY = "edubridge.selection.v1";
 
