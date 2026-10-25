@@ -122,6 +122,27 @@ describe("U2 · Leo's path: the first answer only lit a dot, the second complete
   });
 });
 
+describe("A2 fix round 2, V9 (R30): the completing verdict reports only the other dot", () => {
+  it("the first answer, which lit a dot the completing verdict does not mention, stays listed", async () => {
+    let s = scanned({});
+    s = await answer(s, "Google", judged("missing", { [KIND]: "present", [WHAT]: "absent" }));
+    // the judge completes the checkpoint but reports only WHAT; KIND, lit by the first answer, goes unmentioned
+    s = await answer(s, "how bright desk lamps for children are", judged("satisfied", { [WHAT]: "present" }, "how bright desk lamps for children are"));
+    expect(s.statuses.secondary).toBe("satisfied");
+    const g = report(s).answers!.groups.find((x) => x.pointId === "secondary")!;
+    expect(g.entries).toEqual([
+      { text: "Google", span: null, litLine: fillTemplate(ui.submit.answer_lit_parts, { landed: label(KIND) }) },
+      { text: "how bright desk lamps for children are", span: "how bright desk lamps for children are" },
+    ]);
+    // the row keeps the checkpoint's defined halves, which the Summary names from
+    const row = s.views!.en.rows.find((r) => r.pointId === "secondary")!;
+    expect(row.subElementsDefined.map((d) => d.id)).toEqual([KIND, WHAT]);
+    expect(s.views!.zh.rows.find((r) => r.pointId === "secondary")!.subElementsDefined.map((d) => d.label)).toEqual(
+      pack.criterion.checkpoints.find((c) => c.id === "secondary")!.sub_elements!.map((x) => x.label_zh)
+    );
+  });
+});
+
 describe("U2 · the quote sits in the earlier answer", () => {
   it("the highlight goes on the answer holding the quote; the later one, which lit nothing new, is not listed", async () => {
     let s = scanned({ [WHAT]: "present" });

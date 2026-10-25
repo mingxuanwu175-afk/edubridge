@@ -578,6 +578,13 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         const rows = v.rows.map((row) => {
           let out =
             row.pointId === r.pointId && r.updatedRow ? r.updatedRow[lang] : row;
+          // A2 fix round 2, V9 (R30): the answer route's complete row carries no
+          // defined halves, and the Summary names an earlier answer's lit dots
+          // from them (lib/submit.ts); a completing verdict that leaves the
+          // earlier dot unmentioned would drop that answer. Keep the scan's.
+          if (out !== row && (out.subElementsDefined ?? []).length === 0 && (row.subElementsDefined ?? []).length > 0) {
+            out = { ...out, subElementsDefined: row.subElementsDefined };
+          }
           // S2-P1 defect fix: the marks follow EVERY answer, not only one that
           // carried the whole checkpoint. Before this, a partial answer printed
           // "This answer confirms: X" beside a mark that stayed hollow.
