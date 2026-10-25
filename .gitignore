@@ -47,3 +47,5 @@ battle-r4.log
 
 # screenshot tool scratch (left behind only if scripts/screenshots.mjs crashes)
 /scripts/.chrome-profile/
+# a copy of CLAUDE.md the Codex agent in the ChatGPT desktop app writes when it starts (2026-10-08 ruling: delete)
+/AGENTS.md
