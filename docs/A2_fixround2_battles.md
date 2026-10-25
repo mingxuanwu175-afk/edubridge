@@ -146,3 +146,44 @@ Other notes:
   - `labelOnlyNote` is a string, paired on the client with the first defined half that carries a definition line; the server ships the note only for that half.
   - `truncateInput` takes an optional limit, default 4,000: L1's signature, landed early for V2's `scannedText`, with no change in behaviour.
 - The comment `hooks/useQuickCheck.ts` carried about the footer was corrected under section 1 item 7, as was the one in `lib/answer-copy.ts` that V5 names.
+
+## The question-mark rule (the architect's ruling after the V2 checks)
+
+`81a8fd1`: a picture line whose bracketed text ends in "?" or "？" raises nothing. It reads as a research question, not a caption ("[Image: how do pupils see our school?]", where "Image" means reputation).
+- A red test came first; a plain caption still raises the line.
+- This removes cases from a checked trigger without adding a word, so no new truth check (the architect's ruling).
+- Recordings: no change.
+
+## Section 4: the walkthrough (the architect's ruling: before L, with fetch replies rewritten)
+
+**How the states were reached.**
+- **Replies.** Each scene's replies were built offline by walking the client's own flow through the real `/api/analyze` and `/api/answer` routes: the reducer, the client's request bodies, the model replaced by queued raw replies. A tool kept outside the repository did this.
+- **Fetch rewritten.** In headless Chrome, over the DevTools protocol, the page's own `fetch` was rewritten before the page loaded. `/api/analyze` and `/api/answer` got the scene's replies in order; any other API request, or one beyond the queue, got a 500.
+- **The clicks.** The page then did what a student does: paste, scan, choose a checkpoint, answer, open the Summary, insert, re-scan, go back.
+- **Every reply was used exactly.** All 14 scan and 13 answer replies were each served once, in each of the four configurations, with no stray API request.
+- **The server.** It ran the production build of `81a8fd1` (`next build`, then `next start`) with `MOCK_MODE=1`, so a request that slipped past the rewrite could only reach the demo path, never the model. None did.
+- **The text.** Test text written for this walkthrough, never a student's.
+
+**Configurations.** English desktop light, English phone dark, Chinese desktop dark, Chinese phone light. Desktop is 1280 × 900; phone is 390 × 844 with mobile emulation. 20 shots each, 80 in all, in `docs/screenshots/a2-fixround2/<configuration>/`.
+
+**What each scene showed** (read from the page's own text, in English and in Chinese):
+
+| shot | item | what the page showed |
+|---|---|---|
+| `01-v1-label-only` | V1 | A plan table with "Primary" alone in its cells. The Primary Research row shows its sentence, then "A label by itself doesn't count as research you'll do yourself." / 「只写一个标签，不算你自己去做的研究。」, then U17's definition. |
+| `02-v1-after-answer` | V1 | After an answer that lights "what you will do yourself", both lines are gone and the row shows the partial sentence. |
+| `03-v2-picture-line` | V2 | Above the checklist: "One line in the draft you scanned refers to something this tool can't open: “[Photo: …]”. …" / 「扫描的那份草稿里有一行提到了本工具打不开的东西：“[Photo: …]”。…」. |
+| `04-v4-scan-row` | V4 | A satisfied verdict with no quote: the row reads "No sentence quoted for this checkpoint could be found in the draft you scanned, …". |
+| `05-v4-answer-card` | V4 | The same on the answer: "No sentence quoted for this checkpoint could be found in your answers, …". |
+| `06-v5-partial-a2`, `07-v5-partial-a1` | V5 | The miss card: "Confirmed when you sent this answer: … Still open: …" / 「发出这条回答时确认了：…。还没着落的：…。」, on A2 and on A1. |
+| `08-v8-caption` | V8 | "From your text: “…”" in English, with its space; 「来自你的草稿：“…”」 in Chinese, without one. |
+| `09-v11-all-done` | V11 | The all-done card with the answers line and its "Go to Summary" / 「去总结」 button. |
+| `10-v7-close-after-answers` | V7 | After the answer was inserted and the draft scanned again: the all-confirmed close that sends the draft back into the student's own document. |
+| `11-v8-delta` | V8 | After a re-scan that newly completes Secondary Research: "Newly complete: Secondary Research · 0 remaining" in English; 「本次新完成：查资料 · 还剩 0 个」 in Chinese, without the space. |
+| `12-v7-close-live` | V7 | All five from the draft and no answers: the live close, unchanged. |
+| `13-v9-summary` | V9 | The first answer ("Google", which lit one dot) is still listed, with its "Confirmed when you sent this answer" line, beside the answer that completed the checkpoint while reporting only the other dot. |
+| `14-v10-reminders` | V10 | Two Chinese answers inserted in a short English draft: the English reminder under each of them. |
+| `15-v3-demo-complete-*`, `16-v3-demo-not-confirmed-*` | V3 | On the demo channel (`?mock`), on A2 and A1: "Demo mode: this answer wasn't judged, so it counts as complete." and "… as not confirmed." / 「演示模式：这条回答没有经过判断，按完成算。」 and 「…按没确认算。」. |
+| `17-v6-footer-*` | V6 | "Nothing you paste here is stored on a server. Your session is kept in this browser only." / 「你粘贴的内容不会存储到任何服务器。会话只存在于这个浏览器里。」, on A2 and A1. |
+
+The three lines that name the limit (`char_limit_note`, `truncation_notice`, `draft_too_long`) wait for L and are shot after it, as the architect ruled.
