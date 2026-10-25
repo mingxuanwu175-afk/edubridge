@@ -17,6 +17,7 @@ import {
   type TeacherCatalogVM,
 } from "@/lib/teacher-view";
 import { allDoneCopy } from "@/lib/alldone";
+import { AllDoneCard } from "./AllDoneCard";
 import { isEntryScreen, mainPanel } from "@/lib/screens";
 import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT } from "@/lib/limits";
@@ -607,46 +608,12 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                   answersPending,
                 });
                 return (
-                  <section
-                    className={
-                      teacherOpen
-                        ? "rounded-xl border-2 border-neutral-200 bg-neutral-50 p-5 dark:border-neutral-800 dark:bg-neutral-900"
-                        : "rounded-xl border-2 border-green-200 bg-green-50/60 p-5 dark:border-green-900 dark:bg-green-950/40"
-                    }
-                  >
-                    <p
-                      className={
-                        teacherOpen
-                          ? "font-semibold text-neutral-900 dark:text-neutral-100"
-                          : "font-semibold text-green-900 dark:text-green-200"
-                      }
-                    >
-                      {done.title}
-                    </p>
-                    {done.lines.map((line) => (
-                      <p
-                        key={line}
-                        className={
-                          teacherOpen
-                            ? "mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400"
-                            : "mt-1 text-sm leading-relaxed text-green-950/80 dark:text-green-100/80"
-                        }
-                      >
-                        {line}
-                      </p>
-                    ))}
-                    {done.summaryButton && (
-                      <div className="mt-3">
-                        <button
-                          type="button"
-                          onClick={() => dispatch({ type: "OPEN_SUBMIT" })}
-                          className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
-                        >
-                          {ui.parked.summary_button}
-                        </button>
-                      </div>
-                    )}
-                  </section>
+                  <AllDoneCard
+                    done={done}
+                    teacherOpen={teacherOpen}
+                    summaryLabel={ui.parked.summary_button}
+                    onOpenSummary={() => dispatch({ type: "OPEN_SUBMIT" })}
+                  />
                 );
               })()
             )}
