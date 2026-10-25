@@ -61,6 +61,15 @@ describe("picture lines (A2 fix round 2, V2)", () => {
     expect(pointerLine(`[Image - my desk]\n${PLAN}`)).toBe("[Image - my desk]");
     expect(pointerLine(`[Photo]\n${PLAN}`)).toBe("[Photo]");
   });
+  // The architect's ruling after the second check: what is in the brackets ending in a question
+  // mark reads as a research question, not a caption ("Image" there can mean reputation).
+  it("bracketed text ending in a question mark is left alone; a caption still counts", () => {
+    expect(pointerLine(`[Image: how do pupils see our school?]\n${PLAN}`)).toBeNull();
+    expect(pointerLine(`[Picture: 学生怎么看我们学校？]\n${PLAN}`)).toBeNull();
+    expect(pointerLine(`[Photo: what do pupils keep on their desks?\n${PLAN}`)).toBeNull();
+    expect(pointerLine(`[Image: pupils' desks in my classroom]\n${PLAN}`)).toBe("[Image: pupils' desks in my classroom]");
+    expect(pointerLine(`[Photo 3: is this desk too small?] my notes\n${PLAN}`)).toBeNull();
+  });
   it("a long line is cut at 80 characters", () => {
     const long = `[Photo: ${"a".repeat(100)}]`;
     expect(pointerLine(long)).toBe(`${long.slice(0, 80)}…`);

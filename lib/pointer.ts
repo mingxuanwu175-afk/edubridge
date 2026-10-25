@@ -29,9 +29,22 @@ function clip(line: string): string {
   return chars.length > MAX ? `${chars.slice(0, MAX).join("")}…` : chars.join("");
 }
 
+/**
+ * What is inside the line's brackets (to the first closing bracket, or to the
+ * line's end) ends in a question mark: a research question, not a caption
+ * ("[Image: how do pupils see our school?]", where "Image" means reputation).
+ * The architect's ruling after the second truth check.
+ */
+function bracketAsks(line: string): boolean {
+  const open = line.indexOf("[");
+  const close = line.indexOf("]", open + 1);
+  const inside = (close === -1 ? line.slice(open + 1) : line.slice(open + 1, close)).trim();
+  return /[?？]$/.test(inside);
+}
+
 export function pointerLine(text: string): string | null {
   for (const line of text.split(/\r?\n/)) {
-    if (PICTURE.test(line) && !URL.test(line)) return clip(line);
+    if (PICTURE.test(line) && !URL.test(line) && !bracketAsks(line)) return clip(line);
   }
   return null;
 }
