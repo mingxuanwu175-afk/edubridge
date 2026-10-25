@@ -97,7 +97,9 @@
     "hint_any_join": ", ",
     "same_question_note": "Next, the same question comes up again.",
     "try_again": "Answer this question again",
-    "next_question_note": "Next comes a different question about this checkpoint."
+    "next_question_note": "Next comes a different question about this checkpoint.",
+    "mock_answer_complete": "Demo mode: this answer wasn't judged, so it counts as complete.",
+    "mock_answer_not_confirmed": "Demo mode: this answer wasn't judged, so it counts as not confirmed."
   },
   "low_information": {
     "title": "Not much to read yet",

@@ -97,7 +97,9 @@
     "hint_any_join": "、",
     "same_question_note": "接下来还是这一题。",
     "try_again": "再答这一题",
-    "next_question_note": "接下来换一道这一格的题。"
+    "next_question_note": "接下来换一道这一格的题。",
+    "mock_answer_complete": "演示模式：这条回答没有经过判断，按完成算。",
+    "mock_answer_not_confirmed": "演示模式：这条回答没有经过判断，按没确认算。"
   },
   "low_information": {
     "title": "内容还不够读",

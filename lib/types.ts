@@ -1008,6 +1008,13 @@ export const UiCopySchema = z.object({
     _status_stopped: z.string().optional(),
     stopped: z.string(),
     /**
+     * A2 fix round 2, V3 (R21): on the `?mock` demo channel the judge is never
+     * asked and the status comes from the answer's word count, so these replace
+     * the confirmation and the revise line there (app/api/answer/route.ts).
+     */
+    mock_answer_complete: z.string(),
+    mock_answer_not_confirmed: z.string(),
+    /**
      * A2 code order, item 11 (「19细」): the "still missing" line after an
      * official answer that was not enough, built from the question's own parts
      * of "what to include", and the card's note and button. Authorised to land,

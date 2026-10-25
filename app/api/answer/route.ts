@@ -303,15 +303,23 @@ export async function POST(req: Request) {
     ...(plan.newlyLitOnly ? { litUp: plan.litUp } : {}),
     // A2 code order, item 11: only for a question with parts (none in A1).
     ...(sameQuestionNext !== undefined ? { sameQuestionNext } : {}),
+    // A2 fix round 2, V3: the demo channel never asked the judge, so its two
+    // lines say so instead of asserting what the student wrote
     confirmation:
       status === "satisfied"
-        ? {
-            en: selectConfirmation(pack.feedback, "en", pointId),
-            zh: selectConfirmation(pack.feedback, "zh", pointId),
-          }
+        ? mockActive
+          ? { en: getUiCopy("en").revise.mock_answer_complete, zh: getUiCopy("zh").revise.mock_answer_complete }
+          : {
+              en: selectConfirmation(pack.feedback, "en", pointId),
+              zh: selectConfirmation(pack.feedback, "zh", pointId),
+            }
         : null,
     revisePrompt:
-      status === "missing" ? { en: reviseFor("en"), zh: reviseFor("zh") } : null,
+      status === "missing"
+        ? mockActive
+          ? { en: getUiCopy("en").revise.mock_answer_not_confirmed, zh: getUiCopy("zh").revise.mock_answer_not_confirmed }
+          : { en: reviseFor("en"), zh: reviseFor("zh") }
+        : null,
     degraded,
     updatedRow:
       status === "satisfied" ? { en: rowFor("en"), zh: rowFor("zh") } : null,
