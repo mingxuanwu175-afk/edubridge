@@ -68,3 +68,81 @@ It covers the order's release (「开始」) and its five consents:
 Stopped under section 8 item 9.
 - Section 4 and section 5 are not started; nothing in the product has changed.
 - Reported to the architect, who decides next. The product owner has been told in the builder's chat.
+
+## The follow-up measurement (the architect's ruling after M1), 2026-10-26 02:34–02:39 Singapore time: CUT SHORT
+
+The architect ruled: section 4 goes ahead, L waits, and the English measurement is repeated on text that does not repeat itself, with M1's runaway input sent five more times. The method was M1's, outside the repository.
+- **Text:** a whole Criterion A in English, written for this measurement: an umbrella stand for the classroom door; people and product fictional. It is 22,795 characters, cut at 12,000, 16,000 and 20,000.
+  - Checked against the four persona drafts and the library's full texts.
+  - No run of 5 or more words is shared with a persona draft.
+  - With the library, 20 runs of 5 words are shared, all stock phrases ("at the end of the") or the official part names. 3 runs of 6 words are shared, all the official sequence "A3 analysis of existing products A4 design brief".
+- **Cut short:** from 02:38:53 every call came back HTTP 400 `invalid_request_error`. The account refused the calls; the reason lies with the account, not the code. The 33 scans after that point never reached the model and ended degraded. They are not data, and the architect ruled that only they are to be re-run once the account is back.
+- **Valid results** (`claude-sonnet-5`, every call 200 from that model):
+
+| group | valid runs | ran away (`max_tokens`) | median | slowest | over 25 s |
+|---|---|---|---|---|---|
+| constructed, 12,000 | 10 | 0 | 11.6 s | 15.7 s | 0 |
+| constructed, 16,000 | 9 | 0 | 5.8 s | 7.6 s | 0 |
+| constructed, 20,000 | 9 | 0 | 6.2 s | 7.3 s | 0 |
+| M1's runaway input, 20,000 | 5 | 0 | 6.0 s | **36.9 s** | 1 |
+
+- On M1's runaway input, run 4 took 36.9 s in one call (3,116 thinking tokens, stop `end_turn`). In production it would have been cut at 25 s and degraded. Over the six sends of that text so far, one ran to `max_tokens` (M1) and one took 36.9 s.
+- **The live site at the same time:** a scan of the builder's own test text on https://edubridge-weld.vercel.app returned `degraded: true`, with all five checkpoints uncertain. The live site shares the account, so live scans fall back to rules only until the account is restored. The product owner was told in the builder's chat and the architect in theirs; neither mentioned costs.
+
+## Section 4: the truth check of batch 12
+
+Before any line landed, the 22 lines section 4 lands (11 rows, zh and en) went through an independent truth check.
+- **Readers.** Two readers traced each line from code to screen.
+- **Decoys.** Each group carried one decoy line with a banned word: 「例如」 in one group, "Try writing" in the other. Both readers caught theirs.
+- **Judge.** A judge then tried to refute every verdict.
+- **Not checked:** L's three lines (`char_limit_note_*`, `truncation_notice_*`, `draft_too_long_*`), which wait with L.
+
+| line | ruling |
+|---|---|
+| `pointer_notice_*` (V2) | **held** as first specified: the mind-map, "attached file", Diagram/Figure and "(Image" triggers fire on sentences where "something this tool can't open" is false ("I will make a mind map to see what users need most."; "As you can see in my mind map, …" with the map written out in the same draft; "… as an attached file."). The architect narrowed V2 to lines starting [Image, [Photo, [Picture or [Screenshot, words unchanged (R39 registers the rest); the narrowed trigger got its own check (below) |
+| `label_only_note_*` (V1) | land; risk: a cell holding only "Primary" elsewhere in a whole Criterion A (a stakeholder or school-level table) also triggers (R42, an observation) |
+| `*.span_verification_failed` (V4, scan) | land; risk: the English may read as "nothing was found in the draft" |
+| `answer.shared.span_verification_failed` (V4, answer) | land and register (R40): the host looks for the quote only in this checkpoint's answers of this generation, while the judge reads the whole draft; the old line was equally false there |
+| `close_after_answers` (V7) | land; risk: a very short answer, or one copied from the draft, triggers it too |
+| `revise.sub_element_partial` (V5) | land; risk: the Summary's line with the same opening lists only newly lit dots |
+| `footer.session_note` (V6) | land and register (R41): the second sentence (new) is true; the first (old, unchanged) does not hold against the server's in-memory caches (`lib/ai/cache.ts:27-28`, `lib/ai/teacher.ts:110`, `:356`) and the model API reading the whole text — for the product owner to decide words or code |
+| `revise.mock_answer_*` (V3) | land; risk: the English "so" presents the outcome as following from "not judged", while the word count decides |
+| `checklist.*_line_template` (V8) | land |
+
+**V2, narrowed, checked again.** The narrowed trigger went through a reader (with its own decoy, caught) and the judge, twice.
+- **First pass: held.** The judge broke the narrowed shape with words used as a topic or a modifier: "[Picture-frame survey: …]", "[Photo-sharing app survey: …]", "[Image of our school: …]". "Something this tool can't open" is false there.
+- **Fix.** The word must now be followed, after an optional number, by a colon, the closing bracket, or a dash with a space before it. Nothing counts on "of", so "[picture of the lamp]" goes unnoticed. The judge's eight counterexamples became must-not-trigger tests.
+- **Second pass: land, both languages.** Risks recorded for the after-launch review:
+  - "Image" or "Picture" used alone for an idea ("[Image: how do pupils see our school?]");
+  - "[Photo: none]";
+  - a year read as a number;
+  - a compound written with spaces round its hyphen;
+  - in English, "One line" may read as "only one line" when there are several (the next scan quotes the next one).
+- **Misses**, for the next round: a bullet or number before the bracket; full-width brackets; 「[图片：…]」; "[Photo—my desk]".
+
+## Section 4: the commits
+
+Each item was a test first, red on the code before it. Its lines landed with `scripts/land-copy-batch.mjs`, new keys with `--new`, word for word from batch 12.
+- **Recordings:** compared with the commit before. The only changes are V4 (A2 recording, 8 values), V5 (A1 recording and replay, 4 values each; A2 replay, 48) and V1 (A2 replay, `labelOnlyNote` added on A2-F41's Primary Research row, 6). Each is declared in `test/recording/declared-changes-fr2-v4.json`, `-v5.json` and `-v1.json`.
+- **A2 recording:** never moved, so the model's requests never moved.
+- **V5's sentences** are filled from `{landed}`/`{open}`, so they are declared by hand, sentence by sentence, as the order allows.
+
+| item | commit | what |
+|---|---|---|
+| V11 | `46f5c41` | the all-done card as its own component, its Summary button tested without a browser |
+| V9 | `a7c2c5b` | a row an answer completes keeps the scan's defined halves, so the Summary still lists an earlier answer whose dot the verdict left out |
+| V10 | `59c4d58` | the reminder under each listed answer judges the draft without the inserted Chinese answers |
+| V4 | `a45e657` | A2's quote-not-found line, scan and answer |
+| V5 | `9e80942` | the miss card's partial line, by when the answer was sent (shared) |
+| V6 | `da4d37b` | the footer: kept in this browser (shared) |
+| V3 | `614663d` | the demo channel's two answer lines (shared) |
+| V7 | `c970f3c` | A2's all-confirmed close, while the draft still holds an answer word for word |
+| V1 | `cf76d97` | A2's Primary Research row: a label alone, then the U17 definition, until the dot is lit |
+| V8 | `991ede9` | the quote caption and the since-last-scan strips from copy templates (shared) |
+| V2 | `b737f38` | A2's result page: a line standing for a picture (narrowed) |
+
+Other notes:
+- Section 0 item 3's zod and data shapes are used as listed. Two small readings:
+  - `labelOnlyNote` is a string, paired on the client with the first defined half that carries a definition line; the server ships the note only for that half.
+  - `truncateInput` takes an optional limit, default 4,000: L1's signature, landed early for V2's `scannedText`, with no change in behaviour.
+- The comment `hooks/useQuickCheck.ts` carried about the footer was corrected under section 1 item 7, as was the one in `lib/answer-copy.ts` that V5 names.
