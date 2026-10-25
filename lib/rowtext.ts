@@ -66,3 +66,22 @@ export function checklistRowRationale(
   }
   return row.rationale;
 }
+
+/**
+ * A2 fix round 2, V1: the two lines after the row's sentence (and J1's line)
+ * when a plan's table names the research type with a label alone: that a label
+ * by itself is not research the student will do, then the definition line of
+ * the half it is about (U17's, unchanged). The server ships the note only for
+ * the first defined half with a definition, and only while the model reported
+ * it absent; once an answer lights that half, both lines go, by the same lit
+ * marks checklistRowRationale reads.
+ */
+export function labelOnlyLines(
+  row: Pick<ChecklistRowVM, "status" | "subElements" | "subElementsDefined" | "labelOnlyNote">
+): string[] {
+  if (!row.labelOnlyNote || row.status === "satisfied" || row.status === "skipped") return [];
+  const half = (row.subElementsDefined ?? []).find((d) => d.openNote);
+  if (!half?.openNote) return [];
+  if (row.subElements.some((s) => s.id === half.id && s.present)) return [];
+  return [row.labelOnlyNote, half.openNote];
+}

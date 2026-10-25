@@ -58,8 +58,9 @@ export function packEntries(pack: ContentPack, prefix = ""): Entry[] {
     for (const se of cp.sub_elements ?? []) {
       out.push({ path: `${prefix}criteria.${cp.id}.sub_elements.${se.id}.label_en`, value: se.label_en });
       out.push({ path: `${prefix}criteria.${cp.id}.sub_elements.${se.id}.label_zh`, value: se.label_zh });
-      // A2 fix round 1, U17: the student-visible definition line, where a dot has one
-      for (const field of ["student_open_note_en", "student_open_note_zh"] as const) {
+      // A2 fix round 1, U17: the student-visible definition line, where a dot has one;
+      // A2 fix round 2, V1: the label-only line, where a dot has one
+      for (const field of ["student_open_note_en", "student_open_note_zh", "label_only_note_en", "label_only_note_zh"] as const) {
         const value = se[field];
         if (value !== undefined) out.push({ path: `${prefix}criteria.${cp.id}.sub_elements.${se.id}.${field}`, value });
       }

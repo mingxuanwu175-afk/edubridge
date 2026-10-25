@@ -51,8 +51,8 @@ export async function POST(req: Request) {
     deadline: started + SERVER_DEADLINE_MS,
   });
   const views = {
-    en: buildScanViewModel(pack, getUiCopy("en"), result, "en", parsed.data.questionHistory),
-    zh: buildScanViewModel(pack, getUiCopy("zh"), result, "zh", parsed.data.questionHistory),
+    en: buildScanViewModel(pack, getUiCopy("en"), result, "en", parsed.data.questionHistory, text),
+    zh: buildScanViewModel(pack, getUiCopy("zh"), result, "zh", parsed.data.questionHistory, text),
   };
 
   return NextResponse.json({ result, views });

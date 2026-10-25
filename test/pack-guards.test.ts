@@ -65,6 +65,15 @@ describe("each guard catches its own breakage", () => {
     expect(allBanned(p)).toContain('"you could"');
   });
 
+  it("a content-suggestion word in a dot's label-only line (A2 fix round 2, V1)", () => {
+    const p = synthetic();
+    p.criterion.checkpoints[0].sub_elements![0].label_only_note_zh = "比如写出你要去问谁。";
+    expect(allBanned(p)).toContain('"比如"');
+    const q = synthetic();
+    q.criterion.checkpoints[0].sub_elements![0].label_only_note_en = "For example, name who you will ask.";
+    expect(allBanned(q)).toContain('"for example"');
+  });
+
   it("a content-suggestion word in Chinese copy", () => {
     const p = synthetic();
     p.feedback.confirmation.zh.persona += "建议再写一点。";

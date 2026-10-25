@@ -181,6 +181,16 @@ export const SubElementSchema = z.object({
    */
   student_open_note_en: z.string().optional(),
   student_open_note_zh: z.string().optional(),
+  /**
+   * A2 fix round 2, V1: labels a plan writes for this half's research type
+   * ("Primary", 「一手」). A table cell holding only one of them, on a row the
+   * model reported this half absent for, adds `label_only_note_*` to the scan's
+   * row (lib/label-only.ts, lib/viewmodel.ts). Read by the host only; no prompt
+   * reads either field. A1 writes none.
+   */
+  label_shapes: z.array(z.string()).optional(),
+  label_only_note_en: z.string().optional(),
+  label_only_note_zh: z.string().optional(),
 });
 export type SubElement = z.infer<typeof SubElementSchema>;
 
@@ -1304,6 +1314,15 @@ export const ChecklistRowVMSchema = z.object({
    * the sentence in this view's language. Absent otherwise — never null.
    */
   rationaleAfter: z.object({ key: z.string(), text: z.string() }).optional(),
+  /**
+   * A2 fix round 2, V1: the sentence saying a label alone is not research the
+   * student will do, in this view's language, where a plan's table cell holds
+   * only the label of the half that carries the definition line (the first
+   * defined half with `openNote`) and the model reported that half absent.
+   * Shown with the definition line until that half is lit (lib/rowtext.ts
+   * labelOnlyLines). Absent otherwise — never null.
+   */
+  labelOnlyNote: z.string().optional(),
   /**
    * Fix round 4, item 5: the sentence that replaces `rationale` when it would
    * deny a lit mark — {landed}/{open} over the labels above, joined by `join`.

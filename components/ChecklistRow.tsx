@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { ChecklistRowVM } from "@/lib/types";
 import { ownQuoteMarks } from "@/lib/quotes";
-import { checklistRowRationale } from "@/lib/rowtext";
+import { checklistRowRationale, labelOnlyLines } from "@/lib/rowtext";
 
 interface Props {
   row: ChecklistRowVM;
@@ -116,6 +116,8 @@ export function ChecklistRow({
   // (fix round 2: never over a coherence_mismatch). The choice, and why, live
   // in lib/rowtext.ts so a test runs exactly what this screen runs.
   const rowRationale = checklistRowRationale(row);
+  // A2 fix round 2, V1: a label alone in the plan's table, then the half's definition
+  const labelLines = labelOnlyLines(row);
 
   return (
     <li
@@ -155,6 +157,11 @@ export function ChecklistRow({
               {row.rationaleAfter.text}
             </p>
           )}
+          {labelLines.map((line) => (
+            <p key={line} className="mt-0.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+              {line}
+            </p>
+          ))}
           {satisfied && row.evidenceQuote && (
             <p className="mt-1 text-sm leading-relaxed text-neutral-500">
               {row.evidenceSource === "answer" ? evidencePrefixAnswer : evidencePrefix}{" "}

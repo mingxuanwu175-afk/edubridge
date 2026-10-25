@@ -11,6 +11,7 @@ import { selectQuestion, type TargetSignal } from "./questions";
 import { typeLabelsFor } from "./maptypes";
 import { selectTarget, type GenerationAttempt } from "./orchestration";
 import { solidWhenSatisfied } from "./subdisplay";
+import { labelOnlyCell } from "./label-only";
 import type { QuestionHistory } from "./types";
 
 /**
@@ -48,7 +49,9 @@ export function buildScanViewModel(
   ui: UiCopy,
   result: AnalysisResult,
   lang: Lang = "en",
-  questionHistory?: QuestionHistory
+  questionHistory?: QuestionHistory,
+  /** A2 fix round 2, V1: the text this scan read (the route's cut), for the label-only line */
+  scannedText?: string
 ): ScanViewModel {
   const { criterion, questions } = pack;
   const ordered = [...criterion.checkpoints].sort((a, b) => a.order - b.order);
@@ -196,6 +199,20 @@ export function buildScanViewModel(
         a?.cause === "model_uncertain")
         ? { rationaleWholeUnconfirmed: ui.checklist.sub_element_whole_unconfirmed }
         : {}),
+      // A2 fix round 2, V1 (R13): a plan's table cell holds only this half's
+      // label and the model reported the half absent. Only the half that
+      // carries the definition line (the first with one), because the client
+      // shows the two together and drops both once that half is lit. Never on
+      // a complete or skipped row, a short draft or a degraded scan; a cold
+      // start counts. Absent otherwise, so A1's rows are unchanged.
+      ...(() => {
+        if (!a || status === "satisfied" || status === "skipped" || !scannedText) return {};
+        if (result.degraded || result.mode === "low_information") return {};
+        const half = (cp.sub_elements ?? []).find((se) => (lang === "zh" ? se.student_open_note_zh : se.student_open_note_en));
+        const note = half && (lang === "zh" ? half.label_only_note_zh : half.label_only_note_en);
+        if (!half || !note || a.subElements?.[half.id] !== "absent") return {};
+        return labelOnlyCell(scannedText, half.label_shapes ?? []) ? { labelOnlyNote: note } : {};
+      })(),
       evidenceQuote: a?.evidenceQuote ?? null,
       // S2-P3: derived HERE, server-side, because the client is criterion-blind
       // and the classifier reads the pack's SOURCE_MARKER lexicon. It runs off

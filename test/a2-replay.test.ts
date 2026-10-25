@@ -47,6 +47,7 @@ import { runRules } from "@/lib/rules/engine";
 import { mergeVerdicts } from "@/lib/merge";
 import { runQuickScan } from "@/lib/pipeline";
 import { buildScanViewModel } from "@/lib/viewmodel";
+import { truncateInput } from "@/lib/limits";
 import { checklistRowRationale } from "@/lib/rowtext";
 import { applyAnswerGates } from "@/lib/answer-merge";
 import { selectAnswerRevise } from "@/lib/answer-copy";
@@ -106,7 +107,8 @@ describe("A2 replay of the accepted battles' raw replies", () => {
           const result = raw
             ? mergeVerdicts({ pack, rules: runRules(pack.criterion, f.text), ai: raw, studentText: f.text, knownStatuses: {}, lang })
             : await runQuickScan({ pack, text: f.text, lang });
-          const vm = buildScanViewModel(pack, getUiCopy(lang), result, lang);
+          // A2 fix round 2, V1: the text the route's scan would read, for the label-only line
+          const vm = buildScanViewModel(pack, getUiCopy(lang), result, lang, undefined, truncateInput(f.text).text);
           // the host side must give back what the battle recorded from the same raw reply
           const recorded = scanBattle.runs[i].find((x) => x.fixtureId === f.id)!.statuses;
           expect(Object.fromEntries(result.assessments.map((a) => [a.pointId, a.status])), `${f.id} run ${i + 1} ${lang}`).toEqual(recorded);

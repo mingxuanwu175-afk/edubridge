@@ -1,0 +1,14 @@
+{
+  "_note": "A2 fix round 2, V1: the scan row's labelOnlyNote (batch 12 label_only_note_*, with the sub-element's label_shapes), a field the A2 replay gains on the Primary Research row of A2-F41 (its table cells hold only 'Primary' and the battle's raw verdicts report what you will do yourself absent), runs 1-3, en and zh. Counted against the commit before it. The model's requests do not move: a2-recording.txt has no change.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "A2 fix round 2, V1: labelOnlyNote added on A2-F41's Primary Research row",
+      "added": true,
+      "path": "^\\.vm\\.rows\\.\\d+\\.labelOnlyNote$",
+      "count": {
+        "test/recording/a2-replay.txt": 6
+      }
+    }
+  ]
+}
