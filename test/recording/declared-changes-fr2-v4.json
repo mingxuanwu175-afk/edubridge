@@ -1,0 +1,38 @@
+{
+  "_note": "A2 fix round 2, V4: batch 12 (第十二批 / Batch 12) by_cause.*.span_verification_failed and by_cause.answer.shared.span_verification_failed on A2, landed word for word by scripts/land-copy-batch.mjs; counts against the commit before it. A field with no count occurs in none of the recordings.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "zh copy \"第十二批\": feedback/A2.json by_cause.*.span_verification_failed",
+      "count": {
+        "test/recording/a2-recording.txt": 3
+      },
+      "from": "\"引用的那句话在扫描的那份草稿里没找到，这一格整体还没能确认。\"",
+      "to": "\"这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。\""
+    },
+    {
+      "why": "zh copy \"第十二批\": feedback/A2.json by_cause.answer.shared.span_verification_failed",
+      "count": {
+        "test/recording/a2-recording.txt": 1
+      },
+      "from": "\"这次判断引用的那句话在你的回答里没找到，这一格按没确认算。\"",
+      "to": "\"这一格没有一句在你的回答里找得到的引文，按没确认算。\""
+    },
+    {
+      "why": "en copy \"Batch 12\": feedback/A2.json by_cause.*.span_verification_failed",
+      "count": {
+        "test/recording/a2-recording.txt": 3
+      },
+      "from": "\"The sentence quoted for this checkpoint wasn't found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.\"",
+      "to": "\"No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.\""
+    },
+    {
+      "why": "en copy \"Batch 12\": feedback/A2.json by_cause.answer.shared.span_verification_failed",
+      "count": {
+        "test/recording/a2-recording.txt": 1
+      },
+      "from": "\"The sentence this judgment quoted wasn't found in your answers, so this checkpoint counts as not confirmed.\"",
+      "to": "\"No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.\""
+    }
+  ]
+}

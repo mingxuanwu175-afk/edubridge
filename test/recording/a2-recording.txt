@@ -5196,7 +5196,7 @@ sha256: 32822bff44917527b83139a0b45e37a23ce263ca471f90477dcd632aeb03e74a
 }
 
 == scan.results (runQuickScan output, en then zh) ==
-sha256: ec1602b16fc923b1a9a49bea568d9dab6c1939cad29067ce1f53c5adc028bf8e
+sha256: 9b2c51e05dbf17ad15f826e9d73d127eb6105d15a40991c1a040038be4f5e616
 {
   "input": "S-span",
   "lang": "en",
@@ -5213,7 +5213,7 @@ sha256: ec1602b16fc923b1a9a49bea568d9dab6c1939cad29067ce1f53c5adc028bf8e
         "status": "uncertain",
         "confidence": null,
         "source": "ai_downgraded",
-        "rationale": "The sentence quoted for this checkpoint wasn't found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "rationale": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -5298,7 +5298,7 @@ sha256: ec1602b16fc923b1a9a49bea568d9dab6c1939cad29067ce1f53c5adc028bf8e
         "status": "uncertain",
         "confidence": null,
         "source": "ai_downgraded",
-        "rationale": "引用的那句话在扫描的那份草稿里没找到，这一格整体还没能确认。",
+        "rationale": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
         "evidenceQuote": null,
         "evidenceSentence": null,
         "reasonCode": null,
@@ -8623,7 +8623,7 @@ sha256: ec1602b16fc923b1a9a49bea568d9dab6c1939cad29067ce1f53c5adc028bf8e
 }
 
 == scan.viewmodels (buildScanViewModel, and the sentence each row shows) ==
-sha256: 06c61dc08bba2d9e719055da81dc9192e00ab43e73c6634a3e989f83ce0c773e
+sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
 {
   "input": "S-span",
   "lang": "en",
@@ -8651,7 +8651,7 @@ sha256: 06c61dc08bba2d9e719055da81dc9192e00ab43e73c6634a3e989f83ce0c773e
         "status": "uncertain",
         "statusLabel": "Partly complete",
         "subElements": [],
-        "rationale": "The sentence quoted for this checkpoint wasn't found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "rationale": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -8839,7 +8839,7 @@ sha256: 06c61dc08bba2d9e719055da81dc9192e00ab43e73c6634a3e989f83ce0c773e
     ]
   },
   "shown": [
-    "The sentence quoted for this checkpoint wasn't found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+    "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
     "",
     "No plan to look things up was detected.",
     "Nothing was detected about what the research answers will be used for in your design.",
@@ -8873,7 +8873,7 @@ sha256: 06c61dc08bba2d9e719055da81dc9192e00ab43e73c6634a3e989f83ce0c773e
         "status": "uncertain",
         "statusLabel": "完成了一部分",
         "subElements": [],
-        "rationale": "引用的那句话在扫描的那份草稿里没找到，这一格整体还没能确认。",
+        "rationale": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
         "rationaleAllLit": null,
         "subElementsDefined": [
           {
@@ -9061,7 +9061,7 @@ sha256: 06c61dc08bba2d9e719055da81dc9192e00ab43e73c6634a3e989f83ce0c773e
     ]
   },
   "shown": [
-    "引用的那句话在扫描的那份草稿里没找到，这一格整体还没能确认。",
+    "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
     "",
     "没检测到你打算去查的资料。",
     "没检测到研究的答案拿来在设计里做什么。",
@@ -19234,7 +19234,7 @@ sha256: ea3493817b8b8b27bdb7994348d4c3b9bd68cd7069a626069ba51ff8484fc4cb
 }
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: 4a67509d74f7d875d9f6ffaa16cf0c7a1ee7753acaaa024fa7f9bfa42e17e0ab
+sha256: aaeaf8b3ee3c458d2dd9c558b00013bb6398b7ed7ac3950d93f682e312afc752
 {
   "scenario": "A-span-from-draft",
   "request": {
@@ -19278,8 +19278,8 @@ sha256: 4a67509d74f7d875d9f6ffaa16cf0c7a1ee7753acaaa024fa7f9bfa42e17e0ab
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "The sentence this judgment quoted wasn't found in your answers, so this checkpoint counts as not confirmed.",
-      "zh": "这次判断引用的那句话在你的回答里没找到，这一格按没确认算。"
+      "en": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+      "zh": "这一格没有一句在你的回答里找得到的引文，按没确认算。"
     },
     "degraded": false,
     "updatedRow": null,
