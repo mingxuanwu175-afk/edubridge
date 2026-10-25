@@ -81,8 +81,10 @@ export interface ResolvedAnswerRevise {
  * filled. Every sentence was individually true and the pair contradicted
  * itself — which is the shape a student actually notices. So a dimension is
  * open only if THIS answer did not confirm it AND the board is not already
- * showing it lit. `landed` is untouched: what this answer confirmed is a fact
- * about this answer.
+ * showing it lit. `landed` is untouched by the board: it is what the judge
+ * reported present when this answer was sent. The judge reads all of this
+ * checkpoint's answers in the generation together, so a dot in it may have
+ * come from an earlier answer; the sentence says so by time (A2 fix round 2, V5).
  */
 export function composeSubElementRevise(
   ui: { sub_element_partial: string; sub_element_open_only: string; sub_element_join: string },

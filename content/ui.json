@@ -84,7 +84,7 @@
     "action": "Revise your draft and re-scan",
     "try_next": "Answer the next question",
     "ladder_note": "There is more than one way to ask about this checkpoint — the next question comes at it from a different angle.",
-    "sub_element_partial": "Confirmed by this answer: {landed}. Still open: {open}.",
+    "sub_element_partial": "Confirmed when you sent this answer: {landed}. Still open: {open}.",
     "sub_element_open_only": "Still open after this answer: {open}.",
     "sub_element_join": " and ",
     "stopped": "That is as far as the questions go for this checkpoint this round. It stays open — edit your draft and scan again to pick it up from the new text.",

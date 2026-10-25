@@ -84,7 +84,7 @@
     "action": "改草稿，然后重新扫描",
     "try_next": "回答下一个问题",
     "ladder_note": "这一格还有别的问法——下一题会换一个角度来问。",
-    "sub_element_partial": "这条回答确认了：{landed}。还没着落的：{open}。",
+    "sub_element_partial": "发出这条回答时确认了：{landed}。还没着落的：{open}。",
     "sub_element_open_only": "这条回答还没能确认：{open}。",
     "sub_element_join": "、",
     "stopped": "这一格本轮的提问先到这里。缺口仍然开着——改完草稿再扫一次，会从新的文字继续。",

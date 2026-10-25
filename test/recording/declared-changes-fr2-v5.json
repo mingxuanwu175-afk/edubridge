@@ -1,0 +1,102 @@
+{
+  "_note": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"Confirmed by this answer: a source others can check. Still open: one that shows the problem happening.\"",
+      "to": "\"Confirmed when you sent this answer: a source others can check. Still open: one that shows the problem happening.\""
+    },
+    {
+      "why": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+      "count": {
+        "test/recording/a1-recording.txt": 2
+      },
+      "from": "\"这条回答确认了：能核实的来源。还没着落的：来源显示问题正在发生。\"",
+      "to": "\"发出这条回答时确认了：能核实的来源。还没着落的：来源显示问题正在发生。\""
+    },
+    {
+      "why": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+      "count": {
+        "test/recording/a1-replay.txt": 2
+      },
+      "from": "\"Confirmed by this answer: what the user is like. Still open: who the user is.\"",
+      "to": "\"Confirmed when you sent this answer: what the user is like. Still open: who the user is.\""
+    },
+    {
+      "why": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+      "count": {
+        "test/recording/a1-replay.txt": 2
+      },
+      "from": "\"这条回答确认了：使用者的特征。还没着落的：使用者是谁。\"",
+      "to": "\"发出这条回答时确认了：使用者的特征。还没着落的：使用者是谁。\""
+    },
+    {
+      "why": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+      "count": {
+        "test/recording/a2-replay.txt": 8
+      },
+      "from": "\"Confirmed by this answer: what you will do yourself. Still open: what it will find out or who it will ask.\"",
+      "to": "\"Confirmed when you sent this answer: what you will do yourself. Still open: what it will find out or who it will ask.\""
+    },
+    {
+      "why": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+      "count": {
+        "test/recording/a2-replay.txt": 6
+      },
+      "from": "\"Confirmed by this answer: where you will look it up. Still open: what you will look for.\"",
+      "to": "\"Confirmed when you sent this answer: where you will look it up. Still open: what you will look for.\""
+    },
+    {
+      "why": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+      "count": {
+        "test/recording/a2-replay.txt": 4
+      },
+      "from": "\"Confirmed by this answer: what you will look for. Still open: where you will look it up.\"",
+      "to": "\"Confirmed when you sent this answer: what you will look for. Still open: where you will look it up.\""
+    },
+    {
+      "why": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+      "count": {
+        "test/recording/a2-replay.txt": 6
+      },
+      "from": "\"Confirmed by this answer: what it will find out or who it will ask. Still open: what you will do yourself.\"",
+      "to": "\"Confirmed when you sent this answer: what it will find out or who it will ask. Still open: what you will do yourself.\""
+    },
+    {
+      "why": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+      "count": {
+        "test/recording/a2-replay.txt": 8
+      },
+      "from": "\"这条回答确认了：自己去做的研究。还没着落的：会得到什么或问谁。\"",
+      "to": "\"发出这条回答时确认了：自己去做的研究。还没着落的：会得到什么或问谁。\""
+    },
+    {
+      "why": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+      "count": {
+        "test/recording/a2-replay.txt": 6
+      },
+      "from": "\"这条回答确认了：去哪类资料里查。还没着落的：要查的内容。\"",
+      "to": "\"发出这条回答时确认了：去哪类资料里查。还没着落的：要查的内容。\""
+    },
+    {
+      "why": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+      "count": {
+        "test/recording/a2-replay.txt": 4
+      },
+      "from": "\"这条回答确认了：要查的内容。还没着落的：去哪类资料里查。\"",
+      "to": "\"发出这条回答时确认了：要查的内容。还没着落的：去哪类资料里查。\""
+    },
+    {
+      "why": "A2 fix round 2, V5: batch 12 ui.revise.sub_element_partial (shared by A1 and A2), landed word for word; its sentences are filled from {landed}/{open}, so each filled sentence is declared by hand, counted against the commit before it. The only A1 recording change this round allows.",
+      "count": {
+        "test/recording/a2-replay.txt": 6
+      },
+      "from": "\"这条回答确认了：会得到什么或问谁。还没着落的：自己去做的研究。\"",
+      "to": "\"发出这条回答时确认了：会得到什么或问谁。还没着落的：自己去做的研究。\""
+    }
+  ]
+}

@@ -221,14 +221,19 @@ describe("修一 — 'still open' is about the work, not about one reply", () =>
     expect(out).toContain("a source others can check");
   });
 
-  it("what THIS answer confirmed is untouched — landed is a fact about the reply", () => {
-    const out = composeSubElementRevise(
-      uiRevise,
-      labels,
-      { [SOURCE]: "present", [SUPPORTS]: "absent" },
-      new Set()
-    );
-    expect(out).toContain("Confirmed by this answer");
+  // A2 fix round 2, V5 (R23): the judge reads all of this checkpoint's answers in
+  // the generation together (app/api/answer/route.ts), so a dot it reports present
+  // may have come from an earlier answer. `landed` is what the judge confirmed when
+  // this answer was sent, and the sentence says so by time, not by source.
+  it("landed is untouched by the board, and worded as what was confirmed when this answer was sent", () => {
+    const states = { [SOURCE]: "present", [SUPPORTS]: "absent" } as const;
+    const out = composeSubElementRevise(uiRevise, labels, states, new Set());
+    expect(out!.startsWith("Confirmed when you sent this answer: ")).toBe(true);
+    expect(out).toContain("a source others can check");
+    const zhLabels = labels.map((l) => ({ ...l, label: l.id }));
+    const zh = composeSubElementRevise(getUiCopy("zh").revise, zhLabels, states, new Set());
+    expect(zh!.startsWith("发出这条回答时确认了：")).toBe(true);
+    expect(out).not.toContain("Confirmed by this answer");
   });
 
   it("intersection empty → no partial sentence, so the caller must speak instead", () => {

@@ -37898,7 +37898,7 @@ sha256: 5414cd73e84276988155dd56e8b5ae0b893b191211b9f568a35f7da3a18a63e0
 }
 
 == answer (applyAnswerGates + selectAnswerRevise on the FA battle's raw verdicts) ==
-sha256: 9f758c93c5f7d8503bd0014788164aa24bff003ba1dbd76b4993f215f5311181
+sha256: 9ef89617e40378e4006fd70e6443506dcadf0c7bf26909950257764d7b8901d1
 {
   "run": 1,
   "fixture": "FA-1_artifact_on_frame",
@@ -38661,13 +38661,13 @@ sha256: 9f758c93c5f7d8503bd0014788164aa24bff003ba1dbd76b4993f215f5311181
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: what the user is like. Still open: who the user is.",
+      "text": "Confirmed when you sent this answer: what the user is like. Still open: who the user is.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：使用者的特征。还没着落的：使用者是谁。",
+      "text": "发出这条回答时确认了：使用者的特征。还没着落的：使用者是谁。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -38705,7 +38705,7 @@ sha256: 9f758c93c5f7d8503bd0014788164aa24bff003ba1dbd76b4993f215f5311181
 }
 
 == answer.route (real /api/answer, model mocked to return the raw verdict) ==
-sha256: 76dd51fcf249955991608514e00ac6e342ed245cb6f7130c7ce22c7d0f183e31
+sha256: bec9a16e5621ec795be06bac824aa20b37709154af94ebd17d5b5b13b4d1865a
 {
   "run": 1,
   "fixture": "FA-1_artifact_on_frame",
@@ -42616,8 +42616,8 @@ sha256: 76dd51fcf249955991608514e00ac6e342ed245cb6f7130c7ce22c7d0f183e31
     "stopped": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: what the user is like. Still open: who the user is.",
-      "zh": "这条回答确认了：使用者的特征。还没着落的：使用者是谁。"
+      "en": "Confirmed when you sent this answer: what the user is like. Still open: who the user is.",
+      "zh": "发出这条回答时确认了：使用者的特征。还没着落的：使用者是谁。"
     },
     "degraded": false,
     "updatedRow": null,

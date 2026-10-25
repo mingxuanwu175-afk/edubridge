@@ -120461,7 +120461,7 @@ sha256: 403d1fa2b4757bf9d2bd06ee25317b1c30f743619646b5522ca9a19175b6c735
 }
 
 == answer (the A2 answer battle's raw replies through the gates, the continuation, the hint's host and the copy selection) ==
-sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
+sha256: cbac49731a091f9d5d71add08d17b3a2fe7693e25222b8e5c2d1f77e64bf32c1
 {
   "run": 1,
   "fixture": "A2-FA01_q1-1_two_things",
@@ -122524,13 +122524,13 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
+      "text": "Confirmed when you sent this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：自己去做的研究。还没着落的：会得到什么或问谁。",
+      "text": "发出这条回答时确认了：自己去做的研究。还没着落的：会得到什么或问谁。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -122631,13 +122631,13 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
+      "text": "Confirmed when you sent this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：自己去做的研究。还没着落的：会得到什么或问谁。",
+      "text": "发出这条回答时确认了：自己去做的研究。还没着落的：会得到什么或问谁。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -123589,13 +123589,13 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: where you will look it up. Still open: what you will look for.",
+      "text": "Confirmed when you sent this answer: where you will look it up. Still open: what you will look for.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：去哪类资料里查。还没着落的：要查的内容。",
+      "text": "发出这条回答时确认了：去哪类资料里查。还没着落的：要查的内容。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -123650,13 +123650,13 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: what you will look for. Still open: where you will look it up.",
+      "text": "Confirmed when you sent this answer: what you will look for. Still open: where you will look it up.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：要查的内容。还没着落的：去哪类资料里查。",
+      "text": "发出这条回答时确认了：要查的内容。还没着落的：去哪类资料里查。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -128984,13 +128984,13 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: what it will find out or who it will ask. Still open: what you will do yourself.",
+      "text": "Confirmed when you sent this answer: what it will find out or who it will ask. Still open: what you will do yourself.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：会得到什么或问谁。还没着落的：自己去做的研究。",
+      "text": "发出这条回答时确认了：会得到什么或问谁。还没着落的：自己去做的研究。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -129045,13 +129045,13 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
+      "text": "Confirmed when you sent this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：自己去做的研究。还没着落的：会得到什么或问谁。",
+      "text": "发出这条回答时确认了：自己去做的研究。还没着落的：会得到什么或问谁。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -130126,13 +130126,13 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: where you will look it up. Still open: what you will look for.",
+      "text": "Confirmed when you sent this answer: where you will look it up. Still open: what you will look for.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：去哪类资料里查。还没着落的：要查的内容。",
+      "text": "发出这条回答时确认了：去哪类资料里查。还没着落的：要查的内容。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -132969,13 +132969,13 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: what it will find out or who it will ask. Still open: what you will do yourself.",
+      "text": "Confirmed when you sent this answer: what it will find out or who it will ask. Still open: what you will do yourself.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：会得到什么或问谁。还没着落的：自己去做的研究。",
+      "text": "发出这条回答时确认了：会得到什么或问谁。还没着落的：自己去做的研究。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -135513,13 +135513,13 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
+      "text": "Confirmed when you sent this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：自己去做的研究。还没着落的：会得到什么或问谁。",
+      "text": "发出这条回答时确认了：自己去做的研究。还没着落的：会得到什么或问谁。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -136594,13 +136594,13 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: where you will look it up. Still open: what you will look for.",
+      "text": "Confirmed when you sent this answer: where you will look it up. Still open: what you will look for.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：去哪类资料里查。还没着落的：要查的内容。",
+      "text": "发出这条回答时确认了：去哪类资料里查。还没着落的：要查的内容。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -136655,13 +136655,13 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: what you will look for. Still open: where you will look it up.",
+      "text": "Confirmed when you sent this answer: what you will look for. Still open: where you will look it up.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：要查的内容。还没着落的：去哪类资料里查。",
+      "text": "发出这条回答时确认了：要查的内容。还没着落的：去哪类资料里查。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -139435,13 +139435,13 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
   },
   "copy": {
     "en": {
-      "text": "Confirmed by this answer: what it will find out or who it will ask. Still open: what you will do yourself.",
+      "text": "Confirmed when you sent this answer: what it will find out or who it will ask. Still open: what you will do yourself.",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
     },
     "zh": {
-      "text": "这条回答确认了：会得到什么或问谁。还没着落的：自己去做的研究。",
+      "text": "发出这条回答时确认了：会得到什么或问谁。还没着落的：自己去做的研究。",
       "from": "sub-element partial",
       "key": null,
       "contradicts": false
@@ -139917,7 +139917,7 @@ sha256: 01e6bf9ec880e24685a71fc6ec0bf5645105e100e744ce1a97218535de33c818
 }
 
 == answer.route (real /api/answer, the model mocked to return the raw replies) ==
-sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
+sha256: 97c91167f8bc13e804a06dfab7a9e0df37e17c69293eef4a94dcd6d8dfbc180d
 {
   "run": 1,
   "fixture": "A2-FA01_q1-1_two_things",
@@ -143166,8 +143166,8 @@ sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
-      "zh": "这条回答确认了：自己去做的研究。还没着落的：会得到什么或问谁。"
+      "en": "Confirmed when you sent this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
+      "zh": "发出这条回答时确认了：自己去做的研究。还没着落的：会得到什么或问谁。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -143397,8 +143397,8 @@ sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
-      "zh": "这条回答确认了：自己去做的研究。还没着落的：会得到什么或问谁。"
+      "en": "Confirmed when you sent this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
+      "zh": "发出这条回答时确认了：自己去做的研究。还没着落的：会得到什么或问谁。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -145245,8 +145245,8 @@ sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: where you will look it up. Still open: what you will look for.",
-      "zh": "这条回答确认了：去哪类资料里查。还没着落的：要查的内容。"
+      "en": "Confirmed when you sent this answer: where you will look it up. Still open: what you will look for.",
+      "zh": "发出这条回答时确认了：去哪类资料里查。还没着落的：要查的内容。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -145343,8 +145343,8 @@ sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: what you will look for. Still open: where you will look it up.",
-      "zh": "这条回答确认了：要查的内容。还没着落的：去哪类资料里查。"
+      "en": "Confirmed when you sent this answer: what you will look for. Still open: where you will look it up.",
+      "zh": "发出这条回答时确认了：要查的内容。还没着落的：去哪类资料里查。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -154374,8 +154374,8 @@ sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: what it will find out or who it will ask. Still open: what you will do yourself.",
-      "zh": "这条回答确认了：会得到什么或问谁。还没着落的：自己去做的研究。"
+      "en": "Confirmed when you sent this answer: what it will find out or who it will ask. Still open: what you will do yourself.",
+      "zh": "发出这条回答时确认了：会得到什么或问谁。还没着落的：自己去做的研究。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -154472,8 +154472,8 @@ sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
-      "zh": "这条回答确认了：自己去做的研究。还没着落的：会得到什么或问谁。"
+      "en": "Confirmed when you sent this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
+      "zh": "发出这条回答时确认了：自己去做的研究。还没着落的：会得到什么或问谁。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -156551,8 +156551,8 @@ sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: where you will look it up. Still open: what you will look for.",
-      "zh": "这条回答确认了：去哪类资料里查。还没着落的：要查的内容。"
+      "en": "Confirmed when you sent this answer: where you will look it up. Still open: what you will look for.",
+      "zh": "发出这条回答时确认了：去哪类资料里查。还没着落的：要查的内容。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -161672,8 +161672,8 @@ sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: what it will find out or who it will ask. Still open: what you will do yourself.",
-      "zh": "这条回答确认了：会得到什么或问谁。还没着落的：自己去做的研究。"
+      "en": "Confirmed when you sent this answer: what it will find out or who it will ask. Still open: what you will do yourself.",
+      "zh": "发出这条回答时确认了：会得到什么或问谁。还没着落的：自己去做的研究。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -165828,8 +165828,8 @@ sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
-      "zh": "这条回答确认了：自己去做的研究。还没着落的：会得到什么或问谁。"
+      "en": "Confirmed when you sent this answer: what you will do yourself. Still open: what it will find out or who it will ask.",
+      "zh": "发出这条回答时确认了：自己去做的研究。还没着落的：会得到什么或问谁。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -167907,8 +167907,8 @@ sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: where you will look it up. Still open: what you will look for.",
-      "zh": "这条回答确认了：去哪类资料里查。还没着落的：要查的内容。"
+      "en": "Confirmed when you sent this answer: where you will look it up. Still open: what you will look for.",
+      "zh": "发出这条回答时确认了：去哪类资料里查。还没着落的：要查的内容。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -168005,8 +168005,8 @@ sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: what you will look for. Still open: where you will look it up.",
-      "zh": "这条回答确认了：要查的内容。还没着落的：去哪类资料里查。"
+      "en": "Confirmed when you sent this answer: what you will look for. Still open: where you will look it up.",
+      "zh": "发出这条回答时确认了：要查的内容。还没着落的：去哪类资料里查。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -172993,8 +172993,8 @@ sha256: a35a6f5dd52f66bb37a4a7cd0c498f149d4c0c6becf884c81d58ebe44f1fa4bf
     "sameQuestionNext": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: what it will find out or who it will ask. Still open: what you will do yourself.",
-      "zh": "这条回答确认了：会得到什么或问谁。还没着落的：自己去做的研究。"
+      "en": "Confirmed when you sent this answer: what it will find out or who it will ask. Still open: what you will do yourself.",
+      "zh": "发出这条回答时确认了：会得到什么或问谁。还没着落的：自己去做的研究。"
     },
     "degraded": false,
     "updatedRow": null,

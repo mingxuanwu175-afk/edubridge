@@ -28992,7 +28992,7 @@ sha256: 1af2034c5a1c3ffbed835969ba08710a0dec36cd2b943b756b55c857aac6f55f
 }
 
 == answer.replies (real /api/answer route: request body, HTTP status, JSON reply) ==
-sha256: f944a5ba4b7808eab15ceb0b2aa054dc74bbaef085dcb8b6f0b28e41fe595fbf
+sha256: ceaea178b382c0c4072727edca31b57e7bfd9cf8ad56700f8a125b3dfa70cd10
 {
   "scenario": "FA-1_artifact_on_frame",
   "request": {
@@ -29748,8 +29748,8 @@ sha256: f944a5ba4b7808eab15ceb0b2aa054dc74bbaef085dcb8b6f0b28e41fe595fbf
     "stopped": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: a source others can check. Still open: one that shows the problem happening.",
-      "zh": "这条回答确认了：能核实的来源。还没着落的：来源显示问题正在发生。"
+      "en": "Confirmed when you sent this answer: a source others can check. Still open: one that shows the problem happening.",
+      "zh": "发出这条回答时确认了：能核实的来源。还没着落的：来源显示问题正在发生。"
     },
     "degraded": false,
     "updatedRow": null,
@@ -31112,8 +31112,8 @@ sha256: f944a5ba4b7808eab15ceb0b2aa054dc74bbaef085dcb8b6f0b28e41fe595fbf
     "stopped": false,
     "confirmation": null,
     "revisePrompt": {
-      "en": "Confirmed by this answer: a source others can check. Still open: one that shows the problem happening.",
-      "zh": "这条回答确认了：能核实的来源。还没着落的：来源显示问题正在发生。"
+      "en": "Confirmed when you sent this answer: a source others can check. Still open: one that shows the problem happening.",
+      "zh": "发出这条回答时确认了：能核实的来源。还没着落的：来源显示问题正在发生。"
     },
     "degraded": false,
     "updatedRow": null,
