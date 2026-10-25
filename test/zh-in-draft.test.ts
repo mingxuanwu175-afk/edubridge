@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getContentPack, getUiCopy } from "@/content/registry";
 import { buildChrome } from "@/lib/chrome";
-import { chineseAnswerInDraft } from "@/lib/langmix";
+import { answerNeedsEnglishReminder, chineseAnswerInDraft } from "@/lib/langmix";
 import { runMockScan } from "@/lib/mock";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { buildSubmitReport } from "@/lib/submit";
@@ -83,5 +83,60 @@ describe("U15 · where it shows", () => {
   it("A2 declares it; A1 carries no key", () => {
     expect(buildChrome(pack, "zh").zhInDraft).toBeTruthy();
     expect("zhInDraft" in buildChrome(getContentPack("A1")!, "en")).toBe(false);
+  });
+});
+
+/**
+ * A2 fix round 2, V10 (R31): the same dilution, under each answer on the
+ * Summary. The reminder judged the draft with the inserted Chinese answers
+ * counted in, so two inserted answers hid the reminder under both of them.
+ * Given the session's listed answers, it now leaves out the Chinese ones that
+ * sit word for word in the draft before it judges the draft's language.
+ */
+describe("V10 · the reminder under each answer", () => {
+  const ZH_A = "我会去问五个同学他们书桌的高度，再量一量他们写作业时手肘离桌面有多远，最后把结果整理成一张表格。";
+  const ZH_B = "我还会在网上读两家商店里台灯的买家评价，看看大家最常抱怨台灯哪里不好用，再决定灯要多亮才合适。";
+  const en120 = Array.from({ length: 120 }, (_, i) => `word${i}`).join(" ");
+  const draft = `${en120}\n\n${ZH_A}\n\n${ZH_B}`;
+
+  it("two Chinese answers inserted in a 120-word English draft: the reminder shows under each", () => {
+    expect(answerNeedsEnglishReminder(ZH_A, draft, [ZH_A, ZH_B])).toBe(true);
+    expect(answerNeedsEnglishReminder(ZH_B, draft, [ZH_A, ZH_B])).toBe(true);
+  });
+  it("without the listed answers it judges as before (the case the fix is for)", () => {
+    expect(answerNeedsEnglishReminder(ZH_A, draft)).toBe(false);
+  });
+  it("answers not in the draft are not taken out; an English answer never gets the reminder", () => {
+    expect(answerNeedsEnglishReminder(ZH_A, en120, [ZH_A, ZH_B])).toBe(true);
+    expect(answerNeedsEnglishReminder("I will measure five desks", draft, [ZH_A, ZH_B])).toBe(false);
+  });
+  it("a draft that is mostly Chinese on its own: no reminder", () => {
+    const zhDraft = `${ZH_A}\n\n研究计划：我会测量书桌，再读网上的评价，先测量后阅读。`;
+    expect(answerNeedsEnglishReminder(ZH_A, zhDraft, [ZH_A])).toBe(false);
+  });
+
+  it("on the Summary: under each of the two listed answers", () => {
+    const ui = getUiCopy("en");
+    const pack = getContentPack("A2")!;
+    const view = buildScanViewModel(pack, ui, runMockScan(pack, "a draft", {}, "en"), "en");
+    const answers = {
+      secondary: [
+        { questionId: "A2.secondary.q01", text: ZH_A, span: ZH_A, at: "2026-10-26T00:00:00.000Z" },
+        { questionId: "A2.secondary.q02", text: ZH_B, span: ZH_B, at: "2026-10-26T00:00:01.000Z" },
+      ],
+    };
+    const html = renderToStaticMarkup(
+      createElement(SubmitReadiness, {
+        report: buildSubmitReport(view, ui, {}, null, answers),
+        zhInDraftNote: null,
+        mapHeading: "m", mapLegend: "l", openHeading: "o", copiedNote: "c", backLabel: "b",
+        onPickGap: () => {}, onBack: () => {},
+        draftLabel: "d", draftHint: "h", draftValue: draft, onDraftChange: () => {},
+        insertLabel: "i", insertedNote: "n", copyEntryLabel: "e", tooLongNote: null,
+        englishReminder: "REMIND-EN", copyFailedNote: "f", insertedKeys: [], onInserted: () => {},
+        finalScanLabel: "s", onFinalScan: () => {}, scanning: false, scanningStages: ["1", "2", "3"], error: null,
+      })
+    );
+    expect(html.split("REMIND-EN").length - 1).toBe(2);
   });
 });

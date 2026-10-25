@@ -27,9 +27,21 @@ function mostly(text: string): "zh" | "en" | "mixed" {
   return "mixed";
 }
 
-/** True when this answer is mostly Chinese and the draft it would join is mostly English. */
-export function answerNeedsEnglishReminder(answer: string, draft: string): boolean {
-  return mostly(answer) === "zh" && mostly(draft) === "en";
+/**
+ * True when this answer is mostly Chinese and the draft it would join is mostly English.
+ *
+ * A2 fix round 2, V10 (R31): given the answers the Summary lists, the draft's
+ * language is judged without the mostly-Chinese ones that already sit in it
+ * word for word, as chineseAnswerInDraft below does: counted in, two inserted
+ * answers pulled a short English draft under "mostly English" and hid the
+ * reminder under both. Without the list it judges as before.
+ */
+export function answerNeedsEnglishReminder(answer: string, draft: string, listed?: readonly string[]): boolean {
+  if (mostly(answer) !== "zh") return false;
+  if (!listed) return mostly(draft) === "en";
+  const inDraft = listed.map((t) => t.trim()).filter((t) => t.length > 0 && mostly(t) === "zh" && draft.includes(t));
+  const rest = inDraft.reduce((d, t) => d.split(t).join(" "), draft);
+  return mostly(rest) === "en";
 }
 
 /**

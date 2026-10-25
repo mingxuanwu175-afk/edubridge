@@ -106,6 +106,9 @@ export function SubmitReadiness({
   // student who looked away never learned whether it had worked.
   const [copyStatus, setCopyStatus] = useState<{ key: string; ok: boolean } | null>(null);
   const draftRef = useRef<HTMLTextAreaElement>(null);
+  // A2 fix round 2, V10: the answers listed here, so the English reminder under
+  // each judges the draft without the Chinese ones already inserted (lib/langmix.ts)
+  const listedTexts = report.answers?.groups.flatMap((g) => g.entries.map((e) => e.text)) ?? [];
   /**
    * F1: has the student themselves put a caret in the box? Only their own
    * click, typing or arrow key counts. The tool's own focus()/setSelectionRange
@@ -335,7 +338,7 @@ export function SubmitReadiness({
                       {e.litLine && (
                         <p className="mt-1 text-xs leading-relaxed text-neutral-500">{e.litLine}</p>
                       )}
-                      {answerNeedsEnglishReminder(e.text, draftValue) && (
+                      {answerNeedsEnglishReminder(e.text, draftValue, listedTexts) && (
                         <p className="mt-1 text-xs leading-relaxed text-amber-700 dark:text-amber-400">{englishReminder}</p>
                       )}
                       <div className="mt-1.5 flex flex-wrap items-center gap-3">
