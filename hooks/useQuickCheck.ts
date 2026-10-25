@@ -12,6 +12,7 @@ import type {
   TeacherResponse,
 } from "@/lib/types";
 import { mergeStates, mergeSubElementRows } from "@/lib/subdisplay";
+import { truncateInput } from "@/lib/limits";
 import { buildOfficialAnswerBody } from "@/lib/answer-request";
 import { initialTeacher, type TeacherSlice } from "@/lib/teacher-view";
 import { TEACHER_ANSWER_CLIENT_TIMEOUT_MS } from "@/lib/teacher-timing";
@@ -203,6 +204,13 @@ export interface QuickCheckState {
    */
   insertedAnswers: string[];
   /**
+   * A2 fix round 2, V2: the text the last scan read (the draft cut where the
+   * route cuts it), for the result page's picture line (lib/pointer.ts). The
+   * official layer's own, never the teacher layer's. A session saved before it
+   * has none, and shows no line.
+   */
+  scannedText?: string;
+  /**
    * The all-green celebration's last known state (lib/celebrate.ts): it pops on
    * the step from false to true only. In the session, so a reload of a page
    * already green does not pop it again; Start over clears it.
@@ -268,7 +276,7 @@ export type RequestFailure = "scan_failed" | "answer_failed";
 export type Action =
   | { type: "SET_DRAFT"; draft: string; truncated: boolean }
   | { type: "SCAN_START"; seq: number; /** the text this scan sends (the teacher judges it once the scan lands) */ text?: string }
-  | { type: "SCAN_OK"; seq: number; response: AnalyzeResponse }
+  | { type: "SCAN_OK"; seq: number; response: AnalyzeResponse; scannedText?: string }
   | { type: "SCAN_FAIL"; seq: number }
   | { type: "SET_ANSWER_DRAFT"; text: string }
   | { type: "ANSWER_START"; seq: number }
@@ -418,8 +426,12 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         }
       }
 
+      // A2 fix round 2, V2: SCAN_OK without the text keeps none (as an old session)
+      const { scannedText: _previous, ...rest } = state;
+      void _previous;
       return {
-        ...state,
+        ...rest,
+        ...(action.scannedText !== undefined ? { scannedText: action.scannedText } : {}),
         phase: state.scanOrigin === "summary" ? "submitReport" : "reviewing",
         views,
         statuses: nextStatuses,
@@ -1285,7 +1297,7 @@ export function useQuickCheck(
   // `lang` is the page's initial language; after mount the reducer owns it
   // (W1). Error copy is not passed in: the reducer records which request
   // failed and the component words it in the current language.
-  initial: { lang?: Lang },
+  initial: { lang?: Lang; charLimit?: number },
   // The pack's content_version as the page was rendered: part of the scan
   // cache key, so a deploy that changes it can never replay an old response.
   contentVersion: string
@@ -1340,8 +1352,12 @@ export function useQuickCheck(
       // under the same content version only (fix round 2, item 4).
       const cacheKey = scanCacheKey(contentVersion, body);
       const hit = cachedScan(cacheKey);
+      // A2 fix round 2, V2: the text this scan reads, cut where the route cuts it:
+      // the site-wide limit, which the route uses for every board today; a board
+      // limit reaches here through `initial.charLimit` once the page passes one
+      const scannedText = truncateInput(state.draft, initial.charLimit).text;
       if (hit) {
-        dispatch({ type: "SCAN_OK", seq, response: hit });
+        dispatch({ type: "SCAN_OK", seq, response: hit, scannedText });
         return;
       }
 
@@ -1358,11 +1374,11 @@ export function useQuickCheck(
       if (!res.ok) throw new Error(`scan failed (${res.status})`);
       const response = (await res.json()) as AnalyzeResponse;
       storeScan(cacheKey, response);
-      dispatch({ type: "SCAN_OK", seq, response });
+      dispatch({ type: "SCAN_OK", seq, response, scannedText });
     } catch {
       dispatch({ type: "SCAN_FAIL", seq });
     }
-  }, [criterionId, contentVersion, state.draft, state.statuses, state.carryAnchors, state.skipped, state.questionHistory, initial.lang]);
+  }, [criterionId, contentVersion, state.draft, state.statuses, state.carryAnchors, state.skipped, state.questionHistory, initial.lang, initial.charLimit]);
 
   const submitAnswer = useCallback(async () => {
     const active = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);

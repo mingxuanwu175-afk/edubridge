@@ -11,10 +11,11 @@
  */
 export const INPUT_CHAR_LIMIT = 4000;
 
-export function truncateInput(text: string): {
+/** `limit`: the board's own, where it has one (A2 fix round 2); the site-wide one otherwise. */
+export function truncateInput(text: string, limit: number = INPUT_CHAR_LIMIT): {
   text: string;
   truncated: boolean;
 } {
-  if (text.length <= INPUT_CHAR_LIMIT) return { text, truncated: false };
-  return { text: text.slice(0, INPUT_CHAR_LIMIT), truncated: true };
+  if (text.length <= limit) return { text, truncated: false };
+  return { text: text.slice(0, limit), truncated: true };
 }

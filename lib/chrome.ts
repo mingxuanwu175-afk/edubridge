@@ -78,6 +78,8 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
   const truncationTemplate = zh ? d.truncation_notice_zh : d.truncation_notice_en;
   // A2 fix round 1, U15: absent on A1
   const zhInDraft = zh ? d.zh_in_draft_zh : d.zh_in_draft_en;
+  // A2 fix round 2, V2: absent on A1
+  const pointerTemplate = zh ? d.pointer_notice_zh : d.pointer_notice_en;
   return {
     ...(tabTitle ? { tabTitle } : {}),
     // A2 fix round 1, U16: the board's switch, absent where it is not set (A1)
@@ -85,6 +87,7 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
     ...(parts ? { partsNote: parts } : {}),
     ...(truncationTemplate ? { truncationTemplate } : {}),
     ...(zhInDraft ? { zhInDraft } : {}),
+    ...(pointerTemplate ? { pointerTemplate } : {}),
     title: zh ? d.label_zh : d.label_en,
     subtitle: zh ? d.subtitle_zh : d.subtitle_en,
     provenance: zh ? d.provenance_zh : d.provenance_en,

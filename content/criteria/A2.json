@@ -41,7 +41,9 @@
     "parts_note_zh": "本工具现在只查 Criterion A 的 {parts}。",
     "parts_note_en": "For now this tool checks only {parts} of Criterion A.",
     "zh_in_draft_zh": "草稿里还有中文的回答，交之前记得自己把它写成英文。",
-    "zh_in_draft_en": "Part of your draft is still in Chinese. Write it in English yourself before you hand it in."
+    "zh_in_draft_en": "Part of your draft is still in Chinese. Write it in English yourself before you hand it in.",
+    "pointer_notice_zh": "扫描的那份草稿里有一行提到了本工具打不开的东西：“{line}”。这里只读得到文字；计划要是在那里面，就把计划的文字复制进来。",
+    "pointer_notice_en": "One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your plan is in there, copy the plan's text in."
   },
   "naming_policy": {
     "forbidden_display_strings": [

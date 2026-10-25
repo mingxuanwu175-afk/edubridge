@@ -18,6 +18,7 @@ import {
 } from "@/lib/teacher-view";
 import { allDoneCopy } from "@/lib/alldone";
 import { allClearForDraft } from "@/lib/insert";
+import { pointerNotice } from "@/lib/pointer";
 import { AllDoneCard } from "./AllDoneCard";
 import { DeltaStrip } from "./DeltaStrip";
 import { isEntryScreen, mainPanel } from "@/lib/screens";
@@ -84,6 +85,8 @@ export interface ChromeCopy {
   truncationTemplate?: string;
   /** A2 fix round 1, U15: a Chinese answer still in an English draft, said in the all-confirmed block. Absent on A1. */
   zhInDraft?: string;
+  /** A2 fix round 2, V2: the result page's line about a picture line in the scanned draft, {line} to fill. Absent on A1. */
+  pointerTemplate?: string;
   boards: { id: string; label: string }[];
   ui: UiCopy;
 }
@@ -124,6 +127,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
     partsNote,
     truncationTemplate,
     zhInDraft,
+    pointerTemplate,
     ui,
   } = chrome[state.lang];
   // the reducer records which request failed; it is worded here, in the
@@ -661,6 +665,13 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                   />
                 )}
               </div>
+            )}
+
+            {/* A2 fix round 2, V2: a line of the scanned draft stands for a picture */}
+            {!inSummary && pointerNotice(pointerTemplate, state.scannedText) && (
+              <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm leading-relaxed text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+                {pointerNotice(pointerTemplate, state.scannedText)}
+              </p>
             )}
 
             {!inSummary && (

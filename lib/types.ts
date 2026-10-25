@@ -464,6 +464,10 @@ export const CriterionSchema = z.object({
     // Chinese answer still sits in an English draft (lib/langmix.ts).
     zh_in_draft_en: z.string().optional(),
     zh_in_draft_zh: z.string().optional(),
+    // A2 fix round 2, V2: above the result's checklist while a line of the
+    // scanned draft stands for a picture ({line}; lib/pointer.ts).
+    pointer_notice_en: z.string().optional(),
+    pointer_notice_zh: z.string().optional(),
   }),
   naming_policy: z.object({
     forbidden_display_strings: z.array(z.string()),
