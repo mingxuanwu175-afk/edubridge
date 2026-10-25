@@ -19,6 +19,7 @@ import {
 import { allDoneCopy } from "@/lib/alldone";
 import { allClearForDraft } from "@/lib/insert";
 import { AllDoneCard } from "./AllDoneCard";
+import { DeltaStrip } from "./DeltaStrip";
 import { isEntryScreen, mainPanel } from "@/lib/screens";
 import { fillTemplate } from "@/lib/viewmodel";
 import { INPUT_CHAR_LIMIT } from "@/lib/limits";
@@ -235,6 +236,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
       copy={ui.teacher}
       noPack={ui.selector.no_pack}
       answerCaption={ui.checklist.evidence_prefix_answer}
+      evidenceLineTemplate={ui.checklist.evidence_line_template}
       inAnswerLabel={ui.fixnext.in_answer_label}
       inAnswerLineTemplate={ui.fixnext.in_answer_line_template}
       answerPlaceholder={ui.fixnext.answer_placeholder}
@@ -635,34 +637,16 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
             )}
 
             {state.delta && (
-              <div className="space-y-1 rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-sm dark:border-neutral-800 dark:bg-neutral-900">
-                {state.delta.newlyComplete.length > 0 && (
-                  <p className="text-green-700 dark:text-green-400">
-                    {ui.checklist.delta_newly_complete_prefix}{" "}
-                    <span className="font-medium">
-                      {state.delta.newlyComplete
-                        .map((id) => view.rows.find((r) => r.pointId === id)?.name ?? id)
-                        .join(" · ")}
-                    </span>{" "}
-                    <span className="text-neutral-400">
-                      ·{" "}
-                      {fillTemplate(ui.checklist.delta_remaining_template, {
-                        count: view.totalCount - view.satisfiedCount,
-                      })}
-                    </span>
-                  </p>
-                )}
-                {state.delta.downgraded.length > 0 && (
-                  <p className="text-amber-700 dark:text-amber-400">
-                    {ui.checklist.delta_downgraded_prefix}{" "}
-                    <span className="font-medium">
-                      {state.delta.downgraded
-                        .map((id) => view.rows.find((r) => r.pointId === id)?.name ?? id)
-                        .join(" · ")}
-                    </span>
-                  </p>
-                )}
-              </div>
+              <DeltaStrip
+                template={ui.checklist.delta_line_template}
+                newlyPrefix={ui.checklist.delta_newly_complete_prefix}
+                downgradedPrefix={ui.checklist.delta_downgraded_prefix}
+                newlyComplete={state.delta.newlyComplete.map((id) => view.rows.find((r) => r.pointId === id)?.name ?? id)}
+                downgraded={state.delta.downgraded.map((id) => view.rows.find((r) => r.pointId === id)?.name ?? id)}
+                remaining={fillTemplate(ui.checklist.delta_remaining_template, {
+                  count: view.totalCount - view.satisfiedCount,
+                })}
+              />
             )}
 
             {!inSummary && (
@@ -690,6 +674,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 })}
                 evidencePrefix={ui.checklist.evidence_prefix}
                 evidencePrefixAnswer={ui.checklist.evidence_prefix_answer}
+                evidenceLineTemplate={ui.checklist.evidence_line_template}
                 skippedAction={ui.checklist.skipped_action}
                 activePointId={active.priority?.pointId ?? null}
                 animateReveal={state.phase === "reviewing"}

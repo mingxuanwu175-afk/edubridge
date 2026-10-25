@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 import type { ChecklistRowVM } from "@/lib/types";
-import { ownQuoteMarks } from "@/lib/quotes";
 import { checklistRowRationale, labelOnlyLines } from "@/lib/rowtext";
+import { EvidenceLine } from "./EvidenceLine";
 
 interface Props {
   row: ChecklistRowVM;
   evidencePrefix: string;
   /** caption for answer-earned spans — those sentences are not in the draft */
   evidencePrefixAnswer: string;
+  /** A2 fix round 2, V8: caption and quote, "{label} {quote}" when not given */
+  evidenceLineTemplate?: string;
   skippedAction: string;
   active: boolean;
   revealDelayMs?: number;
@@ -101,6 +103,7 @@ export function ChecklistRow({
   row,
   evidencePrefix,
   evidencePrefixAnswer,
+  evidenceLineTemplate = "{label} {quote}",
   skippedAction,
   active,
   revealDelayMs = 0,
@@ -164,10 +167,12 @@ export function ChecklistRow({
           ))}
           {satisfied && row.evidenceQuote && (
             <p className="mt-1 text-sm leading-relaxed text-neutral-500">
-              {row.evidenceSource === "answer" ? evidencePrefixAnswer : evidencePrefix}{" "}
-              <mark className="rounded bg-green-100 px-1 py-0.5 text-green-900 dark:bg-green-900/60 dark:text-green-100">
-                {ownQuoteMarks(row.evidenceQuote) ? row.evidenceQuote : `“${row.evidenceQuote}”`}
-              </mark>
+              <EvidenceLine
+                template={evidenceLineTemplate}
+                label={row.evidenceSource === "answer" ? evidencePrefixAnswer : evidencePrefix}
+                quote={row.evidenceQuote}
+                markClassName="rounded bg-green-100 px-1 py-0.5 text-green-900 dark:bg-green-900/60 dark:text-green-100"
+              />
             </p>
           )}
           {skipped && onPick && (

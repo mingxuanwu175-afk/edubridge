@@ -10,6 +10,8 @@ interface Props {
   progressLabel: string; // pre-filled template, no "X/5" fraction rendering
   evidencePrefix: string;
   evidencePrefixAnswer: string;
+  /** A2 fix round 2, V8: ui.checklist.evidence_line_template (the row falls back to "{label} {quote}") */
+  evidenceLineTemplate?: string;
   skippedAction: string;
   activePointId: string | null;
   animateReveal: boolean;
@@ -41,6 +43,7 @@ export function ProgressChecklist({
   progressLabel,
   evidencePrefix,
   evidencePrefixAnswer,
+  evidenceLineTemplate,
   skippedAction,
   activePointId,
   animateReveal,
@@ -115,6 +118,7 @@ export function ProgressChecklist({
             row={row}
             evidencePrefix={evidencePrefix}
             evidencePrefixAnswer={evidencePrefixAnswer}
+            evidenceLineTemplate={evidenceLineTemplate}
             skippedAction={skippedAction}
             active={row.pointId === activePointId}
             revealDelayMs={animateReveal ? i * 120 : 0}

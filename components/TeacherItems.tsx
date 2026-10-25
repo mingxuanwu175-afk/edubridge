@@ -14,7 +14,7 @@ import {
 } from "@/lib/teacher-view";
 import { TeacherGlyph } from "./TeacherGlyph";
 import { TeacherQuestionCard } from "./TeacherQuestionCard";
-import { ownQuoteMarks } from "@/lib/quotes";
+import { EvidenceLine } from "./EvidenceLine";
 
 /**
  * The teacher requirements on one checklist row (round 4, 10.3 and 10.5): a
@@ -30,6 +30,7 @@ export function TeacherItems({
   copy,
   noPack,
   answerCaption,
+  evidenceLineTemplate = "{label} {quote}",
   inAnswerLabel,
   inAnswerLineTemplate,
   answerPlaceholder,
@@ -44,6 +45,8 @@ export function TeacherItems({
   noPack: string;
   /** "From your answer:" — the official caption, reused (10.5) */
   answerCaption: string;
+  /** A2 fix round 2, V8: ui.checklist.evidence_line_template, "{label} {quote}" when not given */
+  evidenceLineTemplate?: string;
   inAnswerLabel: string;
   inAnswerLineTemplate: string;
   answerPlaceholder: string;
@@ -92,12 +95,12 @@ export function TeacherItems({
                   )}
                   {mark === "tick_answer" && (
                     <p className="text-xs text-neutral-500">
-                      {answerCaption}{" "}
-                      <mark className="rounded bg-blue-100 px-1 py-0.5 text-blue-900 dark:bg-blue-900/60 dark:text-blue-100">
-                        {ownQuoteMarks(teacher.litByAnswer[item.id])
-                          ? teacher.litByAnswer[item.id]
-                          : `“${teacher.litByAnswer[item.id]}”`}
-                      </mark>
+                      <EvidenceLine
+                        template={evidenceLineTemplate}
+                        label={answerCaption}
+                        quote={teacher.litByAnswer[item.id]}
+                        markClassName="rounded bg-blue-100 px-1 py-0.5 text-blue-900 dark:bg-blue-900/60 dark:text-blue-100"
+                      />
                     </p>
                   )}
                   {askable && (

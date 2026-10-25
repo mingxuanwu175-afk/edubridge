@@ -943,6 +943,10 @@ export const UiCopySchema = z.object({
     delta_downgraded_prefix: z.string(),
     evidence_prefix: z.string(),
     evidence_prefix_answer: z.string(),
+    // A2 fix round 2, V8: "{label} {quote}" / "{label} {items}", so the space
+    // after the caption is the language's own (none in Chinese)
+    evidence_line_template: z.string(),
+    delta_line_template: z.string(),
     skipped_label: z.string(),
     skipped_action: z.string(),
     start_over: z.string(),

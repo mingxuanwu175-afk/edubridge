@@ -43,7 +43,9 @@
     "sub_element_legend": "实心＝已从你写下的内容中确认。空心＝还没能确认。",
     "sub_element_partial": "已从你写下的内容中确认：{landed}。还没能确认：{open}。",
     "start_over_note": "会清空草稿和回答，回到粘贴草稿的那一屏。学校和老师的选择会保留。",
-    "sub_element_whole_unconfirmed": "已从你写下的内容中确认：{landed}。这一格整体还没能确认。"
+    "sub_element_whole_unconfirmed": "已从你写下的内容中确认：{landed}。这一格整体还没能确认。",
+    "evidence_line_template": "{label}{quote}",
+    "delta_line_template": "{label}{items}"
   },
   "fixnext": {
     "recommend_label": "从这里开始",

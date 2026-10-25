@@ -43,7 +43,9 @@
     "sub_element_legend": "Solid = confirmed from what you have written. Outline = not yet confirmed.",
     "sub_element_partial": "Confirmed from what you have written: {landed}. Not yet confirmed: {open}.",
     "start_over_note": "Clears your draft and answers and returns to the paste screen. Your school and teacher stay chosen.",
-    "sub_element_whole_unconfirmed": "Confirmed from what you have written: {landed}. The checkpoint as a whole isn't confirmed yet."
+    "sub_element_whole_unconfirmed": "Confirmed from what you have written: {landed}. The checkpoint as a whole isn't confirmed yet.",
+    "evidence_line_template": "{label} {quote}",
+    "delta_line_template": "{label} {items}"
   },
   "fixnext": {
     "recommend_label": "Start here",
