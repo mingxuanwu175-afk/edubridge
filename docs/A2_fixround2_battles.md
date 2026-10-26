@@ -187,3 +187,28 @@ Other notes:
 | `17-v6-footer-*` | V6 | "Nothing you paste here is stored on a server. Your session is kept in this browser only." / 「你粘贴的内容不会存储到任何服务器。会话只存在于这个浏览器里。」, on A2 and A1. |
 
 The three lines that name the limit (`char_limit_note`, `truncation_notice`, `draft_too_long`) wait for L and are shot after it, as the architect ruled.
+
+## The follow-up measurement, completed (2026-10-26 10:40–10:45 Singapore time)
+
+**The account came back.** At 10:39 a smallest call with the key from `.env.local` returned normally from `claude-sonnet-5`. A scan of the exam draft `A2-F1_ceiling_full_plan` on https://edubridge-weld.vercel.app returned `degraded: false`, with all five checkpoints judged.
+
+**Correction to the table above.** The 12,000-character tier had 9 valid runs, not 10. Run 10 took 6.4 s, but both of its calls were refused, and it ended degraded. So the refused scans were runs 10 to 20 of each tier, 33 in all, as counted.
+
+**The refill.** Runs 10 to 20 of each tier were fired again with the same method and the same constructed text, interleaved: 33 scans. None was refused or degraded; every call returned 200 from `claude-sonnet-5`, in one call each, with no retry.
+
+**All valid runs** on the constructed English Criterion A (runs 1 to 9 from before, 10 to 20 from the refill):
+
+| length | runs | median | slowest | over 25 s | over 27 s | ran away (`max_tokens`) | most thinking tokens |
+|---|---|---|---|---|---|---|---|
+| 12,000 | 20 | 11.5 s | 19.2 s | 0 | 0 | 0 | 873 |
+| 16,000 | 20 | 5.8 s | 14.4 s | 0 | 0 | 0 | 807 |
+| 20,000 | 20 | 6.2 s | 8.2 s | 0 | 0 | 0 | 245 |
+
+**M1's runaway input** (the exam drafts joined, 20,000 characters), its 5 sends: median 6.0 s, slowest 36.9 s, 1 over 27 s, none to `max_tokens` (above).
+
+**Together with M1,** the order's line (every scan within 25 s) holds on every text but the exam concatenation:
+- the English constructed Criterion A: 0 of 60;
+- the Chinese texts at 20,000: 0 of 24;
+- the English exam concatenation at 20,000: 2 of 20, one to `max_tokens` and one at 36.9 s.
+
+The last is the only text made of many separate drafts joined end to end. The numbers went to the architect, who sets the limit or takes it to the product owner. L waits for that.
