@@ -1,0 +1,137 @@
+{
+  "dir": "test/results/a2/fixround2/jl-a1-confirm",
+  "generatedFrom": {
+    "a1-scan": "test/results/a2/fixround2/jl-a1-confirm/regression-2026-10-26T04-21-22-390Z.json"
+  },
+  "battles": {
+    "a1-scan": {
+      "file": "test/results/a2/fixround2/jl-a1-confirm/regression-2026-10-26T04-21-22-390Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "perRun": [
+          {
+            "run": 1,
+            "verdictPoints": "83/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          },
+          {
+            "run": 2,
+            "verdictPoints": "82/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          },
+          {
+            "run": 3,
+            "verdictPoints": "83/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          }
+        ],
+        "disallowedFlips": []
+      },
+      "meanGate": {
+        "scores": [
+          83,
+          82,
+          83
+        ],
+        "mean": 82.67,
+        "threshold": 81,
+        "pass": true,
+        "recordOnly": true,
+        "note": "the A2 build's gate; in this round it is transcribed only (A1's gates: docs/TESTING.md, persisted per run above)"
+      },
+      "controlColumn": {
+        "source": "fixround4 prediction-sets scan ∪ regression-2026-09-29T10-26-56-608Z",
+        "outside": [
+          [
+            "run 1: F14_same_project_facets.context uncertain"
+          ],
+          [],
+          []
+        ],
+        "recordOnly": true
+      },
+      "meter": {
+        "meta": [
+          {
+            "head": "88eb9970a5f3a6f18c3d4bb575245beabd0d291d",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 48,
+        "kinds": {
+          "scan": 48
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 24110,
+        "msMedian": 8247,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a1-scan",
+        "batch": "A2 fix round 2, JL: the A1 scan family's confirmation battle, declared in advance (the architect's ruling after the A1 break, round 4's precedent)",
+        "writtenBeforeFiring": true,
+        "runner": "test/regression.test.ts",
+        "runs": 3,
+        "code": "the declaration's own commit; product code that of 767c9df and f2c8c88 (nothing under lib/, content/, app/, components/, hooks/, test/fixtures/, test/helpers/ or scripts/ changes)",
+        "gates": "unchanged, every one as test/regression.test.ts and docs/TESTING.md set them",
+        "passRule": "every gate held on all three runs",
+        "stopRule": "this battle only, no further battle in any branch; if F10_survey_attribution.evidence comes back uncertain or missing on any run, it is no longer counted as sampling variance: stop and report, and the architect registers it as a judgment defect for the product owner; any other broken gate stops and is reported as well",
+        "predictions": {
+          "degraded": 0,
+          "scanCalls": 48,
+          "gates": {
+            "verdict points >= 77/85, every run": "pass",
+            "FP_GATE false-positive satisfied = 0": "pass",
+            "F2 and F8 exact 5/5": "pass",
+            "per-fixture hard gates (F10.evidence satisfied included)": "pass",
+            "priority (A) and (B)": "pass",
+            "star-2 disallowed flips = 0": "pass"
+          },
+          "meanEstimate": "82-84 (transcribed only)",
+          "outsideControlColumn": "0-3 of 255 cell-runs (recorded only)"
+        },
+        "varianceBase": "F10_survey_attribution.evidence on the A1 scan records stamped claude-sonnet-5 since 2026-09-22: uncertain on 2 of 42 runs (round 4's battle 2, run 2; JL's A1 battle, run 1), both with reason code self_rating",
+        "recordedOnly": {
+          "F11_narrative_consequence.justification": "satisfied on 4 of the 42 runs on the same records (2026-09-22 one; JA one; JL two), uncertain on 38; satisfied is inside its declared set and outside the control column; no new gate. If it comes back satisfied here, it is recorded and registered as R50 (trigger: the next round)"
+        },
+        "attribution": "A1's requests are measured byte-identical at f2c8c88, 8da84c6 and ee259a6, and A1's recordings did not change in L1 or L2"
+      }
+    }
+  },
+  "wireMismatch": []
+}

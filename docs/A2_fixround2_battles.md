@@ -566,3 +566,29 @@ As in round 4, one confirmation battle is declared in advance. Only that one bat
 
 **Command** (meter and results go to `test/results/a2/fixround2/jl-a1-confirm/`):
 - `BENCH_COLUMN=fr2-jl-a1-confirm BENCH_METER_OUT=test/results/a2/fixround2/jl-a1-confirm/a1-scan.meter.jsonl RUN_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/regression.test.ts`
+
+## JL · the A1 confirmation battle, fired 2026-10-26 on `88eb997`: EVERY GATE HELD
+
+Fired at 04:21 UTC (12:21 Singapore time) on `88eb997`, the commit that holds the declaration above, with the command above. Its product code is `767c9df`'s and `f2c8c88`'s.
+- **Firing conditions held:** one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing.
+- **The record** moved, bytes unchanged, from `test/results/` to `test/results/a2/fixround2/jl-a1-confirm/regression-2026-10-26T04-21-22-390Z.json` (sha256 `704851e6…`). The meter was written in place.
+- **The transcription.** `node scripts/bench/a2-check.mjs dir=test/results/a2/fixround2/jl-a1-confirm a1-scan=…` wrote `check.json`.
+- **The manifest** lists every file.
+
+| declared | result |
+|---|---|
+| zero degraded; 48 scan calls | **Held.** 48 scan calls, 0 failed, one attempt each, none answered by another model; `claude-sonnet-5`, effort `low`. Median 8.2 s. **The slowest call took 24.1 s, under the 25 s attempt timeout by 0.9 s.** The meter's header: head `88eb997`, judgment tree clean, host `api.anthropic.com`, key from `.env.local`. |
+| every gate on every run | **Held on all three runs:** verdict points 83, 82 and 83 of 85 (gate 77); no false-positive satisfied on `FP_GATE`; F2 and F8 5/5; no hard-gate failure; priority (A) clean, 17 of 17; priority (B) no failure; no disallowed ★2 flip. |
+| F10.evidence | satisfied ×3. |
+| mean about 82–84, transcribed only | 82.67. |
+| 0–3 of 255 cell-runs outside the control column, recorded only | **1:** run 1, `F14_same_project_facets.context` uncertain. |
+| F11.justification, recorded only | uncertain ×3. R50 is not registered: its condition was a satisfied here. |
+
+**By the declaration,** JL's A1 run-1 miss on `F10.evidence` counts as sampling variance. Its history is now uncertain on 2 of 45 runs on the A1 scan records stamped `claude-sonnet-5` since 2026-09-22. There is no further A1 battle.
+
+**Where JL stands.**
+- **The A2 scan battle:** every per-run gate held. It broke ★2 on `A2-F29m.purpose`, a false satisfied on an unchanged request (R49).
+- **The boundary battle:** held.
+- **The A1 scan battle:** broke on `F10.evidence`; the confirmation battle held every gate.
+
+Whether the A2 scan battle counts, and whether the round goes live, is for the product owner's own word in the builder's chat.
