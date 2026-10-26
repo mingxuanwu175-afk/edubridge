@@ -1353,8 +1353,8 @@ export function useQuickCheck(
       const cacheKey = scanCacheKey(contentVersion, body);
       const hit = cachedScan(cacheKey);
       // A2 fix round 2, V2: the text this scan reads, cut where the route cuts it:
-      // the site-wide limit, which the route uses for every board today; a board
-      // limit reaches here through `initial.charLimit` once the page passes one
+      // the board's own cap, which the page passes (A2: 20,000), or the site-wide
+      // 4,000 for a board that declares none, as app/api/analyze/route.ts does
       const scannedText = truncateInput(state.draft, initial.charLimit).text;
       if (hit) {
         dispatch({ type: "SCAN_OK", seq, response: hit, scannedText });

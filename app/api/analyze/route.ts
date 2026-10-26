@@ -3,7 +3,7 @@ import { getContentPack, getUiCopy } from "@/content/registry";
 import { AnalyzeRequestSchema } from "@/lib/types";
 import { runQuickScan } from "@/lib/pipeline";
 import { buildScanViewModel } from "@/lib/viewmodel";
-import { truncateInput } from "@/lib/limits";
+import { inputCharLimit, truncateInput } from "@/lib/limits";
 import { SERVER_DEADLINE_MS } from "@/lib/request-timing";
 
 export const maxDuration = 30;
@@ -37,7 +37,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "unknown criterion" }, { status: 400 });
   }
 
-  const { text } = truncateInput(parsed.data.text);
+  // A2 fix round 2, L1: the board's own cap (A2: 20,000; A1: the site-wide 4,000)
+  const { text } = truncateInput(parsed.data.text, inputCharLimit(pack.criterion));
   // The judgment itself is language-blind; only the rendered strings differ.
   // We run the pipeline ONCE and assemble both view models from that single
   // result, so the two languages can never disagree about a verdict (W1).

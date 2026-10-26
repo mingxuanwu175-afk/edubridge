@@ -23,7 +23,7 @@ import { AllDoneCard } from "./AllDoneCard";
 import { DeltaStrip } from "./DeltaStrip";
 import { isEntryScreen, mainPanel } from "@/lib/screens";
 import { fillTemplate } from "@/lib/viewmodel";
-import { INPUT_CHAR_LIMIT } from "@/lib/limits";
+import { INPUT_CHAR_LIMIT, overInputLimit } from "@/lib/limits";
 import { truncationLine } from "@/lib/scan-tail";
 import { chineseAnswerInDraft } from "@/lib/langmix";
 import { reviseOpenNote } from "@/lib/open-note";
@@ -87,6 +87,8 @@ export interface ChromeCopy {
   zhInDraft?: string;
   /** A2 fix round 2, V2: the result page's line about a picture line in the scanned draft, {line} to fill. Absent on A1. */
   pointerTemplate?: string;
+  /** A2 fix round 2, L1: the board's own input cap (A2: 20,000). Absent on A1, which keeps INPUT_CHAR_LIMIT. */
+  charLimit?: number;
   boards: { id: string; label: string }[];
   ui: UiCopy;
 }
@@ -100,12 +102,16 @@ interface Props {
   /** every server-rendered chrome string, in BOTH languages, so the toggle
    *  is a local re-render and never a request */
   chrome: Record<"en" | "zh", ChromeCopy>;
+  /** A2 fix round 2, L1: the board's input cap (lib/limits.ts inputCharLimit), the same in both
+   *  languages, for the text a scan reads; the site-wide one when not given */
+  charLimit?: number;
 }
 
-export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: Props) {
+export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, charLimit: boardLimit }: Props) {
   const { state, sessionChecked, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(
     criterionId,
-    { lang },
+    // A2 fix round 2, L1: the board's cap, for the text a scan reads (the same in both languages)
+    { lang, charLimit: boardLimit },
     contentVersion
   );
   const {
@@ -128,8 +134,11 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
     truncationTemplate,
     zhInDraft,
     pointerTemplate,
+    charLimit,
     ui,
   } = chrome[state.lang];
+  // A2 fix round 2, L1: the board's own cap where it declares one (A2: 20,000), else 4,000
+  const limit = charLimit ?? INPUT_CHAR_LIMIT;
   // the reducer records which request failed; it is worded here, in the
   // language on screen now, so a toggle after the failure re-words it too
   const errorText = state.error ? ui.errors[state.error] : null;
@@ -365,20 +374,22 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
               charLimitNote={ui.input.char_limit_note}
               truncationNotice={
                 // A2 fix round 1, U14: a board's own line says where the scan will stop
-                (truncationTemplate && truncationLine(truncationTemplate, state.draft)) || ui.input.truncation_notice
+                (truncationTemplate && truncationLine(truncationTemplate, state.draft, limit)) || ui.input.truncation_notice
               }
               genreNote={ui.input.genre_note}
               noUploadNote={ui.input.no_upload_note}
               scanLabel={ui.input.scan_button}
               value={state.draft}
-              truncated={state.truncated}
+              // A2 fix round 2, L1: worked out from the draft against this board's cap, not
+              // read from the session, which a tab open across the deploy saved against 4,000
+              truncated={overInputLimit(state.draft, limit)}
               busy={state.phase === "scanning"}
               error={errorText}
               onChange={(text) =>
                 dispatch({
                   type: "SET_DRAFT",
                   draft: text,
-                  truncated: text.length > INPUT_CHAR_LIMIT,
+                  truncated: overInputLimit(text, limit),
                 })
               }
               onScan={() => {
@@ -435,7 +446,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                 coverageNote={coverageNote}
                 limitsNote={limitsNote}
                 dotNames={dotNames}
-                tooLongNote={state.draft.length > INPUT_CHAR_LIMIT ? ui.submit.draft_too_long : null}
+                tooLongNote={overInputLimit(state.draft, limit) ? ui.submit.draft_too_long : null}
                 englishReminder={ui.submit.english_reminder}
                 zhInDraftNote={
                   zhInDraft && chineseAnswerInDraft(Object.values(state.answers).flat(), state.draft) ? zhInDraft : null
@@ -460,7 +471,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome }: 
                   dispatch({
                     type: "SET_DRAFT",
                     draft: text,
-                    truncated: text.length > INPUT_CHAR_LIMIT,
+                    truncated: overInputLimit(text, limit),
                   })
                 }
                 insertLabel={ui.submit.insert_button}

@@ -394,6 +394,9 @@ export const CriterionSchema = z.object({
   criterion_id: z.string(),
   schema_version: z.string(),
   content_version: z.string(),
+  // A2 fix round 2, L1: the board's own input cap (lib/limits.ts inputCharLimit);
+  // A1 declares none and keeps the site-wide 4,000. The host reads it; no prompt does.
+  input_char_limit: z.number().int().positive().optional(),
   applied_addenda: z.array(z.string()).optional(),
   display: z.object({
     label_en: z.string(),
@@ -464,6 +467,12 @@ export const CriterionSchema = z.object({
     // Chinese answer still sits in an English draft (lib/langmix.ts).
     zh_in_draft_en: z.string().optional(),
     zh_in_draft_zh: z.string().optional(),
+    // A2 fix round 2, L1: the board's own lines for its cap, in place of the
+    // shared ones (ui.input.char_limit_note, ui.submit.draft_too_long). A1 has none.
+    char_limit_note_en: z.string().optional(),
+    char_limit_note_zh: z.string().optional(),
+    draft_too_long_en: z.string().optional(),
+    draft_too_long_zh: z.string().optional(),
     // A2 fix round 2, V2: above the result's checklist while a line of the
     // scanned draft stands for a picture ({line}; lib/pointer.ts).
     pointer_notice_en: z.string().optional(),

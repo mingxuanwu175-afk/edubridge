@@ -429,7 +429,8 @@ describe("A2 recording", () => {
       expect(n, `${id} model calls`).toBe(below ? 0 : id === "S-degraded" ? 4 : 1);
     }
 
-    // The input cap: only the analyze route truncates, so the over-long input goes through it too.
+    // The input cap: only the analyze route cuts, so the boundary inputs go through it too. A2 fix
+    // round 2, L1: A2's cap is its own, 20,000, so the 4,001-character input now reaches the model whole.
     const long = A2_BOUNDARY_INPUTS.find((b) => b.id === "B-A2-4001-chars")!;
     expect(long.text.length).toBe(INPUT_CHAR_LIMIT + 1);
     clearVerdictCache();
@@ -443,13 +444,8 @@ describe("A2 recording", () => {
     out.analyzeReplies.push(JSON.stringify({ input: long.id, httpStatus: capRes.status, result: capJson.result }, null, 2));
     const capCalls = captured.slice(beforeCap).filter((c) => c.kind === "scan");
     const sentUser = JSON.stringify(capCalls[0]?.params.messages ?? "");
-    if (
-      capCalls.length === 1 &&
-      sentUser.includes(JSON.stringify(long.text.slice(INPUT_CHAR_LIMIT - 40, INPUT_CHAR_LIMIT)).slice(1, -1)) &&
-      !sentUser.includes(JSON.stringify(long.text.slice(INPUT_CHAR_LIMIT - 40)).slice(1, -1)) &&
-      capJson.result.mode === "full"
-    ) {
-      cover("analyze truncates to 4,000 characters", long.id);
+    if (capCalls.length === 1 && sentUser.includes(JSON.stringify(long.text.slice(-40)).slice(1, -1)) && capJson.result.mode === "full") {
+      cover("A2 takes 4,001 characters whole", long.id);
     }
 
     // ── answers, through the real route ──
@@ -565,7 +561,7 @@ describe("A2 recording", () => {
       "low_information",
       "degraded",
       "cold_start@full",
-      "analyze truncates to 4,000 characters",
+      "A2 takes 4,001 characters whole",
       "answer: a span from the draft is refused",
       "answer:cause:artifact_reference",
       "answer:span from a prior answer",

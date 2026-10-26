@@ -2,6 +2,7 @@
   "criterion_id": "A2",
   "schema_version": "1.0.0",
   "content_version": "2026-10-16",
+  "input_char_limit": 20000,
   "applied_addenda": [
     "A2 design v5 (2026-10-16): five checkpoints and 1-2-2-1-1 dots (product owner 2026-09-22); readings ruled by the product owner 2026-10-10/15/16 (rulings 0-1, 0-2, 1-2, 1-3, 2-2 乙, 2-3 甲); every other open item decided by the architect under the product owner's 2026-10-16 delegation",
     "Copy status: every student-visible string in this pack (display, checkpoint names, descriptions, why-it-matters lines, dot labels, status labels, input guidance) is 已授权落地、上线后统一审 (product owner 2026-10-16: build it all and ship, he reviews the design and the product afterwards). None of it is 已批.",
@@ -43,7 +44,13 @@
     "zh_in_draft_zh": "草稿里还有中文的回答，交之前记得自己把它写成英文。",
     "zh_in_draft_en": "Part of your draft is still in Chinese. Write it in English yourself before you hand it in.",
     "pointer_notice_zh": "扫描的那份草稿里有一行提到了本工具打不开的东西：“{line}”。这里只读得到文字；计划要是在那里面，就把计划的文字复制进来。",
-    "pointer_notice_en": "One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your plan is in there, copy the plan's text in."
+    "pointer_notice_en": "One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your plan is in there, copy the plan's text in.",
+    "char_limit_note_zh": "每次扫描最多读取前 20,000 个字符。",
+    "truncation_notice_zh": "贴进来的内容超过 20,000 个字符，扫描最多只判断前 20,000 个。研究计划要是在这之后，就只把研究计划那部分贴进来。",
+    "draft_too_long_zh": "草稿超过 20,000 个字符了。下次扫描最多只判断前 20,000 个。",
+    "char_limit_note_en": "A scan reads at most the first 20,000 characters.",
+    "truncation_notice_en": "Your paste is longer than 20,000 characters, so a scan will judge at most the first 20,000. If your research plan comes after that, paste only the research plan.",
+    "draft_too_long_en": "Your draft is over 20,000 characters. The next scan will judge at most the first 20,000."
   },
   "naming_policy": {
     "forbidden_display_strings": [

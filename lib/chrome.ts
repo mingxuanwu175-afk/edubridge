@@ -87,6 +87,8 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
     ...(parts ? { partsNote: parts } : {}),
     ...(truncationTemplate ? { truncationTemplate } : {}),
     ...(zhInDraft ? { zhInDraft } : {}),
+    // A2 fix round 2, L1: the board's own cap, absent where it declares none (A1)
+    ...(pack.criterion.input_char_limit ? { charLimit: pack.criterion.input_char_limit } : {}),
     ...(pointerTemplate ? { pointerTemplate } : {}),
     title: zh ? d.label_zh : d.label_en,
     subtitle: zh ? d.subtitle_zh : d.subtitle_en,
@@ -116,7 +118,13 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
       ...ui,
       // A2 code order, item 6: the board's own line, where it has one, in place
       // of the site-wide one (A1 declares none, so its page is unchanged)
-      input: { ...ui.input, genre_note: (zh ? d.genre_note_zh : d.genre_note_en) ?? ui.input.genre_note },
+      input: {
+        ...ui.input,
+        genre_note: (zh ? d.genre_note_zh : d.genre_note_en) ?? ui.input.genre_note,
+        // A2 fix round 2, L1: the board's own cap line (A1 keeps the shared one)
+        char_limit_note: (zh ? d.char_limit_note_zh : d.char_limit_note_en) ?? ui.input.char_limit_note,
+      },
+      submit: { ...ui.submit, draft_too_long: (zh ? d.draft_too_long_zh : d.draft_too_long_en) ?? ui.submit.draft_too_long },
       selector: { ...ui.selector, no_pack: (zh ? d.no_pack_zh : d.no_pack_en) ?? ui.selector.no_pack },
       degraded: { ...ui.degraded, banner_body: (zh ? d.degraded_note_zh : d.degraded_note_en) ?? ui.degraded.banner_body },
       scanning: {

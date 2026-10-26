@@ -67,15 +67,16 @@ describe("U14 · the paste screen's line", () => {
     const draft = `${filler(INPUT_CHAR_LIMIT - 10)}stop here please`;
     expect(truncationLine(T, draft)).toBe(T.replace("{tail}", scanTail(draft)));
   });
-  // Withdrawn this round (the architect's ruling after the closing review, under the order's section 9
-  // item 3): the line said the paste "will be checked" only up to the cut, while the answer judge reads the
-  // whole draft. No board declares it now, so every paste screen keeps the shared line, which speaks of
-  // the scan; the code stays for R19.
-  it("reaches no page this round: no board declares it", () => {
-    for (const board of ["A1", "A2"]) {
-      for (const lang of ["en", "zh"] as const) {
-        expect("truncationTemplate" in buildChrome(getContentPack(board)!, lang)).toBe(false);
-      }
+  // Withdrawn in A2 fix round 1 (the line said the paste "will be checked" only up to the cut, while the
+  // answer judge reads the whole draft). A2 fix round 2, L1: A2 declares batch 12's line for its 20,000
+  // cap, which speaks of the scan only and quotes no tail; A1 declares none and keeps the shared line.
+  it("A1 declares none; A2 declares its own line, with no {tail} in it", () => {
+    for (const lang of ["en", "zh"] as const) {
+      expect("truncationTemplate" in buildChrome(getContentPack("A1")!, lang)).toBe(false);
+      const a2 = buildChrome(getContentPack("A2")!, lang).truncationTemplate;
+      expect(a2).toBeTruthy();
+      expect(a2).not.toContain("{tail}");
+      expect(a2).toContain("20,000");
     }
   });
 });

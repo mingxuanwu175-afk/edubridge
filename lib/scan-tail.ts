@@ -7,7 +7,8 @@ import { fillTemplate } from "./viewmodel";
  * notice spoke only of "the first 4,000", and he could not tell that the scan
  * would stop in the middle of his research plan table.
  *
- * The cut is the route's: the first 4,000 UTF-16 code units (lib/limits.ts),
+ * The cut is the route's: the first `limit` UTF-16 code units, the board's own
+ * cap (lib/limits.ts inputCharLimit; 4,000 unless the board declares one),
  * less a lone high surrogate left by cutting a pair in two. Runs of whitespace
  * (tabs, line breaks) become one space; the quote is the last six
  * space-separated words or, where the last 30 characters hold no space (mostly
@@ -23,7 +24,7 @@ export function scanTail(text: string, limit = INPUT_CHAR_LIMIT): string {
   return `…${flat.split(" ").slice(-6).join(" ")}`;
 }
 
-/** The paste screen's line on a board that declares one: none until the draft is over the limit. */
-export function truncationLine(template: string, draft: string): string | null {
-  return draft.length > INPUT_CHAR_LIMIT ? fillTemplate(template, { tail: scanTail(draft) }) : null;
+/** The paste screen's line on a board that declares one: none until the draft is over the limit (the board's, A2 fix round 2). */
+export function truncationLine(template: string, draft: string, limit: number = INPUT_CHAR_LIMIT): string | null {
+  return draft.length > limit ? fillTemplate(template, { tail: scanTail(draft, limit) }) : null;
 }

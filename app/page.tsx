@@ -3,6 +3,7 @@ import { getContentPack, listCriterionIds } from "@/content/registry";
 import { pickBoard } from "@/lib/boards";
 import { QuickCheckScreen } from "@/components/QuickCheckScreen";
 import { boardMetadata, buildChrome } from "@/lib/chrome";
+import { inputCharLimit } from "@/lib/limits";
 
 /**
  * Server component: with lib/chrome.ts, the ONLY place criterion content (and
@@ -44,6 +45,7 @@ export default async function Home({
       contentVersion={pack.criterion.content_version}
       lang={lang}
       chrome={{ en: buildChrome(pack, "en"), zh: buildChrome(pack, "zh") }}
+      charLimit={inputCharLimit(pack.criterion)}
     />
   );
 }
