@@ -592,3 +592,9 @@ Fired at 04:21 UTC (12:21 Singapore time) on `88eb997`, the commit that holds th
 - **The A1 scan battle:** broke on `F10.evidence`; the confirmation battle held every gate.
 
 Whether the A2 scan battle counts, and whether the round goes live, is for the product owner's own word in the builder's chat.
+
+## R48 widened (the architect, after the A1 confirmation battle)
+
+**What R48 now covers.** It covered the distribution of long drafts over 25 s. It now covers any single call coming close to 25 s, on A1 as well as A2. The A1 confirmation battle's slowest call, 24.1 s, is the first data point under the wider scope.
+
+**Next round, recorded only and not a gate,** the A1 scan runner records each scan's wall time (`durationsMs`), as the A2 scan runner already does. No code changes this round.
