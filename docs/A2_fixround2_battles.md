@@ -540,3 +540,29 @@ The batch has stopped, and every family has now fired once:
 - the A1 scan battle broke the hard gate on `F10.evidence`.
 
 Nothing was re-run, and no exam, expectation, gate or definition changed. The facts went to the architect. Whether each battle counts, and whether the round goes live, is for the product owner.
+
+## The architect's ruling after the A1 break, and the confirmation battle's declaration (written before firing; also `test/results/a2/fixround2/jl-a1-confirm/prediction-a1-scan.json`)
+
+**The ruling** (an instruction, not the product owner's consent). Under the three-way rule for a broken gate, `F10_survey_attribution.evidence` is ruled sampling variance. It is not a wrong expectation and not a judgment defect, for three reasons:
+- the request is byte-identical;
+- this cell already comes back uncertain now and then on this model;
+- this miss leans strict (uncertain), not a false satisfied.
+
+As in round 4, one confirmation battle is declared in advance. Only that one battle is fired, and nothing is added after it.
+
+**The declaration:**
+- **What fires.** The A1 scan family ×3 (`test/regression.test.ts`), fired on this declaration's own commit. Its product code is `767c9df`'s and `f2c8c88`'s: nothing under `lib/`, `content/`, `app/`, `components/`, `hooks/`, `test/fixtures/`, `test/helpers/` or `scripts/` changes.
+- **The gates.** Not one word changes: every gate as the runner and `docs/TESTING.md` set them.
+- **To pass:** every gate held on all three runs.
+- **If F10.evidence comes back uncertain or missing on any run,** it no longer counts as sampling variance. I stop and report, and the architect registers it as a judgment defect for the product owner. Any other broken gate also stops the batch and is reported.
+- **This battle only.** There is no further battle in any branch.
+- **Variance basis:** F10.evidence was uncertain on 2 of 42 runs. These are the A1 scan records stamped `claude-sonnet-5` since 2026-09-22: round 4's battle 2, run 2, and JL's A1 battle, run 1, both with reason code `self_rating`.
+- **`F11_narrative_consequence.justification`, recorded only.**
+  - On the same 42 runs it was satisfied 4 times (2026-09-22 once, JA once, JL twice) and uncertain 38 times.
+  - Satisfied is inside its declared set and outside the control column. No new gate.
+  - If it comes back satisfied here, it is recorded and registered as R50, with the next round as the trigger.
+- **Predictions:** zero degraded; 48 scan calls; every gate on every run; mean about 82–84, transcribed only; 0–3 of 255 cell-runs outside the control column.
+- **The result** waits for the product owner's own word, together with the A2 scan battle's. No push, no deploy.
+
+**Command** (meter and results go to `test/results/a2/fixround2/jl-a1-confirm/`):
+- `BENCH_COLUMN=fr2-jl-a1-confirm BENCH_METER_OUT=test/results/a2/fixround2/jl-a1-confirm/a1-scan.meter.jsonl RUN_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/regression.test.ts`
