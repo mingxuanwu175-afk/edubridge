@@ -71,11 +71,16 @@ describe("the board's own lines (A2 fix round 2, L1)", () => {
 });
 
 describe("the teacher route still cuts at 4,000 (a guard for the day a board with its own cap gets a teacher pack)", () => {
+  /** boards a teacher pack covers whose own cap the teacher route's 4,000 cut would contradict */
+  const cutWrongByTeacherRoute = (covered: Set<string>) =>
+    listCriterionIds().filter((id) => covered.has(id) && inputCharLimit(getContentPack(id)!.criterion) !== INPUT_CHAR_LIMIT);
+  const covered = new Set(getTaskRegistry().schools.flatMap((s) => s.tasks.flatMap((t) => t.packs)));
+
   it("every board a teacher pack covers keeps the site-wide cap", () => {
-    const covered = new Set(getTaskRegistry().schools.flatMap((s) => s.tasks.flatMap((t) => t.packs)));
-    for (const id of listCriterionIds()) {
-      if (covered.has(id)) expect(inputCharLimit(getContentPack(id)!.criterion), `${id} has a teacher pack`).toBe(INPUT_CHAR_LIMIT);
-    }
     expect(covered.has("A1")).toBe(true);
+    expect(cutWrongByTeacherRoute(covered)).toEqual([]);
+  });
+  it("it bites: a teacher pack for A2 is named", () => {
+    expect(cutWrongByTeacherRoute(new Set([...covered, "A2"]))).toEqual(["A2"]);
   });
 });
