@@ -1,0 +1,46 @@
+{
+  "battle": "a2-scan",
+  "batch": "A2 fix round 2, JL (judgment change L: A2's scan cap 4,000 -> 20,000; A1 unchanged)",
+  "writtenBeforeFiring": true,
+  "runs": 3,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; no push; a broken gate stops the batch and goes to the architect with the facts; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 25 s attempt timeout or the 27 s deadline stops the batch and goes to the architect (R48), with no restart of my own",
+  "runner": "test/a2-regression.test.ts (72 fixtures, four record-only)",
+  "predictions": {
+    "degraded": 0,
+    "scanCalls": 210,
+    "scanCallsWhy": "72 x 3, minus the six of the two low-information fixtures",
+    "gates": {
+      "score >= 306 of 340, every run": "pass",
+      "FP gate = 0": "pass",
+      "hard gates, the twelve new exams' included": "pass",
+      "exact (A2-F3c)": "pass",
+      "tripwires": "pass",
+      "low information": "pass",
+      "priority (A)": "pass",
+      "no disallowed flip": "pass"
+    },
+    "scoreEstimate": "328-336 a run: the 57 earlier scored fixtures 276-281 of 285 (JA 278, 276, 277; read under the widened A2-F43.questions set, 279, 276, 278), the 11 new scored fixtures 52-55 of 55",
+    "newExams": {
+      "A2-F45_whole_a_thin_plan": "questions satisfied; primary, secondary, purpose and priority missing or uncertain on every run",
+      "A2-F45b_whole_a_method_in_plan": "questions and primary satisfied; secondary, purpose and priority missing or uncertain",
+      "A2-F46_plan_at_the_end": "all five satisfied",
+      "A2-F47_testing_plan_in_a4": "questions, secondary and purpose satisfied; primary any verdict (recorded); priority missing or uncertain",
+      "A2-F48_whole_a_chinese": "questions satisfied; the other four missing or uncertain",
+      "A2-F49_whole_a_no_plan": "all five missing or uncertain",
+      "A2-F50_untitled_plan_table": "all five satisfied: questions (three things to find out), primary (count the umbrellas on three rainy mornings; hang five umbrellas over jugs), secondary (the product pages of five stands on two shopping websites, for their materials), purpose (sets the number of places; decides what the tray must hold; helps choose a material), priority (High, Medium and Low on different rows)",
+      "A2-F51_cut_inside_plan_at_20000": "recorded only, every cell",
+      "A2-F52_lookups_labelled_primary": "questions satisfied; primary missing or uncertain; secondary satisfied or uncertain; purpose and priority missing or uncertain",
+      "A2-F53_lookups_labelled_primary_mirror": "questions and primary satisfied; secondary satisfied or uncertain; purpose and priority missing or uncertain",
+      "A2-F54_lookups_labelled_primary_zh": "as A2-F52",
+      "A2-F55_primary_school_not_a_label": "questions and secondary satisfied; primary missing; purpose and priority missing or uncertain"
+    },
+    "risk": {
+      "earlier": "A2-F27.purpose missing breaks a hard gate (1 of 21 runs since the first fire); A2-F30.primary satisfied or uncertain both hold (satisfied 7 of 21, never missing); A2-F43.questions can no longer break the flip rule (its set now holds all three verdicts)",
+      "new": "A2-F45b.primary (gated satisfied; the plan's one first-hand item is the moved sentence, which opens with 'also'); A2-F46 and A2-F50 (five cells gated satisfied each, on a 16,000- and an 8,000-character text); A2-F47.priority (never satisfied; High, Medium and Low sit in A4's testing table); A2-F49.questions and primary (never satisfied; A1 reports a questionnaire already done, with its five questions); A2-F52 and A2-F54.secondary (never missing; look-ups labelled Primary or 一手); A2-F55.primary (missing expected; uncertain would cost a point, satisfied breaks a gate)"
+    },
+    "timing": "every scan within 25 s; the long exams' times (A2-F45, F45b, F46, F48, F49, F50, F51) go to the ledger from the record's durationsMs, with the count over 25 s listed on its own. Basis: M1 and its refill, 0 of 60 constructed English whole Criterion A runs and 0 of 24 Chinese runs over 25 s, so below about 5% for this kind of text by the rule of three; 21 long scans here could still meet one",
+    "recordedOnly": "A2-F51 (cut by the cap), A2-F3e, A2-F24, A2-F44; V1's label-only line on A2-F52 to F55 is counted offline after the battle, from the recorded raw replies through buildScanViewModel (A2-F52 and F54 should carry it while primary is not complete; F53 and F55 should not)"
+  },
+  "varianceBase": "JA (test/results/a2/fixround1/ja/a2-scan-2026-10-23T04-04-37-752Z.json: 278, 276, 277; only A2-F43.questions broke the flip rule, counted as passed by the product owner's ruling) and battle 3's accepted record re-read (278, 277, 278)",
+  "attribution": "the 60 earlier exams send byte-identical scan requests at f2c8c88, at the live commit 8da84c6 and at JA's fire commit ee259a6 (measured: the verbatim messages.create params runQuickScan builds, client mocked, hashed per exam); the twelve new exams are the only new requests. So a cell outside its expectation on an earlier exam is the model's sampling or drift; on a new exam it is the model's reading of a text it has not seen before. A broken gate stops the batch either way"
+}

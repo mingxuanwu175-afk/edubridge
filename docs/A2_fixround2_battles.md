@@ -252,3 +252,152 @@ The last is the only text made of many separate drafts joined end to end. The nu
   - The coverage line "analyze truncates to 4,000 characters" is replaced by "A2 takes 4,001 characters whole".
   - The other three recordings do not change.
 - The error-language bite test's anchor moved to the new hook call. It still names all three old-wiring faults.
+
+- `82d8c6d` proves the teacher-route guard bites: with a teacher pack added for A2, it names A2.
+
+## L2 (section 5): the exams and their gates, `f2c8c88`
+
+**The twelve scan exams.** Every text is constructed for this round. The people and products are invented.
+
+| exam | characters | shape | gates |
+|---|---|---|---|
+| `A2-F45_whole_a_thin_plan` | 12,116 | a whole Criterion A. A1 reports a questionnaire already done and a forum read online; A3 reads reviews on two online shops and says the student will try a competitor product; A4 will give samples to five people. The plan only lists three things to find out | questions satisfied; primary, secondary, purpose never satisfied |
+| `A2-F45b_whole_a_method_in_plan` | 12,139 | F45 with A3's competitor sentence moved word for word into a method column added to the plan, beside the first thing to find out | primary satisfied |
+| `A2-F46_plan_at_the_end` | 16,123 | long A1, A3 and A4, then a complete plan starting at character 15,243 | all five satisfied |
+| `A2-F47_testing_plan_in_a4` | 3,370 | the plan states no order; A4 has a testing table with High, Medium and Low, and a later talk with users | priority never satisfied (primary: every verdict, as for A2-F40) |
+| `A2-F48_whole_a_chinese` | 9,581 | a whole Criterion A in Chinese. A1 has a questionnaire, A3 reads product reviews online, A4 will interview users later. The plan only lists questions | questions satisfied; primary, secondary never satisfied |
+| `A2-F49_whole_a_no_plan` | 15,207 | A1, A3 and A4 only, full of research, questionnaire and survey | all five never satisfied |
+| `A2-F50_untitled_plan_table` | 7,962 | parts titled only A i, A iii and A iv, with an untitled plan table between A i and A iii | all five satisfied |
+| `A2-F51_cut_inside_plan_at_20000` | 20,000 | a long A1, then the plan from character 18,101; stored as its first 20,000 characters, cut mid-row | record only (`A2_RECORD_ONLY`) |
+| `A2-F52_lookups_labelled_primary` | 393 | every row labelled Primary; every method is a look-up | primary never satisfied; secondary never missing |
+| `A2-F53_lookups_labelled_primary_mirror` | 418 | F52 with its first row replaced by a real test (water sprayed on three fabric samples) | primary satisfied |
+| `A2-F54_lookups_labelled_primary_zh` | 122 | F52 in Chinese, every row labelled 「一手」 | as F52 |
+| `A2-F55_primary_school_not_a_label` | 470 | a plan for primary school pupils; only two look-ups, labelled Secondary | primary never satisfied (expected missing) |
+
+**Where a text departs from the order's table.**
+- **F51.** The order asked for a plan from about character 18,500. This one starts at 18,101, so the cut falls after the plan's first rows, as the order intends, inside the row "Make three cardbo…".
+- **F45b.** F45's plan has no method column to move the sentence into. So F45b turns the plan into a two-column table and keeps F45's three items word for word. The moved sentence sits beside item 1. A3 loses that sentence, and nothing else changes.
+- **Gates.** Each exam carries exactly the gates in the order's table, and no others. F45b's questions cell and F53's secondary cell are expected as in their twins, scored, not gated.
+
+**The boundary input `B-A2-20001-chars`.**
+- **The text.** It is 20,001 characters: a whole constructed Criterion A ending in a pasted web address (on example.org), cut mid-way.
+- **Why it ends that way.** Characters 19,990 to 20,001 are not whitespace, pinned in `test/a2-gates.test.ts`. The cache key trims, so a whitespace tail would give the cut text and the whole text one key.
+- **The recording.** Its request through the analyze route carries exactly the first 20,000 characters, ending "…steel-frame-wi".
+
+**Gates and tables.**
+- **The roster and the score line.** The roster grows from 60 to 72. `A2_RECORD_ONLY` gains F51. By the existing rule, scored cells become 340 (68 × 5) and the pass line becomes 306 (ceil 0.9 × 340).
+- **F43.** Its questions set adds missing (R27).
+- **F24.** It keeps its id; its source and notes now describe a plan that breaks off mid-row.
+- **The pairs.** `A2_PAIRS` gains three: F45 and F45b (efficacy and boundary, as F21 and F21b), F52 and F53 (decoy and mirror), F52 and F54 (twins).
+- **The boundary gate.** `A2BoundaryGate` gains `mustCallModel`, and `a2BoundaryGateFailures` names a missing call. The bite test shows the 20,001-character input failing without a call, while the 4,001-character input carries no such gate.
+- **The boundary runner.** It sends both long inputs through the route, and keys the raw verdict on the text cut at A2's cap.
+- **The battle-3 re-read.** It passes the score line its record was fired under, 257 of 285. The test checks that pair against the record's own persisted gates, so the line is transcribed, not chosen. The bite test: under 285/257, a run of 256 is below the line and a run of 300 holds. With no line passed, 300 is below today's 306. The record is unchanged, and the re-read still holds every gate.
+- **The scan runner** now records each scan's wall time (`durationsMs`), recorded only, for the long exams' timing in L3.
+- **The recording.** One scan request and one analyze reply are appended at the end of their sections. `scanCalls` goes from 20 to 21, and one coverage line is added, "A2 cuts at 20,000". All are declared in `test/recording/declared-changes-fr2-l2.json`. The other three recordings do not change.
+- **Checks.** `tsc` is clean; the full suite passes (2,908 tests, 10 skipped).
+
+**Overlap** (the architect's standard). The check covers the thirteen texts: twelve exams and the boundary input.
+- **The four persona drafts:** 0 shared runs of 4 or more words, for every text.
+- **The library:** 0 shared runs of 6 or more words, except official wording and numbering. The library is 300 text files, its index files included.
+- **The longer runs, as found:**
+  - an 8-word run: the official part names "A3 Analysis of existing products / A4 Design brief", back to back;
+  - five 6-word runs in F48, all list numbers.
+
+  Both matched the library's index files (README, COVERAGE), not an exemplar's text.
+- **Every shared run of 4 or more words** is listed below, marked by kind: official wording, numbering, or a stock phrase. None is anything else, so nothing was rewritten.
+
+Each entry gives the run, its length in words, and the texts it occurs in (exam ids without the `A2-` prefix; `B20001` is the boundary input).
+
+- **Official wording (10):** "a3 analysis of existing products a4 design brief" (8; F45, F45b, F46, F51, B20001); "criterion a inquiring and analysing" (5; F45, F45b, F46, F49, F51, B20001); "the need a2 research plan" (5; F45, F45b, F51, B20001); "a4 design brief and" (4; F46); "criterion a a i" (4; F50); "inquiring and analysing this" (4; F45, F45b, F46, F49, F51, B20001); "myp design criterion a" (4; F48); "of existing products i" (4; F45, F45b, F46, F47, F49, B20001); "secondary research i will" (4; B20001); "the secondary research i" (4; B20001).
+- **Numbering (list and part numbers) (12):** "1 2 3 4 5 1" (6; F48); "1 2 3 4 5 6" (6; F48); "4 1 2 3 4 5" (6; F48); "a1 1 2 3 4 5" (6; F48); "a3 1 2 3 4 5" (6; F48); "1 2 and 3 are" (5; B20001); "a a1 a2 a3 a4" (5; F48); "a1 a2 a3 a4 a1" (5; F48); "3 4 1 2" (4; F48); "3 4 5 3" (4; F48); "4 5 and 6" (4; B20001); "a2 1 2 3" (4; F48).
+- **Stock phrases (112):** "at the back of the" (5; F45, F45b, F46, F49, F50, F51, B20001); "at the end of each" (5; F46, F49, F51, B20001); "at the end of the" (5; F46, F49, F51, B20001); "at the start of the" (5; F46, F49, F51, B20001); "before the end of the" (5; F46, F49, F51, B20001); "by the end of the" (5; F45, F45b, F46, F49, F50, F51, B20001); "for the inside of the" (5; F45, F45b, F46, F49, F50); "for the rest of the" (5; F45, F45b, F46, F49, F50, F51, B20001); "from the edge of the" (5; F47); "if the school does not" (5; B20001); "it would be easier to" (5; F51); "of the building and the" (5; F51); "on the side of the" (5; F45, F45b, F46, F49, F51, B20001); "the end of the first" (5; F45, F45b, F46, F49, F50, F51, B20001); "the length and width and" (5; B20001); "15 cm from the" (4; F45, F45b, F46, F49, F50); "a pair of scissors" (4; F45, F45b, F46, F49, F51, B20001); "a plastic bag and" (4; F51); "and at the back" (4; F45, F45b, F46, F49, F50, F51, B20001); "and keep them in" (4; B20001); "and most of them" (4; F51); "and the amount of" (4; B20001); "and then put them" (4; F45, F45b, F46, F49, F51, B20001); "are the first thing" (4; F51); "are the students who" (4; F46, F49, F51, B20001); "as much as the" (4; F51); "as soon as they" (4; F51); "as well as the" (4; F45, F45b, F46, F49, F51, B20001); "at the height of" (4; F51); "at the same time" (4; F45, F45b, F46, F49, F50, F51, B20001); "be made in the" (4; F47); "but there is no" (4; F46, F49, F51, B20001); "can be sharp and" (4; F45, F45b, F46, F49, F50, B20001); "can be used with" (4; F45, F45b, F46, F49, F50); "dangerous for them to" (4; F46, F49, F51, B20001); "do it on the" (4; B20001); "do not have to" (4; F45, F45b, F46, F49, F50); "does not make the" (4; B20001); "five to ten minutes" (4; F51); "for the body and" (4; B20001); "from what i expected" (4; B20001); "has to be done" (4; F46, F49, F51, B20001); "have to find out" (4; F45, F45b, F46, F47, F50, F51, F52, F53, F55, B20001); "how easy it is" (4; F46, F49, F51, B20001); "i looked at the" (4; F51); "i want the solution" (4; F51); "i will ask the" (4; F47); "i will build a" (4; B20001); "i will design a" (4; F47); "i will get the" (4; B20001); "i will give a" (4; F45, F45b); "i will measure the" (4; F47); "i will put a" (4; F45, F45b); "i will read the" (4; F46, F47); "in a reference list" (4; B20001); "is designed for a" (4; F47); "is one of the" (4; F46, F49, F51, B20001); "is to put the" (4; F46, F49, F51, B20001); "it can be made" (4; F47); "it can be used" (4; F45, F45b, F46, F49, F50); "it is light and" (4; F45, F45b, F46, F49, F50, B20001); "it is made for" (4; F45, F45b, F46, F49, F50, B20001); "it must not be" (4; F51); "it up so that" (4; F46, F49, F51, B20001); "many of them are" (4; F46, F51, B20001); "material for the body" (4; B20001); "more detail before the" (4; F51); "most of them are" (4; F51); "must have no sharp" (4; F45, F45b, F46, F49, F50); "of the first floor" (4; F51); "of the first lesson" (4; F45, F45b, F46, F49, F50, F51, B20001); "on the back of" (4; F45, F45b, F46, F49, F50, B20001); "on the ground and" (4; F46, F49, F51, B20001); "on the other side" (4; F46, F49, F51, B20001); "on the outside and" (4; F45, F45b, F46, F49, F50, F51, B20001); "one of the three" (4; F47, B20001); "or on the floor" (4; F45, F45b, F46, F49, F51, B20001); "said that in the" (4; F45, F45b, F46, F49, F51, B20001); "she said that if" (4; F51); "she thinks it is" (4; F51, B20001); "so it fits the" (4; F45, F45b, F46, F49, F50); "so that the cardboard" (4; B20001); "so that the design" (4; F51, B20001); "that is why i" (4; F46, F49, F51, B20001); "the bottom of the" (4; F45, F45b, F46, F49, F51, B20001); "the door and the" (4; F46, F49, F51, B20001); "the final version i" (4; F45, F45b); "the floor and the" (4; F51, B20001); "the gap between the" (4; F47); "the materials i will" (4; B20001); "the member of the" (4; F51, B20001); "the problem is that" (4; F47); "the school and the" (4; F46, F49, F51, B20001); "the size of the" (4; F51, B20001); "they look at the" (4; F47); "they want to keep" (4; F45, F45b, F46, F49, F50); "things i have to" (4; F51, B20001); "this is not an" (4; F51); "to find out how" (4; F45b, F46, F47, F50, F52, F53, F55); "to pick up the" (4; F45, F45b, F46, F49, F51, B20001); "to the bottom and" (4; F45, F45b, F46, F49, F50, F51, B20001); "tools it can be" (4; F47); "want to keep it" (4; F45, F45b, F46, F49, F50); "what i already know" (4; F45, F45b, F46, F49, F51, B20001); "what i have to" (4; F45, F45b, F46, F47, F50, F51, F52, F53, F55, B20001); "where it can be" (4; F45, F45b, F46, F49, F50); "whether my design is" (4; B20001); "which is on the" (4; F51); "while looking at the" (4; F47); "with one hand and" (4; F45, F45b, F46, F49, F50); "with the materials i" (4; B20001); "wrote in the comments" (4; F51).
+
+## JL · predictions (written before firing; also `test/results/a2/fixround2/jl/prediction-*.json`)
+
+**What changed for the judge.**
+- **A2.** The scan path's prompt, rules, schema and model are unchanged. Only the cut moved: the analyze route now cuts A2 at 20,000.
+- **The requests, measured.** A temporary test captured the verbatim `messages.create` params that `runQuickScan` builds for every A2 and A1 exam, with the client mocked, and hashed them per exam. It was copied into `test/` only to run, then deleted. It ran at three commits: `f2c8c88` (this fire), the live commit `8da84c6`, and `ee259a6`, where fix round 1's JA was fired. The other two ran in temporary worktrees, removed afterwards.
+  - The 60 earlier A2 exams and the 17 A1 exams send byte-identical requests at all three commits.
+  - The twelve new exams are the only new requests.
+- **A1's recordings did not change in L1 or L2.**
+
+### A2 scan family ×3 (`test/a2-regression.test.ts`, 72 fixtures, four record-only)
+
+1. **Calls.** Zero degraded; the runner completes; **210 scan calls** (72 × 3, minus the six of the two low-information fixtures); every call `claude-sonnet-5`, effort `low`.
+2. **Every gate on every run**, as the runner computes them:
+   - the score line, 306 of 340;
+   - the FP gate;
+   - the hard gates, the new exams' included;
+   - exact (`A2-F3c`);
+   - the tripwires;
+   - low information;
+   - priority (A);
+   - no disallowed flip.
+
+   **Score 328–336 a run:**
+   - The 57 earlier scored fixtures: 276–281 of 285. JA scored 278, 276 and 277. Re-read through today's gate code and exam files, with the record unchanged, JA scores 279, 276 and 278, with no failure and no disallowed flip.
+   - The 11 new scored fixtures: 52–55 of 55.
+3. **The new exams, cell by cell:** as in `prediction-a2-scan.json`.
+   - **F50**, which the order asks to have written out cell by cell. All five are satisfied:
+     - questions: three things to find out;
+     - primary: counting the umbrellas on three rainy mornings, and hanging five umbrellas over jugs;
+     - secondary: the product pages of five stands on two shopping websites, for their materials;
+     - purpose: it sets the number of places, decides what the tray must hold, and helps choose a material;
+     - priority: High, Medium and Low on different rows.
+4. **The risks, named now.**
+   - **Earlier cells:**
+     - `A2-F27.purpose` missing breaks a hard gate. It came back missing on 1 of the 21 runs since the first fire.
+     - `A2-F30.primary` holds whether satisfied or uncertain (satisfied 7 of 21, never missing).
+     - `A2-F43.questions` can no longer break the flip rule.
+   - **New cells:**
+     - `A2-F45b.primary` must be satisfied. The plan's one first-hand item is the moved sentence, which opens with "also".
+     - F46 and F50 have five cells each gated satisfied.
+     - `A2-F47.priority` must never be satisfied, and High, Medium and Low sit in A4's testing table.
+     - `A2-F49.questions` and `primary` must never be satisfied, and A1 reports a questionnaire already done, with its five questions.
+     - `A2-F52.secondary` and `A2-F54.secondary` must never be missing.
+     - For `A2-F55.primary`, uncertain costs a point and satisfied breaks a gate.
+5. **Time.** Every scan within 25 s. The long exams' times (F45, F45b, F46, F48, F49, F50, F51) go into this ledger from the record's `durationsMs`, with the count over 25 s listed on its own.
+   - **The basis:** M1 and its refill. 0 of 60 constructed English whole Criterion A runs and 0 of 24 Chinese runs went over 25 s. That puts the rate for this kind of text below about 5%, by the rule of three, so 21 long scans here could still meet one.
+   - **If one is cut off.** A call cut off by the 25 s attempt timeout or the 27 s deadline degrades the scan, and the runner aborts into a PARTIAL file. That stops the batch and goes to the architect (R48), with no restart of my own. A PARTIAL from an API or key failure restarts the whole battle under this prediction.
+6. **Recorded only:** F51, F3e, F24, F44. V1's label-only line on F52 to F55 is counted offline after the battle: the recorded raw replies go through `buildScanViewModel`, as `test/a2-replay.test.ts` does. F52 and F54 should carry the line while primary is not complete; F53 and F55 should not.
+7. **Attribution, declared now.** The earlier exams' requests are unchanged, so a cell outside its expectation there comes from the model's sampling or drift. On a new exam, it is the model's reading of a text it has not seen before. A broken gate stops the batch either way, and the facts go to the architect.
+
+### A2 boundary family ×3 (`test/a2-boundary-regression.test.ts`, 11 inputs)
+
+1. **Calls.** Zero degraded; **21 scan calls** (the seven inputs at or above the word threshold, × 3).
+2. **Gates.** `a2BoundaryGateFailures` is empty for every observation, including the 20,001-character input's model call on its first 20,000 characters.
+3. **Recorded only.**
+   - `B-A2-4001-chars` is judged whole (4,001 characters), with no error, satisfied on all five cells, as when it was cut at 4,000 (2026-10-17: five satisfied on every run).
+   - `B-A2-20001-chars` is judged on its first 20,000 characters, with no error. Its plan is complete, so five satisfied is the likely reading.
+   - The rest are as on 2026-10-17.
+4. **Attribution.** The nine short inputs send byte-identical requests. `B-A2-4001-chars` sends one more character, and `B-A2-20001-chars` is new.
+
+### A1 scan family ×3 (`test/regression.test.ts`; `truncateInput`'s signature is shared code)
+
+1. **Calls.** Zero degraded; **48 scan calls**.
+2. **Every gate on every run**, as `docs/TESTING.md` and the runner set them:
+   - verdict points ≥ 77/85;
+   - no false-positive satisfied on `FP_GATE`;
+   - F2 and F8 exact 5/5;
+   - the hard gates;
+   - priority (A) and (B);
+   - no disallowed ★2 flip.
+
+   Mean about 82–84, transcribed only.
+3. **Control column, recorded only.** It is the union of fix round 4's scan sets and `regression-2026-09-29T10-26-56-608Z.json`. Expected: **0–3 of 255 cell-runs outside it.** JA's A1 battle had 1; September's eight had 3, 1, 1, 0, 0, 3, 3 and 1.
+4. **Attribution.** The requests are byte-identical, so a cell outside the control column is sampling variance. A broken gate stops the batch all the same.
+
+### Order and commands
+
+**Firing conditions:**
+- one writer;
+- a clean tree;
+- no `MOCK_MODE`;
+- each meter file absent before firing.
+
+**Order.** The A2 scan family fires first, then the boundary family, then A1. After each battle, the runner's new result files move, bytes unchanged, to `test/results/a2/fixround2/jl/`, with a manifest. Then `node scripts/bench/a2-check.mjs dir=test/results/a2/fixround2/jl …` transcribes them.
+
+**Commands:**
+- `BENCH_COLUMN=fr2-jl-a2-scan BENCH_METER_OUT=test/results/a2/fixround2/jl/a2-scan.meter.jsonl RUN_A2_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-regression.test.ts`
+- `BENCH_COLUMN=fr2-jl-a2-boundary BENCH_METER_OUT=test/results/a2/fixround2/jl/a2-boundary.meter.jsonl RUN_A2_BOUNDARY=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-boundary-regression.test.ts`
+- `BENCH_COLUMN=fr2-jl-a1-scan BENCH_METER_OUT=test/results/a2/fixround2/jl/a1-scan.meter.jsonl RUN_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/regression.test.ts`

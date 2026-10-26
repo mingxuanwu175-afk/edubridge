@@ -1,0 +1,23 @@
+{
+  "battle": "a2-boundary",
+  "batch": "A2 fix round 2, JL (judgment change L: A2's scan cap 4,000 -> 20,000; A1 unchanged)",
+  "writtenBeforeFiring": true,
+  "runs": 3,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; no push; a broken gate stops the batch and goes to the architect with the facts; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 25 s attempt timeout or the 27 s deadline stops the batch and goes to the architect (R48), with no restart of my own",
+  "runner": "test/a2-boundary-regression.test.ts (11 inputs; B-A2-4001-chars and B-A2-20001-chars through /api/analyze)",
+  "predictions": {
+    "degraded": 0,
+    "scanCalls": 21,
+    "scanCallsWhy": "the seven inputs at or above the word threshold x 3",
+    "gates": {
+      "a2BoundaryGateFailures empty for every observation, B-A2-20001-chars' model call on its first 20,000 characters included": "pass"
+    },
+    "recordedOnly": {
+      "B-A2-4001-chars": "judged whole (textLength 4,001), no error; satisfied on all five cells, as when it was cut at 4,000 (2026-10-17: five satisfied on every run)",
+      "B-A2-20001-chars": "judged on its first 20,000 characters (textLength 20,000), no error; its plan is complete (six items with method, type, use and priority), so five satisfied is the likely reading",
+      "others": "as on 2026-10-17 (test/results/a2/a2-boundary-2026-10-17T18-03-01-859Z.json); B-A2-zh-no-spaces.questions went satisfied, satisfied, uncertain then and may move again"
+    }
+  },
+  "varianceBase": "the A2 build's boundary battle, 2026-10-17 (the only earlier fire of this family)",
+  "attribution": "the nine short inputs send byte-identical requests (unchanged text, unchanged prompt); B-A2-4001-chars now sends one more character; B-A2-20001-chars is new"
+}

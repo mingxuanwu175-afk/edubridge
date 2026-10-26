@@ -1,0 +1,25 @@
+{
+  "battle": "a1-scan",
+  "batch": "A2 fix round 2, JL (judgment change L: A2's scan cap 4,000 -> 20,000; A1 unchanged); A1 fires because truncateInput's signature is shared code",
+  "writtenBeforeFiring": true,
+  "runs": 3,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; no push; a broken gate stops the batch and goes to the architect with the facts; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 25 s attempt timeout or the 27 s deadline stops the batch and goes to the architect (R48), with no restart of my own",
+  "runner": "test/regression.test.ts",
+  "predictions": {
+    "degraded": 0,
+    "scanCalls": 48,
+    "gates": {
+      "verdict points >= 77/85, every run": "pass",
+      "FP_GATE false-positive satisfied = 0": "pass",
+      "F2 and F8 exact 5/5": "pass",
+      "per-fixture hard gates": "pass",
+      "priority (A) and (B)": "pass",
+      "star-2 disallowed flips = 0": "pass"
+    },
+    "meanEstimate": "82-84 (transcribed only)",
+    "outsideControlColumn": "0-3 of 255 cell-runs (recorded only)"
+  },
+  "controlColumn": "fixround4 prediction-sets scan column ∪ regression-2026-09-29T10-26-56-608Z.json",
+  "varianceBase": "JA's A1 battle (83, 83, 83; 1 cell-run outside the control column) and September's eight battles (3, 1, 1, 0, 0, 3, 3, 1 outside)",
+  "attribution": "the 17 A1 exams send byte-identical scan requests at f2c8c88, 8da84c6 and ee259a6 (measured, as for A2), and A1's recordings did not change in L1 or L2: a cell outside the control column is sampling variance; a broken gate stops the batch all the same"
+}
