@@ -1,0 +1,38 @@
+{
+  "_note": "A2 fix round 2, L2: the 20,001-character boundary input B-A2-20001-chars is recorded through the real analyze route at the end of the scan section, after the 4,001 one, so no earlier record moves: one more scan request (the first 20,000 characters, cut by A2's cap), one more analyze reply, meta.scanCalls 20 -> 21, and the coverage line 'A2 cuts at 20,000'. Read and judged expected before this file was written; counted against the commit before it.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "A2 fix round 2, L2: the 20,001-character boundary input B-A2-20001-chars is recorded through the real analyze route at the end of the scan section, after the 4,001 one, so no earlier record moves: one more scan request (the first 20,000 characters, cut by A2's cap), one more analyze reply, meta.scanCalls 20 -> 21, and the coverage line 'A2 cuts at 20,000'. Read and judged expected before this file was written; counted against the commit before it.",
+      "count": {
+        "test/recording/a2-recording.txt": 1
+      },
+      "from": "20",
+      "to": "21"
+    },
+    {
+      "why": "A2 fix round 2, L2: the 20,001-character boundary input B-A2-20001-chars is recorded through the real analyze route at the end of the scan section, after the 4,001 one, so no earlier record moves: one more scan request (the first 20,000 characters, cut by A2's cap), one more analyze reply, meta.scanCalls 20 -> 21, and the coverage line 'A2 cuts at 20,000'. Read and judged expected before this file was written; counted against the commit before it.",
+      "addedRecords": true,
+      "section": "^scan.requests",
+      "count": {
+        "test/recording/a2-recording.txt": 1
+      }
+    },
+    {
+      "why": "A2 fix round 2, L2: the 20,001-character boundary input B-A2-20001-chars is recorded through the real analyze route at the end of the scan section, after the 4,001 one, so no earlier record moves: one more scan request (the first 20,000 characters, cut by A2's cap), one more analyze reply, meta.scanCalls 20 -> 21, and the coverage line 'A2 cuts at 20,000'. Read and judged expected before this file was written; counted against the commit before it.",
+      "addedRecords": true,
+      "section": "^analyze.replies",
+      "count": {
+        "test/recording/a2-recording.txt": 1
+      }
+    },
+    {
+      "why": "A2 fix round 2, L2: the 20,001-character boundary input B-A2-20001-chars is recorded through the real analyze route at the end of the scan section, after the 4,001 one, so no earlier record moves: one more scan request (the first 20,000 characters, cut by A2's cap), one more analyze reply, meta.scanCalls 20 -> 21, and the coverage line 'A2 cuts at 20,000'. Read and judged expected before this file was written; counted against the commit before it.",
+      "line": "A2 cuts at 20,000  <-  B-A2-20001-chars",
+      "side": "working",
+      "count": {
+        "test/recording/a2-recording.txt": 1
+      }
+    }
+  ]
+}

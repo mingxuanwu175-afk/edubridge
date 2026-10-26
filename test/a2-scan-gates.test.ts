@@ -81,6 +81,19 @@ describe("A2 scan gates bite", () => {
     };
     expect(missing(allowed).scoreLine).toEqual([]);
     expect(missing(allowed + 1).scoreLine).toEqual([`run 1: ${A2_PASS_LINE - 1}/${A2_SCORED_CELLS}, below ${A2_PASS_LINE}`]);
+
+    // A2 fix round 2, L2: a re-read of an older record passes the line it was fired under (battle 3: 285/257)
+    const OLD = { scored: 285, passLine: 257 };
+    const scoring = (score: number, line?: typeof OLD) => {
+      let run = honestRun();
+      for (const c of scoredCells.slice(0, A2_SCORED_CELLS - score)) run = edit(run, c.id, (r) => void (r.statuses[c.p] = c.to));
+      return a2ScanRunGates(1, run, noCalls(), line);
+    };
+    expect(scoring(256, OLD).scoreLine).toEqual(["run 1: 256/285, below 257"]);
+    expect(scoring(256, OLD)).toMatchObject({ score: 256, scored: 285, passLine: 257 });
+    expect(scoring(300, OLD).scoreLine).toEqual([]);
+    // the same 300 is below today's line when no line is passed
+    expect(scoring(300).scoreLine).toEqual([`run 1: 300/${A2_SCORED_CELLS}, below ${A2_PASS_LINE}`]);
   });
 
   it("exact: one cell of an exact fixture outside its expectation fails", () => {
@@ -167,6 +180,13 @@ describe("A2 boundary gates", () => {
     expect(a2BoundaryGateFailures(obs("B-A2-empty", { statuses: { ...obs("B-A2-empty").statuses, questions: "uncertain" } }))).toEqual([
       "B-A2-empty.questions: uncertain, expected missing",
     ]);
+  });
+
+  it("must call the model bites (A2 fix round 2, L2): the 20,001-character input with no model call on its cut text fails", () => {
+    expect(a2BoundaryGateFailures(obs("B-A2-20001-chars"))).toEqual([]);
+    expect(a2BoundaryGateFailures(obs("B-A2-20001-chars", { modelCalled: false }))).toEqual(["B-A2-20001-chars: the model was not called"]);
+    // the 4,001-character input carries no such gate
+    expect(a2BoundaryGateFailures(obs("B-A2-4001-chars", { modelCalled: false }))).toEqual([]);
   });
 
   it("never satisfied bites on a gated cell and is silent on one recorded only", () => {

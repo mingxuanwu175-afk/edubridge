@@ -8,7 +8,7 @@ import { clearOfficialHintCache } from "@/lib/ai/answer-hint";
 import { analysisModel } from "@/lib/ai/client";
 import { analysisEffort } from "@/lib/ai/effort";
 import { isMockForced } from "@/lib/env";
-import { truncateInput } from "@/lib/limits";
+import { inputCharLimit, truncateInput } from "@/lib/limits";
 import type { AiVerdict } from "@/lib/ai/schema";
 import type { AnalysisResult } from "@/lib/types";
 import { POST as analyzePOST } from "@/app/api/analyze/route";
@@ -17,10 +17,12 @@ import { a2BoundaryGateFailures, type A2BoundaryObservation } from "./fixtures/a
 import { loadEnvLocal } from "./helpers/env";
 
 /**
- * The A2 boundary battle (A2 content order, sections 5.3 and 7.5): the ten
- * A2 boundary inputs × 3 runs through runQuickScan; B-A2-4001-chars goes
- * through the real /api/analyze route, the only place the input is cut to
- * 4,000 characters. Costs real API calls, so it only runs when asked:
+ * The A2 boundary battle (A2 content order, sections 5.3 and 7.5): the eleven
+ * A2 boundary inputs × 3 runs through runQuickScan; B-A2-4001-chars and
+ * B-A2-20001-chars go through the real /api/analyze route, the only place the
+ * input is cut, at A2's own cap of 20,000 (A2 fix round 2, L2): the first is
+ * taken whole, the second cut by one character. Costs real API calls, so it
+ * only runs when asked:
  *
  *   RUN_A2_BOUNDARY=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-boundary-regression.test.ts
  *
@@ -34,7 +36,7 @@ loadEnvLocal();
 const enabled = process.env.RUN_A2_BOUNDARY === "1";
 const RUNS = 3;
 const DIR = join(process.cwd(), "test", "results", "a2");
-const VIA_ROUTE = "B-A2-4001-chars";
+const VIA_ROUTE = new Set(["B-A2-4001-chars", "B-A2-20001-chars"]);
 
 afterAll(() => {
   delete process.env.RUN_A2_BOUNDARY;
@@ -45,7 +47,7 @@ describe.runIf(enabled)("A2 boundary battle (real pipeline)", () => {
     "holds every A2 boundary gate on every run",
     async () => {
       const pack = getContentPack("A2")!;
-      expect(A2_BOUNDARY_INPUTS.length).toBe(10);
+      expect(A2_BOUNDARY_INPUTS.length).toBe(11);
       if (isMockForced()) {
         throw new Error("MOCK_MODE=1 is set — refusing to run the paid battle: its results would be canned verdicts filed under a real model");
       }
@@ -63,13 +65,14 @@ describe.runIf(enabled)("A2 boundary battle (real pipeline)", () => {
           for (const b of A2_BOUNDARY_INPUTS) {
             let result: AnalysisResult;
             let judgedText = b.text;
-            if (b.id === VIA_ROUTE) {
+            if (VIA_ROUTE.has(b.id)) {
               const res = await analyzePOST(
                 new Request("http://localhost/api/analyze", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ criterionId: "A2", text: b.text }) })
               );
               if (res.status !== 200) throw new Error(`${b.id} run ${run}: /api/analyze answered ${res.status}`);
               result = ((await res.json()) as { result: AnalysisResult }).result;
-              judgedText = truncateInput(b.text).text;
+              // the route cuts at the board's cap, so the raw verdict is keyed on that cut
+              judgedText = truncateInput(b.text, inputCharLimit(pack.criterion)).text;
             } else {
               result = await runQuickScan({ pack, text: b.text });
             }
@@ -83,7 +86,7 @@ describe.runIf(enabled)("A2 boundary battle (real pipeline)", () => {
               statuses: Object.fromEntries(result.assessments.map((a) => [a.pointId, a.status])),
               subElements: Object.fromEntries(result.assessments.map((a) => [a.pointId, a.subElements])),
             };
-            records.push({ ...o, run, gateFailures: a2BoundaryGateFailures(o), rawVerdict: raw, viaRoute: b.id === VIA_ROUTE, textLength: judgedText.length });
+            records.push({ ...o, run, gateFailures: a2BoundaryGateFailures(o), rawVerdict: raw, viaRoute: VIA_ROUTE.has(b.id), textLength: judgedText.length });
           }
         }
       } catch (err) {
@@ -112,7 +115,7 @@ describe.runIf(enabled)("A2 boundary battle (real pipeline)", () => {
 });
 
 describe.runIf(!enabled)("A2 boundary battle (skipped)", () => {
-  it("set RUN_A2_BOUNDARY=1 to run the paid A2 boundary battle (10 inputs × 3 runs)", () => {
+  it("set RUN_A2_BOUNDARY=1 to run the paid A2 boundary battle (11 inputs × 3 runs)", () => {
     expect(true).toBe(true);
   });
 });

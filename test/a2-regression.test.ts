@@ -16,7 +16,7 @@ import { toRun, type FixtureRun } from "./helpers/gates";
 import { a2DisallowedFlips, a2ScanRunFailures, a2ScanRunGates, type A2ScanRunGates } from "./helpers/a2-scan-gates";
 
 /**
- * The A2 scan battle (A2 content order, sections 5.1 and 7.3): the 60 A2
+ * The A2 scan battle (A2 content order, sections 5.1 and 7.3): the 72 A2
  * fixtures × 5 checkpoints × 3 runs. Costs real API calls, so it only runs
  * when asked:
  *
@@ -59,6 +59,9 @@ describe.runIf(enabled)("A2 scan battle (real pipeline)", () => {
       const runs: FixtureRun[][] = [];
       const modelCalled: Array<Record<string, boolean>> = [];
       const rawVerdicts: Array<Record<string, AiVerdict | null>> = [];
+      // A2 fix round 2, L3: each scan's wall time, recorded only (the long exams' time goes to the
+      // ledger); the clock stops after runQuickScan returns its parsed result
+      const durationsMs: Array<Record<string, number>> = [];
       try {
         for (let i = 0; i < RUNS; i++) {
           clearVerdictCache();
@@ -66,11 +69,15 @@ describe.runIf(enabled)("A2 scan battle (real pipeline)", () => {
           const run: FixtureRun[] = [];
           const called: Record<string, boolean> = {};
           const raw: Record<string, AiVerdict | null> = {};
+          const took: Record<string, number> = {};
           runs.push(run);
           modelCalled.push(called);
           rawVerdicts.push(raw);
+          durationsMs.push(took);
           for (const f of A2_FIXTURES) {
+            const t0 = performance.now();
             const result = await runQuickScan({ pack, text: f.text });
+            took[f.id] = Math.round(performance.now() - t0);
             raw[f.id] = getCachedVerdict(verdictCacheKey(pack.criterion, f.text)) ?? null;
             called[f.id] = raw[f.id] !== null;
             if (result.degraded) throw new Error(`${f.id} run ${i + 1}: pipeline degraded — API/key problem, battle aborted`);
@@ -80,7 +87,7 @@ describe.runIf(enabled)("A2 scan battle (real pipeline)", () => {
       } catch (err) {
         writeFileSync(
           join(DIR, `a2-scan-PARTIAL-${stamp}.json`),
-          JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, completedRuns: runs.length, runs, rawVerdicts }, null, 2),
+          JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, completedRuns: runs.length, runs, rawVerdicts, durationsMs }, null, 2),
           { flag: "wx" }
         );
         throw err;
@@ -99,7 +106,7 @@ describe.runIf(enabled)("A2 scan battle (real pipeline)", () => {
       };
       const durationMs = Date.now() - startedAt;
       const file = join(DIR, `a2-scan-${stamp}.json`);
-      writeFileSync(file, JSON.stringify({ model, effort, durationMs, points: A2_POINTS, gates, runs, modelCalled, rawVerdicts }, null, 2), { flag: "wx" });
+      writeFileSync(file, JSON.stringify({ model, effort, durationMs, points: A2_POINTS, gates, runs, modelCalled, rawVerdicts, durationsMs }, null, 2), { flag: "wx" });
       console.log(`model ${model} · effort ${effort} · ${Math.round(durationMs / 1000)}s · ${file}`);
       console.log(JSON.stringify({ scores: perRun.map((g) => `${g.score}/${g.scored}`), failures, disallowedFlips }, null, 2));
 
@@ -112,7 +119,7 @@ describe.runIf(enabled)("A2 scan battle (real pipeline)", () => {
 });
 
 describe.runIf(!enabled)("A2 scan battle (skipped)", () => {
-  it("set RUN_A2_REGRESSION=1 to run the paid A2 scan battle (60 fixtures × 3 runs)", () => {
+  it("set RUN_A2_REGRESSION=1 to run the paid A2 scan battle (72 fixtures × 3 runs)", () => {
     expect(true).toBe(true);
   });
 });

@@ -3,7 +3,7 @@ import { getContentPack } from "@/content/registry";
 import { runQuickScan } from "@/lib/pipeline";
 import { buildSystemPrompt } from "@/lib/ai/prompt";
 import { normalizeText } from "@/lib/rules/normalize";
-import { INPUT_CHAR_LIMIT } from "@/lib/limits";
+import { inputCharLimit } from "@/lib/limits";
 import type { Verdict } from "@/lib/types";
 import { expectationAllows } from "./fixtures/student-samples";
 import { A2_FIXTURES, A2_ROSTER_SIZE } from "./fixtures/a2-student-samples";
@@ -84,10 +84,19 @@ describe("A2 bank: roster and shape", () => {
     expect(A2_ANCHORS).toEqual({});
   });
 
-  it("every text fits the input cap; the long fixture is exactly the cap, the boundary edge one over", () => {
-    for (const f of A2_FIXTURES) expect(f.text.length, f.id).toBeLessThanOrEqual(INPUT_CHAR_LIMIT);
-    expect(fx("A2-F24_long_plan_cut_at_4000").text.length).toBe(INPUT_CHAR_LIMIT);
-    expect(A2_BOUNDARY_INPUTS.find((b) => b.id === "B-A2-4001-chars")!.text.length).toBe(INPUT_CHAR_LIMIT + 1);
+  it("every text fits A2's cap; the cut fixtures and the boundary edges sit exactly where they test", () => {
+    // A2 fix round 2, L2: A2 declares its own cap; F24 and B-A2-4001 keep the old 4,000 edge as literals
+    const cap = inputCharLimit(getContentPack("A2")!.criterion);
+    expect(cap).toBe(20_000);
+    for (const f of A2_FIXTURES) expect(f.text.length, f.id).toBeLessThanOrEqual(cap);
+    expect(fx("A2-F24_long_plan_cut_at_4000").text.length).toBe(4000);
+    expect(fx("A2-F51_cut_inside_plan_at_20000").text.length).toBe(cap);
+    expect(A2_BOUNDARY_INPUTS.find((b) => b.id === "B-A2-4001-chars")!.text.length).toBe(4001);
+    const over = A2_BOUNDARY_INPUTS.find((b) => b.id === "B-A2-20001-chars")!.text;
+    expect(over.length).toBe(cap + 1);
+    // characters 19,990 to 20,001 are not whitespace: the cache key trims, so a whitespace tail would
+    // give the cut text and the whole text one key, and the boundary run could not tell them apart
+    expect(over.slice(cap - 11)).not.toMatch(/\s/);
   });
 });
 

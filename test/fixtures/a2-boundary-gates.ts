@@ -18,6 +18,12 @@ export interface A2BoundaryGate {
   neverSatisfied?: string[];
   /** these dots may never come back present */
   neverPresent?: string[];
+  /**
+   * the model must have been called (A2 fix round 2, L2): the runner looks the
+   * call up under the text cut at A2's cap, so a call means the model was sent
+   * the first 20,000 characters
+   */
+  mustCallModel?: true;
   /** why the rest is recorded only */
   note?: string;
 }
@@ -35,7 +41,11 @@ export const A2_BOUNDARY_GATES: Record<string, A2BoundaryGate> = {
   },
   "B-A2-one-row-plan": { neverSatisfied: ["questions", "secondary", "priority"], neverPresent: ["sub:questions.two_unknowns"] },
   "B-A2-zh-no-spaces": { note: "recorded only" },
-  "B-A2-4001-chars": { note: "recorded only: judged as normal after the analyze route truncates it, with no error" },
+  "B-A2-4001-chars": { note: "recorded only: on A2 the analyze route takes all 4,001 characters (A2's cap is 20,000) and the scan judges as normal, with no error" },
+  "B-A2-20001-chars": {
+    mustCallModel: true,
+    note: "verdicts recorded only (A2 fix round 2, L2): the analyze route cuts it to 20,000; the gate is that the model was called on the cut text",
+  },
 };
 
 export interface A2BoundaryObservation {
@@ -59,6 +69,7 @@ export function a2BoundaryGateFailures(o: A2BoundaryObservation): string[] {
     if (o.modelCalled) out.push(`${o.id}: the model was called`);
     for (const p of A2_POINTS) if (o.statuses[p] !== "missing") out.push(`${o.id}.${p}: ${o.statuses[p]}, expected missing`);
   }
+  if (g.mustCallModel && !o.modelCalled) out.push(`${o.id}: the model was not called`);
   for (const p of g.neverSatisfied ?? []) if (o.statuses[p] === "satisfied") out.push(`${o.id}.${p} must never be satisfied`);
   for (const dot of g.neverPresent ?? []) {
     const point = dot.slice(4, dot.indexOf("."));

@@ -81,7 +81,7 @@ import { buildAnswerSystemPrompt } from "@/lib/ai/answer";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { checklistRowRationale } from "@/lib/rowtext";
 import { mergeStates } from "@/lib/subdisplay";
-import { INPUT_CHAR_LIMIT } from "@/lib/limits";
+import { INPUT_CHAR_LIMIT, inputCharLimit } from "@/lib/limits";
 import { POST as answerPOST } from "@/app/api/answer/route";
 import { POST as analyzePOST } from "@/app/api/analyze/route";
 import type { AnalysisResult, AnswerRequest } from "@/lib/types";
@@ -418,7 +418,10 @@ describe("A2 recording", () => {
     await scen("S-one-dot-lit", F20);
     await scen("S-cold-start", fx("A2-F5_all_tests_no_lookup").text);
     await scen("S-degraded", F20, { fail: true, recipeId: "S-span" });
-    for (const b of A2_BOUNDARY_INPUTS) await scen(b.id, b.text);
+    // A2 fix round 2, L2: the 20,001-character input goes through the analyze route at the end of this
+    // section instead, so no record before it moves (recording-cells registers only records appended at a
+    // section's end)
+    for (const b of A2_BOUNDARY_INPUTS) if (b.id !== "B-A2-20001-chars") await scen(b.id, b.text);
 
     // At or above the word threshold, one model call per scenario (the zh
     // re-render is a cache hit); below it, none; a failing one makes four (the
@@ -446,6 +449,26 @@ describe("A2 recording", () => {
     const sentUser = JSON.stringify(capCalls[0]?.params.messages ?? "");
     if (capCalls.length === 1 && sentUser.includes(JSON.stringify(long.text.slice(-40)).slice(1, -1)) && capJson.result.mode === "full") {
       cover("A2 takes 4,001 characters whole", long.id);
+    }
+
+    // A2 fix round 2, L2: one character over A2's own cap, so the route cuts it to the first 20,000.
+    const over = A2_BOUNDARY_INPUTS.find((b) => b.id === "B-A2-20001-chars")!;
+    const cutAt = inputCharLimit(pack.criterion);
+    expect(over.text.length).toBe(cutAt + 1);
+    clearVerdictCache();
+    scanReply = () => verdictFrom({ aim: "the input cap", cells: {} });
+    const beforeCut = captured.length;
+    const cutRes = await analyzePOST(
+      new Request("http://localhost/api/analyze", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ criterionId: "A2", text: over.text }) })
+    );
+    scanReply = null;
+    const cutJson = (await cutRes.json()) as { result: AnalysisResult };
+    out.analyzeReplies.push(JSON.stringify({ input: over.id, httpStatus: cutRes.status, result: cutJson.result }, null, 2));
+    const cutCalls = captured.slice(beforeCut).filter((c) => c.kind === "scan");
+    const cutSent = JSON.stringify(cutCalls[0]?.params.messages ?? "");
+    const sentHas = (s: string) => cutSent.includes(JSON.stringify(s).slice(1, -1));
+    if (cutCalls.length === 1 && sentHas(over.text.slice(cutAt - 40, cutAt)) && !sentHas(over.text.slice(-40)) && cutJson.result.mode === "full") {
+      cover("A2 cuts at 20,000", over.id);
     }
 
     // ── answers, through the real route ──
@@ -562,6 +585,7 @@ describe("A2 recording", () => {
       "degraded",
       "cold_start@full",
       "A2 takes 4,001 characters whole",
+      "A2 cuts at 20,000",
       "answer: a span from the draft is refused",
       "answer:cause:artifact_reference",
       "answer:span from a prior answer",

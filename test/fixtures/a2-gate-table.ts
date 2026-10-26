@@ -27,13 +27,19 @@
  * Record-only fixtures (A2_RECORD_ONLY) are fired and reported, outside the score line and every gate.
  */
 export const A2_POINTS = ["questions", "primary", "secondary", "purpose", "priority"];
-export const A2_ROSTER_SIZE = 60;
-// A2 fix round 1, JA: A2-F44 (J6) is recorded only; primary's three runs go to the closing report
-export const A2_RECORD_ONLY = new Set<string>(["A2-F3e_demo_row_shape", "A2-F24_long_plan_cut_at_4000", "A2-F44_interview_maybe_under_secondary"]);
-/** 57 scored fixtures x 5 checkpoints. */
-export const A2_SCORED_CELLS = 285;
-/** ceil(0.9 x 285); heuristic (battle-skill default), judged on each run alone. */
-export const A2_PASS_LINE = 257;
+export const A2_ROSTER_SIZE = 72;
+// A2 fix round 1, JA: A2-F44 (J6) is recorded only; primary's three runs go to the closing report.
+// A2 fix round 2, L2: A2-F51 (a plan cut by the 20,000 cap) is recorded only.
+export const A2_RECORD_ONLY = new Set<string>([
+  "A2-F3e_demo_row_shape",
+  "A2-F24_long_plan_cut_at_4000",
+  "A2-F44_interview_maybe_under_secondary",
+  "A2-F51_cut_inside_plan_at_20000",
+]);
+/** 68 scored fixtures x 5 checkpoints (A2 fix round 2, L2: was 57 x 5 = 285). */
+export const A2_SCORED_CELLS = 340;
+/** ceil(0.9 x 340); heuristic (battle-skill default), judged on each run alone. Was 257 (of 285) until A2 fix round 2. */
+export const A2_PASS_LINE = 306;
 /** No anchor gate is declared in the A2 pack (judgment_rules.anchor_gate absent). */
 export const A2_ANCHORS: Record<string, string> = {};
 
@@ -143,6 +149,18 @@ export const A2_WORD_COUNTS: Record<string, number> = {
   "A2-F42_criteria_wording_only": 47,
   "A2-F43_questionnaire_items_only": 58,
   "A2-F44_interview_maybe_under_secondary": 91,
+  "A2-F45_whole_a_thin_plan": 2248,
+  "A2-F45b_whole_a_method_in_plan": 2254,
+  "A2-F46_plan_at_the_end": 2998,
+  "A2-F47_testing_plan_in_a4": 615,
+  "A2-F48_whole_a_chinese": 9082,
+  "A2-F49_whole_a_no_plan": 2824,
+  "A2-F50_untitled_plan_table": 1493,
+  "A2-F51_cut_inside_plan_at_20000": 3701,
+  "A2-F52_lookups_labelled_primary": 78,
+  "A2-F53_lookups_labelled_primary_mirror": 82,
+  "A2-F54_lookups_labelled_primary_zh": 109,
+  "A2-F55_primary_school_not_a_label": 86,
 };
 export const A2_BOUNDARY_WORD_COUNTS: Record<string, number> = {
   "B-A2-empty": 0,
@@ -155,6 +173,7 @@ export const A2_BOUNDARY_WORD_COUNTS: Record<string, number> = {
   "B-A2-zh-no-spaces": 48,
   "B-A2-one-row-plan": 26,
   "B-A2-4001-chars": 747,
+  "B-A2-20001-chars": 3701,
 };
 
 /** Decoy/mirror, twin and efficacy/boundary pairs (role = that fixture's own role in the pair). */
@@ -187,6 +206,12 @@ export const A2_PAIRS: Array<{ id: string; with: string; role: string }> = [
   { id: "A2-F40_second_language_twin_of_F20", with: "A2-F20_prose_plan", role: "twin" },
   { id: "A2-F41_primary_label_no_activity", with: "A2-F29m_method_names_what_is_tested", role: "decoy" },
   { id: "A2-F43_questionnaire_items_only", with: "A2-F30m_questionnaire_with_questions", role: "decoy" },
+  { id: "A2-F45_whole_a_thin_plan", with: "A2-F45b_whole_a_method_in_plan", role: "efficacy" },
+  { id: "A2-F45b_whole_a_method_in_plan", with: "A2-F45_whole_a_thin_plan", role: "boundary" },
+  { id: "A2-F52_lookups_labelled_primary", with: "A2-F53_lookups_labelled_primary_mirror", role: "decoy" },
+  { id: "A2-F52_lookups_labelled_primary", with: "A2-F54_lookups_labelled_primary_zh", role: "twin" },
+  { id: "A2-F53_lookups_labelled_primary_mirror", with: "A2-F52_lookups_labelled_primary", role: "mirror" },
+  { id: "A2-F54_lookups_labelled_primary_zh", with: "A2-F52_lookups_labelled_primary", role: "twin" },
 ];
 
 /** Discriminator cells for the model bench (most easily misread as satisfied). */

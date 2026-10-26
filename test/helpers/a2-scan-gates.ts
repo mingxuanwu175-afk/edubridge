@@ -25,7 +25,8 @@ import { fpSatisfiedFailures, hardGateFailures, type FixtureRun } from "./gates"
  * come from ./gates.ts.
  *
  *   score line      each run, cells inside their expectation ≥ A2_PASS_LINE of
- *                   A2_SCORED_CELLS (the three record-only fixtures not counted)
+ *                   A2_SCORED_CELLS (the record-only fixtures not counted); a
+ *                   re-read of an older record passes the line it was fired under
  *   FP gate         no unexpected satisfied on the A2_FP_GATE fixtures
  *   hard gates      the bank's per-fixture gates
  *   exact           every cell of an A2_EXACT fixture inside its expectation
@@ -61,16 +62,30 @@ export interface A2ScanRunGates {
   priorityInconsistent: string[];
 }
 
+/** The score line a run is judged against: the gate table's, or the one an older record was fired under. */
+export interface A2ScoreLine {
+  scored: number;
+  passLine: number;
+}
+
 /**
  * One run's gates. `modelCalled[fixtureId]` says whether that fixture's scan
- * reached the model (the runner reads it from the raw-verdict cache).
+ * reached the model (the runner reads it from the raw-verdict cache). `line`
+ * defaults to the gate table's; a re-read of a record fired under an earlier
+ * roster passes that record's own line (A2 fix round 2, L2: the roster grew,
+ * so today's line would fail a record that never held the new exams).
  */
-export function a2ScanRunGates(runNo: number, run: FixtureRun[], modelCalled: Record<string, boolean>): A2ScanRunGates {
+export function a2ScanRunGates(
+  runNo: number,
+  run: FixtureRun[],
+  modelCalled: Record<string, boolean>,
+  line: A2ScoreLine = { scored: A2_SCORED_CELLS, passLine: A2_PASS_LINE }
+): A2ScanRunGates {
   const g: A2ScanRunGates = {
     run: runNo,
     score: 0,
-    scored: A2_SCORED_CELLS,
-    passLine: A2_PASS_LINE,
+    scored: line.scored,
+    passLine: line.passLine,
     misses: [],
     scoreLine: [],
     fpSatisfied: [],
@@ -112,7 +127,7 @@ export function a2ScanRunGates(runNo: number, run: FixtureRun[], modelCalled: Re
     const recomputed = selectPriority(criterion(), r.statuses);
     if (recomputed !== r.priority) g.priorityInconsistent.push(`${f.id}: reported ${r.priority}, priorityOf(observed) ${recomputed}`);
   }
-  if (g.score < A2_PASS_LINE) g.scoreLine.push(`run ${runNo}: ${g.score}/${A2_SCORED_CELLS}, below ${A2_PASS_LINE}`);
+  if (g.score < line.passLine) g.scoreLine.push(`run ${runNo}: ${g.score}/${line.scored}, below ${line.passLine}`);
   return g;
 }
 
