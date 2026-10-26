@@ -479,3 +479,15 @@ The batch stopped here. The boundary and A1 battles were not fired; nothing was 
 - or something else the architect proposes.
 
 Declaring `satisfied` inside this cell's set would hide a false Complete, so I do not offer it.
+
+## The architect's ruling after the break (2026-10-26, about 12:10 Singapore time)
+
+This is an instruction, not the product owner's consent.
+- **Whether the A2 scan battle counts as passed, and what happens to the cell, is for the product owner alone.** As with JA, he types it in the builder's chat. The architect will advise him to count the battle as passed by his ruling and to register the cell's false Complete.
+- **Meanwhile the boundary and A1 scan families fire now.** Neither touches this cell, and nothing changes before they fire. Their results are recorded on their own. Whether they count, and whether the round goes live, still wait for the product owner's word. A broken gate in either stops the batch as usual.
+
+**Registered: R49.** `A2-F29m_method_names_what_is_tested.purpose` came back as a false satisfied. The span was a research question, not a use of its answer; it passes the span check because it is the student's own words. This is a model-side finding: it is already live, since the live commit builds the same request, and it came back once in 15 runs on byte-identical requests. Trigger: item 1 of the next round, fixed as a judgment defect in the usual order:
+1. reproduce it;
+2. write the pin;
+3. reconcile deterministically in the merge, with no general prompt rule;
+4. commit the predictions first, then a full battle.
