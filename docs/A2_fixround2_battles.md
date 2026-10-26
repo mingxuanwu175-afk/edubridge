@@ -401,3 +401,81 @@ Each entry gives the run, its length in words, and the texts it occurs in (exam 
 - `BENCH_COLUMN=fr2-jl-a2-scan BENCH_METER_OUT=test/results/a2/fixround2/jl/a2-scan.meter.jsonl RUN_A2_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-regression.test.ts`
 - `BENCH_COLUMN=fr2-jl-a2-boundary BENCH_METER_OUT=test/results/a2/fixround2/jl/a2-boundary.meter.jsonl RUN_A2_BOUNDARY=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-boundary-regression.test.ts`
 - `BENCH_COLUMN=fr2-jl-a1-scan BENCH_METER_OUT=test/results/a2/fixround2/jl/a1-scan.meter.jsonl RUN_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/regression.test.ts`
+
+## JL · A2 scan family, fired 2026-10-26 on `aae8e6a`: A GATE BROKE, STOPPED
+
+Fired at 03:31 UTC (11:31 Singapore time) on `aae8e6a`, the commit that holds the prediction above, with the command above. Its product code is `f2c8c88`'s: the commit between them changed only this ledger and the prediction files.
+- **Firing conditions held:** one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing. It ran to the end in 1,530 s.
+- **The record** moved from `test/results/a2/` to `test/results/a2/fixround2/jl/a2-scan-2026-10-26T03-31-06-576Z.json`, bytes unchanged (sha256 `b2b4cec1…`, the same before and after the move).
+- **The meter** was written in place: `test/results/a2/fixround2/jl/a2-scan.meter.jsonl`.
+- **The transcription.** `node scripts/bench/a2-check.mjs dir=test/results/a2/fixround2/jl a2-scan=…` wrote `check.json` beside them.
+- **The manifest:** `test/results/a2/fixround2/jl/MANIFEST.md`.
+
+Every gate below is transcribed from the gates the runner computed at firing and persisted with the record.
+
+| prediction | result |
+|---|---|
+| 1 · zero degraded; 210 scan calls, all `claude-sonnet-5`, effort `low` | **Held.** 210 scan calls, 0 failed, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. Slowest 14.8 s, median 6.8 s. The meter's header: head `aae8e6a`, judgment tree clean, host `api.anthropic.com`, key from `.env.local`. |
+| 2 · every gate on every run | **BROKEN on one gate.** ★2: one disallowed flip, `A2-F29m_method_names_what_is_tested.purpose` satisfied/missing/missing. Held on all three runs: the score line (306), the FP gate (0), the hard gates (0, the new exams' included), exact (`A2-F3c`), the tripwires, low information, priority (A). |
+| score 328–336 a run | 332, 331, 335. |
+| 3 · the new exams | **All eleven scored new exams inside their expectations on every run: 55 of 55 a run.** Cell by cell (runs 1, 2, 3): F45 questions SSS, the other four MMM; F45b questions and primary SSS, the other three MMM; F46 all SSS; F47 questions, primary, secondary, purpose SSS, priority UUM; F48 questions SSS, the other four MMM; F49 questions UMM, primary UUU, secondary UMU, purpose UUM, priority MMM; F50 all SSS; F52 questions SSS, primary MMM, secondary SSS, purpose MMM, priority MUM; F53 questions, primary, secondary SSS, purpose and priority MMM; F54 as F52 but priority MMM; F55 questions and secondary SSS, the other three MMM. |
+| 4 · the named risks | Earlier cells: `A2-F27.purpose` UUU (held); `A2-F30.primary` SUU (held); `A2-F43.questions` MMM. New cells: `A2-F45b.primary` SSS; F46 and F50 SSS on every cell; `A2-F47.priority` UUM; `A2-F49.questions` UMM and `primary` UUU; `A2-F52.secondary` and `A2-F54.secondary` SSS; `A2-F55.primary` MMM. **The cell that broke was not among the named risks.** |
+| 5 · time | **Held.** 0 of 210 scans over 25 s. The slowest scan was `A2-F21` at 14.8 s; the long exams, runs 1, 2, 3: F45 11.7, 10.7, 14.2 s; F45b 11.5, 9.1, 8.8 s; F46 6.4, 5.5, 5.7 s; F48 11.1, 12.8, 11.4 s; F49 12.5, 10.0, 9.3 s; F50 5.4, 5.5, 5.3 s; F51 13.5, 12.1, 11.1 s. |
+| 6 · recorded only | F51: questions SSS, primary SSS, secondary MMU, purpose SSS, priority UUU. V1's label-only line, counted offline (the record's raw replies through `mergeVerdicts` and `buildScanViewModel` with the route's cut text, then `labelOnlyLines`; every replayed status equals the record's): on F52 and F54's primary row on every run, in English and in Chinese; on no row of F53 or F55. As predicted. |
+| 7 · attribution | The requests are measured byte-identical (above), so the break is the model's answer to an unchanged request. |
+
+**Recorded, not predicted.** Against JA, run by run, 14 cells differ on the earlier exams; all are inside the gates except the broken one:
+- `A2-F3e.purpose` UUU → USS (record only);
+- `A2-F4.questions` SUU → UUU;
+- `A2-F5.priority` SSS → SUS;
+- `A2-F13.priority` UMM → MMU;
+- `A2-F14.priority` SSU → SSS;
+- `A2-F26.primary` MUM → MMM;
+- `A2-F28.secondary` MUU → UUU;
+- `A2-F29m.purpose` MMM → SMM;
+- `A2-F30.questions` UUU → UMU;
+- `A2-F30.primary` UUU → SUU;
+- `A2-F30m.questions` UUS → SSS;
+- `A2-F35.priority` SSU → USS;
+- `A2-F41.primary` MUM → MUU;
+- `A2-F43.questions` MSM → MMM.
+
+### The broken cell: `A2-F29m_method_names_what_is_tested.purpose`
+
+**The exam.** A two-row plan for a desk lamp, with three columns: Research Questions, Source(s)/Methods of research, Priority and Relevance. Each row names a first-hand test. No column or sentence says what an answer will be used for. Expected: purpose `missing`, a single value. The cell is scored, with no hard gate, and F29m is not in the FP gate. Its one hard gate is `primary` must be satisfied, which held on every run.
+
+**What the model returned.**
+- **Run 1:** `satisfied`, with the span "How heavy does the base need to be so the lamp does not tip over?". That is the first research question, not a use of its answer. The span passes the host's check because it is the student's own words, verbatim.
+- **Runs 2 and 3:** `missing`, no span.
+
+**What a student would see on run 1.** The purpose row reads "Why You Need the Answer — Complete" (「为什么需要这个答案 · 已完成」), quoting that research question from the draft as its evidence, with the row's "why" line under it. Runs 2 and 3 read "Nothing was detected about what the research answers will be used for in your design." (「没检测到研究的答案拿来在设计里做什么。」). This is a false Complete on the same request.
+
+**Its values across every A2 scan record:**
+
+| fire | record | values |
+|---|---|---|
+| battle 3, first fire (`d9fdc0c`) | `battle3-broken/` | M M M |
+| second fire | `battle3-broken-2/` | M M M |
+| third fire | `battle3-broken-3/` | M U M |
+| fourth fire | `battle3-broken-4/` | M M M |
+| PARTIAL, 2026-10-17 | `partial-20261017/` | M M |
+| restarted fifth fire | `battle3-fire5/` | M M M |
+| confirmation battle (`a795489`) | `a2-scan-2026-10-17T09-20-56-568Z.json` | M M M |
+| JA (`ee259a6`) | `fixround1/ja/` | M M M |
+| JL (`aae8e6a`) | `fixround2/jl/` | S M M |
+
+- **All records:** 26 runs, missing 24, uncertain 1, satisfied 1. This is the first satisfied.
+- **On requests measured byte-identical** (the first fire, the fifth fire, the confirmation battle, JA, JL): 15 runs, missing 14, satisfied 1.
+
+**Where my prediction went wrong.** I named the cells that had moved before, and the new exams' gated cells. This cell had never come back satisfied in 23 runs, so I did not name it. The ★2 rule caught it: satisfied to missing is a two-tier flip, outside a single-value expectation.
+
+**What the record cannot say.** It cannot separate sampling variance from the model changing over time. The model alias names no fixed snapshot.
+
+### Disposition
+
+The batch stopped here. The boundary and A1 battles were not fired; nothing was re-run, and no exam file, expectation, gate or definition changed. The facts went to the architect. The options are not mine to rule:
+- the product owner counts this battle as passed by his ruling, as with JA, and records the cell as a model-side finding;
+- or the cell's judgment changes;
+- or something else the architect proposes.
+
+Declaring `satisfied` inside this cell's set would hide a false Complete, so I do not offer it.
