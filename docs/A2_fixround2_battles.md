@@ -212,3 +212,43 @@ The three lines that name the limit (`char_limit_note`, `truncation_notice`, `dr
 - the English exam concatenation at 20,000: 2 of 20, one to `max_tokens` and one at 36.9 s.
 
 The last is the only text made of many separate drafts joined end to end. The numbers went to the architect, who sets the limit or takes it to the product owner. L waits for that.
+
+## The cap: the architect's ruling after the completed follow-up
+
+**M1's stop is lifted, and A2's limit is 20,000, as section 5 writes.** The lift rests on two things together: this ruling, and the refill data recorded just above (`57ddab9`). Neither alone. L proceeds in the order's order: L1 the cap, L2 the twelve new scan exams and the 20,001-character boundary exam, predictions before any fire, then the JL battles.
+
+**Registered: R48.** The distribution of long drafts over 25 s. On the constructed English whole Criterion A, 0 of 60 runs crossed 25 s; on the Chinese texts, 0 of 24; on the English exam concatenation, 2 of 20. Trigger to reopen: the live degrade rate rising, or a persona pasting a very long whole draft.
+
+## L1 (section 5): the cap, `a4df650`
+
+**What changed.**
+- **The cap is the board's own.** The criterion pack may declare `input_char_limit` (zod: a positive integer, optional). A2 declares 20,000; A1 declares none and keeps 4,000 (`lib/limits.ts` `inputCharLimit`).
+- **Every place that cuts or warns reads that cap:** the analyze route's cut, the paste screen's note and amber line, the truncation line, the Summary's too-long note, and the scanned text V2 points into. The page passes the cap to the screen. The answer route is untouched and still reads the whole draft.
+- **The paste screen's warning is worked out from the draft,** against the board's cap, on every render. It no longer reads the `truncated` flag from the saved session, which a tab open across the deploy would have saved against 4,000.
+- **Batch 12's six A2 limit lines land in `A2.json`:** `char_limit_note_*`, `truncation_notice_*`, `draft_too_long_*`. A2's own lines replace the shared ones only on A2.
+
+**Truth check of the six lines** (a reader with a decoy line, then a judge who tried to refute every verdict): all six land, none held. The judge's points:
+- **One cut, everywhere.** The route cuts with `slice(0, limit)`. Every layer after it reads only the cut text: the rules layer, the model, the span check, carry and the view model. The lines show exactly when the scan will cut, because the warning and the cut use the same length test.
+- **The six must land together.** If any one is missing, `lib/chrome.ts` falls back to the shared 4,000 line, which would be false on A2. `test/input-limit.test.ts` pins this; before the lines landed, its two "lines missing" cases failed, so the pin bites.
+- **Misreading risks, for the after-launch review.** Each sentence stays true in every case below.
+  1. A tab open across the deploy can replay a scan cached before it. The cache key is the content version plus the request body; neither changed. That scan read only 4,000 characters, which "at most 20,000" still covers.
+  2. A session restored from before the deploy, with a draft between 4,001 and 20,000 characters, shows a result judged on the first 4,000. No line says so until the next scan.
+  3. Counting is in UTF-16 code units, with line breaks and tabs counted, so the tool can say "over" where Word says "under". It can never be the other way round.
+  4. The paste-screen line has no `{tail}`, so it does not show where the 20,000th character falls. A plan that straddles the cut can read as starting after it.
+  5. Unlike A1's shared line, A2's does not say that an answer inserted at the end goes unchecked past the cap (R19).
+  6. "Reads" could be taken as "the rest is never sent". In fact the whole draft is sent, and the answer judge reads all of it (R33). No line says otherwise.
+  7. A page loaded before the deploy keeps the shared 4,000 line until it is refreshed.
+- **For the architect:** on a replay of a pre-deploy scan, V2's pointer can quote a picture line between characters 4,000 and 20,000 as part of "the draft you scanned", although that scan never read it. This happens only in case 1.
+
+**In the browser** (the dev server, typing into the paste box; no scan was sent):
+- **A2:** at 5,000 and at 20,000 characters, only "A scan reads at most the first 20,000 characters." shows. At 20,001 the amber line appears beneath it. The same holds in Chinese.
+- **A1:** at 4,000 only "Reads the first 4,000 characters." shows; at 4,001 its usual line appears.
+- **The old-session case:** a saved A2 session was rewritten to hold a 5,000-character draft with `truncated: true`, the way a tab open across the deploy would have saved it. After a reload it showed no warning. Had the screen kept reading the saved flag, it would have shown the shared 4,000 line here, beside the 20,000 note (the reader's finding that led to this change).
+
+**Checks.**
+- `tsc` is clean, and the full suite passes: 2,894 tests, 10 skipped.
+- Recordings: three changes, all in `a2-recording.txt`, each declared in `test/recording/declared-changes-fr2-l1.json`.
+  - The 4,001-character boundary input now reaches the model whole: its prompt gains the 4,001st character.
+  - The coverage line "analyze truncates to 4,000 characters" is replaced by "A2 takes 4,001 characters whole".
+  - The other three recordings do not change.
+- The error-language bite test's anchor moved to the new hook call. It still names all three old-wiring faults.
