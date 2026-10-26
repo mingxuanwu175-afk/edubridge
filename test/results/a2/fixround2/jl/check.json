@@ -1,9 +1,141 @@
 {
   "dir": "test/results/a2/fixround2/jl",
   "generatedFrom": {
-    "a2-scan": "test/results/a2/fixround2/jl/a2-scan-2026-10-26T03-31-06-576Z.json"
+    "a2-scan": "test/results/a2/fixround2/jl/a2-scan-2026-10-26T03-31-06-576Z.json",
+    "a2-boundary": "test/results/a2/fixround2/jl/a2-boundary-2026-10-26T04-00-59-796Z.json",
+    "a1-scan": "test/results/a2/fixround2/jl/regression-2026-10-26T04-10-12-924Z.json"
   },
   "battles": {
+    "a1-scan": {
+      "file": "test/results/a2/fixround2/jl/regression-2026-10-26T04-10-12-924Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "perRun": [
+          {
+            "run": 1,
+            "verdictPoints": "81/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [
+              "F10_survey_attribution.evidence must be satisfied, got uncertain"
+            ],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          },
+          {
+            "run": 2,
+            "verdictPoints": "84/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          },
+          {
+            "run": 3,
+            "verdictPoints": "83/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          }
+        ],
+        "disallowedFlips": [
+          "F10_survey_attribution.evidence: uncertain/satisfied/satisfied [HARD]"
+        ]
+      },
+      "meanGate": {
+        "scores": [
+          81,
+          84,
+          83
+        ],
+        "mean": 82.67,
+        "threshold": 81,
+        "pass": true,
+        "recordOnly": true,
+        "note": "the A2 build's gate; in this round it is transcribed only (A1's gates: docs/TESTING.md, persisted per run above)"
+      },
+      "controlColumn": {
+        "source": "fixround4 prediction-sets scan ∪ regression-2026-09-29T10-26-56-608Z",
+        "outside": [
+          [
+            "run 1: F10_survey_attribution.evidence uncertain",
+            "run 1: F11_narrative_consequence.justification satisfied"
+          ],
+          [
+            "run 2: F11_narrative_consequence.justification satisfied"
+          ],
+          []
+        ],
+        "recordOnly": true
+      },
+      "meter": {
+        "meta": [
+          {
+            "head": "13b31a38c175ef81c4133b71729fbbe540388578",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 48,
+        "kinds": {
+          "scan": 48
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 15081,
+        "msMedian": 8227,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a1-scan",
+        "batch": "A2 fix round 2, JL (judgment change L: A2's scan cap 4,000 -> 20,000; A1 unchanged); A1 fires because truncateInput's signature is shared code",
+        "writtenBeforeFiring": true,
+        "runs": 3,
+        "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; no push; a broken gate stops the batch and goes to the architect with the facts; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 25 s attempt timeout or the 27 s deadline stops the batch and goes to the architect (R48), with no restart of my own",
+        "runner": "test/regression.test.ts",
+        "predictions": {
+          "degraded": 0,
+          "scanCalls": 48,
+          "gates": {
+            "verdict points >= 77/85, every run": "pass",
+            "FP_GATE false-positive satisfied = 0": "pass",
+            "F2 and F8 exact 5/5": "pass",
+            "per-fixture hard gates": "pass",
+            "priority (A) and (B)": "pass",
+            "star-2 disallowed flips = 0": "pass"
+          },
+          "meanEstimate": "82-84 (transcribed only)",
+          "outsideControlColumn": "0-3 of 255 cell-runs (recorded only)"
+        },
+        "controlColumn": "fixround4 prediction-sets scan column ∪ regression-2026-09-29T10-26-56-608Z.json",
+        "varianceBase": "JA's A1 battle (83, 83, 83; 1 cell-run outside the control column) and September's eight battles (3, 1, 1, 0, 0, 3, 3, 1 outside)",
+        "attribution": "the 17 A1 exams send byte-identical scan requests at f2c8c88, 8da84c6 and ee259a6 (measured, as for A2), and A1's recordings did not change in L1 or L2: a cell outside the control column is sampling variance; a broken gate stops the batch all the same"
+      }
+    },
     "a2-scan": {
       "file": "test/results/a2/fixround2/jl/a2-scan-2026-10-26T03-31-06-576Z.json",
       "stamped": {
@@ -103,6 +235,74 @@
         },
         "varianceBase": "JA (test/results/a2/fixround1/ja/a2-scan-2026-10-23T04-04-37-752Z.json: 278, 276, 277; only A2-F43.questions broke the flip rule, counted as passed by the product owner's ruling) and battle 3's accepted record re-read (278, 277, 278)",
         "attribution": "the 60 earlier exams send byte-identical scan requests at f2c8c88, at the live commit 8da84c6 and at JA's fire commit ee259a6 (measured: the verbatim messages.create params runQuickScan builds, client mocked, hashed per exam); the twelve new exams are the only new requests. So a cell outside its expectation on an earlier exam is the model's sampling or drift; on a new exam it is the model's reading of a text it has not seen before. A broken gate stops the batch either way"
+      }
+    },
+    "a2-boundary": {
+      "file": "test/results/a2/fixround2/jl/a2-boundary-2026-10-26T04-00-59-796Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "gateDefinition": "A2 boundary: a2BoundaryGateFailures empty for every observation on every run (test/fixtures/a2-boundary-gates.ts)",
+        "failures": []
+      },
+      "observations": 33,
+      "meter": {
+        "meta": [
+          {
+            "head": "13b31a38c175ef81c4133b71729fbbe540388578",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 21,
+        "kinds": {
+          "scan": 21
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 13102,
+        "msMedian": 5447,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a2-boundary",
+        "batch": "A2 fix round 2, JL (judgment change L: A2's scan cap 4,000 -> 20,000; A1 unchanged)",
+        "writtenBeforeFiring": true,
+        "runs": 3,
+        "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; no push; a broken gate stops the batch and goes to the architect with the facts; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 25 s attempt timeout or the 27 s deadline stops the batch and goes to the architect (R48), with no restart of my own",
+        "runner": "test/a2-boundary-regression.test.ts (11 inputs; B-A2-4001-chars and B-A2-20001-chars through /api/analyze)",
+        "predictions": {
+          "degraded": 0,
+          "scanCalls": 21,
+          "scanCallsWhy": "the seven inputs at or above the word threshold x 3",
+          "gates": {
+            "a2BoundaryGateFailures empty for every observation, B-A2-20001-chars' model call on its first 20,000 characters included": "pass"
+          },
+          "recordedOnly": {
+            "B-A2-4001-chars": "judged whole (textLength 4,001), no error; satisfied on all five cells, as when it was cut at 4,000 (2026-10-17: five satisfied on every run)",
+            "B-A2-20001-chars": "judged on its first 20,000 characters (textLength 20,000), no error; its plan is complete (six items with method, type, use and priority), so five satisfied is the likely reading",
+            "others": "as on 2026-10-17 (test/results/a2/a2-boundary-2026-10-17T18-03-01-859Z.json); B-A2-zh-no-spaces.questions went satisfied, satisfied, uncertain then and may move again"
+          }
+        },
+        "varianceBase": "the A2 build's boundary battle, 2026-10-17 (the only earlier fire of this family)",
+        "attribution": "the nine short inputs send byte-identical requests (unchanged text, unchanged prompt); B-A2-4001-chars now sends one more character; B-A2-20001-chars is new"
       }
     }
   },

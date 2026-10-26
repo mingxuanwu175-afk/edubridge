@@ -491,3 +491,52 @@ This is an instruction, not the product owner's consent.
 2. write the pin;
 3. reconcile deterministically in the merge, with no general prompt rule;
 4. commit the predictions first, then a full battle.
+
+## JL · A2 boundary family, fired 2026-10-26 on `13b31a3`: EVERY GATE HELD
+
+Fired at 04:00 UTC (12:00 Singapore time) on `13b31a3`, on the architect's instruction above, with the command in "Order and commands". Its product code is `f2c8c88`'s: nothing under `lib/`, `content/`, `app/`, `components/`, `hooks/`, `test/fixtures/`, `test/helpers/` or `scripts/` changed in between.
+- **Firing conditions held:** one writer, a clean tree, no `MOCK_MODE`, the meter file absent before firing. It ran in 132 s.
+- **The record** moved, bytes unchanged, to `test/results/a2/fixround2/jl/a2-boundary-2026-10-26T04-00-59-796Z.json` (sha256 `978db7e5…`). The meter was written in place. `check.json` was rewritten over all three of this batch's records, with the A2 scan battle's transcription unchanged. The manifest lists every file.
+
+| prediction | result |
+|---|---|
+| 1 · zero degraded; 21 scan calls | **Held.** 21 scan calls, 0 failed, one attempt each, none answered by another model; on the wire `claude-sonnet-5`, effort `low`. Slowest 13.1 s, median 5.4 s. The meter's header: head `13b31a3`, judgment tree clean, host `api.anthropic.com`, key from `.env.local`. |
+| 2 · `a2BoundaryGateFailures` empty, the 20,001 input's model call included | **Held on every observation** (33). |
+| 3 · recorded only | `B-A2-4001-chars`: judged whole (4,001 characters), five satisfied on every run. `B-A2-20001-chars`: judged on its first 20,000 characters, the model called each time, five satisfied on every run. The rest as on 2026-10-17, except `B-A2-zh-no-spaces`: questions satisfied ×3 (then S S U), priority M M U (then U U U), both recorded only. |
+
+## JL · A1 scan family, fired 2026-10-26 on `13b31a3`: A HARD GATE BROKE, STOPPED
+
+Fired at 04:03 UTC (12:03 Singapore time) on `13b31a3`, after the boundary battle held, with the command in "Order and commands". Firing conditions as above. It ran to the end in 420 s.
+- **The record** moved, bytes unchanged, from `test/results/` to `test/results/a2/fixround2/jl/regression-2026-10-26T04-10-12-924Z.json` (sha256 `89b76a25…`).
+- **The meter** was written in place.
+
+| prediction | result |
+|---|---|
+| 1 · zero degraded; 48 scan calls | **Held.** 48 scan calls, 0 failed, one attempt each, none answered by another model; `claude-sonnet-5`, effort `low`. Slowest 15.1 s, median 8.2 s. |
+| 2 · every gate on every run | **BROKEN on one hard gate, run 1:** `F10_survey_attribution.evidence must be satisfied, got uncertain`. ★2 sees the same break: `F10_survey_attribution.evidence: uncertain/satisfied/satisfied [HARD]`. Held on all three runs: verdict points 81, 84 and 83 of 85 (gate 77); no false-positive satisfied on `FP_GATE`; F2 and F8 5/5; priority (A) clean, 17 of 17; priority (B) no failure. |
+| mean about 82–84, transcribed only | 82.67. |
+| 3 · control column, 0–3 of 255 cell-runs outside, recorded only | **3:** run 1, `F10_survey_attribution.evidence` uncertain and `F11_narrative_consequence.justification` satisfied; run 2, `F11_narrative_consequence.justification` satisfied. |
+| 4 · attribution | A1's requests are measured byte-identical at `f2c8c88` (this product code), at the live commit `8da84c6` and at `ee259a6`. A1's recordings did not change in L1 or L2. So the break is the model's answer to an unchanged request. |
+
+### The broken cell: `F10_survey_attribution.evidence`
+
+**What the model returned on run 1.**
+- **The verdict:** `uncertain`, with reason code `self_rating`, the span "72% said adjustability is very important, and 56% reported shadows falling on their work when writing", and the dot "supports the problem" unclear. The host did not downgrade a satisfied verdict: the model returned uncertain itself.
+- **Runs 2 and 3:** `satisfied`, with spans from the same survey sentence.
+
+**What a student would see on run 1:** under Evidence, "Numbers were detected, but they say what people like, not how often or how badly the problem happens." (「检测到了数字，但它们说的是喜欢什么，不是问题多常发生、多严重。」).
+
+**Its values on every A1 scan record stamped `claude-sonnet-5`** (since 2026-09-22):
+- 14 records, 42 runs: satisfied 40, uncertain 2.
+- The other uncertain was round 4's battle 2, run 2 (2026-09-22, `docs/round4_battles.md`), with the same reason code, `self_rating`. That round recorded it as the model sampling uncertain on this cell (1 in 15 runs of the code then). It settled it with a confirmation battle declared in advance.
+
+**Where my prediction went wrong.** I predicted every gate held and 0–3 cell-runs outside the control column. The control column count landed at 3, but this cell is hard-gated, so its one miss breaks the battle. I did not name it as a risk.
+
+### Disposition
+
+The batch has stopped, and every family has now fired once:
+- the A2 scan battle broke ★2 on `A2-F29m.purpose` (R49);
+- the boundary battle held;
+- the A1 scan battle broke the hard gate on `F10.evidence`.
+
+Nothing was re-run, and no exam, expectation, gate or definition changed. The facts went to the architect. Whether each battle counts, and whether the round goes live, is for the product owner.
