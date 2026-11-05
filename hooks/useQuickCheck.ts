@@ -17,7 +17,7 @@ import { buildOfficialAnswerBody } from "@/lib/answer-request";
 import { initialTeacher, type TeacherSlice } from "@/lib/teacher-view";
 import { TEACHER_ANSWER_CLIENT_TIMEOUT_MS } from "@/lib/teacher-timing";
 import { ANSWER_CLIENT_TIMEOUT_MS, SCAN_CLIENT_TIMEOUT_MS, TEACHER_CHECK_CLIENT_TIMEOUT_MS } from "@/lib/request-timing";
-import { scanCacheKey } from "@/lib/scan-cache";
+import { mayCacheScan, scanCacheKey } from "@/lib/scan-cache";
 import { celebrationStep } from "@/lib/celebrate";
 import { DEFAULT_BOARD } from "@/lib/boards";
 import { normalizeForSpan } from "@/lib/rules/normalize";
@@ -67,7 +67,6 @@ export interface QuickCheckState {
   lang: Lang;
   statuses: Record<string, PointStatus>;
   confirmedByAnswer: string[];
-  skipped: string[];
   /**
    * Every answer attempt this session, grouped by checkpoint. `text` is the
    * full verbatim answer; `span` is the server-verified excerpt that carried
@@ -241,7 +240,6 @@ export const initialState: QuickCheckState = {
   lang: "en",
   statuses: {},
   confirmedByAnswer: [],
-  skipped: [],
   answers: {},
   carryAnchors: {},
   targetLabels: {},
@@ -979,6 +977,15 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
  * Checkpoints parked in this generation: stopped by the server and still not
  * satisfied. Derived, never a PointStatus.
  */
+/**
+ * What the student chose, for the next scan's request (A2 fix round 3, R52): the
+ * rows they skipped. Read from the statuses, the one place SKIP_POINT writes, so
+ * a skipped row stays skipped across a re-scan, as the skip dialog says.
+ */
+export function knownStatusesOf(statuses: Record<string, PointStatus>): Record<string, PointStatus> {
+  return Object.fromEntries(Object.entries(statuses).filter(([, s]) => s === "skipped"));
+}
+
 export function parkedPointIds(state: QuickCheckState): Set<string> {
   return new Set(state.stoppedThisGen.filter((id) => state.statuses[id] !== "satisfied"));
 }
@@ -1122,8 +1129,8 @@ const SCAN_CACHE_KEY = "edubridge.scancache.v1";
 const SCAN_CACHE_MAX = 6;
 
 // Round 4: the teacher reply has its own cache key, and an "unavailable"
-// reply is never stored (the scan cache keeps degraded results; this one
-// must not). The selection has its own key too, in sessionStorage, never
+// reply is never stored, as a degraded scan is not (A2 fix round 3, R51).
+// The selection has its own key too, in sessionStorage, never
 // localStorage — the session stays in this browser's sessionStorage, which a
 // reopened or duplicated tab brings back (A2 fix round 2, V6: the footer says
 // it is kept in this browser).
@@ -1333,8 +1340,7 @@ export function useQuickCheck(
     try {
       // J3②: skipped rides knownStatuses (user choice); satisfied rides
       // previousAssessments with sentence anchors — the server decides carry.
-      const knownStatuses: Record<string, PointStatus> = {};
-      for (const id of state.skipped) knownStatuses[id] = "skipped";
+      const knownStatuses = knownStatusesOf(state.statuses);
       const previousAssessments = previousAssessmentsOf({ carryAnchors: state.carryAnchors, statuses: state.statuses });
       const mock = new URLSearchParams(window.location.search).has("mock");
       const body = {
@@ -1374,12 +1380,12 @@ export function useQuickCheck(
       clearTimeout(timer);
       if (!res.ok) throw new Error(`scan failed (${res.status})`);
       const response = (await res.json()) as AnalyzeResponse;
-      storeScan(cacheKey, response);
+      if (mayCacheScan(response)) storeScan(cacheKey, response);
       dispatch({ type: "SCAN_OK", seq, response, scannedText });
     } catch {
       dispatch({ type: "SCAN_FAIL", seq });
     }
-  }, [criterionId, contentVersion, state.draft, state.statuses, state.carryAnchors, state.skipped, state.questionHistory, initial.lang, initial.charLimit]);
+  }, [criterionId, contentVersion, state.draft, state.statuses, state.carryAnchors, state.questionHistory, initial.lang, initial.charLimit]);
 
   const submitAnswer = useCallback(async () => {
     const active = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);

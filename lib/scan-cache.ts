@@ -27,3 +27,12 @@
 export function scanCacheKey(contentVersion: string, body: unknown, charLimit?: number): string {
   return JSON.stringify(charLimit === undefined ? { contentVersion, body } : { contentVersion, charLimit, body });
 }
+
+/**
+ * A2 fix round 3, R51: a degraded reply is never stored. It says the model could
+ * not be reached and tells the student to scan again, so replaying it for the
+ * same text would make that advice false for as long as the tab stays open.
+ */
+export function mayCacheScan(response: { result: { degraded: boolean } }): boolean {
+  return !response.result.degraded;
+}
