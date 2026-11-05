@@ -561,3 +561,16 @@ From the real-model walk: with an answer inserted at the end of a whole Criterio
 | key | new text (verbatim) | why |
 |---|---|---|
 | `by_cause.*.outside_own_section` | Something that might count for this checkpoint was detected, but it's outside the research plan section of the draft you scanned, so this checkpoint isn't confirmed yet. | says only what the host checked: every occurrence of the quote sits under another part's heading, in a draft that names its plan |
+
+
+---
+
+## Batch 14 · A2 fix round 3, the row with only a research question (R49) — **approved (the product owner chose the first version in the builder's chat on 2026-11-05; both languages)**
+
+The model now and then completes "Why You Need the Answer" on the research question itself. The host now checks: a quote that is only a question, with no use written in it, doesn't complete the row; this line shows only in that case, on the scan path. Chinese: `docs/copy_batches_zh.md`, 第十四批.
+
+`content/feedback/A2.json` › `rationale.en`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `by_cause.purpose.question_without_use` | A research question was detected, but what its answer will be used for in your design wasn't confirmed. | says only what the host checked: the quote ends in a question mark and holds none of the pack's use phrases |
