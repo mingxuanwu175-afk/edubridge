@@ -634,3 +634,26 @@ The architect relayed the product owner's request to drop unnecessary tests and 
 **Landing.** Only `ui.footer.session_note` changed, in both languages, through `land-copy-batch`. The stale comment in `lib/ai/teacher.ts` now says what the footer says, and `test/footer-session-note.test.ts` pins the new line. **Recordings and replays: no change**, as predicted.
 
 **Registered: R50.** The crash screen says 「Your draft stays in this browser. Start over…」, but its one button clears every board's session, both caches and the school and teacher selection (`components/ErrorBoundary.tsx:33-36`, `hooks/useQuickCheck.ts:1268-1285`). A reader's finding, outside this item. Trigger: the next round.
+
+## Two review findings, and the one real-model walk (2026-11-05)
+
+**Fixed, `4a78f40`.** Two reviewers confirmed that a tab open across the deploy could replay a scan that read 4,000 characters under a page saying 20,000: the client's cache key holds the content version and the body, and neither moved with the cap. A board's own cap now joins the key; a board with no cap of its own keeps the key it had, so A1's replays are untouched. No model input changes.
+
+**The walk.** One whole Criterion A, in English, on a local production build of `4a78f40` with the real model and nothing rewritten: exam `A2-F45` (12,116 characters). Shots: `docs/screenshots/a2-fixround2/closing/`.
+- **The first scan** read all five cells in 12.8 s. Research Questions came back complete, quoting a sentence of the plan, which starts well past character 4,000.
+- **The answer.** The Secondary Research card, answered in the walk's own words, was confirmed. "Insert into draft" put the answer at the end, and the scan after it kept every tick (11.0 s).
+- **The lines read off the page:**
+  - A2's limit lines in both languages, and A2's draft-too-long line on the Summary, in English;
+  - A1's unchanged 4,000 note, in both languages;
+  - the new footer on A1 and A2, in both languages.
+
+**What the walk found: a false Complete on the second scan.** Primary Research came back "Complete", quoting A3's sentence "I will put a grid stand from a local shop at our classroom door for a week and count how many classmates use it." That sentence sits outside the plan, and A2-F45 exists to guard exactly this: on F45 alone the cell was missing on all three runs of JL's battle.
+
+**Measured on that text** (F45 with the walk's answer as a last paragraph, 12,274 characters), through the real pipeline, caches cleared, 10 runs:
+- Primary Research came back satisfied on **7 of 10**. On the three of those whose quotes were recorded, the quote was that A3 sentence.
+- Secondary Research came back satisfied on the same 7, and missing on the other 3. In those 3 the tick stays by carry.
+- Every scan took under 20 s; none degraded.
+
+**What this means.** The exams hold whole drafts as pasted, never with an inserted answer at the end. So JL's gates could not see this. It comes with L: at the old cap neither the A3 sentence nor the inserted answer reached the model. This is R34's trigger in substance (the host doesn't check whether a scan's quote comes from the plan).
+
+**Disposition.** Stopped before the push. The product owner's go-live words were typed without this fact, so it goes to him. R49 is unchanged.
