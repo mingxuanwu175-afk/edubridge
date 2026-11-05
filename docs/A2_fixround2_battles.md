@@ -598,3 +598,39 @@ Whether the A2 scan battle counts, and whether the round goes live, is for the p
 **What R48 now covers.** It covered the distribution of long drafts over 25 s. It now covers any single call coming close to 25 s, on A1 as well as A2. The A1 confirmation battle's slowest call, 24.1 s, is the first data point under the wider scope.
 
 **Next round, recorded only and not a gate,** the A1 scan runner records each scan's wall time (`durationsMs`), as the A2 scan runner already does. No code changes this round.
+
+## The product owner's words on JL and V12 (2026-11-05, 18:36 Singapore time, in the builder's chat)
+
+> 补项 V12（页脚那句，暂存区两份文件以架构师给的 sha256 为准）：开始。页脚改成「你粘贴的内容会发给 AI 判断，本工具不把它存进数据库。会话只存在于这个浏览器里。」和对应的英文，A1 页面也会显示，我同意；先落地，跟这一轮一起上线。
+
+> JL 的 A2 扫描族按裁定算过：F29m 那一格的假"已完成"记成模型侧发现 R49，下一轮第 1 项当判定缺陷修。A1 扫描族的确认战役照架构师的声明打，三轮所有门都守住、页脚那句也落了，就可以上线。
+
+- **JL's A2 scan battle counts as passed by his ruling.** It is not fired again, and its record and `check.json` keep the gates computed at firing.
+- **R49 is the first item of the next round.**
+- **Go-live.** His conditions are the A1 confirmation battle holding every gate on all three runs (it did, `b6e10b9`) and the footer line landing (below).
+
+## The architect's ruling on the closing steps (2026-11-05, after the product owner's words)
+
+The architect relayed the product owner's request to drop unnecessary tests and checks, and ruled on sections 9 and 10. This cuts procedure, not the product owner's consent: the go-live conditions stay his own words.
+- **Kept:** the footer's truth check with two readers and a decoy; the code review already running, with only confirmed defects that show a student something false, lose a draft or leave them stuck being fixed and the rest registered; the footer landing; one English whole-assignment walk with a real model, run locally; the full test suite, `tsc`, `next build`, the privacy scan and a plain fast-forward push; one live verification.
+- **Cut:** the judge in the footer's truth check; the screenshot matrix (one shot each from the walk); the closing report's adversarial fact check, the report itself kept to one page; the live verification's light, dark and phone matrix.
+
+## V12: the footer line, `64eb938` (batch 12b appended) and the commit after it (landed)
+
+**Batch 12b.** Both staged files matched the architect's sha256 (`2c769df3…`, `6532e1e8…`) and went to the end of the two batch files, byte for byte.
+
+**Truth check.** Two readers, working separately, each with a decoy line. Both caught the decoy, and both judged the line true:
+- **No persistent store in shipped code.** Five runtime dependencies, none of them a store; no file writes, KV, database, telemetry SDK, middleware or instrumentation. One reader's probe ran the real routes and pipeline with the model replaced; sentinel words reached no log on the success or failure paths, and its positive control shows the check bites.
+- **Logs.** Every console call prints ids, counts, stop reasons or an error's name and message. `err.message` is the one channel the code does not write itself: a provider error echoing student text would reach the platform log. The project's own failure logs hold 7 such lines, none with student text.
+
+**Misreading risks, for the after-launch review.** The line stays true in each:
+1. "doesn't save it in a database" can be heard as "nothing stays on the server". Warm instances hold up to 200 entries per in-memory cache, quoting student sentences, with no expiry. What the model provider retains is not knowable from this repository.
+2. "What you paste" doesn't name typed answers, which also go to the AI, with the whole draft.
+3. It says more than happens below the word threshold, on the demo channel and on a cache replay: the text does not reach the AI then. This errs in the safe direction.
+4. "this browser" is really this tab: sessionStorage. `ui.board.note` says "in this tab"; the footer does not.
+
+**Not checkable from here:** Vercel's environment (`ANTHROPIC_LOG=debug` would log request bodies, and `ANTHROPIC_BASE_URL` would move them), its log retention and drains.
+
+**Landing.** Only `ui.footer.session_note` changed, in both languages, through `land-copy-batch`. The stale comment in `lib/ai/teacher.ts` now says what the footer says, and `test/footer-session-note.test.ts` pins the new line. **Recordings and replays: no change**, as predicted.
+
+**Registered: R50.** The crash screen says 「Your draft stays in this browser. Start over…」, but its one button clears every board's session, both caches and the school and teacher selection (`components/ErrorBoundary.tsx:33-36`, `hooks/useQuickCheck.ts:1268-1285`). A reader's finding, outside this item. Trigger: the next round.
