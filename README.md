@@ -7,7 +7,7 @@ satisfied or missing — every "satisfied" is backed by a verbatim quote from th
 own text — then asks **one** guiding question at a time. It never writes content for the
 student, and it never predicts scores or grades.
 
-**Live:** https://edubridge-weld.vercel.app · no registration, nothing pasted is stored on a server.
+**Live:** https://edubridge-weld.vercel.app · no registration. What you paste is sent to an AI to be checked; this tool doesn't save it in a database.
 
 ## The loop
 
