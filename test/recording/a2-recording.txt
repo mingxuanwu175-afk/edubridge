@@ -4,7 +4,7 @@ Layout: each section is '== <name> ==', 'sha256: <hex of body>', the body, a bla
 Serialization: JSON.stringify(value, null, 2) per record; records joined by '\n'.
 
 == meta ==
-sha256: 862daec039bbe3607104a58482864c33543d007558059beb9f702f8fabd0546e
+sha256: d84bd04a53aa3d5330a8690c2b52a02e8fd5f33c5cc9c89a219048350594cade
 {
   "model": "claude-sonnet-5",
   "effort": "low (ANALYSIS_EFFORT unset)",
@@ -19,7 +19,7 @@ sha256: 862daec039bbe3607104a58482864c33543d007558059beb9f702f8fabd0546e
       "length": 12973
     }
   },
-  "scanCalls": 21,
+  "scanCalls": 22,
   "judgeCalls": 14,
   "hintCalls": 4
 }
@@ -793,7 +793,7 @@ sha256: e6151700ee2bc0afc6f1e7cfdce1b49ec4553b084302fb9f01b95c661d6420b9
 }
 
 == scan.requests (verbatim messages.create params) ==
-sha256: 5d74dedce61df9e68ecfc90325a690d2fe7082cb7cfcf70154b4d5704f21fbd9
+sha256: 510d5e4732939244d29d9ade4728223919bc41f4fdf0ee475cb031ce017b8b64
 {
   "n": 1,
   "request": {
@@ -5410,6 +5410,226 @@ sha256: 5d74dedce61df9e68ecfc90325a690d2fe7082cb7cfcf70154b4d5704f21fbd9
       {
         "role": "user",
         "content": "student_text:\n\"\"\"\nDesign project: an umbrella stand for the classroom door\nMYP Design, Year 9 — Criterion A: Inquiring and analysing\n(This document follows the four parts our teacher set: A1 identify the need, A2 research plan, A3 analysis of existing products, A4 design brief.)\n\nA1 — Identifying the need\n\n1. How I came across the problem\nOur teaching block is an old five-storey building. Each floor has six classrooms, and every classroom door opens onto a half-open corridor with a waist-high railing on the outside and no windows. The rainy season here runs from late April to the middle of June, and in those weeks it rains on three or four mornings out of five. Students arrive holding wet umbrellas. Some lean them against the wall by the door, some hook them on the side of a desk, and some push them under a chair. By the end of the first lesson there is usually a puddle near the back row, and the stretch of corridor right outside the door is slippery.\n\nI started paying attention to this one morning last May. A classmate came through the door carrying a stack of exercise books she had just collected, slipped on the water by the frame, and dropped the whole pile. She did not fall, but several books landed in the puddle and their covers curled up for the rest of the term. Our class monitor fetched the mop from the stairwell and mopped three times that morning; by lunch the floor was still damp. Over the next few breaks I walked past the other rooms on our floor. The scene was nearly identical everywhere: umbrellas propped against door frames at odd angles, water creeping along the grout lines, and in one room a fallen umbrella lying across the doorway so that everyone had to step over it.\n\n2. Who is affected\nThe people affected most directly are the students who spend the whole day in the room, especially those whose seats are near the door or at the back. Our seats rotate every two weeks, and whoever sits by the door complains that the floor around their feet is always wet and that the bottom of a school bag left on the floor soaks through. The students on cleaning duty are affected too. Under our class rules they mop at the end of each day, but on a rainy day the floor gets wet again all day long, so the mopping at the end of the day has to be done again the next morning.\n\nI chose Grade 7 and Grade 8 students as my main users, for three reasons. First, their classrooms are on the ground and first floors, closest to the entrance, so their umbrellas are still dripping when they arrive. Second, younger students mostly carry folding umbrellas, and a folded canopy holds water between its layers, so it keeps dripping for longer. Third, younger students tend to run in the corridor at break, which makes a wet floor more dangerous for them.\n\nTo keep the user concrete, I wrote a short persona. Lin Mei is thirteen and in Grade 7. She is one of the shorter students in her class and comes to school on the bus with a heavy bag holding a water bottle, two or three textbooks and a pencil case. She uses an automatic three-fold umbrella that is about 25 centimetres long when closed. When she walks into the room she usually has the umbrella in one hand and her other hand on a bag strap, so she has no free hand to look for a good spot. She told me what worries her most is someone knocking her umbrella over next to her desk; once a rib has been stepped on and bent, the umbrella never opens properly again.\n\n3. Problem statement\nOn rainy days, younger students have no fixed and convenient place to put a wet umbrella when they come into the classroom. Umbrellas end up against the wall, on desk hooks or under chairs, and the water they drip keeps the floor by the door and at the back of the room wet all day. This raises the chance of someone slipping, soaks bags and belongings, and adds to the work of the students on cleaning duty.\n\n4. When and where it happens\nThe problem is worst at three times: between 7:30 and 8:00 in the morning when everyone arrives, around lunchtime when people come back from the shop, and just before the end of the day when some students take their umbrellas out early. The morning is by far the worst, because dozens of people come in within about fifteen minutes, each holding an umbrella that was closed a moment ago. The places concerned are the metre or so just inside the door and the strip of floor behind the last row of desks, which are exactly where people already drop their things.\n\nThe space by the door is tight. The door opens inwards and, when fully open, takes up about 80 centimetres of floor beside the frame. On the other side there is a light switch and a class notice board with a radiator underneath it. Anything placed by the door must not stop the door from opening and must not block the switch or the radiator. I measured our own doorway: with the door fully open, the bare wall left between the door and the notice board is about 65 centimetres wide.\n\n5. Why the problem is worth solving\nThe problem looks small, but it happens every rainy day and it has several consequences.\n\nSafety comes first. A wet floor makes people slip. The nurse in the school clinic told me she sees noticeably more grazes and twisted ankles from slips in corridors and doorways during the rainy season; she remembered more than ten such visits last season, most of them from younger students. A slip is worse if the student is carrying a water bottle or a pair of scissors at the time.\n\nBelongings get damaged. The bottom of a bag that sits in water all day starts to smell and can go mouldy; textbooks and exercise books that get wet wrinkle and their ink runs. The umbrellas suffer as well: ribs bend when they are stepped on, and a canopy that is folded away wet begins to smell.\n\nTime and effort are wasted. Students on duty mop several extra times on a rainy day, and the class teacher and the monitor keep reminding people to move their umbrellas. Our form teacher said that in the rainy season she loses several minutes each morning sorting out umbrellas before registration, minutes she would otherwise spend checking homework.\n\nPeople's mood suffers. Whoever sits by the door gets irritable because their feet are always wet, and there have been arguments over umbrellas that were knocked down or trodden on. Lin Mei said that whenever she finds her umbrella kicked into a corner she spends the rest of the morning wondering whether it will still open at home time.\n\n6. What I already know\nBefore the end of last term I ran a short questionnaire in four Grade 7 and Grade 8 classes and got back 132 usable responses. It had five questions:\n1. On a rainy day, where do you usually put your umbrella? Against the wall or by the door: 46%. Hooked on the side of the desk: 31%. Under the chair or on the floor: 19%. Somewhere else: 4%.\n2. Has your umbrella ever been knocked over, stepped on or taken by mistake? Often: 22%. Sometimes: 51%. Never: 27%.\n3. Have you nearly slipped by the classroom door or in the corridor because the floor was wet? Yes: 38%.\n4. If there were a proper place for umbrellas at the classroom door, would you use it? Yes: 84%.\n5. What kind of umbrella do you use? Folding: 72%. Long, with a straight or curved handle: 23%. A raincoat or something else: 5%.\n\nI also stood at our door for twenty minutes one rainy Tuesday and tallied how people put their umbrellas down. Thirty-four people came in and twenty-nine had umbrellas: thirteen leaned them on the wall, nine hooked them on desks, five put them under chairs, and two kept them in their hands. After twenty minutes there was a wet patch about 40 by 60 centimetres beside the door.\n\nTwo short conversations added to this. Our cleaning-duty leader said the slowest part of mopping on a rainy day is not the mopping: she has to pick up the umbrellas one by one, find somewhere for them, mop, and then put them back, because some people come back for them before going home. She thinks it adds about ten minutes. Once, she said, somebody left an umbrella on the radiator and the canopy came out smelling scorched. The cleaner who looks after the ground and first floors told me she mops the corridor four or five times on a rainy morning, and the wettest spots are always the classroom doors and the bottom of the stairs. She has seen schools put plastic buckets by the door for umbrellas, but the buckets fill with water, are heavy to empty and get kicked over. Whatever is put there, she asked, please do not make her empty one more container every day.\n\nThese conversations told me that a solution has to suit the people who clean as well as the students: the water that collects must be easy to deal with, or the solution simply creates a new job.\n\n7. A second user\nSo that the design would not cater only for folding umbrellas, I wrote a second persona. Tang Rui is fourteen and in Grade 8, one of the taller students, and she carries a long umbrella with a straight handle because she thinks it is sturdier and covers more. She cycles to school, so on a wet day both her umbrella and her rain jacket are dripping. Her long umbrella has nowhere to go: against the wall it slides down, beside the desk it gets kicked, and when she hung it on her desk hook the tip touched the floor and the water ran straight under her own seat.\n\nPutting the two personas side by side made one thing clear: a good stand has to hold a short folding umbrella without letting it drop to the bottom, and it has to keep a long umbrella upright. The two are almost three times different in length, so a single height of slot will not suit both.\n\n8. What the school and the classes do now\nBefore this project, classes had their own habits. In ours, the form teacher reminds everyone at the start of the rainy season to \"put umbrellas at the back\", but there is no fixed spot and nobody checks. Some classes put a bucket by the door, as described above; others make everyone open their umbrellas in the corridor, which fills it up so that people have to walk around them at break. At school level, the facilities office keeps two large steel umbrella bins at the entrance of each building, but most students do not use them: they would have to go back downstairs at home time to fetch the umbrella, and they worry it will be taken. When I counted on three wet mornings, the bins held only four to seven umbrellas while hundreds of students came through the door.\n\nAll of these fixes share one weakness. None of them deals at the same time with how easy it is to put the umbrella away, where the water goes, and whether it gets in other people's way. That is why I decided to design for this one spot, the inside of the classroom door.\n\n9. What I still do not know\nThe questionnaire shows that people would use a proper place, but I still do not know several things that will shape the design: how many umbrellas one class needs to put away at the same time; how much water a closed umbrella drips and for how long; what the school's rules are about objects by doors and fixings on walls; why the umbrella stands that already exist have not caught on in our school; and what shape lets a short student holding a bag put an umbrella away in one movement. These questions go into the research plan below.\n\nA2 — Research plan\n\n1. What I have to find out\nFrom A1, there are six things I have to settle before I start designing:\n1. How many umbrellas does one class need to store at the same time on a rainy morning, and how many of them are folding and how many long?\n2. How much water does a closed, wet umbrella drip, and how long until it more or less stops?\n3. What does the school allow by classroom doors and in corridors (fire routes, the swing of the door, drilling into walls)?\n4. For a younger student holding other things, which way of putting an umbrella away is quickest: dropping it into a slot, hanging it on something, or clipping it?\n5. What kinds of umbrella stand already exist, what goes wrong with them, and why has our school not taken them up?\n6. Which materials cope with damp conditions and are safe to have around children?\n\n2. The research at a glance\nNo.\tWhat I have to find out\tType\tHow I will do it\tWhat the answer is for\tPriority\n1\tHow many umbrellas a class stores at once\tPrimary\tOn three rainy mornings, tally at our door and the next class's door how many people bring umbrellas, counting folding and long ones separately\tSets the minimum number of places, and how many of them are for folding and how many for long umbrellas\tHigh\n2\tHow much a wet umbrella drips, and for how long\tPrimary\tClose five different umbrellas after rain, hang each over a measuring jug and read the jug every five minutes for an hour\tSets the size of the drip tray and whether it has to slide out for emptying\tHigh\n3\tThe school's rules for the doorway\tPrimary\tInterview the member of the facilities office who does safety checks, about the largest object allowed by a door and whether anything may be fixed to the wall\tDecides between a free-standing stand and a wall-mounted one, and its largest size\tHigh\n4\tThe quickest way for younger students to put an umbrella away\tPrimary\tMake three cardboard mock-ups (drop-in, hook, clip) and ask eight Grade 7 students to use each with a bag on one shoulder and an umbrella in one hand, timing them and asking what they thought\tChooses one of the three ways, or a mix of two\tMedium\n5\tExisting stands and what goes wrong with them\tSecondary\tRead the product pages and buyer reviews of the five best-selling umbrella stands on two big shopping websites, noting sizes and materials and counting the problems the bad reviews repeat\tGives the comparison in A3 and the faults my design must avoid\tMedium\n6\tMaterials that are safe and cope with damp\tSecondary\tRead popular-science articles on how common plastics and metals resist rust, and suppliers' data sheets, comparing weight, water resistance and how easily edges can be rounded\tChooses the material for the body and for the tray\tMedium\n7\tWhether the class will actually change its habit\tPrimary\tLeave a cardboard mock-up at our door for one rainy day, then ask five classmates after school whether they would keep using it\tChecks that people will really use a stand at the door, and if not, why, so I can change it\tLow\n\n3. How each piece of research will run\nItems 1 and 2 come first, because they set the basic size: the number of places fixes the length and width, and the amount of dripping fixes the tray. Both can only be done on wet days, so I will get the tally sheet and the jugs ready the day before rain is forecast. If the first week stays dry I will do items 3 and 5 first and come back to 1 and 2 when it rains.\n\nItem 3 also needs to happen early. If the school does not allow drilling into the walls, every wall-mounted idea is ruled out and the mock-ups in item 4 change with it. I will email the facilities office to book a time, take four prepared questions, and ask the teacher to look at our doorway with me and point out where nothing may stand.\n\nItem 4 needs the results of items 1 to 3 so that the cardboard mock-ups are close to real size, so it falls in week two. I will ask four students from each of two classes, choosing people of different heights who between them use both folding and long umbrellas. Each person tries all three mock-ups in a shuffled order, so that getting faster with practice does not make the last one look best. I will time each go on my phone and ask everyone which they liked most and least, and why.\n\nItems 5 and 6 are reading and can be done on dry days or in between the others. With the reviews I will sort the bad ones into groups (leaking, rust, falling over, umbrella will not fit, takes too much room) and count each group, instead of quoting one or two. With the materials I will build a table of each material's strengths and weaknesses and note which article or supplier each fact came from.\n\nItem 7 comes last, because it needs the improved mock-up. It checks whether my design is used in real conditions. If that day turns out dry, I will do it on the next wet one.\n\n4. Order and importance\nItems 1, 2 and 3 are high priority. Without knowing how many umbrellas, how much water and where the school will allow it, I cannot fix sizes or how the stand is placed, and everything after that would rest on guesses. Items 4, 5 and 6 come next: they decide the shape and the material, which matter but can wait until the rough size is known. Item 7 is lowest: it checks the design rather than shaping it, and if time runs short it can move into the testing stage.\n\n5. Timeline\nWeek 1: prepare the tally sheet and the forms; on rainy days do items 1 and 2; book and hold the item 3 interview; start reading for item 5.\nWeek 2: build three cardboard mock-ups from the first results; run the item 4 trial; finish the item 6 material notes.\nWeek 3: bring all the results together and write them into A3 and A4; on a rainy day, run item 7 at the door.\n\n6. Recording and using the results\nI will photograph every original record from the primary research (tally sheets, timing sheets, interview notes) and keep them in the project folder, and in A4 I will note next to each specification which piece of research it came from. For the secondary research I will record the web address, the author or site and the date I read it, in a reference list. If a result is different from what I expected, I will write that in my design journal and say what it changed.\n\nA3 — Analysis of existing products\n\nI looked at five existing products, chosen to cover different ways of storing an umbrella (dropping it in, hanging it, bagging it) and both home and public use.\n\nRound floor bin (hotel and shopping-mall lobbies). A metal or plastic tube about 55 cm tall and 25 cm across, with a removable tray in the base; the umbrella goes in tip first. It is quick and needs one hand, and the tray keeps water off the floor. But it is made for long umbrellas: a folding one drops to the bottom, so you have to reach down into the bin, and a pile of folding umbrellas at the bottom all look alike. It holds about ten long umbrellas, takes a round patch of floor that would block our door, and the bad reviews mostly say the tray is too shallow and overflows, or that the plastic bin tips over.\n\nWall hook rail (home entrances). A 40–60 cm strip with five to eight hooks, screwed or glued to the wall. It takes no floor space, gives every umbrella its own place and lets umbrellas air. But folding umbrellas have straight handles and thin wrist straps, so they spin or fall off; nothing catches the drips; it needs drilling; and at the usual height of about 150 cm younger students have to reach up.\n\nBag dispenser (shop entrances). A stand holding a roll of long plastic sleeves; you push the umbrella in and pull it out sleeved. It is fast and no water reaches the floor. But every use throws away a plastic sleeve, which goes against the school's campaign on single-use plastic; someone has to refill it; and the bagged umbrella still needs somewhere to go.\n\nGrid stand with tray (office lobbies). A rectangular frame divided into six to twelve square cells over one shallow tray. Each umbrella has a cell, water collects in one place and the shape fits against a wall. But folding umbrellas again drop to the bottom and stand in the tray; emptying the tray means lifting the frame or sliding a full, shallow tray out; the metal corners can be sharp; and the twelve-cell size is wider than our 65 cm of wall.\n\nCar seat umbrella sleeve. A waterproof fabric sleeve with an absorbent lining that hangs on the back of a car seat. It is light and soft and soaks up drips, but it holds one umbrella, the lining has to be taken out and dried, and the soft mouth has to be held open with a second hand.\n\nWhat I take from this. Almost every product is built for long umbrellas, while more than 70% of our students use folding ones.\n\nSource for the twelve-cell rack: https://www.example.org/shop/classroom-umbrella-rack-twelve-cell-steel-frame-wi\n\"\"\"\n\nlayer1_priors:\n  questions: unknown\n  primary: unknown\n  secondary: unknown\n  purpose: unknown\n  priority: unknown"
+      }
+    ]
+  }
+}
+{
+  "n": 22,
+  "request": {
+    "model": "claude-sonnet-5",
+    "max_tokens": 8000,
+    "system": [
+      {
+        "type": "text",
+        "text": "sha256:043a7bc3beebbd0f21fc18dd4259b10bfc2c66242fd60d4d07058367293c81c7",
+        "cache_control": {
+          "type": "ephemeral"
+        }
+      }
+    ],
+    "output_config": {
+      "effort": "low",
+      "format": {
+        "type": "json_schema",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "criterion_id",
+            "verdicts",
+            "project_frame",
+            "satisfied",
+            "uncertain",
+            "missing",
+            "priority_checkpoint_id",
+            "next_question_id"
+          ],
+          "properties": {
+            "criterion_id": {
+              "type": "string"
+            },
+            "verdicts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "checkpoint_id",
+                  "verdict",
+                  "evidence_span",
+                  "reason_code",
+                  "layer1_agreement",
+                  "frame_link",
+                  "sub_elements"
+                ],
+                "properties": {
+                  "checkpoint_id": {
+                    "type": "string",
+                    "enum": [
+                      "questions",
+                      "primary",
+                      "secondary",
+                      "purpose",
+                      "priority"
+                    ]
+                  },
+                  "verdict": {
+                    "type": "string",
+                    "enum": [
+                      "satisfied",
+                      "uncertain",
+                      "missing"
+                    ]
+                  },
+                  "evidence_span": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "reason_code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "layer1_agreement": {
+                    "type": "boolean"
+                  },
+                  "frame_link": {
+                    "type": "string",
+                    "enum": [
+                      "same",
+                      "different",
+                      "unclear"
+                    ]
+                  },
+                  "sub_elements": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "sub:questions.two_unknowns": {
+                        "type": "string",
+                        "enum": [
+                          "present",
+                          "absent",
+                          "unclear"
+                        ]
+                      },
+                      "sub:primary.method": {
+                        "type": "string",
+                        "enum": [
+                          "present",
+                          "absent",
+                          "unclear"
+                        ]
+                      },
+                      "sub:primary.what_or_who": {
+                        "type": "string",
+                        "enum": [
+                          "present",
+                          "absent",
+                          "unclear"
+                        ]
+                      },
+                      "sub:secondary.source_type": {
+                        "type": "string",
+                        "enum": [
+                          "present",
+                          "absent",
+                          "unclear"
+                        ]
+                      },
+                      "sub:secondary.what_to_look_up": {
+                        "type": "string",
+                        "enum": [
+                          "present",
+                          "absent",
+                          "unclear"
+                        ]
+                      },
+                      "sub:purpose.use_for_solution": {
+                        "type": "string",
+                        "enum": [
+                          "present",
+                          "absent",
+                          "unclear"
+                        ]
+                      },
+                      "sub:priority.order": {
+                        "type": "string",
+                        "enum": [
+                          "present",
+                          "absent",
+                          "unclear"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "project_frame": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "user_span",
+                "problem_span"
+              ],
+              "properties": {
+                "user_span": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "problem_span": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "satisfied": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "uncertain": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "missing": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "priority_checkpoint_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "next_question_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "student_text:\n\"\"\"\nDesign project: an umbrella stand for the classroom door\nMYP Design, Year 9 — Criterion A: Inquiring and analysing\n(This document follows the four parts our teacher set: A1 identify the need, A2 research plan, A3 analysis of existing products, A4 design brief.)\n\nA1 — Identifying the need\n\n1. How I came across the problem\nOur teaching block is an old five-storey building. Each floor has six classrooms, and every classroom door opens onto a half-open corridor with a waist-high railing on the outside and no windows. The rainy season here runs from late April to the middle of June, and in those weeks it rains on three or four mornings out of five. Students arrive holding wet umbrellas. Some lean them against the wall by the door, some hook them on the side of a desk, and some push them under a chair. By the end of the first lesson there is usually a puddle near the back row, and the stretch of corridor right outside the door is slippery.\n\nI started paying attention to this one morning last May. A classmate came through the door carrying a stack of exercise books she had just collected, slipped on the water by the frame, and dropped the whole pile. She did not fall, but several books landed in the puddle and their covers curled up for the rest of the term. Our class monitor fetched the mop from the stairwell and mopped three times that morning; by lunch the floor was still damp. Over the next few breaks I walked past the other rooms on our floor. The scene was nearly identical everywhere: umbrellas propped against door frames at odd angles, water creeping along the grout lines, and in one room a fallen umbrella lying across the doorway so that everyone had to step over it.\n\n3. Problem statement\nOn rainy days, younger students have no fixed and convenient place to put a wet umbrella when they come into the classroom. Umbrellas end up against the wall, on desk hooks or under chairs, and the water they drip keeps the floor by the door and at the back of the room wet all day. This raises the chance of someone slipping, soaks bags and belongings, and adds to the work of the students on cleaning duty.\n\n5. Why the problem is worth solving\nThe problem looks small, but it happens every rainy day and it has several consequences.\n\nSafety comes first. A wet floor makes people slip. The nurse in the school clinic told me she sees noticeably more grazes and twisted ankles from slips in corridors and doorways during the rainy season; she remembered more than ten such visits last season, most of them from younger students. A slip is worse if the student is carrying a water bottle or a pair of scissors at the time.\n\nBelongings get damaged. The bottom of a bag that sits in water all day starts to smell and can go mouldy; textbooks and exercise books that get wet wrinkle and their ink runs. The umbrellas suffer as well: ribs bend when they are stepped on, and a canopy that is folded away wet begins to smell.\n\nTime and effort are wasted. Students on duty mop several extra times on a rainy day, and the class teacher and the monitor keep reminding people to move their umbrellas. Our form teacher said that in the rainy season she loses several minutes each morning sorting out umbrellas before registration, minutes she would otherwise spend checking homework.\n\nPeople's mood suffers. Whoever sits by the door gets irritable because their feet are always wet, and there have been arguments over umbrellas that were knocked down or trodden on. Lin Mei said that whenever she finds her umbrella kicked into a corner she spends the rest of the morning wondering whether it will still open at home time.\n\n6. What I already know\nBefore the end of last term I ran a short questionnaire in four Grade 7 and Grade 8 classes and got back 132 usable responses. It had five questions:\n1. On a rainy day, where do you usually put your umbrella? Against the wall or by the door: 46%. Hooked on the side of the desk: 31%. Under the chair or on the floor: 19%. Somewhere else: 4%.\n2. Has your umbrella ever been knocked over, stepped on or taken by mistake? Often: 22%. Sometimes: 51%. Never: 27%.\n3. Have you nearly slipped by the classroom door or in the corridor because the floor was wet? Yes: 38%.\n4. If there were a proper place for umbrellas at the classroom door, would you use it? Yes: 84%.\n5. What kind of umbrella do you use? Folding: 72%. Long, with a straight or curved handle: 23%. A raincoat or something else: 5%.\n\nI also stood at our door for twenty minutes one rainy Tuesday and tallied how people put their umbrellas down. Thirty-four people came in and twenty-nine had umbrellas: thirteen leaned them on the wall, nine hooked them on desks, five put them under chairs, and two kept them in their hands. After twenty minutes there was a wet patch about 40 by 60 centimetres beside the door.\n\nTwo short conversations added to this. Our cleaning-duty leader said the slowest part of mopping on a rainy day is not the mopping: she has to pick up the umbrellas one by one, find somewhere for them, mop, and then put them back, because some people come back for them before going home. She thinks it adds about ten minutes. Once, she said, somebody left an umbrella on the radiator and the canopy came out smelling scorched. The cleaner who looks after the ground and first floors told me she mops the corridor four or five times on a rainy morning, and the wettest spots are always the classroom doors and the bottom of the stairs. She has seen schools put plastic buckets by the door for umbrellas, but the buckets fill with water, are heavy to empty and get kicked over. Whatever is put there, she asked, please do not make her empty one more container every day.\n\nThese conversations told me that a solution has to suit the people who clean as well as the students: the water that collects must be easy to deal with, or the solution simply creates a new job.\nI also read a long thread on a parents’ forum online, where people from other schools described the same wet floors and the buckets their schools had tried.\n\nA2 — Research plan\n\nWhat I have to find out:\n1. How many umbrellas one class needs to store at the same time on a rainy morning.\n2. How much water a closed umbrella drips, and for how long.\n3. What the school allows by a classroom door.\n\nA3 — Analysis of existing products\n\nI read the buyer reviews of these stands on two online shops before writing this section.\nI looked at five existing products, chosen to cover different ways of storing an umbrella (dropping it in, hanging it, bagging it) and both home and public use.\n\nRound floor bin (hotel and shopping-mall lobbies). A metal or plastic tube about 55 cm tall and 25 cm across, with a removable tray in the base; the umbrella goes in tip first. It is quick and needs one hand, and the tray keeps water off the floor. But it is made for long umbrellas: a folding one drops to the bottom, so you have to reach down into the bin, and a pile of folding umbrellas at the bottom all look alike. It holds about ten long umbrellas, takes a round patch of floor that would block our door, and the bad reviews mostly say the tray is too shallow and overflows, or that the plastic bin tips over.\n\nWall hook rail (home entrances). A 40–60 cm strip with five to eight hooks, screwed or glued to the wall. It takes no floor space, gives every umbrella its own place and lets umbrellas air. But folding umbrellas have straight handles and thin wrist straps, so they spin or fall off; nothing catches the drips; it needs drilling; and at the usual height of about 150 cm younger students have to reach up.\n\nBag dispenser (shop entrances). A stand holding a roll of long plastic sleeves; you push the umbrella in and pull it out sleeved. It is fast and no water reaches the floor. But every use throws away a plastic sleeve, which goes against the school's campaign on single-use plastic; someone has to refill it; and the bagged umbrella still needs somewhere to go.\n\nGrid stand with tray (office lobbies). A rectangular frame divided into six to twelve square cells over one shallow tray. Each umbrella has a cell, water collects in one place and the shape fits against a wall. But folding umbrellas again drop to the bottom and stand in the tray; emptying the tray means lifting the frame or sliding a full, shallow tray out; the metal corners can be sharp; and the twelve-cell size is wider than our 65 cm of wall.\n\nCar seat umbrella sleeve. A waterproof fabric sleeve with an absorbent lining that hangs on the back of a car seat. It is light and soft and soaks up drips, but it holds one umbrella, the lining has to be taken out and dried, and the soft mouth has to be held open with a second hand.\n\nWhat I take from this. Almost every product is built for long umbrellas, while more than 70% of our students use folding ones. A separate place for each umbrella cuts down crowding, damage and mix-ups, so I will keep that. The way water is handled decides how much work the product makes: water should collect in one place that can be slid out and emptied with one hand without spilling. Anything by our door must not block it, must not tip over easily and must have no sharp corners. Putting an umbrella away must take one hand and no stretching up. And nothing may depend on single-use parts or parts that must be dried every day.\n\nI will also try one competitor product myself: I will put a grid stand from a local shop at our classroom door for a week and count how many classmates use it.\n\nA4 — Design brief\n\nGoal. Design an umbrella stand for the inside of the classroom door, so that Grade 7 and Grade 8 students can put a wet umbrella, especially a folding one, into a place of their own with one hand in a few seconds, and the water collects where it can be emptied easily, keeping the floor by the door dry.\n\nUsers. The main users are students aged twelve to fourteen, about 140 to 170 cm tall, mostly with folding umbrellas, often carrying a bag and a bottle as they come in. The others are the students on cleaning duty and the cleaner, who empty and wipe the stand, and the form teacher, who needs it not to block the door or create a hazard.\n\nSpecifications.\n1. No more than 60 cm wide and 20 cm deep, so it fits the 65 cm of wall beside the door and clears the door when it is fully open.\n2. At least 24 places, at least 18 of them for folding umbrellas, because folding umbrellas are the large majority in the questionnaire.\n3. Folding umbrellas 20 to 30 cm long are held up and do not drop to the bottom.\n4. The highest point of any opening is no more than 110 cm from the floor, so the shortest users do not have to reach up.\n5. All drips run into one tray that holds at least a whole rainy morning's water.\n6. The tray slides out from the front with one hand and goes back without spilling.\n7. The water level in the tray can be seen without pulling the tray out.\n8. All corners are rounded to at least 5 mm, with no sharp metal edges.\n9. It does not tip over when pushed sideways at about the height of a school bag.\n10. It stays at least 15 cm from the radiator and clear of the light switch and the door.\n11. It can be used with one hand, in under five seconds from walking up to letting go.\n12. Each place has a spot for a name or a number.\n13. Its materials are waterproof and rust-free and keep their shape through a damp term; there are no single-use parts, and it weighs under 5 kg in total.\n\nConstraints. The stand has to be designed, made and tested in about ten weeks of design lessons, with the tools in the school workshop (laser cutter, table saw, strip heater, hand drill) and sheet materials that can be bought locally. One prototype is made first, for our own classroom.\n\nSuccess criteria. On a rainy morning at least 80% of the umbrellas brought in go into the stand; the floor within a metre of the door shows no standing water; the tray does not overflow and is emptied one-handed without spilling; and after a week most of the class say they want to keep it.\nBefore the final version, I will give a sample to five classmates to try for a week and ask them what they would change.\n\nI will look things up on two shopping websites, reading the product pages of five umbrella stands to find out what materials they use and how wide they are.\n\"\"\"\n\nlayer1_priors:\n  questions: unknown\n  primary: unknown\n  secondary: unknown\n  purpose: unknown\n  priority: unknown"
       }
     ]
   }
@@ -17980,7 +18200,7 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
 }
 
 == analyze.replies (real /api/analyze route: the input cap) ==
-sha256: 54ed99527278aefeb5d34733d88f78a52e821efdd625938838f6327fc143568a
+sha256: fe865b889402b861fed5cba6123bfcce3f67a2fbcfaadc726af1a588037a2c24
 {
   "input": "B-A2-4001-chars",
   "httpStatus": 200,
@@ -18138,6 +18358,90 @@ sha256: 54ed99527278aefeb5d34733d88f78a52e821efdd625938838f6327fc143568a
         "reasonCode": null,
         "cause": null,
         "rationaleKey": "cold_start.priority",
+        "subElements": {}
+      }
+    ],
+    "satisfiedCount": 0,
+    "totalCount": 5,
+    "priorityPointId": "questions",
+    "nextQuestionId": null,
+    "projectFrame": null,
+    "analyzedAt": "2026-10-16T00:00:00.000Z"
+  }
+}
+{
+  "input": "A2-F56_whole_a_answer_at_end",
+  "httpStatus": 200,
+  "result": {
+    "resultVersion": 1,
+    "criterionId": "A2",
+    "contentVersion": "2026-10-16",
+    "mode": "full",
+    "degraded": false,
+    "assessments": [
+      {
+        "pointId": "questions",
+        "status": "missing",
+        "confidence": null,
+        "source": "ai",
+        "rationale": "Nothing to find out through research was detected.",
+        "evidenceQuote": null,
+        "evidenceSentence": null,
+        "reasonCode": null,
+        "cause": null,
+        "rationaleKey": "questions.missing.anchor_na",
+        "subElements": {}
+      },
+      {
+        "pointId": "primary",
+        "status": "uncertain",
+        "confidence": null,
+        "source": "ai_downgraded",
+        "rationale": "Something that might count for this checkpoint was detected, but it's outside the research plan section of the draft you scanned, so this checkpoint isn't confirmed yet.",
+        "evidenceQuote": null,
+        "evidenceSentence": null,
+        "reasonCode": null,
+        "cause": "outside_own_section",
+        "rationaleKey": "by_cause.*.outside_own_section",
+        "subElements": {}
+      },
+      {
+        "pointId": "secondary",
+        "status": "missing",
+        "confidence": null,
+        "source": "ai",
+        "rationale": "No plan to look things up was detected.",
+        "evidenceQuote": null,
+        "evidenceSentence": null,
+        "reasonCode": null,
+        "cause": null,
+        "rationaleKey": "secondary.missing.anchor_unsatisfied",
+        "subElements": {}
+      },
+      {
+        "pointId": "purpose",
+        "status": "missing",
+        "confidence": null,
+        "source": "ai",
+        "rationale": "Nothing was detected about what the research answers will be used for in your design.",
+        "evidenceQuote": null,
+        "evidenceSentence": null,
+        "reasonCode": null,
+        "cause": null,
+        "rationaleKey": "purpose.missing.anchor_unsatisfied",
+        "subElements": {}
+      },
+      {
+        "pointId": "priority",
+        "status": "missing",
+        "confidence": null,
+        "source": "ai",
+        "rationale": "This tool hasn't yet confirmed which research comes first or matters more.",
+        "evidenceQuote": null,
+        "evidenceSentence": null,
+        "reasonCode": null,
+        "cause": null,
+        "rationaleKey": "priority.missing.anchor_unsatisfied",
         "subElements": {}
       }
     ],
@@ -21492,7 +21796,8 @@ sha256: aaeaf8b3ee3c458d2dd9c558b00013bb6398b7ed7ac3950d93f682e312afc752
 }
 
 == coverage (rule  <-  where it fired) ==
-sha256: cdc1fca4a1de32de227e1b72592ecf866d8d62d6b819b4098e521114f0e5583f
+sha256: b5b2cf05d43addb0dadf4dfe2182eb35c7fe2585a04850f5aa31bb2db40865c2
+a quote outside the plan is lowered  <-  A2-F56_whole_a_answer_at_end
 A2 cuts at 20,000  <-  B-A2-20001-chars
 A2 takes 4,001 characters whole  <-  B-A2-4001-chars
 answer: a span from the draft is refused  <-  A-span-from-draft

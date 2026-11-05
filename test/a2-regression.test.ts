@@ -16,7 +16,7 @@ import { toRun, type FixtureRun } from "./helpers/gates";
 import { a2DisallowedFlips, a2ScanRunFailures, a2ScanRunGates, type A2ScanRunGates } from "./helpers/a2-scan-gates";
 
 /**
- * The A2 scan battle (A2 content order, sections 5.1 and 7.3): the 72 A2
+ * The A2 scan battle (A2 content order, sections 5.1 and 7.3): the 75 A2
  * fixtures × 5 checkpoints × 3 runs. Costs real API calls, so it only runs
  * when asked:
  *
@@ -119,7 +119,7 @@ describe.runIf(enabled)("A2 scan battle (real pipeline)", () => {
 });
 
 describe.runIf(!enabled)("A2 scan battle (skipped)", () => {
-  it("set RUN_A2_REGRESSION=1 to run the paid A2 scan battle (72 fixtures × 3 runs)", () => {
+  it("set RUN_A2_REGRESSION=1 to run the paid A2 scan battle (75 fixtures × 3 runs)", () => {
     expect(true).toBe(true);
   });
 });

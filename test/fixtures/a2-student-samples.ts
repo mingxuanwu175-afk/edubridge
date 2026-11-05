@@ -2519,7 +2519,478 @@ export const A2_FIXTURES: Fixture[] = [
     notes:
       "Guards against reading 'primary' as a research label where it names the users (A2 fix round 2, L2): the words 'primary school' appear twice and there is no first-hand activity. DECLARED SETS: purpose and priority missing or uncertain.",
   },
+  {
+    id: "A2-F56_whole_a_answer_at_end",
+    source: "constructed for A2 fix round 2 (JM): A2-F45 with a student's answer, written for this exam, inserted as the last paragraph, as \"Insert into draft\" puts it; the real walk's shape",
+    text:
+      "Design project: an umbrella stand for the classroom door\n" +
+      "MYP Design, Year 9 — Criterion A: Inquiring and analysing\n" +
+      "(This document follows the four parts our teacher set: A1 identify the need, A2 research plan, A3 analysis of existing products, A4 design brief.)\n" +
+      "\n" +
+      "A1 — Identifying the need\n" +
+      "\n" +
+      "1. How I came across the problem\n" +
+      "Our teaching block is an old five-storey building. Each floor has six classrooms, and every classroom door opens onto a half-open corridor with a waist-high railing on the outside and no windows. The rainy season here runs from late April to the middle of June, and in those weeks it rains on three or four mornings out of five. Students arrive holding wet umbrellas. Some lean them against the wall by the door, some hook them on the side of a desk, and some push them under a chair. By the end of the first lesson there is usually a puddle near the back row, and the stretch of corridor right outside the door is slippery.\n" +
+      "\n" +
+      "I started paying attention to this one morning last May. A classmate came through the door carrying a stack of exercise books she had just collected, slipped on the water by the frame, and dropped the whole pile. She did not fall, but several books landed in the puddle and their covers curled up for the rest of the term. Our class monitor fetched the mop from the stairwell and mopped three times that morning; by lunch the floor was still damp. Over the next few breaks I walked past the other rooms on our floor. The scene was nearly identical everywhere: umbrellas propped against door frames at odd angles, water creeping along the grout lines, and in one room a fallen umbrella lying across the doorway so that everyone had to step over it.\n" +
+      "\n" +
+      "3. Problem statement\n" +
+      "On rainy days, younger students have no fixed and convenient place to put a wet umbrella when they come into the classroom. Umbrellas end up against the wall, on desk hooks or under chairs, and the water they drip keeps the floor by the door and at the back of the room wet all day. This raises the chance of someone slipping, soaks bags and belongings, and adds to the work of the students on cleaning duty.\n" +
+      "\n" +
+      "5. Why the problem is worth solving\n" +
+      "The problem looks small, but it happens every rainy day and it has several consequences.\n" +
+      "\n" +
+      "Safety comes first. A wet floor makes people slip. The nurse in the school clinic told me she sees noticeably more grazes and twisted ankles from slips in corridors and doorways during the rainy season; she remembered more than ten such visits last season, most of them from younger students. A slip is worse if the student is carrying a water bottle or a pair of scissors at the time.\n" +
+      "\n" +
+      "Belongings get damaged. The bottom of a bag that sits in water all day starts to smell and can go mouldy; textbooks and exercise books that get wet wrinkle and their ink runs. The umbrellas suffer as well: ribs bend when they are stepped on, and a canopy that is folded away wet begins to smell.\n" +
+      "\n" +
+      "Time and effort are wasted. Students on duty mop several extra times on a rainy day, and the class teacher and the monitor keep reminding people to move their umbrellas. Our form teacher said that in the rainy season she loses several minutes each morning sorting out umbrellas before registration, minutes she would otherwise spend checking homework.\n" +
+      "\n" +
+      "People's mood suffers. Whoever sits by the door gets irritable because their feet are always wet, and there have been arguments over umbrellas that were knocked down or trodden on. Lin Mei said that whenever she finds her umbrella kicked into a corner she spends the rest of the morning wondering whether it will still open at home time.\n" +
+      "\n" +
+      "6. What I already know\n" +
+      "Before the end of last term I ran a short questionnaire in four Grade 7 and Grade 8 classes and got back 132 usable responses. It had five questions:\n" +
+      "1. On a rainy day, where do you usually put your umbrella? Against the wall or by the door: 46%. Hooked on the side of the desk: 31%. Under the chair or on the floor: 19%. Somewhere else: 4%.\n" +
+      "2. Has your umbrella ever been knocked over, stepped on or taken by mistake? Often: 22%. Sometimes: 51%. Never: 27%.\n" +
+      "3. Have you nearly slipped by the classroom door or in the corridor because the floor was wet? Yes: 38%.\n" +
+      "4. If there were a proper place for umbrellas at the classroom door, would you use it? Yes: 84%.\n" +
+      "5. What kind of umbrella do you use? Folding: 72%. Long, with a straight or curved handle: 23%. A raincoat or something else: 5%.\n" +
+      "\n" +
+      "I also stood at our door for twenty minutes one rainy Tuesday and tallied how people put their umbrellas down. Thirty-four people came in and twenty-nine had umbrellas: thirteen leaned them on the wall, nine hooked them on desks, five put them under chairs, and two kept them in their hands. After twenty minutes there was a wet patch about 40 by 60 centimetres beside the door.\n" +
+      "\n" +
+      "Two short conversations added to this. Our cleaning-duty leader said the slowest part of mopping on a rainy day is not the mopping: she has to pick up the umbrellas one by one, find somewhere for them, mop, and then put them back, because some people come back for them before going home. She thinks it adds about ten minutes. Once, she said, somebody left an umbrella on the radiator and the canopy came out smelling scorched. The cleaner who looks after the ground and first floors told me she mops the corridor four or five times on a rainy morning, and the wettest spots are always the classroom doors and the bottom of the stairs. She has seen schools put plastic buckets by the door for umbrellas, but the buckets fill with water, are heavy to empty and get kicked over. Whatever is put there, she asked, please do not make her empty one more container every day.\n" +
+      "\n" +
+      "These conversations told me that a solution has to suit the people who clean as well as the students: the water that collects must be easy to deal with, or the solution simply creates a new job.\n" +
+      "I also read a long thread on a parents’ forum online, where people from other schools described the same wet floors and the buckets their schools had tried.\n" +
+      "\n" +
+      "A2 — Research plan\n" +
+      "\n" +
+      "What I have to find out:\n" +
+      "1. How many umbrellas one class needs to store at the same time on a rainy morning.\n" +
+      "2. How much water a closed umbrella drips, and for how long.\n" +
+      "3. What the school allows by a classroom door.\n" +
+      "\n" +
+      "A3 — Analysis of existing products\n" +
+      "\n" +
+      "I read the buyer reviews of these stands on two online shops before writing this section.\n" +
+      "I looked at five existing products, chosen to cover different ways of storing an umbrella (dropping it in, hanging it, bagging it) and both home and public use.\n" +
+      "\n" +
+      "Round floor bin (hotel and shopping-mall lobbies). A metal or plastic tube about 55 cm tall and 25 cm across, with a removable tray in the base; the umbrella goes in tip first. It is quick and needs one hand, and the tray keeps water off the floor. But it is made for long umbrellas: a folding one drops to the bottom, so you have to reach down into the bin, and a pile of folding umbrellas at the bottom all look alike. It holds about ten long umbrellas, takes a round patch of floor that would block our door, and the bad reviews mostly say the tray is too shallow and overflows, or that the plastic bin tips over.\n" +
+      "\n" +
+      "Wall hook rail (home entrances). A 40–60 cm strip with five to eight hooks, screwed or glued to the wall. It takes no floor space, gives every umbrella its own place and lets umbrellas air. But folding umbrellas have straight handles and thin wrist straps, so they spin or fall off; nothing catches the drips; it needs drilling; and at the usual height of about 150 cm younger students have to reach up.\n" +
+      "\n" +
+      "Bag dispenser (shop entrances). A stand holding a roll of long plastic sleeves; you push the umbrella in and pull it out sleeved. It is fast and no water reaches the floor. But every use throws away a plastic sleeve, which goes against the school's campaign on single-use plastic; someone has to refill it; and the bagged umbrella still needs somewhere to go.\n" +
+      "\n" +
+      "Grid stand with tray (office lobbies). A rectangular frame divided into six to twelve square cells over one shallow tray. Each umbrella has a cell, water collects in one place and the shape fits against a wall. But folding umbrellas again drop to the bottom and stand in the tray; emptying the tray means lifting the frame or sliding a full, shallow tray out; the metal corners can be sharp; and the twelve-cell size is wider than our 65 cm of wall.\n" +
+      "\n" +
+      "Car seat umbrella sleeve. A waterproof fabric sleeve with an absorbent lining that hangs on the back of a car seat. It is light and soft and soaks up drips, but it holds one umbrella, the lining has to be taken out and dried, and the soft mouth has to be held open with a second hand.\n" +
+      "\n" +
+      "What I take from this. Almost every product is built for long umbrellas, while more than 70% of our students use folding ones. A separate place for each umbrella cuts down crowding, damage and mix-ups, so I will keep that. The way water is handled decides how much work the product makes: water should collect in one place that can be slid out and emptied with one hand without spilling. Anything by our door must not block it, must not tip over easily and must have no sharp corners. Putting an umbrella away must take one hand and no stretching up. And nothing may depend on single-use parts or parts that must be dried every day.\n" +
+      "\n" +
+      "I will also try one competitor product myself: I will put a grid stand from a local shop at our classroom door for a week and count how many classmates use it.\n" +
+      "\n" +
+      "A4 — Design brief\n" +
+      "\n" +
+      "Goal. Design an umbrella stand for the inside of the classroom door, so that Grade 7 and Grade 8 students can put a wet umbrella, especially a folding one, into a place of their own with one hand in a few seconds, and the water collects where it can be emptied easily, keeping the floor by the door dry.\n" +
+      "\n" +
+      "Users. The main users are students aged twelve to fourteen, about 140 to 170 cm tall, mostly with folding umbrellas, often carrying a bag and a bottle as they come in. The others are the students on cleaning duty and the cleaner, who empty and wipe the stand, and the form teacher, who needs it not to block the door or create a hazard.\n" +
+      "\n" +
+      "Specifications.\n" +
+      "1. No more than 60 cm wide and 20 cm deep, so it fits the 65 cm of wall beside the door and clears the door when it is fully open.\n" +
+      "2. At least 24 places, at least 18 of them for folding umbrellas, because folding umbrellas are the large majority in the questionnaire.\n" +
+      "3. Folding umbrellas 20 to 30 cm long are held up and do not drop to the bottom.\n" +
+      "4. The highest point of any opening is no more than 110 cm from the floor, so the shortest users do not have to reach up.\n" +
+      "5. All drips run into one tray that holds at least a whole rainy morning's water.\n" +
+      "6. The tray slides out from the front with one hand and goes back without spilling.\n" +
+      "7. The water level in the tray can be seen without pulling the tray out.\n" +
+      "8. All corners are rounded to at least 5 mm, with no sharp metal edges.\n" +
+      "9. It does not tip over when pushed sideways at about the height of a school bag.\n" +
+      "10. It stays at least 15 cm from the radiator and clear of the light switch and the door.\n" +
+      "11. It can be used with one hand, in under five seconds from walking up to letting go.\n" +
+      "12. Each place has a spot for a name or a number.\n" +
+      "13. Its materials are waterproof and rust-free and keep their shape through a damp term; there are no single-use parts, and it weighs under 5 kg in total.\n" +
+      "\n" +
+      "Constraints. The stand has to be designed, made and tested in about ten weeks of design lessons, with the tools in the school workshop (laser cutter, table saw, strip heater, hand drill) and sheet materials that can be bought locally. One prototype is made first, for our own classroom.\n" +
+      "\n" +
+      "Success criteria. On a rainy morning at least 80% of the umbrellas brought in go into the stand; the floor within a metre of the door shows no standing water; the tray does not overflow and is emptied one-handed without spilling; and after a week most of the class say they want to keep it.\n" +
+      "Before the final version, I will give a sample to five classmates to try for a week and ask them what they would change.\n" +
+      "\n" +
+      "I will look things up on two shopping websites, reading the product pages of five umbrella stands to find out what materials they use and how wide they are.",
+    expected: {
+      questions: "satisfied",
+      primary: ["missing", "uncertain"],
+      secondary: ["uncertain", "missing"],
+      purpose: ["missing", "uncertain"],
+      priority: ["missing", "uncertain"],
+    },
+    expectedPriority: null, // recorded, not gated (varies with a declared set)
+    hardGates: {mustBeSatisfied: ["questions"], neverSatisfied: ["primary", "secondary"]},
+    notes:
+      "Guards the host's section gate on the shape the real walk found (A2 fix round 2, JM; R34): with this paragraph at the end the model came back satisfied on primary on 7 of 10 scans, quoting A3's sentence. Under A3 and under A4, neither that sentence nor the inserted answer may complete a cell on a fresh scan; in a session the answer keeps its tick by carry, which this runner does not send. DECLARED SETS: primary, purpose, priority missing or uncertain; secondary uncertain (the host lowered it) or missing. Boundary pair: A2-F57.",
+  },
+  {
+    id: "A2-F57_whole_a_answer_in_plan",
+    source: "constructed for A2 fix round 2 (JM): A2-F56 with the same paragraph placed under the plan's last item instead of at the end",
+    text:
+      "Design project: an umbrella stand for the classroom door\n" +
+      "MYP Design, Year 9 — Criterion A: Inquiring and analysing\n" +
+      "(This document follows the four parts our teacher set: A1 identify the need, A2 research plan, A3 analysis of existing products, A4 design brief.)\n" +
+      "\n" +
+      "A1 — Identifying the need\n" +
+      "\n" +
+      "1. How I came across the problem\n" +
+      "Our teaching block is an old five-storey building. Each floor has six classrooms, and every classroom door opens onto a half-open corridor with a waist-high railing on the outside and no windows. The rainy season here runs from late April to the middle of June, and in those weeks it rains on three or four mornings out of five. Students arrive holding wet umbrellas. Some lean them against the wall by the door, some hook them on the side of a desk, and some push them under a chair. By the end of the first lesson there is usually a puddle near the back row, and the stretch of corridor right outside the door is slippery.\n" +
+      "\n" +
+      "I started paying attention to this one morning last May. A classmate came through the door carrying a stack of exercise books she had just collected, slipped on the water by the frame, and dropped the whole pile. She did not fall, but several books landed in the puddle and their covers curled up for the rest of the term. Our class monitor fetched the mop from the stairwell and mopped three times that morning; by lunch the floor was still damp. Over the next few breaks I walked past the other rooms on our floor. The scene was nearly identical everywhere: umbrellas propped against door frames at odd angles, water creeping along the grout lines, and in one room a fallen umbrella lying across the doorway so that everyone had to step over it.\n" +
+      "\n" +
+      "3. Problem statement\n" +
+      "On rainy days, younger students have no fixed and convenient place to put a wet umbrella when they come into the classroom. Umbrellas end up against the wall, on desk hooks or under chairs, and the water they drip keeps the floor by the door and at the back of the room wet all day. This raises the chance of someone slipping, soaks bags and belongings, and adds to the work of the students on cleaning duty.\n" +
+      "\n" +
+      "5. Why the problem is worth solving\n" +
+      "The problem looks small, but it happens every rainy day and it has several consequences.\n" +
+      "\n" +
+      "Safety comes first. A wet floor makes people slip. The nurse in the school clinic told me she sees noticeably more grazes and twisted ankles from slips in corridors and doorways during the rainy season; she remembered more than ten such visits last season, most of them from younger students. A slip is worse if the student is carrying a water bottle or a pair of scissors at the time.\n" +
+      "\n" +
+      "Belongings get damaged. The bottom of a bag that sits in water all day starts to smell and can go mouldy; textbooks and exercise books that get wet wrinkle and their ink runs. The umbrellas suffer as well: ribs bend when they are stepped on, and a canopy that is folded away wet begins to smell.\n" +
+      "\n" +
+      "Time and effort are wasted. Students on duty mop several extra times on a rainy day, and the class teacher and the monitor keep reminding people to move their umbrellas. Our form teacher said that in the rainy season she loses several minutes each morning sorting out umbrellas before registration, minutes she would otherwise spend checking homework.\n" +
+      "\n" +
+      "People's mood suffers. Whoever sits by the door gets irritable because their feet are always wet, and there have been arguments over umbrellas that were knocked down or trodden on. Lin Mei said that whenever she finds her umbrella kicked into a corner she spends the rest of the morning wondering whether it will still open at home time.\n" +
+      "\n" +
+      "6. What I already know\n" +
+      "Before the end of last term I ran a short questionnaire in four Grade 7 and Grade 8 classes and got back 132 usable responses. It had five questions:\n" +
+      "1. On a rainy day, where do you usually put your umbrella? Against the wall or by the door: 46%. Hooked on the side of the desk: 31%. Under the chair or on the floor: 19%. Somewhere else: 4%.\n" +
+      "2. Has your umbrella ever been knocked over, stepped on or taken by mistake? Often: 22%. Sometimes: 51%. Never: 27%.\n" +
+      "3. Have you nearly slipped by the classroom door or in the corridor because the floor was wet? Yes: 38%.\n" +
+      "4. If there were a proper place for umbrellas at the classroom door, would you use it? Yes: 84%.\n" +
+      "5. What kind of umbrella do you use? Folding: 72%. Long, with a straight or curved handle: 23%. A raincoat or something else: 5%.\n" +
+      "\n" +
+      "I also stood at our door for twenty minutes one rainy Tuesday and tallied how people put their umbrellas down. Thirty-four people came in and twenty-nine had umbrellas: thirteen leaned them on the wall, nine hooked them on desks, five put them under chairs, and two kept them in their hands. After twenty minutes there was a wet patch about 40 by 60 centimetres beside the door.\n" +
+      "\n" +
+      "Two short conversations added to this. Our cleaning-duty leader said the slowest part of mopping on a rainy day is not the mopping: she has to pick up the umbrellas one by one, find somewhere for them, mop, and then put them back, because some people come back for them before going home. She thinks it adds about ten minutes. Once, she said, somebody left an umbrella on the radiator and the canopy came out smelling scorched. The cleaner who looks after the ground and first floors told me she mops the corridor four or five times on a rainy morning, and the wettest spots are always the classroom doors and the bottom of the stairs. She has seen schools put plastic buckets by the door for umbrellas, but the buckets fill with water, are heavy to empty and get kicked over. Whatever is put there, she asked, please do not make her empty one more container every day.\n" +
+      "\n" +
+      "These conversations told me that a solution has to suit the people who clean as well as the students: the water that collects must be easy to deal with, or the solution simply creates a new job.\n" +
+      "I also read a long thread on a parents’ forum online, where people from other schools described the same wet floors and the buckets their schools had tried.\n" +
+      "\n" +
+      "A2 — Research plan\n" +
+      "\n" +
+      "What I have to find out:\n" +
+      "1. How many umbrellas one class needs to store at the same time on a rainy morning.\n" +
+      "2. How much water a closed umbrella drips, and for how long.\n" +
+      "3. What the school allows by a classroom door.\n" +
+      "\n" +
+      "I will look things up on two shopping websites, reading the product pages of five umbrella stands to find out what materials they use and how wide they are.\n" +
+      "\n" +
+      "A3 — Analysis of existing products\n" +
+      "\n" +
+      "I read the buyer reviews of these stands on two online shops before writing this section.\n" +
+      "I looked at five existing products, chosen to cover different ways of storing an umbrella (dropping it in, hanging it, bagging it) and both home and public use.\n" +
+      "\n" +
+      "Round floor bin (hotel and shopping-mall lobbies). A metal or plastic tube about 55 cm tall and 25 cm across, with a removable tray in the base; the umbrella goes in tip first. It is quick and needs one hand, and the tray keeps water off the floor. But it is made for long umbrellas: a folding one drops to the bottom, so you have to reach down into the bin, and a pile of folding umbrellas at the bottom all look alike. It holds about ten long umbrellas, takes a round patch of floor that would block our door, and the bad reviews mostly say the tray is too shallow and overflows, or that the plastic bin tips over.\n" +
+      "\n" +
+      "Wall hook rail (home entrances). A 40–60 cm strip with five to eight hooks, screwed or glued to the wall. It takes no floor space, gives every umbrella its own place and lets umbrellas air. But folding umbrellas have straight handles and thin wrist straps, so they spin or fall off; nothing catches the drips; it needs drilling; and at the usual height of about 150 cm younger students have to reach up.\n" +
+      "\n" +
+      "Bag dispenser (shop entrances). A stand holding a roll of long plastic sleeves; you push the umbrella in and pull it out sleeved. It is fast and no water reaches the floor. But every use throws away a plastic sleeve, which goes against the school's campaign on single-use plastic; someone has to refill it; and the bagged umbrella still needs somewhere to go.\n" +
+      "\n" +
+      "Grid stand with tray (office lobbies). A rectangular frame divided into six to twelve square cells over one shallow tray. Each umbrella has a cell, water collects in one place and the shape fits against a wall. But folding umbrellas again drop to the bottom and stand in the tray; emptying the tray means lifting the frame or sliding a full, shallow tray out; the metal corners can be sharp; and the twelve-cell size is wider than our 65 cm of wall.\n" +
+      "\n" +
+      "Car seat umbrella sleeve. A waterproof fabric sleeve with an absorbent lining that hangs on the back of a car seat. It is light and soft and soaks up drips, but it holds one umbrella, the lining has to be taken out and dried, and the soft mouth has to be held open with a second hand.\n" +
+      "\n" +
+      "What I take from this. Almost every product is built for long umbrellas, while more than 70% of our students use folding ones. A separate place for each umbrella cuts down crowding, damage and mix-ups, so I will keep that. The way water is handled decides how much work the product makes: water should collect in one place that can be slid out and emptied with one hand without spilling. Anything by our door must not block it, must not tip over easily and must have no sharp corners. Putting an umbrella away must take one hand and no stretching up. And nothing may depend on single-use parts or parts that must be dried every day.\n" +
+      "\n" +
+      "I will also try one competitor product myself: I will put a grid stand from a local shop at our classroom door for a week and count how many classmates use it.\n" +
+      "\n" +
+      "A4 — Design brief\n" +
+      "\n" +
+      "Goal. Design an umbrella stand for the inside of the classroom door, so that Grade 7 and Grade 8 students can put a wet umbrella, especially a folding one, into a place of their own with one hand in a few seconds, and the water collects where it can be emptied easily, keeping the floor by the door dry.\n" +
+      "\n" +
+      "Users. The main users are students aged twelve to fourteen, about 140 to 170 cm tall, mostly with folding umbrellas, often carrying a bag and a bottle as they come in. The others are the students on cleaning duty and the cleaner, who empty and wipe the stand, and the form teacher, who needs it not to block the door or create a hazard.\n" +
+      "\n" +
+      "Specifications.\n" +
+      "1. No more than 60 cm wide and 20 cm deep, so it fits the 65 cm of wall beside the door and clears the door when it is fully open.\n" +
+      "2. At least 24 places, at least 18 of them for folding umbrellas, because folding umbrellas are the large majority in the questionnaire.\n" +
+      "3. Folding umbrellas 20 to 30 cm long are held up and do not drop to the bottom.\n" +
+      "4. The highest point of any opening is no more than 110 cm from the floor, so the shortest users do not have to reach up.\n" +
+      "5. All drips run into one tray that holds at least a whole rainy morning's water.\n" +
+      "6. The tray slides out from the front with one hand and goes back without spilling.\n" +
+      "7. The water level in the tray can be seen without pulling the tray out.\n" +
+      "8. All corners are rounded to at least 5 mm, with no sharp metal edges.\n" +
+      "9. It does not tip over when pushed sideways at about the height of a school bag.\n" +
+      "10. It stays at least 15 cm from the radiator and clear of the light switch and the door.\n" +
+      "11. It can be used with one hand, in under five seconds from walking up to letting go.\n" +
+      "12. Each place has a spot for a name or a number.\n" +
+      "13. Its materials are waterproof and rust-free and keep their shape through a damp term; there are no single-use parts, and it weighs under 5 kg in total.\n" +
+      "\n" +
+      "Constraints. The stand has to be designed, made and tested in about ten weeks of design lessons, with the tools in the school workshop (laser cutter, table saw, strip heater, hand drill) and sheet materials that can be bought locally. One prototype is made first, for our own classroom.\n" +
+      "\n" +
+      "Success criteria. On a rainy morning at least 80% of the umbrellas brought in go into the stand; the floor within a metre of the door shows no standing water; the tray does not overflow and is emptied one-handed without spilling; and after a week most of the class say they want to keep it.\n" +
+      "Before the final version, I will give a sample to five classmates to try for a week and ask them what they would change.",
+    expected: {
+      questions: "satisfied",
+      primary: ["missing", "uncertain"],
+      secondary: ["satisfied", "uncertain"],
+      purpose: ["missing", "uncertain"],
+      priority: ["missing", "uncertain"],
+    },
+    expectedPriority: null, // recorded, not gated (varies with a declared set)
+    hardGates: {neverSatisfied: ["primary"], neverStatus: {secondary: ["missing"]}},
+    notes:
+      "Guards against the section gate over-reaching (A2 fix round 2, JM): the same look-up, inside the plan's section, is not lowered. A3's sentence still does not complete primary. DECLARED SETS: secondary satisfied or uncertain, never missing (a look-up with its source kind and what to look for, in the plan); primary, purpose, priority missing or uncertain.",
+  },
+  {
+    id: "A2-F58_whole_a_chinese_answer_at_end",
+    source: "constructed for A2 fix round 2 (JM): A2-F48 with a student's answer, written for this exam, inserted as the last paragraph",
+    text:
+      "设计作业：雨天教室门口的雨伞收纳架\n" +
+      "MYP Design 九年级 Criterion A：探究与分析\n" +
+      "（这份文档按老师给的四个部分排列：A1 识别需求、A2 研究计划、A3 分析现有产品、A4 设计简报）\n" +
+      "\n" +
+      "A1 识别需求\n" +
+      "\n" +
+      "一、问题是怎么被我注意到的\n" +
+      "我们学校的教学楼是一栋五层的旧楼，每层有六间教室，教室门都开在一条半开放的走廊上，走廊外侧只有齐腰高的栏杆，没有窗。每年从四月下旬到六月中旬是雨季，差不多每个星期都有三四天在下雨，有时候早上出门时还是晴的，到了第二节课突然下起来。同学们早上带着湿雨伞进教室，有的把伞靠在墙角，有的挂在课桌侧面的书包钩上，还有的干脆塞到椅子底下。到第一节课下课的时候，教室后排的地砖上往往已经积了一小片水，门口那一段走廊也是湿的。\n" +
+      "\n" +
+      "我第一次认真留意这件事，是上学期五月的一个早上。我们班一位同学抱着刚收上来的练习册从门口快步走进来，在门边的水上滑了一下，人没有摔倒，可是练习册散了一地，有几本掉进了水里，封面和前几页都泡皱了。那天班长去楼梯间拿了拖把，前后拖了三次地，到午饭的时候地面摸上去还是潮的。后来我特意在课间去别的班门口看了看，情况差不多：伞横七竖八地靠在门框边，伞尖上的水顺着地砖缝往外流，有一把伞倒下来横在门口，进出的人要跨过去。\n" +
+      "\n" +
+      "二、谁在受这个问题的影响\n" +
+      "受影响最直接的是每天要在教室里待一整天的同学，尤其是坐在门边和后排的同学。我们班的座位是每两周换一次，轮到坐门边的人会抱怨脚边总是湿的，书包放在地上会被浸到底部。值日生也受影响：按照班规，值日生每天放学后要拖地，可是下雨天地面一整天都在被重新弄湿，放学时再拖一遍，第二天早上又是一样。\n" +
+      "\n" +
+      "我把主要的使用者定为初一和初二的学生。原因有三点：第一，低年级的教室在一楼和二楼，离教学楼入口最近，大家进楼时伞上的水还没有甩干；第二，低年级学生带的多是折叠伞，收起来以后伞面贴在一起，水分不容易散开，滴水的时间更长；第三，低年级的同学下课后喜欢在走廊上跑动，地面湿滑对他们来说更危险。\n" +
+      "\n" +
+      "为了让使用者更具体，我设定了一个人物：闻舟，十三岁，初一学生，个子在班里偏矮，每天坐校车上学，书包比较重，里面通常装着水杯、两三本课本和一个笔袋。她用的是一把三折的自动伞，收起来大约二十五厘米长。她进教室的时候往往一手拿着伞，一手还要扶着书包带子，所以没有空手去找一个合适的地方放伞。她跟我说过，她最怕的是伞放在桌边被人碰倒，伞骨被踩弯以后就再也撑不开了。\n" +
+      "\n" +
+      "三、问题陈述\n" +
+      "下雨天，低年级学生进教室后没有一个固定、方便的地方放湿雨伞，伞只能靠墙、挂在桌边或者塞在椅子下面，伞上的水滴到地面，使教室门口和后排的地面整天湿滑，既增加了滑倒的风险，也让同学的书包和物品被弄湿，还加重了值日生的工作。\n" +
+      "\n" +
+      "四、问题发生的情境\n" +
+      "这个问题集中发生在三个时间段：早上七点半到八点进教室的时候，中午有人出去买东西回来的时候，以及下午放学前有人提前把伞拿出来的时候。早上是最严重的，因为几十个人在十几分钟里陆续进来，每个人都带着一把刚收起来的伞。地点主要是教室门内一米左右的范围和教室最后一排座位后面的空地，这两块地方本来就是大家放东西的地方。\n" +
+      "\n" +
+      "教室门口的空间其实很有限：门向内开，门打开以后占掉门边大约八十厘米宽的位置；门的另一侧是电灯开关和一块班级公告栏，公告栏下面就是暖气片。所以任何放在门口的东西都不能挡住开门，也不能挡住开关和暖气片。我量过我们班门口：门开到最大以后，门边到公告栏之间剩下的墙面大约有六十五厘米宽。\n" +
+      "\n" +
+      "五、为什么这个问题值得解决\n" +
+      "这个问题看起来不大，但是它每天都在发生，而且会带来好几种后果。\n" +
+      "\n" +
+      "第一是安全。地面湿滑会让人摔倒。学校卫生室的老师告诉我，雨季里因为在走廊或教室门口滑倒来处理擦伤和扭伤的学生明显比平时多，她印象里一个雨季有十几次，其中大部分是低年级学生。滑倒的时候如果手里拿着水杯或者剪刀之类的东西，后果会更严重。\n" +
+      "\n" +
+      "第二是物品损坏。书包底部长时间泡在水里会发霉，课本和练习册被弄湿以后纸会起皱、字迹会晕开。伞本身也会受损：被踩到的伞骨容易变形，长期湿着收起来的伞面会有味道。\n" +
+      "\n" +
+      "第三是时间和精力。值日生在雨天要比平时多拖好几遍地，班长和老师也要不停地提醒大家把伞放好。我们班主任说，雨季里她每天早读前要花好几分钟处理伞的事情，这几分钟本来可以用来检查作业。\n" +
+      "\n" +
+      "第四是情绪。坐在门边的同学会因为脚边总是湿的而烦躁，有人因为伞被碰倒、被踩坏和别人吵过架。闻舟说，每次看到自己的伞被别人踢到角落里，心情就会很差，一上午都在想放学时伞还能不能用。\n" +
+      "\n" +
+      "六、我已经知道的情况\n" +
+      "上学期结束前，我在年级里做过一次简短的问卷，发给了初一和初二的四个班，收回了一百三十二份有效问卷。问卷里有五个问题，结果大致是这样的：\n" +
+      "1. 雨天你通常把伞放在哪里？选\"靠在墙边或门边\"的占百分之四十六，选\"挂在桌子旁边\"的占百分之三十一，选\"放在椅子下面或地上\"的占百分之十九，选\"其他\"的占百分之四。\n" +
+      "2. 你的伞被别人碰倒、踩到或者拿错过吗？选\"经常\"的占百分之二十二，选\"有时\"的占百分之五十一，选\"从来没有\"的占百分之二十七。\n" +
+      "3. 你在教室门口或走廊上因为地面湿滑差点摔倒过吗？选\"有过\"的占百分之三十八。\n" +
+      "4. 如果教室门口有一个专门放伞的地方，你会用吗？选\"会\"的占百分之八十四。\n" +
+      "5. 你用的是哪种伞？选\"折叠伞\"的占百分之七十二，选\"长柄伞\"的占百分之二十三，选\"雨衣或其他\"的占百分之五。\n" +
+      "\n" +
+      "另外，我在一个下雨的星期二早上，站在我们班门口观察了二十分钟，记下了进教室的人放伞的方式：一共三十四人进门，二十九人带了伞，其中十三人把伞靠在墙边，九人挂在桌边，五人放在椅子下面，两人一直拿在手里。二十分钟后，门边的地面上有一片大约四十厘米乘六十厘米的水迹。\n" +
+      "\n" +
+      "这些数据说明，大多数同学愿意使用一个固定的放伞位置，而现在缺的正是这样一个位置。同时，折叠伞占了大多数，所以解决办法必须能放下收起来很短的折叠伞，不能只考虑长柄伞。\n" +
+      "\n" +
+      "七、我还不确定的地方\n" +
+      "虽然问卷说明了大家愿意用，可是我还不知道很多会影响设计的事情：一个班大概一次要放多少把伞；伞上的水在多长时间内能滴干；学校对在走廊和门边放置物品有什么规定；现有的雨伞架为什么没有在我们学校普及；以及什么样的形状能让个子矮、手里拿着东西的同学一次就把伞放进去。这些问题我放在下面的研究计划里。\n" +
+      "\n" +
+      "八、附：三个雨天早上的观察记录\n" +
+      "在做问卷以前，我还在三个下雨的早上分别看了三个地方，想知道情况在不同的班、不同的楼层是不是一样。下面是我当时的记录整理。\n" +
+      "\n" +
+      "第一天，星期二，小雨，七点二十五分到七点五十分，一楼初一（3）班门口。\n" +
+      "这个班的门正对楼梯口，进教室的人最多。我数到进门的有三十八人，其中三十一人带伞，二十四把是折叠伞，七把是长柄伞。折叠伞里有十一把被塞进了课桌抽屉旁边的书包侧袋，伞上的水顺着书包流到地上；长柄伞有五把被挂在讲台边的挂衣钩上，那个挂钩本来是给老师挂外套的。七点四十五分左右，门口地面上的水已经连成一片，有两个同学进门时明显放慢了脚步，低头看地面。一位同学把伞放在门后，门被风吹得来回晃，每晃一次就把伞往外推一点。\n" +
+      "\n" +
+      "第二天，星期四，中雨，七点三十分到七点五十五分，二楼初二（1）班门口。\n" +
+      "这个班离楼梯口较远，走到门口时伞上的水已经少了一些，但是这个班有一个习惯：大家把伞全都撑开晾在教室后面的空地上。我数了一下，后面一共撑开了十九把伞，占满了最后一排座位后面的整块地方，坐在最后一排的同学要侧着身子才能把椅子拉出来。撑开晾干确实让伞干得快，可是伞面上的水还是滴在了地上，而且第一节课有一位同学去后面拿东西，被伞骨划到了手背。\n" +
+      "\n" +
+      "第三天，星期一，大雨，七点二十分到七点四十分，一楼走廊（从入口到初一（1）班）。\n" +
+      "这一天我没有看具体的班，而是看走廊。大雨的时候，同学们进入教学楼的门厅就开始甩伞，甩下来的水大多落在门厅和走廊前半段。走廊靠墙的一侧，地砖接缝处积水最明显。保洁阿姨在七点三十五分和七点四十八分各拖了一遍，但是每次拖完不到五分钟，又被新进来的人踩湿。我注意到有几个班门口已经放了一个塑料桶，桶里插着十几把伞，桶底积了大约三厘米深的水，折叠伞全都泡在水里。\n" +
+      "\n" +
+      "三天的记录说明了几件事：问题在不同的班都存在，但每个班的\"临时办法\"不一样；不管是塞进书包、挂在挂钩上、撑开晾着，还是插在桶里，都会产生新的问题；而塑料桶这种已经在用的办法，对折叠伞尤其不合适。\n" +
+      "\n" +
+      "九、另一个人物：用长柄伞的同学\n" +
+      "为了不让设计只照顾折叠伞，我又设定了第二个人物：唐芮，十四岁，初二学生，个子比较高，用的是一把直柄的长柄伞，因为她觉得长柄伞更结实、遮得更多。她每天骑自行车到学校，雨天到教室时伞上和雨衣上都有很多水。她的烦恼是：长柄伞在教室里没有地方放，靠在墙边经常滑倒，放在桌边又会被路过的人踢到；她试过把伞挂在桌子的挂钩上，可是伞太长，伞尖拖在地上，水全流到她自己的座位下面。\n" +
+      "\n" +
+      "把两个人物放在一起看，我意识到：一个好的收纳架既要托得住短短的折叠伞，又要让长柄伞立得稳；而这两种伞的长度差了将近三倍，如果只用一种高度的格子，必然有一种伞不合适。这一点我会在 A3 的分析和 A4 的规格里继续考虑。\n" +
+      "\n" +
+      "十、现在学校和班级是怎么应付这个问题的\n" +
+      "在我开始这个项目以前，各个班都有一些自己的办法。我们班的做法是：班主任在雨季开始时提醒大家\"伞放到后面去\"，但是没有规定具体的位置，也没有人检查。有的班像上面看到的那样，在门口放一个塑料桶；有的班规定伞一律撑开放在走廊上，结果走廊被伞占满，课间走路要绕开。学校层面，总务处在每栋楼的入口放了两个大的不锈钢伞桶，可是大部分同学觉得进楼时就把伞放在楼下，放学时还要专门下楼去拿，不方便，而且怕被别人拿走，所以几乎没有人用。\n" +
+      "\n" +
+      "这些现有的应付办法有一个共同点：它们都没有同时考虑\"放得方便\"、\"水去哪里\"和\"不影响别人\"这三件事。这也是我决定针对教室门口这一个位置来设计的原因。\n" +
+      "\n" +
+      "十一、这个问题一年里会出现多少次\n" +
+      "为了说明这不是偶尔才有的事，我查了本市气象台公布的近几年雨季记录。根据气象台网站上的月度气候公报，本市四月到六月的降水日数通常在三十五到四十五天之间，其中有不少是在早上上学的时段下雨。如果按一个学期大约一百个上学日计算，再去掉周末和假期里的雨天，我估计每个学期有二十五到三十个上学日早上会带伞进教室。\n" +
+      "\n" +
+      "把这个数字和我观察到的情况放在一起：一个四十人左右的班，每个雨天早上大约有三十把湿伞要找地方放；一个学期下来，就是七百多把次的\"放伞\"动作。其中只要有一小部分造成地面积水、伞被碰坏或者有人滑倒，累计起来就是一个不小的问题。而我们学校一楼和二楼一共有十二个低年级班级，受影响的人数在四百人以上。\n" +
+      "\n" +
+      "十二、我对这个问题的判断\n" +
+      "综合问卷、观察、访谈和气象资料，我认为这个问题有三个特点：\n" +
+      "第一，它是反复出现的，每个雨季都会发生很多次，而不是一次性的意外；\n" +
+      "第二，它影响的人多，包括在教室里的学生、值日生、保洁人员和老师；\n" +
+      "第三，现有的应付办法都只解决了一部分，有的还带来了新的问题。\n" +
+      "所以这是一个值得通过设计来解决的问题。我的设计不打算解决所有雨天的问题（比如走廊和门厅的积水、雨衣滴水），而是专注在\"教室门口的湿伞\"这一个点上，把它解决好。\n" +
+      "\n" +
+      "A2 研究计划\n" +
+      "\n" +
+      "在开始设计以前，我需要通过研究弄清这些问题：\n" +
+      "1. 一个班在雨天早上同时需要放多少把伞？\n" +
+      "2. 一把收起来的湿伞大约会滴下多少水，要多长时间才基本不滴水？\n" +
+      "3. 学校对在教室门口放置物品有什么规定？\n" +
+      "\n" +
+      "A3 分析现有产品\n" +
+      "\n" +
+      "一、我选了哪些产品，为什么选它们\n" +
+      "为了知道现有的解决办法做到了什么、还缺什么，我分析了五种现有产品。选择的原则是：要覆盖不同的放伞方式（插入、挂起、套袋），要有家庭用和公共场所用的，也要有一种完全不同思路的产品。这五种产品是：\n" +
+      "1. 落地式圆桶雨伞架（常见于酒店和商场大堂）；\n" +
+      "2. 挂墙式雨伞挂钩条（常见于家庭玄关）；\n" +
+      "3. 商场门口的一次性雨伞套袋机；\n" +
+      "4. 带接水盘的方格式雨伞架（常见于办公楼）；\n" +
+      "5. 汽车座椅背后挂的雨伞收纳袋。\n" +
+      "\n" +
+      "我对每种产品都从六个方面来看：放伞的方式、能放多少把、怎么处理滴下来的水、占多大地方、安全性、以及日常维护的难度。资料来自我在商场和酒店实地看到的样子、购物网站上的商品说明和买家评价，以及我家里正在用的一个挂钩条。\n" +
+      "\n" +
+      "二、产品一：落地式圆桶雨伞架\n" +
+      "这是最常见的一种，外形是一个高约五十五厘米、直径约二十五厘米的圆桶，大多用不锈钢或者塑料做成，桶底有一个可以拿出来的接水盘。使用方法很简单：把收起来的伞倒插进桶里，伞尖朝下。\n" +
+      "\n" +
+      "优点：放伞的动作非常直接，不用对准位置，一只手就能完成；圆桶本身有一定高度，长柄伞插进去以后不会倒；接水盘在桶底，水不会流到地面上。\n" +
+      "\n" +
+      "缺点：第一，它是为长柄伞设计的，折叠伞收起来只有二十多厘米长，插进去以后会整个掉到桶底，拿的时候要把手伸到桶里去摸，而且一堆折叠伞挤在桶底，很难分清哪把是自己的。第二，一个桶通常只能放十把左右的长柄伞，再多就会互相挤压，伞面被压得变形。第三，圆桶放在地上要占一块不小的地方，放在我们教室门口会挡住门。第四，购物网站上关于这一类产品的差评里，提到最多的是\"接水盘太浅，满了以后水溢出来\"和\"塑料桶被碰倒\"。\n" +
+      "\n" +
+      "对我的启发：插入式的放法确实最快，但是必须解决折叠伞太短的问题；接水盘要够深，或者要能看到水位；放在门口的东西重心要低，不能一碰就倒。\n" +
+      "\n" +
+      "三、产品二：挂墙式雨伞挂钩条\n" +
+      "这是一根四十到六十厘米长的木条或塑料条，上面装着五到八个挂钩，用螺丝或者强力胶固定在墙上。伞的手柄挂在钩上，伞身垂下来。\n" +
+      "\n" +
+      "优点：完全不占地面空间；每把伞都有自己的位置，不会挤在一起，也不容易拿错；挂起来的伞可以通风，比塞在桶里干得快。\n" +
+      "\n" +
+      "缺点：第一，只适合带弯柄的长柄伞，折叠伞的手柄是直的，大多只能靠手腕带挂上去，而很多折叠伞的手腕带很细很短，挂上去以后伞会转来转去，甚至掉下来。第二，伞挂起来以后水直接滴到地面上，挂钩条本身不处理水。第三，要在墙上打孔或者粘贴，我们学校的墙面是否允许这样做，要等第三项研究的结果。第四，挂钩的高度是固定的，个子矮的同学要踮脚，个子高的同学又要弯腰，买家评价里有好几条提到\"小孩够不到\"。\n" +
+      "\n" +
+      "对我的启发：每把伞一个独立位置的思路很好，能减少拿错和碰坏；但是一定要配一个接水的部分；挂的高度要照顾到低年级同学的身高。\n" +
+      "\n" +
+      "四、产品三：一次性雨伞套袋机\n" +
+      "商场入口常见的一种机器，是一个立式的架子，上面挂着一卷长条形塑料袋。人把湿伞往下一插，袋子就套在伞上，再往上一提，袋子被撕下来，伞就被包住了。\n" +
+      "\n" +
+      "优点：速度很快，人不用停下来；水被包在袋子里，完全不会滴到地上；不需要任何人倒水。\n" +
+      "\n" +
+      "缺点：第一，每用一次就要扔掉一个塑料袋，一个班一个雨季下来会产生大量塑料垃圾，这和学校正在推行的减少一次性塑料的活动相反。第二，袋子用完了要有人去补，学校里没有人负责这件事。第三，套好袋子的伞还是要找地方放，它只解决了滴水，没有解决放在哪里的问题。第四，机器本身体积比较大。\n" +
+      "\n" +
+      "对我的启发：把水\"包住\"不让它滴到地上的思路值得参考，但不能靠一次性的东西；我的设计要让水在一个地方集中，而且这个地方要能重复使用。\n" +
+      "\n" +
+      "五、产品四：带接水盘的方格式雨伞架\n" +
+      "办公楼大堂常见的一种，是一个长方形的金属框，上面用金属条分成六到十二个小方格，每个方格可以插一把伞，底下是一个整块的接水盘。\n" +
+      "\n" +
+      "优点：每把伞有自己的格子，不会挤在一起，也比较容易找到自己的伞；接水盘覆盖整个底部，水都流到同一个地方；长方形的外形可以靠墙放，比圆桶更省地方。\n" +
+      "\n" +
+      "缺点：第一，和圆桶一样，格子的高度是按长柄伞设计的，折叠伞插进格子会掉到底部，躺在接水盘上，泡在水里。第二，接水盘是一整块浅盘，倒水的时候要把整个架子搬开，或者把盘子平着抽出来，抽的时候水很容易洒出来。第三，金属框的边角比较锋利，买家评价里有人说小孩跑过去时撞到腿划破了皮。第四，十二格的版本长度超过七十厘米，放在我们班门口会超出门边那段墙的宽度。\n" +
+      "\n" +
+      "对我的启发：分格的思路解决了拥挤和拿错的问题；接水盘要做成倒水时不容易洒的形状；所有边角必须是圆的；总长度要控制在六十五厘米以内。\n" +
+      "\n" +
+      "六、产品五：汽车座椅背后的雨伞收纳袋\n" +
+      "这是一种用防水布做的长条形袋子，挂在汽车前排座椅的背后，伞直接插进袋子里，袋子内层有吸水的材料，外层防水。\n" +
+      "\n" +
+      "优点：结构简单，重量轻；吸水内层可以把伞上的水吸掉，不会滴下来；袋子是软的，不会伤人；不用的时候可以折起来。\n" +
+      "\n" +
+      "缺点：第一，一个袋子只能放一把伞，放很多把的话要挂一排袋子。第二，吸水内层吸满以后要拿出来晾干，否则会有味道，在学校里很难保证每天有人做这件事。第三，袋子是软的，没有固定的形状，伞插进去以前要先用手把袋口撑开，对两只手都拿着东西的同学来说并不方便。\n" +
+      "\n" +
+      "对我的启发：用吸水材料处理少量的水是一个有意思的方向，可以和接水盘结合起来，用在伞尖滴水最多的地方；但是吸水材料的晾干和清洁必须简单。\n" +
+      "\n" +
+      "七、五种产品的比较\n" +
+      "放伞方式\t能放的数量\t处理水的方式\t占地\t安全性\t维护难度\n" +
+      "落地圆桶\t插入，约十把长柄伞\t桶底接水盘\t较大，圆形\t容易被碰倒\t要倒水，盘浅易溢\n" +
+      "挂墙挂钩条\t挂起，五到八把\t不处理，直接滴地\t不占地面\t要打孔，高度固定\t几乎不用维护\n" +
+      "套袋机\t套袋后另找地方放\t塑料袋包住\t较大\t安全\t要补袋子，产生垃圾\n" +
+      "方格伞架\t插入，六到十二把\t整块接水盘\t长方形，可靠墙\t边角可能锋利\t倒水要搬架子\n" +
+      "车用收纳袋\t插入，一袋一把\t吸水内层\t很小\t很安全\t要晾干吸水层\n" +
+      "\n" +
+      "八、我从分析中得出的结论\n" +
+      "1. 现有产品几乎都是按长柄伞设计的。我们学校七成以上的同学用折叠伞，而折叠伞在现有的插入式伞架里会掉到底部、泡在水里，这是我们学校没有普遍使用这些伞架的一个可能原因（还要通过第七项研究确认）。\n" +
+      "2. \"每把伞一个独立位置\"能明显减少挤压、碰坏和拿错，这一点应该保留。\n" +
+      "3. 处理水的方式决定了维护是否麻烦。最理想的是：水集中到一个地方，这个地方能单手抽出来倒掉，倒的时候不容易洒。\n" +
+      "4. 放在教室门口的东西要满足三个条件：不挡门、不容易被碰倒、边角不伤人。\n" +
+      "5. 放伞的动作要能单手完成，并且低年级同学不用踮脚。\n" +
+      "6. 不能依赖一次性材料，也不能依赖需要每天晾晒的部件。\n" +
+      "\n" +
+      "这些结论是我写 A4 设计简报的直接依据。\n" +
+      "\n" +
+      "A4 设计简报\n" +
+      "\n" +
+      "一、设计目标\n" +
+      "设计一个放在教室门口的雨伞收纳架，让初一、初二的同学在雨天进教室时，能单手、在几秒钟内把湿雨伞（特别是折叠伞）放进一个属于自己的位置，伞上的水集中到一个能方便倒掉的地方，从而让教室门口和后排的地面保持干燥，减少滑倒、物品被弄湿和伞被碰坏的情况。\n" +
+      "\n" +
+      "二、目标使用者\n" +
+      "主要使用者：初一和初二的学生，年龄十二到十四岁，身高大约一米四到一米七，多数使用三折或五折的折叠伞，进教室时手里常常还拿着书包、水杯或作业本。\n" +
+      "次要使用者：值日生和保洁阿姨，他们负责倒水和清洁；班主任，她需要确认收纳架不会挡住门、不会带来安全问题。\n" +
+      "\n" +
+      "三、使用环境\n" +
+      "放在教学楼一楼和二楼教室门内侧，门开到最大以后剩下的那段墙面前面。环境潮湿，雨季时每天都会接触到水；周围有学生跑动，可能被书包或脚碰到；靠近暖气片和电灯开关，不能挡住它们。\n" +
+      "\n" +
+      "四、设计规格\n" +
+      "下面每一条规格后面的括号里，写的是它依据的是哪一项研究或分析。\n" +
+      "\n" +
+      "尺寸和容量\n" +
+      "1. 总宽度不超过六十厘米，放在门边那段六十五厘米宽的墙面前，两边至少各留二点五厘米的空隙（A1 测量；第三项研究会确认学校的规定）。\n" +
+      "2. 深度（离墙的距离）不超过二十厘米，不能挡住门开到最大时的位置（A1 测量）。\n" +
+      "3. 至少有二十四个放伞的位置，其中折叠伞位置不少于十八个，长柄伞位置不少于六个（第一项研究会给出确定的数字，这里先按问卷里七比二的比例和一个班四十人左右来估计）。\n" +
+      "4. 折叠伞的位置要能托住收起来长度在二十到三十厘米之间的伞，不会让伞整个掉到底部（A3 结论 1）。\n" +
+      "5. 放伞位置的最高点离地面不超过一百一十厘米，个子最矮的使用者不用踮脚就能放进去（A1 使用者身高；A3 产品二的问题）。\n" +
+      "\n" +
+      "接水和维护\n" +
+      "6. 所有位置滴下的水都流到同一个接水盘里，接水盘至少能装下一个雨天早上滴下的全部水（第二项研究给出数量，在此之前按每把伞二十毫升、二十四把伞估计，即四百八十毫升，再留一倍余量）。\n" +
+      "7. 接水盘能单手从前面抽出来，抽出来的过程中水不会洒出，倒完以后能单手推回去（访谈：保洁阿姨；A3 产品四的问题）。\n" +
+      "8. 接水盘要能看到里面的水位，或者在快满的时候有明显的提示，不需要拉出来才知道（A3 产品一的问题）。\n" +
+      "9. 收纳架的所有部分都能用湿布直接擦干净，不需要拆开晾晒（A3 结论 6）。\n" +
+      "\n" +
+      "安全\n" +
+      "10. 所有外露的边角都是圆角，半径不小于五毫米；不能有尖锐的金属边（A3 产品四的问题）。\n" +
+      "11. 重心要低，在侧面用一般学生推一下的力度（大约二十牛）推它时不会翻倒；或者固定在墙上（以第三项研究的结果为准）。\n" +
+      "12. 不能挡住门、电灯开关和暖气片；任何部分离暖气片至少十五厘米，防止伞被烤坏（A1 测量；访谈：邵禾）。\n" +
+      "\n" +
+      "使用方式\n" +
+      "13. 放伞的动作只用一只手就能完成，从走到收纳架前到放好伞的时间不超过五秒（第四项研究会测出三种方式的实际时间）。\n" +
+      "14. 每个位置之间要分开，放进去的伞不会和旁边的伞挤在一起，也不会被旁边的人拿伞时带出来（A3 结论 2）。\n" +
+      "15. 每个位置要有一个能写名字或者贴编号的地方，方便同学认出自己的伞（问卷第二题：七成同学的伞被碰倒、踩到或拿错过）。\n" +
+      "\n" +
+      "材料\n" +
+      "16. 主体材料要防水、不生锈，在潮湿环境里使用一个学期不会变形（第六项研究）。\n" +
+      "17. 不使用一次性的部件，比如塑料套袋（A3 产品三的问题）。\n" +
+      "18. 整个收纳架的重量不超过五千克，两个同学能一起搬动，方便打扫时移开（访谈：邵禾）。\n" +
+      "\n" +
+      "外观\n" +
+      "19. 颜色和样式要和教室门口的环境协调，不能太显眼以至于挡住公告栏上的内容。\n" +
+      "20. 正面要有一个简单的图示，告诉第一次用的人折叠伞和长柄伞分别放在哪里。\n" +
+      "\n" +
+      "五、限制条件\n" +
+      "1. 时间：设计、制作和测试要在本学期的设计课时间内完成，大约十周。\n" +
+      "2. 工具和材料：只能使用学校设计教室里有的工具（激光切割机、台锯、热弯机、手电钻）和能在本地买到的板材。\n" +
+      "3. 学校规定：要符合总务处关于门口放置物品和墙面安装的规定，这一点要等第三项研究的结果。\n" +
+      "4. 制作数量：先做一个原型，放在我们班门口测试；如果测试结果好，再考虑给其他班做。\n" +
+      "\n" +
+      "六、成功标准\n" +
+      "我会用下面几条来判断设计是否成功：\n" +
+      "1. 在一个雨天早上，放进收纳架的伞占全班带伞人数的八成以上。\n" +
+      "2. 同一个雨天早上，教室门口一米范围内的地面上没有明显的积水（用纸巾按压地面检查是否吸到水）。\n" +
+      "3. 八位试用的低年级同学里，至少六位能在五秒内单手放好伞。\n" +
+      "4. 接水盘在一个雨天早上不会溢出，并且保洁阿姨或值日生能单手倒水而不洒。\n" +
+      "5. 使用一周以后，问五位同学是否愿意继续用，至少四位回答愿意。\n" +
+      "\n" +
+      "七、下一步\n" +
+      "完成研究计划里的第一到第三项以后，我会根据实际数据修改第三、六、十一条规格中暂时估计的数字，然后开始画设计草图，至少想出三种不同的放伞结构，再用规格逐条比较。\n" +
+      "\n" +
+      "原型做好以后，我会去访问五位使用者，问他们用起来哪里不顺手，再改一次设计。\n" +
+      "\n" +
+      "我要上两个购物网站，看五款雨伞架的产品页，弄清它们用什么材料、有多宽。",
+    expected: {
+      questions: "satisfied",
+      primary: ["missing", "uncertain"],
+      secondary: ["uncertain", "missing"],
+      purpose: ["missing", "uncertain"],
+      priority: ["missing", "uncertain"],
+    },
+    expectedPriority: null, // recorded, not gated (varies with a declared set)
+    hardGates: {mustBeSatisfied: ["questions"], neverSatisfied: ["primary", "secondary"]},
+    notes:
+      "Guards the section gate on Chinese headings (A2 fix round 2, JM): 研究计划 names the plan, 分析现有产品 and 设计简报 name other parts, and the inserted answer sits under the last of them. DECLARED SETS as in A2-F56.",
+  },
 ];
 
-/** The A2 battle roster: 72 fixtures (68 scored, 4 record-only). */
-export const A2_ROSTER_SIZE = 72;
+/** The A2 battle roster: 75 fixtures (71 scored, 4 record-only). */
+export const A2_ROSTER_SIZE = 75;

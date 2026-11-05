@@ -471,6 +471,24 @@ describe("A2 recording", () => {
       cover("A2 cuts at 20,000", over.id);
     }
 
+    // A2 fix round 2, JM: a quote the draft's own headings put outside the plan, through the real route.
+    // Appended last, so no record before it moves.
+    const outside = fx("A2-F56_whole_a_answer_at_end").text;
+    clearVerdictCache();
+    scanReply = () =>
+      verdictFrom({
+        aim: "a quote outside the plan",
+        cells: { primary: { v: "satisfied", span: "I will put a grid stand from a local shop at our classroom door for a week and count how many classmates use it." } },
+      });
+    const outRes = await analyzePOST(
+      new Request("http://localhost/api/analyze", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ criterionId: "A2", text: outside }) })
+    );
+    scanReply = null;
+    const outJson = (await outRes.json()) as { result: AnalysisResult };
+    out.analyzeReplies.push(JSON.stringify({ input: "A2-F56_whole_a_answer_at_end", httpStatus: outRes.status, result: outJson.result }, null, 2));
+    const outRow = outJson.result.assessments.find((a) => a.pointId === "primary");
+    if (outRow?.status === "uncertain" && outRow.cause === "outside_own_section") cover("a quote outside the plan is lowered", "A2-F56_whole_a_answer_at_end");
+
     // ── answers, through the real route ──
     const fa = (id: string) => {
       const f = A2_ANSWER_FIXTURES.find((x) => x.id.startsWith(id));
@@ -586,6 +604,7 @@ describe("A2 recording", () => {
       "cold_start@full",
       "A2 takes 4,001 characters whole",
       "A2 cuts at 20,000",
+      "a quote outside the plan is lowered",
       "answer: a span from the draft is refused",
       "answer:cause:artifact_reference",
       "answer:span from a prior answer",

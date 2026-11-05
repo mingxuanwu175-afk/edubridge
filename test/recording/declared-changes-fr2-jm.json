@@ -1,0 +1,38 @@
+{
+  "_note": "A2 fix round 2, JM: the host's section gate. One scenario through the real analyze route, appended last: A2-F56 with a verdict quoting A3's sentence as primary, lowered to uncertain with the cause outside_own_section. One more scan request, one more analyze reply, meta.scanCalls 21 -> 22, and one coverage line. No earlier record moves. Read and judged expected before this file was written; counted against the commit before it.",
+  "base": "HEAD",
+  "changes": [
+    {
+      "why": "A2 fix round 2, JM: the host's section gate. One scenario through the real analyze route, appended last: A2-F56 with a verdict quoting A3's sentence as primary, lowered to uncertain with the cause outside_own_section. One more scan request, one more analyze reply, meta.scanCalls 21 -> 22, and one coverage line. No earlier record moves. Read and judged expected before this file was written; counted against the commit before it.",
+      "count": {
+        "test/recording/a2-recording.txt": 1
+      },
+      "from": "21",
+      "to": "22"
+    },
+    {
+      "why": "A2 fix round 2, JM: the host's section gate. One scenario through the real analyze route, appended last: A2-F56 with a verdict quoting A3's sentence as primary, lowered to uncertain with the cause outside_own_section. One more scan request, one more analyze reply, meta.scanCalls 21 -> 22, and one coverage line. No earlier record moves. Read and judged expected before this file was written; counted against the commit before it.",
+      "addedRecords": true,
+      "section": "^scan\\.requests",
+      "count": {
+        "test/recording/a2-recording.txt": 1
+      }
+    },
+    {
+      "why": "A2 fix round 2, JM: the host's section gate. One scenario through the real analyze route, appended last: A2-F56 with a verdict quoting A3's sentence as primary, lowered to uncertain with the cause outside_own_section. One more scan request, one more analyze reply, meta.scanCalls 21 -> 22, and one coverage line. No earlier record moves. Read and judged expected before this file was written; counted against the commit before it.",
+      "addedRecords": true,
+      "section": "^analyze\\.replies",
+      "count": {
+        "test/recording/a2-recording.txt": 1
+      }
+    },
+    {
+      "why": "A2 fix round 2, JM: the host's section gate. One scenario through the real analyze route, appended last: A2-F56 with a verdict quoting A3's sentence as primary, lowered to uncertain with the cause outside_own_section. One more scan request, one more analyze reply, meta.scanCalls 21 -> 22, and one coverage line. No earlier record moves. Read and judged expected before this file was written; counted against the commit before it.",
+      "line": "a quote outside the plan is lowered  <-  A2-F56_whole_a_answer_at_end",
+      "side": "working",
+      "count": {
+        "test/recording/a2-recording.txt": 1
+      }
+    }
+  ]
+}
