@@ -548,3 +548,16 @@ From R41, registered by the Batch 12 truth check. The footer's first clause, "No
 | `ui.footer.session_note` | What you paste is sent to an AI to be checked; this tool doesn't save it in a database. Your session is kept in this browser only. | R41: say only what's true. The text is sent to an AI; the tool has no database (only a temporary in-memory cache on the server and session storage in the browser); the last sentence is Batch 12's R24 line, unchanged |
 
 **If any line trips a test, or you find a line that doesn't match what the code really does, stop and report; do not edit the wording yourself.** The line still gets the per-line truth check before landing; it reaches no prompt (the builder confirms by grep of the prompt builders).
+
+
+---
+
+## Batch 13 · A2 fix round 2, the line outside the research plan (R34) — **approved (the product owner chose the first version in the builder's chat on 2026-11-05; both languages)**
+
+From the real-model walk: with an answer inserted at the end of a whole Criterion A, a scan completed a checkpoint on a sentence from A3. The host now checks the quote's position against the draft's own headings; this line shows only in that case. It shows only on the scan path, so "detected" holds, and it says "the draft you scanned" because the student may have edited since. Chinese: `docs/copy_batches_zh.md`, 第十三批.
+
+`content/feedback/A2.json` › `rationale.en`
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `by_cause.*.outside_own_section` | Something that might count for this checkpoint was detected, but it's outside the research plan section of the draft you scanned, so this checkpoint isn't confirmed yet. | says only what the host checked: every occurrence of the quote sits under another part's heading, in a draft that names its plan |
