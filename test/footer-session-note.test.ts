@@ -16,4 +16,18 @@ describe("the footer's session line (A2 fix round 2, V6)", () => {
     expect(en).toContain("in this browser");
     expect(zh).toContain("这个浏览器");
   });
+
+  // A2 fix round 2, V12 (R41): the old first clause denied any server storage, but the
+  // text goes to an AI and warm instances cache verdicts quoting it. The line now says
+  // what happens, and the tool has no database (two readers searched, 2026-11-05).
+  it("says the text goes to an AI and is not saved in a database, no longer that a server never holds it", () => {
+    const en = getUiCopy("en").footer.session_note;
+    const zh = getUiCopy("zh").footer.session_note;
+    expect(en).toContain("sent to an AI");
+    expect(en).toContain("doesn't save it in a database");
+    expect(en.toLowerCase()).not.toContain("stored on a server");
+    expect(zh).toContain("发给 AI 判断");
+    expect(zh).toContain("不把它存进数据库");
+    expect(zh).not.toContain("不会存储到任何服务器");
+  });
 });

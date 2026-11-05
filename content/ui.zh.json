@@ -170,7 +170,7 @@
   },
   "footer": {
     "about_standards_label": "关于标准",
-    "session_note": "你粘贴的内容不会存储到任何服务器。会话只存在于这个浏览器里。"
+    "session_note": "你粘贴的内容会发给 AI 判断，本工具不把它存进数据库。会话只存在于这个浏览器里。"
   },
   "selector": {
     "collapsed": "按官方 MYP Design 标准检查",

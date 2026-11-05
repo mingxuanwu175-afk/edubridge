@@ -246,7 +246,8 @@ export async function runTeacherCheck(input: {
         const raw = parsed.data as TeacherVerdict;
         const result: TeacherCheck = { state: "judged", ...settle(pack, text, raw), raw };
         // ids, statuses and counts only — never student text: the footer tells
-        // students nothing they paste is stored on a server.
+        // students this tool doesn't save what they paste in a database, and a
+        // platform log is a store too.
         console.info(
           "[teacher] judged",
           `${pack.task_id}/${pack.criterion_id}@${pack.version}`,
