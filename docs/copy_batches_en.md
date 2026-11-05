@@ -534,3 +534,17 @@ Rows marked "shared" also show on A1 (they fix a fault in code both boards use);
 | `ui.checklist.delta_line_template` (new key) | {label} {items} | the same family: the space after the "newly complete" and "confirmed last time" prefixes |
 
 **If any line trips a test, or you find a line that doesn't match what the code really does, stop and report; do not edit the wording yourself.** Each line still gets the per-line truth check before landing; none of it reaches a prompt (the builder confirms by grep of the prompt builders).
+
+---
+
+## Batch 12b · A2 fix round 2, footer (R41) — **approved (the product owner replied 「1」 in the architect chat on 2026-10-26, choosing exactly the line below, word for word)**
+
+From R41, registered by the Batch 12 truth check. The footer's first clause, "Nothing you paste here is stored on a server", is not true: the draft is sent to an AI to be judged, and while a server instance is warm it keeps the last ~200 verdicts in memory, quotes from the draft included (the caches in `lib/ai/cache.ts` and `lib/ai/teacher.ts`). Removing the cache would not make it true either, so the words change and the code does not. Chinese: `docs/copy_batches_zh.md`, 第十二批之二. Run through the same ban lists as `lib/redlines.ts`, with 0 hits.
+
+`content/ui.json` (shared, A1 shows it too)
+
+| key | new text (verbatim) | why |
+|---|---|---|
+| `ui.footer.session_note` | What you paste is sent to an AI to be checked; this tool doesn't save it in a database. Your session is kept in this browser only. | R41: say only what's true. The text is sent to an AI; the tool has no database (only a temporary in-memory cache on the server and session storage in the browser); the last sentence is Batch 12's R24 line, unchanged |
+
+**If any line trips a test, or you find a line that doesn't match what the code really does, stop and report; do not edit the wording yourself.** The line still gets the per-line truth check before landing; it reaches no prompt (the builder confirms by grep of the prompt builders).
