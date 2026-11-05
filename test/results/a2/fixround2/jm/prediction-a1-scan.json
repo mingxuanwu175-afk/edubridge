@@ -1,0 +1,26 @@
+{
+  "battle": "a1-scan",
+  "batch": "A2 fix round 2, JM (judgment change: the host's section gate, A2 only by declaration; prompt, schema to the model and model unchanged)",
+  "writtenBeforeFiring": true,
+  "runs": 3,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; a broken gate, or a pass that would need the product owner's ruling, stops the batch and goes to him directly; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 25 s attempt timeout or the 27 s deadline stops the batch and goes to him (R48)",
+  "goLive": "the product owner, 2026-11-05: if all three families hold every gate, go live with no further word from him",
+  "runner": "test/regression.test.ts (merge is shared code; A1 declares no section gate)",
+  "predictions": {
+    "degraded": 0,
+    "scanCalls": 48,
+    "gates": {
+      "verdict points >= 77/85, every run": "pass",
+      "FP_GATE false-positive satisfied = 0": "pass",
+      "F2 and F8 exact 5/5": "pass",
+      "per-fixture hard gates": "pass",
+      "priority (A) and (B)": "pass",
+      "star-2 disallowed flips = 0": "pass"
+    },
+    "meanEstimate": "82-84 (transcribed only)",
+    "outsideControlColumn": "0-3 of 255 cell-runs (recorded only)"
+  },
+  "controlColumn": "fixround4 prediction-sets scan column ∪ regression-2026-09-29T10-26-56-608Z.json",
+  "risk": "F10_survey_attribution.evidence came back uncertain on 2 of 45 runs on this model, each a hard-gate break; the chance over three runs is about one in eight. If it does, the batch stops and the product owner rules",
+  "attribution": "A1's recordings and replay are unchanged by this fix; its requests are measured byte-identical at f2c8c88, 8da84c6 and ee259a6"
+}

@@ -665,3 +665,47 @@ The architect relayed the product owner's request to drop unnecessary tests and 
 - **R52.** Skip never reaches the next scan's request (`state.skipped` has no writer), so a skipped row comes back unfinished after a re-scan, although the dialog says it stays skipped (also on live). A1 too.
 - **R53.** `lib/label-only.ts` also fires on a heading cell with a tab ("Primary Research\t\t" on its own row); V1's order wanted standalone headings left alone. It shows only when the model reports the half absent.
 - **Recorded without a number:** `truncateInput` can leave a lone surrogate at the cut (also on live; the effect on the API call was not tested); on a 375-wide phone the paste screen's heading may wrap (calculated, not rendered).
+
+## The product owner's second word on the walk's finding (2026-11-05, in the builder's chat)
+
+Asked whether to go live and put the false Complete in the next round, or fix it first, he typed 「修」.
+
+Then, in one set of questions: the question on how to fix it he left without a preference, so the builder took its recommended way; on the new line he chose the first version, in both languages; on going live he chose 「全过就上线」 (all three families hold every gate: go live with no further word; a broken gate, or a pass that needs his ruling: stop and ask). He confirmed the new architect session is his.
+
+**This replaces the go-live condition in his earlier sentence.** R49 stays the next round's first item.
+
+The architect had no objection to the fix and added: the rule is pack data with no board named in the code, so another board adds only a declaration; R54 below; R51 and R52 go in the next round beside R49, to be fixed without widening, on the product owner's word.
+
+## JM · the fix: the section gate (R34)
+
+**The defect.** See the walk above: with an answer at the end of a whole Criterion A, the model completes primary on a sentence from A3, 7 of 10 scans. Repair by the project's order: root cause is the model's reading, and a general prompt rule has lost four times; so a deterministic reconciliation in the merge.
+
+**The rule** (`lib/section-gate.ts`, `lib/merge.ts`, declared in `judgment_rules.section_gate`):
+- A satisfied verdict is lowered to uncertain, with the new cause `outside_own_section`, only when the draft has a heading for the board's own part and every occurrence of the quote sits under a heading naming another part. The row's lit dots become unclear.
+- Headings are short lines of their own, never table rows or sentences. They are read by part label (`A2`, `A ii`, `Criterion A iii:`) or by name, in English and Chinese. "A4 paper" stays a material.
+- Unsure always means no change. Carry runs after it, so an answer the student confirmed and inserted anywhere keeps its tick.
+- A1 declares no gate; its recordings and replay do not change.
+
+**Registered: R54.** A whole draft with no heading for its research plan is not covered, so the false Complete can still occur there. Trigger: a persona or a real student pasting one.
+
+**Copy.** Batch 13 (`by_cause.*.outside_own_section`), the line the product owner chose, in both languages.
+
+**Checks.**
+- Replayed offline through the real function and A2's declaration, the gate lowers **0 of the 1,594 satisfied cells** of JL, JA and battle 3's accepted record, and catches the walk's sentence.
+- Three new scan exams, built from A2-F45 and A2-F48 with an answer inserted (`A2-F56`, `F57`, `F58`); overlap checked as before: 0 runs of 4+ words shared with the persona drafts, no run of 6+ with the library beyond official wording and numbering.
+- The roster is now 75, scored cells 355, the pass line 320.
+- Recording: one scenario appended through the real route, declared in `test/recording/declared-changes-fr2-jm.json`; no earlier record moves, and the other three recordings do not change.
+- The full suite passes (2,932 tests, 10 skipped); `tsc` is clean.
+
+## JM · predictions (written before firing; also `test/results/a2/fixround2/jm/prediction-*.json`)
+
+- **A2 scan ×3** (75 exams): zero degraded; 219 scan calls; every gate on every run, the line 320 of 355; score 342–352 a run. The three new exams as in the prediction file; on F56, primary lowered with the new cause on most runs.
+- **A2 boundary ×3** (11 inputs): zero degraded; 21 calls; every gate.
+- **A1 scan ×3:** zero degraded; 48 calls; every gate; mean about 82–84, transcribed only; 0–3 of 255 cell-runs outside the control column.
+- **Named risks, both unchanged by this fix.** `A2-F29m.purpose` (R49; 1 of 15 runs, so roughly one in five over three runs). `F10.evidence` on A1 (2 of 45 runs, so about one in eight over three runs). Either one breaks a gate: the batch stops and the product owner rules, with no re-fire of my own.
+- **Attribution.** The prompt, the schema sent to the model and the model do not change, so the earlier exams' requests are JL's and a difference from JL is the model's sampling. The replay shows the gate lowers none of their recorded quotes.
+
+**Order and commands.** A2 scan, then boundary, then A1, each only if the last held. Records and meters go to `test/results/a2/fixround2/jm/`.
+- `BENCH_COLUMN=fr2-jm-a2-scan BENCH_METER_OUT=test/results/a2/fixround2/jm/a2-scan.meter.jsonl RUN_A2_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-regression.test.ts`
+- `BENCH_COLUMN=fr2-jm-a2-boundary BENCH_METER_OUT=test/results/a2/fixround2/jm/a2-boundary.meter.jsonl RUN_A2_BOUNDARY=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-boundary-regression.test.ts`
+- `BENCH_COLUMN=fr2-jm-a1-scan BENCH_METER_OUT=test/results/a2/fixround2/jm/a1-scan.meter.jsonl RUN_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/regression.test.ts`

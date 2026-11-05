@@ -1,0 +1,39 @@
+{
+  "battle": "a2-scan",
+  "batch": "A2 fix round 2, JM (judgment change: the host's section gate, A2 only by declaration; prompt, schema to the model and model unchanged)",
+  "writtenBeforeFiring": true,
+  "runs": 3,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; a broken gate, or a pass that would need the product owner's ruling, stops the batch and goes to him directly; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 25 s attempt timeout or the 27 s deadline stops the batch and goes to him (R48)",
+  "goLive": "the product owner, 2026-11-05: if all three families hold every gate, go live with no further word from him",
+  "runner": "test/a2-regression.test.ts (75 fixtures, four record-only)",
+  "predictions": {
+    "degraded": 0,
+    "scanCalls": 219,
+    "scanCallsWhy": "75 x 3, minus the six of the two low-information fixtures",
+    "gates": {
+      "score >= 320 of 355, every run": "pass",
+      "FP gate = 0": "pass",
+      "hard gates, the three new exams' included": "pass",
+      "exact (A2-F3c)": "pass",
+      "tripwires": "pass",
+      "low information": "pass",
+      "priority (A)": "pass",
+      "no disallowed flip": "pass"
+    },
+    "scoreEstimate": "342-352 a run: the 68 earlier scored fixtures as in JL (331-335 of 340), the 3 new ones 13-15 of 15",
+    "newExams": {
+      "A2-F56_whole_a_answer_at_end": "questions satisfied; primary uncertain or missing, usually uncertain, lowered by the gate with the cause outside_own_section (the model said satisfied on 7 of 10 such scans); secondary uncertain or missing, never satisfied; purpose and priority missing or uncertain",
+      "A2-F57_whole_a_answer_in_plan": "questions satisfied; secondary satisfied or uncertain, never missing; primary uncertain or missing; purpose and priority missing or uncertain",
+      "A2-F58_whole_a_chinese_answer_at_end": "questions satisfied; primary and secondary never satisfied; purpose and priority missing or uncertain"
+    },
+    "risk": {
+      "A2-F29m.purpose": "R49, unchanged by this fix: a false satisfied on 1 of the 15 runs on byte-identical requests. A flip breaks the star-2 rule, with roughly a one-in-five chance over three runs. If it does, the batch stops and the product owner rules",
+      "A2-F27.purpose": "missing breaks a hard gate (1 of 24 runs)",
+      "A2-F47.priority and A2-F49": "the whole-draft gates held in JL; F49 has no plan heading, so the section gate does not cover it (R54)"
+    },
+    "sectionGate": "replayed offline over the 1,594 satisfied cells of JL, JA and battle 3's accepted record, it lowers none; so on the earlier exams a difference from JL is the model's sampling, not the gate",
+    "timing": "every scan within 25 s; the slowest listed from the record's durationsMs; JL's slowest was 14.8 s"
+  },
+  "varianceBase": "JL (332, 331, 335 of 340; the one flip on A2-F29m.purpose) and JA",
+  "attribution": "the prompt, the schema sent to the model and the model are unchanged: A2's recording changes only by one appended scenario, and its prompt hashes do not move. The 72 earlier exams send the requests they sent in JL; the three new exams are the only new requests. A broken gate stops the batch either way"
+}

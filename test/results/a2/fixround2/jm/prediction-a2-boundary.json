@@ -1,0 +1,19 @@
+{
+  "battle": "a2-boundary",
+  "batch": "A2 fix round 2, JM (judgment change: the host's section gate, A2 only by declaration; prompt, schema to the model and model unchanged)",
+  "writtenBeforeFiring": true,
+  "runs": 3,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; a broken gate, or a pass that would need the product owner's ruling, stops the batch and goes to him directly; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 25 s attempt timeout or the 27 s deadline stops the batch and goes to him (R48)",
+  "goLive": "the product owner, 2026-11-05: if all three families hold every gate, go live with no further word from him",
+  "runner": "test/a2-boundary-regression.test.ts (11 inputs)",
+  "predictions": {
+    "degraded": 0,
+    "scanCalls": 21,
+    "gates": {
+      "a2BoundaryGateFailures empty for every observation": "pass"
+    },
+    "recordedOnly": "as in JL. B-A2-20001-chars quotes from its plan, which sits under its own heading, so the gate leaves it satisfied"
+  },
+  "varianceBase": "JL's boundary battle, every gate held",
+  "attribution": "requests unchanged since JL; only the merge step changed, and it declares no effect where the quote is in the plan"
+}
