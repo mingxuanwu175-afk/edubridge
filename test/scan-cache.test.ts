@@ -47,6 +47,16 @@ describe("the version reaches the key through the real chain", () => {
   // version from the pack to the key.
   const src = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 
+  // A2 fix round 2, L: only a cap the board itself declares reaches the key. Passing the
+  // resolved limit would put A1's 4,000 in its key and re-judge A1's open tabs at the deploy.
+  it("the page passes only the board's declared cap, so A1 passes none and keeps its key", () => {
+    expect(src("app/page.tsx")).toMatch(/charLimit=\{pack\.criterion\.input_char_limit\}/);
+    expect(getContentPack("A1")!.criterion.input_char_limit).toBeUndefined();
+    expect(getContentPack("A2")!.criterion.input_char_limit).toBe(20_000);
+    const a1Key = scanCacheKey("3", body, getContentPack("A1")!.criterion.input_char_limit);
+    expect(a1Key).toBe(JSON.stringify({ contentVersion: "3", body }));
+  });
+
   it("the page passes the pack's content_version to the screen", () => {
     expect(src("app/page.tsx")).toMatch(/contentVersion=\{pack\.criterion\.content_version\}/);
     expect(getContentPack("A1")!.criterion.content_version).toMatch(/\S/);
