@@ -1349,8 +1349,9 @@ export function useQuickCheck(
 
       // J3① client layer: identical full request state replays the identical
       // response — same text, same judgment, zero latency, zero tokens —
-      // under the same content version only (fix round 2, item 4).
-      const cacheKey = scanCacheKey(contentVersion, body);
+      // under the same content version only (fix round 2, item 4), and the same
+      // cap where the board declares one (A2 fix round 2, L).
+      const cacheKey = scanCacheKey(contentVersion, body, initial.charLimit);
       const hit = cachedScan(cacheKey);
       // A2 fix round 2, V2: the text this scan reads, cut where the route cuts it:
       // the board's own cap, which the page passes (A2: 20,000), or the site-wide

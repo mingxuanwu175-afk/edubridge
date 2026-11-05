@@ -27,6 +27,18 @@ describe("scanCacheKey", () => {
   it("a key written before this change (the body alone) never matches a new one", () => {
     expect(scanCacheKey("3", body)).not.toBe(JSON.stringify(body));
   });
+
+  // A2 fix round 2, L: A2's cap moved from 4,000 to 20,000 with no version bump.
+  it("a board's own cap joins the key, so a scan stored under the old cap is a miss", () => {
+    const beforeTheCap = scanCacheKey("3", body);
+    expect(scanCacheKey("3", body, 20_000)).not.toBe(beforeTheCap);
+    expect(scanCacheKey("3", body, 20_000)).toBe(scanCacheKey("3", { ...body }, 20_000));
+    expect(scanCacheKey("3", body, 20_000)).not.toBe(scanCacheKey("3", body, 30_000));
+  });
+
+  it("a board with no cap of its own keeps exactly the key it had", () => {
+    expect(scanCacheKey("3", body, undefined)).toBe(JSON.stringify({ contentVersion: "3", body }));
+  });
 });
 
 describe("the version reaches the key through the real chain", () => {
@@ -46,7 +58,7 @@ describe("the version reaches the key through the real chain", () => {
 
   it("the hook keys the scan cache with it, and never with the body alone", () => {
     const hook = src("hooks/useQuickCheck.ts");
-    expect(hook).toMatch(/const cacheKey = scanCacheKey\(contentVersion, body\);/);
+    expect(hook).toMatch(/const cacheKey = scanCacheKey\(contentVersion, body, initial\.charLimit\);/);
     expect(hook).not.toMatch(/cacheKey = JSON\.stringify\(body\)/);
   });
 });

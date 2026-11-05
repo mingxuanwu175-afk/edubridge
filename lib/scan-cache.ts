@@ -17,7 +17,13 @@
  *
  * The version travels as an opaque string the server page passes down; the
  * client still never reads criterion content (architecture invariant 1).
+ *
+ * A2 fix round 2, L: a board's own cap joins the key when it declares one. The
+ * body carries the whole draft but not the cap, and the cap moved without a
+ * version bump, so a tab open across that deploy would otherwise replay a scan
+ * that read 4,000 characters under a page saying 20,000. A board with no cap of
+ * its own keeps the key it always had, so A1's replays are untouched.
  */
-export function scanCacheKey(contentVersion: string, body: unknown): string {
-  return JSON.stringify({ contentVersion, body });
+export function scanCacheKey(contentVersion: string, body: unknown, charLimit?: number): string {
+  return JSON.stringify(charLimit === undefined ? { contentVersion, body } : { contentVersion, charLimit, body });
 }
