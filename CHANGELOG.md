@@ -4,6 +4,24 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### A2 FIX ROUND 2: whole Criterion A pastes, and what the walk found (2026-11-05)
+
+Ledger: docs/A2_fixround2_battles.md
+
+**Sources.** The architect's order `docs/A2_fixround2_order.md` (second version) and V12. Closing report: `docs/A2_fixround2_closing_report.md`.
+
+**Release.** The product owner typed each step in the builder's chat: on 2026-10-26, about 02:07, the release with five consents; on 2026-11-05, 18:36, V12 and his ruling on JL's A2 scan; then 「修」 and 「全过就上线」.
+
+**What changed:**
+- **A2's scan limit is now 20,000 characters** (L); A1 stays at 4,000. A board may declare its own cap in its pack. Twelve new scan exams; the 20,001-character boundary input.
+- **A quote outside the research plan no longer completes a checkpoint** (JM, R34): a deterministic gate in the merge, declared in the pack (`judgment_rules.section_gate`), new cause `outside_own_section`, new line in batch 13. Found by the one real-model walk: with an answer inserted at the end, a sentence from A3 came back as complete primary research on 7 of 10 scans. Three more exams.
+- **V1–V12:** the label-only line, the picture-caption notice, the demo lines, the missing-quote line, the miss card's wording, the footer (twice), the all-confirmed close, stray spaces after Chinese colons, the Summary keeping an earlier answer, the per-answer English reminder, and the all-done card's button test. V3, V5, V6, V8, V9, V10 and V12 reach A1.
+- **Correction, fixed before release:** the client's scan cache key now holds a board's own cap, so a tab open across the deploy can't replay a 4,000-character scan. The first attempt (`4a78f40`) also changed A1's key and said it didn't; `5888760` fixed it.
+
+**Battles.** JM on `f008d83`: A2 scan 348, 349, 347 of 355; A2 boundary every gate; A1 scan 83, 83, 82 of 85; every gate held in all three. JL before it: the A2 scan broke ★2 on `A2-F29m.purpose` and counts as passed by his ruling (R49); A1's break on `F10.evidence` was settled by a confirmation battle declared in advance.
+
+**Registered, next round first:** R49, R51, R52. Also R54: a whole draft with no plan heading is not covered by the new gate.
+
 ### A2 FIX ROUND 1: what seven AI testers hit on A2, fixed or registered (2026-10-23)
 
 Ledger: docs/A2_fixround1_battles.md

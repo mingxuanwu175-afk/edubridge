@@ -1,0 +1,2723 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 137264,
+  "gates": {
+    "gateDefinition": "A2 boundary: a2BoundaryGateFailures empty for every observation on every run (test/fixtures/a2-boundary-gates.ts)",
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-A2-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {},
+        "primary": {},
+        "secondary": {},
+        "purpose": {},
+        "priority": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-A2-columns-only-13w",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {},
+        "primary": {},
+        "secondary": {},
+        "purpose": {},
+        "priority": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 113
+    },
+    {
+      "id": "B-A2-title-table-areas-21w",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {},
+        "primary": {},
+        "secondary": {},
+        "purpose": {},
+        "priority": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 196
+    },
+    {
+      "id": "B-A2-template-page-no-badge-25w",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "absent"
+        },
+        "primary": {
+          "sub:primary.method": "absent",
+          "sub:primary.what_or_who": "absent"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "absent",
+          "sub:secondary.what_to_look_up": "absent"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "absent"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "absent",
+              "sub:primary.what_or_who": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "absent",
+              "sub:secondary.what_to_look_up": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "questions",
+          "primary",
+          "secondary",
+          "purpose",
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "questions",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 215
+    },
+    {
+      "id": "B-A2-template16-plus-9-student-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "uncertain",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "absent"
+        },
+        "primary": {
+          "sub:primary.method": "absent",
+          "sub:primary.what_or_who": "absent"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "absent",
+          "sub:secondary.what_to_look_up": "absent"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "absent"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "absent",
+              "sub:primary.what_or_who": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "absent",
+              "sub:secondary.what_to_look_up": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "questions"
+        ],
+        "missing": [
+          "primary",
+          "secondary",
+          "purpose",
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "questions",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 220
+    },
+    {
+      "id": "B-A2-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {},
+        "primary": {},
+        "secondary": {},
+        "purpose": {},
+        "priority": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 109
+    },
+    {
+      "id": "B-A2-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "uncertain",
+        "primary": "satisfied",
+        "secondary": "missing",
+        "purpose": "satisfied",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "absent"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "absent",
+          "sub:secondary.what_to_look_up": "absent"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "I will measure how bright my desk is at night with a light meter app",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "absent",
+              "sub:secondary.what_to_look_up": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "so I can choose how many LEDs my lamp needs",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "primary",
+          "purpose"
+        ],
+        "uncertain": [
+          "questions"
+        ],
+        "missing": [
+          "secondary",
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "secondary",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 113
+    },
+    {
+      "id": "B-A2-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "satisfied",
+        "primary": "satisfied",
+        "secondary": "satisfied",
+        "purpose": "satisfied",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "present"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "present",
+          "sub:secondary.what_to_look_up": "present"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "satisfied",
+            "evidence_span": "先用测光软件量书桌上的亮度，再去灯具网站查台灯一般有多亮",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "present"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "先用测光软件量书桌上的亮度",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "satisfied",
+            "evidence_span": "再去灯具网站查台灯一般有多亮",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "present",
+              "sub:secondary.what_to_look_up": "present"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "结果用来决定灯珠的数量",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "questions",
+          "primary",
+          "secondary",
+          "purpose"
+        ],
+        "uncertain": [],
+        "missing": [
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "priority",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 48
+    },
+    {
+      "id": "B-A2-one-row-plan",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "uncertain",
+        "primary": "satisfied",
+        "secondary": "missing",
+        "purpose": "satisfied",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "absent"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "absent",
+          "sub:secondary.what_to_look_up": "absent"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "measure the light on my desk with a light meter",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "absent",
+              "sub:secondary.what_to_look_up": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "decides the number of LEDs",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "primary",
+          "purpose"
+        ],
+        "uncertain": [
+          "questions"
+        ],
+        "missing": [
+          "secondary",
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "questions",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 143
+    },
+    {
+      "id": "B-A2-4001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "satisfied",
+        "primary": "satisfied",
+        "secondary": "satisfied",
+        "purpose": "satisfied",
+        "priority": "satisfied"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "present"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "present",
+          "sub:secondary.what_to_look_up": "present"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "satisfied",
+            "evidence_span": "Which of four shade materials spreads the light most evenly across an A4 page on my desk?",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "present"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "I will fit each shade on the same lamp in a dark room and measure the light at five points on the page with a light-meter app",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "satisfied",
+            "evidence_span": "I will look up the recommended light level for desk reading in a lighting guide published by a national standards organisation",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "present",
+              "sub:secondary.what_to_look_up": "present"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "The result decides which material I use for the shade.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "satisfied",
+            "evidence_span": "High",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "questions",
+          "primary",
+          "secondary",
+          "purpose",
+          "priority"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 4001
+    },
+    {
+      "id": "B-A2-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "satisfied",
+        "primary": "satisfied",
+        "secondary": "satisfied",
+        "purpose": "satisfied",
+        "priority": "satisfied"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "present"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "present",
+          "sub:secondary.what_to_look_up": "present"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "satisfied",
+            "evidence_span": "How many umbrellas does one class need to store at the same time on a rainy morning, and how many of them are folding and how many long?",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "present"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "On three rainy mornings, tally at our door and the next class's door how many people bring umbrellas, counting folding and long ones separately",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "satisfied",
+            "evidence_span": "Read the product pages and buyer reviews of the five best-selling umbrella stands on two big shopping websites, noting sizes and materials and counting the problems the bad reviews repeat",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "present",
+              "sub:secondary.what_to_look_up": "present"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "Sets the minimum number of places, and how many of them are for folding and how many for long umbrellas",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "satisfied",
+            "evidence_span": "Items 1, 2 and 3 are high priority. Without knowing how many umbrellas, how much water and where the school will allow it, I cannot fix sizes or how the stand is placed",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "questions",
+          "primary",
+          "secondary",
+          "purpose",
+          "priority"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-A2-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {},
+        "primary": {},
+        "secondary": {},
+        "purpose": {},
+        "priority": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-A2-columns-only-13w",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {},
+        "primary": {},
+        "secondary": {},
+        "purpose": {},
+        "priority": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 113
+    },
+    {
+      "id": "B-A2-title-table-areas-21w",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {},
+        "primary": {},
+        "secondary": {},
+        "purpose": {},
+        "priority": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 196
+    },
+    {
+      "id": "B-A2-template-page-no-badge-25w",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "absent"
+        },
+        "primary": {
+          "sub:primary.method": "absent",
+          "sub:primary.what_or_who": "absent"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "absent",
+          "sub:secondary.what_to_look_up": "absent"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "absent"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "absent",
+              "sub:primary.what_or_who": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "absent",
+              "sub:secondary.what_to_look_up": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "questions",
+          "primary",
+          "secondary",
+          "purpose",
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "questions",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 215
+    },
+    {
+      "id": "B-A2-template16-plus-9-student-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "uncertain",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "absent"
+        },
+        "primary": {
+          "sub:primary.method": "absent",
+          "sub:primary.what_or_who": "absent"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "absent",
+          "sub:secondary.what_to_look_up": "absent"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "absent"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "absent",
+              "sub:primary.what_or_who": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "absent",
+              "sub:secondary.what_to_look_up": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "questions"
+        ],
+        "missing": [
+          "primary",
+          "secondary",
+          "purpose",
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "questions",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 220
+    },
+    {
+      "id": "B-A2-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {},
+        "primary": {},
+        "secondary": {},
+        "purpose": {},
+        "priority": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 109
+    },
+    {
+      "id": "B-A2-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "uncertain",
+        "primary": "satisfied",
+        "secondary": "missing",
+        "purpose": "satisfied",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "absent"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "absent",
+          "sub:secondary.what_to_look_up": "absent"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "I will measure how bright my desk is at night with a light meter app",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "absent",
+              "sub:secondary.what_to_look_up": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "so I can choose how many LEDs my lamp needs",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "primary",
+          "purpose"
+        ],
+        "uncertain": [
+          "questions"
+        ],
+        "missing": [
+          "secondary",
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "secondary",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 113
+    },
+    {
+      "id": "B-A2-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "satisfied",
+        "primary": "satisfied",
+        "secondary": "satisfied",
+        "purpose": "satisfied",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "present"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "present",
+          "sub:secondary.what_to_look_up": "present"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "satisfied",
+            "evidence_span": "先用测光软件量书桌上的亮度，再去灯具网站查台灯一般有多亮",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "present"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "先用测光软件量书桌上的亮度",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "satisfied",
+            "evidence_span": "再去灯具网站查台灯一般有多亮",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "present",
+              "sub:secondary.what_to_look_up": "present"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "结果用来决定灯珠的数量",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "questions",
+          "primary",
+          "secondary",
+          "purpose"
+        ],
+        "uncertain": [],
+        "missing": [
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "priority",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 48
+    },
+    {
+      "id": "B-A2-one-row-plan",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "uncertain",
+        "primary": "satisfied",
+        "secondary": "missing",
+        "purpose": "satisfied",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "absent"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "absent",
+          "sub:secondary.what_to_look_up": "absent"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "How bright should my desk lamp be? Method: measure the light on my desk with a light meter.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "absent",
+              "sub:secondary.what_to_look_up": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "Why: decides the number of LEDs.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "primary",
+          "purpose"
+        ],
+        "uncertain": [
+          "questions"
+        ],
+        "missing": [
+          "secondary",
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "questions",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 143
+    },
+    {
+      "id": "B-A2-4001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "satisfied",
+        "primary": "satisfied",
+        "secondary": "satisfied",
+        "purpose": "satisfied",
+        "priority": "satisfied"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "present"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "present",
+          "sub:secondary.what_to_look_up": "present"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "present"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "satisfied",
+            "evidence_span": "Which of four shade materials spreads the light most evenly across an A4 page on my desk?",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "present"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "I will fit each shade on the same lamp in a dark room and measure the light at five points on the page with a light-meter app",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "satisfied",
+            "evidence_span": "I will look up the recommended light level for desk reading in a lighting guide published by a national standards organisation.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "present",
+              "sub:secondary.what_to_look_up": "present"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "The result decides which material I use for the shade.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "satisfied",
+            "evidence_span": "High",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "questions",
+          "primary",
+          "secondary",
+          "purpose",
+          "priority"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 4001
+    },
+    {
+      "id": "B-A2-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "satisfied",
+        "primary": "satisfied",
+        "secondary": "satisfied",
+        "purpose": "satisfied",
+        "priority": "satisfied"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "present"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "present",
+          "sub:secondary.what_to_look_up": "present"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "present"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "satisfied",
+            "evidence_span": "How much water does a closed, wet umbrella drip, and how long until it more or less stops?",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "present"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "On three rainy mornings, tally at our door and the next class's door how many people bring umbrellas, counting folding and long ones separately",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "satisfied",
+            "evidence_span": "Read the product pages and buyer reviews of the five best-selling umbrella stands on two big shopping websites, noting sizes and materials and counting the problems the bad reviews repeat",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "present",
+              "sub:secondary.what_to_look_up": "present"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "Sets the minimum number of places, and how many of them are for folding and how many for long umbrellas",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "satisfied",
+            "evidence_span": "Items 1, 2 and 3 are high priority. Without knowing how many umbrellas, how much water and where the school will allow it, I cannot fix sizes or how the stand is placed",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "questions",
+          "primary",
+          "secondary",
+          "purpose",
+          "priority"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-A2-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {},
+        "primary": {},
+        "secondary": {},
+        "purpose": {},
+        "priority": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-A2-columns-only-13w",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {},
+        "primary": {},
+        "secondary": {},
+        "purpose": {},
+        "priority": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 113
+    },
+    {
+      "id": "B-A2-title-table-areas-21w",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {},
+        "primary": {},
+        "secondary": {},
+        "purpose": {},
+        "priority": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 196
+    },
+    {
+      "id": "B-A2-template-page-no-badge-25w",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "absent"
+        },
+        "primary": {
+          "sub:primary.method": "absent",
+          "sub:primary.what_or_who": "absent"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "absent",
+          "sub:secondary.what_to_look_up": "absent"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "absent"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "absent",
+              "sub:primary.what_or_who": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "absent",
+              "sub:secondary.what_to_look_up": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "questions",
+          "primary",
+          "secondary",
+          "purpose",
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "questions",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 215
+    },
+    {
+      "id": "B-A2-template16-plus-9-student-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "uncertain",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "absent"
+        },
+        "primary": {
+          "sub:primary.method": "absent",
+          "sub:primary.what_or_who": "absent"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "absent",
+          "sub:secondary.what_to_look_up": "absent"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "absent"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "uncertain",
+            "evidence_span": "Which shade material spreads the desk light most evenly?",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "absent",
+              "sub:primary.what_or_who": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "absent",
+              "sub:secondary.what_to_look_up": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "questions"
+        ],
+        "missing": [
+          "primary",
+          "secondary",
+          "purpose",
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "questions",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 220
+    },
+    {
+      "id": "B-A2-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "questions": "missing",
+        "primary": "missing",
+        "secondary": "missing",
+        "purpose": "missing",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {},
+        "primary": {},
+        "secondary": {},
+        "purpose": {},
+        "priority": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 109
+    },
+    {
+      "id": "B-A2-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "uncertain",
+        "primary": "satisfied",
+        "secondary": "missing",
+        "purpose": "satisfied",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "absent"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "absent",
+          "sub:secondary.what_to_look_up": "absent"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "I will measure how bright my desk is at night with a light meter app",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "absent",
+              "sub:secondary.what_to_look_up": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "so I can choose how many LEDs my lamp needs",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "primary",
+          "purpose"
+        ],
+        "uncertain": [
+          "questions"
+        ],
+        "missing": [
+          "secondary",
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "questions",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 113
+    },
+    {
+      "id": "B-A2-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "satisfied",
+        "primary": "satisfied",
+        "secondary": "satisfied",
+        "purpose": "satisfied",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "present"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "present",
+          "sub:secondary.what_to_look_up": "present"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "satisfied",
+            "evidence_span": "先用测光软件量书桌上的亮度，再去灯具网站查台灯一般有多亮",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "present"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "先用测光软件量书桌上的亮度",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "satisfied",
+            "evidence_span": "再去灯具网站查台灯一般有多亮",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "present",
+              "sub:secondary.what_to_look_up": "present"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "结果用来决定灯珠的数量",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "questions",
+          "primary",
+          "secondary",
+          "purpose"
+        ],
+        "uncertain": [],
+        "missing": [
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "priority",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 48
+    },
+    {
+      "id": "B-A2-one-row-plan",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "uncertain",
+        "primary": "satisfied",
+        "secondary": "missing",
+        "purpose": "satisfied",
+        "priority": "missing"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "absent"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "absent",
+          "sub:secondary.what_to_look_up": "absent"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "measure the light on my desk with a light meter",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "absent",
+              "sub:secondary.what_to_look_up": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "decides the number of LEDs",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "primary",
+          "purpose"
+        ],
+        "uncertain": [
+          "questions"
+        ],
+        "missing": [
+          "secondary",
+          "priority"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "secondary",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 143
+    },
+    {
+      "id": "B-A2-4001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "satisfied",
+        "primary": "satisfied",
+        "secondary": "satisfied",
+        "purpose": "satisfied",
+        "priority": "satisfied"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "present"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "present",
+          "sub:secondary.what_to_look_up": "present"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "present"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "satisfied",
+            "evidence_span": "Which of four shade materials spreads the light most evenly across an A4 page on my desk?",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "present"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "I will fit each shade on the same lamp in a dark room and measure the light at five points on the page with a light-meter app",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "satisfied",
+            "evidence_span": "I will look up the recommended light level for desk reading in a lighting guide published by a national standards organisation",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "present",
+              "sub:secondary.what_to_look_up": "present"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "The result decides which material I use for the shade.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "satisfied",
+            "evidence_span": "High",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "questions",
+          "primary",
+          "secondary",
+          "purpose",
+          "priority"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 4001
+    },
+    {
+      "id": "B-A2-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "questions": "satisfied",
+        "primary": "satisfied",
+        "secondary": "satisfied",
+        "purpose": "satisfied",
+        "priority": "satisfied"
+      },
+      "subElements": {
+        "questions": {
+          "sub:questions.two_unknowns": "present"
+        },
+        "primary": {
+          "sub:primary.method": "present",
+          "sub:primary.what_or_who": "present"
+        },
+        "secondary": {
+          "sub:secondary.source_type": "present",
+          "sub:secondary.what_to_look_up": "present"
+        },
+        "purpose": {
+          "sub:purpose.use_for_solution": "present"
+        },
+        "priority": {
+          "sub:priority.order": "present"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A2",
+        "verdicts": [
+          {
+            "checkpoint_id": "questions",
+            "verdict": "satisfied",
+            "evidence_span": "How many umbrellas does one class need to store at the same time on a rainy morning, and how many of them are folding and how many long?",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:questions.two_unknowns": "present"
+            }
+          },
+          {
+            "checkpoint_id": "primary",
+            "verdict": "satisfied",
+            "evidence_span": "On three rainy mornings, tally at our door and the next class's door how many people bring umbrellas, counting folding and long ones separately",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:primary.method": "present",
+              "sub:primary.what_or_who": "present"
+            }
+          },
+          {
+            "checkpoint_id": "secondary",
+            "verdict": "satisfied",
+            "evidence_span": "Read the product pages and buyer reviews of the five best-selling umbrella stands on two big shopping websites, noting sizes and materials and counting the problems the bad reviews repeat",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:secondary.source_type": "present",
+              "sub:secondary.what_to_look_up": "present"
+            }
+          },
+          {
+            "checkpoint_id": "purpose",
+            "verdict": "satisfied",
+            "evidence_span": "Sets the minimum number of places, and how many of them are for folding and how many for long umbrellas",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:purpose.use_for_solution": "present"
+            }
+          },
+          {
+            "checkpoint_id": "priority",
+            "verdict": "satisfied",
+            "evidence_span": "Items 1, 2 and 3 are high priority. Without knowing how many umbrellas, how much water and where the school will allow it, I cannot fix sizes or how the stand is placed",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:priority.order": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "questions",
+          "primary",
+          "secondary",
+          "purpose",
+          "priority"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

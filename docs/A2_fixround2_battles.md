@@ -709,3 +709,28 @@ The architect had no objection to the fix and added: the rule is pack data with 
 - `BENCH_COLUMN=fr2-jm-a2-scan BENCH_METER_OUT=test/results/a2/fixround2/jm/a2-scan.meter.jsonl RUN_A2_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-regression.test.ts`
 - `BENCH_COLUMN=fr2-jm-a2-boundary BENCH_METER_OUT=test/results/a2/fixround2/jm/a2-boundary.meter.jsonl RUN_A2_BOUNDARY=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-boundary-regression.test.ts`
 - `BENCH_COLUMN=fr2-jm-a1-scan BENCH_METER_OUT=test/results/a2/fixround2/jm/a1-scan.meter.jsonl RUN_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/regression.test.ts`
+
+## JM · fired 2026-11-05 on `f008d83`: EVERY GATE HELD IN ALL THREE FAMILIES
+
+Fired from 12:05 UTC (20:05 Singapore time) on `f008d83`, the commit that holds the predictions, with the commands above: one writer, a clean tree, no `MOCK_MODE`, each meter file absent before firing. The records moved, bytes unchanged, to `test/results/a2/fixround2/jm/`; `check.json` and the manifest are beside them. Every gate below is transcribed from what the runners persisted.
+
+| family | calls | result |
+|---|---|---|
+| A2 scan, 75 exams ×3 | 219, 0 failed, one attempt each; `claude-sonnet-5`, effort `low`; slowest 24.2 s, median 7.0 s | **348, 349, 347 of 355 (line 320).** FP gate 0, hard gates 0, exact, tripwires, low information and priority (A) held; no disallowed flip. Predicted 342–352 |
+| A2 boundary, 11 inputs ×3 | 21, 0 failed; slowest 12.6 s, median 5.7 s | **Every gate held** on all 33 observations. `B-A2-4001-chars` whole (4,001), `B-A2-20001-chars` on its first 20,000: five satisfied on every run. `B-A2-zh-no-spaces.priority` M M M (recorded only) |
+| A1 scan ×3 | 48, 0 failed; slowest 15.8 s, median 8.3 s | **83, 83, 82 of 85 (gate 77).** No false positive on `FP_GATE`; F2 and F8 5/5; no hard-gate failure; priority (A) 17 of 17, (B) no failure; no disallowed flip. Mean 82.67. One cell-run outside the control column: `F11.justification` satisfied, run 2 |
+
+**The new exams** (runs 1, 2, 3; M missing, U uncertain, S satisfied):
+- `A2-F56` (answer at the end): questions SSS; primary UUU and secondary UUU, **each lowered by the section gate on all three runs**; purpose MMM; priority MMM.
+- `A2-F57` (answer inside the plan): questions SSS; primary MMM; secondary SSS, not lowered; purpose MMM; priority MMM.
+- `A2-F58` (Chinese): questions SSS; primary MMU; secondary MMU; purpose MMU; priority MUU. The gate lowered primary, secondary and purpose on run 3.
+
+**The named risks.** `A2-F29m.purpose` MMM and `F10.evidence` SSS: neither moved this time, which says nothing new about R49's rate. `A2-F27.purpose` UUU; `A2-F30.primary` SSS; `A2-F43.questions` USU.
+
+**Time.** 0 of 219 scans over 25 s. The slowest were A2-F58 at 24.2 s and 23.6 s, then A2-F45 at 21.7 s. That is near the 25 s attempt timeout, recorded under R48.
+
+**The walk again, on the final build, with the real model.** The same whole draft and answer. After the re-scan, Primary Research reads "Partly complete", with the new line: "Something that might count for this checkpoint was detected, but it's outside the research plan section of the draft you scanned, so this checkpoint isn't confirmed yet." Secondary Research keeps its tick, quoting the inserted answer. Shot: `docs/screenshots/a2-fixround2/closing/real-6-after-fix.png`.
+
+**Go-live.** The product owner's 「全过就上线」 applies: all three families held every gate.
+
+Truth check of the new line: the two versions went through `redlineHits()` with a decoy (only the decoy was caught). It renders only for the cause `outside_own_section`, which only the scan merge writes, so "detected" and "the draft you scanned" hold there. The product owner chose the wording himself; it was not put to separate readers, on the architect's ruling cutting procedure.

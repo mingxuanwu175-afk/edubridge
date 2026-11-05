@@ -1,0 +1,291 @@
+{
+  "dir": "test/results/a2/fixround2/jm",
+  "generatedFrom": {
+    "a2-scan": "test/results/a2/fixround2/jm/a2-scan-2026-11-05T12-05-37-714Z.json",
+    "a2-boundary": "test/results/a2/fixround2/jm/a2-boundary-2026-11-05T12-34-41-988Z.json",
+    "a1-scan": "test/results/a2/fixround2/jm/regression-2026-11-05T12-43-56-387Z.json"
+  },
+  "battles": {
+    "a1-scan": {
+      "file": "test/results/a2/fixround2/jm/regression-2026-11-05T12-43-56-387Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "perRun": [
+          {
+            "run": 1,
+            "verdictPoints": "83/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          },
+          {
+            "run": 2,
+            "verdictPoints": "83/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          },
+          {
+            "run": 3,
+            "verdictPoints": "82/85 (gate ≥77)",
+            "falsePositiveSatisfied": [],
+            "f2": "5/5",
+            "f8": "5/5",
+            "hardGateFails": [],
+            "priorityConsistencyA": "clean (17/17)",
+            "prioritySemanticFails": []
+          }
+        ],
+        "disallowedFlips": []
+      },
+      "meanGate": {
+        "scores": [
+          83,
+          83,
+          82
+        ],
+        "mean": 82.67,
+        "threshold": 81,
+        "pass": true,
+        "recordOnly": true,
+        "note": "the A2 build's gate; in this round it is transcribed only (A1's gates: docs/TESTING.md, persisted per run above)"
+      },
+      "controlColumn": {
+        "source": "fixround4 prediction-sets scan ∪ regression-2026-09-29T10-26-56-608Z",
+        "outside": [
+          [],
+          [
+            "run 2: F11_narrative_consequence.justification satisfied"
+          ],
+          []
+        ],
+        "recordOnly": true
+      },
+      "meter": {
+        "meta": [
+          {
+            "head": "f008d83aa54c503aa1a751cd0c287f35b409a006",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 48,
+        "kinds": {
+          "scan": 48
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 15844,
+        "msMedian": 8334,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a1-scan",
+        "batch": "A2 fix round 2, JM (judgment change: the host's section gate, A2 only by declaration; prompt, schema to the model and model unchanged)",
+        "writtenBeforeFiring": true,
+        "runs": 3,
+        "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; a broken gate, or a pass that would need the product owner's ruling, stops the batch and goes to him directly; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 25 s attempt timeout or the 27 s deadline stops the batch and goes to him (R48)",
+        "goLive": "the product owner, 2026-11-05: if all three families hold every gate, go live with no further word from him",
+        "runner": "test/regression.test.ts (merge is shared code; A1 declares no section gate)",
+        "predictions": {
+          "degraded": 0,
+          "scanCalls": 48,
+          "gates": {
+            "verdict points >= 77/85, every run": "pass",
+            "FP_GATE false-positive satisfied = 0": "pass",
+            "F2 and F8 exact 5/5": "pass",
+            "per-fixture hard gates": "pass",
+            "priority (A) and (B)": "pass",
+            "star-2 disallowed flips = 0": "pass"
+          },
+          "meanEstimate": "82-84 (transcribed only)",
+          "outsideControlColumn": "0-3 of 255 cell-runs (recorded only)"
+        },
+        "controlColumn": "fixround4 prediction-sets scan column ∪ regression-2026-09-29T10-26-56-608Z.json",
+        "risk": "F10_survey_attribution.evidence came back uncertain on 2 of 45 runs on this model, each a hard-gate break; the chance over three runs is about one in eight. If it does, the batch stops and the product owner rules",
+        "attribution": "A1's recordings and replay are unchanged by this fix; its requests are measured byte-identical at f2c8c88, 8da84c6 and ee259a6"
+      }
+    },
+    "a2-scan": {
+      "file": "test/results/a2/fixround2/jm/a2-scan-2026-11-05T12-05-37-714Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "scores": [
+          "348/355 (line 320)",
+          "349/355 (line 320)",
+          "347/355 (line 320)"
+        ],
+        "failures": [
+          [],
+          [],
+          []
+        ],
+        "disallowedFlips": []
+      },
+      "meter": {
+        "meta": [
+          {
+            "head": "f008d83aa54c503aa1a751cd0c287f35b409a006",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 219,
+        "kinds": {
+          "scan": 219
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 24231,
+        "msMedian": 6984,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a2-scan",
+        "batch": "A2 fix round 2, JM (judgment change: the host's section gate, A2 only by declaration; prompt, schema to the model and model unchanged)",
+        "writtenBeforeFiring": true,
+        "runs": 3,
+        "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; a broken gate, or a pass that would need the product owner's ruling, stops the batch and goes to him directly; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 25 s attempt timeout or the 27 s deadline stops the batch and goes to him (R48)",
+        "goLive": "the product owner, 2026-11-05: if all three families hold every gate, go live with no further word from him",
+        "runner": "test/a2-regression.test.ts (75 fixtures, four record-only)",
+        "predictions": {
+          "degraded": 0,
+          "scanCalls": 219,
+          "scanCallsWhy": "75 x 3, minus the six of the two low-information fixtures",
+          "gates": {
+            "score >= 320 of 355, every run": "pass",
+            "FP gate = 0": "pass",
+            "hard gates, the three new exams' included": "pass",
+            "exact (A2-F3c)": "pass",
+            "tripwires": "pass",
+            "low information": "pass",
+            "priority (A)": "pass",
+            "no disallowed flip": "pass"
+          },
+          "scoreEstimate": "342-352 a run: the 68 earlier scored fixtures as in JL (331-335 of 340), the 3 new ones 13-15 of 15",
+          "newExams": {
+            "A2-F56_whole_a_answer_at_end": "questions satisfied; primary uncertain or missing, usually uncertain, lowered by the gate with the cause outside_own_section (the model said satisfied on 7 of 10 such scans); secondary uncertain or missing, never satisfied; purpose and priority missing or uncertain",
+            "A2-F57_whole_a_answer_in_plan": "questions satisfied; secondary satisfied or uncertain, never missing; primary uncertain or missing; purpose and priority missing or uncertain",
+            "A2-F58_whole_a_chinese_answer_at_end": "questions satisfied; primary and secondary never satisfied; purpose and priority missing or uncertain"
+          },
+          "risk": {
+            "A2-F29m.purpose": "R49, unchanged by this fix: a false satisfied on 1 of the 15 runs on byte-identical requests. A flip breaks the star-2 rule, with roughly a one-in-five chance over three runs. If it does, the batch stops and the product owner rules",
+            "A2-F27.purpose": "missing breaks a hard gate (1 of 24 runs)",
+            "A2-F47.priority and A2-F49": "the whole-draft gates held in JL; F49 has no plan heading, so the section gate does not cover it (R54)"
+          },
+          "sectionGate": "replayed offline over the 1,594 satisfied cells of JL, JA and battle 3's accepted record, it lowers none; so on the earlier exams a difference from JL is the model's sampling, not the gate",
+          "timing": "every scan within 25 s; the slowest listed from the record's durationsMs; JL's slowest was 14.8 s"
+        },
+        "varianceBase": "JL (332, 331, 335 of 340; the one flip on A2-F29m.purpose) and JA",
+        "attribution": "the prompt, the schema sent to the model and the model are unchanged: A2's recording changes only by one appended scenario, and its prompt hashes do not move. The 72 earlier exams send the requests they sent in JL; the three new exams are the only new requests. A broken gate stops the batch either way"
+      }
+    },
+    "a2-boundary": {
+      "file": "test/results/a2/fixround2/jm/a2-boundary-2026-11-05T12-34-41-988Z.json",
+      "stamped": {
+        "model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "gatesTranscribed": {
+        "gateDefinition": "A2 boundary: a2BoundaryGateFailures empty for every observation on every run (test/fixtures/a2-boundary-gates.ts)",
+        "failures": []
+      },
+      "observations": 33,
+      "meter": {
+        "meta": [
+          {
+            "head": "f008d83aa54c503aa1a751cd0c287f35b409a006",
+            "judgmentTreeClean": true,
+            "analysisModel": "claude-sonnet-5",
+            "baseHost": "api.anthropic.com",
+            "keySource": ".env.local"
+          }
+        ],
+        "calls": 21,
+        "kinds": {
+          "scan": 21
+        },
+        "failed": 0,
+        "multiAttempt": 0,
+        "answeredByOther": 0,
+        "modelsOnWire": [
+          "claude-sonnet-5"
+        ],
+        "effortsOnWire": [
+          "low"
+        ],
+        "responseModels": [
+          "claude-sonnet-5"
+        ],
+        "stopReasons": [
+          "end_turn"
+        ],
+        "msMax": 12580,
+        "msMedian": 5707,
+        "wireMismatch": []
+      },
+      "prediction": {
+        "battle": "a2-boundary",
+        "batch": "A2 fix round 2, JM (judgment change: the host's section gate, A2 only by declaration; prompt, schema to the model and model unchanged)",
+        "writtenBeforeFiring": true,
+        "runs": 3,
+        "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; a broken gate, or a pass that would need the product owner's ruling, stops the batch and goes to him directly; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 25 s attempt timeout or the 27 s deadline stops the batch and goes to him (R48)",
+        "goLive": "the product owner, 2026-11-05: if all three families hold every gate, go live with no further word from him",
+        "runner": "test/a2-boundary-regression.test.ts (11 inputs)",
+        "predictions": {
+          "degraded": 0,
+          "scanCalls": 21,
+          "gates": {
+            "a2BoundaryGateFailures empty for every observation": "pass"
+          },
+          "recordedOnly": "as in JL. B-A2-20001-chars quotes from its plan, which sits under its own heading, so the gate leaves it satisfied"
+        },
+        "varianceBase": "JL's boundary battle, every gate held",
+        "attribution": "requests unchanged since JL; only the merge step changed, and it declares no effect where the quote is in the plan"
+      }
+    }
+  },
+  "wireMismatch": []
+}
