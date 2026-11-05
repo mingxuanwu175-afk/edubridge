@@ -55,6 +55,9 @@ export const DowngradeCauseSchema = z.enum([
   // not fire, because "detected" is exactly what unclear is not.
   "elements_unlinked",
   "model_uncertain",
+  // A2 fix round 2, JM: the draft's own headings put the quote outside the part
+  // this board judges. A fact the host checked (lib/section-gate.ts), not the model's doubt.
+  "outside_own_section",
 ]);
 export type DowngradeCause = z.infer<typeof DowngradeCauseSchema>;
 
@@ -72,6 +75,7 @@ export const DOWNGRADE_CAUSE_PRIORITY: DowngradeCause[] = [
   "span_verification_failed",
   "artifact_reference",
   "label_domain",
+  "outside_own_section",
   "duplicate_span",
   "anchor_missing",
   "anchor_unconfirmed",
@@ -330,6 +334,22 @@ export const JudgmentRulesSchema = z
      * input moves.
      */
     template_echo_after_base: z.boolean().optional(),
+    /**
+     * A2 fix round 2, JM (R34): the part of a whole criterion this board judges,
+     * and the others, as a draft's own headings write them: part labels ("a2")
+     * and names, lower case. A satisfied quote that every occurrence of sits under
+     * another part's heading, in a draft with a heading for this part, is lowered
+     * to uncertain (lib/section-gate.ts). Absent = no such gate.
+     */
+    section_gate: z
+      .object({
+        own_parts: z.array(z.string().min(1)).min(1),
+        other_parts: z.array(z.string().min(1)).min(1),
+        own_names: z.array(z.string().min(1)).min(1),
+        other_names: z.array(z.string().min(1)).min(1),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 export type JudgmentRules = z.infer<typeof JudgmentRulesSchema>;

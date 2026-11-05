@@ -14,6 +14,7 @@ import { carriedPointIds, sentenceContaining } from "./carry";
 import { draftHash } from "./frame";
 import { allSubElementsPresent } from "./subelements";
 import { mayOverwrite } from "./cause-priority";
+import { quoteOutsideOwnSection } from "./section-gate";
 import {
   type AnalysisResult,
   type DowngradeCause,
@@ -149,6 +150,18 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       span = null;
     }
 
+    // A2 fix round 2, JM (R34): the quote is real but the draft's own headings
+    // put it outside the part this board judges. Carry runs later, so an answer
+    // the student confirmed and inserted anywhere keeps its tick.
+    const outsideSection =
+      status === "satisfied" && span !== null && jr.section_gate !== undefined && quoteOutsideOwnSection(studentText, span, jr.section_gate);
+    if (outsideSection) {
+      status = "uncertain";
+      source = "ai_downgraded";
+      span = null;
+      if (mayOverwrite(cause, "outside_own_section")) cause = "outside_own_section";
+    }
+
     // S2-J1: keep only the ids that belong to THIS checkpoint. The schema is
     // one flat map for all five (structured output cannot key properties on a
     // sibling field), so filtering here is what stops one checkpoint's row
@@ -156,7 +169,8 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     const ownSubIds = new Set((cp.sub_elements ?? []).map((s) => s.id));
     const subElements: Record<string, "present" | "absent" | "unclear"> = {};
     for (const [k, v] of Object.entries(modelVerdict?.sub_elements ?? {})) {
-      if (ownSubIds.has(k)) subElements[k] = v;
+      // a dot the model lit from a sentence outside the section isn't confirmed either
+      if (ownSubIds.has(k)) subElements[k] = outsideSection && v === "present" ? "unclear" : v;
     }
 
     // reason_code determinization (★2 ruling): when an L1 anti-signal fired,

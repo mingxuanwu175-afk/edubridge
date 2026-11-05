@@ -154,6 +154,21 @@ const labelOnContext: ContentPack = {
   },
 };
 
+// A1 declares no section_gate (A2 fix round 2, JM); the same real merge is driven
+// with one declared, on a draft whose headings put every quote outside the section.
+const sectionGateOnA1: ContentPack = {
+  ...pack,
+  criterion: {
+    ...pack.criterion,
+    judgment_rules: { ...pack.criterion.judgment_rules, section_gate: { own_parts: ["a2"], other_parts: ["a4"], own_names: ["research plan"], other_names: ["design brief"] } },
+  },
+};
+const OUTSIDE_SECTION_TEXT = `Research plan
+What I have to find out.
+
+Design brief
+${TEXT}`;
+
 /**
  * One way to put each cause on a coherence-scope checkpoint before the
  * coherence section runs. Keyed by cause, so a cause added to the enum without
@@ -172,6 +187,7 @@ const SCENARIOS: Record<DowngradeCause, Array<{ target: string; s: Scenario }>> 
   // The pack's declaration is data (round 4), so the real merge is driven with
   // the same rule declared on context — the only way to reach this row.
   label_domain: [{ target: "context", s: { text: LABEL_TEXT, pack: labelOnContext, verdicts: {} } }],
+  outside_own_section: [{ target: "context", s: { text: OUTSIDE_SECTION_TEXT, pack: sectionGateOnA1, verdicts: {} } }],
   duplicate_span: [
     { target: "context", s: { verdicts: { context: { evidence_span: SPANS.persona } } } },
     { target: "justification", s: { verdicts: { justification: { evidence_span: SPANS.problem } } } },

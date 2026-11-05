@@ -278,7 +278,66 @@
       "sub:purpose.use_for_solution",
       "sub:priority.order"
     ],
-    "template_echo_after_base": true
+    "template_echo_after_base": true,
+    "section_gate": {
+      "own_parts": [
+        "a2"
+      ],
+      "other_parts": [
+        "a1",
+        "a3",
+        "a4"
+      ],
+      "own_names": [
+        "research plan",
+        "my research plan",
+        "construct a research plan",
+        "construct a detailed research plan",
+        "constructs a research plan",
+        "constructs a detailed research plan",
+        "primary research",
+        "secondary research",
+        "研究计划",
+        "一手研究",
+        "二手研究"
+      ],
+      "other_names": [
+        "analysis of existing products",
+        "analysis of similar products",
+        "analysis of competing products",
+        "analysis of current products",
+        "analysis of a group of similar products",
+        "analysis of a range of existing products",
+        "analyse existing products",
+        "analyze existing products",
+        "analyse similar products",
+        "analyze similar products",
+        "analyse a group of similar products",
+        "analyze a group of similar products",
+        "analyse a range of existing products",
+        "analyze a range of existing products",
+        "analyses a range of existing products",
+        "analyzes a range of existing products",
+        "existing product analysis",
+        "design brief",
+        "my design brief",
+        "develop a design brief",
+        "develop a detailed design brief",
+        "develops a detailed design brief",
+        "identifying the need",
+        "identify the need",
+        "explain and justify the need",
+        "explains and justifies the need",
+        "分析现有产品",
+        "现有产品分析",
+        "分析同类产品",
+        "同类产品分析",
+        "设计简报",
+        "设计说明",
+        "识别需求",
+        "确定需求"
+      ]
+    }
   },
   "checkpoints": [
     {
