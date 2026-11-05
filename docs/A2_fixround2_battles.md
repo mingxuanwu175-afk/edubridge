@@ -734,3 +734,22 @@ Fired from 12:05 UTC (20:05 Singapore time) on `f008d83`, the commit that holds 
 **Go-live.** The product owner's 「全过就上线」 applies: all three families held every gate.
 
 Truth check of the new line: the two versions went through `redlineHits()` with a decoy (only the decoy was caught). It renders only for the cause `outside_own_section`, which only the scan merge writes, so "detected" and "the draft you scanned" hold there. The product owner chose the wording himself; it was not put to separate readers, on the architect's ruling cutting procedure.
+
+## Go-live (2026-11-05, 20:48 Singapore time, under the product owner's 「全过就上线」)
+
+**The push.** `8da84c6..9623b3a`, a plain fast-forward of 43 commits. Before it: origin/main an ancestor of HEAD; every commit privacy-scanned, zero hits; the full suite (2,932 tests, 10 skipped), `tsc` and `next build` clean. The new footer was being served by the first check, within minutes of the push. This record goes out with the next push.
+
+**The live check**, once, on https://edubridge-weld.vercel.app, with exam drafts and the walk's own words, reading the page's own text:
+- **L:** A2 says 20,000 in English and Chinese. A2-F45 (12,116 characters) scanned all five cells in 12.8 s, quoting its plan well past character 4,000. Past 20,000, the paste screen and the Summary each show their line. A1 still says 4,000.
+- **JM:** the answer confirmed, inserted at the end and scanned again: Research Questions and Secondary Research keep their ticks, and Primary Research reads "Partly complete" with the new line.
+- **V1:** A2-F52's Primary row shows the label line and the definition.
+- **V2:** a "[Photo: my desk at night]" line gets its notice.
+- **V3:** the demo line on A2 and A1.
+- **V7:** A2-F50, all five complete, in Chinese: the live close.
+- **V8:** 「来自你的草稿：」 runs straight into the quote, with no space.
+- **V6, V12:** the new footer on A1 and A2, in both languages.
+- **A1 still works:** A1's F10 draft: scan, a persona answer confirmed, Summary.
+
+**Not driven live.** V4, V5, V9, V10 and V11 need replies that can't be produced on demand, or a longer path. They rest on their tests and the 80 walkthrough shots, on the same code.
+
+**Seen on that scan, not a defect of this round:** on the second scan the purpose row was "Partly complete", with the line about a use resting on a result already found. That is the model's own uncertain verdict with its reason code, not a Complete.
