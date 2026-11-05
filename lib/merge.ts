@@ -15,6 +15,7 @@ import { draftHash } from "./frame";
 import { allSubElementsPresent } from "./subelements";
 import { mayOverwrite } from "./cause-priority";
 import { quoteOutsideOwnSection } from "./section-gate";
+import { isBareQuestion } from "./question-span";
 import {
   type AnalysisResult,
   type DowngradeCause,
@@ -162,6 +163,19 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       if (mayOverwrite(cause, "outside_own_section")) cause = "outside_own_section";
     }
 
+    // A2 fix round 3, R49: the quote is real but only a question, with no use in it.
+    const questionOnly =
+      status === "satisfied" &&
+      span !== null &&
+      jr.question_span_gate?.checkpoints.includes(cp.id) === true &&
+      isBareQuestion(span, jr.question_span_gate.use_markers);
+    if (questionOnly) {
+      status = "uncertain";
+      source = "ai_downgraded";
+      span = null;
+      if (mayOverwrite(cause, "question_without_use")) cause = "question_without_use";
+    }
+
     // S2-J1: keep only the ids that belong to THIS checkpoint. The schema is
     // one flat map for all five (structured output cannot key properties on a
     // sibling field), so filtering here is what stops one checkpoint's row
@@ -169,8 +183,8 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     const ownSubIds = new Set((cp.sub_elements ?? []).map((s) => s.id));
     const subElements: Record<string, "present" | "absent" | "unclear"> = {};
     for (const [k, v] of Object.entries(modelVerdict?.sub_elements ?? {})) {
-      // a dot the model lit from a sentence outside the section isn't confirmed either
-      if (ownSubIds.has(k)) subElements[k] = outsideSection && v === "present" ? "unclear" : v;
+      // a dot the model lit from a quote the host just refused isn't confirmed either
+      if (ownSubIds.has(k)) subElements[k] = (outsideSection || questionOnly) && v === "present" ? "unclear" : v;
     }
 
     // reason_code determinization (★2 ruling): when an L1 anti-signal fired,

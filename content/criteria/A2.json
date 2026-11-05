@@ -337,6 +337,35 @@
         "识别需求",
         "确定需求"
       ]
+    },
+    "question_span_gate": {
+      "checkpoints": [
+        "purpose"
+      ],
+      "use_markers": [
+        "so i can",
+        "so that i",
+        "so we can",
+        "so that we",
+        "to help me",
+        "to decide",
+        "to choose",
+        "to rule out",
+        "which will help",
+        "which will decide",
+        "that will help",
+        "that will decide",
+        "以便",
+        "好让我",
+        "这样我才能",
+        "这样我就能",
+        "用来决定",
+        "用来选",
+        "来决定",
+        "帮我决定",
+        "帮我选",
+        "帮我定"
+      ]
     }
   },
   "checkpoints": [

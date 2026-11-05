@@ -58,6 +58,9 @@ export const DowngradeCauseSchema = z.enum([
   // A2 fix round 2, JM: the draft's own headings put the quote outside the part
   // this board judges. A fact the host checked (lib/section-gate.ts), not the model's doubt.
   "outside_own_section",
+  // A2 fix round 3, R49: the quote is only a question, with no use written in it.
+  // A fact the host checked (lib/question-span.ts), not the model's doubt.
+  "question_without_use",
 ]);
 export type DowngradeCause = z.infer<typeof DowngradeCauseSchema>;
 
@@ -76,6 +79,7 @@ export const DOWNGRADE_CAUSE_PRIORITY: DowngradeCause[] = [
   "artifact_reference",
   "label_domain",
   "outside_own_section",
+  "question_without_use",
   "duplicate_span",
   "anchor_missing",
   "anchor_unconfirmed",
@@ -348,6 +352,15 @@ export const JudgmentRulesSchema = z
         own_names: z.array(z.string().min(1)).min(1),
         other_names: z.array(z.string().min(1)).min(1),
       })
+      .strict()
+      .optional(),
+    /**
+     * A2 fix round 3, R49: on these checkpoints, a satisfied quote that is only a
+     * question, holding none of these phrases (lower case), is lowered to uncertain
+     * (lib/question-span.ts). Absent = no such gate.
+     */
+    question_span_gate: z
+      .object({ checkpoints: z.array(z.string().min(1)).min(1), use_markers: z.array(z.string().min(1)).min(1) })
       .strict()
       .optional(),
   })

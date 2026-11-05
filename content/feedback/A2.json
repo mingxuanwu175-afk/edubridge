@@ -17,7 +17,8 @@
         "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
         "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
         "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
-        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the research plan section of the draft you scanned, so this checkpoint isn't confirmed yet."
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the research plan section of the draft you scanned, so this checkpoint isn't confirmed yet.",
+        "purpose.question_without_use": "A research question was detected, but what its answer will be used for in your design wasn't confirmed."
       },
       "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
       "cold_start": {
@@ -116,7 +117,8 @@
         "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
         "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
         "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
-        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在研究计划那一段外面，所以这一格还没确认。"
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在研究计划那一段外面，所以这一格还没确认。",
+        "purpose.question_without_use": "检测到了要研究的问题，但没能确认这个问题的答案拿来在设计里做什么。"
       },
       "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
       "cold_start": {
@@ -334,6 +336,9 @@
     "by_cause.secondary.elements_unlinked": [],
     "by_cause.*.span_verification_failed": [],
     "by_cause.*.outside_own_section": [],
+    "by_cause.purpose.question_without_use": [
+      "sub:purpose.use_for_solution"
+    ],
     "by_cause.*.artifact_reference": [],
     "by_cause.answer.shared.span_verification_failed": [],
     "by_cause.answer.shared.artifact_reference": [],

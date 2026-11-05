@@ -163,6 +163,15 @@ const sectionGateOnA1: ContentPack = {
     judgment_rules: { ...pack.criterion.judgment_rules, section_gate: { own_parts: ["a2"], other_parts: ["a4"], own_names: ["research plan"], other_names: ["design brief"] } },
   },
 };
+// The same for the question gate (A2 fix round 3, R49), declared on context here.
+const QUESTION_ON_CONTEXT: ContentPack = {
+  ...pack,
+  criterion: {
+    ...pack.criterion,
+    judgment_rules: { ...pack.criterion.judgment_rules, question_span_gate: { checkpoints: ["context"], use_markers: ["so i can"] } },
+  },
+};
+const QUESTION_TEXT = `${TEXT}\nWhere does my user do their homework?`;
 const OUTSIDE_SECTION_TEXT = `Research plan
 What I have to find out.
 
@@ -188,6 +197,7 @@ const SCENARIOS: Record<DowngradeCause, Array<{ target: string; s: Scenario }>> 
   // the same rule declared on context — the only way to reach this row.
   label_domain: [{ target: "context", s: { text: LABEL_TEXT, pack: labelOnContext, verdicts: {} } }],
   outside_own_section: [{ target: "context", s: { text: OUTSIDE_SECTION_TEXT, pack: sectionGateOnA1, verdicts: {} } }],
+  question_without_use: [{ target: "context", s: { text: QUESTION_TEXT, pack: QUESTION_ON_CONTEXT, verdicts: { context: { evidence_span: "Where does my user do their homework?" } } } }],
   duplicate_span: [
     { target: "context", s: { verdicts: { context: { evidence_span: SPANS.persona } } } },
     { target: "justification", s: { verdicts: { justification: { evidence_span: SPANS.problem } } } },
