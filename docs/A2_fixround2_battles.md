@@ -657,3 +657,11 @@ The architect relayed the product owner's request to drop unnecessary tests and 
 **What this means.** The exams hold whole drafts as pasted, never with an inserted answer at the end. So JL's gates could not see this. It comes with L: at the old cap neither the A3 sentence nor the inserted answer reached the model. This is R34's trigger in substance (the host doesn't check whether a scan's quote comes from the plan).
 
 **Disposition.** Stopped before the push. The product owner's go-live words were typed without this fact, so it goes to him. R49 is unchanged.
+
+**Correction to the section above, and to `4a78f40`'s commit message.** "A1's replays are untouched" was false when written: the page passed the resolved limit, so A1's key held its 4,000, and an A1 tab open across the deploy would have sent a fresh scan. The third reviewer found it by running the real page function. My test had only tried `undefined`, a value production never passed on A1. The commit after `415b7b1` makes the page pass `pack.criterion.input_char_limit`, which A1 leaves undefined, and pins that through the page and the pack. The walk above ran on `4a78f40`; for A2 this changes nothing, since the page passes 20,000 either way.
+
+**The review's other findings, not fixed; registered for the next round.** None is new to this round's false-line risk except where noted.
+- **R51.** A degraded scan is stored in the client's cache, and A2's banner tells the student to scan again, so an unchanged draft replays the degraded result (also on live). The fix changes A1's behaviour, which needs the product owner's own word.
+- **R52.** Skip never reaches the next scan's request (`state.skipped` has no writer), so a skipped row comes back unfinished after a re-scan, although the dialog says it stays skipped (also on live). A1 too.
+- **R53.** `lib/label-only.ts` also fires on a heading cell with a tab ("Primary Research\t\t" on its own row); V1's order wanted standalone headings left alone. It shows only when the model reports the half absent.
+- **Recorded without a number:** `truncateInput` can leave a lone surrogate at the cut (also on live; the effect on the API call was not tested); on a 375-wide phone the paste screen's heading may wrap (calculated, not rendered).
