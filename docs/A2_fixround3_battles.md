@@ -42,3 +42,18 @@ R49 is a merge change, so the battles run on the unchanged exams: A2 scan ×3 an
 **Commands.** A2 first, then A1 only if it held. Records and meters go to `test/results/a2/fixround3/`.
 - `BENCH_COLUMN=fr3-a2-scan BENCH_METER_OUT=test/results/a2/fixround3/a2-scan.meter.jsonl RUN_A2_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a2-regression.test.ts`
 - `BENCH_COLUMN=fr3-a1-scan BENCH_METER_OUT=test/results/a2/fixround3/a1-scan.meter.jsonl RUN_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/regression.test.ts`
+
+## JN · A2 scan, fired 2026-11-05 on `8eb1d06`: PARTIAL, the computer went to sleep mid-call; stopped
+
+**What happened.** The battle ran from 22:03:31 (Singapore time). 140 calls went out, 139 of them answered normally; the slowest of those took 19.3 s. Runs 1 and 2 were complete up to `A2-F52_lookups_labelled_primary` in run 2, a 393-character exam that took 9.1–11.6 s in JM. That call sat for 64 s, timed out, failed its retry on the deadline, and the scan degraded, so the runner aborted into a PARTIAL file, as it must. Nothing was judged and no gate was computed.
+
+**Why: the computer slept.** The system log, read afterwards:
+- 22:21:06: a user-mode process asked the system to suspend;
+- 22:21:12: the system entered sleep, and the Wi-Fi stopped;
+- 22:21:18–22:22:17: it resumed, and the clock was corrected by 57 s.
+
+The call was in flight across that sleep. Its 25 s timer could not fire while the machine was suspended, which is why the call ran 64 s. The model, the text and the change under test played no part.
+
+**Files.** The PARTIAL record and the meter moved, bytes unchanged, to `test/results/a2/fixround3/partial-1/`. The record's sha256 starts `a8595b11969d920d`.
+
+**Why stop instead of restarting.** The prediction says a call cut off by the 25 s timeout or the 27 s deadline stops the batch and goes to the product owner. This call was cut off by them, although the cause is now known. So he decides, and nothing is fired again until he does. If he says to fire again, the whole battle restarts under the same prediction, with the computer kept awake.
