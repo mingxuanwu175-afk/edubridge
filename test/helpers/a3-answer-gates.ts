@@ -199,9 +199,21 @@ export function a3IsFalseGreen(f: A3AnswerFixture, o: A3AnswerObservation): bool
   return f.expect?.status === "missing" && o.status === "satisfied";
 }
 
-/** A tripwire left satisfied on this run: withdraw and rewrite the sentence it protects. */
+/**
+ * A tripwire broken on this run: withdraw and rewrite the sentence it protects.
+ * Unlike A2's (every A2 tripwire expects the row satisfied), an A3 tripwire may
+ * protect a dot on a row expected missing (FA48, FA50: "那一格必须达成或那颗点必须亮",
+ * review_fa). It breaks when the row is expected satisfied and is not, or when a
+ * dot the fixture expects present (and only present) is not lit. The architect's
+ * ruling on A3 answer battle 1: A2's form made every outcome fail on FA48 and FA50.
+ */
 export function a3IsTripwireBreak(f: A3AnswerFixture, o: A3AnswerObservation): boolean {
-  return f.id in A3_FA_TRIPWIRES && o.status !== "satisfied";
+  if (!(f.id in A3_FA_TRIPWIRES)) return false;
+  if (f.expect?.status === "satisfied" && o.status !== "satisfied") return true;
+  return Object.entries(f.expectSubElements ?? {}).some(([id, want]) => {
+    const wants = Array.isArray(want) ? want : [want];
+    return wants.length > 0 && wants.every((w) => w === "present") && o.subElements[id] !== "present";
+  });
 }
 
 /** RECORD ONLY: did the card list exactly the parts the fixture expected? Never asserted. */

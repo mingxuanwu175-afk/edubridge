@@ -109,6 +109,26 @@ describe("A3 answer gates", () => {
     expect(a3AnswerGateFailures(f, o, partsOf(f.questionId))).toContain(`${f.id}: status satisfied, expected missing`);
   });
 
+  it("every tripwire's honest observation holds it, and is neither a break nor a false green", () => {
+    for (const id of Object.keys(A3_FA_TRIPWIRES)) {
+      const f = A3_ANSWER_FIXTURES.find((x) => x.id === id)!;
+      const o = honest(f);
+      expect(a3IsTripwireBreak(f, o), id).toBe(false);
+      expect(a3IsFalseGreen(f, o), id).toBe(false);
+    }
+  });
+
+  it("a tripwire protecting a dot on a row expected missing breaks when the dot is not lit (FA48, FA50)", () => {
+    const dotTrips = Object.keys(A3_FA_TRIPWIRES)
+      .map((id) => A3_ANSWER_FIXTURES.find((x) => x.id === id)!)
+      .filter((f) => f.expect?.status === "missing");
+    expect(dotTrips.map((f) => f.id).sort()).toEqual(["A3-FA48_k1-2_draft_one_answer_second", "A3-FA50_k1-1_rating_with_reason"]);
+    for (const f of dotTrips) {
+      const [dot] = Object.keys(f.expectSubElements!);
+      expect(a3IsTripwireBreak(f, { ...honest(f), subElements: { ...honest(f).subElements, [dot]: "absent" } }), f.id).toBe(true);
+    }
+  });
+
   it("a tripwire left unsatisfied is a break", () => {
     const f = A3_ANSWER_FIXTURES.find((x) => x.id in A3_FA_TRIPWIRES && x.expect?.status === "satisfied")!;
     expect(a3IsTripwireBreak(f, { ...honest(f), status: "missing" })).toBe(true);
