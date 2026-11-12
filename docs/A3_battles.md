@@ -52,3 +52,15 @@ What the model returned on the three cells broken every run (same span all three
 Once each, run 2: **F13b.features** (tick rows named after parts) satisfied; **F26.products** (an A2 research plan naming two bands) satisfied, both inside the FP gate.
 
 Stopped under the stop rule: the batch goes to the architect (consent ⑥); nothing re-fired, nothing changed, no push.
+
+## The architect's ruling on scan battle 1 (2026-11-12, consent ⑥): not counted; fix, then re-fire the whole order
+
+1. **F32.analysis, a judgment defect, fixed in the host** (`1abd5b0`; repair order 2, the model's own claim wins, capped at uncertain). `judgment_rules.satisfied_needs_present_dots`, declared by A3 only: a satisfied whose own dots the model reported as not all present becomes uncertain, cause `model_uncertain`, span cleared. The product owner consented in this chat, 2026-11-12, because it touches the shared merge and adds a rule key. **The dots still gate nothing:** a dot decides no status; only the model saying "I did not see this half" refuses its own satisfied. Pinned with F32's real reply from battle 1 (red on the code before, green after); replayed over battle 1's 357 satisfied cells it lowers exactly F32.analysis ×3. A1 and A2 declare no such rule; their recordings, replays and pins are unchanged.
+2. **F33.analysis, the expectation was wrong** (`8178e7f`): the shoulder-and-seam test links a part to what it does to the user, which the definition counts. Now uncertain or satisfied; neverSatisfied removed, never missing kept. Re-issued exams: `a3-student-samples.ts` 54135289646ac455.
+3. **F34.products, F13b.features, F26.products, the definitions not hard enough** (`8178e7f`, A3 content_version 2, criteria sha256 3dccff9df9d01c5e): products does not count a described thing with no name and reads a plan to look as a research plan; features reads a part that only labels a rating row or column as a column name. Expectations unchanged. Only A3's two system-prompt pins move; its scan schema does not.
+
+The rule key in A3.json was added in the repo (the staging criteria did not carry it): the staging copy should gain `"satisfied_needs_present_dots": ["products","features","analysis","inspiration"]`.
+
+## Fire 2 · predictions (written before firing; `test/results/a3/prediction-a3-*-fire2.json`)
+
+Same exams, same order: scan ×3, then boundary ×3, then answer ×3. Battle 1 is not counted. Expected moves: F32.analysis uncertain every run (the rule); F33.analysis satisfied, now inside its set; F34.products uncertain or missing, F13b.features uncertain or missing, F26.products missing or uncertain (the hardened definitions). If F13b or F26 comes back satisfied again, it goes to the architect as a definition still not hard enough. The products and features definitions changed, so any cell of those rows may move: that is what the full battle measures. Everything else as in the first predictions.

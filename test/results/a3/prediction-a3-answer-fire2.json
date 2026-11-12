@@ -1,0 +1,30 @@
+{
+  "board": "A3",
+  "writtenBeforeFiring": true,
+  "runs": 3,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate. A broken gate stops the batch and goes to the architect, who rules by the three-way method (A3/A4 order v1, consent ⑥); no push. An external interruption before a gate verdict (API or key failure, the computer sleeping) aborts into a PARTIAL file: the cause is recorded and the whole battle re-fires under this prediction, without asking",
+  "goLive": "A3/A4 order v1, consent ⑤ (the product owner, 2026-11-12): go live when every A3 gate holds, scan then answer",
+  "attribution": "A3 is a new board: prompt, schema and exams are the A3 build; model and effort are production's (claude-sonnet-5, low). A1 and A2 recordings, replays and prompt pins are unchanged, checked before firing",
+  "battle": "a3-answer",
+  "runner": "test/a3-answer-regression.test.ts (94 exams; 91 gated, 3 record-only)",
+  "firesOnlyIf": "the A3 scan and boundary battles both hold every gate",
+  "predictions": {
+    "degraded": 0,
+    "judgmentCalls": 282,
+    "hintCalls": "made only on a plain miss whose question has parts; most of the 61-exam parts group, recorded only",
+    "gates": {
+      "status and cause, 91 exams, every run": "pass",
+      "false greens = 0": "pass",
+      "tripwires (7) satisfied": "pass",
+      "hint floor and sub-element floors": "pass",
+      "host rules of the hint": "pass"
+    }
+  },
+  "risk": "the definitions of two rows changed, so any products or features cell may move; that is what the full battle measures. Named as before: F16 (exact), F10, F27 and the cap inputs' latency",
+  "fire": 2,
+  "battle1": "not counted (the architect's ruling under consent ⑥): test/results/a3/a3-scan-2026-11-12T14-14-18-680Z.json, broken hard gates on F32, F33, F34 every run and F13b, F26 once",
+  "changesSinceBattle1": {
+    "8178e7f": "A3 content_version 2: products and features definitions hardened (a described thing with no name; a plan to look; a part only labelling a rating row or column); F33.analysis expectation widened to uncertain|satisfied (never missing kept)",
+    "1abd5b0": "satisfied_needs_present_dots on A3 (the product owner's consent, 2026-11-12): a satisfied with one of the row's own dots not present is lowered to uncertain, model_uncertain"
+  }
+}
