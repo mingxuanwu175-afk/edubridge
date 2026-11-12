@@ -59,7 +59,7 @@ function draftLitDots(f: A4AnswerFixture): Set<string> {
 /**
  * One attempt per earlier answer, oldest first. Unlike A2's and A3's drafts,
  * some A4 drafts light dots by themselves (A4 build; the builder's reading,
- * reported to the architect): a dot of ANOTHER checkpoint was never lit by an attempt
+ * agreed by the architect 2026-11-13): a dot of ANOTHER checkpoint was never lit by an attempt
  * on this one, and a dot the draft lights was lit by the scan, not an answer.
  * The remaining lit dots of this checkpoint are the earlier answers' doing: the
  * oldest n are recorded as having lit something. More of them than earlier
