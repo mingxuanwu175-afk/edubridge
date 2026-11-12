@@ -154,3 +154,15 @@ Exams re-issued (`eb8b370`, `a3-answer-samples.ts` sha256 41f52b50ff0d…): 87 g
 - **FA91** (hint floor, 2 runs): after a switch, the card lists part 1 (which product and which feature) although the earlier answer named "the four clips on the lid of the Sistema Lunch Cube".
 
 Stopped for the architect; nothing re-fired, nothing changed, no push.
+
+## The architect's ruling on answer fire 2 (2026-11-13, consent ⑥): not counted; re-fire the answer battle ×3
+
+1. **FA44, a judgment defect**: `satisfied_needs_present_dots` now also gates the answer path (`37aefad`). **The product owner consented in this chat, 2026-11-13:** 「A3 那条"模型自己说某颗点没看到就不给满足"的规则，接到答题路径上，我同意。」 Same key and behaviour; on this path it vetoes the satisfied with no cause (no uncertain tier; the plain-miss sentence and the hint). The route passes the checkpoint's dot ids, so an unreported dot counts as not seen. Pinned with FA44's real replies (red before, green after); replayed over fire 2's 282 observations it lowers FA44 ×3 and nothing else; A1/A2 unchanged.
+2. **FA75, the expectation was wrong**: a bare "great" has no basis, so the hint may list part 2; part 1 is still never listed and part 3 still expected.
+3. **FA91 → R57**, not fixed this round: after a switch, the shared hint prompt sometimes leaves the earlier answer out (3 of 6 runs over two fires). Changing it would re-fire A2's answer battle. Its part 1 is recorded only. Trigger: a student report, or the next change to the shared hint prompt.
+
+Exams re-issued (`09040d0`, sha256 3a8bf61ed6b1…): 87 gated, 7 record-only.
+
+## Answer fire 3 · predictions (written before firing; `test/results/a3/prediction-a3-answer-fire4.json`)
+
+94 exams ×3, 282 judgment calls, zero degraded, every gate on every run. Expected moves: FA44 missing with no cause (the rule); FA75's part 2 allowed; FA91's part 1 recorded. Everything that held in fire 2 holds. Named risks: the sporadic breaks of fire 1 (hint floors on FA09; screenshot cause on FA18, FA107; FA14), any of which stops the batch.

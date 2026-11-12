@@ -1,0 +1,40 @@
+{
+  "board": "A3",
+  "writtenBeforeFiring": true,
+  "runs": 3,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate. A broken gate stops the batch and goes to the architect, who rules by the three-way method (A3/A4 order v1, consent ⑥); no push. An external interruption before a gate verdict (API or key failure, the computer sleeping) aborts into a PARTIAL file: the cause is recorded and the whole battle re-fires under this prediction, without asking",
+  "goLive": "A3/A4 order v1, consent ⑤ (the product owner, 2026-11-12): go live when every A3 gate holds, scan then answer",
+  "attribution": "A3 is a new board: prompt, schema and exams are the A3 build; model and effort are production's (claude-sonnet-5, low). A1 and A2 recordings, replays and prompt pins are unchanged, checked before firing",
+  "battle": "a3-answer",
+  "runner": "test/a3-answer-regression.test.ts (94 exams; 91 gated, 3 record-only)",
+  "firesOnlyIf": "the A3 scan and boundary battles both hold every gate",
+  "predictions": {
+    "degraded": 0,
+    "judgmentCalls": 282,
+    "gates": {
+      "false greens = 0": "pass",
+      "tripwires (7) hold, FA48 and FA50 by their dot": "pass",
+      "status and cause, 87 gated exams": "pass",
+      "hint floor and sub-element floors": "pass",
+      "host rules of the hint": "pass"
+    }
+  },
+  "risk": "sporadic breaks of answer fire 1: hint floor FA09; screenshot cause FA18, FA107; FA14 outside the section",
+  "fire": "answer fire 3",
+  "answerBattle1": "not counted (the architect ruling): test/results/a3/a3-answer-2026-11-12T15-39-12-399Z.json",
+  "changesSinceAnswerBattle1": {
+    "036b940": "A3 tripwire check fixed (instrument)",
+    "26bf080": "A3 answer rule 6: the inspiring product must be named (content_version 3)",
+    "eb8b370": "exams: one-product dot floor dropped on six; FA48, FA50, FA71, FA77 record status; 87 gated, 7 record-only"
+  },
+  "expectedMoves": {
+    "FA44": "missing, no cause (the rule)",
+    "FA75": "part 2 allowed in the hint",
+    "FA91": "part 1 recorded only"
+  },
+  "answerFire2": "not counted (the architect ruling): test/results/a3/a3-answer-2026-11-12T15-57-45-587Z.json",
+  "changesSinceAnswerFire2": {
+    "37aefad": "satisfied_needs_present_dots on the answer path (the product owner consent, 2026-11-13)",
+    "09040d0": "FA75 may list part 2; FA91 part 1 recorded only (R57)"
+  }
+}
