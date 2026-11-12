@@ -37,3 +37,9 @@ As A3's F31: F9.findings's gate is right and stays (one sourced finding, and the
 - As with A3, this is a re-fire after a broken gate; both outcomes are written down before it fires and the failing one stops the batch.
 
 **R58** (registered): A4's findings row occasionally passes one sourced finding as satisfied (1 of 3 in fire 1). Trigger: it recurs in the confirmation battle, or a student reports it on the live site.
+
+## A4 scan, confirmation battle, 2026-11-13 on `2c51f07`: F9 held; F22.analysis broke twice; stopped
+
+`test/results/a4/a4-scan-2026-11-12T18-47-59-999Z.json`, claude-sonnet-5, effort low, 773 s, 150 scan calls metered, zero degraded. Scores 154 / 155 / 153 (line 141/156). **F9.findings uncertain on all three runs** (the declared failure did not happen). Run 2 held every gate.
+
+Runs 1 and 3: **F22.analysis** (the "Analysis" paragraph only restates the two findings: "This finding is important. It shows that …") came back satisfied, a hard gate; ★2 satisfied/uncertain/satisfied [HARD]. In fire 1 it was uncertain on all three runs. Both satisfied runs quoted **the design brief's sentence** as the analysis: "I will design a class phone station with 30 separate slots lined with felt, made from plywood, so every phone stands on its own and no screen touches another." The model read the brief's "so that" (what the product must do about the findings) as the analysis (what the findings mean for the design). The uncertain runs quoted the restating paragraph, dot absent. 2 of 6 runs over the two fires. Stopped for the architect: the confirmation battle's "any other gate breaks" branch.
