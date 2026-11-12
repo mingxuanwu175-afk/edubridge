@@ -134,8 +134,8 @@ export const A4_WORD_COUNTS: Record<string, number> = {
   "A4-F32_full_with_spec_table": 156,
   "A4-F33_brief_only": 49,
   "A4-F34_problem_then_solution": 112,
-  "A4-F35_pptx_full": 126,
-  "A4-F36_pptx_placeholders_only": 37,
+  "A4-F35_pptx_full": 122,
+  "A4-F36_pptx_placeholders_only": 29,
   "A4-F37_zh_one_finding": 113,
   "A4-F38_zh_template": 85,
   "A4-F39_long_near_20000": 4166,
@@ -152,7 +152,7 @@ export const A4_BOUNDARY_WORD_COUNTS: Record<string, number> = {
   "B-A4-one-finding-short": 26,
   "B-A4-plan-only-short": 27,
   "B-A4-zh-no-spaces": 79,
-  "B-A4-pptx-cells-without-tabs": 51,
+  "B-A4-pptx-cells-without-tabs": 47,
   "B-A4-20001-chars": 4327,
 };
 

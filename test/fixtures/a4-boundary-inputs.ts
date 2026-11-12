@@ -88,7 +88,6 @@ export const A4_BOUNDARY_INPUTS: Array<{ id: string; text: string }> = [
       "Survey of 9 families\n" +
       "7 throw away more than half of their herbs\n" +
       "the rack should keep them in water\n" +
-      "Click to add text\n" +
       "My design brief\n" +
       "I will design a herb rack with water jars that hangs on the kitchen window.",
   },

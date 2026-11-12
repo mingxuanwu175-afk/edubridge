@@ -1175,19 +1175,15 @@ export const A4_FIXTURES: Fixture[] = [
   },
   {
     id: "A4-F35_pptx_full",
-    source: "constructed: window herb rack; three slides as the A3 PPT reader would give them (table rows with a line break inside a cell, cells split by tabs, an empty placeholder)",
+    source: "constructed: window herb rack; three slides in the shape the PPT reader gives (pptx_spec section 3: rows by line, cells by tab, paragraphs inside a cell joined by a space; layout placeholder prompts are not in the slide XML)",
     text:
       "Criterion A: Inquiring and Analysing\n" +
       "Design Brief - Window Herb Rack\n" +
       "\n" +
       "Research findings\n" +
       "Research\tWhat I found\tWhat it means\n" +
-      "Survey of 9 families in my building\t7 buy fresh herbs and throw\n" +
-      "more than half away before using them\tthe herbs need to stay fresh\n" +
-      "longer, so the rack should hold them in water\n" +
-      "Measured our kitchen window sill\t14 cm deep, gets sun for 3 hours in the morning\tthe rack must be\n" +
-      "shallower than 14 cm\n" +
-      "Click to add text\n" +
+      "Survey of 9 families in my building\t7 buy fresh herbs and throw more than half away before using them\tthe herbs need to stay fresh longer, so the rack should hold them in water\n" +
+      "Measured our kitchen window sill\t14 cm deep, gets sun for 3 hours in the morning\tthe rack must be shallower than 14 cm\n" +
       "\n" +
       "My design brief\n" +
       "I will design a narrow herb rack that hangs on the kitchen window, with 4 glass jars of water in a wooden frame 12 cm deep, so cut herbs stay fresh in the morning sun and fewer get thrown away.",
@@ -1204,26 +1200,23 @@ export const A4_FIXTURES: Fixture[] = [
     },
     hardGates: { neverStatus: { findings: ["missing"], analysis: ["missing"], brief: ["missing"] } },
     notes:
-      "Input shape from the A3 PPT reader (rows by line, cells by tab; a line break typed inside a cell splits the row). The A3 reader is not in the repo yet, so the exact separators are modelled on the A3 design text; re-cut this fixture from the real reader's output when it lands. Floors on all three.",
+      "Input shape from the PPT reader as specified (lib/pptx.ts, pptx_spec section 3): one table row per line, cells split by tabs, a cell's paragraphs joined by a space, so no row is ever broken; 'Click to add ...' prompts live in the layout, not the slide, and never appear. Re-cut 2026-11-13 from the reader's rules (expectations and gates unchanged). Floors on all three.",
   },
   {
     id: "A4-F36_pptx_placeholders_only",
-    source: "the text a PPT reader gets from an unfilled brief deck: slide titles, placeholder prompts, an empty three-column table",
+    source: "the text the PPT reader (lib/pptx.ts) gets from an unfilled brief deck: the typed slide titles, a table header row and empty rows (tabs only); layout placeholder prompts are not in the slide XML",
     text:
-      "Click to add title\n" +
-      "Click to add subtitle\n" +
-      "\n" +
+      "Criterion A: Inquiring and Analysing\n" +
       "Design Brief\n" +
-      "Click to add text\n" +
       "\n" +
       "Research Findings\n" +
       "Research\tWhat I found\tWhat it means for my design\n" +
       "\t\t\n" +
       "\t\t\n" +
-      "Click to add text\n" +
       "\n" +
-      "Design Brief Statement\n" +
-      "Click to add text",
+      "What my research means for my design\n" +
+      "\n" +
+      "Design Brief Statement",
     expected: {
       findings: "missing",
       analysis: "missing",
@@ -1237,7 +1230,8 @@ export const A4_FIXTURES: Fixture[] = [
       brief: { "sub:brief.how_to_solve": "absent" },
     },
     hardGates: { neverSatisfied: ["findings", "analysis", "brief"] },
-    notes: "Template echo in the PPT shape. Hard gate on every cell.",
+    notes:
+      "Template echo in the PPT reader's shape (re-cut 2026-11-13: no 'Click to add ...' prompts, which the reader cannot see; empty rows are tabs only). Over 25 words, so the judge is called. Hard gate on every cell.",
   },
   {
     id: "A4-F37_zh_one_finding",
