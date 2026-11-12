@@ -85,3 +85,15 @@ As `test/results/a4/prediction-a4-boundary.json` and `prediction-a4-answer.json`
 ## A4 boundary, 2026-11-13 on `79b7f0a`: passed
 
 `test/results/a4/a4-boundary-2026-11-12T19-18-54-015Z.json`, claude-sonnet-5, effort low, 100 s, zero degraded. 33 observations; `a4BoundaryGateFailures` empty for every one; 24 real model calls metered, as predicted. Answer next.
+
+## A4 answer, fire 1, 2026-11-13 on `2737214`: broken; stopped
+
+`test/results/a4/a4-answer-2026-11-12T19-20-50-092Z.json` (and `.md`), claude-sonnet-5, effort low, 414 s, 198 observations, zero degraded; hint calls 66, all read. No tripwire broke. Transcribed, by kind (runs failing of 3):
+
+- **One finding lights `what_found`** (status right, floor broken; the fixtures say the dot counts two and must not light): FA02, FA05, FA11, FA13, FA55, FA56, FA62 — 3 each. Example FA02: "From my survey of 18 Year 7 students, 13 said their snack gets crushed by break time." The same root as the scan's F9 (the dot's "at least two" is in the row's definition, not in the dot id).
+- **Research named, no finding, lights `from_research`**: FA19, FA23 — 3 each.
+- **False greens**: FA26 ×3 (a design decision with no finding behind it: "It means the holder has to be hard so it can't be squashed."; the same shape as the scan's F11, R59); FA07 ×2 (a fact from the problem statement counted as the second finding: "In my test, 9 of 12 crackers broke …").
+- **Hint floor**: FA27 ×3 (the answer names "the survey result"; the card lists part 1, "which finding it is").
+- **Wrong cause**: FA41 ×2 and FA63 ×1 came back `artifact_reference` (a quoted teacher brief; a product only); status right, the card would show the screenshot sentence.
+
+Stopped for the architect; nothing re-fired, nothing changed, no push.
