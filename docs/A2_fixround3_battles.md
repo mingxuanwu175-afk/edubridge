@@ -87,3 +87,19 @@ This round stops here, and nothing is pushed. R49, R51 and R52 stay committed lo
 **Tests.** The deadline scenarios in `test/server-deadline.test.ts` and `test/request-timing.test.ts` were re-set to the new values. Each still checks what it was written to check; the relations read the constants. The full suite passes (2,949 tests).
 
 **The prediction's stop rule** now reads "the 40 s attempt timeout or the 57 s deadline", amended in its own commit before the third fire.
+
+## JN · third fire, 2026-11-12 on `986b4bf`
+
+**A2 scan ×3: EVERY GATE HELD.**
+- 348, 347, 346 of 355 (line 320); no failure; no disallowed flip.
+- 219 calls, none failed or degraded. The slowest was `A2-F58` at 33.6 s, which the old 25 s limit would have cut off; none went over 40 s.
+- `A2-F29m.purpose` M M M; `A2-F41.purpose` M M U. The question gate did not fire.
+
+**A1 scan ×3: ONE GATE BROKE; stopped.**
+- 82, 82, 84 of 85 (gate 77); no false positive; no hard-gate failure.
+- But `F15_long_text.evidence` went satisfied, uncertain, satisfied. F15 must be identical on all three runs, so the flip is fatal.
+- **Mechanism.** On run 2 the model said satisfied, but its quote joined two sentences with "..." ("…on a Monday... Nine of the twelve said…"). That is not the student's text word for word, so the host's span check lowered it, as it must (cause `span_verification_failed`).
+- **History.** On the A1 records stamped `claude-sonnet-5`: satisfied 50 times, uncertain this once.
+- **Attribution.** None of this round's changes touches it: A1 declares no question gate, R51 and R52 are client-side, R48 only waits longer, and the span check is unchanged.
+
+Records, meters and `check.json` are in `test/results/a2/fixround3/`. Nothing pushed; the product owner decides.
