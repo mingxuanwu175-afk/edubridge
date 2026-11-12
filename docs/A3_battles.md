@@ -104,3 +104,7 @@ F31.analysis's gate is right and stays: the draft links at most one product to w
 - Plainly: this is a re-fire after a broken gate, which CLAUDE.md warns against as rerun-until-green. What separates it is that both outcomes were written down before it fires and the failing one stops the batch; no gate is loosened.
 
 **R56** (registered): the A3 analysis row occasionally passes "one product's one effect plus a value conclusion" as satisfied (1/9, F31). Trigger: it recurs in the confirmation battle, or a student reports it on the live site.
+
+## A3 scan, confirmation battle, 2026-11-12 on `9b799ba`: passed
+
+`test/results/a3/a3-scan-2026-11-12T15-21-26-464Z.json`, claude-sonnet-5, effort low, 851 s, 144 scan calls metered, zero degraded. Scores 195 / 195 / 195 (line 177/196); every gate held on every run; no disallowed flip. F31.analysis uncertain ×3. Fire 3 is booked as **sampling variance, confirmation battle passed**; R56 stays registered. Boundary next.
