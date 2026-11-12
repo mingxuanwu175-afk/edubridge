@@ -130,3 +130,17 @@ F31.analysis's gate is right and stays: the draft links at most one product to w
 **Instrument defect (mine).** `a3IsTripwireBreak` is A2's: a tripwire breaks when the row is not satisfied. Every A2 tripwire expects satisfied; A3's FA48 and FA50 expect the row missing with the how_or_why dot lit (review_fa: "那一格必须达成或那颗点必须亮"), so on them every outcome fails a gate. My offline gate test checked one tripwire that expects satisfied and so never reached this. FA48's and FA50's tripwire entries in this record are not evidence; their false greens are.
 
 Stopped for the architect: nothing re-fired, nothing changed, no push.
+
+## The architect's ruling on answer battle 1 (2026-11-12, consent ⑥): not counted; re-fire the answer battle ×3 (scan and boundary stand)
+
+1. **Instrument** (`036b940`): an A3 tripwire breaks when the row is expected satisfied and is not, or when a dot expected present is not lit. An offline test requires every tripwire's honest observation to hold; it fails on the copied A2 check.
+2. **One product lights how_or_why** (FA45, FA46, FA49, FA51, FA53, FA103): the floor was too strict. Answer rule 10 marks a half present when that half is answered, and the card's "confirmed: how a part works" is true of that one product. Floor dropped; status and hint still gated.
+3. **FA48, FA50, FA71, FA77**: the expectations were wrong. On FA48 and FA50 the four satisfied runs reported the conclusion dot present, and the sentences ("… so the sauce stays in its own section") read as a judgement with its basis; FA71 and FA77's "too hard to open" is a judgement whose basis is how it opens. The fixture type takes one status, so these four record status and cause (`expect: null`); dot and hint floors stay gated, FA48's dot must light. The present-dots rule was **not** extended to the answer path: on all four runs the model reported both dots present, so it would have caught nothing.
+4. **Inspiration with no product** (FA93, FA85b, FA94): A3's answer rule 6 now requires the inspiring product to be named in the draft's analysis or an answer (`26bf080`, content_version 3). Only A3's answer system-prompt pin moves; the scan prompt, schema and A1/A2 pins are unchanged, so the passed scan and boundary battles stand.
+5. **The rest** (FA14, FA29, FA75, FA91, FA09, FA18, FA107, FA44, FA94; once or twice each): no change; this re-fire is their confirmation, gates unchanged. If tripwire FA29 breaks again, stop and report.
+
+Exams re-issued (`eb8b370`, `a3-answer-samples.ts` sha256 41f52b50ff0d…): 87 gated, 7 record-only.
+
+## Answer fire 2 · predictions (written before firing; `test/results/a3/prediction-a3-answer-fire3.json`)
+
+94 exams ×3, 282 judgment calls, zero degraded. Every gate on every run: no false green, every tripwire (FA48 by its dot), every floor, every host rule of the hint. Expected moves: FA93, FA85b, FA94 missing (the new rule 6 sentence); the six one-product exams pass their floors; FA48, FA50, FA71, FA77 recorded whatever they return. Named risks: FA29 (2 of 3 missing last time; a break stops the batch), and the once-only breaks of last time (hint floors on FA75, FA91, FA09; the screenshot cause on FA18, FA107), any of which recurring stops the batch.
