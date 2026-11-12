@@ -288,7 +288,7 @@ describe("A2: what reaches the model", () => {
 
 describe("A3: what reaches the model", () => {
   const SCAN_SYSTEM = "24aa4b0797db267290fd38838f16c33f1bc2fa7e3ef4776efe7f8293d0463547";
-  const ANSWER_SYSTEM = "d903f2f463aea70f00338a6b352e40529a0eadd002c60beef190668c027ab46d";
+  const ANSWER_SYSTEM = "68f480293b44304dcdacd5b1326b3146fcf2f65d4d7e8f7a6136b2d09cf5c58a";
   const SCAN_SCHEMA = "ec3c21e8950574d30a95e326eb9df88aa947db32447737285fd23a1dcd4f64d2";
   const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
   const a3 = getContentPack("A3")!;
