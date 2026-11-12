@@ -166,3 +166,9 @@ Exams re-issued (`09040d0`, sha256 3a8bf61ed6b1…): 87 gated, 7 record-only.
 ## Answer fire 3 · predictions (written before firing; `test/results/a3/prediction-a3-answer-fire4.json`)
 
 94 exams ×3, 282 judgment calls, zero degraded, every gate on every run. Expected moves: FA44 missing with no cause (the rule); FA75's part 2 allowed; FA91's part 1 recorded. Everything that held in fire 2 holds. Named risks: the sporadic breaks of fire 1 (hint floors on FA09; screenshot cause on FA18, FA107; FA14), any of which stops the batch.
+
+## A3 answer, fire 3, 2026-11-13 on `a6b06d2`: passed
+
+`test/results/a3/a3-answer-2026-11-12T18-00-25-463Z.json`, claude-sonnet-5, effort low, 282 observations, zero degraded; hint calls 119, all read (18 empty lists). Transcribed: no gate failure on any observation, no false green, no tripwire break. FA44 missing with no cause on all three runs.
+
+**All three A3 battles have now held every gate:** scan (confirmation battle, 195/195/195), boundary (33 observations), answer (fire 3). Registered: R55 (A1 F15, from fix round 3), R56 (A3 analysis, one effect plus a value conclusion, 1/9), R57 (the shared hint prompt after a switch). Walkthrough next.
