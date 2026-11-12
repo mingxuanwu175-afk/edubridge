@@ -363,6 +363,14 @@ export const JudgmentRulesSchema = z
       .object({ checkpoints: z.array(z.string().min(1)).min(1), use_markers: z.array(z.string().min(1)).min(1) })
       .strict()
       .optional(),
+    /**
+     * A3 scan battle 1, F32 (the architect's ruling; the product owner's consent,
+     * 2026-11-12): on these checkpoints a satisfied whose own dots, as the model
+     * reported them, are not all present is lowered to uncertain. The dots still
+     * decide nothing: only the model's own "I did not see this half" refuses its
+     * satisfied. Absent = no such rule.
+     */
+    satisfied_needs_present_dots: z.array(z.string().min(1)).min(1).optional(),
   })
   .strict();
 export type JudgmentRules = z.infer<typeof JudgmentRulesSchema>;

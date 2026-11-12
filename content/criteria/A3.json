@@ -265,7 +265,13 @@
         "确定需求",
         "问题陈述"
       ]
-    }
+    },
+    "satisfied_needs_present_dots": [
+      "products",
+      "features",
+      "analysis",
+      "inspiration"
+    ]
   },
   "checkpoints": [
     {

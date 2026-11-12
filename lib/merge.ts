@@ -263,6 +263,22 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       cause = "artifact_reference";
     }
 
+    // A3 scan battle 1, F32: the model called the row satisfied while reporting
+    // one of its own halves as not seen. Resolved toward the model's own claim
+    // (repair order 2), capped at uncertain. model_uncertain, not
+    // elements_unlinked: that sentence says every half was found, and here one
+    // was not. Only boards that declare the rule; the dots gate nothing else.
+    if (
+      status === "satisfied" &&
+      jr.satisfied_needs_present_dots?.includes(cp.id) === true &&
+      (cp.sub_elements ?? []).some((se) => subElements[se.id] !== "present")
+    ) {
+      status = "uncertain";
+      source = "ai_downgraded";
+      span = null;
+      if (mayOverwrite(cause, "model_uncertain")) cause = "model_uncertain";
+    }
+
     // S2-J2 (增补 F): every half detected, none of them confirmed as joined
     // into one statement. Sharper than plain model uncertainty, so it is
     // checked first — but ONLY on strictly-all-present. One `unclear` and this
