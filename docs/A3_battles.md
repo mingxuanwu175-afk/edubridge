@@ -77,3 +77,13 @@ The ruling's fixes held: F32.analysis, F33.analysis, F13b.features and F26.produ
 | F31.features (two bottles by price, colour and capacity only) | uncertain | satisfied | satisfied | the whole Stanley line; "holds 40 oz" |
 
 ★2 disallowed flips: both cells [HARD]. F31.features was uncertain on all three runs of battle 1, before the features definition changed; it is a new break, most likely moved by that change (the capacity reads as a feature). Stopped for the architect; nothing re-fired, nothing changed, no push.
+
+## The architect's ruling on scan fire 2 (2026-11-12, consent ⑥): not counted; widen two declared sets, the judge's words unchanged
+
+Chasing the two cells with definition edits stopped: the last features edit is what moved F31 (the CLAUDE.md shape). Both cells read two ways, so by repair order 3 their sets are declared before the next run (`1666261`, exams sha256 550909f8fae1d390…):
+- **F34.products** → uncertain | missing | satisfied, neverSatisfied removed. The official text asks for existing products, not brands; the grandfather's folding stool is one real existing product. **F34's satisfied is a declared tolerance: the stool is not a brand, but the confirmation no longer asserts a name** (`c79969a`: confirmation zh/en and the dot's labels drop "named"; the uncertain-state lines that say a named product was not confirmed stay, being true there).
+- **F31.features** → missing | uncertain | satisfied, neverSatisfied keeps analysis only. "Holds 40 oz" says what the bottle does, with a size, which the definition allows.
+
+## Fire 3 · predictions (written before firing)
+
+Same exams and order. Fires 1 and 2 are not counted. F34.products and F31.features may land on any of their three values; nothing else changed since fire 2 (judge words, prompt pins and schema identical; only labels and one confirmation line, which reach no model). Expected: every gate on every run, scores in the 190s as in fire 2. The risks named before stand; any other cell breaking goes to the architect.
