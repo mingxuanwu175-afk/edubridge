@@ -1,0 +1,348 @@
+{
+  "criterion_id": "A3",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "A3 scan-path rows. Each line states only what its trigger guarantees. No row asserts anything about the root checkpoint: the two anchor branches carry the same sentence on purpose, because the root can be skipped or confirmed from an answer. The uncertain branches are reached only when no judgment ran (AI unavailable, or the demo channel), so they say exactly that.",
+      "by_cause": {
+        "products.model_uncertain": "Something that might be an existing product was mentioned, but two existing products, each with a name and doing the same kind of job, weren't confirmed.",
+        "features.model_uncertain": "Something that might be about a product's parts or functions was mentioned, but the main parts or functions of two existing products weren't confirmed.",
+        "analysis.model_uncertain": "Something that might be analysis was mentioned, but how parts of two existing products work or why they're made that way, and a conclusion from them, weren't confirmed.",
+        "inspiration.model_uncertain": "Something that might link existing products to your design was mentioned, but which feature of which product your product will use, change or avoid wasn't confirmed.",
+        "analysis.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
+        "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the product analysis section of the draft you scanned, so this checkpoint isn't confirmed yet."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "all four checkpoints missing on a draft that is not short; overrides every other row line. The products row adds one conditional next step.",
+        "products": "No existing product was detected. If what you pasted isn't the text of your product analysis, or the analysis is in a picture, copy its text in and scan again.",
+        "features": "No main parts or functions of an existing product were detected.",
+        "analysis": "Nothing was detected about how the parts of an existing product work or why they're made that way, or about what you conclude from them.",
+        "inspiration": "Nothing was detected about what your product will use, change or avoid from an existing product."
+      },
+      "products": {
+        "missing": {
+          "anchor_na": "No existing product was detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "own_idea_as_product": "A design idea of your own was detected; your own idea doesn't count as an existing product."
+        }
+      },
+      "features": {
+        "missing": {
+          "anchor_satisfied": "No main parts or functions of an existing product were detected.",
+          "anchor_unsatisfied": "No main parts or functions of an existing product were detected."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "own_idea_as_product": "A design idea of your own was detected; the parts of your own idea don't count as the parts of an existing product.",
+          "rating_only": "Ratings, ticks or stars were detected; a rating by itself doesn't count as a main part or function."
+        }
+      },
+      "analysis": {
+        "missing": {
+          "anchor_satisfied": "Nothing was detected about how the parts of an existing product work or why they're made that way, or about what you conclude from them.",
+          "anchor_unsatisfied": "Nothing was detected about how the parts of an existing product work or why they're made that way, or about what you conclude from them."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "own_idea_as_product": "A design idea of your own was detected; analysing your own idea doesn't count as analysing an existing product.",
+          "rating_only": "Ratings, ticks or stars were detected; a rating by itself doesn't count as analysis."
+        }
+      },
+      "inspiration": {
+        "missing": {
+          "anchor_satisfied": "Nothing was detected about what your product will use, change or avoid from an existing product.",
+          "anchor_unsatisfied": "Nothing was detected about what your product will use, change or avoid from an existing product."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint."
+        }
+      }
+    },
+    "zh": {
+      "_when": "A3 扫描路径的行句。每句只说触发条件保证的事。行句不对第 1 格的状态下断言：两支锚点句故意写成同一句，因为第 1 格可能被跳过，或者靠回答确认。uncertain 那几支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。",
+      "by_cause": {
+        "products.model_uncertain": "提到了可能是现有产品的东西，但没能确认有两个叫得出名字、做同一类事的现有产品。",
+        "features.model_uncertain": "提到了可能和产品的部分或功能有关的内容，但没能确认两个现有产品各自的主要部分或功能。",
+        "analysis.model_uncertain": "提到了可能算分析的内容，但没能确认两个现有产品的部分怎么起作用或为什么这样做，也没能确认从中得出的结论。",
+        "inspiration.model_uncertain": "提到了可能和现有产品给你的启发有关的内容，但没能确认你的产品要用上、改一改或避开哪个产品的哪一点。",
+        "analysis.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
+        "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",
+        "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
+        "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在现有产品分析那一段外面，所以这一格还没确认。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "四格全是还没完成、草稿又不算短时出这一套，盖过别的行句；第 1 格那句多一句「如果贴进来的不是现有产品分析那部分」的下一步。",
+        "products": "没检测到现有产品。如果贴进来的不是现有产品分析的文字，或者分析在图片里，把分析那部分的文字复制进来再扫描一次。",
+        "features": "没检测到现有产品的主要部分或功能。",
+        "analysis": "没检测到现有产品的部分怎么起作用、为什么这样做，也没检测到从中得出的结论。",
+        "inspiration": "没检测到你的产品要从现有产品那里用上、改一改或避开什么。"
+      },
+      "products": {
+        "missing": {
+          "anchor_na": "没检测到现有产品。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "own_idea_as_product": "检测到了你自己的设计想法，自己的想法不算现有产品。"
+        }
+      },
+      "features": {
+        "missing": {
+          "anchor_satisfied": "没检测到现有产品的主要部分或功能。",
+          "anchor_unsatisfied": "没检测到现有产品的主要部分或功能。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "own_idea_as_product": "检测到了你自己的设计想法，自己想法里的部分不算现有产品的主要部分或功能。",
+          "rating_only": "检测到了打分、打勾或星级，光有打分不算产品的主要部分或功能。"
+        }
+      },
+      "analysis": {
+        "missing": {
+          "anchor_satisfied": "没检测到现有产品的部分怎么起作用、为什么这样做，也没检测到从中得出的结论。",
+          "anchor_unsatisfied": "没检测到现有产品的部分怎么起作用、为什么这样做，也没检测到从中得出的结论。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "own_idea_as_product": "检测到了你自己的设计想法，分析自己的想法不算分析现有产品。",
+          "rating_only": "检测到了打分、打勾或星级，光有打分不算分析。"
+        }
+      },
+      "inspiration": {
+        "missing": {
+          "anchor_satisfied": "没检测到你的产品要从现有产品那里用上、改一改或避开什么。",
+          "anchor_unsatisfied": "没检测到你的产品要从现有产品那里用上、改一改或避开什么。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "A3 answer-path line per checkpoint. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "products": "Your answer was read, but two existing products, each with a name and doing the same kind of job, aren't confirmed yet. The checkpoint stays open.",
+      "features": "Your answer was read, but the main parts or functions of two existing products aren't confirmed yet. The checkpoint stays open.",
+      "analysis": "Your answer was read, but how parts of two existing products work or why they're made that way, and a conclusion from them, aren't confirmed yet. The checkpoint stays open.",
+      "inspiration": "Your answer was read, but which feature of an existing product your product will use, change or avoid isn't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "products": "已读取你的回答，其中还没能确认两个叫得出名字、做同一类事的现有产品。这一格还开着。",
+      "features": "已读取你的回答，其中还没能确认两个现有产品各自的主要部分或功能。这一格还开着。",
+      "analysis": "已读取你的回答，其中还没能确认两个现有产品的部分怎么起作用或为什么这样做，以及从中得出的结论。这一格还开着。",
+      "inspiration": "已读取你的回答，其中还没能确认你的产品要用上、改一改或避开现有产品的哪一点。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "A3 Summary line under each open row: what the product analysis needs to show for this checkpoint. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "products": "The product analysis first needs to name more than one existing product, each doing the same kind of job.",
+      "features": "The product analysis needs the main parts or functions of more than one existing product.",
+      "analysis": "The product analysis needs to say how parts of more than one existing product work or why they're made that way, and what you conclude from them.",
+      "inspiration": "The product analysis needs to say which feature of an existing product your own product will use, change or avoid."
+    },
+    "zh": {
+      "products": "现有产品分析先要写出不止一个现有产品的名字，它们做的是同一类事。",
+      "features": "现有产品分析里要写出不止一个现有产品的主要部分或功能。",
+      "analysis": "现有产品的部分怎么起作用或为什么这样做（不止一个产品），以及你从中得出的结论，现有产品分析里都要写出来。",
+      "inspiration": "你的产品要用上、改一改或避开现有产品的哪一点，现有产品分析里要写出来。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "products": "✅  Existing Products complete\nYou've named more than one existing product, and they do the same kind of job.\nThe criterion wants a range of existing products analysed, not just one.",
+      "features": "✅  Main Features complete\nYou've written the main parts or functions of more than one existing product.\nThe criterion asks for the main features of existing products: what they're made of and what they do.",
+      "analysis": "✅  Analysis complete\nYou've said how parts of more than one existing product work or why they're made that way, and reached a conclusion from them.\nThe criterion wants analysis: finding the parts and how they relate, then reaching a conclusion.",
+      "inspiration": "✅  Inspiration for Your Design complete\nYou've written which feature of an existing product your own product will use, change or avoid.\nThe criterion wants existing products that inspire your solution, and this shows how one does."
+    },
+    "zh": {
+      "products": "✅  现有产品 已完成\n你写出了不止一个叫得出名字的现有产品，它们做的是同一类事。\n标准要分析的是一系列现有产品，不只是一个。",
+      "features": "✅  主要特征 已完成\n你写出了不止一个现有产品的主要部分或功能。\n标准要写出现有产品的主要特征（main features），也就是它们由什么组成、能做什么。",
+      "analysis": "✅  分析 已完成\n你说清了不止一个现有产品的部分怎么起作用或为什么这样做，也从中得出了结论。\n标准要的是分析（analyse）：找出部分和它们之间的关系，再得出结论。",
+      "inspiration": "✅  对方案的启发 已完成\n你写出了自己的产品要用上、改一改或避开现有产品的哪一点。\n标准要的是能启发你的方案的现有产品；写清这一点，才看得出它怎么启发了你。"
+    }
+  },
+  "answer_copy_table": {
+    "products": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all four checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "features": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all four checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "analysis": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all four checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "inspiration": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all four checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "All four checkpoints for your product analysis are confirmed, and each one has words in your draft behind it.",
+      "sep": " ",
+      "close": "Read it through once more, and check that each product in it is one you really looked at.",
+      "close_after_answers": "Read it through once more: move any answers you added to where they belong in your analysis, and check that each product is one you really looked at. Then copy your draft back into your own document."
+    },
+    "zh": {
+      "lead": "现有产品分析的四个检查点都确认了，每一项在草稿里都有对应的话。",
+      "sep": "",
+      "close": "自己再从头读一遍，看看里面的每个产品，是不是你真的看过的。",
+      "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到分析里该放的地方，再看看每个产品是不是你真的看过的。读完把草稿复制回你自己的文档。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.products.model_uncertain": [
+      "sub:products.two_named"
+    ],
+    "by_cause.features.model_uncertain": [
+      "sub:features.main_features"
+    ],
+    "by_cause.analysis.model_uncertain": [
+      "sub:analysis.how_or_why",
+      "sub:analysis.conclusion"
+    ],
+    "by_cause.inspiration.model_uncertain": [
+      "sub:inspiration.use_for_solution"
+    ],
+    "by_cause.analysis.elements_unlinked": [],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.artifact_reference": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.shared.artifact_reference": [],
+    "by_cause.*.outside_own_section": [],
+    "low_information_row": [],
+    "cold_start.products": [
+      "sub:products.two_named"
+    ],
+    "cold_start.features": [
+      "sub:features.main_features"
+    ],
+    "cold_start.analysis": [
+      "sub:analysis.how_or_why",
+      "sub:analysis.conclusion"
+    ],
+    "cold_start.inspiration": [
+      "sub:inspiration.use_for_solution"
+    ],
+    "products.missing.anchor_na": [
+      "sub:products.two_named"
+    ],
+    "products.uncertain.anchor_na": [],
+    "products.reason_codes.template_echo": [],
+    "products.reason_codes.own_idea_as_product": [],
+    "features.missing.anchor_satisfied": [
+      "sub:features.main_features"
+    ],
+    "features.uncertain.anchor_satisfied": [],
+    "features.missing.anchor_unsatisfied": [
+      "sub:features.main_features"
+    ],
+    "features.uncertain.anchor_unsatisfied": [],
+    "features.reason_codes.template_echo": [],
+    "features.reason_codes.own_idea_as_product": [],
+    "features.reason_codes.rating_only": [],
+    "analysis.missing.anchor_satisfied": [
+      "sub:analysis.how_or_why",
+      "sub:analysis.conclusion"
+    ],
+    "analysis.uncertain.anchor_satisfied": [],
+    "analysis.missing.anchor_unsatisfied": [
+      "sub:analysis.how_or_why",
+      "sub:analysis.conclusion"
+    ],
+    "analysis.uncertain.anchor_unsatisfied": [],
+    "analysis.reason_codes.template_echo": [],
+    "analysis.reason_codes.own_idea_as_product": [],
+    "analysis.reason_codes.rating_only": [],
+    "inspiration.missing.anchor_satisfied": [
+      "sub:inspiration.use_for_solution"
+    ],
+    "inspiration.uncertain.anchor_satisfied": [],
+    "inspiration.missing.anchor_unsatisfied": [
+      "sub:inspiration.use_for_solution"
+    ],
+    "inspiration.uncertain.anchor_unsatisfied": [],
+    "inspiration.reason_codes.template_echo": [],
+    "revise.products": [
+      "sub:products.two_named"
+    ],
+    "revise.features": [
+      "sub:features.main_features"
+    ],
+    "revise.analysis": [
+      "sub:analysis.how_or_why",
+      "sub:analysis.conclusion"
+    ],
+    "revise.inspiration": [
+      "sub:inspiration.use_for_solution"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

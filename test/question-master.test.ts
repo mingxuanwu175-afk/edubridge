@@ -97,3 +97,18 @@ describe("A2: the question bank is the master", () => {
     expect(departures(bankA2, masterA2, {})).toEqual([]);
   });
 });
+
+describe("A3: the question bank is the master", () => {
+  const masterA3 = parseMaster(readFileSync("docs/A3_question_master.md", "utf8"));
+  const bankA3 = Object.values(getContentPack("A3")!.questions.sets).flat() as Q[];
+
+  it("the master parses to 15 questions with distinct labels, and the bank has the same 15", () => {
+    expect(masterA3.length).toBe(15);
+    expect(new Set(masterA3.map((e) => e.label)).size).toBe(15);
+    expect(bankA3.length).toBe(15);
+  });
+
+  it("every text field of every question equals its master entry, with no exceptions", () => {
+    expect(departures(bankA3, masterA3, {})).toEqual([]);
+  });
+});

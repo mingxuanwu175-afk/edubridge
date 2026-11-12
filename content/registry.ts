@@ -14,6 +14,9 @@ import feedbackA1 from "./feedback/A1.json";
 import criterionA2 from "./criteria/A2.json";
 import questionsA2 from "./questions/A2.json";
 import feedbackA2 from "./feedback/A2.json";
+import criterionA3 from "./criteria/A3.json";
+import questionsA3 from "./questions/A3.json";
+import feedbackA3 from "./feedback/A3.json";
 import uiCopyJson from "./ui.json";
 import uiCopyZhJson from "./ui.zh.json";
 import {
@@ -43,6 +46,11 @@ const registry: Record<string, ContentPack> = {
     criterion: CriterionSchema.parse(criterionA2),
     questions: QuestionBankSchema.parse(questionsA2),
     feedback: FeedbackPackSchema.parse(feedbackA2),
+  },
+  A3: {
+    criterion: CriterionSchema.parse(criterionA3),
+    questions: QuestionBankSchema.parse(questionsA3),
+    feedback: FeedbackPackSchema.parse(feedbackA3),
   },
 };
 

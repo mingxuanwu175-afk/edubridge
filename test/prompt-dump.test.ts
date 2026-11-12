@@ -285,3 +285,55 @@ describe("A2: what reaches the model", () => {
     expect(sha(buildAnswerSystemPrompt(edited))).not.toBe(ANSWER_SYSTEM);
   });
 });
+
+describe("A3: what reaches the model", () => {
+  const SCAN_SYSTEM = "bedac52735b42403eacbe61acbe19a73c854cd138998cffc47667a6eecddf7e3";
+  const ANSWER_SYSTEM = "9e8352de3e95f90a2e2a15c4d9d9ce3e2947428dda26e5db56333458c208109b";
+  const SCAN_SCHEMA = "ec3c21e8950574d30a95e326eb9df88aa947db32447737285fd23a1dcd4f64d2";
+  const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
+  const a3 = getContentPack("A3")!;
+  const scanA3 = buildSystemPrompt(a3.criterion);
+  const answerSystemA3 = buildAnswerSystemPrompt(a3.criterion);
+  const subBlocksA3 = a3.criterion.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n");
+  const subsA3 = a3.criterion.checkpoints.flatMap((c) => c.sub_elements ?? []);
+
+  it("sends the five sub-element ids to both paths, the answer path only in its sub blocks", () => {
+    expect(subsA3.length).toBe(5);
+    for (const se of subsA3) {
+      expect(scanA3).toContain(se.id);
+      expect(subBlocksA3).toContain(se.id);
+      expect(answerSystemA3).not.toContain(se.id);
+    }
+  });
+
+  it("sends no sub-element label or note to either path", () => {
+    const leaked: string[] = [];
+    for (const se of subsA3) {
+      for (const prose of [se.label_en, se.label_zh, se.note].filter(Boolean) as string[]) {
+        if (scanA3.includes(prose)) leaked.push(`scan: ${se.id} — ${prose}`);
+        if (answerSystemA3.includes(prose) || subBlocksA3.includes(prose)) leaked.push(`answer: ${se.id} — ${prose}`);
+      }
+    }
+    expect(leaked).toEqual([]);
+  });
+
+  it("sends none of the 15 questions' clauses to either path", () => {
+    const clauses = Object.values(a3.questions.sets).flat().flatMap((q) => [q.in_answer_en, q.in_answer_zh]);
+    expect(clauses.length).toBe(30);
+    const leaked = clauses.filter((c) => scanA3.includes(c) || answerSystemA3.includes(c) || subBlocksA3.includes(c));
+    expect(leaked).toEqual([]);
+  });
+
+  it("the scan and answer system prompts and the scan schema, byte for byte", () => {
+    expect(sha(scanA3)).toBe(SCAN_SYSTEM);
+    expect(sha(answerSystemA3)).toBe(ANSWER_SYSTEM);
+    expect(sha(JSON.stringify(buildVerdictJsonSchema(a3.criterion)))).toBe(SCAN_SCHEMA);
+  });
+
+  it("the pin bites: one character of the English subtitle moves both system prompts", () => {
+    const edited = structuredClone(a3.criterion);
+    edited.display.subtitle_en = edited.display.subtitle_en + " ";
+    expect(sha(buildSystemPrompt(edited))).not.toBe(SCAN_SYSTEM);
+    expect(sha(buildAnswerSystemPrompt(edited))).not.toBe(ANSWER_SYSTEM);
+  });
+});

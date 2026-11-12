@@ -1,0 +1,481 @@
+{
+  "criterion_id": "A3",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. A3 keeps A2's step before the next angle (architect 2026-11-05, 答不够用细): after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests, and it is what id inheritance is judged on - a question whose primary target changed is a different question and takes a new id. `targets` may carry extra labels to widen reach, but a question only ever CONSUMES the label it was selected for. Same-point questions are parallel angles (direct -> situational -> more specific). A3 tags each question with its own point only. The analysis set holds both of its points: q01-q03 the how-or-why dot, q04-q06 the conclusion dot. The parts of each clause that may be named as still missing are in in_answer_parts_*, and listed again in the A3 question master's parts table.",
+  "sets": {
+    "products": [
+      {
+        "id": "A3.products.q01",
+        "en": "Existing products simply means: products that other people have already made and that are out there now. To design your product, which existing products will you analyse?",
+        "zh": "Existing products（现有产品）说的是：别人已经做出来、现在就能找到的产品。为了设计你的产品，你会拿哪几个现有产品来分析？",
+        "in_answer_en": "① the name of one existing product ② the name of another existing product ③ what these products are used for. Just writing what type of product it is, without a name, doesn't count.",
+        "in_answer_zh": "① 一个现有产品的名字 ② 另一个现有产品的名字 ③ 这几个产品都是用来做什么的。只写产品的种类、不写名字，不算。",
+        "primary_target": "sub:products.two_named",
+        "targets": [
+          "sub:products.two_named"
+        ],
+        "in_answer_parts_en": [
+          "the name of one existing product",
+          "the name of another existing product",
+          "what these products are used for"
+        ],
+        "in_answer_parts_zh": [
+          "一个现有产品的名字",
+          "另一个现有产品的名字",
+          "这几个产品都是用来做什么的"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A3.products.q02",
+        "en": "Suppose you're listing the existing products you'll analyse in your work, and that part only has room for names, not pictures. Which names would you write down?",
+        "zh": "假设你要在作业里列出你会分析的现有产品，那一栏只能写名字，不能放图片。你会写下哪几个名字？",
+        "in_answer_en": "① the name of one existing product ② the name of another existing product.",
+        "in_answer_zh": "① 一个现有产品的名字 ② 另一个现有产品的名字。",
+        "primary_target": "sub:products.two_named",
+        "targets": [
+          "sub:products.two_named"
+        ],
+        "in_answer_parts_en": [
+          "the name of one existing product",
+          "the name of another existing product"
+        ],
+        "in_answer_parts_zh": [
+          "一个现有产品的名字",
+          "另一个现有产品的名字"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A3.products.q03",
+        "en": "Finish this sentence in your own words: \"To design my product, I'll analyse … and …, and they're both used for …\"",
+        "zh": "用你自己的话补完这句：「为了设计我的产品，我会分析……和……，它们都是用来……的。」",
+        "in_answer_en": "① the name of one existing product ② the name of another existing product ③ what these products are used for.",
+        "in_answer_zh": "① 一个现有产品的名字 ② 另一个现有产品的名字 ③ 这几个产品都是用来做什么的。",
+        "primary_target": "sub:products.two_named",
+        "targets": [
+          "sub:products.two_named"
+        ],
+        "in_answer_parts_en": [
+          "the name of one existing product",
+          "the name of another existing product",
+          "what these products are used for"
+        ],
+        "in_answer_parts_zh": [
+          "一个现有产品的名字",
+          "另一个现有产品的名字",
+          "这几个产品都是用来做什么的"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "A3.features.q01",
+        "en": "Main features simply means: the main parts a product is made of, or its main functions (what it does). If you analyse a few existing products, what main parts is each one made of, or what are its main functions?",
+        "zh": "Main features（主要特征）说的是：一个产品主要由哪些部分组成，或者有哪些主要功能。如果你分析几个现有产品，每个产品主要由哪些部分组成，或者有哪些主要功能？",
+        "in_answer_en": "① the name of one product, and its main parts or main functions ② the name of another product, and its main parts or main functions. Just ticking or giving stars under each heading doesn't count.",
+        "in_answer_zh": "① 一个产品的名字，和它的主要部分或主要功能 ② 另一个产品的名字，和它的主要部分或主要功能。只给每一栏打勾或画星，不算。",
+        "primary_target": "sub:features.main_features",
+        "targets": [
+          "sub:features.main_features"
+        ],
+        "in_answer_parts_en": [
+          "the name of one product, and its main parts or main functions",
+          "the name of another product, and its main parts or main functions"
+        ],
+        "in_answer_parts_zh": [
+          "一个产品的名字，和它的主要部分或主要功能",
+          "另一个产品的名字，和它的主要部分或主要功能"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A3.features.q02",
+        "en": "Suppose you take apart a few existing products that do the same kind of job as your product, and lay the parts out on a table. What main parts is each product made of?",
+        "zh": "假设你把几个和你的产品做同一类事的现有产品一个个拆开，摆在桌上。每个产品主要由哪些部分组成？",
+        "in_answer_en": "① the name of one product, and the main parts it's made of ② the name of another product, and the main parts it's made of.",
+        "in_answer_zh": "① 一个产品的名字，和它主要由哪些部分组成 ② 另一个产品的名字，和它主要由哪些部分组成。",
+        "primary_target": "sub:features.main_features",
+        "targets": [
+          "sub:features.main_features"
+        ],
+        "in_answer_parts_en": [
+          "the name of one product, and the main parts it's made of",
+          "the name of another product, and the main parts it's made of"
+        ],
+        "in_answer_parts_zh": [
+          "一个产品的名字，和它主要由哪些部分组成",
+          "另一个产品的名字，和它主要由哪些部分组成"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A3.features.q03",
+        "en": "Finish these two sentences in your own words: \"The main function of … (the name of one existing product) is …\" \"The main function of … (the name of another existing product) is …\"",
+        "zh": "用你自己的话补完这两句：「……（一个现有产品的名字）的主要功能是……」「……（另一个现有产品的名字）的主要功能是……」",
+        "in_answer_en": "① the name of one product, and its main functions ② the name of another product, and its main functions.",
+        "in_answer_zh": "① 一个产品的名字，和它的主要功能 ② 另一个产品的名字，和它的主要功能。",
+        "primary_target": "sub:features.main_features",
+        "targets": [
+          "sub:features.main_features"
+        ],
+        "in_answer_parts_en": [
+          "the name of one product, and its main functions",
+          "the name of another product, and its main functions"
+        ],
+        "in_answer_parts_zh": [
+          "一个产品的名字，和它的主要功能",
+          "另一个产品的名字，和它的主要功能"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "analysis": [
+      {
+        "id": "A3.analysis.q01",
+        "en": "To analyse simply means: to break a product down into parts, work out how each part relates to the whole product, and then reach a conclusion from that. Start with the parts. If you analyse a few existing products, how does one part of each product work, or why is it made that way?",
+        "zh": "Analyse（分析）说的是：把一个产品拆成几个部分，弄清每个部分和整个产品的关系，再从中得出结论。先说部分：如果你分析几个现有产品，每个产品的某个部分是怎么起作用的，或者为什么要做成这样？",
+        "in_answer_en": "① one part of one product, and how it works or why it's made that way ② one part of another product, and how it works or why it's made that way. Just listing the parts doesn't count.",
+        "in_answer_zh": "① 一个产品的一个部分，和它怎么起作用或为什么做成这样 ② 另一个产品的一个部分，和它怎么起作用或为什么做成这样。光列出有哪些部分，不算。",
+        "primary_target": "sub:analysis.how_or_why",
+        "targets": [
+          "sub:analysis.how_or_why"
+        ],
+        "in_answer_parts_en": [
+          "one part of one product, and how it works or why it's made that way",
+          "one part of another product, and how it works or why it's made that way"
+        ],
+        "in_answer_parts_zh": [
+          "一个产品的一个部分，和它怎么起作用或为什么做成这样",
+          "另一个产品的一个部分，和它怎么起作用或为什么做成这样"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A3.analysis.q02",
+        "en": "Suppose you're showing a classmate a few existing products that do the same kind of job as your product. They pick one part on each product and ask what it's for. How would you explain it?",
+        "zh": "假设你在给同学讲几个和你的产品做同一类事的现有产品，他/她指着每个产品上的一个部分，问你这个部分是干什么用的。你会怎么解释？",
+        "in_answer_en": "① one part of one product, and how it works ② one part of another product, and how it works.",
+        "in_answer_zh": "① 一个产品的一个部分，和它是怎么起作用的 ② 另一个产品的一个部分，和它是怎么起作用的。",
+        "primary_target": "sub:analysis.how_or_why",
+        "targets": [
+          "sub:analysis.how_or_why"
+        ],
+        "in_answer_parts_en": [
+          "one part of one product, and how it works",
+          "one part of another product, and how it works"
+        ],
+        "in_answer_parts_zh": [
+          "一个产品的一个部分，和它是怎么起作用的",
+          "另一个产品的一个部分，和它是怎么起作用的"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A3.analysis.q03",
+        "en": "Finish these two sentences in your own words: \"The … of … (the name of one existing product) is made this way because …\" \"The … of … (the name of another existing product) is made this way because …\"",
+        "zh": "用你自己的话补完这两句：「……（一个现有产品的名字）的……做成这样，是因为……」「……（另一个现有产品的名字）的……做成这样，是因为……」",
+        "in_answer_en": "① one part of one product, and why it's made that way ② one part of another product, and why it's made that way.",
+        "in_answer_zh": "① 一个产品的一个部分，和它为什么做成这样 ② 另一个产品的一个部分，和它为什么做成这样。",
+        "primary_target": "sub:analysis.how_or_why",
+        "targets": [
+          "sub:analysis.how_or_why"
+        ],
+        "in_answer_parts_en": [
+          "one part of one product, and why it's made that way",
+          "one part of another product, and why it's made that way"
+        ],
+        "in_answer_parts_zh": [
+          "一个产品的一个部分，和它为什么做成这样",
+          "另一个产品的一个部分，和它为什么做成这样"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A3.analysis.q04",
+        "en": "The last step of analysing is reaching a conclusion from the parts you've broken down. Take one existing product that does the same kind of job as your product. What conclusion would you reach about it?",
+        "zh": "分析的最后一步，是从拆出来的部分得出结论。拿一个和你的产品做同一类事的现有产品来看，你会得出什么结论？",
+        "in_answer_en": "① the name of the product ② your conclusion (what's good about it, what doesn't work, or another judgement) ③ which part of the product, or how it behaves when used, shows you this. Just writing \"it's good\" or \"it looks nice\" doesn't count.",
+        "in_answer_zh": "① 产品的名字 ② 你的结论（这个产品哪里好、哪里不行，或者别的判断） ③ 你是从这个产品的哪个部分或用起来的哪种表现看出来的。只写\"很好\"\"好看\"，不算。",
+        "primary_target": "sub:analysis.conclusion",
+        "targets": [
+          "sub:analysis.conclusion"
+        ],
+        "in_answer_parts_en": [
+          "the name of the product",
+          "your conclusion (what's good about it, what doesn't work, or another judgement)",
+          "which part of the product, or how it behaves when used, shows you this"
+        ],
+        "in_answer_parts_zh": [
+          "产品的名字",
+          "你的结论（这个产品哪里好、哪里不行，或者别的判断）",
+          "你是从这个产品的哪个部分或用起来的哪种表现看出来的"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A3.analysis.q05",
+        "en": "Suppose a classmate is thinking of buying an existing product that does the same kind of job as your product, and asks you what it's like to use. What would you tell them, and what shows you that?",
+        "zh": "假设一个同学正想买一个和你的产品做同一类事的现有产品，问你它用起来怎么样。你会怎么跟他/她说？又是从哪里看出来的？",
+        "in_answer_en": "① the name of the product ② your conclusion (what's good about it, or what doesn't work) ③ which part of the product, or how it behaves when used, shows you this.",
+        "in_answer_zh": "① 产品的名字 ② 你的结论（这个产品哪里好，或者哪里不行） ③ 你是从这个产品的哪个部分或用起来的哪种表现看出来的。",
+        "primary_target": "sub:analysis.conclusion",
+        "targets": [
+          "sub:analysis.conclusion"
+        ],
+        "in_answer_parts_en": [
+          "the name of the product",
+          "your conclusion (what's good about it, or what doesn't work)",
+          "which part of the product, or how it behaves when used, shows you this"
+        ],
+        "in_answer_parts_zh": [
+          "产品的名字",
+          "你的结论（这个产品哪里好，或者哪里不行）",
+          "你是从这个产品的哪个部分或用起来的哪种表现看出来的"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A3.analysis.q06",
+        "en": "Finish this sentence in your own words: \"From the … of … (the name of the product), I can tell that this product …\"",
+        "zh": "用你自己的话补完这句：「从……（产品的名字）的……能看出，这个产品……」",
+        "in_answer_en": "① the name of the product ② which part of the product, or how it behaves when used, shows you this ③ your conclusion.",
+        "in_answer_zh": "① 产品的名字 ② 你是从这个产品的哪个部分或用起来的哪种表现看出来的 ③ 你的结论。",
+        "primary_target": "sub:analysis.conclusion",
+        "targets": [
+          "sub:analysis.conclusion"
+        ],
+        "in_answer_parts_en": [
+          "the name of the product",
+          "which part of the product, or how it behaves when used, shows you this",
+          "your conclusion"
+        ],
+        "in_answer_parts_zh": [
+          "产品的名字",
+          "你是从这个产品的哪个部分或用起来的哪种表现看出来的",
+          "你的结论"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "inspiration": [
+      {
+        "id": "A3.inspiration.q01",
+        "en": "Inspire simply means: something in an existing product gives you an idea of how to make your own product. So, what in an existing product will affect how you make your own product?",
+        "zh": "Inspire（启发）说的是：现有产品里的某一点，让你想到自己的产品该怎么做。那么，现有产品里有哪一点，会影响你自己的产品怎么做？",
+        "in_answer_en": "① which product, and which part or feature of it ② whether your product will use it as it is, change it, or avoid it. Just saying you like the product doesn't count.",
+        "in_answer_zh": "① 哪个产品的哪一点 ② 你的产品要照着用、改一改再用，还是避开它。只说喜欢这个产品，不算。",
+        "primary_target": "sub:inspiration.use_for_solution",
+        "targets": [
+          "sub:inspiration.use_for_solution"
+        ],
+        "in_answer_parts_en": [
+          "which product, and which part or feature of it",
+          "whether your product will use it as it is, change it, or avoid it"
+        ],
+        "in_answer_parts_zh": [
+          "哪个产品的哪一点",
+          "你的产品要照着用、改一改再用，还是避开它"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A3.inspiration.q02",
+        "en": "Suppose you're drawing the first sketch of your product. What in an existing product would you use as it is, or change a little and then use?",
+        "zh": "假设你正在画你的产品的第一张草图。现有产品里有哪一点，你会直接用上，或者改一改再用？",
+        "in_answer_en": "① which product, and which part or feature of it ② how your product will use it, or how it will change it.",
+        "in_answer_zh": "① 哪个产品的哪一点 ② 你的产品要怎么用上它，或者要怎么改。",
+        "primary_target": "sub:inspiration.use_for_solution",
+        "targets": [
+          "sub:inspiration.use_for_solution"
+        ],
+        "in_answer_parts_en": [
+          "which product, and which part or feature of it",
+          "how your product will use it, or how it will change it"
+        ],
+        "in_answer_parts_zh": [
+          "哪个产品的哪一点",
+          "你的产品要怎么用上它，或者要怎么改"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A3.inspiration.q03",
+        "en": "Finish this sentence in your own words: \"My product won't copy the … of … (the name of the product). Instead, it will …\"",
+        "zh": "用你自己的话补完这句：「……（产品的名字）的……，我的产品不照着做，而是……」",
+        "in_answer_en": "① which product, and which part or feature of it ② what your product will do instead.",
+        "in_answer_zh": "① 哪个产品的哪一点 ② 你的产品要避开它，改成怎么做。",
+        "primary_target": "sub:inspiration.use_for_solution",
+        "targets": [
+          "sub:inspiration.use_for_solution"
+        ],
+        "in_answer_parts_en": [
+          "which product, and which part or feature of it",
+          "what your product will do instead"
+        ],
+        "in_answer_parts_zh": [
+          "哪个产品的哪一点",
+          "你的产品要避开它，改成怎么做"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}
