@@ -93,3 +93,14 @@ Same exams and order. Fires 1 and 2 are not counted. F34.products and F31.featur
 `test/results/a3/a3-scan-2026-11-12T15-05-29-830Z.json`, claude-sonnet-5, effort low, 890 s, 144 scan calls metered, zero degraded. Scores 194 / 196 / 194 (line 177/196). Runs 1 and 2 held every gate.
 
 Run 3: **F31.analysis** (two bottles compared by price, colour and capacity; a value conclusion, no part linked to what it does) came back satisfied, both dots reported present, span "The Stanley costs almost twice as much and holds more, but at school nobody needs 40 oz, so the Owala is better value for students." ★2: uncertain/uncertain/satisfied [HARD]. Across fires 1–3 this cell was uncertain on 8 of 9 runs (how_or_why absent each time); this is the first satisfied. The present-dots rule cannot catch it: the model reported both halves present. The student would read that they explained how parts work or why. Stopped for the architect; nothing re-fired, no push.
+
+## The architect's ruling on scan fire 3 (2026-11-12, consent ⑥): sampling variance, tested by a pre-declared confirmation battle
+
+F31.analysis's gate is right and stays: the draft links at most one product to what it does (the Stanley holds more, which students do not need), and the definition asks for two, so a satisfied is a false green. One in nine runs across three fires; the judge's words and the rules are not changed again to chase it.
+
+**Confirmation battle, declared before firing** (no code or exam changes; same commit as the declaration): A3 scan ×3, the gate table unchanged, F31.analysis's neverSatisfied included.
+- **Passes** if every gate holds on all three runs. Then boundary and answer follow as planned, and fire 3 is booked as "sampling variance, confirmation battle passed".
+- **Fails** if F31.analysis comes back satisfied again: then it is a steady lean on this kind of draft, not chance; stop and report to the architect, who issues a structural fix (no more definition wording). Any other broken gate stops as usual.
+- Plainly: this is a re-fire after a broken gate, which CLAUDE.md warns against as rerun-until-green. What separates it is that both outcomes were written down before it fires and the failing one stops the batch; no gate is loosened.
+
+**R56** (registered): the A3 analysis row occasionally passes "one product's one effect plus a value conclusion" as satisfied (1/9, F31). Trigger: it recurs in the confirmation battle, or a student reports it on the live site.
