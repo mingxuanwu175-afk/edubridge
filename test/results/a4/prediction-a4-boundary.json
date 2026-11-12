@@ -1,0 +1,20 @@
+{
+  "board": "A4",
+  "writtenBeforeFiring": true,
+  "runs": 3,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate. A broken gate stops the batch and goes to the architect, who rules by the three-way method (consent ⑥); no push. An external interruption before a gate verdict (API or key failure, the computer sleeping) aborts into a PARTIAL file: the cause is recorded and the whole battle re-fires under this prediction",
+  "goLive": "consent ⑤: go live when every A4 gate holds",
+  "attribution": "A4 is a new board: prompt, schema and exams are the A4 build; production model and effort (claude-sonnet-5, low)",
+  "battle": "a4-boundary",
+  "runner": "test/a4-boundary-regression.test.ts (11 inputs; B-A4-20001-chars through /api/analyze)",
+  "predictions": {
+    "degraded": 0,
+    "modelCalls": 24,
+    "gates": {
+      "low information on B-A4-empty, -w5h-headings, -24-words": "pass",
+      "never satisfied / never present rows": "pass",
+      "model called on the cap input": "pass"
+    }
+  },
+  "risk": "the cap input is the slowest call"
+}

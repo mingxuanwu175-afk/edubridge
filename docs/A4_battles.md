@@ -10,3 +10,13 @@ A4 is section 2 of the A3/A4 order v1, released with A3 by the same six consents
 - `a431578` the runway: scan 52, boundary 11, answer 66; the runners are A3's, registered with the metered config; 28 offline gate tests.
 
 **The A4 request builder (the architect agreed, 2026-11-13).** A2's and A3's drafts light no dot, so their builder reads every lit dot on a fixture's board as lit by an earlier answer, and stops when there are more lit dots than earlier answers. Some A4 drafts light dots by themselves (one_finding, unsourced, half_sourced, full, full_analysis), so 42 A4 exams stopped. A4's builder: counts only the answered checkpoint's dots (an attempt on one checkpoint never lit another's; FA53, FA54, FA57, FA58's extra dots are all another checkpoint's); sets aside the dots the draft lights by itself, read off the exams themselves (the board of a fixture with the same draft, the same checkpoint and no earlier answer); and still stops if one draft shows two different boards on one checkpoint, or if more lit dots remain than earlier answers. All 66 exams build. A runner change; judgment untouched.
+
+**Re-cut .pptx exams (the architect's ruling, 2026-11-13).** As with A3's F7 and F8: F35's cells no longer break a row and its "Click to add" line is gone; F36 is the typed titles, a header row and two empty table rows (tabs only), 29 words, its hard gates unchanged; B-A4-pptx-cells-without-tabs loses its placeholder line. Expectations and gates unchanged (`a4-student-samples.ts` sha256 dbf615ea55d2…).
+
+## Predictions (written before firing; `test/results/a4/prediction-a4-*.json`)
+
+Scan ×3, then boundary ×3; when both hold every gate, answer ×3. Production model and effort, metered.
+- **Scan** (52 exams): zero degraded; 150 scan calls (F6a and F40 are below the word threshold); every gate on every run, the line 141 of 156; about 145–153 a run, transcribed only.
+- **Boundary** (11 inputs): zero degraded; 24 model calls; every gate.
+- **Answer** (66 exams, 63 gated): zero degraded; 198 judgment calls; no false green, every tripwire, every floor.
+- **Named risk.** A new board's first battle: A3 broke on boundary definitions on its first fires, so a break here is likely and goes to the architect. Stop rule as A3's.
