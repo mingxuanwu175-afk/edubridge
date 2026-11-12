@@ -104,3 +104,15 @@ describe("A3: the board's own 'still missing' frames", () => {
     }
   });
 });
+
+describe("A4: the board's own 'still missing' frames", () => {
+  it("A4 overrides exactly the three frames, and they end on the design brief, not the research plan", () => {
+    for (const lang of ["en", "zh"] as const) {
+      const ui = getUiCopy(lang).revise;
+      const a4 = boardRevise(getContentPack("A4")!.criterion.display, lang);
+      const changed = Object.keys(ui).filter((k) => a4[k as keyof typeof ui] !== ui[k as keyof typeof ui]).sort();
+      expect(changed).toEqual(["hint_template", "hint_template_any", "hint_template_mixed"]);
+      for (const k of changed) expect(a4[k as keyof typeof ui], `${lang} ${k}`).toMatch(/design brief/i);
+    }
+  });
+});

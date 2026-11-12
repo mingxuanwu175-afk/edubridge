@@ -1,0 +1,443 @@
+{
+  "criterion_id": "A4",
+  "schema_version": "1.0.0",
+  "content_version": "1",
+  "input_char_limit": 20000,
+  "input_pptx": true,
+  "applied_addenda": [
+    "A4 design result (architect, 2026-11-12): three checkpoints, dots 2-1-1, ids fixed; built under the product owner's 2026-11-12 「一直做到A4做完 整个A做完」; every open item decided by the architect (A4_build_notes.md)",
+    "Copy status: every student-visible string in this pack is 已授权落地、上线后统一审. None of it is 已批.",
+    "Layer 1: zero absence locks, no rule families, every presence_prior map '0' -> unknown (same as A2)",
+    "Short input threshold 25 words (kickoff ruling C: one number product-wide)",
+    "No coherence check in v1 (same as A2): no coherence scope is declared and the scan prompt asks for a null project frame",
+    "input_pptx: the slide-upload switch A3 adds to CriterionSchema; until that schema field lands, zod drops it and the board behaves as paste-only",
+    "display.hint_template*: A4's own still-missing frame (the shared ui.revise frame names the research plan); needs the display schema fields in registry_patch.md, until then zod drops them"
+  ],
+  "display": {
+    "label_en": "A4 · Design Brief",
+    "label_zh": "A4 · Design Brief（设计说明）",
+    "subtitle_en": "Develop a design brief, which presents the analysis of relevant research.",
+    "subtitle_zh": "写一份 design brief（设计说明），在里面呈现你对相关研究的分析。",
+    "artifact_en": "Design Brief",
+    "artifact_zh": "design brief（设计说明）",
+    "unit_noun_en": "checkpoint",
+    "unit_noun_zh": "检查点",
+    "provenance_en": "The criterion sentence at the top of the page is quoted from the official MYP Design assessment criteria, Criterion A, fourth strand. The three checkpoints are this tool's breakdown of it.",
+    "provenance_zh": "页面最上面那句标准，译自官方 MYP Design 评估标准里标准 A 的第四条；三个检查点是本工具按这一条拆出来的。",
+    "based_on_en": "Based on the official MYP Design assessment criteria, Criterion A.",
+    "based_on_zh": "依据官方 MYP Design 评估标准 A。",
+    "genre_note_en": "A table or a few paragraphs both work; text inside a screenshot can't be read. The official criteria ask you to write the design brief yourself: if your teacher gave you a ready-made brief, pasting only your teacher's words doesn't count as yours.",
+    "genre_note_zh": "写成表格还是几段话都行，截图里的字读不到。官方标准要你自己写 design brief：老师给了现成的 brief 的话，只贴老师的字，不算你写的。",
+    "no_pack_en": "For this part, the check uses the official criteria only for now; this tool doesn't have teachers' requirements for this part yet.",
+    "no_pack_zh": "这一部分暂时只按官方标准检查，本工具还没有收录老师在这一部分的要求。",
+    "coverage_note_en": "A green tick only means that item is written down, not that it's written well. Even an all-green checklist isn't your teacher's judgment, and this tool can't tell whether your design brief says enough.",
+    "coverage_note_zh": "清单上的绿勾只说明那一样写到了，不说明写得好；全部变绿，也不代表老师的评判。design brief 写得够不够细，本工具判不了。",
+    "limits_note_en": "This tool can't tell whether the research was really done, whether the numbers and sources are real, whether it's written in your own words, whether the design brief says enough, or whether it's laid out the way your teacher asks. It can't read screenshots, images, handwriting or scans either.",
+    "limits_note_zh": "本工具看不出：研究是不是真做过、数字和资料是不是真的、是不是用你自己的话写的、design brief 写得够不够细、有没有照老师要的样子写。截图、图片、手写和扫描件里的内容，本工具也读不到。",
+    "tab_title_en": "EduBridge — A4 Quick Check",
+    "tab_title_zh": "EduBridge — A4 快速检查",
+    "page_description_en": "Checks your design brief for IB MYP Design Criterion A: what it covers, quoted from your own words, and what isn't confirmed yet.",
+    "page_description_zh": "检查你的 design brief（IB MYP Design 评估标准 A）：写到了的引你自己的原话为证，也说出哪些还没能确认。",
+    "degraded_note_en": "AI checking didn't run this time, so this part's checkpoints couldn't be checked. Scan again later.",
+    "degraded_note_zh": "AI 检查这次没能用上，这一部分的检查点都没能检查。稍后再扫描一次。",
+    "solid_dots_when_satisfied": true,
+    "dot_names_inline": true,
+    "parts_note_zh": "本工具现在只查 Criterion A 的 {parts}。",
+    "parts_note_en": "For now this tool checks only {parts} of Criterion A.",
+    "zh_in_draft_zh": "草稿里还有中文的回答，交之前记得自己把它写成英文。",
+    "zh_in_draft_en": "Part of your draft is still in Chinese. Write it in English yourself before you hand it in.",
+    "pointer_notice_zh": "扫描的那份草稿里有一行提到了本工具打不开的东西：“{line}”。这里只读得到文字；design brief 要是在那里面，就把它的文字复制进来。",
+    "pointer_notice_en": "One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your design brief is in there, copy its text in.",
+    "char_limit_note_zh": "每次扫描最多读取前 20,000 个字符。",
+    "truncation_notice_zh": "贴进来的内容超过 20,000 个字符，扫描最多只判断前 20,000 个。design brief 要是在这之后，就只把 design brief 那部分贴进来。",
+    "draft_too_long_zh": "草稿超过 20,000 个字符了。下次扫描最多只判断前 20,000 个。",
+    "char_limit_note_en": "A scan reads at most the first 20,000 characters.",
+    "truncation_notice_en": "Your paste is longer than 20,000 characters, so a scan will judge at most the first 20,000. If your design brief comes after that, paste only the design brief.",
+    "draft_too_long_en": "Your draft is over 20,000 characters. The next scan will judge at most the first 20,000.",
+    "hint_template_en": "Still missing: {parts}. Answer again, or put it in the design brief in your draft.",
+    "hint_template_any_en": "Still missing (any one will do): {parts}. Answer again, or put it in the design brief in your draft.",
+    "hint_template_mixed_en": "Still missing: {parts}; and any one of {group}. Answer again, or put it in the design brief in your draft.",
+    "hint_template_zh": "还差：{parts}。再答一次，或者写进草稿里的 design brief。",
+    "hint_template_any_zh": "还差（任写一样就行）：{parts}。再答一次，或者写进草稿里的 design brief。",
+    "hint_template_mixed_zh": "还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿里的 design brief。"
+  },
+  "naming_policy": {
+    "forbidden_display_strings": [
+      "设计任务书",
+      "scoring point",
+      "评分点",
+      "rubric level",
+      "5/5",
+      "0/5",
+      "detailed",
+      "independently",
+      "with some guidance",
+      "with minimal guidance",
+      "guidance",
+      "详细",
+      "独立",
+      "指导"
+    ],
+    "note": "A4 is strand iv, so 'Design Brief' is allowed in its student-visible strings (decided 2026-11-05; A1, A2 and A3 keep it banned). Every other word on A2's list stays. The band words (detailed, independently, guidance and their Chinese) are not judged by this tool; the limit line says 'says enough' / 写得够不够细 instead. Nor may the teacher's scale words (high, med, medium, low, scale, 打分) appear in question stems, clauses, checkpoint names or dot labels. Nothing reads this list at run time; test/redlines.test.ts reads it per pack. Never render internal state names."
+  },
+  "detection_policy": {
+    "layer1_may_assign": [
+      "missing"
+    ],
+    "layer1_may_not_assign": [
+      "satisfied",
+      "uncertain"
+    ],
+    "layer1_default_when_absence_unproven": "unknown",
+    "layer2_required_for": [
+      "satisfied",
+      "uncertain"
+    ],
+    "span_grounding_required_for": [
+      "satisfied"
+    ],
+    "verified_by_code": [
+      "evidence_span must appear as a normalized substring of student_text, else downgrade satisfied -> uncertain",
+      "answer path: a satisfied answer needs a verbatim span from ONE answer, else missing with span_verification_failed"
+    ],
+    "short_input_bypass": {
+      "token_threshold": 25,
+      "action": "skip Layer 2 entirely; every checkpoint not carried or skipped is missing, and its row shows the board's low_information_row (no checkpoint has an absence proof on this board)"
+    }
+  },
+  "internal_states": {
+    "enum": [
+      "satisfied",
+      "uncertain",
+      "missing"
+    ],
+    "display_label_en": {
+      "satisfied": "Complete",
+      "uncertain": "Partly complete",
+      "missing": "Not yet"
+    },
+    "display_label_zh": {
+      "satisfied": "已完成",
+      "uncertain": "完成了一部分",
+      "missing": "还没完成"
+    },
+    "note": "The word 'uncertain' describes the system's confidence, not the student's work. Never show it. A4 reuses A1's three labels word for word (as A2 does); on A4 they are 已授权落地、上线后统一审."
+  },
+  "lexicons": {},
+  "relations": {
+    "findings": {
+      "role": "subject"
+    },
+    "analysis": {
+      "role": "meaning",
+      "anchor": "findings"
+    },
+    "brief": {
+      "role": "solution",
+      "anchor": "findings"
+    }
+  },
+  "prompts": {
+    "_note": "Board-specific fragments of both system prompts for A4 (Criterion A, strand iv), written for the A4 design result (2026-11-12). A judgment input: any edit here is a prompt change and needs the A4 scan and answer battles. The design-brief scope sits in scan.rule_5 and answer.rule_6. This board has no project frame (rule_10 asks for nulls), no source classification and no distinct-span gate.",
+    "header": "IB MYP Design,\nCriterion A, strand iv",
+    "scan": {
+      "intro_scope": "for each of three checkpoints",
+      "definitions_heading": "## THE THREE CHECKPOINTS",
+      "rule_3": "3. Quote, for each checkpoint, the words that satisfy THAT checkpoint. One\n   sentence of a design brief can serve several checkpoints at once — a\n   finding, the research it came from and what it means for the design can\n   share one line — so spans for different checkpoints may overlap.",
+      "rule_5": "5. Judge only what is written, and only within the design brief: the part of\n   the text that reports what research found and says what the student\n   intends to design (a section headed as a design brief, a research summary\n   or research findings, or the whole text when nothing else is pasted with\n   the brief). Material in another section pasted with the brief — a problem\n   statement, a research plan, an analysis of existing products,\n   specifications — does not count; a conclusion from one of those sections\n   that the brief itself states counts where the brief states it. Do not\n   infer a finding from a research plan, the research a finding came from\n   from its topic, what a finding means for the design from the order in\n   which things are listed, or a solution from the problem, and do not credit\n   a checkpoint because a competent student would obviously have meant it.",
+      "rule_7": "7. Set reason_code when one of the listed patterns is what keeps THIS\n   checkpoint from being satisfied, otherwise null. When the only shortfall\n   is that something is not written yet, leave it null.\n   Allowed values:\n     findings:  template_echo | research_plan_not_findings | artifact_reference\n     analysis:  template_echo | research_plan_not_findings | copied_source | artifact_reference\n     brief:     template_echo | problem_restated_as_brief | spec_list_as_brief | artifact_reference\n\n   template_echo: wording that was already on the template or task sheet is\n   what is offered for this checkpoint — a page title or heading, a column\n   heading, a prompt or fill-in sentence left unfilled (\"I will design… for…\n   because…\", What / Who / Where / Why / How, Problem / Target audience /\n   Research summary / Solution), an instruction addressed to the reader,\n   wording from the assessment criteria, or a design brief or design\n   situation written by the teacher (wording addressed to the student: \"Your\n   task is to design…\", \"Design a … for …\"), also when the teacher's words\n   are broken into parts or annotated under headings (who, what, where, why,\n   how). Set it only when such wording is in the text.\n   research_plan_not_findings: research still to be done is offered for this\n   checkpoint — what the student will survey, test or look up — instead of\n   something research has already found; on the analysis checkpoint, a\n   meaning that rests on research still to be done. A finding written next\n   to a note about further research is still a finding, and is not this\n   pattern.\n   copied_source: on the analysis checkpoint, a passage that reads as copied\n   from a source — a block of facts in the style of an encyclopedia or a\n   website, often in quotation marks or followed by a link or a source name —\n   offered with nothing saying what it means for this design.\n   problem_restated_as_brief: on the brief checkpoint, the problem, the user\n   or the need is described again — the problem statement repeated — with\n   nothing about what the student will design.\n   spec_list_as_brief: on the brief checkpoint, a list of measurable\n   specifications or requirements is what is offered, with no statement of\n   what the student will design and how it solves the problem.\n\n   artifact_reference: this is a TEXT-ONLY scan. A mention of a screenshot,\n   photo, image or attachment (\"the brief is in the screenshot\", \"see the\n   attached slide\"), or a bare link given in place of the brief, cannot be\n   verified here. Never mark a checkpoint \"satisfied\" on the basis of such a\n   mention alone — at most \"uncertain\" with reason_code \"artifact_reference\".\n   Text DESCRIBING what it contains is judged as text, normally. NARROW: this\n   code is for material whose CONTENT sits outside the text. A link or a\n   named source whose substance IS stated in the text is not an artifact\n   reference. Reserve artifact_reference for screenshots, photos, images,\n   attachments and bare links.",
+      "rule_9": "9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.\n   Ask: does the student's own writing contain material of the KIND this\n   checkpoint asks for? If it does, the verdict is at least \"uncertain\", even\n   when that material falls short. \"missing\" means the student's own writing\n   contains nothing of that kind AT ALL. Something stated as learned but with\n   no research named is still a finding; research described only as planned\n   is still about findings; a list of specifications is still about the\n   solution. The problem described again is not a solution, and a finding on\n   its own is not analysis. Each definition above says which material keeps\n   that checkpoint at \"uncertain\" and which leaves it \"missing\"; apply those\n   sentences as written. Wording that was already on the template or task\n   sheet, and a design brief written by the teacher, are not the student's\n   own writing.\n   SCOPE: this rule decides only the boundary between \"missing\" and\n   \"uncertain\". The boundary between \"uncertain\" and \"satisfied\" is untouched\n   by it — rule 6's tie-break still governs that one.",
+      "rule_10": "10. project_frame and frame_link. This board does not check whether the\n   parts of a design brief belong to one project. Set project_frame.user_span\n   and project_frame.problem_span to null, and set every frame_link to\n   \"unclear\". Neither affects any verdict.",
+      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     findings:  sub:findings.what_found\n                sub:findings.from_research\n     analysis:  sub:analysis.what_it_means\n     brief:     sub:brief.how_to_solve\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
+      "rule_8": "8. There is no source classification on this board.",
+      "entries_rule": "exactly three entries, in the order above",
+      "examples": "The verdict objects below omit \"sub_elements\" for readability. It is still\nrequired in your output — include it in every verdict, per rule 11.\n\n### Example 1\n\nstudent_text:\n\"Design Brief\nWhat will I design?\nWho is it for?\nResearch summary:\nI will design… for… because…\"\n\nlayer1_priors: { findings: unknown, analysis: unknown, brief: unknown }\n\noutput:\n{\"criterion_id\":\"A4\",\"verdicts\":[\n{\"checkpoint_id\":\"findings\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"analysis\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"brief\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[],\"missing\":[\"findings\",\"analysis\",\"brief\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"findings\",\"next_question_id\":null}\n\nNote: every line is template wording — a heading, prompts, and a fill-in\nsentence left unfilled. None of it is the student's own writing, so all three\ncheckpoints are \"missing\" with reason_code \"template_echo\".\n\n### Example 2\n\nstudent_text:\n\"My design brief\nMembers of our school chess club lose pieces when they play on the coach to tournaments. I will survey 14 club members about where they play, and I will look up how other travel chess sets hold their pieces.\"\n\nlayer1_priors: { findings: unknown, analysis: unknown, brief: unknown }\n\noutput:\n{\"criterion_id\":\"A4\",\"verdicts\":[\n{\"checkpoint_id\":\"findings\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":\"research_plan_not_findings\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"analysis\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"brief\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"problem_restated_as_brief\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[\"findings\"],\"missing\":[\"analysis\",\"brief\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"findings\",\"next_question_id\":null}\n\nNote: the survey and the search are research still to be done, so\nfindings is \"uncertain\" with reason_code \"research_plan_not_findings\" — not\n\"satisfied\", because nothing has been found yet. Nothing says what any\nfinding means for the design, so analysis is \"missing\". The first sentence\ndescribes the problem again and says nothing about what will be designed, so\nbrief is \"missing\" with reason_code \"problem_restated_as_brief\".\n\n### Example 3\n\nstudent_text:\n\"Design brief: travel chess set for the chess club\nFrom my survey of 14 club members, 10 said pieces fall over when they play on the coach to tournaments, and 8 said they keep the board on their knees. So every piece has to lock into its square, and the board has to stay flat on a lap.\nA chess shop website I read lists travel sets with pegged pieces that push into holes in the board.\nI will design a folding chess board with pegged pieces that push into holes, so a game can carry on even when the coach shakes.\"\n\nlayer1_priors: { findings: unknown, analysis: unknown, brief: unknown }\n\noutput:\n{\"criterion_id\":\"A4\",\"verdicts\":[\n{\"checkpoint_id\":\"findings\",\"verdict\":\"satisfied\",\"evidence_span\":\"From my survey of 14 club members, 10 said pieces fall over when they play on the coach to tournaments\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"analysis\",\"verdict\":\"satisfied\",\"evidence_span\":\"So every piece has to lock into its square\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"brief\",\"verdict\":\"satisfied\",\"evidence_span\":\"I will design a folding chess board with pegged pieces that push into holes\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[\"findings\",\"analysis\",\"brief\"],\"uncertain\":[],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":null,\"next_question_id\":null}\n\nNote: three findings are stated, each with the research it came from. The\ntwo results of the one survey are two findings; the chess shop website gives\na third. Quoting one of them is enough. The sentence after the survey results\nsays what they mean for the set. The last sentence says what will be\ndesigned and how it works."
+    },
+    "answer": {
+      "rule_5": "5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the\n   object, not the sentence. A fragment takes its meaning from the question it\n   answers and must be read inside it:\n     asked which piece of research a finding came from, \"a survey of my\n     classmates\" names that research;\n     asked what a finding means for the design, \"so the pieces have to lock\n     in place\" says what the product must do.\n   This is interpretation of what the student said, NOT generosity about what\n   they meant. A fragment supplies exactly what the question asked for and\n   nothing more: \"a survey of my classmates\" names where a finding came from\n   and states no finding.",
+      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: a finding stated in the first and the research it came from named\n   in the second together make one complete finding. Earlier answers are not\n   superseded by later ones. Where a definition counts what the draft's\n   design brief already states, read only the part of the draft that is the\n   design brief, never another section pasted with it.",
+      "signals_preamble": "The fields below are classifications, not verdicts. The host applies each\npolicy deterministically. Report what you see and leave your verdict to\nrules 1-6.",
+      "rule_7": "7. reason_code — the named way this answer falls short, or null. Use only a\n   code from THIS checkpoint's list; anything else is discarded:\n     findings:  artifact_reference\n     analysis:  artifact_reference\n     brief:     artifact_reference\n\n   artifact_reference: this is a TEXT-ONLY tool. A mention of a screenshot,\n   photo, image or attachment (\"my brief is in the screenshot\", \"see the\n   attached slide\"), or a bare link given in place of an answer, cannot be\n   verified here. Text DESCRIBING what it contains is judged as text,\n   normally. NARROW: this code is for material whose CONTENT sits outside\n   the answer. A link or a named source whose substance IS stated is not an\n   artifact reference. Reserve it for screenshots, photos, images,\n   attachments and bare links.",
+      "rule_8": "8. frame_link — this board does not check whether answers belong to one\n   project. Set \"unclear\". It affects nothing.",
+      "rule_9": "9. There is no source classification on this board.",
+      "rule_10": "10. sub_elements — which parts of THIS checkpoint the answers now supply.\n   Use only the ids listed in the request. Mark each \"present\", \"absent\", or\n   \"unclear\". Judge them ACROSS ALL the answers shown, per rule 6. An id that\n   names how many things are needed counts the things the draft's design\n   brief already states together with those the answers add. These never\n   decide the verdict; rules 1-6 do. An answer that supplies one part marks\n   that part present and leaves the others absent — that is the point of the\n   field, and understating it makes the student re-answer something they\n   have already given."
+    }
+  },
+  "judgment_rules": {
+    "artifact_policy": [
+      "findings",
+      "analysis",
+      "brief"
+    ],
+    "answer_reason_codes": {
+      "findings": [
+        "artifact_reference"
+      ],
+      "analysis": [
+        "artifact_reference"
+      ],
+      "brief": [
+        "artifact_reference"
+      ]
+    },
+    "answer_miss_clears": [
+      "sub:analysis.what_it_means",
+      "sub:brief.how_to_solve"
+    ],
+    "template_echo_after_base": true,
+    "satisfied_needs_present_dots": ["findings", "analysis", "brief"],
+    "section_gate": {
+      "own_parts": [
+        "a4"
+      ],
+      "other_parts": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "own_names": [
+        "design brief",
+        "my design brief",
+        "the design brief",
+        "develop a design brief",
+        "develop a detailed design brief",
+        "develops a design brief",
+        "develops a detailed design brief",
+        "research findings",
+        "research summary",
+        "summary of research",
+        "summary of my research",
+        "analysis of research",
+        "设计说明",
+        "设计简报",
+        "研究发现",
+        "研究总结"
+      ],
+      "other_names": [
+        "research plan",
+        "my research plan",
+        "construct a research plan",
+        "construct a detailed research plan",
+        "constructs a research plan",
+        "constructs a detailed research plan",
+        "研究计划",
+        "analysis of existing products",
+        "analysis of similar products",
+        "analysis of competing products",
+        "analysis of current products",
+        "analysis of a group of similar products",
+        "analysis of a range of existing products",
+        "analyse existing products",
+        "analyze existing products",
+        "analyse similar products",
+        "analyze similar products",
+        "analyse a group of similar products",
+        "analyze a group of similar products",
+        "analyse a range of existing products",
+        "analyze a range of existing products",
+        "analyses a range of existing products",
+        "analyzes a range of existing products",
+        "existing product analysis",
+        "identifying the need",
+        "identify the need",
+        "explain and justify the need",
+        "explains and justifies the need",
+        "design specification",
+        "design specifications",
+        "分析现有产品",
+        "现有产品分析",
+        "分析同类产品",
+        "同类产品分析",
+        "识别需求",
+        "确定需求",
+        "设计规格"
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "findings",
+      "order": 1,
+      "weight": 4,
+      "anchor": null,
+      "name_en": "Research Findings",
+      "name_zh": "研究发现",
+      "estimated_minutes": 2,
+      "why_it_matters_en": "A design brief is based on research. Writing what the research found, and where each finding came from, shows your design rests on more than a guess.",
+      "why_it_matters_zh": "design brief 要以研究为依据；写出研究发现了什么、每条从哪项研究来，才看得出你的设计不是凭猜。",
+      "student_description_en": "Specific things your research found out that matter for your product — two or more — and which piece of research each one came from.",
+      "student_description_zh": "研究里得到的、和你的产品有关的具体发现，两条或更多，以及每条来自哪项研究。",
+      "satisfied_test_en": "Within the design brief, at least two findings are stated, each a specific thing the student learned from research already carried out (a result, a number, what people said or did, what a test or an existing product showed, a fact looked up), AND each of them names the piece of research it came from: an activity the student carried out (a survey, an interview, a test, an observation, an existing product examined or taken apart) or a source looked up (a kind of source, or a named one). A brief with only one such finding is uncertain, not satisfied. Two findings may come from the same piece of research: two different results of one survey are two findings. The findings may sit far apart in the brief: read the whole brief together, and quote one finding together with the research it came from as the span. On the answer path, the student's answers count as part of the design brief, together with what the draft's design brief already states. A conclusion from analysing existing products that the brief states as something learned counts as a finding like any other. \"Research\", \"my research\" or \"according to research\" does not by itself name a piece of research. These are not findings: research the student still plans to do; a design decision or requirement; the problem described again; template prompts, column headings or instructions addressed to the reader; wording from the assessment criteria; a design brief written by the teacher, also when it is broken into parts or annotated under headings. If the student's own writing states things learned but fewer than two of them with the research they came from, or states only an opinion or assumption presented as a finding, or describes research only as planned, the checkpoint is uncertain. If there is none of these, only headings, prompts, instructions, criteria wording or nothing at all, the checkpoint is missing.",
+      "definition": "findings — Within the design brief, at least two findings are stated, each a\n  specific thing the student learned from research already carried out (a\n  result, a number, what people said or did, what a test or an existing product\n  showed, a fact looked up), AND each of them names the piece of research it\n  came from: an activity the student carried out (a survey, an interview, a\n  test, an observation, an existing product examined or taken apart) or a\n  source looked up (a kind of source, or a named one).\n  A brief with only one such finding is uncertain, not satisfied. Two findings\n  may come from the same piece of research: two different results of one\n  survey are two findings. The findings may sit far apart in the brief: read\n  the whole brief together, and quote one finding together with the research\n  it came from as the span.\n  On the answer path, the student's answers count as part of the design brief,\n  together with what the draft's design brief already states.\n  A conclusion from analysing existing products that the brief states as\n  something learned counts as a finding like any other.\n  \"Research\", \"my research\" or \"according to research\" does not by itself name\n  a piece of research.\n  These are not findings: research the student still plans to do; a design\n  decision or requirement; the problem described again; template prompts,\n  column headings or instructions addressed to the reader; wording from the\n  assessment criteria; a design brief written by the teacher, also when it is\n  broken into parts or annotated under headings.\n  If the student's own writing states things learned but fewer than two of\n  them with the research they came from, or states only an opinion or\n  assumption presented as a finding, or describes research only as planned,\n  the checkpoint is uncertain. If there is none of these, only headings,\n  prompts, instructions, criteria wording or nothing at all, the checkpoint is\n  missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand iv, union of the Y1/Y3/Y5 criteria. Y1 objective: \"present the main findings of relevant research\" (descriptors 1-8: states / outlines some of / outlines / presents the main findings); Y3 1-2: \"states some of the main findings of relevant research\", 5-6: \"develops a design brief, which outlines the findings of relevant research\"; Y5 1-2: \"develops a basic design brief, which states the findings of relevant research\". Plural findings: at least two (architect 2026-11-12, same reading as A3's 'a range'). IB glossary, design brief: \"based on his or her research … This will summarize the relevant findings from his or her research\" (MYP Design guide 2014, p.49) — the research each finding came from is its own dot."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a prompt or fill-in sentence left unfilled, an instruction addressed to the reader, wording from the assessment criteria, or a design brief or design situation written by the teacher (also when it is broken into parts or annotated under headings)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): a blank brief template pasted as it stands (Design Brief heading, What / Who / Where / Why / How, Problem / Target audience / Research summary / Solution, the fill-in 'I will design… for… because…'); a brief or design situation the teacher gave, pasted in place of the student's own (G9 shape). Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint. A teacher brief that reads like student writing is not expected to trip it reliably; the paste-box line says it does not count instead (display.genre_note, architect default 1)."
+          },
+          {
+            "id": "research_plan_not_findings",
+            "rule": "model-judged, no layer-1 family (documentation only): research still to be done is offered for this checkpoint — what the student will survey, test or look up — instead of something research has already found",
+            "reason_code": "research_plan_not_findings",
+            "note": "Shape: an A2 research plan pasted as the brief, or a brief that lists research to do. The mirror of A2's findings_not_plan (planned research belongs to A2, results to A4; A2 design). Not for a finding written next to a note of further research."
+          }
+        ]
+      },
+      "question_set": "findings",
+      "sub_elements": [
+        {
+          "id": "sub:findings.what_found",
+          "weight": 2,
+          "label_en": "two specific findings",
+          "label_zh": "两条具体的发现",
+          "note": "At least two specific things learned from research already done (a result, a number, what people said or did, what a test or product showed, a fact looked up), each mattering for this product; counted across the draft's design brief and the answers. Not planned research, a design decision, the problem again, or template wording."
+        },
+        {
+          "id": "sub:findings.from_research",
+          "weight": 1,
+          "label_en": "which research each one came from",
+          "label_zh": "每条来自哪项研究",
+          "note": "Each stated finding names the piece of research it came from: an activity carried out (survey, interview, test, observation, product examined) or a source looked up (a kind of source or a named one). 'My research' / 'according to research' alone is not a piece of research.",
+          "student_open_note_zh": "来自哪项研究，说的是你做过的哪一项研究，或者查过的哪一类资料。",
+          "student_open_note_en": "Which research it came from means the piece of research you did, or the kind of source you looked it up in."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "order": 2,
+      "weight": 4,
+      "anchor": "findings",
+      "name_en": "What It Means for Your Design",
+      "name_zh": "对你的设计意味着什么",
+      "estimated_minutes": 2,
+      "why_it_matters_en": "A finding only helps once it's linked to your product. Saying what it means for your design is the analysis the criterion asks for.",
+      "why_it_matters_zh": "发现要连到你的产品上才有用；写清它对你的设计意味着什么，就是标准要的分析。",
+      "student_description_en": "What one of your findings means for the product you're designing: what the product needs to do, have or avoid, or which way of making it the finding leads you to.",
+      "student_description_zh": "一条研究发现对你要做的产品意味着什么：产品要做到什么、要有什么、要避开什么，或者这条发现让你选哪种做法。",
+      "satisfied_test_en": "Within the design brief, at least one finding from research is linked to the student's own design: the brief says what that finding means for the product being designed — something the product must do, have or avoid, an option it points to or rules out, a part of the problem it helps with — or why that finding matters for this design. One finding analysed this way is enough. Quote the words that make the link as the span, with the finding when they share a sentence. On the answer path, the student's answers count as part of the design brief, together with what the draft's design brief already states: an answer that says what a finding stated in the draft means for the design counts. These do not count as analysis: a finding repeated or reworded without saying what it means for the design; a passage copied from a source with nothing about what it means for this design; saying only that a finding is important, interesting or useful; a meaning drawn from research still to be done; a design decision or requirement stated with no finding it rests on; template prompts, column headings, instructions addressed to the reader, criteria wording, or a design brief written by the teacher (also when it is broken into parts or annotated under headings). If the student's own writing links findings to the design only in the ways just listed as not counting — calling a finding important or useful and no more, a copied passage, a decision with no finding behind it, a meaning drawn from research still to be done — the checkpoint is uncertain. If nothing says what any finding means for the design (findings alone, headings, prompts, instructions, criteria wording or nothing at all), the checkpoint is missing.",
+      "definition": "analysis — Within the design brief, at least one finding from research is\n  linked to the student's own design: the brief says what that finding means\n  for the product being designed — something the product must do, have or\n  avoid, an option it points to or rules out, a part of the problem it helps\n  with — or why that finding matters for this design.\n  One finding analysed this way is enough. Quote the words that make the link\n  as the span, with the finding when they share a sentence.\n  On the answer path, the student's answers count as part of the design brief,\n  together with what the draft's design brief already states: an answer that\n  says what a finding stated in the draft means for the design counts.\n  These do not count as analysis: a finding repeated or reworded without\n  saying what it means for the design; a passage copied from a source with\n  nothing about what it means for this design; saying only that a finding is\n  important, interesting or useful; a meaning drawn from research still to be\n  done; a design decision or requirement stated with no finding it rests on;\n  template prompts, column headings, instructions addressed to the reader,\n  criteria wording, or a design brief written by the teacher (also when it is\n  broken into parts or annotated under headings).\n  If the student's own writing links findings to the design only in the ways\n  just listed as not counting — calling a finding important or useful and no\n  more, a copied passage, a decision with no finding behind it, a meaning\n  drawn from research still to be done — the checkpoint is uncertain. If\n  nothing says what any finding means for the design (findings alone,\n  headings, prompts, instructions, criteria wording or nothing at all), the\n  checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand iv. Y3 objective: \"develop a design brief, which presents the analysis of relevant research\"; Y5 objective: \"develop a detailed design brief, which summarizes the analysis of relevant research\" (Y5 3-4 outlines / 5-6 explains / 7-8 summarizes the analysis); Y5 notes (guide p.46): \"Students should not copy and paste information from sources without analysis or indicating relevance.\" One finding analysed is enough: the note asks that relevance be shown, not that every finding be analysed (architect 2026-11-12)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a prompt or fill-in sentence left unfilled, an instruction addressed to the reader, wording from the assessment criteria, or a design brief or design situation written by the teacher (also when it is broken into parts or annotated under headings)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): a blank brief template pasted as it stands (Design Brief heading, What / Who / Where / Why / How, Problem / Target audience / Research summary / Solution, the fill-in 'I will design… for… because…'); a brief or design situation the teacher gave, pasted in place of the student's own (G9 shape). Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint. A teacher brief that reads like student writing is not expected to trip it reliably; the paste-box line says it does not count instead (display.genre_note, architect default 1)."
+          },
+          {
+            "id": "research_plan_not_findings",
+            "rule": "model-judged, no layer-1 family (documentation only): a meaning that rests on research still to be done ('I will survey classmates to decide the size')",
+            "reason_code": "research_plan_not_findings",
+            "note": "Shape: a plan line that says what the research will decide. That use belongs to A2's purpose checkpoint."
+          },
+          {
+            "id": "copied_source",
+            "rule": "model-judged, no layer-1 family (documentation only): a passage that reads as copied from a source, offered with nothing saying what it means for this design",
+            "reason_code": "copied_source",
+            "note": "Guide p.46 note: no copy and paste without analysis or indicating relevance. The tool cannot tell own words from copied ones in general (limits sentence); this code is only for a block that plainly reads as lifted from a source and is left with no link to the design."
+          }
+        ]
+      },
+      "question_set": "analysis",
+      "sub_elements": [
+        {
+          "id": "sub:analysis.what_it_means",
+          "weight": 1,
+          "label_en": "what a finding means for your design",
+          "label_zh": "发现对设计意味着什么",
+          "note": "For at least one finding, what it means for this product (must do / have / avoid, an option it points to or rules out, a part of the problem it helps with) or why it matters for this design. Not the finding reworded, a copied passage, 'important' alone, or a decision with no finding behind it."
+        }
+      ]
+    },
+    {
+      "id": "brief",
+      "order": 3,
+      "weight": 3,
+      "anchor": "findings",
+      "name_en": "How You'll Solve the Problem",
+      "name_zh": "打算怎么解决问题",
+      "estimated_minutes": 1,
+      "why_it_matters_en": "The official meaning of a design brief is how you plan to solve the problem, based on your research. This checkpoint is that part.",
+      "why_it_matters_zh": "官方说的 design brief，就是根据研究写清你打算怎么解决问题；这一格查的就是这一句。",
+      "student_description_en": "What you're planning to design, and roughly how it will solve the problem.",
+      "student_description_zh": "你打算设计什么，以及它大致怎么解决问题。",
+      "satisfied_test_en": "Within the design brief, the student states what they intend to design and roughly how it is meant to solve the problem: the product or kind of solution they will make, together with how it will work or what it will do to solve the problem or meet the need. Its main feature or way of working is enough. One such statement is enough; quote it as the span. It need not restate the problem or the user, and it need not give measurable specifications. On the answer path, the student's answers count as part of the design brief. These do not count: the problem, the user or the need described again with nothing about what will be designed; a list of measurable specifications or requirements on its own; a kind of product named with nothing about how it solves the problem; template prompts and fill-in sentences left unfilled; instructions addressed to the reader; criteria wording; a design brief written by the teacher, also when it is broken into parts or annotated under headings (who, what, where, why, how) — those are still the teacher's words. If the student's own writing names what they will design but not how it solves the problem, or offers only a list of specifications, the checkpoint is uncertain. If it has none of these, only the problem described again, headings, prompts, instructions, criteria wording or nothing at all, the checkpoint is missing.",
+      "definition": "brief — Within the design brief, the student states what they intend to\n  design and roughly how it is meant to solve the problem: the product or kind\n  of solution they will make, together with how it will work or what it will\n  do to solve the problem or meet the need. Its main feature or way of working\n  is enough.\n  One such statement is enough; quote it as the span. It need not restate the\n  problem or the user, and it need not give measurable specifications.\n  On the answer path, the student's answers count as part of the design brief.\n  These do not count: the problem, the user or the need described again with\n  nothing about what will be designed; a list of measurable specifications or\n  requirements on its own; a kind of product named with nothing about how it\n  solves the problem; template prompts and fill-in sentences left unfilled;\n  instructions addressed to the reader; criteria wording; a design brief\n  written by the teacher, also when it is broken into parts or annotated\n  under headings (who, what, where, why, how) — those are still the\n  teacher's words.\n  If the student's own writing names what they will design but not how it\n  solves the problem, or offers only a list of specifications, the checkpoint\n  is uncertain. If it has none of these, only the problem described again,\n  headings, prompts, instructions, criteria wording or nothing at all, the\n  checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand iv, Y3 and Y5: \"develops a design brief\" (Y5 1-2 \"a basic design brief\"). IB glossary, design brief: \"The student's response to the design situation, based on his or her research, detailing how he or she intends to solve the problem … and inform the development of his or her design specification\" (MYP Design guide 2014, p.49; the 2023 wording changes only the pronouns). The specification itself is strand B i, so it is not asked for here and a list of it does not light this row."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a prompt or fill-in sentence left unfilled, an instruction addressed to the reader, wording from the assessment criteria, or a design brief or design situation written by the teacher (also when it is broken into parts or annotated under headings)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): a blank brief template pasted as it stands (Design Brief heading, What / Who / Where / Why / How, Problem / Target audience / Research summary / Solution, the fill-in 'I will design… for… because…'); a brief or design situation the teacher gave, pasted in place of the student's own (G9 shape). Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint. A teacher brief that reads like student writing is not expected to trip it reliably; the paste-box line says it does not count instead (display.genre_note, architect default 1)."
+          },
+          {
+            "id": "problem_restated_as_brief",
+            "rule": "model-judged, no layer-1 family (documentation only): the problem, the user or the need is described again — the problem statement repeated — with nothing about what the student will design",
+            "reason_code": "problem_restated_as_brief",
+            "note": "Shape: the A1 problem statement pasted under the Design Brief heading. The problem belongs to A1; A4 asks only how it will be solved (design result, 几条读法)."
+          },
+          {
+            "id": "spec_list_as_brief",
+            "rule": "model-judged, no layer-1 family (documentation only): a list of measurable specifications or requirements is what is offered, with no statement of what the student will design and how it solves the problem",
+            "reason_code": "spec_list_as_brief",
+            "note": "Shape: a specification table in the brief's place. Specifications belong to strand B i; a list of them neither lights this row nor counts against it when a brief is also written."
+          }
+        ]
+      },
+      "question_set": "brief",
+      "sub_elements": [
+        {
+          "id": "sub:brief.how_to_solve",
+          "weight": 1,
+          "label_en": "what you'll design and how it solves the problem",
+          "label_zh": "打算做什么、怎么解决问题",
+          "note": "What the student intends to design together with roughly how it solves the problem (its main feature or way of working). Not the problem again, a specification list alone, a product kind with no how, or a template fill-in left unfilled."
+        }
+      ]
+    }
+  ],
+  "task_layer": {
+    "input_guidance_en": "Paste the Design Brief part of your work. If it's a table, open the original file it's in (your slides or document) and copy the text in the table.",
+    "input_guidance_zh": "把作业里 Design Brief（设计说明）那部分的文字粘贴进来。如果是表格，就打开表格所在的原文件（PPT 或文档），选中表格里的文字复制。"
+  },
+  "orchestration": {
+    "fuse_newly_lit_only": true
+  }
+}

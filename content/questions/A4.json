@@ -1,0 +1,356 @@
+{
+  "criterion_id": "A4",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every A4 question is tagged with its own point only. Each clause's parts, which the hint after a missed answer may name as still missing, are in in_answer_parts_* and in the A4 question master's parts table, word for word.",
+  "sets": {
+    "findings": [
+      {
+        "id": "A4.findings.q01",
+        "en": "A design brief simply means: based on the research you've done, you sum up the findings that matter for your product, then say how you plan to solve the problem. So start with the findings: what did your research find out that matters for your product?",
+        "zh": "design brief（设计说明）说的是：根据你做过的研究，概括研究里和你的产品有关的发现，再写出你打算怎么解决问题。先说发现：你做过的研究里，发现了哪些和你的产品有关的事？",
+        "in_answer_en": "① one specific finding from your research that matters for your product ② another specific finding from your research that matters for your product. Research you haven't done yet doesn't count.",
+        "in_answer_zh": "① 一条从研究里得到、和你的产品有关的具体发现 ② 另一条从研究里得到、和你的产品有关的具体发现。打算去做、还没做的研究不算。",
+        "primary_target": "sub:findings.what_found",
+        "targets": [
+          "sub:findings.what_found"
+        ],
+        "in_answer_parts_en": [
+          "one specific finding from your research that matters for your product",
+          "another specific finding from your research that matters for your product"
+        ],
+        "in_answer_parts_zh": [
+          "一条从研究里得到、和你的产品有关的具体发现",
+          "另一条从研究里得到、和你的产品有关的具体发现"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A4.findings.q02",
+        "en": "Imagine you've just finished your last piece of research and you're looking back over what you wrote down. Which findings in there matter for your product?",
+        "zh": "想象你刚做完最后一项研究，正在翻看记下来的结果。里面有哪些发现和你的产品有关？",
+        "in_answer_en": "① one specific finding from your research that matters for your product ② another specific finding from your research that matters for your product.",
+        "in_answer_zh": "① 一条从研究里得到、和你的产品有关的具体发现 ② 另一条从研究里得到、和你的产品有关的具体发现。",
+        "primary_target": "sub:findings.what_found",
+        "targets": [
+          "sub:findings.what_found"
+        ],
+        "in_answer_parts_en": [
+          "one specific finding from your research that matters for your product",
+          "another specific finding from your research that matters for your product"
+        ],
+        "in_answer_parts_zh": [
+          "一条从研究里得到、和你的产品有关的具体发现",
+          "另一条从研究里得到、和你的产品有关的具体发现"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A4.findings.q03",
+        "en": "Finish these two sentences in your own words: \"My research showed me that…\" \"I also found out that…\"",
+        "zh": "用你自己的话补完这两句：「研究让我知道了……」「我还发现……」",
+        "in_answer_en": "① one specific finding from your research that matters for your product ② another specific finding from your research that matters for your product.",
+        "in_answer_zh": "① 一条从研究里得到、和你的产品有关的具体发现 ② 另一条从研究里得到、和你的产品有关的具体发现。",
+        "primary_target": "sub:findings.what_found",
+        "targets": [
+          "sub:findings.what_found"
+        ],
+        "in_answer_parts_en": [
+          "one specific finding from your research that matters for your product",
+          "another specific finding from your research that matters for your product"
+        ],
+        "in_answer_parts_zh": [
+          "一条从研究里得到、和你的产品有关的具体发现",
+          "另一条从研究里得到、和你的产品有关的具体发现"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A4.findings.q04",
+        "en": "Which piece of research did each of your findings come from?",
+        "zh": "你写下的每一条发现，分别是从哪项研究得到的？",
+        "in_answer_en": "which piece of research each finding came from (research you did yourself, or the kind of source you looked it up in). Just writing \"according to my research\" doesn't count.",
+        "in_answer_zh": "每条发现是从哪项研究得到的（你自己做的研究，或者查过的哪一类资料）。光写“根据研究”不算。",
+        "primary_target": "sub:findings.from_research",
+        "targets": [
+          "sub:findings.from_research"
+        ],
+        "in_answer_parts_en": [
+          "which piece of research each finding came from (research you did yourself, or the kind of source you looked it up in)"
+        ],
+        "in_answer_parts_zh": [
+          "每条发现是从哪项研究得到的（你自己做的研究，或者查过的哪一类资料）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A4.findings.q05",
+        "en": "Imagine you're looking back through your research notes to find where one of your findings first came from. Which piece of research would you end up at?",
+        "zh": "想象你回头翻自己的研究记录，要找出其中一条发现最早是从哪里来的。你会翻到哪一项研究？",
+        "in_answer_en": "① which finding it is ② which piece of research it came from (research you did yourself, or the kind of source you looked it up in).",
+        "in_answer_zh": "① 是哪一条发现 ② 它是从哪项研究得到的（你自己做的研究，或者查过的哪一类资料）。",
+        "primary_target": "sub:findings.from_research",
+        "targets": [
+          "sub:findings.from_research"
+        ],
+        "in_answer_parts_en": [
+          "which finding it is",
+          "which piece of research it came from (research you did yourself, or the kind of source you looked it up in)"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一条发现",
+          "它是从哪项研究得到的（你自己做的研究，或者查过的哪一类资料）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A4.findings.q06",
+        "en": "Pick one of your findings and finish this sentence in your own words: \"I know this because I…\"",
+        "zh": "挑一条你的发现，用你自己的话补完这句：「我知道这一点，是因为我……」",
+        "in_answer_en": "① which finding it is ② which piece of research it came from (research you did yourself, or the kind of source you looked it up in).",
+        "in_answer_zh": "① 是哪一条发现 ② 它是从哪项研究得到的（你自己做的研究，或者查过的哪一类资料）。",
+        "primary_target": "sub:findings.from_research",
+        "targets": [
+          "sub:findings.from_research"
+        ],
+        "in_answer_parts_en": [
+          "which finding it is",
+          "which piece of research it came from (research you did yourself, or the kind of source you looked it up in)"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一条发现",
+          "它是从哪项研究得到的（你自己做的研究，或者查过的哪一类资料）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "analysis": [
+      {
+        "id": "A4.analysis.q01",
+        "en": "Analysis here simply means: linking a research finding to your design, and saying why it matters for your product. Pick one of your findings: what does it mean for the product you're making?",
+        "zh": "analysis（分析）在这里说的是：把研究发现和你的设计连起来，说清这条发现为什么和你的产品有关。挑一条你的发现：它对你要做的产品意味着什么？",
+        "in_answer_en": "① which finding it is ② what it means for your product — what it needs to do, have or avoid, or something else. Just repeating the finding doesn't count.",
+        "in_answer_zh": "① 是哪一条发现 ② 它对你的产品意味着什么（产品要做到什么、要有什么、要避开什么，或者别的）。光把发现再说一遍不算。",
+        "primary_target": "sub:analysis.what_it_means",
+        "targets": [
+          "sub:analysis.what_it_means"
+        ],
+        "in_answer_parts_en": [
+          "which finding it is",
+          "what it means for your product — what it needs to do, have or avoid, or something else"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一条发现",
+          "它对你的产品意味着什么（产品要做到什么、要有什么、要避开什么，或者别的）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A4.analysis.q02",
+        "en": "Imagine you're about to draw the first sketch of your product, with your research findings right next to you. Which finding would change what you draw, and how?",
+        "zh": "想象你正要画产品的第一张草图，研究发现就放在手边。其中哪一条会让你改变草图上的样子？会怎么改？",
+        "in_answer_en": "① which finding it is ② how your product has to look or work because of it.",
+        "in_answer_zh": "① 是哪一条发现 ② 你的产品因为它要做成什么样。",
+        "primary_target": "sub:analysis.what_it_means",
+        "targets": [
+          "sub:analysis.what_it_means"
+        ],
+        "in_answer_parts_en": [
+          "which finding it is",
+          "how your product has to look or work because of it"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一条发现",
+          "你的产品因为它要做成什么样"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A4.analysis.q03",
+        "en": "Finish this sentence in your own words: \"Because I found that…, my product needs to…\"",
+        "zh": "用你自己的话补完这句：「因为我发现……，所以我的产品要……」",
+        "in_answer_en": "① which finding it is ② how your product has to look or work because of it.",
+        "in_answer_zh": "① 是哪一条发现 ② 你的产品因为它要做成什么样。",
+        "primary_target": "sub:analysis.what_it_means",
+        "targets": [
+          "sub:analysis.what_it_means"
+        ],
+        "in_answer_parts_en": [
+          "which finding it is",
+          "how your product has to look or work because of it"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一条发现",
+          "你的产品因为它要做成什么样"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "brief": [
+      {
+        "id": "A4.brief.q01",
+        "en": "Based on the research you've done, what are you planning to design? Roughly how will it solve the problem you want to solve?",
+        "zh": "根据你做过的研究，你打算设计什么？它大致怎么解决你要解决的问题？",
+        "in_answer_en": "① what you're planning to design ② roughly how it will solve the problem. Just describing the problem again doesn't count.",
+        "in_answer_zh": "① 你打算设计的是什么 ② 它大致怎么解决你要解决的问题。光把问题再说一遍不算。",
+        "primary_target": "sub:brief.how_to_solve",
+        "targets": [
+          "sub:brief.how_to_solve"
+        ],
+        "in_answer_parts_en": [
+          "what you're planning to design",
+          "roughly how it will solve the problem"
+        ],
+        "in_answer_parts_zh": [
+          "你打算设计的是什么",
+          "它大致怎么解决你要解决的问题"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A4.brief.q02",
+        "en": "Imagine your product is finished and you're giving it to your user for the first time. What is it, and how does it help them with the problem?",
+        "zh": "想象你的产品已经做好了，你第一次把它交给你的使用者用。它是一个什么样的东西？它怎么帮使用者解决问题？",
+        "in_answer_en": "① what you're planning to design ② roughly how it will solve the problem.",
+        "in_answer_zh": "① 你打算设计的是什么 ② 它大致怎么解决你要解决的问题。",
+        "primary_target": "sub:brief.how_to_solve",
+        "targets": [
+          "sub:brief.how_to_solve"
+        ],
+        "in_answer_parts_en": [
+          "what you're planning to design",
+          "roughly how it will solve the problem"
+        ],
+        "in_answer_parts_zh": [
+          "你打算设计的是什么",
+          "它大致怎么解决你要解决的问题"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "A4.brief.q03",
+        "en": "Finish this sentence in your own words: \"I'm planning to design…, and it will solve the problem by…\"",
+        "zh": "用你自己的话补完这句：「我打算设计……，它会靠……来解决问题。」",
+        "in_answer_en": "① what you're planning to design ② roughly how it will solve the problem.",
+        "in_answer_zh": "① 你打算设计的是什么 ② 它大致怎么解决你要解决的问题。",
+        "primary_target": "sub:brief.how_to_solve",
+        "targets": [
+          "sub:brief.how_to_solve"
+        ],
+        "in_answer_parts_en": [
+          "what you're planning to design",
+          "roughly how it will solve the problem"
+        ],
+        "in_answer_parts_zh": [
+          "你打算设计的是什么",
+          "它大致怎么解决你要解决的问题"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "criterion_id": "A4",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "A4 scan-path rows. Each line states only what its trigger guarantees. No row asserts anything about the root checkpoint (findings): the two anchor branches carry the same sentence on purpose, because the root can be skipped or confirmed from an answer. The uncertain branches are reached only when no judgment ran (AI unavailable, or the demo channel), so they say exactly that.",
+      "by_cause": {
+        "findings.model_uncertain": "Something that might be a research finding was mentioned, but two specific findings, each with the research it came from, weren't confirmed.",
+        "analysis.model_uncertain": "Something about your findings or your design was mentioned, but what a finding means for your design wasn't confirmed.",
+        "brief.model_uncertain": "Something about a solution was mentioned, but what you'll design and roughly how it solves the problem weren't confirmed.",
+        "findings.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
+        "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the design brief section of the draft you scanned, so this checkpoint isn't confirmed yet."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "all three checkpoints missing on a draft that is not short; overrides every other row line. The findings row adds one conditional next step.",
+        "findings": "No research findings were detected. If what you pasted isn't the text of your design brief, or the brief is in a screenshot, copy the brief's text in and scan again.",
+        "analysis": "Nothing was detected about what a finding means for your design.",
+        "brief": "Nothing was detected about what you'll design or how it solves the problem."
+      },
+      "findings": {
+        "missing": {
+          "anchor_na": "No research findings were detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "research_plan_not_findings": "Research you plan to do was detected; research not done yet doesn't count as a finding."
+        }
+      },
+      "analysis": {
+        "missing": {
+          "anchor_satisfied": "Nothing was detected about what a finding means for your design.",
+          "anchor_unsatisfied": "Nothing was detected about what a finding means for your design."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "research_plan_not_findings": "Research you plan to do was detected; research not done yet doesn't count for this checkpoint.",
+          "copied_source": "Text that looks copied from a source was detected, with nothing about what it means for your design; text like that doesn't count for this checkpoint."
+        }
+      },
+      "brief": {
+        "missing": {
+          "anchor_satisfied": "Nothing was detected about what you'll design or how it solves the problem.",
+          "anchor_unsatisfied": "Nothing was detected about what you'll design or how it solves the problem."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "problem_restated_as_brief": "A description of the problem was detected; the problem on its own doesn't count as how you'll solve it.",
+          "spec_list_as_brief": "A list of specifications was detected; a list like that doesn't count as what you'll design and how it solves the problem."
+        }
+      }
+    },
+    "zh": {
+      "_when": "A4 扫描路径的行句。每句只说触发条件保证的事。行句不对第 1 格（研究发现）的状态下断言：两支锚点句故意写成同一句，因为第 1 格可能被跳过，或者靠回答确认。uncertain 那几支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。",
+      "by_cause": {
+        "findings.model_uncertain": "提到了可能算研究发现的内容，但没能确认有两条具体的发现、每条都写出来自哪项研究。",
+        "analysis.model_uncertain": "提到了和研究发现或设计有关的内容，但没能确认写出了一条发现对你的设计意味着什么。",
+        "brief.model_uncertain": "提到了和解决办法有关的内容，但没能确认写出了你打算设计什么、它大致怎么解决问题。",
+        "findings.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
+        "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",
+        "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
+        "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在 design brief 那一段外面，所以这一格还没确认。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "三格全是还没完成、草稿又不算短时出这一套，盖过别的行句；第 1 格那句多一句「如果贴进来的不是 design brief」的下一步。",
+        "findings": "没检测到研究发现。如果贴进来的不是 design brief 的文字，或者 design brief 在截图里，把那部分的文字复制进来再扫描一次。",
+        "analysis": "没检测到研究发现对你的设计意味着什么。",
+        "brief": "没检测到你打算设计什么、它怎么解决问题。"
+      },
+      "findings": {
+        "missing": {
+          "anchor_na": "没检测到研究发现。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "research_plan_not_findings": "检测到了打算去做的研究，还没做的研究不算发现。"
+        }
+      },
+      "analysis": {
+        "missing": {
+          "anchor_satisfied": "没检测到研究发现对你的设计意味着什么。",
+          "anchor_unsatisfied": "没检测到研究发现对你的设计意味着什么。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "research_plan_not_findings": "检测到了打算去做的研究，还没做的研究不算这一格的内容。",
+          "copied_source": "检测到了像是从资料里整段搬过来的文字，没写出它对你的设计意味着什么，这样的文字不算这一格的内容。"
+        }
+      },
+      "brief": {
+        "missing": {
+          "anchor_satisfied": "没检测到你打算设计什么、它怎么解决问题。",
+          "anchor_unsatisfied": "没检测到你打算设计什么、它怎么解决问题。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "problem_restated_as_brief": "检测到了对问题的描述，只写问题不算写出了打算怎么解决它。",
+          "spec_list_as_brief": "检测到了一份规格清单，这样的清单不算写出了打算设计什么、怎么解决问题。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "A4 answer-path line per checkpoint. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "findings": "Your answer was read, but two specific findings, each with the research it came from, aren't confirmed yet. The checkpoint stays open.",
+      "analysis": "Your answer was read, but what a finding means for your design isn't confirmed yet. The checkpoint stays open.",
+      "brief": "Your answer was read, but what you'll design and roughly how it solves the problem aren't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "findings": "已读取你的回答，其中还没能确认两条具体的发现，以及每条来自哪项研究。这一格还开着。",
+      "analysis": "已读取你的回答，其中还没能确认一条发现对你的设计意味着什么。这一格还开着。",
+      "brief": "已读取你的回答，其中还没能确认你打算设计什么、它大致怎么解决问题。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "A4 Summary line under each open row: what the design brief needs to show for this checkpoint. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "findings": "The design brief first needs two or more findings from your research, and which research each one came from.",
+      "analysis": "The design brief needs to say what a finding means for your design.",
+      "brief": "The design brief needs to say what you'll design and roughly how it solves the problem."
+    },
+    "zh": {
+      "findings": "design brief 先要写出两条以上从研究里得到的发现，以及每条来自哪项研究。",
+      "analysis": "一条发现对你的设计意味着什么，design brief 里要写出来。",
+      "brief": "你打算设计什么、它大致怎么解决问题，design brief 里要写出来。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "findings": "✅  Research Findings complete\nYou've written more than one specific finding from your research, and which research each one came from.\nThe criterion wants the design brief to state the findings of relevant research; saying where each came from shows it was found, not guessed.",
+      "analysis": "✅  What It Means for Your Design complete\nYou've written what one of your findings means for your product.\nThe criterion wants more than a list of findings: it wants the analysis of the research, linked to your design.",
+      "brief": "✅  How You'll Solve the Problem complete\nYou've written what you plan to design and roughly how it solves the problem.\nThe official meaning of a design brief is how you intend to solve the problem, based on your research."
+    },
+    "zh": {
+      "findings": "✅  研究发现 已完成\n你写出了不止一条从研究里得到的具体发现，也写出了每条来自哪项研究。\n标准要 design brief 写出相关研究的发现（findings）；写清每条从哪来，才看得出它是研究得来的，不是猜的。",
+      "analysis": "✅  对你的设计意味着什么 已完成\n你写出了一条研究发现对你的产品意味着什么。\n标准不只要列出发现，还要对研究的分析（analysis），也就是把发现连到你的设计上。",
+      "brief": "✅  打算怎么解决问题 已完成\n你写出了打算设计什么，以及它大致怎么解决问题。\n官方给 design brief 的说法，就是根据研究写清你打算怎么解决问题。"
+    }
+  },
+  "answer_copy_table": {
+    "findings": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all three checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "analysis": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all three checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "brief": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all three checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "All three checkpoints for your design brief are confirmed, and each one has words in your draft behind it.",
+      "sep": " ",
+      "close": "Read it through once more, and check that each finding really comes from research you did and is written in your own words.",
+      "close_after_answers": "Read it through once more: move any answers you added to where they belong in your design brief, and check that each finding really comes from research you did. Then copy your draft back into your own document."
+    },
+    "zh": {
+      "lead": "design brief 的三个检查点都确认了，每一项在草稿里都有对应的话。",
+      "sep": "",
+      "close": "自己再从头读一遍，看看每条发现是不是真从你做过的研究里来的，是不是用你自己的话写的。",
+      "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到 design brief 里该放的地方，再看看每条发现是不是真从你做过的研究里来的。读完把草稿复制回你自己的文档。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.findings.model_uncertain": [
+      "sub:findings.what_found",
+      "sub:findings.from_research"
+    ],
+    "by_cause.analysis.model_uncertain": [
+      "sub:analysis.what_it_means"
+    ],
+    "by_cause.brief.model_uncertain": [
+      "sub:brief.how_to_solve"
+    ],
+    "by_cause.findings.elements_unlinked": [],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.artifact_reference": [],
+    "by_cause.*.outside_own_section": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.shared.artifact_reference": [],
+    "low_information_row": [],
+    "cold_start.findings": [
+      "sub:findings.what_found",
+      "sub:findings.from_research"
+    ],
+    "cold_start.analysis": [
+      "sub:analysis.what_it_means"
+    ],
+    "cold_start.brief": [
+      "sub:brief.how_to_solve"
+    ],
+    "findings.missing.anchor_na": [
+      "sub:findings.what_found",
+      "sub:findings.from_research"
+    ],
+    "findings.uncertain.anchor_na": [],
+    "findings.reason_codes.template_echo": [],
+    "findings.reason_codes.research_plan_not_findings": [],
+    "analysis.missing.anchor_satisfied": [
+      "sub:analysis.what_it_means"
+    ],
+    "analysis.uncertain.anchor_satisfied": [],
+    "analysis.missing.anchor_unsatisfied": [
+      "sub:analysis.what_it_means"
+    ],
+    "analysis.uncertain.anchor_unsatisfied": [],
+    "analysis.reason_codes.template_echo": [],
+    "analysis.reason_codes.research_plan_not_findings": [],
+    "analysis.reason_codes.copied_source": [],
+    "brief.missing.anchor_satisfied": [
+      "sub:brief.how_to_solve"
+    ],
+    "brief.uncertain.anchor_satisfied": [],
+    "brief.missing.anchor_unsatisfied": [
+      "sub:brief.how_to_solve"
+    ],
+    "brief.uncertain.anchor_unsatisfied": [],
+    "brief.reason_codes.template_echo": [],
+    "brief.reason_codes.problem_restated_as_brief": [],
+    "brief.reason_codes.spec_list_as_brief": [],
+    "revise.findings": [
+      "sub:findings.what_found",
+      "sub:findings.from_research"
+    ],
+    "revise.analysis": [
+      "sub:analysis.what_it_means"
+    ],
+    "revise.brief": [
+      "sub:brief.how_to_solve"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

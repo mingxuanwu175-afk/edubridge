@@ -315,3 +315,12 @@ describe("red lines over all content JSON", () => {
     }
   });
 });
+
+describe("A4 build: Design Brief", () => {
+  it("is banned on every board except A4", () => {
+    for (const id of listCriterionIds()) {
+      const list = getContentPack(id)!.criterion.naming_policy.forbidden_display_strings;
+      expect(list.includes("Design Brief"), id).toBe(id !== "A4");
+    }
+  });
+});

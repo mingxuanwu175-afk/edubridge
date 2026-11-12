@@ -28,11 +28,13 @@ describe("U13 · when the note shows", () => {
 });
 
 describe("U13 · what reaches the page", () => {
-  it("A2: the registry's parts, both languages", () => {
-    const ids = listCriterionIds();
-    expect(ids.length).toBeLessThan(4);
-    expect(buildChrome(getContentPack("A2")!, "en").partsNote).toContain(ids.join(en.submit.names_join));
-    expect(buildChrome(getContentPack("A2")!, "zh").partsNote).toContain(ids.join(zh.submit.names_join));
+  it("all four parts of Criterion A are registered (A4 landed): no board carries the line any more", () => {
+    // Was "A2: the registry's parts" while fewer than four were live. With A1-A4
+    // registered partsNote returns null and the line leaves every page.
+    expect(listCriterionIds()).toEqual(["A1", "A2", "A3", "A4"]);
+    for (const id of ["A2", "A3", "A4"]) {
+      for (const lang of ["en", "zh"] as const) expect(buildChrome(getContentPack(id)!, lang).partsNote, `${id} ${lang}`).toBeUndefined();
+    }
   });
   it("A1: no key at all", () => {
     expect("partsNote" in buildChrome(getContentPack("A1")!, "en")).toBe(false);
