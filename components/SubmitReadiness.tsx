@@ -21,6 +21,8 @@ interface Props {
   /** A2 code order, item 7: the board's two standing lines, at the very top, scanning or not */
   coverageNote?: string | null;
   limitsNote?: string | null;
+  /** A3: the board's third standing line */
+  oneProductNote?: string | null;
   mapHeading: string;
   mapLegend: string;
   openHeading: string;
@@ -99,6 +101,7 @@ export function SubmitReadiness({
   teacher = null,
   coverageNote = null,
   limitsNote = null,
+  oneProductNote = null,
 }: Props) {
   // F1: which button was copied from last, and whether it worked. The status
   // is rendered BESIDE the button, in a live region, and stays until the next
@@ -183,7 +186,7 @@ export function SubmitReadiness({
       <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-50">
         {report.title}
       </h2>
-      <BoardNotes coverageNote={coverageNote} limitsNote={limitsNote} />
+      <BoardNotes coverageNote={coverageNote} limitsNote={limitsNote} oneProductNote={oneProductNote} />
 
 {/* zone ① — the headline. Hidden while a scan runs, so a re-scan cannot
           flash the previous verdict's sentence (F2). */}

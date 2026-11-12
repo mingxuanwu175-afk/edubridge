@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getContentPack, getUiCopy } from "@/content/registry";
+import { boardRevise } from "@/lib/hint-frames";
 import {
   AnswerRequestSchema,
   type AnswerResponse,
@@ -183,8 +184,8 @@ export async function POST(req: Request) {
     });
     if (picked.ok) {
       hint = renderAnswerHint(picked.missing, plan.hintQuestion, {
-        en: getUiCopy("en").revise,
-        zh: getUiCopy("zh").revise,
+        en: boardRevise(pack.criterion.display, "en"),
+        zh: boardRevise(pack.criterion.display, "zh"),
       });
     }
   }

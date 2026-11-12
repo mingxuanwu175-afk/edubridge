@@ -80,6 +80,9 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
   const zhInDraft = zh ? d.zh_in_draft_zh : d.zh_in_draft_en;
   // A2 fix round 2, V2: absent on A1
   const pointerTemplate = zh ? d.pointer_notice_zh : d.pointer_notice_en;
+  // A3: the picker's words travel once, as chrome.pptx, and only to a board that accepts a .pptx
+  const { pptx: _pptx, ...inputWithoutPptx } = ui.input;
+  void _pptx;
   return {
     ...(tabTitle ? { tabTitle } : {}),
     // A2 fix round 1, U16: the board's switch, absent where it is not set (A1)
@@ -90,6 +93,9 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
     // A2 fix round 2, L1: the board's own cap, absent where it declares none (A1)
     ...(pack.criterion.input_char_limit ? { charLimit: pack.criterion.input_char_limit } : {}),
     ...(pointerTemplate ? { pointerTemplate } : {}),
+    // A3: the .pptx picker, only where the board accepts one (A1, A2 get nothing more)
+    ...(pack.criterion.input_pptx ? { pptx: ui.input.pptx } : {}),
+    oneProductNote: (zh ? d.one_product_note_zh : d.one_product_note_en) ?? null,
     title: zh ? d.label_zh : d.label_en,
     subtitle: zh ? d.subtitle_zh : d.subtitle_en,
     provenance: zh ? d.provenance_zh : d.provenance_en,
@@ -119,7 +125,7 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
       // A2 code order, item 6: the board's own line, where it has one, in place
       // of the site-wide one (A1 declares none, so its page is unchanged)
       input: {
-        ...ui.input,
+        ...inputWithoutPptx,
         genre_note: (zh ? d.genre_note_zh : d.genre_note_en) ?? ui.input.genre_note,
         // A2 fix round 2, L1: the board's own cap line (A1 keeps the shared one)
         char_limit_note: (zh ? d.char_limit_note_zh : d.char_limit_note_en) ?? ui.input.char_limit_note,

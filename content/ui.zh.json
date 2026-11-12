@@ -13,7 +13,31 @@
     "char_limit_note": "读取前 4,000 个字符。",
     "truncation_notice": "粘贴内容超过了 4,000 字符，本次只扫描了前 4,000 个。分段扫描，才能把整篇都看一遍。",
     "genre_note": "Problem Statement、persona、design brief，贴哪种都行，都算 Criterion A 的作业。",
-    "no_upload_note": "把 PPT 或文档里的文字复制进来就行——不需要上传文件。"
+    "no_upload_note": "把 PPT 或文档里的文字复制进来就行——不需要上传文件。",
+    "pptx": {
+      "no_upload_note": "把 PPT 或文档里的文字复制进来，或者直接选一个 .pptx 文件；文件本身不会上传。",
+      "choose_button": "选一个 PPT 文件",
+      "choose_another_button": "换一个文件",
+      "choose_note": "幻灯片上的文字和表格由这个浏览器读出来，文件本身不上传。放进输入框的文字，和粘贴进来的一样检查。",
+      "reading": "正在读取幻灯片……",
+      "list_heading": "勾上要检查的那几页",
+      "list_note": "只勾写着这一部分作业的那几页，不然别的页的文字也会混进检查里。",
+      "slide_label": "第 {n} 页",
+      "slide_empty": "（这一页没有文字）",
+      "tick_all_button": "全部勾上",
+      "clear_ticks_button": "全部取消",
+      "insert_button": "把勾上的几页的文字放进输入框",
+      "replace_note": "这会换掉输入框里现在的文字。",
+      "inserted_note": "勾上的几页的文字已经放进输入框。扫描之前先读一遍：文本框读出来的顺序，可能和幻灯片上看到的不一样。",
+      "images_note_one": "这份 PPT 里有 1 张图，本工具没读。图里的内容要是作业的一部分，就自己打进输入框。",
+      "images_note_many": "这份 PPT 里有 {images} 张图，本工具没读。图里的内容要是作业的一部分，就自己打进输入框。",
+      "notes_not_read": "演讲者备注不读。",
+      "error_not_pptx": "这里只读得了 .pptx 文件。别的文件，把文字复制进输入框。",
+      "error_old_or_locked": "这是旧版的 .ppt 文件，或者设了密码，这里读不了。把文字复制进输入框，或者另存为 .pptx 再选一次。",
+      "error_unreadable": "这个文件读不出来。打开它，把文字复制进输入框。",
+      "error_too_big": "这个文件超过 50 MB，这里读不了。把文字复制进输入框。",
+      "error_no_text": "这些幻灯片上没有读到文字。作业要是在图片里，就自己打进输入框。"
+    }
   },
   "board": {
     "current_template": "现在查的是：{board}",

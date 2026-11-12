@@ -430,6 +430,8 @@ export const CriterionSchema = z.object({
   // A2 fix round 2, L1: the board's own input cap (lib/limits.ts inputCharLimit);
   // A1 declares none and keeps the site-wide 4,000. The host reads it; no prompt does.
   input_char_limit: z.number().int().positive().optional(),
+  /** A3: this board also accepts a chosen .pptx, read in the browser (lib/pptx.ts). Absent = paste only (A1, A2). */
+  input_pptx: z.boolean().optional(),
   applied_addenda: z.array(z.string()).optional(),
   display: z.object({
     label_en: z.string(),
@@ -510,6 +512,17 @@ export const CriterionSchema = z.object({
     // scanned draft stands for a picture ({line}; lib/pointer.ts).
     pointer_notice_en: z.string().optional(),
     pointer_notice_zh: z.string().optional(),
+    // A3: "analyse more than one product" — shown all the time beside the two board lines
+    one_product_note_en: z.string().optional(),
+    one_product_note_zh: z.string().optional(),
+    // A3, A4: the board's own "still missing" frames, in place of ui.revise's, whose
+    // ending names the research plan. Absent = the shared ones (A1, A2).
+    hint_template_en: z.string().includes("{parts}").optional(),
+    hint_template_zh: z.string().includes("{parts}").optional(),
+    hint_template_any_en: z.string().includes("{parts}").optional(),
+    hint_template_any_zh: z.string().includes("{parts}").optional(),
+    hint_template_mixed_en: z.string().includes("{parts}").includes("{group}").optional(),
+    hint_template_mixed_zh: z.string().includes("{parts}").includes("{group}").optional(),
   }),
   naming_policy: z.object({
     forbidden_display_strings: z.array(z.string()),
@@ -961,6 +974,33 @@ export const UiCopySchema = z.object({
      * to be stated, or the student infers it by failing to find it.
      */
     no_upload_note: z.string(),
+    /** A3: the .pptx picker's words, sent only to a board with input_pptx (lib/chrome.ts) */
+    pptx: z
+      .object({
+        no_upload_note: z.string(),
+        choose_button: z.string(),
+        choose_another_button: z.string(),
+        choose_note: z.string(),
+        reading: z.string(),
+        list_heading: z.string(),
+        list_note: z.string(),
+        slide_label: z.string(),
+        slide_empty: z.string(),
+        tick_all_button: z.string(),
+        clear_ticks_button: z.string(),
+        insert_button: z.string(),
+        replace_note: z.string(),
+        inserted_note: z.string(),
+        images_note_one: z.string(),
+        images_note_many: z.string(),
+        notes_not_read: z.string(),
+        error_not_pptx: z.string(),
+        error_old_or_locked: z.string(),
+        error_unreadable: z.string(),
+        error_too_big: z.string(),
+        error_no_text: z.string(),
+      })
+      .strict(),
   }),
   /**
    * The board picker at the top of every screen (A2 code order, item 3). Shown
@@ -1224,6 +1264,8 @@ export const UiCopySchema = z.object({
   }),
 });
 export type UiCopy = z.infer<typeof UiCopySchema>;
+/** The site's words as a page receives them: the .pptx picker's block goes separately, and only to a board that accepts a .pptx (lib/chrome.ts). */
+export type PageUiCopy = Omit<UiCopy, "input"> & { input: Omit<UiCopy["input"], "pptx"> };
 
 // ---------------------------------------------------------------------------
 // runtime: analysis results (server-assembled)

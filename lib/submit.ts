@@ -1,4 +1,4 @@
-import type { ChecklistRowVM, PointStatus, ScanViewModel, UiCopy } from "./types";
+import type { ChecklistRowVM, PageUiCopy, PointStatus, ScanViewModel } from "./types";
 import { fillTemplate } from "./viewmodel";
 import { clipForMap } from "./mapclip";
 
@@ -119,7 +119,7 @@ export function answerInsertKey(pointId: string, text: string): string {
 
 export function buildSubmitReport(
   view: ScanViewModel,
-  ui: UiCopy,
+  ui: PageUiCopy,
   statuses: Record<string, PointStatus>,
   priorityPointId: string | null,
   sessionAnswers: Record<

@@ -32,6 +32,8 @@ interface Props {
   /** A2 code order, item 7: the board's two standing lines, under the whole progress block */
   coverageNote?: string | null;
   limitsNote?: string | null;
+  /** A3: the board's third standing line */
+  oneProductNote?: string | null;
   /** A2 fix round 1, U16: write each dot's name after it (A2) */
   dotNames?: boolean;
 }
@@ -55,6 +57,7 @@ export function ProgressChecklist({
   subElementLegend = null,
   coverageNote = null,
   limitsNote = null,
+  oneProductNote = null,
   dotNames = false,
 }: Props) {
   const pct = totalCount > 0 ? (satisfiedCount / totalCount) * 100 : 0;
@@ -103,7 +106,7 @@ export function ProgressChecklist({
       )}
       {/* after the whole progress block (both bars, when a teacher is chosen),
           never between the label and its bar or inside one column */}
-      <BoardNotes coverageNote={coverageNote} limitsNote={limitsNote} />
+      <BoardNotes coverageNote={coverageNote} limitsNote={limitsNote} oneProductNote={oneProductNote} />
       {subElementLegend && (
         <p className="mt-2 flex items-center gap-1.5 text-xs leading-relaxed text-neutral-500">
           <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-green-600 dark:bg-green-500" />

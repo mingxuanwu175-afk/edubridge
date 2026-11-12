@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { UiCopy } from "@/lib/types";
+import { PptxPicker } from "./PptxPicker";
 
 interface Props {
   label: string;
@@ -11,6 +13,8 @@ interface Props {
   genreNote: string;
   /** 修二: there is no upload — said, not left to be inferred */
   noUploadNote: string;
+  /** A3: the .pptx picker's words, only where the board accepts a .pptx */
+  pptx?: UiCopy["input"]["pptx"];
   /** P2: shown only when the input was entered via "Final scan" */
   scanLabel: string;
   value: string;
@@ -28,6 +32,7 @@ export function DraftInput({
   truncationNotice,
   genreNote,
   noUploadNote,
+  pptx,
   scanLabel,
   value,
   truncated,
@@ -48,8 +53,18 @@ export function DraftInput({
   return (
     <div>
       <p className="mb-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-        {noUploadNote}
+        {pptx ? pptx.no_upload_note : noUploadNote}
       </p>
+      {pptx && (
+        <PptxPicker
+          copy={pptx}
+          current={value}
+          onInsert={(text) => {
+            onChange(text);
+            ref.current?.focus({ preventScroll: false });
+          }}
+        />
+      )}
       <div className="flex items-baseline justify-between">
         <label htmlFor="draft" className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
           {label}

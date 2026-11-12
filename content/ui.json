@@ -13,7 +13,31 @@
     "char_limit_note": "Reads the first 4,000 characters.",
     "truncation_notice": "Your paste went past 4,000 characters, so only the first 4,000 were scanned. Scan one section at a time to get a read on all of it.",
     "genre_note": "A problem statement, a persona or a design brief — any of them is fine, and all of them count as Criterion A work.",
-    "no_upload_note": "Paste the text from your slides or document — there is nothing to upload."
+    "no_upload_note": "Paste the text from your slides or document — there is nothing to upload.",
+    "pptx": {
+      "no_upload_note": "Paste the text from your slides or document, or choose a .pptx file. The file itself isn't uploaded.",
+      "choose_button": "Choose a .pptx file",
+      "choose_another_button": "Choose a different file",
+      "choose_note": "This browser reads the text and tables on your slides; the file itself isn't uploaded. The text you put in the box is checked the same way as pasted text.",
+      "reading": "Reading your slides…",
+      "list_heading": "Tick the slides to check",
+      "list_note": "Tick only the slides with this part of your work, or text from other slides gets mixed into the check.",
+      "slide_label": "Slide {n}",
+      "slide_empty": "(no text on this slide)",
+      "tick_all_button": "Tick all",
+      "clear_ticks_button": "Clear ticks",
+      "insert_button": "Put the ticked slides' text in the box",
+      "replace_note": "This replaces the text in the box now.",
+      "inserted_note": "The text from the ticked slides is now in the box. Read it before you scan: text boxes can come out in a different order from the slide.",
+      "images_note_one": "This PPT has 1 picture, and it wasn't read. If part of your work is only in a picture, type it into the box.",
+      "images_note_many": "This PPT has {images} pictures, and they weren't read. If part of your work is only in a picture, type it into the box.",
+      "notes_not_read": "Speaker notes aren't read.",
+      "error_not_pptx": "Only .pptx files can be read here. For other files, copy the text into the box.",
+      "error_old_or_locked": "This file is an older .ppt, or it's locked with a password, so it can't be read here. Copy its text into the box, or save it as .pptx and choose it again.",
+      "error_unreadable": "This file couldn't be read. Open it, copy the text and paste it into the box.",
+      "error_too_big": "This file is over 50 MB, which is too big to read here. Copy the text into the box instead.",
+      "error_no_text": "No text was found on these slides. If your work is in pictures, type it into the box."
+    }
   },
   "board": {
     "current_template": "Now checking: {board}",

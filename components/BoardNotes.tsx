@@ -3,6 +3,8 @@ interface Props {
   coverageNote: string | null;
   /** "what this tool cannot see" — the board's own line, or null */
   limitsNote: string | null;
+  /** A3: "analyse more than one product" — the board's own line, or null */
+  oneProductNote?: string | null;
 }
 
 /**
@@ -11,12 +13,13 @@ interface Props {
  * show). A board without them (A1) renders nothing here. Never in the all-green
  * dialog.
  */
-export function BoardNotes({ coverageNote, limitsNote }: Props) {
-  if (!coverageNote && !limitsNote) return null;
+export function BoardNotes({ coverageNote, limitsNote, oneProductNote = null }: Props) {
+  if (!coverageNote && !limitsNote && !oneProductNote) return null;
   return (
     <div className="mt-3 space-y-1 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2.5 text-xs leading-relaxed text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
       {coverageNote && <p>{coverageNote}</p>}
       {limitsNote && <p>{limitsNote}</p>}
+      {oneProductNote && <p>{oneProductNote}</p>}
     </div>
   );
 }

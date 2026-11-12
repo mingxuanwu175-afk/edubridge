@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { UiCopy } from "@/lib/types";
+import type { PageUiCopy, UiCopy } from "@/lib/types";
 import { celebrationFocusTarget, parkedPointIds, reviseCardCopy, useQuickCheck } from "@/hooks/useQuickCheck";
 import { useTeacherSelection } from "@/hooks/useTeacherSelection";
 import {
@@ -89,8 +89,13 @@ export interface ChromeCopy {
   pointerTemplate?: string;
   /** A2 fix round 2, L1: the board's own input cap (A2: 20,000). Absent on A1, which keeps INPUT_CHAR_LIMIT. */
   charLimit?: number;
+  /** A3: the .pptx picker's words, only on a board that accepts a .pptx */
+  pptx?: UiCopy["input"]["pptx"];
+  /** A3: "analyse more than one product", shown all the time; null elsewhere */
+  oneProductNote: string | null;
   boards: { id: string; label: string }[];
-  ui: UiCopy;
+  /** the site's words; input.pptx goes only to a board that accepts a .pptx (above) */
+  ui: PageUiCopy;
 }
 
 interface Props {
@@ -135,6 +140,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
     zhInDraft,
     pointerTemplate,
     charLimit,
+    pptx,
+    oneProductNote,
     ui,
   } = chrome[state.lang];
   // A2 fix round 2, L1: the board's own cap where it declares one (A2: 20,000), else 4,000
@@ -378,6 +385,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
               }
               genreNote={ui.input.genre_note}
               noUploadNote={ui.input.no_upload_note}
+              pptx={pptx}
               scanLabel={ui.input.scan_button}
               value={state.draft}
               // A2 fix round 2, L1: worked out from the draft against this board's cap, not
@@ -445,6 +453,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                 report={submitReport}
                 coverageNote={coverageNote}
                 limitsNote={limitsNote}
+                oneProductNote={oneProductNote}
                 dotNames={dotNames}
                 tooLongNote={overInputLimit(state.draft, limit) ? ui.submit.draft_too_long : null}
                 englishReminder={ui.submit.english_reminder}
@@ -706,6 +715,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                 }}
                 coverageNote={coverageNote}
                 limitsNote={limitsNote}
+                oneProductNote={oneProductNote}
                 dotNames={dotNames}
                 teacherProgressValue={teacherBar}
                 teacherProgressLabel={
