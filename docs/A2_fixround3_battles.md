@@ -62,7 +62,7 @@ The call was in flight across that sleep. Its 25 s timer could not fire while th
 
 He typed 「JN 整场重打：先 A2 扫描 ×3，过了接着 A1 ×3；都过了就上线。电脑我开着不睡。」 The computer was kept awake.
 
-**What happened.** 219 calls, 218 answered normally. The last exam of run 3, `A2-F58_whole_a_chinese_answer_at_end` (9,618 characters of Chinese), timed out at 25.1 s. Its retry had 1.9 s left before the 27 s deadline, so it was not sent, and the scan degraded. That was the 225th and last scan of the battle. In JM the same exam took 24.2, 23.6 and 18.0 s. No gate was computed.
+**What happened.** 219 calls, 218 answered normally. The last exam of run 3, `A2-F58_whole_a_chinese_answer_at_end` (9,618 characters of Chinese), timed out at 25.1 s. Its retry had 1.9 s left before the 27 s deadline, so it was not sent, and the scan degraded. That was the 225th and last scan of the battle. In JM the same exam took 15.8, 23.6 and 24.2 s; in this re-fire 18.2, 15.1, then the timeout. No gate was computed.
 
 **Cause.** No sleep this time: the call ran to the timeout itself. This is R48 (a call close to 25 s) happening, on the longest Chinese exam, not anything R49 touched. A student pasting a draft like it would get the degraded banner now and then.
 
