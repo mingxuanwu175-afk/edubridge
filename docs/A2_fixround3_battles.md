@@ -57,3 +57,13 @@ The call was in flight across that sleep. Its 25 s timer could not fire while th
 **Files.** The PARTIAL record and the meter moved, bytes unchanged, to `test/results/a2/fixround3/partial-1/`. The record's sha256 starts `a8595b11969d920d`.
 
 **Why stop instead of restarting.** The prediction says a call cut off by the 25 s timeout or the 27 s deadline stops the batch and goes to the product owner. This call was cut off by them, although the cause is now known. So he decides, and nothing is fired again until he does. If he says to fire again, the whole battle restarts under the same prediction, with the computer kept awake.
+
+## JN · re-fire on the product owner's word (2026-11-12, `5953497`): PARTIAL again, a real 25 s timeout; stopped
+
+He typed 「JN 整场重打：先 A2 扫描 ×3，过了接着 A1 ×3；都过了就上线。电脑我开着不睡。」 The computer was kept awake.
+
+**What happened.** 219 calls, 218 answered normally. The last exam of run 3, `A2-F58_whole_a_chinese_answer_at_end` (9,618 characters of Chinese), timed out at 25.1 s. Its retry had 1.9 s left before the 27 s deadline, so it was not sent, and the scan degraded. That was the 225th and last scan of the battle. In JM the same exam took 24.2, 23.6 and 18.0 s. No gate was computed.
+
+**Cause.** No sleep this time: the call ran to the timeout itself. This is R48 (a call close to 25 s) happening, on the longest Chinese exam, not anything R49 touched. A student pasting a draft like it would get the degraded banner now and then.
+
+**Files.** `test/results/a2/fixround3/partial-2/`, bytes unchanged (record sha256 starts `eb7de84134bdcd19`). Stopped by the prediction's rule; the product owner decides.
