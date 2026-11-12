@@ -71,3 +71,19 @@ He typed 「JN 整场重打：先 A2 扫描 ×3，过了接着 A1 ×3；都过�
 **The product owner's word (2026-11-12, in the builder's chat).** Offered a third fire or fixing the timeout first, he chose 「先修超时再打」.
 
 This round stops here, and nothing is pushed. R49, R51 and R52 stay committed locally, unbattled. So do `d48ba2e` (the README), `5f08770` (fix round 2's go-live record) and this ledger. They go live together with the timeout fix (R48), after a full battle of both families on that code.
+
+## R48: the long-draft timeout (the product owner's consent, 2026-11-12)
+
+**The plan.** The architect proposed it, and the product owner chose 「同意，全过就上线」: both battles must hold every gate, with no degraded scan, and then the round goes live.
+
+**What changes.** Only how long the server and browser wait:
+- the route cap goes from 30 to 60 s (the analyze and answer routes; the teacher route stays at 30);
+- a model attempt goes from 25 to 40 s;
+- the rest follow from the pinned relations: the server deadline is 57 s, and the browser waits 63 s.
+- Unchanged: the 3 s margin, the 5 s and 1.5 s attempt floors, and the hint's 8 s.
+
+**Why these numbers.** A2-F58 measured 15.8–25.1 s. With a 40 s first attempt, a stuck call still leaves about 16.5 s for a retry. Nothing the model reads changes. A student waits longer only when the model is really slow.
+
+**Tests.** The deadline scenarios in `test/server-deadline.test.ts` and `test/request-timing.test.ts` were re-set to the new values. Each still checks what it was written to check; the relations read the constants. The full suite passes (2,949 tests).
+
+**The prediction's stop rule** now reads "the 40 s attempt timeout or the 57 s deadline", amended in its own commit before the third fire.

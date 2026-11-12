@@ -3,7 +3,7 @@
   "batch": "A2 fix round 3: R49, the host's question gate on purpose (A2 by declaration; prompt, schema to the model and model unchanged); R51 and R52 are client-only",
   "writtenBeforeFiring": true,
   "runs": 3,
-  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; a broken gate stops the batch and goes to the product owner; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 25 s attempt timeout or the 27 s deadline stops the batch and goes to him (R48)",
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate; a broken gate stops the batch and goes to the product owner; a degraded scan aborts into a PARTIAL file: an API or key failure restarts the whole battle under this prediction, a call cut off by the 40 s attempt timeout or the 57 s deadline stops the batch and goes to him (R48)",
   "goLive": "the product owner chose, 2026-11-05: when the three items are fixed and both battles hold every gate, ask him once whether to go live",
   "runner": "test/regression.test.ts (the merge is shared code; A1 declares no question gate)",
   "predictions": {
@@ -22,5 +22,6 @@
   },
   "controlColumn": "fixround4 prediction-sets scan column ∪ regression-2026-09-29T10-26-56-608Z.json",
   "risk": "F10_survey_attribution.evidence came back uncertain on 2 of 48 runs on this model, each a hard-gate break; about one in eight over three runs. If it does, the batch stops and the product owner rules",
-  "attribution": "A1's recordings and replay do not change; its requests are unchanged"
+  "attribution": "A1's recordings and replay do not change; its requests are unchanged",
+  "amendedBeforeTheThirdFire": "2026-11-12, R48 with the product owner's consent: the attempt timeout went 25 → 40 s and the deadline 27 → 57 s, so the stop rule names the new values; no gate, expectation or exam changed. The product owner also set: both battles hold every gate with no degraded scan, then go live"
 }
