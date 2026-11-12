@@ -145,6 +145,13 @@ export interface AnswerGateInput {
   frame: ProjectFrame | null;
   /** the pack's judgment_rules: which checkpoints each gate below covers */
   rules: JudgmentRules;
+  /**
+   * This checkpoint's own dot ids, for satisfied_needs_present_dots: the answer
+   * schema does not require every dot, so a dot the model left out counts as
+   * not seen only if the caller says which dots there are. Without it, the
+   * reported dots of this checkpoint are read.
+   */
+  subElementIds?: readonly string[];
 }
 
 export interface AnswerAssessment {
@@ -365,6 +372,22 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   const columnGate = rules.answer_column_name_gate;
   const columnNames = columnGate?.checkpoint === checkpointId && columnNamesOnly(answers, columnGate);
   if (columnNames) veto = true;
+
+  // ── Gate 6b · the model's own dots (A3 answer battle fire 2, FA44; the
+  // architect's ruling, the product owner's consent 2026-11-13) ─────────────
+  // On a board that declares satisfied_needs_present_dots, a satisfied whose
+  // own dots the model reported as not all present is vetoed: the model said
+  // it did not see one half. Like Gate 6 it names no cause (this path has no
+  // uncertain tier, and model_uncertain is deliberately never produced here):
+  // the student gets the plain-miss sentence and the hint. Only takes
+  // satisfied away; the dots decide nothing else.
+  const ownDots =
+    input.subElementIds ?? Object.keys(ai.sub_elements ?? {}).filter((id) => id.startsWith(`sub:${checkpointId}.`));
+  const dotsRefuse =
+    ai.verdict === "satisfied" &&
+    (rules.satisfied_needs_present_dots ?? []).includes(checkpointId) &&
+    ownDots.some((id) => ai.sub_elements?.[id] !== "present");
+  if (dotsRefuse) veto = true;
 
   // NOTE: model_uncertain is in ANSWER_CAUSE_PRIORITY because the ruling lists
   // it, but no gate here produces it, deliberately. On this path "missing"

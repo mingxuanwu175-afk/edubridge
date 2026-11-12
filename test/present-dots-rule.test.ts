@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { getContentPack } from "@/content/registry";
 import { mergeVerdicts } from "@/lib/merge";
+import { applyAnswerGates } from "@/lib/answer-merge";
+import type { AnswerVerdict } from "@/lib/ai/answer-schema";
 import { runRules } from "@/lib/rules/engine";
 import type { AiVerdict } from "@/lib/ai/schema";
 import { A3_FIXTURES } from "./fixtures/a3-student-samples";
+import { A3_ANSWER_FIXTURES } from "./fixtures/a3-answer-samples";
 
 /**
  * A3 scan battle 1, F32 (the architect's ruling; the product owner's consent,
@@ -70,5 +73,60 @@ describe("satisfied_needs_present_dots", () => {
       }
     }
     expect(lowered).toEqual([1, 2, 3].map((n) => `run ${n} ${F32.id}.analysis`));
+  });
+});
+
+/**
+ * The same rule on the answer path (A3 answer fire 2, FA44; the architect's
+ * ruling, the product owner's consent 2026-11-13). FA44's two "is made this way
+ * because" sentences came back satisfied on all three runs while the model's
+ * own conclusion dot read absent, unclear, unclear.
+ */
+describe("satisfied_needs_present_dots on the answer path", () => {
+  const answerRecord = JSON.parse(readFileSync("test/results/a3/a3-answer-2026-11-12T15-57-45-587Z.json", "utf8")) as {
+    records: Array<{ id: string; run: number; status: string; rawVerdict: AnswerVerdict }>;
+  };
+  const fixtureOf = (id: string) => A3_ANSWER_FIXTURES.find((f) => f.id === id)!;
+  const gate = (pack: typeof A3, id: string, ai: AnswerVerdict) => {
+    const f = fixtureOf(id);
+    const cp = pack.criterion.checkpoints.find((c) => c.id === f.pointId)!;
+    return applyAnswerGates({
+      checkpointId: f.pointId,
+      ai,
+      answers: [...(f.priorAnswers ?? []).map((p, i) => ({ id: `prior:${i}`, text: p.text })), { id: "current", text: f.answer }],
+      draftText: f.draft,
+      frame: null,
+      rules: pack.criterion.judgment_rules,
+      subElementIds: (cp.sub_elements ?? []).map((se) => se.id),
+    });
+  };
+  const FA44 = "A3-FA44_k1-3_why_two";
+
+  it("FA44's real replies: satisfied as recorded, missing with no cause once the rule reads the model's own dots", () => {
+    const fa44 = answerRecord.records.filter((r) => r.id === FA44);
+    expect(fa44).toHaveLength(3);
+    for (const r of fa44) {
+      expect(r.status, `run ${r.run} as recorded`).toBe("satisfied");
+      expect(r.rawVerdict.sub_elements["sub:analysis.conclusion"], `run ${r.run}`).not.toBe("present");
+      const a = gate(A3, FA44, r.rawVerdict);
+      expect(a.status, `run ${r.run}`).toBe("missing");
+      expect(a.cause, `run ${r.run}`).toBeNull();
+      expect(a.span, `run ${r.run}`).toBeNull();
+    }
+  });
+
+  it("a dot the model left out counts as not seen when the caller names the checkpoint's dots", () => {
+    const ai = structuredClone(answerRecord.records.find((r) => r.id === FA44)!.rawVerdict);
+    ai.sub_elements = { "sub:analysis.how_or_why": "present" };
+    expect(gate(A3, FA44, ai).status).toBe("missing");
+    ai.sub_elements = { "sub:analysis.how_or_why": "present", "sub:analysis.conclusion": "present" };
+    expect(gate(A3, FA44, ai).status).toBe("satisfied");
+  });
+
+  it("replayed over all 282 observations of fire 2, it lowers FA44 ×3 and nothing else; a board without the rule keeps them", () => {
+    const lowered = answerRecord.records
+      .filter((r) => gate(withoutRule(), r.id, r.rawVerdict).status === "satisfied" && gate(A3, r.id, r.rawVerdict).status !== "satisfied")
+      .map((r) => `${r.id} run ${r.run}`);
+    expect(lowered).toEqual([1, 2, 3].map((n) => `${FA44} run ${n}`));
   });
 });

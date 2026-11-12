@@ -124,6 +124,7 @@ async function observe(f: A3AnswerFixture, run: number): Promise<Record_> {
     draftText: req.draftText,
     frame: null,
     rules: pack.criterion.judgment_rules,
+    subElementIds: (cp.sub_elements ?? []).map((se) => se.id),
   });
   const turnInput: AnswerTurnInput = {
     criterion: pack.criterion,

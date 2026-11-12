@@ -114,6 +114,7 @@ export async function POST(req: Request) {
         draftText,
         frame: parsed.data.projectFrame ?? null,
         rules: pack.criterion.judgment_rules,
+        subElementIds: (cp.sub_elements ?? []).map((se) => se.id),
       });
       status = assessed.status;
       span = assessed.span;
