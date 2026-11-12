@@ -6,7 +6,7 @@ import { buildScanViewModel } from "@/lib/viewmodel";
 import { inputCharLimit, truncateInput } from "@/lib/limits";
 import { SERVER_DEADLINE_MS } from "@/lib/request-timing";
 
-export const maxDuration = 30;
+export const maxDuration = 60;
 export const runtime = "nodejs";
 
 /**

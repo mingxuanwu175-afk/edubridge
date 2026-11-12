@@ -20,7 +20,7 @@ import { renderAnswerHint, type RenderedAnswerHint } from "@/lib/answer-hint-par
 import { SERVER_DEADLINE_MS } from "@/lib/request-timing";
 import { solidWhenSatisfied } from "@/lib/subdisplay";
 
-export const maxDuration = 30;
+export const maxDuration = 60;
 export const runtime = "nodejs";
 
 /**

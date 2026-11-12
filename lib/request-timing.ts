@@ -28,7 +28,7 @@
  */
 
 /** The platform's cap on the scan and answer routes, in seconds (the routes' `maxDuration`). */
-export const ROUTE_MAX_DURATION_S = 30;
+export const ROUTE_MAX_DURATION_S = 60;
 
 /** Network and serialisation between the server's last moment and the browser's. */
 export const CLIENT_MARGIN_MS = 3_000;
@@ -40,7 +40,7 @@ export const TEACHER_CHECK_CLIENT_TIMEOUT_MS = 20_000;
 /**
  * The server's own deadline for the scan and the official answer (fix round 3,
  * item 2, the architect's ruling; the same shape as T1 addendum 3). Before it,
- * one model attempt could take 25 s and the SDK and the repair call could each
+ * one model attempt could take a full 25 s and the SDK and the repair call could each
  * add another, so a slow model ran the request into the platform's cap and the
  * platform ended it: the pipeline never reached its rules-only degraded result
  * (invariant 5) and the student read "the scan did not come back".
@@ -59,12 +59,19 @@ export const TEACHER_CHECK_CLIENT_TIMEOUT_MS = 20_000;
  * before the handler starts and the reply on the wire — the unmeasured part,
  * hence three seconds against a measured hundredth of one.
  *
+ * Widened 2026-11-12 (R48, the product owner's consent): the cap 30 → 60 s, a
+ * full attempt 25 → 40 s, everything else from the same relations. 25 s was
+ * worked back from the 30 s cap, not from how long the model takes: a whole
+ * Chinese Criterion A (9,618 characters) measured 15.8–25.1 s and timed out
+ * once in a battle, and A2 accepts 20,000. A stuck first attempt now leaves a
+ * real second one (about 16.5 s) instead of none.
+ *
  * The shortest attempts are the fastest real ones measured the same day on
  * the live model (claude-sonnet-5, effort low): a scan 5.6 s (58 calls), an
  * answer 1.7 s (32 calls), each rounded down. Less time than that left, and an
  * attempt could only be cut short — so it is not sent.
  */
-export const MODEL_ATTEMPT_TIMEOUT_MS = 25_000;
+export const MODEL_ATTEMPT_TIMEOUT_MS = 40_000;
 export const SERVER_MARGIN_MS = 3_000;
 export const SERVER_DEADLINE_MS = ROUTE_MAX_DURATION_S * 1_000 - SERVER_MARGIN_MS;
 export const MIN_SCAN_ATTEMPT_MS = 5_000;

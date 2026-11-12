@@ -7,11 +7,11 @@ import { MODEL_ATTEMPT_TIMEOUT_MS } from "@/lib/request-timing";
  * they are live in lib/request-timing.ts).
  *
  * The SDK used to make the transport retry itself (maxRetries 1), and gave the
- * retry a fresh 25 s whatever time was left. Here the request is sent with
+ * retry a fresh full attempt whatever time was left. Here the request is sent with
  * maxRetries 0 and the one retry is made in this loop, by the SDK's own rules —
  * connection errors and timeouts, 408, 409, 429 and 5xx; `x-should-retry`
  * obeyed; `retry-after-ms` / `retry-after` waited for, otherwise 0.5 s with the
- * same jitter — so each attempt can be given min(25 s, deadline − now) and none
+ * same jitter — so each attempt can be given min(MODEL_ATTEMPT_TIMEOUT_MS, deadline − now) and none
  * is sent when less than the path's shortest attempt is left. What a request
  * contains is untouched: the caller's params go out byte for byte.
  */

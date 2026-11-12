@@ -136,7 +136,7 @@ describe("the pins: read from the constants and the route files, never copied", 
     }
     expect(SERVER_MARGIN_MS).toBeGreaterThanOrEqual(1_000);
   });
-  it("a shortest attempt is shorter than a full one and longer than nothing; the client's default is the same 25 s", () => {
+  it("a shortest attempt is shorter than a full one and longer than nothing; the client's default is the same full attempt", () => {
     for (const m of [MIN_SCAN_ATTEMPT_MS, MIN_ANSWER_ATTEMPT_MS]) {
       expect(m).toBeGreaterThan(0);
       expect(m).toBeLessThan(MODEL_ATTEMPT_TIMEOUT_MS);
@@ -146,31 +146,40 @@ describe("the pins: read from the constants and the route files, never copied", 
 });
 
 describe("the scan: a slow model degrades it before the deadline", () => {
-  it("stuck: one attempt of 25 s, then too little left for another — rules-only, degraded, inside the deadline", async () => {
+  // R48 (2026-11-12): a 40 s attempt inside a 57 s deadline, so a stuck first attempt leaves a real second one
+  it("stuck: one full attempt, the 0.5 s retry wait, then the transport retry gets what is left — degraded at the deadline", async () => {
     const { json, elapsed } = await scan();
     expect(json.result.degraded).toBe(true);
     expect(elapsed).toBeLessThanOrEqual(SERVER_DEADLINE_MS);
-    expect(calls).toEqual([{ timeout: MODEL_ATTEMPT_TIMEOUT_MS, maxRetries: 0 }]);
+    expect(calls).toEqual([
+      { timeout: MODEL_ATTEMPT_TIMEOUT_MS, maxRetries: 0 },
+      { timeout: SERVER_DEADLINE_MS - MODEL_ATTEMPT_TIMEOUT_MS - 500, maxRetries: 0 },
+    ]);
   });
 
-  it("the deadline counts from the route's entry: a 5 s upload leaves the model 22 s, not 25", async () => {
-    const { json, elapsed } = await scan(5_000);
+  it("the deadline counts from the route's entry: a long upload leaves the model less than a full attempt", async () => {
+    const upload = SERVER_DEADLINE_MS - MODEL_ATTEMPT_TIMEOUT_MS + 3_000;
+    const { json, elapsed } = await scan(upload);
     expect(json.result.degraded).toBe(true);
-    expect(calls[0].timeout).toBe(SERVER_DEADLINE_MS - 5_000);
+    expect(calls[0].timeout).toBe(SERVER_DEADLINE_MS - upload);
+    expect(calls[0].timeout).toBeLessThan(MODEL_ATTEMPT_TIMEOUT_MS);
     expect(elapsed).toBeLessThanOrEqual(SERVER_DEADLINE_MS);
   });
 
-  it("a bad reply at 10 s: the repair attempt gets only what is left (17 s), then the scan degrades at the deadline", async () => {
-    script = [{ takes: 10_000, reply: "not json" }];
+  it("a bad reply late: the repair attempt gets only what is left, then the scan degrades at the deadline", async () => {
+    const at = SERVER_DEADLINE_MS - MODEL_ATTEMPT_TIMEOUT_MS + 8_000;
+    script = [{ takes: at, reply: "not json" }];
     const { json, elapsed } = await scan();
     expect(json.result.degraded).toBe(true);
-    expect(calls.map((c) => c.timeout)).toEqual([MODEL_ATTEMPT_TIMEOUT_MS, SERVER_DEADLINE_MS - 10_000]);
+    expect(calls.map((c) => c.timeout)).toEqual([MODEL_ATTEMPT_TIMEOUT_MS, SERVER_DEADLINE_MS - at]);
     expect(elapsed).toBe(SERVER_DEADLINE_MS);
   });
 
   it("a bad reply with under 5 s left: the repair attempt is not sent at all", async () => {
-    script = [{ takes: SERVER_DEADLINE_MS - MIN_SCAN_ATTEMPT_MS + 1, reply: "not json" }];
-    const { json, elapsed } = await scan();
+    // an upload, then the full first attempt comes back unparseable with just under the floor left
+    const upload = SERVER_DEADLINE_MS - MODEL_ATTEMPT_TIMEOUT_MS - MIN_SCAN_ATTEMPT_MS + 1;
+    script = [{ takes: MODEL_ATTEMPT_TIMEOUT_MS, reply: "not json" }];
+    const { json, elapsed } = await scan(upload);
     expect(json.result.degraded).toBe(true);
     expect(calls).toHaveLength(1);
     expect(elapsed).toBeLessThan(SERVER_DEADLINE_MS);
@@ -250,7 +259,7 @@ describe("the transport retry keeps the SDK's own rules (lib/ai/attempts.ts)", (
 });
 
 describe("the official answer: a slow model degrades it honestly before the deadline", () => {
-  it("stuck: 25 s, the 0.5 s retry wait, then the transport retry gets the 1.5 s left (the floor), then degraded at the deadline — no verdict invented", async () => {
+  it("stuck: one full attempt, the 0.5 s retry wait, then the transport retry gets what is left, then degraded at the deadline — no verdict invented", async () => {
     const { json, elapsed } = await answer();
     expect(json.degraded).toBe(true);
     expect(json.status).toBe("missing");
@@ -261,16 +270,17 @@ describe("the official answer: a slow model degrades it honestly before the dead
     ]);
   });
 
-  it("the deadline counts from the route's entry: a 5 s upload leaves the model 22 s", async () => {
-    const { json, elapsed } = await answer(5_000);
+  it("the deadline counts from the route's entry: a long upload leaves the model less than a full attempt", async () => {
+    const upload = SERVER_DEADLINE_MS - MODEL_ATTEMPT_TIMEOUT_MS + 3_000;
+    const { json, elapsed } = await answer(upload);
     expect(json.degraded).toBe(true);
-    expect(calls[0].timeout).toBe(SERVER_DEADLINE_MS - 5_000);
+    expect(calls[0].timeout).toBe(SERVER_DEADLINE_MS - upload);
     expect(elapsed).toBeLessThanOrEqual(SERVER_DEADLINE_MS);
   });
 
-  it("a bad reply at 24 s: the repair gets only the 3 s left, and its own transport retry is not sent", async () => {
-    script = [{ takes: SERVER_DEADLINE_MS - 3_000, reply: "not json" }];
-    const { json, elapsed } = await answer();
+  it("a bad reply with 3 s left: the repair gets only those 3 s, and its own transport retry is not sent", async () => {
+    script = [{ takes: MODEL_ATTEMPT_TIMEOUT_MS, reply: "not json" }];
+    const { json, elapsed } = await answer(SERVER_DEADLINE_MS - MODEL_ATTEMPT_TIMEOUT_MS - 3_000);
     expect(json.degraded).toBe(true);
     expect(calls.map((c) => c.timeout)).toEqual([MODEL_ATTEMPT_TIMEOUT_MS, 3_000]);
     expect(elapsed).toBe(SERVER_DEADLINE_MS);

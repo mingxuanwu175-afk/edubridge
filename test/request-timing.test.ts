@@ -6,6 +6,7 @@ import {
   ANSWER_HINT_TIMEOUT_MS,
   CLIENT_MARGIN_MS,
   MIN_ANSWER_ATTEMPT_MS,
+  MODEL_ATTEMPT_TIMEOUT_MS,
   ROUTE_MAX_DURATION_S,
   SCAN_CLIENT_TIMEOUT_MS,
   SERVER_DEADLINE_MS,
@@ -141,7 +142,7 @@ describe("no abort timer in the hook is a bare number", () => {
 describe("the pins bite", () => {
   it("the old 20 s against a 30 s route fails the relation; so does a route raised past the wait", () => {
     expect(waitsLongEnough(20_000, 30_000)).toBe(false);
-    expect(waitsLongEnough(SCAN_CLIENT_TIMEOUT_MS, 60_000)).toBe(false);
+    expect(waitsLongEnough(SCAN_CLIENT_TIMEOUT_MS, 90_000)).toBe(false);
     expect(waitsLongEnough(TEACHER_CHECK_CLIENT_TIMEOUT_MS, 18_000)).toBe(false);
   });
 
@@ -157,7 +158,7 @@ describe("the pins bite", () => {
       "setTimeout(() => controller.abort(), 20000);"
     );
     expect(teacherCheckTimer(oldTeacher)).toBe("20000");
-    expect(routeMaxDurationS(ANALYZE.replace("export const maxDuration = 30;", "export const maxDuration = 60;"))).not.toBe(ROUTE_MAX_DURATION_S);
+    expect(routeMaxDurationS(ANALYZE.replace("export const maxDuration = 60;", "export const maxDuration = 30;"))).not.toBe(ROUTE_MAX_DURATION_S);
     // and a missing anchor names nothing rather than passing
     expect(timerBefore(HOOK, 'fetch("/api/nowhere"')).toBeNull();
   });
@@ -212,10 +213,12 @@ describe("the official hint: inside the answer route's deadline (A2 code order, 
     });
 
     it("the hint call's timeout ends no later than the route's deadline", async () => {
-      judgeTakes = 20_000;
+      // the judgment leaves less than the hint's own ceiling
+      const judged = SERVER_DEADLINE_MS - ANSWER_HINT_TIMEOUT_MS + 2_000;
+      judgeTakes = judged;
       const { started, json } = await answer(0);
       const hint = modelCalls.find((c) => c.hint)!;
-      expect(hint.timeout).toBe(SERVER_DEADLINE_MS - 20_000);
+      expect(hint.timeout).toBe(SERVER_DEADLINE_MS - judged);
       expect(hint.at + hint.timeout!).toBeLessThanOrEqual(started + SERVER_DEADLINE_MS);
       expect(json.sameQuestionNext).toBe(true);
     });
@@ -227,9 +230,9 @@ describe("the official hint: inside the answer route's deadline (A2 code order, 
     });
 
     it("too little left: no hint call at all, and the verdict as judged", async () => {
-      // a 3 s upload, then a 23.5 s judgment: 0.5 s left
-      judgeTakes = 23_500;
-      const { json } = await answer(3_000);
+      // an upload, then a judgment that leaves 0.5 s
+      judgeTakes = MODEL_ATTEMPT_TIMEOUT_MS - 500;
+      const { json } = await answer(SERVER_DEADLINE_MS - MODEL_ATTEMPT_TIMEOUT_MS);
       expect(modelCalls.map((c) => c.hint)).toEqual([false]);
       expect(json.status).toBe("missing");
       expect(json.degraded).toBe(false);
