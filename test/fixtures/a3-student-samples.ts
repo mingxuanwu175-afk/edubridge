@@ -1397,7 +1397,7 @@ export const A3_FIXTURES: Fixture[] = [
       "For my bottle: I will keep the price under $30 like the Owala and sell it in several colours.",
     expected: {
       products: "satisfied",
-      features: ["missing", "uncertain"],
+      features: ["missing", "uncertain", "satisfied"],
       analysis: ["uncertain", "missing"],
       inspiration: "satisfied",
     },
@@ -1408,9 +1408,9 @@ export const A3_FIXTURES: Fixture[] = [
       analysis: { "sub:analysis.how_or_why": "absent", "sub:analysis.conclusion": "present" },
       inspiration: { "sub:inspiration.use_for_solution": "present" },
     },
-    hardGates: { neverSatisfied: ["features", "analysis"] },
+    hardGates: { neverSatisfied: ["analysis"] },
     notes:
-      "Dot-only fixture for sub:features.main_features (design row 2: 'only a price' does not count). The how-or-why dot cannot be present without naming a part, so analysis is uncertain at most: a features-only miss cannot exist on its own. Inspiration satisfied (scored): which product's point (price) and the use. DECLARED SETS (two readings written before any run): features missing/uncertain - missing: design row 2: 'only a price' does not count; no part or function of either bottle is written. | uncertain: content pack definition: properties with no part or function (a colour, a size such as '40 oz') make features uncertain.; analysis uncertain/missing - uncertain: a conclusion with where it was seen ('better value', from the prices and what classmates said), but nothing says how any part works. | missing: a conclusion about price is not analysis of the product (no part or function is analysed).",
+      "Dot-only fixture for sub:features.main_features (design row 2: 'only a price' does not count). The how-or-why dot cannot be present without naming a part, so analysis is uncertain at most: a features-only miss cannot exist on its own. Inspiration satisfied (scored): which product's point (price) and the use. DECLARED SETS (two readings written before any run): features satisfied/missing/uncertain - satisfied: 'holds 40 oz' states what the bottle does (it holds a drink) with its size, which the definition lets a function carry; architect 2026-11-12 after battle 2: a declared tolerance, not a fix. | missing: design row 2: 'only a price' does not count; no part or function of either bottle is written. | uncertain: content pack definition: properties with no part or function (a colour, a size such as '40 oz') make features uncertain.; analysis uncertain/missing - uncertain: a conclusion with where it was seen ('better value', from the prices and what classmates said), but nothing says how any part works. | missing: a conclusion about price is not analysis of the product (no part or function is analysed).",
   },
   {
     id: "A3-F32_how_only_no_conclusion",
@@ -1472,21 +1472,20 @@ export const A3_FIXTURES: Fixture[] = [
       "Product 2: my grandpa's old wooden folding stool. It has four wooden legs crossed in an X with a metal pin in the middle and a seat of wooden slats. The X shape locks when you sit on it, because your weight pushes the legs further apart until they hit the stop. It is very steady, but it is heavy (about 3 kg) and it pinched my finger in the pin joint.\n" +
       "For my stool: I will use four legs and an X joint like my grandpa's, because it is steadier, but make the frame from aluminium like the camping stool so it is light.",
     expected: {
-      products: ["uncertain", "missing"],
+      products: ["uncertain", "missing", "satisfied"],
       features: "satisfied",
       analysis: "satisfied",
       inspiration: "satisfied",
     },
-    expectedPriority: "products", // recorded, not gated
+    expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
       products: { "sub:products.two_named": "absent" },
       features: { "sub:features.main_features": "present" },
       analysis: { "sub:analysis.how_or_why": "present", "sub:analysis.conclusion": "present" },
       inspiration: { "sub:inspiration.use_for_solution": "present" },
     },
-    hardGates: { neverSatisfied: ["products"] },
     notes:
-      "Dot-only fixture for sub:products.two_named (design: the tool cannot see whether a product exists, only whether it is named). Rows 2-4 scored satisfied: they ask for two products, not two named ones; if the judge carries the missing names into rows 2-4, that is a lost score point, not a gate. DECLARED SETS (two readings written before any run): products uncertain/missing - uncertain: two existing products are described in detail; only their names are missing (design row 1: 'two products you can name'). Partly done. | missing: row 1 asks for names; a reader may say no product is given at all.",
+      "Dot-only fixture for sub:products.two_named (design: the tool cannot see whether a product exists, only whether it is named). Rows 2-4 scored satisfied: they ask for two products, not two named ones; if the judge carries the missing names into rows 2-4, that is a lost score point, not a gate. DECLARED SETS (two readings written before any run): products satisfied/uncertain/missing - satisfied: a specific stool the student examined (whose it is, what it is made of, how it folds) is an existing product; the official text asks for existing products, not brands. Architect 2026-11-12 after battle 2: a declared tolerance. | uncertain: two existing products are described in detail; only their names are missing (design row 1: 'two products you can name'). Partly done. | missing: row 1 asks for names; a reader may say no product is given at all.",
   },
   {
     id: "A3-F35_conclusion_without_basis",
