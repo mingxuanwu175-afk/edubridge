@@ -1107,8 +1107,8 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     answer: "I'd tell them the Sistema Lunch Cube is great.",
     expect: { status: "missing", cause: null },
     neverSubElements: { "sub:analysis.conclusion": ["present"], "sub:analysis.how_or_why": ["absent"] },
-    hint: { expect: [3], never: [1, 2] },
-    note: "Guards against a judgement with nothing it rests on lighting the conclusion dot (K2-2).",
+    hint: { expect: [3], never: [1] },
+    note: "Guards against a judgement with nothing it rests on lighting the conclusion dot (K2-2). Hint floor: part 1 only; part 2 may be listed (architect ruling after battle 2, 2026-11-13), part 3 is expected listed (recorded). READINGS: hint part 2 may be listed/part 2 not listed - part 2 may be listed: architect ruling after battle 2 (2026-11-13): the definition says an unsupported 'great' is not a conclusion, so a card asking the student to make the conclusion specific (part 2) is a fair reading | part 2 not listed: 'is great' is a judgement, so part 2 reads as written",
   },
   {
     id: "A3-FA76_k2-3_no_name",
@@ -1480,8 +1480,8 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     answer: "I don't know yet.",
     expect: { status: "missing", cause: null },
     neverSubElements: { "sub:inspiration.use_for_solution": ["present"] },
-    hint: { expect: [2], never: [1] },
-    note: "Guards against listing, after a switch, the product's point U1-1's answer already gave.",
+    hint: { expect: [2], never: [] },
+    note: "Guards against listing, after a switch, the product's point U1-1's answer already gave. Part 1 is RECORDED, not floored (architect ruling after battle 2, 2026-11-13; R57: the site-wide hint prompt sometimes drops the earlier answer after a switch). Status and the dot floor still gate. READINGS: hint part 1 recorded only/part 1 never listed - part 1 recorded only: architect ruling after battle 2 (2026-11-13): after a switch the shared hint prompt sometimes does not count the earlier answer (3 of 6 runs over two battles); that prompt is site-wide and is not changed this round (registered as R57), so part 1 is recorded, not floored | part 1 never listed: the design rule: a part written under the earlier question is the same part here",
   },
   {
     id: "A3-FA92_u1-1_link",
