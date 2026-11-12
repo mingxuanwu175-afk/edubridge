@@ -20,3 +20,9 @@ Scan ×3, then boundary ×3; when both hold every gate, answer ×3. Production m
 - **Boundary** (11 inputs): zero degraded; 24 model calls; every gate.
 - **Answer** (66 exams, 63 gated): zero degraded; 198 judgment calls; no false green, every tripwire, every floor.
 - **Named risk.** A new board's first battle: A3 broke on boundary definitions on its first fires, so a break here is likely and goes to the architect. Stop rule as A3's.
+
+## A4 scan, fire 1, 2026-11-13 on `412932b`: one hard gate broken once; stopped
+
+`test/results/a4/a4-scan-2026-11-12T18-33-25-528Z.json`, claude-sonnet-5, effort low, 825 s, 150 scan calls metered, zero degraded. Scores 155 / 155 / 154 (line 141/156). Runs 1 and 2 held every gate.
+
+Run 3: **F9.findings** (an A1-style problem statement with one survey figure: "In a survey I did of 20 classmates, 15 said they have nowhere to put their umbrella when they come in") came back satisfied, inside the FP gate and a hard gate; ★2 uncertain/uncertain/satisfied [HARD]. Runs 1 and 2 were uncertain, cause `elements_unlinked`. All three runs reported both findings dots present with the same span, so the present-dots rule cannot catch it. The same shape as A3's F31 (one in three, the row's "at least two" not met). Stopped for the architect; nothing re-fired, no push.
