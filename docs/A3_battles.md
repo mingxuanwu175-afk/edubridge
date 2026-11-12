@@ -108,3 +108,9 @@ F31.analysis's gate is right and stays: the draft links at most one product to w
 ## A3 scan, confirmation battle, 2026-11-12 on `9b799ba`: passed
 
 `test/results/a3/a3-scan-2026-11-12T15-21-26-464Z.json`, claude-sonnet-5, effort low, 851 s, 144 scan calls metered, zero degraded. Scores 195 / 195 / 195 (line 177/196); every gate held on every run; no disallowed flip. F31.analysis uncertain ×3. Fire 3 is booked as **sampling variance, confirmation battle passed**; R56 stays registered. Boundary next.
+
+## A3 boundary, 2026-11-12 on `c6f4ef5`: passed
+
+`test/results/a3/a3-boundary-2026-11-12T15-36-41-114Z.json`, claude-sonnet-5, effort low, 110 s, zero degraded. 33 observations; `a3BoundaryGateFailures` empty for every one. Both cap inputs went through `/api/analyze` and were judged on 20,000 characters.
+
+**Prediction missed on the call count:** 24 predicted, 21 real API calls metered. B-A3-20001-chars is cut by the route to exactly B-A3-20000-chars, so within a run its verdict came from the cache the 20,000-character call had just filled. Its `mustCallModel` gate reads that cache, so it holds and is true (the model did judge that exact text), but the 20,001 input never made a call of its own. A2's two route inputs (4,001 and 20,001) never collided like this. Answer next.

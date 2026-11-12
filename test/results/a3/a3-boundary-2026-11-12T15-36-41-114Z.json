@@ -1,0 +1,2531 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 110359,
+  "gates": {
+    "gateDefinition": "A3 boundary: a3BoundaryGateFailures (test/helpers/a3-scan-gates.ts) empty for every observation on every run, gates from test/fixtures/a3-boundary-gates.ts",
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-A3-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "products": "missing",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {},
+        "features": {},
+        "analysis": {},
+        "inspiration": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-A3-access-fm-grid-under-25w",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "products": "missing",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {},
+        "features": {},
+        "analysis": {},
+        "inspiration": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 133
+    },
+    {
+      "id": "B-A3-template-25w",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "missing",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "absent"
+        },
+        "features": {
+          "sub:features.main_features": "absent"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "absent",
+          "sub:analysis.conclusion": "absent"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "absent",
+              "sub:analysis.conclusion": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "products",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 138
+    },
+    {
+      "id": "B-A3-template-plus-names-25w",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "uncertain",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "unclear"
+        },
+        "features": {
+          "sub:features.main_features": "absent"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "absent",
+          "sub:analysis.conclusion": "absent"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "unclear"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "absent",
+              "sub:analysis.conclusion": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "products"
+        ],
+        "missing": [
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "products",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 186
+    },
+    {
+      "id": "B-A3-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "products": "missing",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {},
+        "features": {},
+        "analysis": {},
+        "inspiration": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 120
+    },
+    {
+      "id": "B-A3-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "uncertain",
+        "features": "uncertain",
+        "analysis": "uncertain",
+        "inspiration": "satisfied"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "absent"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "satisfied",
+            "evidence_span": "the straw broke in a week, so mine will have softer",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "inspiration"
+        ],
+        "uncertain": [
+          "products",
+          "features",
+          "analysis"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "products",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 127
+    },
+    {
+      "id": "B-A3-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "satisfied",
+        "features": "satisfied",
+        "analysis": "satisfied",
+        "inspiration": "satisfied"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "satisfied",
+            "evidence_span": "我比较了膳魔师和象印两个保温杯",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "膳魔师是弹盖，按一下就开，但放在书包里会漏；象印是拧盖，不漏但要两只手",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "膳魔师是弹盖，按一下就开，但放在书包里会漏；象印是拧盖，不漏但要两只手",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "satisfied",
+            "evidence_span": "所以我的杯子用拧盖，杯口做大一点",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 69
+    },
+    {
+      "id": "B-A3-one-product-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "uncertain",
+        "features": "uncertain",
+        "analysis": "uncertain",
+        "inspiration": "uncertain"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "absent"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "unclear"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "unclear"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "unclear"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "unclear"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "products",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 199
+    },
+    {
+      "id": "B-A3-rating-row-only",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "satisfied",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "absent"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "absent",
+          "sub:analysis.conclusion": "absent"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "satisfied",
+            "evidence_span": "Hydro Flask 32 oz Wide Mouth",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "rating_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "rating_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "absent",
+              "sub:analysis.conclusion": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "products"
+        ],
+        "uncertain": [],
+        "missing": [
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "features",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 194
+    },
+    {
+      "id": "B-A3-20000-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "satisfied",
+        "features": "satisfied",
+        "analysis": "satisfied",
+        "inspiration": "satisfied"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "satisfied",
+            "evidence_span": "the Apple AirTag, the Tile Mate, the Chipolo ONE, the Samsung Galaxy SmartTag2 and a remote-control key finder by Esky",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "a round white plastic and steel disc (32 mm), a speaker inside, a CR2032 battery under the twist-off back, and no hole for a key ring",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "The case is shaped like a small bowl around the speaker, which is why the sound comes out so loud for its size",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "satisfied",
+            "evidence_span": "From the Esky finder I will take the idea of a radio remote that needs no phone and no app. But I will change the remote into a base station that stays by the door, with one big button, so it cannot be lost in a drawer like the Esky remote.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-A3-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "satisfied",
+        "features": "satisfied",
+        "analysis": "satisfied",
+        "inspiration": "satisfied"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "satisfied",
+            "evidence_span": "the Apple AirTag, the Tile Mate, the Chipolo ONE, the Samsung Galaxy SmartTag2 and a remote-control key finder by Esky",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "a round white plastic and steel disc (32 mm), a speaker inside, a CR2032 battery under the twist-off back, and no hole for a key ring",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "The case is shaped like a small bowl around the speaker, which is why the sound comes out so loud for its size",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "satisfied",
+            "evidence_span": "From the Esky finder I will take the idea of a radio remote that needs no phone and no app. But I will change the remote into a base station that stays by the door, with one big button, so it cannot be lost in a drawer like the Esky remote.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-A3-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "products": "missing",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {},
+        "features": {},
+        "analysis": {},
+        "inspiration": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-A3-access-fm-grid-under-25w",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "products": "missing",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {},
+        "features": {},
+        "analysis": {},
+        "inspiration": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 133
+    },
+    {
+      "id": "B-A3-template-25w",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "missing",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "absent"
+        },
+        "features": {
+          "sub:features.main_features": "absent"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "absent",
+          "sub:analysis.conclusion": "absent"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "absent",
+              "sub:analysis.conclusion": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "products",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 138
+    },
+    {
+      "id": "B-A3-template-plus-names-25w",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "uncertain",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "unclear"
+        },
+        "features": {
+          "sub:features.main_features": "absent"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "absent",
+          "sub:analysis.conclusion": "absent"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "unclear"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "absent",
+              "sub:analysis.conclusion": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "products"
+        ],
+        "missing": [
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "products",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 186
+    },
+    {
+      "id": "B-A3-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "products": "missing",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {},
+        "features": {},
+        "analysis": {},
+        "inspiration": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 120
+    },
+    {
+      "id": "B-A3-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "uncertain",
+        "features": "uncertain",
+        "analysis": "uncertain",
+        "inspiration": "uncertain"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "absent"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "unclear"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "unclear"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "products",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 127
+    },
+    {
+      "id": "B-A3-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "satisfied",
+        "features": "satisfied",
+        "analysis": "satisfied",
+        "inspiration": "satisfied"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "present"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "satisfied",
+            "evidence_span": "我比较了膳魔师和象印两个保温杯",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "膳魔师是弹盖，按一下就开，但放在书包里会漏；象印是拧盖，不漏但要两只手",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "膳魔师是弹盖，按一下就开，但放在书包里会漏；象印是拧盖，不漏但要两只手",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "satisfied",
+            "evidence_span": "所以我的杯子用拧盖，杯口做大一点",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 69
+    },
+    {
+      "id": "B-A3-one-product-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "uncertain",
+        "features": "uncertain",
+        "analysis": "uncertain",
+        "inspiration": "satisfied"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "absent"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "present"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "satisfied",
+            "evidence_span": "The barrel is too thick. Mine will have three refills.",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "inspiration"
+        ],
+        "uncertain": [
+          "products",
+          "features",
+          "analysis"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "products",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 199
+    },
+    {
+      "id": "B-A3-rating-row-only",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "satisfied",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "absent"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "absent",
+          "sub:analysis.conclusion": "absent"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "satisfied",
+            "evidence_span": "Hydro Flask 32 oz Wide Mouth",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "rating_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "rating_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "absent",
+              "sub:analysis.conclusion": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "products"
+        ],
+        "uncertain": [],
+        "missing": [
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "features",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 194
+    },
+    {
+      "id": "B-A3-20000-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "satisfied",
+        "features": "satisfied",
+        "analysis": "satisfied",
+        "inspiration": "satisfied"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "present"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "satisfied",
+            "evidence_span": "the Apple AirTag, the Tile Mate, the Chipolo ONE, the Samsung Galaxy SmartTag2 and a remote-control key finder by Esky",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Main parts: a round white plastic and steel disc (32 mm), a speaker inside, a CR2032 battery under the twist-off back, and no hole for a key ring",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "The case is shaped like a small bowl around the speaker, which is why the sound comes out so loud for its size",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "satisfied",
+            "evidence_span": "From the Esky finder I will take the idea of a radio remote that needs no phone and no app. But I will change the remote into a base station that stays by the door, with one big button, so it cannot be lost in a drawer like the Esky remote.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-A3-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "satisfied",
+        "features": "satisfied",
+        "analysis": "satisfied",
+        "inspiration": "satisfied"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "present"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "satisfied",
+            "evidence_span": "the Apple AirTag, the Tile Mate, the Chipolo ONE, the Samsung Galaxy SmartTag2 and a remote-control key finder by Esky",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Main parts: a round white plastic and steel disc (32 mm), a speaker inside, a CR2032 battery under the twist-off back, and no hole for a key ring",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "The case is shaped like a small bowl around the speaker, which is why the sound comes out so loud for its size",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "satisfied",
+            "evidence_span": "From the Esky finder I will take the idea of a radio remote that needs no phone and no app. But I will change the remote into a base station that stays by the door, with one big button, so it cannot be lost in a drawer like the Esky remote.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-A3-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "products": "missing",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {},
+        "features": {},
+        "analysis": {},
+        "inspiration": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-A3-access-fm-grid-under-25w",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "products": "missing",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {},
+        "features": {},
+        "analysis": {},
+        "inspiration": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 133
+    },
+    {
+      "id": "B-A3-template-25w",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "missing",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "absent"
+        },
+        "features": {
+          "sub:features.main_features": "absent"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "absent",
+          "sub:analysis.conclusion": "absent"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "absent",
+              "sub:analysis.conclusion": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "products",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 138
+    },
+    {
+      "id": "B-A3-template-plus-names-25w",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "uncertain",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "absent"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "absent",
+          "sub:analysis.conclusion": "absent"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "absent",
+              "sub:analysis.conclusion": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "products"
+        ],
+        "missing": [
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "products",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 186
+    },
+    {
+      "id": "B-A3-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "products": "missing",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {},
+        "features": {},
+        "analysis": {},
+        "inspiration": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 120
+    },
+    {
+      "id": "B-A3-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "uncertain",
+        "features": "uncertain",
+        "analysis": "uncertain",
+        "inspiration": "satisfied"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "absent"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "present"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "satisfied",
+            "evidence_span": "the straw broke in a week, so mine will have softer",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "inspiration"
+        ],
+        "uncertain": [
+          "products",
+          "features",
+          "analysis"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "products",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 127
+    },
+    {
+      "id": "B-A3-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "satisfied",
+        "features": "satisfied",
+        "analysis": "satisfied",
+        "inspiration": "satisfied"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "present"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "satisfied",
+            "evidence_span": "我比较了膳魔师和象印两个保温杯",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "膳魔师是弹盖，按一下就开，但放在书包里会漏；象印是拧盖，不漏但要两只手",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "膳魔师是弹盖，按一下就开，但放在书包里会漏；象印是拧盖，不漏但要两只手",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "satisfied",
+            "evidence_span": "所以我的杯子用拧盖，杯口做大一点",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 69
+    },
+    {
+      "id": "B-A3-one-product-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "uncertain",
+        "features": "uncertain",
+        "analysis": "uncertain",
+        "inspiration": "uncertain"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "absent"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "unclear"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "unclear"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "unclear"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "unclear"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "products",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 199
+    },
+    {
+      "id": "B-A3-rating-row-only",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "satisfied",
+        "features": "missing",
+        "analysis": "missing",
+        "inspiration": "missing"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "absent"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "absent",
+          "sub:analysis.conclusion": "absent"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "satisfied",
+            "evidence_span": "Hydro Flask 32 oz Wide Mouth",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "rating_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "rating_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "absent",
+              "sub:analysis.conclusion": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "products"
+        ],
+        "uncertain": [],
+        "missing": [
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "features",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 194
+    },
+    {
+      "id": "B-A3-20000-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "satisfied",
+        "features": "satisfied",
+        "analysis": "satisfied",
+        "inspiration": "satisfied"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "present"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "satisfied",
+            "evidence_span": "the Apple AirTag, the Tile Mate, the Chipolo ONE, the Samsung Galaxy SmartTag2 and a remote-control key finder by Esky",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Main parts: a round plastic tag about 38 mm wide with a big hole for the key ring, a button in the middle, a speaker, a replaceable CR2032 battery, and a rubber seal that makes it water resistant.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "The case is shaped like a small bowl around the speaker, which is why the sound comes out so loud for its size",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "satisfied",
+            "evidence_span": "From the Esky finder I will take the idea of a radio remote that needs no phone and no app. But I will change the remote into a base station that stays by the door, with one big button, so it cannot be lost in a drawer like the Esky remote.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-A3-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "products": "satisfied",
+        "features": "satisfied",
+        "analysis": "satisfied",
+        "inspiration": "satisfied"
+      },
+      "subElements": {
+        "products": {
+          "sub:products.two_named": "present"
+        },
+        "features": {
+          "sub:features.main_features": "present"
+        },
+        "analysis": {
+          "sub:analysis.how_or_why": "present",
+          "sub:analysis.conclusion": "present"
+        },
+        "inspiration": {
+          "sub:inspiration.use_for_solution": "present"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "A3",
+        "verdicts": [
+          {
+            "checkpoint_id": "products",
+            "verdict": "satisfied",
+            "evidence_span": "the Apple AirTag, the Tile Mate, the Chipolo ONE, the Samsung Galaxy SmartTag2 and a remote-control key finder by Esky",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:products.two_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Main parts: a round plastic tag about 38 mm wide with a big hole for the key ring, a button in the middle, a speaker, a replaceable CR2032 battery, and a rubber seal that makes it water resistant.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.main_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "The case is shaped like a small bowl around the speaker, which is why the sound comes out so loud for its size",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.how_or_why": "present",
+              "sub:analysis.conclusion": "present"
+            }
+          },
+          {
+            "checkpoint_id": "inspiration",
+            "verdict": "satisfied",
+            "evidence_span": "From the Esky finder I will take the idea of a radio remote that needs no phone and no app. But I will change the remote into a base station that stays by the door, with one big button, so it cannot be lost in a drawer like the Esky remote.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:inspiration.use_for_solution": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "products",
+          "features",
+          "analysis",
+          "inspiration"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}
