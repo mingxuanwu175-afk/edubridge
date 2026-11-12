@@ -103,3 +103,5 @@ This round stops here, and nothing is pushed. R49, R51 and R52 stay committed lo
 - **Attribution.** None of this round's changes touches it: A1 declares no question gate, R51 and R52 are client-side, R48 only waits longer, and the span check is unchanged.
 
 Records, meters and `check.json` are in `test/results/a2/fixround3/`. Nothing pushed; the product owner decides.
+
+**The product owner's ruling (2026-11-12, in the builder's chat).** He chose 「按裁定算过，上线」. A1's F15 flip is recorded as a model-side quote error, 1 in 51 runs; the host's span check caught it as designed. No further battle.
