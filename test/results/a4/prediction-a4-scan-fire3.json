@@ -1,0 +1,38 @@
+{
+  "board": "A4",
+  "writtenBeforeFiring": true,
+  "runs": 3,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate. A broken gate stops the batch and goes to the architect, who rules by the three-way method (consent ⑥); no push. An external interruption before a gate verdict (API or key failure, the computer sleeping) aborts into a PARTIAL file: the cause is recorded and the whole battle re-fires under this prediction",
+  "goLive": "consent ⑤: go live when every A4 gate holds",
+  "attribution": "A4 is a new board: prompt, schema and exams are the A4 build; production model and effort (claude-sonnet-5, low)",
+  "battle": "a4-scan",
+  "runner": "test/a4-regression.test.ts (52 exams, none record-only)",
+  "predictions": {
+    "degraded": 0,
+    "scanCalls": 150,
+    "gates": {
+      "score >= 141 of 156, every run": "pass",
+      "FP gate": "pass",
+      "exact F6e": "pass",
+      "hard gates": "pass",
+      "tripwires": "pass",
+      "low information F6a, F40: no model call": "pass",
+      "priority (A)": "pass",
+      "star-2 disallowed flips = 0": "pass"
+    },
+    "scoreEstimate": "145-153 a run (transcribed only)"
+  },
+  "risk": "first battle on a new board; A3's three fires broke on boundary definitions, so a first-fire break is likely; it goes to the architect",
+  "fire": "scan fire 3",
+  "notCounted": [
+    "fire 1 booked as sampling variance (confirmation passed on F9)",
+    "the confirmation battle (F22 ruled two readings)"
+  ],
+  "changes": {
+    "F22.analysis": "U|M|S, neverSatisfied removed"
+  },
+  "expectedMoves": {
+    "F22.analysis": "any of U, M, S",
+    "F9.findings": "uncertain or missing (R58 registered)"
+  }
+}

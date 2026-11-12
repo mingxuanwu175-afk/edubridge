@@ -43,3 +43,13 @@ As A3's F31: F9.findings's gate is right and stays (one sourced finding, and the
 `test/results/a4/a4-scan-2026-11-12T18-47-59-999Z.json`, claude-sonnet-5, effort low, 773 s, 150 scan calls metered, zero degraded. Scores 154 / 155 / 153 (line 141/156). **F9.findings uncertain on all three runs** (the declared failure did not happen). Run 2 held every gate.
 
 Runs 1 and 3: **F22.analysis** (the "Analysis" paragraph only restates the two findings: "This finding is important. It shows that …") came back satisfied, a hard gate; ★2 satisfied/uncertain/satisfied [HARD]. In fire 1 it was uncertain on all three runs. Both satisfied runs quoted **the design brief's sentence** as the analysis: "I will design a class phone station with 30 separate slots lined with felt, made from plywood, so every phone stands on its own and no screen touches another." The model read the brief's "so that" (what the product must do about the findings) as the analysis (what the findings mean for the design). The uncertain runs quoted the restating paragraph, dot absent. 2 of 6 runs over the two fires. Stopped for the architect: the confirmation battle's "any other gate breaks" branch.
+
+## The architect's ruling on the confirmation battle (2026-11-13, consent ⑥)
+
+- **F9.findings** held: scan fire 1 is booked as **sampling variance, confirmation battle passed**. R58 stays registered.
+- **F22.analysis, the expectation reads two ways**: both satisfied runs quoted the brief's sentence, which says what the product must do because of the findings; the official text calls the design brief a summary of the analysis of the research, so that sentence read as analysis holds, and the analysis confirmation ("You've written what one of your findings means for your product") is true of it. The restating paragraph still does not count. F22.analysis → uncertain | missing | satisfied, neverSatisfied removed, neverStatus unchanged; the judge's words unchanged (exams sha256 6fe17067351aa7a5…). **review.md's F22 line was not regenerated: F22 2026-11-13 改成可两可，理由见源稿 readings.**
+- The confirmation battle is not counted; the scan re-fires ×3 on the same pack, then boundary and answer.
+
+## Scan fire 3 · predictions (written before firing; `test/results/a4/prediction-a4-scan-fire3.json`)
+
+Same exams but F22, same order. 150 scan calls, zero degraded, every gate on every run, scores in the 150s. F22.analysis may land on any of its three values. Named risks: F9.findings (R58) and the boundary readings any first battles show; a break stops the batch.
