@@ -105,3 +105,14 @@ This round stops here, and nothing is pushed. R49, R51 and R52 stay committed lo
 Records, meters and `check.json` are in `test/results/a2/fixround3/`. Nothing pushed; the product owner decides.
 
 **The product owner's ruling (2026-11-12, in the builder's chat).** He chose 「按裁定算过，上线」. A1's F15 flip is recorded as a model-side quote error, 1 in 51 runs; the host's span check caught it as designed. No further battle.
+
+## Go-live (2026-11-12)
+
+**The push.** `9623b3a..bb94037`, a plain fast-forward of 15 commits. Before it: every commit privacy-scanned with zero hits, and the full suite passed (2,949 tests). This record goes out with the next push.
+
+**The live check**, once, on https://edubridge-weld.vercel.app: A2-F45 scanned all five cells in 14.7 s. The answer was confirmed, inserted at the end, and scanned again; the ticks stayed, and Primary Research still reads "Partly complete" with the section-gate line.
+
+**Not driven live:**
+- R49 needs a model reply that can't be produced on demand; its pin replays the real one.
+- R51 needs a failing model call; it was checked on the local build with an invalid key.
+- R52 and the 60 s cap were also checked locally, on the same code. The battles above ran 219 A2 and 48 A1 calls under the new cap.
