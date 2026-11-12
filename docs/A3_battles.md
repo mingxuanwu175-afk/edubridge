@@ -114,3 +114,19 @@ F31.analysis's gate is right and stays: the draft links at most one product to w
 `test/results/a3/a3-boundary-2026-11-12T15-36-41-114Z.json`, claude-sonnet-5, effort low, 110 s, zero degraded. 33 observations; `a3BoundaryGateFailures` empty for every one. Both cap inputs went through `/api/analyze` and were judged on 20,000 characters.
 
 **Prediction missed on the call count:** 24 predicted, 21 real API calls metered. B-A3-20001-chars is cut by the route to exactly B-A3-20000-chars, so within a run its verdict came from the cache the 20,000-character call had just filled. Its `mustCallModel` gate reads that cache, so it holds and is true (the model did judge that exact text), but the 20,001 input never made a call of its own. A2's two route inputs (4,001 and 20,001) never collided like this. Answer next.
+
+## A3 answer, 2026-11-12 on `d7e1ad4`: many gates broken, and one instrument defect of mine; stopped
+
+`test/results/a3/a3-answer-2026-11-12T15-39-12-399Z.json` (and `.md`), claude-sonnet-5, effort low, 675 s, 282 observations, zero degraded; hint calls made 117, all read (13 empty lists). Transcribed from the persisted gates, by kind (runs failing of 3):
+
+- **The how_or_why dot lit on one product** (status right, floor broken): FA45 3, FA46 3, FA51 3, FA53 3, FA103 3, FA49 2.
+- **False greens, analysis conclusion**: FA77 3, FA71 3, FA48 2, FA44 1, FA50 2.
+- **False greens, inspiration with no product**: FA93 2, FA85b 1, FA94 1.
+- **False green, products outside the A3 section**: FA14 1.
+- **Tripwire FA29** (a second product added to one in the draft must light features): missing 2.
+- **Hint floor** (a written part listed as still missing): FA75 1, FA91 1, FA09 1.
+- **Screenshot cause missing**: FA18 1, FA107 1.
+
+**Instrument defect (mine).** `a3IsTripwireBreak` is A2's: a tripwire breaks when the row is not satisfied. Every A2 tripwire expects satisfied; A3's FA48 and FA50 expect the row missing with the how_or_why dot lit (review_fa: "那一格必须达成或那颗点必须亮"), so on them every outcome fails a gate. My offline gate test checked one tripwire that expects satisfied and so never reached this. FA48's and FA50's tripwire entries in this record are not evidence; their false greens are.
+
+Stopped for the architect: nothing re-fired, nothing changed, no push.
