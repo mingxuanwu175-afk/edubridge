@@ -64,3 +64,16 @@ The rule key in A3.json was added in the repo (the staging criteria did not carr
 ## Fire 2 · predictions (written before firing; `test/results/a3/prediction-a3-*-fire2.json`)
 
 Same exams, same order: scan ×3, then boundary ×3, then answer ×3. Battle 1 is not counted. Expected moves: F32.analysis uncertain every run (the rule); F33.analysis satisfied, now inside its set; F34.products uncertain or missing, F13b.features uncertain or missing, F26.products missing or uncertain (the hardened definitions). If F13b or F26 comes back satisfied again, it goes to the architect as a definition still not hard enough. The products and features definitions changed, so any cell of those rows may move: that is what the full battle measures. Everything else as in the first predictions.
+
+## A3 scan, fire 2, 2026-11-12 on `1c74d68`: two hard gates still broken; stopped, no boundary or answer battle
+
+`test/results/a3/a3-scan-2026-11-12T14-46-10-909Z.json`, claude-sonnet-5, effort low, 851 s, 144 scan calls metered, zero degraded. Scores 194 / 194 / 191 (line 177/196).
+
+The ruling's fixes held: F32.analysis, F33.analysis, F13b.features and F26.products broke no gate on any run. Still broken, transcribed from the persisted gates:
+
+| cell | run 1 | run 2 | run 3 | span when satisfied |
+|---|---|---|---|---|
+| F34.products (two stools, no brand or model) | satisfied | uncertain | satisfied | "my grandpa's old wooden folding stool" |
+| F31.features (two bottles by price, colour and capacity only) | uncertain | satisfied | satisfied | the whole Stanley line; "holds 40 oz" |
+
+★2 disallowed flips: both cells [HARD]. F31.features was uncertain on all three runs of battle 1, before the features definition changed; it is a new break, most likely moved by that change (the capacity reads as a feature). Stopped for the architect; nothing re-fired, nothing changed, no push.
