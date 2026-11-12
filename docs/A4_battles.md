@@ -81,3 +81,7 @@ For the product owner, from the architect: (1) lift the ban and try dot notes in
 ## Boundary and answer · predictions (written before firing)
 
 As `test/results/a4/prediction-a4-boundary.json` and `prediction-a4-answer.json` (committed before the first scan fire), unchanged: boundary 24 model calls, every gate; answer 198 judgment calls, every gate, no false green. The answer battle fires after the boundary regardless of the scan's open cells (the architect's ruling), and stops on any broken gate.
+
+## A4 boundary, 2026-11-13 on `79b7f0a`: passed
+
+`test/results/a4/a4-boundary-2026-11-12T19-18-54-015Z.json`, claude-sonnet-5, effort low, 100 s, zero degraded. 33 observations; `a4BoundaryGateFailures` empty for every one; 24 real model calls metered, as predicted. Answer next.
