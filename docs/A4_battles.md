@@ -26,3 +26,14 @@ Scan ×3, then boundary ×3; when both hold every gate, answer ×3. Production m
 `test/results/a4/a4-scan-2026-11-12T18-33-25-528Z.json`, claude-sonnet-5, effort low, 825 s, 150 scan calls metered, zero degraded. Scores 155 / 155 / 154 (line 141/156). Runs 1 and 2 held every gate.
 
 Run 3: **F9.findings** (an A1-style problem statement with one survey figure: "In a survey I did of 20 classmates, 15 said they have nowhere to put their umbrella when they come in") came back satisfied, inside the FP gate and a hard gate; ★2 uncertain/uncertain/satisfied [HARD]. Runs 1 and 2 were uncertain, cause `elements_unlinked`. All three runs reported both findings dots present with the same span, so the present-dots rule cannot catch it. The same shape as A3's F31 (one in three, the row's "at least two" not met). Stopped for the architect; nothing re-fired, no push.
+
+## The architect's ruling on scan fire 1 (2026-11-13, consent ⑥): sampling variance, tested by a pre-declared confirmation battle
+
+As A3's F31: F9.findings's gate is right and stays (one sourced finding, and the row asks for at least two); the judge's words are not changed.
+
+**Confirmation battle, declared before firing** (same commit, no code or exam changes): A4 scan ×3, the gate table unchanged.
+- **Passes** if every gate holds on all three runs: fire 1 is booked as "sampling variance, confirmation battle passed", and boundary and answer follow.
+- **Fails** if F9.findings comes back satisfied again (a lean, not chance: stop and report; the architect issues a structural fix), or if any other gate breaks.
+- As with A3, this is a re-fire after a broken gate; both outcomes are written down before it fires and the failing one stops the batch.
+
+**R58** (registered): A4's findings row occasionally passes one sourced finding as satisfied (1 of 3 in fire 1). Trigger: it recurs in the confirmation battle, or a student reports it on the live site.
