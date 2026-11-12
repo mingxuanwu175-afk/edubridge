@@ -144,3 +144,13 @@ Exams re-issued (`eb8b370`, `a3-answer-samples.ts` sha256 41f52b50ff0d…): 87 g
 ## Answer fire 2 · predictions (written before firing; `test/results/a3/prediction-a3-answer-fire3.json`)
 
 94 exams ×3, 282 judgment calls, zero degraded. Every gate on every run: no false green, every tripwire (FA48 by its dot), every floor, every host rule of the hint. Expected moves: FA93, FA85b, FA94 missing (the new rule 6 sentence); the six one-product exams pass their floors; FA48, FA50, FA71, FA77 recorded whatever they return. Named risks: FA29 (2 of 3 missing last time; a break stops the batch), and the once-only breaks of last time (hint floors on FA75, FA91, FA09; the screenshot cause on FA18, FA107), any of which recurring stops the batch.
+
+## A3 answer, fire 2, 2026-11-12 on `01c1bb6`: three exams broke; stopped
+
+`test/results/a3/a3-answer-2026-11-12T15-57-45-587Z.json`, claude-sonnet-5, effort low, 730 s, 282 observations, zero degraded; hint calls 117, all read. No tripwire broke (FA29 held); the one-product floors and the inspiration false greens are gone. Still broken, transcribed:
+
+- **FA44** (two finished "is made this way because" sentences, no conclusion): satisfied on all 3 runs, a false green. The model's own conclusion dot read absent, unclear, unclear. The student would read the analysis confirmation, which says they drew a conclusion. Replayed over all 282 observations, `satisfied_needs_present_dots` on the answer path would lower exactly these three and nothing else (it is not wired there: the architect's ruling on answer battle 1).
+- **FA75** (hint floor, 3 runs): answer "I'd tell them the Sistema Lunch Cube is great."; the card lists part 2, "your conclusion", which the fixture says the answer gives.
+- **FA91** (hint floor, 2 runs): after a switch, the card lists part 1 (which product and which feature) although the earlier answer named "the four clips on the lid of the Sistema Lunch Cube".
+
+Stopped for the architect; nothing re-fired, nothing changed, no push.
