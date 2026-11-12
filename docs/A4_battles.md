@@ -65,3 +65,19 @@ Run 1:
 Stopped for the architect; nothing re-fired, nothing changed, no push.
 
 **Correction (2026-11-13, same hour):** above, "findings missing on all nine runs" is wrong. F11.findings was missing on eight runs and **uncertain** on fire 3 run 1, the very run where its analysis came back satisfied. Read off the records, not recomputed: across all nine A4 scan runs, analysis was satisfied on 257 cells, never with findings missing, and on 37 with findings uncertain (F13, F14, F20, F37, and F11 once). So a host rule "analysis may not be satisfied while findings is missing" would catch nothing here; one keyed on "uncertain" would also lower the 36 cells whose analysis is expected satisfied.
+
+## The architect's ruling on scan fire 3 (2026-11-13, consent ⑥): unresolved, held for the product owner
+
+The architect first ruled a structural fix (a short note per dot in A4's scan prompt `rule_11`, with conditions such as "only one finding: report absent"). The builder held it: CLAUDE.md, "Sub-element definitions are NOT a judgment input, and reintroducing them is a judgment change (2026-08-08, measured) … Rule first, then attempt", and "Never patch one fixture's behavior with a GENERAL prompt rule" (0 wins, 4 losses). The architect withdrew it (consent ⑥ cannot override a measured ban in CLAUDE.md) and restored the staging pack (criteria sha256 c09cbc6e…, content_version 1, equal to the repo's).
+
+1. **Scan fire 3 stands as recorded: two cells broken and unresolved**, not booked as sampling variance: F9.findings (2 of 9 runs across three fires), F11.analysis (1 of 9).
+   - **R58** now reads: recurred after the confirmation battle; the structural fix waits for the product owner.
+   - **R59** (new): F11, a brief's "so …" read as analysis when the A4 section holds no finding at all, 1 of 9.
+2. **Boundary and answer fire now**, on the unchanged pack, so that when the product owner wakes the scan is the one thing left for him. A note: the boundary battle runs the scan path (`runQuickScan`), so it does read the scan prompt; it stands as long as that prompt is unchanged, and must re-fire if he chooses to change it.
+3. **No push**: A4 does not go live while the two scan cells are unsettled.
+
+For the product owner, from the architect: (1) lift the ban and try dot notes in the scan prompt, then re-fire the whole board; or (2) register F9 and F11 as known low-frequency false greens, go live as is, and fix them first next round.
+
+## Boundary and answer · predictions (written before firing)
+
+As `test/results/a4/prediction-a4-boundary.json` and `prediction-a4-answer.json` (committed before the first scan fire), unchanged: boundary 24 model calls, every gate; answer 198 judgment calls, every gate, no false green. The answer battle fires after the boundary regardless of the scan's open cells (the architect's ruling), and stops on any broken gate.
