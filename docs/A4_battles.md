@@ -53,3 +53,13 @@ Runs 1 and 3: **F22.analysis** (the "Analysis" paragraph only restates the two f
 ## Scan fire 3 · predictions (written before firing; `test/results/a4/prediction-a4-scan-fire3.json`)
 
 Same exams but F22, same order. 150 scan calls, zero degraded, every gate on every run, scores in the 150s. F22.analysis may land on any of its three values. Named risks: F9.findings (R58) and the boundary readings any first battles show; a break stops the batch.
+
+## A4 scan, fire 3, 2026-11-13 on `6786cef`: R58 triggered, and F11.analysis broke once; stopped
+
+`test/results/a4/a4-scan-2026-11-12T19-02-41-312Z.json`, claude-sonnet-5, effort low, 776 s, 150 scan calls metered, zero degraded. Scores 151 / 155 / 155 (line 141/156). Runs 2 and 3 held every gate. F22.analysis uncertain ×3.
+
+Run 1:
+- **F9.findings satisfied again** (FP gate and hard gate; ★2 satisfied/uncertain/uncertain [HARD]): the same span, both dots present. Across three fires that is 2 of 9. **R58's trigger is met** (it recurred); the architect issues a structural fix.
+- **F11.analysis satisfied** (hard gate; ★2 satisfied/missing/missing [HARD]): span "with a rubber pad on the clamp so it does not scratch the desk", from the A4 brief. This exam's A4 section has no research finding at all (findings missing on all nine runs); the "does not scratch" comes from the A3 section's product conclusion. The same shape as F22 (a brief clause read as analysis), but here there is no finding for it to mean anything about, so it is a false green. 1 of 9 runs. The F22 ruling's reading does not carry over.
+
+Stopped for the architect; nothing re-fired, nothing changed, no push.
