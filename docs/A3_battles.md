@@ -176,3 +176,13 @@ Exams re-issued (`09040d0`, sha256 3a8bf61ed6b1…): 87 gated, 7 record-only.
 ## Walkthrough (2026-11-13, local dev server, real model)
 
 A real deck made in PowerPoint 16 (title slide, a 3×3 product table, a slide with text and one picture, an empty slide), and the same deck saved as an old .ppt. Read by `lib/pptx.ts` outside the browser first: the table came out row by row and tab-separated, one picture counted, the empty slide had no text, the .ppt gave `old_or_locked`. In the browser (the file put into the page's file input, as a student's choice would): four slides listed, none ticked, the picture note shown, insert disabled until a tick; ticking slides 2 and 3 put exactly their text in the box; the scan lit 4 of 4 with all three board lines. The old .ppt showed its message. An empty What & Why template lit 0 of 4. Inserting slide 2 only, typing two sentences under it and scanning lit 4 of 4. Desktop and phone (375), light and dark, English and Chinese: no horizontal scroll, no console errors. A1 and A2 pages carry no .pptx key (checked against A3's, which does).
+
+## Go-live (2026-11-13)
+
+Consent ⑤ (go live when every A3 gate holds). Pushed as a plain fast-forward, `bb94037..5fd852d`, 29 commits, carrying fix round 3's go-live record `85c2ac9` too. Before the push: 3523 tests passed, `tsc` clean, build clean, the whole range privacy-scanned (131,080 added lines, zero hits).
+
+**Live check** on https://edubridge-weld.vercel.app once it served A3:
+- The board picker lists A2 and A3; A1's page is as before. A1 and A2 pages carry no .pptx key; the footer line is unchanged on A1, A2 and A3.
+- A3: the three board lines show, the one-product line among them; the products dot reads "two existing products".
+- The .pptx picker on the live page read the walkthrough deck's slide parts (PowerPoint's own XML, repacked without theme and thumbnail so it could be handed to the page; the whole 41 KB file was read on the identical build locally): four slides; ticking 2 and 3 put exactly their text in the box; the scan lit 4 of 4, not degraded. The built-in browser could not hand the live https page the whole file (the local file server and the clipboard were both out of its reach), so that is what was checked there.
+- One A1 exam and one A2 exam through the live `/api/analyze`: 200, full mode, not degraded.
