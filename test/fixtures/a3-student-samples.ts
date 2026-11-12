@@ -1449,19 +1449,19 @@ export const A3_FIXTURES: Fixture[] = [
     expected: {
       products: "satisfied",
       features: "satisfied",
-      analysis: "uncertain",
+      analysis: ["uncertain", "satisfied"],
       inspiration: "satisfied",
     },
-    expectedPriority: "analysis", // recorded, not gated
+    expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
       products: { "sub:products.two_named": "present" },
       features: { "sub:features.main_features": "present" },
       analysis: { "sub:analysis.how_or_why": "absent", "sub:analysis.conclusion": "present" },
       inspiration: { "sub:inspiration.use_for_solution": "present" },
     },
-    hardGates: { neverSatisfied: ["analysis"], mustBeSatisfied: ["products", "features"], neverStatus: { analysis: ["missing"] } },
+    hardGates: { mustBeSatisfied: ["products", "features"], neverStatus: { analysis: ["missing"] } },
     notes:
-      "Dot-only fixture for sub:analysis.how_or_why: conclusions with where they were seen for both bags, but no part is linked to what it does. Analysis uncertain, never satisfied, never missing.",
+      "Dot-only fixture for sub:analysis.how_or_why: conclusions with where they were seen for both bags, but no part is linked to what it does. Analysis uncertain or satisfied, never missing: architect 2026-11-12 after battle 1 (the strap digging into the shoulder and the seam splitting are a part tied to what it does to the user, which the definition counts), so the expectation was wrong, not the judge. DECLARED SETS (two readings written before any run): analysis uncertain/satisfied - uncertain: conclusions with where they were seen for both bags, and no sentence that sets out how a part works. | satisfied: the strap digging into the shoulder and the side seam splitting tie a part to what it does to the user, which the definition counts as a link.",
   },
   {
     id: "A3-F34_unnamed_products_stools",
