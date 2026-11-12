@@ -1,0 +1,24 @@
+{
+  "board": "A3",
+  "writtenBeforeFiring": true,
+  "runs": 3,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate. A broken gate stops the batch and goes to the architect, who rules by the three-way method (A3/A4 order v1, consent ⑥); no push. An external interruption before a gate verdict (API or key failure, the computer sleeping) aborts into a PARTIAL file: the cause is recorded and the whole battle re-fires under this prediction, without asking",
+  "goLive": "A3/A4 order v1, consent ⑤ (the product owner, 2026-11-12): go live when every A3 gate holds, scan then answer",
+  "attribution": "A3 is a new board: prompt, schema and exams are the A3 build; model and effort are production's (claude-sonnet-5, low). A1 and A2 recordings, replays and prompt pins are unchanged, checked before firing",
+  "battle": "a3-answer",
+  "runner": "test/a3-answer-regression.test.ts (94 exams; 91 gated, 3 record-only)",
+  "firesOnlyIf": "the A3 scan and boundary battles both hold every gate",
+  "predictions": {
+    "degraded": 0,
+    "judgmentCalls": 282,
+    "hintCalls": "made only on a plain miss whose question has parts; most of the 61-exam parts group, recorded only",
+    "gates": {
+      "status and cause, 91 exams, every run": "pass",
+      "false greens = 0": "pass",
+      "tripwires (7) satisfied": "pass",
+      "hint floor and sub-element floors": "pass",
+      "host rules of the hint": "pass"
+    }
+  },
+  "risk": "the two-product rule on the answer path: FA12, FA29, FA48 (a second product added to one in the draft) are tripwires, and FA11, FA13, FA30, FA49 (the same product twice) must stay missing; K1 exams must stay missing with the how_or_why dot lit"
+}

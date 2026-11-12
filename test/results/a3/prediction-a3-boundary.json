@@ -1,0 +1,20 @@
+{
+  "board": "A3",
+  "writtenBeforeFiring": true,
+  "runs": 3,
+  "stopRule": "three runs, fixed; no re-roll; no change to an exam, an expectation, a definition or a gate. A broken gate stops the batch and goes to the architect, who rules by the three-way method (A3/A4 order v1, consent ⑥); no push. An external interruption before a gate verdict (API or key failure, the computer sleeping) aborts into a PARTIAL file: the cause is recorded and the whole battle re-fires under this prediction, without asking",
+  "goLive": "A3/A4 order v1, consent ⑤ (the product owner, 2026-11-12): go live when every A3 gate holds, scan then answer",
+  "attribution": "A3 is a new board: prompt, schema and exams are the A3 build; model and effort are production's (claude-sonnet-5, low). A1 and A2 recordings, replays and prompt pins are unchanged, checked before firing",
+  "battle": "a3-boundary",
+  "runner": "test/a3-boundary-regression.test.ts (11 inputs; the 20,000- and 20,001-character inputs through /api/analyze)",
+  "predictions": {
+    "degraded": 0,
+    "modelCalls": 24,
+    "gates": {
+      "low information on B-A3-empty, -access-fm-grid-under-25w, -24-words": "pass",
+      "never satisfied / never present rows": "pass",
+      "model called on both cap inputs": "pass"
+    }
+  },
+  "risk": "the two cap inputs are the longest calls of the board (about 20,000 characters); a call past the 40 s attempt timeout or the 57 s deadline degrades and stops the batch"
+}
