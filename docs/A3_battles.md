@@ -87,3 +87,9 @@ Chasing the two cells with definition edits stopped: the last features edit is w
 ## Fire 3 · predictions (written before firing)
 
 Same exams and order. Fires 1 and 2 are not counted. F34.products and F31.features may land on any of their three values; nothing else changed since fire 2 (judge words, prompt pins and schema identical; only labels and one confirmation line, which reach no model). Expected: every gate on every run, scores in the 190s as in fire 2. The risks named before stand; any other cell breaking goes to the architect.
+
+## A3 scan, fire 3, 2026-11-12 on `9dc0cd4`: one hard gate broken once; stopped
+
+`test/results/a3/a3-scan-2026-11-12T15-05-29-830Z.json`, claude-sonnet-5, effort low, 890 s, 144 scan calls metered, zero degraded. Scores 194 / 196 / 194 (line 177/196). Runs 1 and 2 held every gate.
+
+Run 3: **F31.analysis** (two bottles compared by price, colour and capacity; a value conclusion, no part linked to what it does) came back satisfied, both dots reported present, span "The Stanley costs almost twice as much and holds more, but at school nobody needs 40 oz, so the Owala is better value for students." ★2: uncertain/uncertain/satisfied [HARD]. Across fires 1–3 this cell was uncertain on 8 of 9 runs (how_or_why absent each time); this is the first satisfied. The present-dots rule cannot catch it: the model reported both halves present. The student would read that they explained how parts work or why. Stopped for the architect; nothing re-fired, no push.
