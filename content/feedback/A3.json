@@ -193,13 +193,13 @@
   },
   "confirmation": {
     "en": {
-      "products": "✅  Existing Products complete\nYou've named more than one existing product, and they do the same kind of job.\nThe criterion wants a range of existing products analysed, not just one.",
+      "products": "✅  Existing Products complete\nYou've written about more than one existing product, and they do the same kind of job.\nThe criterion wants a range of existing products analysed, not just one.",
       "features": "✅  Main Features complete\nYou've written the main parts or functions of more than one existing product.\nThe criterion asks for the main features of existing products: what they're made of and what they do.",
       "analysis": "✅  Analysis complete\nYou've said how parts of more than one existing product work or why they're made that way, and reached a conclusion from them.\nThe criterion wants analysis: finding the parts and how they relate, then reaching a conclusion.",
       "inspiration": "✅  Inspiration for Your Design complete\nYou've written which feature of an existing product your own product will use, change or avoid.\nThe criterion wants existing products that inspire your solution, and this shows how one does."
     },
     "zh": {
-      "products": "✅  现有产品 已完成\n你写出了不止一个叫得出名字的现有产品，它们做的是同一类事。\n标准要分析的是一系列现有产品，不只是一个。",
+      "products": "✅  现有产品 已完成\n你写出了不止一个现有产品，它们做的是同一类事。\n标准要分析的是一系列现有产品，不只是一个。",
       "features": "✅  主要特征 已完成\n你写出了不止一个现有产品的主要部分或功能。\n标准要写出现有产品的主要特征（main features），也就是它们由什么组成、能做什么。",
       "analysis": "✅  分析 已完成\n你说清了不止一个现有产品的部分怎么起作用或为什么这样做，也从中得出了结论。\n标准要的是分析（analyse）：找出部分和它们之间的关系，再得出结论。",
       "inspiration": "✅  对方案的启发 已完成\n你写出了自己的产品要用上、改一改或避开现有产品的哪一点。\n标准要的是能启发你的方案的现有产品；写清这一点，才看得出它怎么启发了你。"

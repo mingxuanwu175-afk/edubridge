@@ -320,8 +320,8 @@
         {
           "id": "sub:products.two_named",
           "weight": 1,
-          "label_en": "two products by name",
-          "label_zh": "两个叫得出的产品",
+          "label_en": "two existing products",
+          "label_zh": "两个现有产品",
           "note": "At least two existing products, each named by brand, model or own product name, of the same kind or doing the same kind of job; counted across the draft's product analysis and the answers. Not a kind of product with no name, the student's own design idea, or a template's product slot."
         }
       ]

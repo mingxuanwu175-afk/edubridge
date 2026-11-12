@@ -307,14 +307,21 @@ describe("A3: what reaches the model", () => {
   });
 
   it("sends no sub-element label or note to either path", () => {
-    const leaked: string[] = [];
-    for (const se of subsA3) {
-      for (const prose of [se.label_en, se.label_zh, se.note].filter(Boolean) as string[]) {
-        if (scanA3.includes(prose)) leaked.push(`scan: ${se.id} — ${prose}`);
-        if (answerSystemA3.includes(prose) || subBlocksA3.includes(prose)) leaked.push(`answer: ${se.id} — ${prose}`);
+    // Byte-level, not substring: "two existing products" is both the products
+    // dot's label and a phrase of that row's definition, so a substring test
+    // cannot tell a leak from a coincidence. Every label and note replaced by a
+    // sentinel must leave both paths' prompts byte for byte the same.
+    const blind = structuredClone(a3.criterion);
+    for (const c of blind.checkpoints) {
+      for (const se of c.sub_elements ?? []) {
+        se.label_en = "§LABEL_EN§";
+        se.label_zh = "§LABEL_ZH§";
+        if (se.note) se.note = "§NOTE§";
       }
     }
-    expect(leaked).toEqual([]);
+    expect(buildSystemPrompt(blind)).toBe(scanA3);
+    expect(buildAnswerSystemPrompt(blind)).toBe(answerSystemA3);
+    expect(blind.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n")).toBe(subBlocksA3);
   });
 
   it("sends none of the 15 questions' clauses to either path", () => {
