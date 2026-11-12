@@ -25,6 +25,10 @@ export default defineConfig({
       "test/a2-regression.test.ts",
       "test/a2-answer-regression.test.ts",
       "test/a2-boundary-regression.test.ts",
+      // A3/A4 order v1, A3 item 4: the three A3 runners, metered
+      "test/a3-regression.test.ts",
+      "test/a3-answer-regression.test.ts",
+      "test/a3-boundary-regression.test.ts",
       "scripts/bench/aprobe.test.ts",
       "scripts/bench/acell.test.ts",
       "scripts/bench/awarm.test.ts",
