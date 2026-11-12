@@ -4,6 +4,23 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### A3 · EXISTING PRODUCTS: the third board, a .pptx reader, and five battles (2026-11-13)
+
+Ledger: docs/A3_battles.md
+
+**Sources.** The architect's A3/A4 order v1; the content pack, exams and .pptx spec from the staging build. **Release:** the product owner ticked all six consents in the builder's chat on 2026-11-12 (start; words land first and are reviewed after go-live; judgment content; four zod changes plus `fflate@0.8.2`; go live when every gate holds; the architect rules on a broken gate). Two further consents, typed by him in that chat: the present-dots rule on the scan path (2026-11-12) and on the answer path (2026-11-13).
+
+**What changed:**
+- **A3 is live**: four checkpoints (Existing Products, Main Features, Analysis, Inspiration for Your Design), five dots, 15 questions; a scan reads up to 20,000 characters. Three board lines show under the progress bar and atop the Summary, the third one new: the official criteria ask for more than one product, so a task that asks for one should not read the unlit rows as missed.
+- **A .pptx reader on A3 only** (`input_pptx`): the file is read in the browser and never uploaded; the student ticks slides (none ticked at first) and their text goes into the box; tables come out row by row, tab-separated; pictures are counted and named as unread; old .ppt, locked, broken or empty files get a named message.
+- **The "still missing" box speaks the board's own words** on A3 (it ends on the product analysis, not the research plan); A1 and A2 keep the shared frames.
+- **A new judgment rule, A3 only:** where the model reports one of a row's own dots as not seen, it may not call the row complete (`judgment_rules.satisfied_needs_present_dots`; scan path → uncertain, answer path → missing with no cause). The dots still decide nothing else.
+- **Words:** A3's products confirmation and dot label no longer assert a name (an unnamed but real product may pass). All A3 student-visible words are authorised to land and reviewed after go-live, not approved.
+
+**Battles** (all transcribed from persisted gates). Scan: fire 1 broke hard gates (F32, F33, F34, F13b, F26), fire 2 broke F34 and F31, fire 3 broke F31.analysis once; the architect ruled each (a host rule, two definition edits, widened declared sets, the confirmation copy), and a confirmation battle declared in advance held every gate: 195, 195, 195 of 196. Boundary: every gate on 33 observations. Answer: fire 1 broke widely and exposed a defect in the copied tripwire check; fire 2 broke FA44, FA75, FA91; fire 3 held every gate on 282 observations. A1 and A2 recordings, replays and prompt pins never changed.
+
+**Registered:** R55 (A1 F15, from fix round 3), R56 (A3 analysis, one effect plus a value conclusion, 1/9), R57 (the shared hint prompt sometimes forgets an earlier answer after a switch).
+
 ### A2 FIX ROUND 2: whole Criterion A pastes, and what the walk found (2026-11-05)
 
 Ledger: docs/A2_fixround2_battles.md
