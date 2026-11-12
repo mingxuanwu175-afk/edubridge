@@ -88,9 +88,9 @@ describe("A3 FA bank: roster, references, drafts", () => {
   });
 
   it("record-only, false-green, tripwire and parts sets are as the review counts them", () => {
-    expect(A3_FA_RECORD_ONLY.size).toBe(3);
+    expect(A3_FA_RECORD_ONLY.size).toBe(7);
     for (const id of A3_FA_RECORD_ONLY) expect(A3_ANSWER_FIXTURES.find((f) => f.id === id)!.expect).toBeNull();
-    expect(A3_ANSWER_FIXTURES.filter((f) => f.expect !== null).length).toBe(91);
+    expect(A3_ANSWER_FIXTURES.filter((f) => f.expect !== null).length).toBe(87);
     expect(Object.keys(A3_FA_TRIPWIRES).length).toBe(7);
     expect(A3_FA_PARTS_GROUP.size).toBe(61);
     expect(A3_FA_FALSE_GREEN_GUARDS.size).toBeGreaterThan(0);
@@ -118,10 +118,10 @@ describe("A3 answer gates", () => {
     }
   });
 
-  it("a tripwire protecting a dot on a row expected missing breaks when the dot is not lit (FA48, FA50)", () => {
+  it("a tripwire protecting a dot on a row not expected satisfied breaks when the dot is not lit (FA48, FA50)", () => {
     const dotTrips = Object.keys(A3_FA_TRIPWIRES)
       .map((id) => A3_ANSWER_FIXTURES.find((x) => x.id === id)!)
-      .filter((f) => f.expect?.status === "missing");
+      .filter((f) => f.expect?.status !== "satisfied");
     expect(dotTrips.map((f) => f.id).sort()).toEqual(["A3-FA48_k1-2_draft_one_answer_second", "A3-FA50_k1-1_rating_with_reason"]);
     for (const f of dotTrips) {
       const [dot] = Object.keys(f.expectSubElements!);

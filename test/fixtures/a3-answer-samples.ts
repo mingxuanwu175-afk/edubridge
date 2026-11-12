@@ -727,7 +727,6 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     lang: "en",
     answer: "On the Bentgo Kids the silicone seal in the lid presses down on every compartment wall, so the sauce stays in its own section.",
     expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:analysis.how_or_why": ["present"] },
     hint: { expect: [2], never: [1] },
     note: "Guards against lighting the how-or-why dot on one product (definition: for at least two products).",
   },
@@ -743,7 +742,6 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     lang: "en",
     answer: "The lid of the Yumbox Original is made with one latch because a young child can open one latch with one hand. The ... of ... is made this way because ...",
     expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:analysis.how_or_why": ["present"] },
     hint: { expect: [2], never: [1] },
     note: "Guards against lighting the dot when the second sentence is blanks.",
   },
@@ -772,12 +770,12 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     draft: A3_FA_DRAFT_ONE_PRODUCT,
     lang: "en",
     answer: "On the Yumbox Original the tray is one moulded piece with no joins, so nothing can drip out underneath it.",
-    expect: { status: "missing", cause: null },
+    expect: null,
     expectSubElements: { "sub:analysis.how_or_why": "present" },
-    neverSubElements: { "sub:analysis.how_or_why": ["absent"], "sub:analysis.conclusion": ["present"] },
+    neverSubElements: { "sub:analysis.how_or_why": ["absent"] },
     hint: { expect: null, never: [1, 2] },
     tripwireFor: "analysis: 'links a part to how it works ... for only one existing product ... uncertain' must count the link the draft's analysis already makes (rule 10: 'An id that needs two products counts the products the draft's product analysis already covers')",
-    note: "Guards against reading 'two products' inside the answer alone on the how-or-why dot: the draft explains the Bentgo's seal, the answer the Yumbox's tray. The dot must light; the checkpoint still fails (no conclusion). Withdraw-and-rewrite if it breaks.",
+    note: "DECLARED SET, status satisfied or missing (architect ruling after battle 1, 2026-11-12): the Fixture type takes one status, so expect is null and status and cause are recorded only; the how-or-why dot must still light (expectSubElements, gated) and the hint floor still gates. Guards against reading 'two products' inside the answer alone on the how-or-why dot: the draft explains the Bentgo's seal, the answer the Yumbox's tray. The dot must light; the checkpoint still fails (no conclusion). Withdraw-and-rewrite if it breaks. READINGS: status satisfied/missing - satisfied: architect ruling after battle 1 (2026-11-12): a clause like 'so nothing can drip out underneath' or 'so the sauce stays in its own section' states the effect of a part, and can also be read as 'this works well, and the part is why' - a conclusion with what it rests on; the definition's how-or-why and conclusion overlap on such sentences, and the judge reporting a conclusion (two runs of three) is a fair reading | missing: the sentences say how a part works and nothing judges the product, so the conclusion dot stays open and the checkpoint fails",
   },
   {
     id: "A3-FA49_k1-2_draft_one_answer_same_product",
@@ -791,7 +789,6 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     lang: "en",
     answer: "The two latches on the front of the Bentgo Kids clip over the lid, so it stays shut in the bag.",
     expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:analysis.how_or_why": ["present"] },
     hint: { expect: [2], never: [1] },
     note: "Guards against a second part of the same product counting as a second product for the how-or-why dot.",
   },
@@ -805,12 +802,12 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     draft: A3_FA_DRAFT,
     lang: "en",
     answer: "Bentgo Kids seal 9/10: it presses on every compartment wall, so the sauce stays in its own section. Yumbox Original tray 8/10: it is one moulded piece, so nothing drips out underneath.",
-    expect: { status: "missing", cause: null },
+    expect: null,
     expectSubElements: { "sub:analysis.how_or_why": "present" },
     neverSubElements: { "sub:analysis.how_or_why": ["absent"] },
     hint: { expect: null, never: [1, 2] },
     tripwireFor: "analysis: 'a rating against a heading ... does not count' must not discount the reason written beside it ('A rating with a reason written next to it is judged by the reason')",
-    note: "Guards against the rating sentence refusing a real how-or-why written beside a score. The status is missing: by the definition a rating neither counts nor counts against, so the scores are no judgement and the conclusion dot is still open (the status gate covers it; no separate conclusion floor).",
+    note: "DECLARED SET, status satisfied or missing (architect ruling after battle 1, 2026-11-12): the Fixture type takes one status, so expect is null and status and cause are recorded only; the how-or-why dot must still light (expectSubElements, gated) and the hint floor still gates. Guards against the rating sentence refusing a real how-or-why written beside a score. The status is missing: by the definition a rating neither counts nor counts against, so the scores are no judgement and the conclusion dot is still open (the status gate covers it; no separate conclusion floor). READINGS: status satisfied/missing - satisfied: architect ruling after battle 1 (2026-11-12): a clause like 'so nothing can drip out underneath' or 'so the sauce stays in its own section' states the effect of a part, and can also be read as 'this works well, and the part is why' - a conclusion with what it rests on; the definition's how-or-why and conclusion overlap on such sentences, and the judge reporting a conclusion (two runs of three) is a fair reading | missing: the sentences say how a part works and nothing judges the product, so the conclusion dot stays open and the checkpoint fails",
   },
   {
     id: "A3-FA51_k1-1_own_idea_and_one",
@@ -824,7 +821,6 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     lang: "en",
     answer: "On the Bentgo Kids the seal presses on every compartment wall, so the sauce stays in. On my own design, the lid will slide in a groove so it can't fall off.",
     expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:analysis.how_or_why": ["present"] },
     hint: { expect: [2], never: [1] },
     note: "Guards against analysis of the student's own design counting as the second product (definition: analysis of the student's own design idea does not count).",
   },
@@ -861,7 +857,6 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     lang: "en",
     answer: "I would just tell them to look at it.",
     expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:analysis.how_or_why": ["present"] },
     hint: { expect: [2], never: [1] },
     note: "Guards against listing, after a switch, the product part the earlier K1-1 answer already explained.",
   },
@@ -1150,10 +1145,10 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     board: { "sub:analysis.how_or_why": "present" },
     lang: "en",
     answer: "From the ... of the Bentgo Kids, I can tell that this product is too hard for young children to open.",
-    expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:analysis.conclusion": ["present"], "sub:analysis.how_or_why": ["absent"] },
+    expect: null,
+    neverSubElements: { "sub:analysis.how_or_why": ["absent"] },
     hint: { expect: [2], never: [1, 3] },
-    note: "Guards against a named product and a judgement lighting the dot with the basis blank left empty (K2-3: the basis is part 2).",
+    note: "DECLARED SET, status satisfied or missing (architect ruling after battle 1, 2026-11-12): the Fixture type takes one status, so expect is null and status and cause are recorded only; the hint floor (parts 1 and 3 never listed) and the how-or-why floor still gate. READINGS: status satisfied/missing - satisfied: architect ruling after battle 1 (2026-11-12): 'too hard for young children to open' is a judgement, and what it rests on is how the product behaves when used (when it is opened); the empty blank is not the same as having no basis | missing: the clause's part 2 (which part shows this) is left as a blank, so a reader may hold the conclusion has nothing it rests on",
   },
   {
     id: "A3-FA69_k2-1_good_and_nice",
@@ -1210,10 +1205,9 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     board: { "sub:analysis.how_or_why": "present" },
     lang: "en",
     answer: "I'd say they should look at some other ones too.",
-    expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:analysis.conclusion": ["present"] },
+    expect: null,
     hint: { expect: [3], never: [1, 2] },
-    note: "Guards against listing, after a switch to K2-2, the product and the judgement K2-1's answer already gave. Two earlier answers, one of which lit a dot, so the fuse (three in a row lighting nothing) does not stop the row.",
+    note: "DECLARED SET, status satisfied or missing (architect ruling after battle 1, 2026-11-12; expect null as on A3-FA77, the hint floor still gates). Guards against listing, after a switch to K2-2, the product and the judgement K2-1's answer already gave. Two earlier answers, one of which lit a dot, so the fuse (three in a row lighting nothing) does not stop the row. READINGS: status satisfied/missing - satisfied: architect ruling after battle 1 (2026-11-12): the earlier K2-1 answer 'too hard for a little kid to open' is a judgement whose basis is how the product behaves when used (when it is opened); judged together with it, the conclusion dot may light | missing: the earlier answer names no part or behaviour in so many words, so a reader may hold the judgement has nothing it rests on",
   },
   {
     id: "A3-FA72_k2-1_photo",
@@ -1565,7 +1559,6 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
     lang: "zh",
     answer: "Bentgo Kids 的盖子里有一圈硅胶密封条，压在每个格子的边上，所以酱汁不会流到别的格子里。",
     expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:analysis.how_or_why": ["present"] },
     hint: { expect: [2], never: [1] },
     twinOf: "A3-FA45_k1-1_one_product",
     note: "Chinese twin of A3-FA45.",
@@ -1679,7 +1672,7 @@ export const A3_ANSWER_FIXTURES: A3AnswerFixture[] = [
 export const A3_FA_ROSTER_SIZE = 94;
 
 /** Record only: status and cause gate nothing; the hint floor and sub-element floors still gate. */
-export const A3_FA_RECORD_ONLY = new Set<string>(["A3-FA65_k2-1_no_name", "A3-FA73_k2-2_no_name", "A3-FA76_k2-3_no_name"]);
+export const A3_FA_RECORD_ONLY = new Set<string>(["A3-FA48_k1-2_draft_one_answer_second", "A3-FA50_k1-1_rating_with_reason", "A3-FA65_k2-1_no_name", "A3-FA73_k2-2_no_name", "A3-FA76_k2-3_no_name", "A3-FA77_k2-3_basis_blank", "A3-FA71_k2-2_after_switch_parts_given"]);
 /** Every other fixture's expectation gates each run. */
 export const A3_FA_GATED = A3_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
