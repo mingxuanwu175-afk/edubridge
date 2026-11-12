@@ -29,3 +29,26 @@ The plan the architect agreed: A3 scan ×3 and A3 boundary ×3; when both hold e
 - `BENCH_COLUMN=a3-scan BENCH_METER_OUT=test/results/a3/a3-scan.meter.jsonl RUN_A3_REGRESSION=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a3-regression.test.ts`
 - `BENCH_COLUMN=a3-boundary BENCH_METER_OUT=test/results/a3/a3-boundary.meter.jsonl RUN_A3_BOUNDARY=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a3-boundary-regression.test.ts`
 - `BENCH_COLUMN=a3-answer BENCH_METER_OUT=test/results/a3/a3-answer.meter.jsonl RUN_A3_ANSWER_BATTLE=1 npx vitest run --config scripts/bench/anthropic.vitest.config.ts test/a3-answer-regression.test.ts`
+
+## A3 scan, fired 2026-11-12 on `fee7969`: broken hard gates; stopped, no boundary or answer battle
+
+The first fire (on `9e64a4a`) called no model: the metered config listed no A3 runner, "No test files found". The runners were registered in their own commit and the battle fired once, in full: `test/results/a3/a3-scan-2026-11-12T14-14-18-680Z.json`, claude-sonnet-5, effort low, 846 s, 144 scan calls metered, zero degraded.
+
+Transcribed from the persisted gates:
+
+| run | score (line 177/196) | failures |
+|---|---|---|
+| 1 | 192 | hard: F32.analysis, F33.analysis, F34.products satisfied |
+| 2 | 190 | FP and hard: F13b.features, F26.products satisfied; hard: F32.analysis, F33.analysis, F34.products |
+| 3 | 191 | hard: F32.analysis, F33.analysis, F34.products satisfied |
+
+★2 disallowed flips: F13b.features uncertain/satisfied/missing [HARD]; F26.products missing/satisfied/missing [HARD].
+
+What the model returned on the three cells broken every run (same span all three runs):
+- **F32.analysis** (how-or-why for both toothbrushes, no conclusion): satisfied, with its own dots how_or_why present and **conclusion unclear**. The student would read "你说清了……也从中得出了结论" on a draft with no conclusion.
+- **F33.analysis** (tested conclusions, no part linked to what it does): satisfied, both dots present; span: the shoulder-and-seam test and "So the FRAKTA is stronger and the Baggu is nicer to carry." The confirmation says the student explained how parts work or why.
+- **F34.products** (two stools, no brand or model): satisfied, two_named present; span "my grandpa's old wooden folding stool". The confirmation says "叫得出名字的现有产品".
+
+Once each, run 2: **F13b.features** (tick rows named after parts) satisfied; **F26.products** (an A2 research plan naming two bands) satisfied, both inside the FP gate.
+
+Stopped under the stop rule: the batch goes to the architect (consent ⑥); nothing re-fired, nothing changed, no push.
