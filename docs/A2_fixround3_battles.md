@@ -67,3 +67,7 @@ He typed 「JN 整场重打：先 A2 扫描 ×3，过了接着 A1 ×3；都过�
 **Cause.** No sleep this time: the call ran to the timeout itself. This is R48 (a call close to 25 s) happening, on the longest Chinese exam, not anything R49 touched. A student pasting a draft like it would get the degraded banner now and then.
 
 **Files.** `test/results/a2/fixround3/partial-2/`, bytes unchanged (record sha256 starts `eb7de84134bdcd19`). Stopped by the prediction's rule; the product owner decides.
+
+**The product owner's word (2026-11-12, in the builder's chat).** Offered a third fire or fixing the timeout first, he chose 「先修超时再打」.
+
+This round stops here, and nothing is pushed. R49, R51 and R52 stay committed locally, unbattled. So do `d48ba2e` (the README), `5f08770` (fix round 2's go-live record) and this ledger. They go live together with the timeout fix (R48), after a full battle of both families on that code.
