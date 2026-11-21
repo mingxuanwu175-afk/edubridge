@@ -4,6 +4,17 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Check your whole portfolio (2026-11-22)
+
+Walkthrough: docs/PORTFOLIO_walkthrough.md
+
+**What changed:**
+- **A new page, /portfolio:** choose a .pptx or paste the whole text; each page is put under the part it belongs to by the student's own headings (a heading decides its page and the pages after it), the few it cannot place go to one small model call (first lines only, current model, effort low), the student checks and changes the table, and one click scans every registered part.
+- **A part's scan is the board's own scan:** the same request body (pinned byte for byte), written into that part's session, so opening the part shows its result and questions. At most four scans run at once.
+- **New route and schemas:** `/api/portfolio-sort`, `PortfolioSort*` and `PortfolioFile` schemas, a `portfolio` copy block (words land now, reviewed after go-live), and a link "Check your whole portfolio" on every board's page.
+- **Refactor, behaviour unchanged:** the scan request body and the cached-or-fetched scan moved out of `useQuickCheck.scan` into `scanRequestBody` and `requestScan`. It touches the scan path, so by the inertness rule this is written down: no judgment, prompt, schema or cache key changed.
+- `lib/pptx.ts` now also reads each slide's title placeholder (the single-board picker does not use it).
+
 ### B, C and D: ten boards live (2026-11-22)
 
 Ledgers: docs/B_battles.md, docs/CD_battles.md
