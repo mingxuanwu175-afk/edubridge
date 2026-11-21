@@ -1,0 +1,152 @@
+{
+  "criterion_id": "B4",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "B4 scan-path rows. The board has one checkpoint, the root, so every line carries the anchor_na branch. Each line states only what its trigger guarantees. The uncertain branch is reached only when no judgment ran (AI unavailable, or the demo channel), so it says exactly that.",
+      "by_cause": {
+        "requirements.model_uncertain": "Something about making your chosen design was mentioned, but the materials and the tools you'll use weren't confirmed.",
+        "requirements.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
+        "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the planning and requirements section of the draft you scanned, so this checkpoint isn't confirmed yet."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "the one checkpoint missing on a draft that is not short; overrides every other row line and adds one conditional next step.",
+        "requirements": "No materials or tools for making your chosen design were detected. If what you pasted isn't the text of your requirements for making, or they're only in a drawing, type their words in and scan again."
+      },
+      "requirements": {
+        "missing": {
+          "anchor_na": "No materials or tools for making your chosen design were detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "drawing_reference_only": "A pointer to a drawing (“see the drawing”) was detected; this tool doesn't read drawings, so it doesn't count.",
+          "generic_list": "A general list that doesn't belong to your chosen design was detected (every tool in a workshop, or safety rules); a list like that doesn't count.",
+          "timeline_only": "A timetable of when you'll do each step was detected; a timetable that names no material or tool doesn't count."
+        }
+      }
+    },
+    "zh": {
+      "_when": "B4 扫描路径的行句。这一板只有一格，就是根，所以每句都走 anchor_na 那一支。每句只说触发条件保证的事。uncertain 那一支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。",
+      "by_cause": {
+        "requirements.model_uncertain": "提到了和制作选定设计有关的内容，但没能确认要用的材料和工具。",
+        "requirements.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
+        "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",
+        "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
+        "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在规划图和制作要求那一段外面，所以这一格还没确认。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "这一格还没完成、草稿又不算短时出这一句，盖过别的行句，多一句下一步。",
+        "requirements": "没检测到制作选定设计要用的材料或工具。如果贴进来的不是制作要求的文字，或者它只写在规划图里，把文字打出来贴进来再扫描一次。"
+      },
+      "requirements": {
+        "missing": {
+          "anchor_na": "没检测到制作选定设计要用的材料或工具。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "drawing_reference_only": "检测到了“见图”这类指向规划图的字，本工具不读图，这样的字不算。",
+          "generic_list": "检测到了和选定设计对不上的通用清单（整个车间的工具，或者安全守则），这样的清单不算。",
+          "timeline_only": "检测到了什么时候做哪一步的时间安排，没点出材料或工具的时间安排不算。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "B4 answer-path line. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "requirements": "Your answer was read, but the materials and the tools for making your chosen design aren't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "requirements": "已读取你的回答，其中还没能确认制作选定设计要用的材料和工具。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "B4 Summary line under the open row: what the requirements for making need to show. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "requirements": "The requirements for making need the materials or parts your chosen design will be made from, and the tools, equipment or software you'll use."
+    },
+    "zh": {
+      "requirements": "制作要求里要写出选定设计要用的材料或零件，以及要用的工具、设备或软件。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "requirements": "✅  What You Need to Make It complete\nYou've written the materials and the tools for making your chosen design.\nThe criterion wants the requirements for creating the chosen solution outlined; the planning drawings, the other half, weren't checked."
+    },
+    "zh": {
+      "requirements": "✅  制作要求 已完成\n你写出了制作选定设计要用的材料和工具。\n标准要概述制作选定方案的要求；规划图那一半本工具没有判。"
+    }
+  },
+  "answer_copy_table": {
+    "requirements": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by the one checkpoint: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "The checkpoint for your requirements for making is confirmed, and it has words in your draft behind it.",
+      "sep": " ",
+      "close": "Read it through once more. Your planning drawings weren't checked at all, so check those yourself.",
+      "close_after_answers": "Read it through once more: move any answers you added to where they belong in your requirements for making. Your planning drawings weren't checked, so check those yourself. Then copy your draft back into your own document."
+    },
+    "zh": {
+      "lead": "制作要求这个检查点确认了，在草稿里有对应的话。",
+      "sep": "",
+      "close": "自己再从头读一遍。规划图本工具完全没有判，要自己再看一遍。",
+      "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到制作要求里该放的地方。规划图本工具没有判，要自己再看一遍。读完把草稿复制回你自己的文档。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.requirements.model_uncertain": [
+      "sub:requirements.materials",
+      "sub:requirements.tools"
+    ],
+    "by_cause.requirements.elements_unlinked": [],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.artifact_reference": [],
+    "by_cause.*.outside_own_section": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.shared.artifact_reference": [],
+    "low_information_row": [],
+    "cold_start.requirements": [
+      "sub:requirements.materials",
+      "sub:requirements.tools"
+    ],
+    "requirements.missing.anchor_na": [
+      "sub:requirements.materials",
+      "sub:requirements.tools"
+    ],
+    "requirements.uncertain.anchor_na": [],
+    "requirements.reason_codes.template_echo": [],
+    "requirements.reason_codes.drawing_reference_only": [],
+    "requirements.reason_codes.generic_list": [],
+    "requirements.reason_codes.timeline_only": [],
+    "revise.requirements": [
+      "sub:requirements.materials",
+      "sub:requirements.tools"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

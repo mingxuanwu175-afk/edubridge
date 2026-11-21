@@ -19,7 +19,7 @@ beforeAll(() => {
   delete process.env.MOCK_MODE;
 });
 
-async function demoAnswer(board: "A1" | "A2" | "A3" | "A4", text: string): Promise<AnswerResponse> {
+async function demoAnswer(board: "A1" | "A2" | "A3" | "A4" | "B1" | "B2" | "B3" | "B4", text: string): Promise<AnswerResponse> {
   const pack = getContentPack(board)!;
   const result: AnalysisResult = structuredClone(runMockScan(pack, "a draft for the demo", {}, "en"));
   for (const a of result.assessments) a.status = "missing";
@@ -35,7 +35,7 @@ async function demoAnswer(board: "A1" | "A2" | "A3" | "A4", text: string): Promi
 }
 
 describe("the demo channel's answer lines (A2 fix round 2, V3)", () => {
-  for (const board of ["A1", "A2", "A3", "A4"] as const) {
+  for (const board of ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4"] as const) {
     it(`${board}: eight words or more, complete: the demo line, not the confirmation`, async () => {
       const r = await demoAnswer(board, "I will measure ten desks in my classroom with a tape measure");
       expect(r.status).toBe("satisfied");

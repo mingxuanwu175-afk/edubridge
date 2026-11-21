@@ -1,0 +1,277 @@
+{
+  "criterion_id": "B2",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "B2 scan-path rows. Each line states only what its trigger guarantees. No row asserts anything about the root checkpoint (ideas): the two anchor branches carry the same sentence on purpose, because the root can be skipped or confirmed from an answer. The uncertain branches are reached only when no judgment ran (AI unavailable, or the demo channel), so they say exactly that.",
+      "by_cause": {
+        "ideas.model_uncertain": "Something that might be a design idea was mentioned, but two different ideas of your own, each said in words, weren't confirmed.",
+        "features.model_uncertain": "Something about your ideas' parts or how they work was mentioned, but the key features of two of your ideas weren't confirmed.",
+        "feasibility.model_uncertain": "Something about making your ideas was mentioned, but why they can be made wasn't confirmed.",
+        "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
+        "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the design ideas section of the draft you scanned, so this checkpoint isn't confirmed yet."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "all three checkpoints missing on a draft that is not short; overrides every other row line. The ideas row adds one conditional next step.",
+        "ideas": "No design ideas were detected. If what you pasted isn't the text of your design ideas, or your ideas are only in sketches, type their words in and scan again.",
+        "features": "No key features of your ideas were detected.",
+        "feasibility": "Nothing was detected about why your ideas can be made."
+      },
+      "ideas": {
+        "missing": {
+          "anchor_na": "No design ideas were detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "label_only": "Idea names or captions (“Idea 1”, “see sketch”) were detected; a name or caption alone doesn't count as saying what an idea is.",
+          "variant_only": "Ideas that differ only in colour, pattern or size were detected; ideas like that count as one idea.",
+          "existing_product_as_idea": "A product someone else has already made was detected; an existing product doesn't count as your own design idea."
+        }
+      },
+      "features": {
+        "missing": {
+          "anchor_satisfied": "No key features of your ideas were detected.",
+          "anchor_unsatisfied": "No key features of your ideas were detected."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "label_only": "A pointer to a sketch or picture (“see sketch”) was detected; this tool reads only typed words, so it doesn't count as a key feature.",
+          "rating_only": "Ratings, ticks or stars were detected; a rating by itself doesn't count as a key feature."
+        }
+      },
+      "feasibility": {
+        "missing": {
+          "anchor_satisfied": "Nothing was detected about why your ideas can be made.",
+          "anchor_unsatisfied": "Nothing was detected about why your ideas can be made."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint."
+        }
+      }
+    },
+    "zh": {
+      "_when": "B2 扫描路径的行句。每句只说触发条件保证的事。行句不对第 1 格（几个不同的构想）的状态下断言：两支锚点句故意写成同一句，因为第 1 格可能被跳过，或者靠回答确认。uncertain 那几支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。",
+      "by_cause": {
+        "ideas.model_uncertain": "提到了可能算设计构想的内容，但没能确认有两个你自己想出的、用文字说清了的不同构想。",
+        "features.model_uncertain": "提到了和构想的部分或用法有关的内容，但没能确认两个构想各自的关键特征。",
+        "feasibility.model_uncertain": "提到了和构想做不做得出来有关的内容，但没能确认写出了靠什么做得出来。",
+        "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
+        "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",
+        "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
+        "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在设计构想那一段外面，所以这一格还没确认。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "三格全是还没完成、草稿又不算短时出这一套，盖过别的行句；第 1 格那句多一句「如果贴进来的不是设计构想」的下一步。",
+        "ideas": "没检测到设计构想。如果贴进来的不是设计构想的文字，或者构想只画在草图里，把构想的文字打出来贴进来再扫描一次。",
+        "features": "没检测到构想的关键特征。",
+        "feasibility": "没检测到构想靠什么做得出来。"
+      },
+      "ideas": {
+        "missing": {
+          "anchor_na": "没检测到设计构想。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "label_only": "检测到了构想的编号或图题（“构想 1”“见草图”），光有编号或图题不算说清了构想是什么。",
+          "variant_only": "检测到了只差颜色、图案或大小的几个构想，这样的几个构想只算一个。",
+          "existing_product_as_idea": "检测到了别人已经做出来的产品，现有产品不算你自己的设计构想。"
+        }
+      },
+      "features": {
+        "missing": {
+          "anchor_satisfied": "没检测到构想的关键特征。",
+          "anchor_unsatisfied": "没检测到构想的关键特征。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "label_only": "检测到了“见草图”这类指向图的字，本工具只读打出来的字，这样的字不算关键特征。",
+          "rating_only": "检测到了打分、打勾或星级，光有打分不算关键特征。"
+        }
+      },
+      "feasibility": {
+        "missing": {
+          "anchor_satisfied": "没检测到构想靠什么做得出来。",
+          "anchor_unsatisfied": "没检测到构想靠什么做得出来。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "B2 answer-path line per checkpoint. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "ideas": "Your answer was read, but two different design ideas of your own, each said in words, aren't confirmed yet. The checkpoint stays open.",
+      "features": "Your answer was read, but the key features of two of your ideas aren't confirmed yet. The checkpoint stays open.",
+      "feasibility": "Your answer was read, but why your ideas can be made isn't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "ideas": "已读取你的回答，其中还没能确认两个你自己想出的、用文字说清了的不同构想。这一格还开着。",
+      "features": "已读取你的回答，其中还没能确认两个构想各自的关键特征。这一格还开着。",
+      "feasibility": "已读取你的回答，其中还没能确认你的构想靠什么做得出来。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "B2 Summary line under each open row: what the design ideas need to show for this checkpoint. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "ideas": "The design ideas first need more than one idea of your own, each said in words, solving the problem in different ways.",
+      "features": "The design ideas need the key features of more than one idea: main parts, materials, or how it's used.",
+      "feasibility": "The design ideas need to say why your ideas can be made: the time, tools, materials or skills that make them possible."
+    },
+    "zh": {
+      "ideas": "设计构想先要写出不止一个你自己的构想，每个用文字说清是什么，解决问题的办法各不相同。",
+      "features": "设计构想里要写出不止一个构想的关键特征：主要部分、材料，或者怎么用。",
+      "feasibility": "构想靠什么做得出来（时间、工具、材料或技能），设计构想里要写出来。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "ideas": "✅  Different Design Ideas complete\nYou've written more than one design idea of your own, and they solve the problem in different ways.\nThe criterion wants a range of design ideas, not just one.",
+      "features": "✅  Key Features complete\nYou've written the key features of more than one of your ideas.\nThe criterion wants ideas that others can understand, and in words that means their key features.",
+      "feasibility": "✅  Why It Can Be Made complete\nYou've written why your ideas can be made.\nThe criterion wants feasible ideas: ones that can be made in the time given, with the tools and facilities available."
+    },
+    "zh": {
+      "ideas": "✅  几个不同的构想 已完成\n你写出了不止一个自己的设计构想，解决问题的办法各不相同。\n标准要的是一系列设计构想（a range of design ideas），不只是一个。",
+      "features": "✅  关键特征 已完成\n你写出了不止一个构想的关键特征。\n标准要构想能让别人看懂；在文字里，就是写清它们的关键特征。",
+      "feasibility": "✅  为什么做得出来 已完成\n你写出了构想靠什么做得出来。\n标准要的是可行的（feasible）构想：在规定时间里、用手边的工具和设施做得出来。"
+    }
+  },
+  "answer_copy_table": {
+    "ideas": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all three checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "features": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all three checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "feasibility": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all three checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "All three checkpoints for your design ideas are confirmed, and each one has words in your draft behind it.",
+      "sep": " ",
+      "close": "Read it through once more, and check that each idea is your own. This tool didn't look at your sketches, so check those yourself too.",
+      "close_after_answers": "Read it through once more: move any answers you added to where they belong in your design ideas, and check that each idea is your own. Then copy your draft back into your own document."
+    },
+    "zh": {
+      "lead": "设计构想的三个检查点都确认了，每一项在草稿里都有对应的话。",
+      "sep": "",
+      "close": "自己再从头读一遍，看看每个构想是不是你自己想的。本工具没看你的草图，草图也要自己再看一遍。",
+      "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到设计构想里该放的地方，再看看每个构想是不是你自己想的。读完把草稿复制回你自己的文档。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.ideas.model_uncertain": [
+      "sub:ideas.two_distinct"
+    ],
+    "by_cause.features.model_uncertain": [
+      "sub:features.key_features"
+    ],
+    "by_cause.feasibility.model_uncertain": [
+      "sub:feasibility.can_be_made"
+    ],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.artifact_reference": [],
+    "by_cause.*.outside_own_section": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.shared.artifact_reference": [],
+    "low_information_row": [],
+    "cold_start.ideas": [
+      "sub:ideas.two_distinct"
+    ],
+    "cold_start.features": [
+      "sub:features.key_features"
+    ],
+    "cold_start.feasibility": [
+      "sub:feasibility.can_be_made"
+    ],
+    "ideas.missing.anchor_na": [
+      "sub:ideas.two_distinct"
+    ],
+    "ideas.uncertain.anchor_na": [],
+    "ideas.reason_codes.template_echo": [],
+    "ideas.reason_codes.label_only": [],
+    "ideas.reason_codes.variant_only": [],
+    "ideas.reason_codes.existing_product_as_idea": [],
+    "features.missing.anchor_satisfied": [
+      "sub:features.key_features"
+    ],
+    "features.uncertain.anchor_satisfied": [],
+    "features.missing.anchor_unsatisfied": [
+      "sub:features.key_features"
+    ],
+    "features.uncertain.anchor_unsatisfied": [],
+    "features.reason_codes.template_echo": [],
+    "features.reason_codes.label_only": [],
+    "features.reason_codes.rating_only": [],
+    "feasibility.missing.anchor_satisfied": [
+      "sub:feasibility.can_be_made"
+    ],
+    "feasibility.uncertain.anchor_satisfied": [],
+    "feasibility.missing.anchor_unsatisfied": [
+      "sub:feasibility.can_be_made"
+    ],
+    "feasibility.uncertain.anchor_unsatisfied": [],
+    "feasibility.reason_codes.template_echo": [],
+    "revise.ideas": [
+      "sub:ideas.two_distinct"
+    ],
+    "revise.features": [
+      "sub:features.key_features"
+    ],
+    "revise.feasibility": [
+      "sub:feasibility.can_be_made"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "criterion_id": "B3",
+  "schema_version": "1.0.0",
+  "content_version": "1",
+  "input_char_limit": 20000,
+  "input_pptx": true,
+  "applied_addenda": [
+    "B3 design result (design agent 2026-11-21, ids fixed): 2 checkpoints, dots 2-2; built under the product owner's 2026-11-21 「我要abcd全部做好」; every open item decided by the content agent (B_build_notes.md)",
+    "Copy status: every student-visible string in this pack is 已授权落地、上线后统一审. None of it is 已批.",
+    "Layer 1: zero absence locks, no rule families, every presence_prior map '0' -> unknown (same as A2-A4)",
+    "Short input threshold 25 words (kickoff ruling C: one number product-wide)",
+    "No coherence check (same as A2-A4): no coherence scope is declared and the scan prompt asks for a null project frame",
+    "input_pptx: the slide-upload switch A3 added to CriterionSchema (already in the schema)",
+    "display.hint_template*: the board's own still-missing frame, same six keys as A3/A4 (already in the schema)",
+    "No parts_note: the picker line counts every registered board against Criterion A's four parts (lib/chrome.ts), so a B board declares none (registry_patch.md)"
+  ],
+  "display": {
+    "label_en": "B3 · Chosen Design",
+    "label_zh": "B3 · Chosen Design（选定的设计）",
+    "subtitle_en": "Present the final chosen design and justify its selection.",
+    "subtitle_zh": "呈现最终选定的设计，并论证为什么选它。",
+    "artifact_en": "Chosen Design",
+    "artifact_zh": "选定的设计",
+    "unit_noun_en": "checkpoint",
+    "unit_noun_zh": "检查点",
+    "provenance_en": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion B, third strand. The two checkpoints are this tool's breakdown of it.",
+    "provenance_zh": "页面最上面那句标准，译自官方 MYP Design 指南里标准 B 的第三条目标；两个检查点是本工具按这一条拆出来的。",
+    "based_on_en": "Based on the official MYP Design assessment criteria, Criterion B.",
+    "based_on_zh": "依据官方 MYP Design 评估标准 B。",
+    "genre_note_en": "A few paragraphs or a decision table both work; text inside a screenshot can't be read.",
+    "genre_note_zh": "写成几段话还是决策表都行，截图里的字读不到。",
+    "no_pack_en": "For this part, the check uses the official criteria only for now; this tool doesn't have teachers' requirements for this part yet.",
+    "no_pack_zh": "这一部分暂时只按官方标准检查，本工具还没有收录老师在这一部分的要求。",
+    "coverage_note_en": "A green tick only means that item is written down, not that it's written well. Even an all-green checklist isn't your teacher's judgment, and this tool can't tell how fully your reasons argue for the design.",
+    "coverage_note_zh": "清单上的绿勾只说明那一样写到了，不说明写得好；全部变绿，也不代表老师的评判。理由论证得够不够充分，本工具判不了。",
+    "limits_note_en": "This tool can't tell whether the chosen design really meets your specification, or whether the finished product will meet it. It can't read images, renderings, model screenshots, photos, handwriting or scans either.",
+    "limits_note_zh": "本工具看不出：选定的设计是不是真的满足规格，做出来的产品最后有没有达到规格。图片、效果图、建模截图、照片、手写和扫描件里的内容，本工具也读不到。",
+    "tab_title_en": "EduBridge — B3 Quick Check",
+    "tab_title_zh": "EduBridge — B3 快速检查",
+    "page_description_en": "Checks your chosen design and the reasons for it for IB MYP Design Criterion B: what it covers, quoted from your own words, and what isn't confirmed yet.",
+    "page_description_zh": "检查你选定的设计和选它的理由（IB MYP Design 评估标准 B）：写到了的引你自己的原话为证，也说出哪些还没能确认。",
+    "degraded_note_en": "AI checking didn't run this time, so this part's checkpoints couldn't be checked. Scan again later.",
+    "degraded_note_zh": "AI 检查这次没能用上，这一部分的检查点都没能检查。稍后再扫描一次。",
+    "solid_dots_when_satisfied": true,
+    "dot_names_inline": true,
+    "zh_in_draft_zh": "草稿里还有中文的回答，交之前记得自己把它写成英文。",
+    "zh_in_draft_en": "Part of your draft is still in Chinese. Write it in English yourself before you hand it in.",
+    "pointer_notice_zh": "扫描的那份草稿里有一行提到了本工具打不开的东西：“{line}”。这里只读得到文字；选定设计那部分要是在那里面，就把它的文字复制进来。",
+    "pointer_notice_en": "One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your chosen design part is in there, copy its text in.",
+    "char_limit_note_zh": "每次扫描最多读取前 20,000 个字符。",
+    "truncation_notice_zh": "贴进来的内容超过 20,000 个字符，扫描最多只判断前 20,000 个。选定设计那部分要是在这之后，就只把那部分贴进来。",
+    "draft_too_long_zh": "草稿超过 20,000 个字符了。下次扫描最多只判断前 20,000 个。",
+    "char_limit_note_en": "A scan reads at most the first 20,000 characters.",
+    "truncation_notice_en": "Your paste is longer than 20,000 characters, so a scan will judge at most the first 20,000. If your chosen design part comes after that, paste only that part.",
+    "draft_too_long_en": "Your draft is over 20,000 characters. The next scan will judge at most the first 20,000.",
+    "hint_template_en": "Still missing: {parts}. Answer again, or put it in the chosen design part of your draft.",
+    "hint_template_any_en": "Still missing (any one will do): {parts}. Answer again, or put it in the chosen design part of your draft.",
+    "hint_template_mixed_en": "Still missing: {parts}; and any one of {group}. Answer again, or put it in the chosen design part of your draft.",
+    "hint_template_zh": "还差：{parts}。再答一次，或者写进草稿里选定设计那一段。",
+    "hint_template_any_zh": "还差（任写一样就行）：{parts}。再答一次，或者写进草稿里选定设计那一段。",
+    "hint_template_mixed_zh": "还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿里选定设计那一段。"
+  },
+  "naming_policy": {
+    "forbidden_display_strings": [
+      "Design Brief",
+      "设计任务书",
+      "scoring point",
+      "评分点",
+      "rubric level",
+      "5/5",
+      "0/5",
+      "detailed",
+      "independently",
+      "with some guidance",
+      "with minimal guidance",
+      "guidance",
+      "详细",
+      "独立",
+      "指导",
+      "fully and critically",
+      "critically",
+      "批判"
+    ],
+    "note": "Design Brief is strand A iv and stays banned on B3 (it opens only on A4). The band words (detailed, independently, guidance, fully and critically, critically and their Chinese) are not judged by this tool and must not appear in student-visible B3 strings; nor may the teacher's scale words (high, med, medium, low, scale, 打分, and on this board 8/10, ticks, crosses, 星级) appear in question stems, clauses, checkpoint names or dot labels. Feedback lines may name ratings and totals when they say what was detected (rating_only), and the coverage line says 绿勾, so 勾 cannot be on this list (same as A3). Nothing reads this list at run time; the red-line test reads it per pack. Never render internal state names."
+  },
+  "detection_policy": {
+    "layer1_may_assign": [
+      "missing"
+    ],
+    "layer1_may_not_assign": [
+      "satisfied",
+      "uncertain"
+    ],
+    "layer1_default_when_absence_unproven": "unknown",
+    "layer2_required_for": [
+      "satisfied",
+      "uncertain"
+    ],
+    "span_grounding_required_for": [
+      "satisfied"
+    ],
+    "verified_by_code": [
+      "evidence_span must appear as a normalized substring of student_text, else downgrade satisfied -> uncertain",
+      "answer path: a satisfied answer needs a verbatim span from ONE answer, else missing with span_verification_failed"
+    ],
+    "short_input_bypass": {
+      "token_threshold": 25,
+      "action": "skip Layer 2 entirely; every checkpoint not carried or skipped is missing, and its row shows the board's low_information_row (no checkpoint has an absence proof on this board)"
+    }
+  },
+  "internal_states": {
+    "enum": [
+      "satisfied",
+      "uncertain",
+      "missing"
+    ],
+    "display_label_en": {
+      "satisfied": "Complete",
+      "uncertain": "Partly complete",
+      "missing": "Not yet"
+    },
+    "display_label_zh": {
+      "satisfied": "已完成",
+      "uncertain": "完成了一部分",
+      "missing": "还没完成"
+    },
+    "note": "The word 'uncertain' describes the system's confidence, not the student's work. Never show it. B3 reuses A1's three labels word for word (as A2-A4 do); on B3 they are 已授权落地、上线后统一审."
+  },
+  "lexicons": {},
+  "relations": {
+    "chosen": {
+      "role": "subject"
+    },
+    "selection": {
+      "role": "justification",
+      "anchor": "chosen"
+    }
+  },
+  "prompts": {
+    "_note": "Board-specific fragments of both system prompts for B3 (Criterion B, strand iii), written for the B3 design result (2026-11-21). A judgment input: any edit here is a prompt change and needs the B3 scan and answer battles. The chosen design section scope sits in scan.rule_5 and answer.rule_6. This board has no project frame (rule_10 asks for nulls), no source classification and no distinct-span gate.",
+    "header": "IB MYP Design,\nCriterion B, strand iii",
+    "scan": {
+      "intro_scope": "for each of two checkpoints",
+      "definitions_heading": "## THE TWO CHECKPOINTS",
+      "rule_3": "3. Quote, for each checkpoint, the words that satisfy THAT checkpoint. One\n   sentence can serve both checkpoints at once — which design was chosen and\n   why can share a line — so spans for different checkpoints may overlap.\n   Where a checkpoint needs two things, quote the part that shows it best; the\n   rest does not have to be inside the span.",
+      "rule_5": "5. Judge only what is written, and only within the chosen design section: the\n   part of the text that presents the chosen or final design and the reasons\n   for choosing it (a section headed Chosen design, Final design,\n   Justification or Decision matrix, or the whole text when nothing else is\n   pasted with it). Material in another section pasted with it — the design\n   specification, the design ideas, planning drawings, a materials list, an\n   evaluation — does not count; a specification requirement that the reasons\n   themselves write out counts where they write it. Do not infer which design\n   was chosen from the order of the ideas or from the highest total, a reason\n   from a rating, or that a reason refers to the specification because a\n   specification is pasted elsewhere, and do not credit a checkpoint because a\n   competent student would obviously have meant it.",
+      "rule_7": "7. Set reason_code when one of the listed patterns is what keeps THIS\n   checkpoint from being satisfied, otherwise null. When the only shortfall is\n   that something is not written yet, leave it null.\n   Allowed values:\n     chosen:     template_echo | artifact_reference\n     selection:  template_echo | rating_only | preference_only | generic_spec_claim | evaluation_not_selection | artifact_reference\n\n   template_echo: wording that was already on the template or task sheet is\n   what is offered for this checkpoint — a page title or heading (Chosen\n   Design, Final Design, Justification), a fill-in sentence left unfilled (\"I\n   chose design __ because __\"), an empty decision table (Criteria / Weight /\n   Idea 1 / Idea 2 / Idea 3 / Total), a Yes / No tick box (\"Does it meet the\n   specification?\"), an instruction addressed to the reader, or wording from\n   the assessment criteria. Set it only when such wording is in the text.\n   rating_only: on the selection checkpoint, ratings or totals from a decision\n   table are what is offered — numbers against headings, ticks or crosses,\n   stars — with no words saying why the design was chosen. A rating with a\n   reason written next to it is judged by the reason and is not this pattern.\n   preference_only: on the selection checkpoint, liking the design is the only\n   reason offered (\"I like it best\", \"it looks the best\"), with nothing tied\n   to what the design has to do.\n   generic_spec_claim: on the selection checkpoint, the specification is\n   invoked without saying which requirement — \"it meets all my\n   specifications\", \"it meets criterion 3\" with nothing about what that\n   criterion says.\n   evaluation_not_selection: on the selection checkpoint, results of testing\n   the made product, or an evaluation of how it turned out, are offered as the\n   reasons for choosing it.\n\n   artifact_reference: this is a TEXT-ONLY scan. A mention of a screenshot,\n   photo, image or attachment (\"my final design is in the screenshot\", \"see\n   the attached slide\"), or a bare link given in place of the text, cannot be\n   verified here. Never mark a checkpoint \"satisfied\" on the basis of such a\n   mention alone — at most \"uncertain\" with reason_code \"artifact_reference\".\n   Text DESCRIBING what it contains is judged as text, normally. NARROW: this\n   code is for material whose CONTENT sits outside the text. A link or a named\n   source whose substance IS stated in the text is not an artifact reference.\n   Reserve artifact_reference for screenshots, photos, images, attachments and\n   bare links.",
+      "rule_9": "9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.\n   Ask: does the student's own writing contain material of the KIND this\n   checkpoint asks for? If it does, the verdict is at least \"uncertain\", even\n   when that material falls short. \"missing\" means the student's own writing\n   contains nothing of that kind AT ALL. Naming which idea was chosen with no\n   features is still about the chosen design; a preference is still a reason\n   given; \"it meets all my specifications\" is still a reason. Each definition\n   above says which material keeps that checkpoint at \"uncertain\" and which\n   leaves it \"missing\"; apply those sentences as written. Wording that was\n   already on the template or task sheet is not the student's own writing; a\n   rating or total in a decision table (a number against a heading, a tick, a\n   cross or stars) is not material of any kind on this board, and results of\n   testing the made product are not reasons for choosing it.\n   SCOPE: this rule decides only the boundary between \"missing\" and\n   \"uncertain\". The boundary between \"uncertain\" and \"satisfied\" is untouched\n   by it — rule 6's tie-break still governs that one.",
+      "rule_10": "10. project_frame and frame_link. This board does not check whether the parts\n   of a chosen design section belong to one project. Set\n   project_frame.user_span and project_frame.problem_span to null, and set\n   every frame_link to \"unclear\". Neither affects any verdict.",
+      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     chosen:     sub:chosen.which_one\n                 sub:chosen.key_features\n     selection:  sub:selection.reasons\n                 sub:selection.against_spec\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
+      "rule_8": "8. There is no source classification on this board.",
+      "entries_rule": "exactly two entries, in the order above",
+      "examples": "The verdict objects below omit \"sub_elements\" for readability. It is still\nrequired in your output — include it in every verdict, per rule 11.\n\n### Example 1\n\nstudent_text:\n\"Chosen Design\nI chose design __ because __\nCriteria / Weight / Idea 1 / Idea 2 / Idea 3 / Total\nDoes it meet the specification? Yes / No\"\n\nlayer1_priors: { chosen: unknown, selection: unknown }\n\noutput:\n{\"criterion_id\":\"B3\",\"verdicts\":[\n{\"checkpoint_id\":\"chosen\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"selection\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[],\"missing\":[\"chosen\",\"selection\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"chosen\",\"next_question_id\":null}\n\nNote: every line is template wording — a heading, a fill-in sentence left\nunfilled, the headings of an empty decision table and a tick-box row. None of\nit is the student's own writing, so both checkpoints are \"missing\" with\nreason_code \"template_echo\".\n\n### Example 2\n\nstudent_text:\n\"Final design: Idea 2\nDecision matrix totals: Idea 1 = 14, Idea 2 = 18\nI chose Idea 2 because I like it best.\"\n\nlayer1_priors: { chosen: unknown, selection: unknown }\n\noutput:\n{\"criterion_id\":\"B3\",\"verdicts\":[\n{\"checkpoint_id\":\"chosen\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"selection\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":\"preference_only\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[\"chosen\",\"selection\"],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"chosen\",\"next_question_id\":null}\n\nNote: the text says which idea was chosen but nothing about its parts,\nmaterials or use, so chosen is \"uncertain\". The totals give no reason, and the\nonly reason written is liking it, so selection is \"uncertain\" with reason_code\n\"preference_only\".\n\n### Example 3\n\nstudent_text:\n\"My chosen design\nI chose Idea 2, the roll-up neoprene pouch, and added the chamois flap from Idea 1 over the channels. Each reed slides into its own channel between two rows of rivets and the pouch closes with a velcro tab.\nI chose it because it is lighter than the balsa block and it will not split if it is dropped. My specification says the case must fit in the accessory compartment of an oboe case, at most 11 x 5 x 3 cm, and the rolled pouch is about 10 x 4 x 3 cm.\"\n\nlayer1_priors: { chosen: unknown, selection: unknown }\n\noutput:\n{\"criterion_id\":\"B3\",\"verdicts\":[\n{\"checkpoint_id\":\"chosen\",\"verdict\":\"satisfied\",\"evidence_span\":\"I chose Idea 2, the roll-up neoprene pouch, and added the chamois flap from Idea 1 over the channels\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"selection\",\"verdict\":\"satisfied\",\"evidence_span\":\"My specification says the case must fit in the accessory compartment of an oboe case, at most 11 x 5 x 3 cm, and the rolled pouch is about 10 x 4 x 3 cm\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[\"chosen\",\"selection\"],\"uncertain\":[],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":null,\"next_question_id\":null}\n\nNote: the first sentence says which design was chosen and what was combined\ninto it, and the next gives its parts and how it closes. Three reasons are\ngiven: it is lighter, it will not split, and it fits the size requirement,\nwhich is written out with how the pouch meets it."
+    },
+    "answer": {
+      "rule_5": "5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the\n   object, not the sentence. A fragment takes its meaning from the question it\n   answers and must be read inside it:\n     asked which design was chosen, \"the neoprene pouch\" names it;\n     asked how the design meets a requirement, \"the limit is 11 cm and it\n     is 10 cm long\" says how it meets that requirement.\n   This is interpretation of what the student said, NOT generosity about what\n   they meant. A fragment supplies exactly what the question asked for and\n   nothing more: \"the neoprene pouch\" names the chosen design and gives no\n   reason for choosing it.",
+      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: a reason given in the first and the specification requirement it\n   meets named in the second together make one reason tied to the\n   specification. Earlier answers are not superseded by later ones. Where a\n   definition counts what the draft's chosen design section already states,\n   read only that part of the draft, never another section pasted with it.",
+      "signals_preamble": "The fields below are classifications, not verdicts. The host applies each\npolicy deterministically. Report what you see and leave your verdict to\nrules 1-6.",
+      "rule_7": "7. reason_code — the named way this answer falls short, or null. Use only a\n   code from THIS checkpoint's list; anything else is discarded:\n     chosen:     artifact_reference\n     selection:  artifact_reference\n\n   artifact_reference: this is a TEXT-ONLY tool. A mention of a screenshot,\n   photo, image or attachment (\"my final design is in the screenshot\", \"see\n   the attached slide\"), or a bare link given in place of an answer, cannot be\n   verified here. Text DESCRIBING what it contains is judged as text,\n   normally. NARROW: this code is for material whose CONTENT sits outside the\n   answer. A link or a named source whose substance IS stated is not an\n   artifact reference. Reserve it for screenshots, photos, images, attachments\n   and bare links.",
+      "rule_8": "8. frame_link — this board does not check whether answers belong to one\n   project. Set \"unclear\". It affects nothing.",
+      "rule_9": "9. There is no source classification on this board.",
+      "rule_10": "10. sub_elements — which parts of THIS checkpoint the answers now supply. Use\n   only the ids listed in the request. Mark each \"present\", \"absent\", or\n   \"unclear\". Judge them ACROSS ALL the answers shown, per rule 6. An id that\n   names how many things are needed counts the things the draft's chosen\n   design section already states together with those the answers add. These\n   never decide the verdict; rules 1-6 do. An answer that supplies one part\n   marks that part present and leaves the others absent — that is the point of\n   the field, and understating it makes the student re-answer something they\n   have already given."
+    }
+  },
+  "judgment_rules": {
+    "answer_artifact_words": [
+      "screenshot",
+      "screen shot",
+      "photo",
+      "picture",
+      "image",
+      "attach",
+      "link",
+      "http",
+      "www.",
+      "截图",
+      "照片",
+      "图片",
+      "图",
+      "附件",
+      "链接"
+    ],
+    "artifact_policy": [
+      "chosen",
+      "selection"
+    ],
+    "answer_reason_codes": {
+      "chosen": [
+        "artifact_reference"
+      ],
+      "selection": [
+        "artifact_reference"
+      ]
+    },
+    "template_echo_after_base": true,
+    "satisfied_needs_present_dots": [
+      "chosen",
+      "selection"
+    ],
+    "section_gate": {
+      "own_parts": [
+        "b3"
+      ],
+      "other_parts": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1",
+        "b2",
+        "b4",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "d1",
+        "d2",
+        "d3",
+        "d4"
+      ],
+      "own_names": [
+        "chosen design",
+        "the chosen design",
+        "my chosen design",
+        "final design",
+        "my final design",
+        "final chosen design",
+        "the final chosen design",
+        "present the final chosen design",
+        "present the chosen design",
+        "justification",
+        "justification of the chosen design",
+        "decision matrix",
+        "选定的设计",
+        "选定设计",
+        "最终设计",
+        "选择理由",
+        "决策表"
+      ],
+      "other_names": [
+        "design specification",
+        "design specifications",
+        "my design specification",
+        "the design specification",
+        "develop a design specification",
+        "develops a design specification",
+        "develops design specifications",
+        "develops detailed design specifications",
+        "design requirements",
+        "specification",
+        "specifications",
+        "success criteria",
+        "my success criteria",
+        "设计规格",
+        "规格",
+        "成功标准",
+        "design ideas",
+        "design idea",
+        "my design ideas",
+        "initial ideas",
+        "initial design ideas",
+        "develop a range of feasible design ideas",
+        "present a range of feasible design ideas",
+        "设计构想",
+        "初步构想",
+        "planning drawings",
+        "planning drawing",
+        "planning diagrams",
+        "planning drawings and requirements",
+        "working drawings",
+        "materials list",
+        "list of materials",
+        "parts list",
+        "cutting list",
+        "requirements for making",
+        "requirements for the creation",
+        "materials and tools",
+        "tools and equipment",
+        "规划图",
+        "材料清单",
+        "零件清单",
+        "制作要求",
+        "工具和设备",
+        "testing methods",
+        "testing method",
+        "test methods",
+        "evaluation",
+        "测试方法",
+        "评价"
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "chosen",
+      "order": 1,
+      "weight": 3,
+      "anchor": null,
+      "name_en": "Your Chosen Design",
+      "name_zh": "选定的设计",
+      "estimated_minutes": 2,
+      "why_it_matters_en": "Saying which design you chose, and what its key features are, shows what you're actually going to make.",
+      "why_it_matters_zh": "写清选了哪个设计、它有哪些关键特征，才看得出你到底要做什么。",
+      "student_description_en": "Which of your ideas you chose in the end, or what you combined them into, and its key features: its main parts, materials, or how it's used.",
+      "student_description_zh": "你最后选定的是哪个构想（或者把哪几个合成了什么），以及它的关键特征：主要部分、材料，或者怎么用。",
+      "satisfied_test_en": "Within the chosen design section, the student says which design they chose in the end: one of their ideas, named or described, or what several ideas were combined into. AND the key features of that chosen design are written in words: its main parts, what it is made of, or how it is used or works. One sentence may do both, and a chosen design described by its features also says which design was chosen. Quote the words that say which design was chosen, with its features when they share a sentence. On the answer path, the student's answers count as part of the chosen design section, together with what the draft's section already states. These do not count: a heading (\"Final design\", \"Chosen design\") with a sketch and no words; \"see sketch\" or a caption; several ideas still presented as options, with none chosen; praise with nothing about the design's parts, materials or use (\"it is the best one\"); ratings or totals in a decision table; template headings or fill-in sentences left unfilled (\"I chose design __ because __\"); instructions addressed to the reader; criteria wording. If the student's own writing says which design was chosen but gives none of its key features, or describes features while several ideas are still left open, the checkpoint is uncertain. If it does neither — only headings, captions, ratings, prompts or nothing — the checkpoint is missing.",
+      "definition": "chosen — Within the chosen design section, the student says which design they\n  chose in the end: one of their ideas, named or described, or what several\n  ideas were combined into.\n  AND the key features of that chosen design are written in words: its main\n  parts, what it is made of, or how it is used or works. One sentence may do\n  both, and a chosen design described by its features also says which design\n  was chosen. Quote the words that say which design was chosen, with its\n  features when they share a sentence.\n  On the answer path, the student's answers count as part of the chosen design\n  section, together with what the draft's section already states.\n  These do not count: a heading (\"Final design\", \"Chosen design\") with a\n  sketch and no words; \"see sketch\" or a caption; several ideas still\n  presented as options, with none chosen; praise with nothing about the\n  design's parts, materials or use (\"it is the best one\"); ratings or totals\n  in a decision table; template headings or fill-in sentences left unfilled\n  (\"I chose design __ because __\"); instructions addressed to the reader;\n  criteria wording.\n  If the student's own writing says which design was chosen but gives none of\n  its key features, or describes features while several ideas are still left\n  open, the checkpoint is uncertain. If it does neither — only headings,\n  captions, ratings, prompts or nothing — the checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand iii. Y1 objective \"present the chosen design\", 3-4 \"states the key features of the chosen design\", 5-6 \"stating the key features\", 7-8 \"describing the key features\"; Y3 objective \"present the chosen design\"; guide objectives (pp.8-9) \"present the final chosen design\". Which design and its key features are two dots: a student can name the choice and give no features (B3 design result). A combined design counts as the choice."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading (Chosen Design, Final Design, Justification), a fill-in sentence left unfilled ('I chose design __ because __'), an empty decision table (Criteria / Weight / Idea 1 / Idea 2 / Idea 3 / Total), a Yes / No tick box ('Does it meet the specification?'), an instruction addressed to the reader, or wording from the assessment criteria",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): the headings, the fill-in sentence, an empty decision table, the tick-box row. An empty template or decision table must light nothing; a tick or a score alone counts for nothing. Its copy may say only that template, task-sheet or criteria wording was found."
+          }
+        ]
+      },
+      "question_set": "chosen",
+      "sub_elements": [
+        {
+          "id": "sub:chosen.which_one",
+          "weight": 2,
+          "label_en": "which design you chose",
+          "label_zh": "选了哪一个",
+          "note": "Which of the student's ideas was chosen, or what several were combined into. Not a heading with a sketch, or several ideas left open."
+        },
+        {
+          "id": "sub:chosen.key_features",
+          "weight": 1,
+          "label_en": "the chosen design's key features",
+          "label_zh": "选定设计的关键特征",
+          "note": "The chosen design's main parts, materials, or how it is used or works, in typed words. Not 'see sketch' or praise alone."
+        }
+      ]
+    },
+    {
+      "id": "selection",
+      "order": 2,
+      "weight": 4,
+      "anchor": "chosen",
+      "name_en": "Why You Chose It",
+      "name_zh": "为什么选它",
+      "estimated_minutes": 3,
+      "why_it_matters_en": "The criterion asks you to justify your choice against your design specification: reasons that stand up, tied to what the design has to do.",
+      "why_it_matters_zh": "标准要你对照设计规格论证为什么选它：理由要站得住，而且连到设计要做到的要求上。",
+      "student_description_en": "Two or more reasons for choosing this design, and at least one that names a requirement from your design specification and says how the design meets it.",
+      "student_description_zh": "选这个设计的理由，两条或更多，其中至少一条点出设计规格里的一条要求，说清这个设计怎样满足它。",
+      "satisfied_test_en": "Within the chosen design section, at least two specific reasons are given for choosing this design: something the design does or will do well, something it avoids, or how it compares with the other ideas. AND at least one reason names a specific requirement from the design specification, saying what that requirement is, and says how the chosen design meets it. The specification itself need not be pasted: the requirement written out in the reason is judged. Comparing the design with the other ideas counts as a reason but not as naming a requirement. \"It meets all my specifications\" or \"it meets criterion 3\", without what the requirement says, does not name a requirement. Liking the design (\"I like it best\", \"it looks the best\") is a preference, not a reason; how it looks counts when it is tied to a requirement about appearance in the specification. A decision table that gives only ratings or totals, with no words saying why, gives no reasons; a table whose rows are specification requirements, with words saying on which of them the chosen design did best, gives reasons and names requirements. Quote the reason that names a specification requirement as the span when there is one. On the answer path, the student's answers count as part of the chosen design section, together with what the draft's section already states. These do not count as reasons for choosing: results of testing the made product, or an evaluation of how it turned out; template headings, fill-in sentences, empty decision tables or Yes / No tick boxes left unfilled; instructions addressed to the reader; criteria wording. If the student's own writing gives fewer than two reasons, or reasons none of which names a requirement from the specification (only comparisons with other ideas, \"it meets all my specifications\", a criterion number alone), or only preferences, the checkpoint is uncertain. If it gives no reason at all — only ratings or totals, test results, headings, tick boxes, prompts or nothing — the checkpoint is missing.",
+      "definition": "selection — Within the chosen design section, at least two specific reasons\n  are given for choosing this design: something the design does or will do\n  well, something it avoids, or how it compares with the other ideas.\n  AND at least one reason names a specific requirement from the design\n  specification, saying what that requirement is, and says how the chosen\n  design meets it. The specification itself need not be pasted: the\n  requirement written out in the reason is judged.\n  Comparing the design with the other ideas counts as a reason but not as\n  naming a requirement. \"It meets all my specifications\" or \"it meets\n  criterion 3\", without what the requirement says, does not name a\n  requirement. Liking the design (\"I like it best\", \"it looks the best\") is a\n  preference, not a reason; how it looks counts when it is tied to a\n  requirement about appearance in the specification. A decision table that\n  gives only ratings or totals, with no words saying why, gives no reasons; a\n  table whose rows are specification requirements, with words saying on which\n  of them the chosen design did best, gives reasons and names requirements.\n  Quote the reason that names a specification requirement as the span when\n  there is one.\n  On the answer path, the student's answers count as part of the chosen design\n  section, together with what the draft's section already states.\n  These do not count as reasons for choosing: results of testing the made\n  product, or an evaluation of how it turned out; template headings, fill-in\n  sentences, empty decision tables or Yes / No tick boxes left unfilled;\n  instructions addressed to the reader; criteria wording.\n  If the student's own writing gives fewer than two reasons, or reasons none\n  of which names a requirement from the specification (only comparisons with\n  other ideas, \"it meets all my specifications\", a criterion number alone), or\n  only preferences, the checkpoint is uncertain. If it gives no reason at all\n  — only ratings or totals, test results, headings, tick boxes, prompts or\n  nothing — the checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand iii. Y3 objective \"outline the reasons for its selection\", 3-8 \"with reference to the design specification\"; guide objectives (pp.8-9) \"justify its selection\"; Y5 3-8 \"with reference to the design specification\", 7-8 \"justifies fully and critically ... with detailed reference\" (not judged). Command term justify: give valid reasons or evidence. Plural reasons: at least two (architect default 1). A comparison with other ideas is a reason, not a reference to the specification (architect default 2); a decision table's numbers alone are not reasons (architect default 3)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading (Chosen Design, Final Design, Justification), a fill-in sentence left unfilled ('I chose design __ because __'), an empty decision table (Criteria / Weight / Idea 1 / Idea 2 / Idea 3 / Total), a Yes / No tick box ('Does it meet the specification?'), an instruction addressed to the reader, or wording from the assessment criteria",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): the headings, the fill-in sentence, an empty decision table, the tick-box row. An empty template or decision table must light nothing; a tick or a score alone counts for nothing. Its copy may say only that template, task-sheet or criteria wording was found."
+          },
+          {
+            "id": "rating_only",
+            "rule": "model-judged, no layer-1 family (documentation only): ratings or totals from a decision table are what is offered — numbers against headings, ticks or crosses, stars — with no words saying why the design was chosen",
+            "reason_code": "rating_only",
+            "note": "Design result (决策表只有分数不算, architect default 3; same code as A3). A rating is not material of any kind on this board, so missing with this code."
+          },
+          {
+            "id": "preference_only",
+            "rule": "model-judged, no layer-1 family (documentation only): liking the design is the only reason offered ('I like it best', 'it looks the best'), with nothing tied to what the design has to do",
+            "reason_code": "preference_only",
+            "note": "Design result: justify needs valid reasons. Presence-first: a preference is still a reason given, so uncertain with this code."
+          },
+          {
+            "id": "generic_spec_claim",
+            "rule": "model-judged, no layer-1 family (documentation only): the specification is invoked without saying which requirement — 'it meets all my specifications', 'it meets criterion 3' with nothing about what that criterion says",
+            "reason_code": "generic_spec_claim",
+            "note": "Design result: single-scan B3 rarely has the specification pasted, so a bare claim or a bare number cannot be checked. Uncertain with this code."
+          },
+          {
+            "id": "evaluation_not_selection",
+            "rule": "model-judged, no layer-1 family (documentation only): results of testing the made product, or an evaluation of how it turned out, are offered as the reasons for choosing it",
+            "reason_code": "evaluation_not_selection",
+            "note": "Design result: strand D ii material in the chosen design section. Test results are not reasons for choosing, so missing with this code when nothing else is given."
+          }
+        ]
+      },
+      "question_set": "selection",
+      "sub_elements": [
+        {
+          "id": "sub:selection.reasons",
+          "weight": 2,
+          "label_en": "reasons you chose it",
+          "label_zh": "选它的理由",
+          "note": "At least two specific reasons for choosing this design (what it does well, avoids, or how it compares), counted across the draft and the answers. Not preferences alone, ratings, or test results."
+        },
+        {
+          "id": "sub:selection.against_spec",
+          "weight": 1,
+          "label_en": "a reason tied to your specification",
+          "label_zh": "对照设计规格的理由",
+          "note": "At least one reason writes out a specific requirement from the design specification and says how the chosen design meets it. Not 'meets all my specifications' or a criterion number alone.",
+          "student_open_note_zh": "对照设计规格，说的是点出设计规格里具体的哪一条要求，再说选定的设计怎样满足它。",
+          "student_open_note_en": "Tied to your specification means naming one requirement from your design specification and saying how the chosen design meets it."
+        }
+      ]
+    }
+  ],
+  "task_layer": {
+    "input_guidance_en": "Paste the part of your work about your chosen design and why you chose it. If it's a table, open the original file it's in and copy the text in the table, or use “Choose a .pptx file” for slides.",
+    "input_guidance_zh": "把作业里讲选定的设计、为什么选它的那部分文字粘贴进来。如果是表格，就打开表格所在的原文件，复制表格里的文字；PPT 也能点「选一个 PPT 文件」直接读。"
+  },
+  "orchestration": {
+    "fuse_newly_lit_only": true
+  }
+}

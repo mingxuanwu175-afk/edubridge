@@ -19,7 +19,7 @@ import type { AnalysisResult } from "@/lib/types";
 
 const QUOTE = "I will measure ten desks in my classroom";
 
-function satisfiedRowHtml(lang: "en" | "zh", board: "A1" | "A2" | "A3" | "A4" = "A2") {
+function satisfiedRowHtml(lang: "en" | "zh", board: "A1" | "A2" | "A3" | "A4" | "B1" | "B2" | "B3" | "B4" = "A2") {
   const pack = getContentPack(board)!;
   const ui = getUiCopy(lang);
   const result: AnalysisResult = structuredClone(runMockScan(pack, QUOTE, {}, lang));
@@ -48,7 +48,7 @@ function satisfiedRowHtml(lang: "en" | "zh", board: "A1" | "A2" | "A3" | "A4" = 
 
 describe("the quote caption (A2 fix round 2, V8)", () => {
   it("Chinese: no space between the caption and the quote, on both boards", () => {
-    for (const board of ["A1", "A2", "A3", "A4"] as const) {
+    for (const board of ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4"] as const) {
       const html = satisfiedRowHtml("zh", board);
       expect(html).toContain(`${getUiCopy("zh").checklist.evidence_prefix}<mark`);
       expect(html).not.toContain(`${getUiCopy("zh").checklist.evidence_prefix} <mark`);

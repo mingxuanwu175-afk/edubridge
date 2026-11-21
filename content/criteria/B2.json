@@ -1,0 +1,499 @@
+{
+  "criterion_id": "B2",
+  "schema_version": "1.0.0",
+  "content_version": "1",
+  "input_char_limit": 20000,
+  "input_pptx": true,
+  "applied_addenda": [
+    "B2 design result (design agent 2026-11-21, ids fixed): 3 checkpoints, dots 1-1-1; built under the product owner's 2026-11-21 「我要abcd全部做好」; every open item decided by the content agent (B_build_notes.md)",
+    "Copy status: every student-visible string in this pack is 已授权落地、上线后统一审. None of it is 已批.",
+    "Layer 1: zero absence locks, no rule families, every presence_prior map '0' -> unknown (same as A2-A4)",
+    "Short input threshold 25 words (kickoff ruling C: one number product-wide)",
+    "No coherence check (same as A2-A4): no coherence scope is declared and the scan prompt asks for a null project frame",
+    "input_pptx: the slide-upload switch A3 added to CriterionSchema (already in the schema)",
+    "display.hint_template*: the board's own still-missing frame, same six keys as A3/A4 (already in the schema)",
+    "No parts_note: the picker line counts every registered board against Criterion A's four parts (lib/chrome.ts), so a B board declares none (registry_patch.md)"
+  ],
+  "display": {
+    "label_en": "B2 · Design Ideas",
+    "label_zh": "B2 · Design Ideas（设计构想）",
+    "subtitle_en": "Develop a range of feasible design ideas which can be correctly interpreted by others.",
+    "subtitle_zh": "想出一系列可行的设计构想，别人看了能正确理解。",
+    "artifact_en": "Design Ideas",
+    "artifact_zh": "设计构想",
+    "unit_noun_en": "checkpoint",
+    "unit_noun_zh": "检查点",
+    "provenance_en": "The criterion sentence at the top of the page is quoted from the official MYP Design guide: the objectives for Criterion B, second strand. The three checkpoints are this tool's breakdown of the part of it that can be checked in writing.",
+    "provenance_zh": "页面最上面那句标准，译自官方 MYP Design 指南里标准 B 的第二条目标；三个检查点是本工具按这一条里能从文字判断的部分拆出来的。",
+    "based_on_en": "Based on the official MYP Design assessment criteria, Criterion B.",
+    "based_on_zh": "依据官方 MYP Design 评估标准 B。",
+    "genre_note_en": "This part reads only the words you type. Notes drawn on your sketches can't be read; to have them checked, type their words in as well.",
+    "genre_note_zh": "这一部分只读你打出来的字。画在草图上的标注读不到；想让标注也算进来，把标注的文字另外打出来贴进来。",
+    "no_pack_en": "For this part, the check uses the official criteria only for now; this tool doesn't have teachers' requirements for this part yet.",
+    "no_pack_zh": "这一部分暂时只按官方标准检查，本工具还没有收录老师在这一部分的要求。",
+    "coverage_note_en": "A green tick only means that item is written down, not that it's written well. This part is mostly judged on sketches and drawings, and this tool doesn't look at them at all: an all-green checklist only means the written side of your ideas is there, and it isn't your teacher's judgment.",
+    "coverage_note_zh": "清单上的绿勾只说明那一样写到了，不说明写得好。这一部分官方主要看草图和效果图，本工具完全没看图：全部变绿只说明构想的文字说明写到了，也不代表老师的评判。",
+    "limits_note_en": "This tool can't read sketches, renderings, model screenshots, photos, handwriting, scans or notes drawn on a picture. It can't tell whether your drawings are clear enough for others to understand, whether the way you present them suits the task, whether the ideas can really be made, or whether they're your own.",
+    "limits_note_zh": "草图、效果图、建模截图、照片、手写、扫描件和画在图上的标注，本工具都读不到。本工具也看不出：图画得清不清楚、别人能不能看懂，表现方式合不合适，构想是不是真的做得出来，是不是你自己想的。",
+    "tab_title_en": "EduBridge — B2 Quick Check",
+    "tab_title_zh": "EduBridge — B2 快速检查",
+    "page_description_en": "Checks the written side of your design ideas for IB MYP Design Criterion B: what it covers, quoted from your own words, and what isn't confirmed yet.",
+    "page_description_zh": "检查你的设计构想的文字部分（IB MYP Design 评估标准 B）：写到了的引你自己的原话为证，也说出哪些还没能确认。",
+    "degraded_note_en": "AI checking didn't run this time, so this part's checkpoints couldn't be checked. Scan again later.",
+    "degraded_note_zh": "AI 检查这次没能用上，这一部分的检查点都没能检查。稍后再扫描一次。",
+    "solid_dots_when_satisfied": true,
+    "dot_names_inline": true,
+    "zh_in_draft_zh": "草稿里还有中文的回答，交之前记得自己把它写成英文。",
+    "zh_in_draft_en": "Part of your draft is still in Chinese. Write it in English yourself before you hand it in.",
+    "pointer_notice_zh": "扫描的那份草稿里有一行提到了本工具打不开的东西：“{line}”。这里只读得到文字；构想要是在那里面，就把它的文字打出来贴进来。",
+    "pointer_notice_en": "One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your ideas are in there, type their words in.",
+    "char_limit_note_zh": "每次扫描最多读取前 20,000 个字符。",
+    "truncation_notice_zh": "贴进来的内容超过 20,000 个字符，扫描最多只判断前 20,000 个。设计构想要是在这之后，就只把设计构想那部分贴进来。",
+    "draft_too_long_zh": "草稿超过 20,000 个字符了。下次扫描最多只判断前 20,000 个。",
+    "char_limit_note_en": "A scan reads at most the first 20,000 characters.",
+    "truncation_notice_en": "Your paste is longer than 20,000 characters, so a scan will judge at most the first 20,000. If your design ideas come after that, paste only the design ideas.",
+    "draft_too_long_en": "Your draft is over 20,000 characters. The next scan will judge at most the first 20,000.",
+    "hint_template_en": "Still missing: {parts}. Answer again, or put it in the design ideas in your draft.",
+    "hint_template_any_en": "Still missing (any one will do): {parts}. Answer again, or put it in the design ideas in your draft.",
+    "hint_template_mixed_en": "Still missing: {parts}; and any one of {group}. Answer again, or put it in the design ideas in your draft.",
+    "hint_template_zh": "还差：{parts}。再答一次，或者写进草稿里的设计构想。",
+    "hint_template_any_zh": "还差（任写一样就行）：{parts}。再答一次，或者写进草稿里的设计构想。",
+    "hint_template_mixed_zh": "还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿里的设计构想。"
+  },
+  "naming_policy": {
+    "forbidden_display_strings": [
+      "Design Brief",
+      "设计任务书",
+      "scoring point",
+      "评分点",
+      "rubric level",
+      "5/5",
+      "0/5",
+      "detailed",
+      "independently",
+      "with some guidance",
+      "with minimal guidance",
+      "guidance",
+      "详细",
+      "独立",
+      "指导"
+    ],
+    "note": "Design Brief is strand A iv and stays banned on B2 (it opens only on A4). The band words (detailed, independently, guidance and their Chinese) are not judged by this tool and must not appear in student-visible B2 strings; nor may the teacher's scale words (high, med, medium, low, scale, 打分, and on this board 8/10, ticks, crosses, 星级) appear in question stems, clauses, checkpoint names or dot labels. Feedback lines may name ratings, ticks and stars when they say what was detected (rating_only), and the coverage line says 绿勾, so 勾 cannot be on this list (same as A3). 'correctly' / 正确理解 stay off the list because the quoted criterion sentence at the top of the page carries them; no other string uses them. Nothing reads this list at run time; the red-line test reads it per pack. Never render internal state names."
+  },
+  "detection_policy": {
+    "layer1_may_assign": [
+      "missing"
+    ],
+    "layer1_may_not_assign": [
+      "satisfied",
+      "uncertain"
+    ],
+    "layer1_default_when_absence_unproven": "unknown",
+    "layer2_required_for": [
+      "satisfied",
+      "uncertain"
+    ],
+    "span_grounding_required_for": [
+      "satisfied"
+    ],
+    "verified_by_code": [
+      "evidence_span must appear as a normalized substring of student_text, else downgrade satisfied -> uncertain",
+      "answer path: a satisfied answer needs a verbatim span from ONE answer, else missing with span_verification_failed"
+    ],
+    "short_input_bypass": {
+      "token_threshold": 25,
+      "action": "skip Layer 2 entirely; every checkpoint not carried or skipped is missing, and its row shows the board's low_information_row (no checkpoint has an absence proof on this board)"
+    }
+  },
+  "internal_states": {
+    "enum": [
+      "satisfied",
+      "uncertain",
+      "missing"
+    ],
+    "display_label_en": {
+      "satisfied": "Complete",
+      "uncertain": "Partly complete",
+      "missing": "Not yet"
+    },
+    "display_label_zh": {
+      "satisfied": "已完成",
+      "uncertain": "完成了一部分",
+      "missing": "还没完成"
+    },
+    "note": "The word 'uncertain' describes the system's confidence, not the student's work. Never show it. B2 reuses A1's three labels word for word (as A2-A4 do); on B2 they are 已授权落地、上线后统一审."
+  },
+  "lexicons": {},
+  "relations": {
+    "ideas": {
+      "role": "subject"
+    },
+    "features": {
+      "role": "features",
+      "anchor": "ideas"
+    },
+    "feasibility": {
+      "role": "feasibility",
+      "anchor": "ideas"
+    }
+  },
+  "prompts": {
+    "_note": "Board-specific fragments of both system prompts for B2 (Criterion B, strand ii), written for the B2 design result (2026-11-21). A judgment input: any edit here is a prompt change and needs the B2 scan and answer battles. The design ideas scope sits in scan.rule_5 and answer.rule_6. This board has no project frame (rule_10 asks for nulls), no source classification and no distinct-span gate.",
+    "header": "IB MYP Design,\nCriterion B, strand ii",
+    "scan": {
+      "intro_scope": "for each of three checkpoints",
+      "definitions_heading": "## THE THREE CHECKPOINTS",
+      "rule_3": "3. Quote, for each checkpoint, the words that satisfy THAT checkpoint. One\n   sentence about an idea can serve several checkpoints at once — what the\n   idea is, its parts and why it can be made can share one line — so spans for\n   different checkpoints may overlap. Where a checkpoint needs two ideas,\n   quote the part that shows it best; the other idea does not have to be\n   inside the span.",
+      "rule_5": "5. Judge only what is written, and only within the design ideas: the part of\n   the text that presents the student's own design ideas (a section headed as\n   design ideas, initial ideas or concepts, blocks headed Idea 1, Idea 2, or\n   the whole text when nothing else is pasted with them). Material in another\n   section pasted with them — a design specification, an analysis of existing\n   products, the chosen design and the reasons for choosing it, planning\n   drawings, a materials list — does not count. Do not infer an idea from a\n   caption or a sketch title, its features from its name, or that the ideas\n   can be made from how simple they sound, and do not credit a checkpoint\n   because a competent student would obviously have meant it.",
+      "rule_7": "7. Set reason_code when one of the listed patterns is what keeps THIS\n   checkpoint from being satisfied, otherwise null. When the only shortfall is\n   that something is not written yet, leave it null.\n   Allowed values:\n     ideas:        template_echo | label_only | variant_only | existing_product_as_idea | artifact_reference\n     features:     template_echo | label_only | rating_only | artifact_reference\n     feasibility:  template_echo | artifact_reference\n\n   template_echo: wording that was already on the template or task sheet is\n   what is offered for this checkpoint — a page title or heading, an idea box\n   title left unfilled (Idea 1 / Idea 2 / Idea 3, \"Sketch here\"), an\n   annotation prompt (\"Annotate: materials, function, aesthetics,\n   ergonomics\"), a column heading (Pros / Cons, Feasibility), an instruction\n   addressed to the reader, wording from the assessment criteria, or an\n   example idea given by the teacher. Set it only when such wording is in the\n   text.\n   label_only: on the ideas checkpoint, only a label, number or caption is\n   offered for an idea (\"Idea 1\", \"Concept B\", \"see sketch\", a sketch title)\n   with nothing in words about what the idea is; on the features checkpoint,\n   only a pointer to a sketch or picture (\"see sketch\", \"labelled on the\n   drawing\") is offered for an idea's features.\n   variant_only: on the ideas checkpoint, the ideas offered differ only in\n   colour, pattern, decoration or size, so they are one idea.\n   existing_product_as_idea: on the ideas checkpoint, a product someone else\n   has already made — one analysed as an existing product — is offered as one\n   of the student's own design ideas.\n   rating_only: on the features checkpoint, ratings are what is offered — a\n   number score against a heading, ticks or crosses, stars, or scale words —\n   with no part, material or use written. A rating with a feature written next\n   to it is judged by the feature and is not this pattern.\n\n   artifact_reference: this is a TEXT-ONLY scan. A mention of a screenshot,\n   photo, image or attachment (\"my ideas are in the screenshot\", \"see the\n   attached slide\"), or a bare link given in place of the text, cannot be\n   verified here. Never mark a checkpoint \"satisfied\" on the basis of such a\n   mention alone — at most \"uncertain\" with reason_code \"artifact_reference\".\n   Text DESCRIBING what it contains is judged as text, normally. NARROW: this\n   code is for material whose CONTENT sits outside the text. A link or a named\n   source whose substance IS stated in the text is not an artifact reference.\n   Reserve artifact_reference for screenshots, photos, images, attachments and\n   bare links.",
+      "rule_9": "9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.\n   Ask: does the student's own writing contain material of the KIND this\n   checkpoint asks for? If it does, the verdict is at least \"uncertain\", even\n   when that material falls short. \"missing\" means the student's own writing\n   contains nothing of that kind AT ALL. An idea that differs from another\n   only in colour is still a design idea; a product someone else made, offered\n   as an idea, is still something offered as an idea; praise for an idea is\n   still something said about its features; \"these ideas are feasible\" is\n   still something said about making them. Each definition above says which\n   material keeps that checkpoint at \"uncertain\" and which leaves it\n   \"missing\"; apply those sentences as written. Wording that was already on\n   the template or task sheet is not the student's own writing, and a label, a\n   caption or a rating (a number against a heading, a tick, a cross, stars or\n   a scale word) is not material of any kind on this board.\n   SCOPE: this rule decides only the boundary between \"missing\" and\n   \"uncertain\". The boundary between \"uncertain\" and \"satisfied\" is untouched\n   by it — rule 6's tie-break still governs that one.",
+      "rule_10": "10. project_frame and frame_link. This board does not check whether the parts\n   of a set of design ideas belong to one project. Set project_frame.user_span\n   and project_frame.problem_span to null, and set every frame_link to\n   \"unclear\". Neither affects any verdict.",
+      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     ideas:        sub:ideas.two_distinct\n     features:     sub:features.key_features\n     feasibility:  sub:feasibility.can_be_made\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
+      "rule_8": "8. There is no source classification on this board.",
+      "entries_rule": "exactly three entries, in the order above",
+      "examples": "The verdict objects below omit \"sub_elements\" for readability. It is still\nrequired in your output — include it in every verdict, per rule 11.\n\n### Example 1\n\nstudent_text:\n\"Design Ideas\nIdea 1\nIdea 2\nIdea 3\nAnnotate: materials, function, aesthetics, ergonomics\nFeasibility:\"\n\nlayer1_priors: { ideas: unknown, features: unknown, feasibility: unknown }\n\noutput:\n{\"criterion_id\":\"B2\",\"verdicts\":[\n{\"checkpoint_id\":\"ideas\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"features\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"feasibility\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[],\"missing\":[\"ideas\",\"features\",\"feasibility\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"ideas\",\"next_question_id\":null}\n\nNote: every line is template wording — a heading, empty idea slots, an\nannotation prompt and an empty heading. None of it is the student's own\nwriting, so all three checkpoints are \"missing\" with reason_code\n\"template_echo\".\n\n### Example 2\n\nstudent_text:\n\"Initial ideas\nIdea 1: a balsa block with six channels, one reed in each channel.\nIdea 2: the same balsa block, painted blue.\nThese ideas are feasible.\"\n\nlayer1_priors: { ideas: unknown, features: unknown, feasibility: unknown }\n\noutput:\n{\"criterion_id\":\"B2\",\"verdicts\":[\n{\"checkpoint_id\":\"ideas\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":\"variant_only\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"features\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"feasibility\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[\"ideas\",\"features\",\"feasibility\"],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"ideas\",\"next_question_id\":null}\n\nNote: the second idea is the first one in another colour, so there is only one\nidea: ideas is \"uncertain\" with reason_code \"variant_only\". The balsa block\nand its channels are the key features of that one idea only, so features is\n\"uncertain\". The last line says the ideas are feasible but gives no reason, so\nfeasibility is \"uncertain\".\n\n### Example 3\n\nstudent_text:\n\"Design ideas for a reed case for the orchestra's oboe players\nIdea 1: a balsa block with six channels cut into it. Each reed lies in its own channel, and a chamois flap folds over so the tips never touch.\nIdea 2: a roll-up neoprene pouch. Each reed slides into its own channel between two rows of rivets, and the pouch rolls up and closes with a velcro tab.\nBoth ideas only use balsa, chamois, neoprene and velcro from the design room cupboard and the rivet setter I learned to use last term, so I can make either one in the three weeks we have.\"\n\nlayer1_priors: { ideas: unknown, features: unknown, feasibility: unknown }\n\noutput:\n{\"criterion_id\":\"B2\",\"verdicts\":[\n{\"checkpoint_id\":\"ideas\",\"verdict\":\"satisfied\",\"evidence_span\":\"Idea 2: a roll-up neoprene pouch\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"features\",\"verdict\":\"satisfied\",\"evidence_span\":\"Each reed slides into its own channel between two rows of rivets, and the pouch rolls up and closes with a velcro tab\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"feasibility\",\"verdict\":\"satisfied\",\"evidence_span\":\"Both ideas only use balsa, chamois, neoprene and velcro from the design room cupboard and the rivet setter I learned to use last term\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[\"ideas\",\"features\",\"feasibility\"],\"uncertain\":[],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":null,\"next_question_id\":null}\n\nNote: two ideas solve the problem in different ways, a block with channels and\na pouch that rolls up. Each is given its parts and how it is used; quoting one\nis enough. The last sentence gives materials, a tool, a skill and the time as\nthe reason both ideas can be made."
+    },
+    "answer": {
+      "rule_5": "5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the\n   object, not the sentence. A fragment takes its meaning from the question it\n   answers and must be read inside it:\n     asked what an idea is made of, \"balsa with six channels\" states its\n     key features;\n     asked why the ideas can be made, \"only neoprene and the rivet setter,\n     three weeks\" gives what makes them possible.\n   This is interpretation of what the student said, NOT generosity about what\n   they meant. A fragment supplies exactly what the question asked for and\n   nothing more: \"balsa with six channels\" gives one idea's features and\n   states no second idea.",
+      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: an idea stated in the first and a second idea stated in the next\n   together make two ideas. Earlier answers are not superseded by later ones.\n   Where a definition counts what the draft's design ideas already state, read\n   only the part of the draft that is the design ideas, never another section\n   pasted with them.",
+      "signals_preamble": "The fields below are classifications, not verdicts. The host applies each\npolicy deterministically. Report what you see and leave your verdict to\nrules 1-6.",
+      "rule_7": "7. reason_code — the named way this answer falls short, or null. Use only a\n   code from THIS checkpoint's list; anything else is discarded:\n     ideas:        artifact_reference\n     features:     artifact_reference\n     feasibility:  artifact_reference\n\n   artifact_reference: this is a TEXT-ONLY tool. A mention of a screenshot,\n   photo, image or attachment (\"my ideas are in the sketch\", \"see the attached\n   slide\"), or a bare link given in place of an answer, cannot be verified\n   here. Text DESCRIBING what it contains is judged as text, normally. NARROW:\n   this code is for material whose CONTENT sits outside the answer. A link or\n   a named source whose substance IS stated is not an artifact reference.\n   Reserve it for screenshots, photos, images, attachments and bare links.",
+      "rule_8": "8. frame_link — this board does not check whether answers belong to one\n   project. Set \"unclear\". It affects nothing.",
+      "rule_9": "9. There is no source classification on this board.",
+      "rule_10": "10. sub_elements — which parts of THIS checkpoint the answers now supply. Use\n   only the ids listed in the request. Mark each \"present\", \"absent\", or\n   \"unclear\". Judge them ACROSS ALL the answers shown, per rule 6. An id that\n   names how many things are needed counts the things the draft's design ideas\n   already states together with those the answers add. These never decide the\n   verdict; rules 1-6 do. An answer that supplies one part marks that part\n   present and leaves the others absent — that is the point of the field, and\n   understating it makes the student re-answer something they have already\n   given."
+    }
+  },
+  "judgment_rules": {
+    "answer_artifact_words": [
+      "screenshot",
+      "screen shot",
+      "photo",
+      "picture",
+      "image",
+      "attach",
+      "link",
+      "http",
+      "www.",
+      "截图",
+      "照片",
+      "图片",
+      "图",
+      "附件",
+      "链接"
+    ],
+    "artifact_policy": [
+      "ideas",
+      "features",
+      "feasibility"
+    ],
+    "answer_reason_codes": {
+      "ideas": [
+        "artifact_reference"
+      ],
+      "features": [
+        "artifact_reference"
+      ],
+      "feasibility": [
+        "artifact_reference"
+      ]
+    },
+    "answer_miss_clears": [
+      "sub:ideas.two_distinct",
+      "sub:features.key_features",
+      "sub:feasibility.can_be_made"
+    ],
+    "template_echo_after_base": true,
+    "satisfied_needs_present_dots": [
+      "ideas",
+      "features",
+      "feasibility"
+    ],
+    "section_gate": {
+      "own_parts": [
+        "b2"
+      ],
+      "other_parts": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1",
+        "b3",
+        "b4",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "d1",
+        "d2",
+        "d3",
+        "d4"
+      ],
+      "own_names": [
+        "design ideas",
+        "design idea",
+        "my design ideas",
+        "initial ideas",
+        "initial design ideas",
+        "develop a range of feasible design ideas",
+        "present a range of feasible design ideas",
+        "ideas",
+        "idea",
+        "concepts",
+        "concept",
+        "设计构想",
+        "初步构想",
+        "构想"
+      ],
+      "other_names": [
+        "analysis of existing products",
+        "existing product analysis",
+        "existing products analysis",
+        "analysis of similar products",
+        "分析现有产品",
+        "现有产品分析",
+        "design brief",
+        "my design brief",
+        "the design brief",
+        "research findings",
+        "research summary",
+        "设计说明",
+        "设计简报",
+        "研究发现",
+        "研究总结",
+        "design specification",
+        "design specifications",
+        "my design specification",
+        "the design specification",
+        "develop a design specification",
+        "develops a design specification",
+        "develops design specifications",
+        "develops detailed design specifications",
+        "design requirements",
+        "specification",
+        "specifications",
+        "success criteria",
+        "my success criteria",
+        "设计规格",
+        "规格",
+        "成功标准",
+        "chosen design",
+        "the chosen design",
+        "my chosen design",
+        "final design",
+        "my final design",
+        "final chosen design",
+        "the final chosen design",
+        "present the final chosen design",
+        "present the chosen design",
+        "justification",
+        "justification of the chosen design",
+        "decision matrix",
+        "选定的设计",
+        "选定设计",
+        "最终设计",
+        "选择理由",
+        "决策表",
+        "planning drawings",
+        "planning drawing",
+        "planning diagrams",
+        "planning drawings and requirements",
+        "working drawings",
+        "materials list",
+        "list of materials",
+        "parts list",
+        "cutting list",
+        "requirements for making",
+        "requirements for the creation",
+        "materials and tools",
+        "tools and equipment",
+        "规划图",
+        "材料清单",
+        "零件清单",
+        "制作要求",
+        "工具和设备"
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "ideas",
+      "order": 1,
+      "weight": 3,
+      "anchor": null,
+      "name_en": "Different Design Ideas",
+      "name_zh": "几个不同的构想",
+      "estimated_minutes": 3,
+      "why_it_matters_en": "Coming up with more than one different idea gives you a real choice before you make anything.",
+      "why_it_matters_zh": "想出不止一个不同的构想，动手之前才有真正可选的方案。",
+      "student_description_en": "Two or more design ideas of your own, each said in words, that solve the problem in different ways.",
+      "student_description_zh": "你自己想出的设计构想，两个或更多，每个用文字说清是什么，解决问题的办法各不相同。",
+      "satisfied_test_en": "Within the design ideas, at least two design ideas of the student's own are stated in words: each says what the idea is, enough to tell how it would solve the problem (its form, how it is built or how it works). The ideas must be different ways of solving the problem: a different form, structure or way of working. Ideas that differ only in colour, pattern, decoration or size are one idea. Annotations drawn on a sketch cannot be read here; only typed words count. The ideas may sit far apart (one per slide or box): read all the design ideas together, and quote the words that state one idea as the span. On the answer path, the student's answers count as part of the design ideas, together with the ideas the draft already states. These do not count as a stated idea: a label, number or caption alone (\"Idea 1\", \"Concept B\", \"see sketch\"); ratings, ticks or stars; requirements that every design must meet (a specification); template headings or prompts left unfilled (Idea 1 / Idea 2 / Idea 3, \"Sketch here\", \"Annotate: materials, function, aesthetics, ergonomics\"); instructions addressed to the reader; wording from the assessment criteria; an example idea given by the teacher. If the student's own writing states only one idea (also when only the final chosen design is presented), or ideas that differ only in colour, pattern or size, or reaches two ideas only by counting a product that someone else has already made, the checkpoint is uncertain. If it states no idea at all — only labels, captions, ratings, headings, prompts, criteria wording or nothing — the checkpoint is missing.",
+      "definition": "ideas — Within the design ideas, at least two design ideas of the student's\n  own are stated in words: each says what the idea is, enough to tell how it\n  would solve the problem (its form, how it is built or how it works).\n  The ideas must be different ways of solving the problem: a different form,\n  structure or way of working. Ideas that differ only in colour, pattern,\n  decoration or size are one idea. Annotations drawn on a sketch cannot be\n  read here; only typed words count. The ideas may sit far apart (one per\n  slide or box): read all the design ideas together, and quote the words that\n  state one idea as the span.\n  On the answer path, the student's answers count as part of the design ideas,\n  together with the ideas the draft already states.\n  These do not count as a stated idea: a label, number or caption alone (\"Idea\n  1\", \"Concept B\", \"see sketch\"); ratings, ticks or stars; requirements that\n  every design must meet (a specification); template headings or prompts left\n  unfilled (Idea 1 / Idea 2 / Idea 3, \"Sketch here\", \"Annotate: materials,\n  function, aesthetics, ergonomics\"); instructions addressed to the reader;\n  wording from the assessment criteria; an example idea given by the teacher.\n  If the student's own writing states only one idea (also when only the final\n  chosen design is presented), or ideas that differ only in colour, pattern or\n  size, or reaches two ideas only by counting a product that someone else has\n  already made, the checkpoint is uncertain. If it states no idea at all —\n  only labels, captions, ratings, headings, prompts, criteria wording or\n  nothing — the checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand ii. Y1 objective \"present feasible design ideas\", Y1 3-4 \"presents more than one design idea\"; Y3 objective \"present a range of feasible design ideas\"; guide objectives (pp.8-9) \"develop a range of feasible design ideas which can be correctly interpreted by others\". At least two (B2 design result, same reading as A3's 'a range'); a range means different ideas, so colour, pattern or size variants are one idea (architect default 3). Existing products belong to strand A iii."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, an idea slot or box title left unfilled (Idea 1 / Idea 2 / Idea 3, 'Sketch here'), an annotation prompt ('Annotate: materials, function, aesthetics, ergonomics'), a column heading (Pros / Cons, Feasibility), an instruction addressed to the reader, wording from the assessment criteria, or an example idea given by the teacher",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): empty Idea 1 / Idea 2 / Idea 3 boxes, annotation prompts, Pros / Cons columns, a 'Feasibility' heading, 'Sketch here'. An empty template, or only captions and 'see sketch', must light nothing. Its copy may say only that template, task-sheet or criteria wording was found."
+          },
+          {
+            "id": "label_only",
+            "rule": "model-judged, no layer-1 family (documentation only): only a label, number or caption is offered for an idea ('Idea 1', 'Concept B', 'see sketch', a sketch title) with nothing in words about what the idea is",
+            "reason_code": "label_only",
+            "note": "Design result (只有图题和'见图'): the ideas sit in sketches and the text holds only their captions. Not an idea of any kind, so missing with this code; the paste-box line tells the student to type the annotations in (architect default 1)."
+          },
+          {
+            "id": "variant_only",
+            "rule": "model-judged, no layer-1 family (documentation only): the ideas offered differ only in colour, pattern, decoration or size, so they are one idea",
+            "reason_code": "variant_only",
+            "note": "Design result (只换颜色、图案、大小算一个构想, architect default 3). Presence-first: a variant is still an idea, so uncertain with this code."
+          },
+          {
+            "id": "existing_product_as_idea",
+            "rule": "model-judged, no layer-1 family (documentation only): a product someone else has already made (one analysed in strand A iii) is offered as one of the student's own design ideas",
+            "reason_code": "existing_product_as_idea",
+            "note": "Design result: the mirror of A3's own_idea_as_product. Presence-first: still something offered as an idea, so uncertain with this code."
+          }
+        ]
+      },
+      "question_set": "ideas",
+      "sub_elements": [
+        {
+          "id": "sub:ideas.two_distinct",
+          "weight": 1,
+          "label_en": "different design ideas",
+          "label_zh": "不同的设计构想",
+          "note": "At least two of the student's own ideas, each said in words, solving the problem in different ways; counted across the draft and the answers. Not captions, colour or size variants, existing products, or only the chosen design.",
+          "student_open_note_zh": "不同的构想，说的是解决问题的办法不一样，不只是颜色、图案或大小不同。",
+          "student_open_note_en": "Different ideas means different ways of solving the problem, not just a different colour, pattern or size."
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "order": 2,
+      "weight": 4,
+      "anchor": "ideas",
+      "name_en": "Key Features",
+      "name_zh": "关键特征",
+      "estimated_minutes": 3,
+      "why_it_matters_en": "Others need to understand each idea. In words, that means saying what its main parts are, what it's made of, or how it's used.",
+      "why_it_matters_zh": "构想要让别人看得懂；在文字里，就是写出它由哪些部分组成、用什么材料、怎么用。",
+      "student_description_en": "The key features of two or more of your ideas: their main parts, materials, or how they're used or work.",
+      "student_description_zh": "两个或更多构想各自的关键特征：主要部分、材料，或者怎么用、怎么起作用。",
+      "satisfied_test_en": "Within the design ideas, for at least two of the student's ideas, the key features are written in words: the main parts it has, what it is made of, or how it is used or how it works. One such feature for each of the two ideas is enough. Annotations drawn on a sketch cannot be read here; only typed words count. Quote one idea's features as the span; the other idea does not have to be inside the span. On the answer path, the student's answers count as part of the design ideas, together with what the draft's design ideas already state. These do not count as key features: \"see sketch\", \"see picture\" or a caption; a rating against a heading (a number score, a tick, a cross, stars or a scale word); praise with nothing about the idea's parts, materials or use (\"looks nice\", \"very practical\"); the features of a product someone else has already made; requirements every design must meet; template headings or prompts left unfilled; instructions addressed to the reader; criteria wording. A rating with a feature written next to it is judged by the feature; the rating neither counts nor counts against it. If the student's own writing gives key features for only one idea, or only praise words about the ideas, the checkpoint is uncertain. If it gives nothing about any idea's parts, materials or use — only idea names, captions, ratings, headings, prompts or nothing — the checkpoint is missing.",
+      "definition": "features — Within the design ideas, for at least two of the student's ideas,\n  the key features are written in words: the main parts it has, what it is\n  made of, or how it is used or how it works. One such feature for each of the\n  two ideas is enough.\n  Annotations drawn on a sketch cannot be read here; only typed words count.\n  Quote one idea's features as the span; the other idea does not have to be\n  inside the span.\n  On the answer path, the student's answers count as part of the design ideas,\n  together with what the draft's design ideas already state.\n  These do not count as key features: \"see sketch\", \"see picture\" or a\n  caption; a rating against a heading (a number score, a tick, a cross, stars\n  or a scale word); praise with nothing about the idea's parts, materials or\n  use (\"looks nice\", \"very practical\"); the features of a product someone else\n  has already made; requirements every design must meet; template headings or\n  prompts left unfilled; instructions addressed to the reader; criteria\n  wording. A rating with a feature written next to it is judged by the\n  feature; the rating neither counts nor counts against it.\n  If the student's own writing gives key features for only one idea, or only\n  praise words about the ideas, the checkpoint is uncertain. If it gives\n  nothing about any idea's parts, materials or use — only idea names,\n  captions, ratings, headings, prompts or nothing — the checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand ii. Y1 3-4 \"labels key features\", 7-8 \"outlines the key features\"; Y3 3-6 \"explains key features\", 7-8 \"annotation\"; Y5 \"annotation\", 7-8 \"detailed annotation\" (not judged). The written half of \"can be (correctly) interpreted by others\"; drawings and notes drawn on images are not read (limits line). Covers at least two ideas, because every idea in the range has to be understood (B2 design result)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, an idea slot or box title left unfilled (Idea 1 / Idea 2 / Idea 3, 'Sketch here'), an annotation prompt ('Annotate: materials, function, aesthetics, ergonomics'), a column heading (Pros / Cons, Feasibility), an instruction addressed to the reader, wording from the assessment criteria, or an example idea given by the teacher",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): empty Idea 1 / Idea 2 / Idea 3 boxes, annotation prompts, Pros / Cons columns, a 'Feasibility' heading, 'Sketch here'. An empty template, or only captions and 'see sketch', must light nothing. Its copy may say only that template, task-sheet or criteria wording was found."
+          },
+          {
+            "id": "label_only",
+            "rule": "model-judged, no layer-1 family (documentation only): only a pointer to a sketch or picture, or a caption, is offered for an idea's features ('see sketch', 'see picture', 'labelled on the drawing')",
+            "reason_code": "label_only",
+            "note": "Design result: annotations drawn on a sketch cannot be read. Not features of any kind, so missing with this code."
+          },
+          {
+            "id": "rating_only",
+            "rule": "model-judged, no layer-1 family (documentation only): ratings are what is offered for this checkpoint — a number score against a heading, ticks or crosses, stars, or scale words — with no part, material or use written. A rating with a feature next to it is judged by the feature and is not this pattern",
+            "reason_code": "rating_only",
+            "note": "Design result (打分不算, same as A3). A rating is not material of any kind on this board, so a row offering only ratings is missing with this code."
+          }
+        ]
+      },
+      "question_set": "features",
+      "sub_elements": [
+        {
+          "id": "sub:features.key_features",
+          "weight": 1,
+          "label_en": "the ideas' key features",
+          "label_zh": "构想的关键特征",
+          "note": "For at least two ideas, their main parts, materials, or how they are used or work, in typed words. Not 'see sketch', ratings, praise, or an existing product's features."
+        }
+      ]
+    },
+    {
+      "id": "feasibility",
+      "order": 3,
+      "weight": 3,
+      "anchor": "ideas",
+      "name_en": "Why It Can Be Made",
+      "name_zh": "为什么做得出来",
+      "estimated_minutes": 2,
+      "why_it_matters_en": "A feasible idea is one that's possible to make in the time given, with the tools and facilities available. Saying why shows your ideas can really be made.",
+      "why_it_matters_zh": "可行的构想，是在规定时间里、用手边的工具和设施做得出来的构想；写出靠什么做得出来，才看得出它不只是想法。",
+      "student_description_en": "Why your ideas can be made: the time, tools, materials or skills you have that make them possible. One sentence covering all your ideas is enough.",
+      "student_description_zh": "你的构想靠什么做得出来：时间、工具、材料或你会的技能。一句话说全部构想也行。",
+      "satisfied_test_en": "Within the design ideas, the student says why the ideas can be made: the time available, the tools, machines, materials or facilities they have, or skills they have, given as the reason the ideas can be made. One of these is enough. The reason must cover at least two of the ideas: one statement about all of them counts, and so do reasons given idea by idea for two of them. A reason given for only one idea does not cover the range. Quote the words that give the reason as the span. On the answer path, the student's answers count as part of the design ideas, together with what the draft's design ideas already state. These do not count: saying only that the ideas are feasible, possible or can be made, with no reason; how good, useful or attractive an idea is; a material or tool named only as part of an idea, with nothing about being able to make it (that is a feature, not a reason); template headings or prompts left unfilled (\"Feasibility:\"); instructions addressed to the reader; criteria wording. If the student's own writing says the ideas can be made but gives no reason, or gives a reason for only one idea, the checkpoint is uncertain. If nothing is said about making the ideas at all — only headings, prompts, criteria wording or nothing — the checkpoint is missing.",
+      "definition": "feasibility — Within the design ideas, the student says why the ideas can be\n  made: the time available, the tools, machines, materials or facilities they\n  have, or skills they have, given as the reason the ideas can be made. One of\n  these is enough.\n  The reason must cover at least two of the ideas: one statement about all of\n  them counts, and so do reasons given idea by idea for two of them. A reason\n  given for only one idea does not cover the range. Quote the words that give\n  the reason as the span.\n  On the answer path, the student's answers count as part of the design ideas,\n  together with what the draft's design ideas already state.\n  These do not count: saying only that the ideas are feasible, possible or can\n  be made, with no reason; how good, useful or attractive an idea is; a\n  material or tool named only as part of an idea, with nothing about being\n  able to make it (that is a feature, not a reason); template headings or\n  prompts left unfilled (\"Feasibility:\"); instructions addressed to the\n  reader; criteria wording.\n  If the student's own writing says the ideas can be made but gives no reason,\n  or gives a reason for only one idea, the checkpoint is uncertain. If nothing\n  is said about making the ideas at all — only headings, prompts, criteria\n  wording or nothing — the checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand ii, \"feasible\" in all three year sets. Notes for criterion B (guide p.46): a feasible idea is one the student can create within the allocated time with the tools and facilities available to them. The tool cannot see feasibility unless it is written, so the reason is its own dot (architect default 2); one statement may cover the whole range (B2 design result)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, an idea slot or box title left unfilled (Idea 1 / Idea 2 / Idea 3, 'Sketch here'), an annotation prompt ('Annotate: materials, function, aesthetics, ergonomics'), a column heading (Pros / Cons, Feasibility), an instruction addressed to the reader, wording from the assessment criteria, or an example idea given by the teacher",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): empty Idea 1 / Idea 2 / Idea 3 boxes, annotation prompts, Pros / Cons columns, a 'Feasibility' heading, 'Sketch here'. An empty template, or only captions and 'see sketch', must light nothing. Its copy may say only that template, task-sheet or criteria wording was found."
+          }
+        ]
+      },
+      "question_set": "feasibility",
+      "sub_elements": [
+        {
+          "id": "sub:feasibility.can_be_made",
+          "weight": 1,
+          "label_en": "why they can be made",
+          "label_zh": "做得出来的依据",
+          "note": "Time, tools, materials, facilities or skills given as the reason the ideas can be made, covering at least two ideas (one statement for all counts). 'They are feasible' alone does not.",
+          "student_open_note_zh": "做得出来的依据，说的是时间、工具、材料或你会的技能里，靠哪一样做得出来。",
+          "student_open_note_en": "Why they can be made means which of time, tools, materials or skills you have makes them possible to make."
+        }
+      ]
+    }
+  ],
+  "task_layer": {
+    "input_guidance_en": "Paste the design ideas part of your work: the words you wrote about each idea. If they're in slides, copy the text, or use “Choose a .pptx file”.",
+    "input_guidance_zh": "把作业里设计构想那部分的文字粘贴进来，也就是你给每个构想写的字。构想在 PPT 里的话，复制里面的文字，也能点「选一个 PPT 文件」直接读。"
+  },
+  "orchestration": {
+    "fuse_newly_lit_only": true
+  }
+}

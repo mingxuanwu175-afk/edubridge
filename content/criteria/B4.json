@@ -1,0 +1,365 @@
+{
+  "criterion_id": "B4",
+  "schema_version": "1.0.0",
+  "content_version": "1",
+  "input_char_limit": 20000,
+  "input_pptx": true,
+  "applied_addenda": [
+    "B4 design result (design agent 2026-11-21, ids fixed): 1 checkpoint, dots 2; built under the product owner's 2026-11-21 「我要abcd全部做好」; every open item decided by the content agent (B_build_notes.md)",
+    "Copy status: every student-visible string in this pack is 已授权落地、上线后统一审. None of it is 已批.",
+    "Layer 1: zero absence locks, no rule families, every presence_prior map '0' -> unknown (same as A2-A4)",
+    "Short input threshold 25 words (kickoff ruling C: one number product-wide)",
+    "No coherence check (same as A2-A4): no coherence scope is declared and the scan prompt asks for a null project frame",
+    "input_pptx: the slide-upload switch A3 added to CriterionSchema (already in the schema)",
+    "display.hint_template*: the board's own still-missing frame, same six keys as A3/A4 (already in the schema)",
+    "No parts_note: the picker line counts every registered board against Criterion A's four parts (lib/chrome.ts), so a B board declares none (registry_patch.md)"
+  ],
+  "display": {
+    "label_en": "B4 · Planning and Requirements",
+    "label_zh": "B4 · Planning and Requirements（规划图和制作要求）",
+    "subtitle_en": "Develop accurate planning drawings/diagrams and outline requirements for the creation of the chosen solution.",
+    "subtitle_zh": "画出准确的规划图，并概述制作选定方案的要求。",
+    "artifact_en": "Planning and Requirements",
+    "artifact_zh": "规划图和制作要求",
+    "unit_noun_en": "checkpoint",
+    "unit_noun_zh": "检查点",
+    "provenance_en": "The criterion sentence at the top of the page is quoted from the official MYP Design assessment criteria, Criterion B, fourth strand. This tool checks only its second half, the requirements for making, as one checkpoint.",
+    "provenance_zh": "页面最上面那句标准，译自官方 MYP Design 评估标准里标准 B 的第四条。本工具只查它的后一半：制作要求，拆成一个检查点。",
+    "based_on_en": "Based on the official MYP Design assessment criteria, Criterion B.",
+    "based_on_zh": "依据官方 MYP Design 评估标准 B。",
+    "genre_note_en": "A table, a list or steps all work. Planning drawings and other pictures can't be read.",
+    "genre_note_zh": "写成表格、清单还是步骤都行。规划图和别的图片读不到。",
+    "no_pack_en": "For this part, the check uses the official criteria only for now; this tool doesn't have teachers' requirements for this part yet.",
+    "no_pack_zh": "这一部分暂时只按官方标准检查，本工具还没有收录老师在这一部分的要求。",
+    "coverage_note_en": "Half of this part is planning drawings, and this tool doesn't check them: an all-green checklist only means the requirements for making are written down. A green tick doesn't mean they're written well, and it isn't your teacher's judgment.",
+    "coverage_note_zh": "这一条官方一半是规划图，本工具没判：全部变绿只说明制作要求写到了。绿勾不说明写得好，也不代表老师的评判。",
+    "limits_note_en": "This tool doesn't read planning drawings at all, so it can't tell whether your views, part, assembly, exploded or cutting drawings, navigation maps, layouts or storyboards are drawn or accurate; nor can it read images, photos, handwriting, scans, or sizes and notes on a picture. It can't tell whether your materials and tools are enough or right either.",
+    "limits_note_zh": "规划图本工具一张都不读：三视图、部件图、装配图、爆炸图、裁切图、导航图、界面布局、故事板，画没画、准不准都判不了；图片、照片、手写、扫描件和画在图上的尺寸、标注也读不到。材料和工具够不够、对不对，本工具也看不出。",
+    "tab_title_en": "EduBridge — B4 Quick Check",
+    "tab_title_zh": "EduBridge — B4 快速检查",
+    "page_description_en": "Checks the requirements for making your chosen design for IB MYP Design Criterion B: what it covers, quoted from your own words, and what isn't confirmed yet.",
+    "page_description_zh": "检查你制作选定设计的要求（IB MYP Design 评估标准 B）：写到了的引你自己的原话为证，也说出哪些还没能确认。",
+    "degraded_note_en": "AI checking didn't run this time, so this part's checkpoints couldn't be checked. Scan again later.",
+    "degraded_note_zh": "AI 检查这次没能用上，这一部分的检查点都没能检查。稍后再扫描一次。",
+    "solid_dots_when_satisfied": true,
+    "dot_names_inline": true,
+    "zh_in_draft_zh": "草稿里还有中文的回答，交之前记得自己把它写成英文。",
+    "zh_in_draft_en": "Part of your draft is still in Chinese. Write it in English yourself before you hand it in.",
+    "pointer_notice_zh": "扫描的那份草稿里有一行提到了本工具打不开的东西：“{line}”。这里只读得到文字；材料和工具要是写在那里面，就把文字复制进来。",
+    "pointer_notice_en": "One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your materials and tools are listed in there, copy the text in.",
+    "char_limit_note_zh": "每次扫描最多读取前 20,000 个字符。",
+    "truncation_notice_zh": "贴进来的内容超过 20,000 个字符，扫描最多只判断前 20,000 个。制作要求要是在这之后，就只把那部分贴进来。",
+    "draft_too_long_zh": "草稿超过 20,000 个字符了。下次扫描最多只判断前 20,000 个。",
+    "char_limit_note_en": "A scan reads at most the first 20,000 characters.",
+    "truncation_notice_en": "Your paste is longer than 20,000 characters, so a scan will judge at most the first 20,000. If your requirements for making come after that, paste only that part.",
+    "draft_too_long_en": "Your draft is over 20,000 characters. The next scan will judge at most the first 20,000.",
+    "hint_template_en": "Still missing: {parts}. Answer again, or put it in the requirements for making in your draft.",
+    "hint_template_any_en": "Still missing (any one will do): {parts}. Answer again, or put it in the requirements for making in your draft.",
+    "hint_template_mixed_en": "Still missing: {parts}; and any one of {group}. Answer again, or put it in the requirements for making in your draft.",
+    "hint_template_zh": "还差：{parts}。再答一次，或者写进草稿里的制作要求。",
+    "hint_template_any_zh": "还差（任写一样就行）：{parts}。再答一次，或者写进草稿里的制作要求。",
+    "hint_template_mixed_zh": "还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿里的制作要求。"
+  },
+  "naming_policy": {
+    "forbidden_display_strings": [
+      "Design Brief",
+      "设计任务书",
+      "scoring point",
+      "评分点",
+      "rubric level",
+      "5/5",
+      "0/5",
+      "detailed",
+      "independently",
+      "with some guidance",
+      "with minimal guidance",
+      "guidance",
+      "详细",
+      "独立",
+      "指导"
+    ],
+    "note": "Design Brief is strand A iv and stays banned on B4 (it opens only on A4). The band words (detailed, independently, guidance and their Chinese) are not judged by this tool and must not appear in student-visible B4 strings; nor may the teacher's scale words (high, med, medium, low, scale, 打分) appear in question stems, clauses, checkpoint names or dot labels. 'accurate' / 准确 stay off this list: the quoted criterion sentence at the top of the page carries them, and the limits line says the drawings' accuracy isn't judged; no question, checkpoint name or dot label uses them. Nothing reads this list at run time; the red-line test reads it per pack. Never render internal state names."
+  },
+  "detection_policy": {
+    "layer1_may_assign": [
+      "missing"
+    ],
+    "layer1_may_not_assign": [
+      "satisfied",
+      "uncertain"
+    ],
+    "layer1_default_when_absence_unproven": "unknown",
+    "layer2_required_for": [
+      "satisfied",
+      "uncertain"
+    ],
+    "span_grounding_required_for": [
+      "satisfied"
+    ],
+    "verified_by_code": [
+      "evidence_span must appear as a normalized substring of student_text, else downgrade satisfied -> uncertain",
+      "answer path: a satisfied answer needs a verbatim span from ONE answer, else missing with span_verification_failed"
+    ],
+    "short_input_bypass": {
+      "token_threshold": 25,
+      "action": "skip Layer 2 entirely; every checkpoint not carried or skipped is missing, and its row shows the board's low_information_row (no checkpoint has an absence proof on this board)"
+    }
+  },
+  "internal_states": {
+    "enum": [
+      "satisfied",
+      "uncertain",
+      "missing"
+    ],
+    "display_label_en": {
+      "satisfied": "Complete",
+      "uncertain": "Partly complete",
+      "missing": "Not yet"
+    },
+    "display_label_zh": {
+      "satisfied": "已完成",
+      "uncertain": "完成了一部分",
+      "missing": "还没完成"
+    },
+    "note": "The word 'uncertain' describes the system's confidence, not the student's work. Never show it. B4 reuses A1's three labels word for word (as A2-A4 do); on B4 they are 已授权落地、上线后统一审."
+  },
+  "lexicons": {},
+  "relations": {
+    "requirements": {
+      "role": "subject"
+    }
+  },
+  "prompts": {
+    "_note": "Board-specific fragments of both system prompts for B4 (Criterion B, strand iv), written for the B4 design result (2026-11-21). A judgment input: any edit here is a prompt change and needs the B4 scan and answer battles. The planning section scope sits in scan.rule_5 and answer.rule_6. This board has no project frame (rule_10 asks for nulls), no source classification and no distinct-span gate.",
+    "header": "IB MYP Design,\nCriterion B, strand iv",
+    "scan": {
+      "intro_scope": "for the one checkpoint below",
+      "definitions_heading": "## THE CHECKPOINT",
+      "rule_3": "3. Quote the words that satisfy the checkpoint. Its materials and its tools\n   may sit on different lines or in different cells: read the whole planning\n   section together, and quote the part that shows it best; the other half\n   does not have to be inside the span.",
+      "rule_5": "5. Judge only what is written, and only within the planning section: the part\n   of the text that gives the planning drawings and the requirements for\n   making the chosen design (a section headed planning drawings, working\n   drawings, materials list, parts list, cutting list, requirements for\n   making, tools and equipment, or the whole text when nothing else is pasted\n   with it). Material in another section pasted with it — the design\n   specification, the design ideas, the chosen design and the reasons for\n   choosing it, a production plan or timeline — does not count. Do not infer a\n   material or a tool from a drawing's name, a step's verb or the kind of\n   product, and do not credit the checkpoint because a competent student would\n   obviously have meant it.",
+      "rule_7": "7. Set reason_code when one of the listed patterns is what keeps the\n   checkpoint from being satisfied, otherwise null. When the only shortfall is\n   that something is not written yet, leave it null.\n   Allowed values:\n     requirements:  template_echo | drawing_reference_only | generic_list | timeline_only | artifact_reference\n\n   template_echo: wording that was already on the template or task sheet is\n   what is offered — a page title or heading, a column heading of an empty\n   materials list or cutting list (Part / Material / Quantity / Size), a\n   heading over blank lines (Tools and equipment, Software), a view label or\n   drawing caption (Front view / Side view / Plan view, Exploded view), an\n   instruction addressed to the reader, or wording from the assessment\n   criteria. Set it only when such wording is in the text.\n   drawing_reference_only: only a pointer to a drawing is offered (\"see\n   drawing\", \"see the orthographic drawing on slide 4\") with no material or\n   tool named in words.\n   generic_list: a general list that does not belong to making this chosen\n   design is offered — every tool in a workshop, safety rules — instead of\n   what this design needs.\n   timeline_only: a timetable of when each step happens is offered (\"Week 1:\n   cut the parts\") that names no material or tool.\n\n   artifact_reference: this is a TEXT-ONLY scan. A mention of a screenshot,\n   photo, image or attachment (\"the materials list is in the screenshot\", \"see\n   the attached slide\"), or a bare link given in place of the text, cannot be\n   verified here. Never mark a checkpoint \"satisfied\" on the basis of such a\n   mention alone — at most \"uncertain\" with reason_code \"artifact_reference\".\n   Text DESCRIBING what it contains is judged as text, normally. NARROW: this\n   code is for material whose CONTENT sits outside the text. A link or a named\n   source whose substance IS stated in the text is not an artifact reference.\n   Reserve artifact_reference for screenshots, photos, images, attachments and\n   bare links.",
+      "rule_9": "9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.\n   Ask: does the student's own writing contain material of the KIND this\n   checkpoint asks for? If it does, the verdict is at least \"uncertain\", even\n   when that material falls short. \"missing\" means the student's own writing\n   contains nothing of that kind AT ALL. A material named without a tool, or a\n   tool without a material, is still a requirement for making; a general\n   workshop list is still a list of tools; a specification requirement about\n   materials is still about what the design will be made from. A timetable\n   that names no material or tool, and a pointer to a drawing, are not\n   requirements for making. Each definition above says which material keeps\n   that checkpoint at \"uncertain\" and which leaves it \"missing\"; apply those\n   sentences as written. Wording that was already on the template or task\n   sheet is not the student's own writing.\n   SCOPE: this rule decides only the boundary between \"missing\" and\n   \"uncertain\". The boundary between \"uncertain\" and \"satisfied\" is untouched\n   by it — rule 6's tie-break still governs that one.",
+      "rule_10": "10. project_frame and frame_link. This board does not check whether the parts\n   of a planning section belong to one project. Set project_frame.user_span\n   and project_frame.problem_span to null, and set every frame_link to\n   \"unclear\". Neither affects any verdict.",
+      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     requirements:  sub:requirements.materials\n                    sub:requirements.tools\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
+      "rule_8": "8. There is no source classification on this board.",
+      "entries_rule": "exactly one entry",
+      "examples": "The verdict objects below omit \"sub_elements\" for readability. It is still\nrequired in your output — include it in every verdict, per rule 11.\n\n### Example 1\n\nstudent_text:\n\"Planning drawings and requirements\nFront view / Side view / Plan view\nExploded view\nPart / Material / Quantity / Size\nTools and equipment:\"\n\nlayer1_priors: { requirements: unknown }\n\noutput:\n{\"criterion_id\":\"B4\",\"verdicts\":[\n{\"checkpoint_id\":\"requirements\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[],\"missing\":[\"requirements\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"requirements\",\"next_question_id\":null}\n\nNote: every line is template wording — a heading, view labels, a drawing\ncaption, the headings of an empty materials list and a heading over nothing.\nNone of it is the student's own writing, so the checkpoint is \"missing\" with\nreason_code \"template_echo\".\n\n### Example 2\n\nstudent_text:\n\"Requirements for making\nMaterials: a 30 x 20 cm piece of neoprene, 12 rivets, a 10 cm velcro tab\nWeek 1: cut the neoprene. Week 2: fix the rivets.\"\n\nlayer1_priors: { requirements: unknown }\n\noutput:\n{\"criterion_id\":\"B4\",\"verdicts\":[\n{\"checkpoint_id\":\"requirements\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[\"requirements\"],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"requirements\",\"next_question_id\":null}\n\nNote: materials are named, but no tool, machine or software is: the timetable\nsays what happens when and names no tool, so the checkpoint is \"uncertain\".\n\n### Example 3\n\nstudent_text:\n\"Materials and tools for the reed pouch\nMaterials: neoprene 30 x 20 cm, 12 rivets, a 10 cm velcro tab, a chamois flap\nTools: an awl, a rivet setter and a hole punch\nStep 1: punch the rivet holes with the hole punch along the cutting plan.\"\n\nlayer1_priors: { requirements: unknown }\n\noutput:\n{\"criterion_id\":\"B4\",\"verdicts\":[\n{\"checkpoint_id\":\"requirements\",\"verdict\":\"satisfied\",\"evidence_span\":\"Tools: an awl, a rivet setter and a hole punch\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[\"requirements\"],\"uncertain\":[],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":null,\"next_question_id\":null}\n\nNote: the materials line names what the pouch is made from and the tools line\nnames what it is made with, both for this design. Quoting the tools line is\nenough; the materials sit on the line above."
+    },
+    "answer": {
+      "rule_5": "5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the\n   object, not the sentence. A fragment takes its meaning from the question it\n   answers and must be read inside it:\n     asked what the chosen design will be made from, \"neoprene and twelve\n     rivets\" names materials;\n     asked what tools are needed, \"an awl and a rivet setter\" names tools.\n   This is interpretation of what the student said, NOT generosity about what\n   they meant. A fragment supplies exactly what the question asked for and\n   nothing more: \"an awl and a rivet setter\" names tools and no material.",
+      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: materials named in the first and tools named in the second\n   together make the requirements for making. Earlier answers are not\n   superseded by later ones. Where a definition counts what the draft's\n   planning section already states, read only that part of the draft, never\n   another section pasted with it.",
+      "signals_preamble": "The fields below are classifications, not verdicts. The host applies each\npolicy deterministically. Report what you see and leave your verdict to\nrules 1-6.",
+      "rule_7": "7. reason_code — the named way this answer falls short, or null. Use only a\n   code from THIS checkpoint's list; anything else is discarded:\n     requirements:  artifact_reference\n\n   artifact_reference: this is a TEXT-ONLY tool. A mention of a screenshot,\n   photo, image or attachment (\"my materials list is in the screenshot\", \"see\n   the attached slide\"), or a bare link given in place of an answer, cannot be\n   verified here. Text DESCRIBING what it contains is judged as text,\n   normally. NARROW: this code is for material whose CONTENT sits outside the\n   answer. A link or a named source whose substance IS stated is not an\n   artifact reference. Reserve it for screenshots, photos, images, attachments\n   and bare links.",
+      "rule_8": "8. frame_link — this board does not check whether answers belong to one\n   project. Set \"unclear\". It affects nothing.",
+      "rule_9": "9. There is no source classification on this board.",
+      "rule_10": "10. sub_elements — which parts of THIS checkpoint the answers now supply. Use\n   only the ids listed in the request. Mark each \"present\", \"absent\", or\n   \"unclear\". Judge them ACROSS ALL the answers shown, per rule 6. An id that\n   names how many things are needed counts the things the draft's planning\n   section already states together with those the answers add. These never\n   decide the verdict; rules 1-6 do. An answer that supplies one part marks\n   that part present and leaves the others absent — that is the point of the\n   field, and understating it makes the student re-answer something they have\n   already given."
+    }
+  },
+  "judgment_rules": {
+    "answer_artifact_words": [
+      "screenshot",
+      "screen shot",
+      "photo",
+      "picture",
+      "image",
+      "attach",
+      "link",
+      "http",
+      "www.",
+      "截图",
+      "照片",
+      "图片",
+      "图",
+      "附件",
+      "链接"
+    ],
+    "artifact_policy": [
+      "requirements"
+    ],
+    "answer_reason_codes": {
+      "requirements": [
+        "artifact_reference"
+      ]
+    },
+    "template_echo_after_base": true,
+    "satisfied_needs_present_dots": [
+      "requirements"
+    ],
+    "section_gate": {
+      "own_parts": [
+        "b4"
+      ],
+      "other_parts": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1",
+        "b2",
+        "b3",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "d1",
+        "d2",
+        "d3",
+        "d4"
+      ],
+      "own_names": [
+        "planning drawings",
+        "planning drawing",
+        "planning diagrams",
+        "planning drawings and requirements",
+        "working drawings",
+        "materials list",
+        "list of materials",
+        "parts list",
+        "cutting list",
+        "requirements for making",
+        "requirements for the creation",
+        "materials and tools",
+        "tools and equipment",
+        "规划图",
+        "材料清单",
+        "零件清单",
+        "制作要求",
+        "工具和设备"
+      ],
+      "other_names": [
+        "design specification",
+        "design specifications",
+        "my design specification",
+        "the design specification",
+        "develop a design specification",
+        "develops a design specification",
+        "develops design specifications",
+        "develops detailed design specifications",
+        "design requirements",
+        "specification",
+        "specifications",
+        "success criteria",
+        "my success criteria",
+        "设计规格",
+        "规格",
+        "成功标准",
+        "design ideas",
+        "design idea",
+        "my design ideas",
+        "initial ideas",
+        "initial design ideas",
+        "develop a range of feasible design ideas",
+        "present a range of feasible design ideas",
+        "ideas",
+        "idea",
+        "concepts",
+        "concept",
+        "设计构想",
+        "初步构想",
+        "构想",
+        "chosen design",
+        "the chosen design",
+        "my chosen design",
+        "final design",
+        "my final design",
+        "final chosen design",
+        "the final chosen design",
+        "present the final chosen design",
+        "present the chosen design",
+        "justification",
+        "justification of the chosen design",
+        "decision matrix",
+        "选定的设计",
+        "选定设计",
+        "最终设计",
+        "选择理由",
+        "决策表",
+        "production plan",
+        "plan of production",
+        "timeline",
+        "制作计划",
+        "时间安排"
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "requirements",
+      "order": 1,
+      "weight": 4,
+      "anchor": null,
+      "name_en": "What You Need to Make It",
+      "name_zh": "制作要求",
+      "estimated_minutes": 3,
+      "why_it_matters_en": "To make your chosen design, you need to know what to make it from and what to make it with.",
+      "why_it_matters_zh": "要把选定的设计做出来，得先清楚用什么做、拿什么做。",
+      "student_description_en": "The materials or parts your chosen design will be made from, and the tools, equipment or software you'll use to make it.",
+      "student_description_zh": "做出选定的设计要用的材料或零件，以及要用的工具、设备或软件。",
+      "satisfied_test_en": "Within the planning section, the requirements for making the chosen design are written in words: the materials, parts, components or ingredients it will be made from (for a digital product, the content it needs: images, text, sound, video or fonts), AND the tools, equipment, machines, software or processes that will be used to make it. At least one of each, named, is enough; sizes and quantities need not be given. The list must belong to making this chosen design. It may be a table, a list, a recipe (its ingredients and utensils count) or steps: materials and tools named inside steps count (\"punch the holes with the hole punch\"). The planning drawings themselves are not judged, even when written as text (a recipe's method, a navigation map written out); only the materials and tools are. Quote the words that name the materials or the tools as the span; the other half does not have to be inside the span. On the answer path, the student's answers count as part of the planning section, together with what the draft's section already states. These do not count: headings, column headings or labels left unfilled (Part / Material / Quantity / Size, Tools and equipment, Software, Cutting list, Front view / Side view / Plan view, Exploded view); \"see drawing\", \"see the orthographic drawing\" or a drawing's caption; a general list that does not belong to this design (every tool in a workshop, safety rules); a timetable of steps or weeks that names no material or tool; specification requirements about materials (\"the materials must be recyclable\"); instructions addressed to the reader; criteria wording. If the student's own writing names materials but no tool, or tools but no material, or gives only a general list or only specification requirements about materials, the checkpoint is uncertain. If it names no material and no tool — only headings, labels, pointers to drawings, a timetable, prompts or nothing — the checkpoint is missing.",
+      "definition": "requirements — Within the planning section, the requirements for making the\n  chosen design are written in words: the materials, parts, components or\n  ingredients it will be made from (for a digital product, the content it\n  needs: images, text, sound, video or fonts), AND the tools, equipment,\n  machines, software or processes that will be used to make it. At least one\n  of each, named, is enough; sizes and quantities need not be given.\n  The list must belong to making this chosen design. It may be a table, a\n  list, a recipe (its ingredients and utensils count) or steps: materials and\n  tools named inside steps count (\"punch the holes with the hole punch\"). The\n  planning drawings themselves are not judged, even when written as text (a\n  recipe's method, a navigation map written out); only the materials and tools\n  are. Quote the words that name the materials or the tools as the span; the\n  other half does not have to be inside the span.\n  On the answer path, the student's answers count as part of the planning\n  section, together with what the draft's section already states.\n  These do not count: headings, column headings or labels left unfilled (Part\n  / Material / Quantity / Size, Tools and equipment, Software, Cutting list,\n  Front view / Side view / Plan view, Exploded view); \"see drawing\", \"see the\n  orthographic drawing\" or a drawing's caption; a general list that does not\n  belong to this design (every tool in a workshop, safety rules); a timetable\n  of steps or weeks that names no material or tool; specification requirements\n  about materials (\"the materials must be recyclable\"); instructions addressed\n  to the reader; criteria wording.\n  If the student's own writing names materials but no tool, or tools but no\n  material, or gives only a general list or only specification requirements\n  about materials, the checkpoint is uncertain. If it names no material and no\n  tool — only headings, labels, pointers to drawings, a timetable, prompts or\n  nothing — the checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand iv. Y1 3-4 \"lists requirements for the creation of the chosen solution\", 5-6 \"lists the main details for the creation of the chosen solution\"; Y3 objective \"develop accurate planning drawings/diagrams and outline requirements for the creation of the chosen solution\" (3-6 lists, 7-8 outlines); guide objectives (pp.8-9) \"outline the requirements for the creation of the chosen solution\". Materials and tools are two dots (architect default 1): the guide's related concept Resources lists materials and equipment apart (p.48). The planning drawings half is not judged, even when written as text (architect default 3); notes for criterion B (p.46) list the drawing kinds named in the limits line."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading of an empty materials list or cutting list (Part / Material / Quantity / Size), a heading over blank lines (Tools and equipment, Software), a view label or drawing caption (Front view / Side view / Plan view, Exploded view), an instruction addressed to the reader, or wording from the assessment criteria",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): an empty materials list, the view labels of a three-view drawing, 'Exploded view'. An empty template must light nothing. Its copy may say only that template, task-sheet or criteria wording was found."
+          },
+          {
+            "id": "drawing_reference_only",
+            "rule": "model-judged, no layer-1 family (documentation only): only a pointer to a drawing is offered ('see drawing', 'see the orthographic drawing on slide 4') with no material or tool named in words",
+            "reason_code": "drawing_reference_only",
+            "note": "Design result: the drawing cannot be read. Not a requirement of any kind, so missing with this code."
+          },
+          {
+            "id": "generic_list",
+            "rule": "model-judged, no layer-1 family (documentation only): a general list that does not belong to making this chosen design is offered — every tool in a workshop, safety rules — instead of what this design needs",
+            "reason_code": "generic_list",
+            "note": "Design result (要的是选定设计的清单). Presence-first: a general tool list is still a list of tools, so uncertain with this code."
+          },
+          {
+            "id": "timeline_only",
+            "rule": "model-judged, no layer-1 family (documentation only): a timetable of when each step happens is offered ('Week 1: cut the parts') that names no material or tool",
+            "reason_code": "timeline_only",
+            "note": "Design result: the order and timing of steps belong to strand C i. Not a requirement for making, so missing with this code."
+          }
+        ]
+      },
+      "question_set": "requirements",
+      "sub_elements": [
+        {
+          "id": "sub:requirements.materials",
+          "weight": 2,
+          "label_en": "the materials or parts you'll use",
+          "label_zh": "要用的材料或零件",
+          "note": "Materials, parts, components or ingredients the chosen design will be made from (content and assets for a digital product). Not a heading alone or a specification requirement about materials."
+        },
+        {
+          "id": "sub:requirements.tools",
+          "weight": 1,
+          "label_en": "the tools, equipment or software you'll use",
+          "label_zh": "要用的工具、设备或软件",
+          "note": "Tools, equipment, machines, software or processes used to make the chosen design; named inside steps counts. Not a whole-workshop list, safety rules, or a timetable alone."
+        }
+      ]
+    }
+  ],
+  "task_layer": {
+    "input_guidance_en": "Paste the part of your work that lists what you'll make your chosen design from and what you'll make it with. If it's a table, open the original file it's in and copy the text in the table, or use “Choose a .pptx file” for slides.",
+    "input_guidance_zh": "把作业里写选定的设计要用什么材料、什么工具的那部分文字粘贴进来。如果是表格，就打开表格所在的原文件，复制表格里的文字；PPT 也能点「选一个 PPT 文件」直接读。"
+  },
+  "orchestration": {
+    "fuse_newly_lit_only": true
+  }
+}

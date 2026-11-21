@@ -1,0 +1,324 @@
+{
+  "criterion_id": "B3",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2-A4: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every B3 question is tagged with its own point only. Each clause's parts, which the hint after a missed answer may name as still missing, are in in_answer_parts_* and in the B3 question master's parts table, word for word.",
+  "sets": {
+    "chosen": [
+      {
+        "id": "B3.chosen.q01",
+        "en": "The chosen design simply means: the one design you finally decide to make out of your ideas. It can be one of your ideas, or several ideas put together. Which design did you choose in the end?",
+        "zh": "chosen design（选定的设计）说的是：你从几个设计构想里最后定下来要做的那一个，可以是其中一个构想，也可以是几个构想合起来的样子。你最后选定的是哪个设计？",
+        "in_answer_en": "which idea you chose, or which ideas you combined and into what.",
+        "in_answer_zh": "选定的是哪一个构想，或者把哪几个构想合成了什么。",
+        "primary_target": "sub:chosen.which_one",
+        "targets": [
+          "sub:chosen.which_one"
+        ],
+        "in_answer_parts_en": [
+          "which idea you chose, or which ideas you combined and into what"
+        ],
+        "in_answer_parts_zh": [
+          "选定的是哪一个构想，或者把哪几个构想合成了什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B3.chosen.q02",
+        "en": "Imagine you're about to tell your user which design you've decided to make. Which of your ideas is it, or which ideas did you put together?",
+        "zh": "想象你正要把最后决定做的设计讲给你的使用者听。它是你的哪一个构想，或者是哪几个构想合起来的？",
+        "in_answer_en": "which idea you chose, or which ideas you combined and into what.",
+        "in_answer_zh": "选定的是哪一个构想，或者把哪几个构想合成了什么。",
+        "primary_target": "sub:chosen.which_one",
+        "targets": [
+          "sub:chosen.which_one"
+        ],
+        "in_answer_parts_en": [
+          "which idea you chose, or which ideas you combined and into what"
+        ],
+        "in_answer_parts_zh": [
+          "选定的是哪一个构想，或者把哪几个构想合成了什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B3.chosen.q03",
+        "en": "Finish this sentence in your own words: \"The design I finally chose is…\"",
+        "zh": "用你自己的话补完这句：「我最后选定的设计是……」",
+        "in_answer_en": "which idea you chose, or which ideas you combined and into what.",
+        "in_answer_zh": "选定的是哪一个构想，或者把哪几个构想合成了什么。",
+        "primary_target": "sub:chosen.which_one",
+        "targets": [
+          "sub:chosen.which_one"
+        ],
+        "in_answer_parts_en": [
+          "which idea you chose, or which ideas you combined and into what"
+        ],
+        "in_answer_parts_zh": [
+          "选定的是哪一个构想，或者把哪几个构想合成了什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B3.chosen.q04",
+        "en": "What are the key features of your chosen design: its main parts, what it's made of, or how it's used?",
+        "zh": "你选定的设计有哪些关键特征？它主要由哪些部分组成、用什么材料、怎么用？",
+        "in_answer_en": "the key features of your chosen design (its main parts, materials, or how it's used or works). Just writing \"see the drawing\" doesn't count.",
+        "in_answer_zh": "选定设计的关键特征（主要部分、材料，或者怎么用、怎么起作用）。光写“见图”不算。",
+        "primary_target": "sub:chosen.key_features",
+        "targets": [
+          "sub:chosen.key_features"
+        ],
+        "in_answer_parts_en": [
+          "the key features of your chosen design (its main parts, materials, or how it's used or works)"
+        ],
+        "in_answer_parts_zh": [
+          "选定设计的关键特征（主要部分、材料，或者怎么用、怎么起作用）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B3.chosen.q05",
+        "en": "Imagine your chosen design has been made, and your user picks it up for the first time. What parts is the thing in their hands made of, and how do they use it?",
+        "zh": "想象你选定的设计已经做成了产品，你的使用者第一次拿起它。他/她手里的产品由哪些部分组成，怎么用？",
+        "in_answer_en": "the key features of your chosen design (its main parts, materials, or how it's used or works).",
+        "in_answer_zh": "选定设计的关键特征（主要部分、材料，或者怎么用、怎么起作用）。",
+        "primary_target": "sub:chosen.key_features",
+        "targets": [
+          "sub:chosen.key_features"
+        ],
+        "in_answer_parts_en": [
+          "the key features of your chosen design (its main parts, materials, or how it's used or works)"
+        ],
+        "in_answer_parts_zh": [
+          "选定设计的关键特征（主要部分、材料，或者怎么用、怎么起作用）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B3.chosen.q06",
+        "en": "Finish this sentence in your own words: \"My chosen design is made up of…, and when it's used…\"",
+        "zh": "用你自己的话补完这句：「我选定的设计由……组成，用的时候……」",
+        "in_answer_en": "the key features of your chosen design (its main parts, materials, or how it's used or works).",
+        "in_answer_zh": "选定设计的关键特征（主要部分、材料，或者怎么用、怎么起作用）。",
+        "primary_target": "sub:chosen.key_features",
+        "targets": [
+          "sub:chosen.key_features"
+        ],
+        "in_answer_parts_en": [
+          "the key features of your chosen design (its main parts, materials, or how it's used or works)"
+        ],
+        "in_answer_parts_zh": [
+          "选定设计的关键特征（主要部分、材料，或者怎么用、怎么起作用）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "selection": [
+      {
+        "id": "B3.selection.q01",
+        "en": "Justify simply means: giving sound reasons for why you chose this design. Why did you choose it over your other ideas?",
+        "zh": "justify（论证）说的是：给出站得住的理由，说清为什么选这个设计。你为什么选它，不选别的构想？",
+        "in_answer_en": "① one reason you chose it ② another reason you chose it. Just writing \"I like it best\" doesn't count.",
+        "in_answer_zh": "① 一条选它的理由 ② 另一条选它的理由。光写“我最喜欢”不算。",
+        "primary_target": "sub:selection.reasons",
+        "targets": [
+          "sub:selection.reasons"
+        ],
+        "in_answer_parts_en": [
+          "one reason you chose it",
+          "another reason you chose it"
+        ],
+        "in_answer_parts_zh": [
+          "一条选它的理由",
+          "另一条选它的理由"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B3.selection.q02",
+        "en": "Imagine your chosen design sitting next to one of the ideas you didn't choose. In what ways is the chosen one better?",
+        "zh": "想象你把选定的设计和另一个没选的构想并排放着。选定的这个比另一个好在哪儿？",
+        "in_answer_en": "① one reason you chose it ② another reason you chose it.",
+        "in_answer_zh": "① 一条选它的理由 ② 另一条选它的理由。",
+        "primary_target": "sub:selection.reasons",
+        "targets": [
+          "sub:selection.reasons"
+        ],
+        "in_answer_parts_en": [
+          "one reason you chose it",
+          "another reason you chose it"
+        ],
+        "in_answer_parts_zh": [
+          "一条选它的理由",
+          "另一条选它的理由"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B3.selection.q03",
+        "en": "Finish these two sentences in your own words: \"One reason I chose it is…\" \"Another reason is…\"",
+        "zh": "用你自己的话补完这两句：「我选它，一是因为……」「二是因为……」",
+        "in_answer_en": "① one reason you chose it ② another reason you chose it.",
+        "in_answer_zh": "① 一条选它的理由 ② 另一条选它的理由。",
+        "primary_target": "sub:selection.reasons",
+        "targets": [
+          "sub:selection.reasons"
+        ],
+        "in_answer_parts_en": [
+          "one reason you chose it",
+          "another reason you chose it"
+        ],
+        "in_answer_parts_zh": [
+          "一条选它的理由",
+          "另一条选它的理由"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B3.selection.q04",
+        "en": "Your choice should be justified against your design specification: name one requirement from it and say how the design meets it. Pick one requirement from your design specification: how does your chosen design meet it?",
+        "zh": "论证选定的设计，要对照你的设计规格：点出规格里的一条要求，说清这个设计怎样满足它。挑一条设计规格里的要求：你选定的设计怎样满足它？",
+        "in_answer_en": "① which requirement from your design specification (what it says) ② how your chosen design meets it. Just writing \"it meets all my specifications\" doesn't count.",
+        "in_answer_zh": "① 设计规格里的哪一条要求（写出这一条说的是什么） ② 选定的设计怎样满足这一条。光写“符合我所有的规格”不算。",
+        "primary_target": "sub:selection.against_spec",
+        "targets": [
+          "sub:selection.against_spec"
+        ],
+        "in_answer_parts_en": [
+          "which requirement from your design specification (what it says)",
+          "how your chosen design meets it"
+        ],
+        "in_answer_parts_zh": [
+          "设计规格里的哪一条要求（写出这一条说的是什么）",
+          "选定的设计怎样满足这一条"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B3.selection.q05",
+        "en": "Imagine you're going down your design specification line by line, holding it up against your chosen design. Pick one line: what about the design makes you think it meets that one?",
+        "zh": "想象你拿着设计规格，一条一条地对照你选定的设计。挑其中一条：这个设计哪一点让你觉得它满足这一条？",
+        "in_answer_en": "① which requirement from your design specification (what it says) ② how your chosen design meets it.",
+        "in_answer_zh": "① 设计规格里的哪一条要求（写出这一条说的是什么） ② 选定的设计怎样满足这一条。",
+        "primary_target": "sub:selection.against_spec",
+        "targets": [
+          "sub:selection.against_spec"
+        ],
+        "in_answer_parts_en": [
+          "which requirement from your design specification (what it says)",
+          "how your chosen design meets it"
+        ],
+        "in_answer_parts_zh": [
+          "设计规格里的哪一条要求（写出这一条说的是什么）",
+          "选定的设计怎样满足这一条"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B3.selection.q06",
+        "en": "Finish this sentence in your own words: \"My specification says…, and my chosen design…, so it meets that one.\"",
+        "zh": "用你自己的话补完这句：「规格里要求……，我选定的设计……，所以满足了这一条。」",
+        "in_answer_en": "① which requirement from your design specification (what it says) ② how your chosen design meets it.",
+        "in_answer_zh": "① 设计规格里的哪一条要求（写出这一条说的是什么） ② 选定的设计怎样满足这一条。",
+        "primary_target": "sub:selection.against_spec",
+        "targets": [
+          "sub:selection.against_spec"
+        ],
+        "in_answer_parts_en": [
+          "which requirement from your design specification (what it says)",
+          "how your chosen design meets it"
+        ],
+        "in_answer_parts_zh": [
+          "设计规格里的哪一条要求（写出这一条说的是什么）",
+          "选定的设计怎样满足这一条"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}

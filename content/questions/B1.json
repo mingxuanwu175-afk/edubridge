@@ -1,0 +1,273 @@
+{
+  "criterion_id": "B1",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2-A4: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every B1 question is tagged with its own point only. Each clause's parts, which the hint after a missed answer may name as still missing, are in in_answer_parts_* and in the B1 question master's parts table, word for word.",
+  "sets": {
+    "criteria": [
+      {
+        "id": "B1.criteria.q01",
+        "en": "A design specification simply means: the list of things your product must do once it's made, which are its success criteria. Every design idea you come up with later has to meet them. So what must your product do for the design to count as a success?",
+        "zh": "design specification（设计规格）说的是：你的产品做出来以后要做到的一条条要求，也就是 success criteria（成功标准），后面想出的每个设计构想都要满足它们。你的产品要做到哪些要求，才算设计成功？",
+        "in_answer_en": "① one thing your product must do or be ② another thing your product must do or be. Just saying what kind of product you plan to make doesn't count.",
+        "in_answer_zh": "① 一条你的产品要做到的要求 ② 另一条你的产品要做到的要求。光写你打算做一个什么样的产品不算。",
+        "primary_target": "sub:criteria.listed",
+        "targets": [
+          "sub:criteria.listed"
+        ],
+        "in_answer_parts_en": [
+          "one thing your product must do or be",
+          "another thing your product must do or be"
+        ],
+        "in_answer_parts_zh": [
+          "一条你的产品要做到的要求",
+          "另一条你的产品要做到的要求"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B1.criteria.q02",
+        "en": "Imagine your product is finished and you're about to give it to your user to use for the first time. What would you need to see it do before you'd call the design a success?",
+        "zh": "想象你的产品已经做好，正要交给你的使用者第一次用。要看到它做到哪几件事，你才会说这个设计成功了？",
+        "in_answer_en": "① one thing your product must do or be ② another thing your product must do or be.",
+        "in_answer_zh": "① 一条你的产品要做到的要求 ② 另一条你的产品要做到的要求。",
+        "primary_target": "sub:criteria.listed",
+        "targets": [
+          "sub:criteria.listed"
+        ],
+        "in_answer_parts_en": [
+          "one thing your product must do or be",
+          "another thing your product must do or be"
+        ],
+        "in_answer_parts_zh": [
+          "一条你的产品要做到的要求",
+          "另一条你的产品要做到的要求"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B1.criteria.q03",
+        "en": "Finish these two sentences in your own words: \"My product must…\" \"My product must also…\"",
+        "zh": "用你自己的话补完这两句：「我的产品必须……」「我的产品还必须……」",
+        "in_answer_en": "① one thing your product must do or be ② another thing your product must do or be.",
+        "in_answer_zh": "① 一条你的产品要做到的要求 ② 另一条你的产品要做到的要求。",
+        "primary_target": "sub:criteria.listed",
+        "targets": [
+          "sub:criteria.listed"
+        ],
+        "in_answer_parts_en": [
+          "one thing your product must do or be",
+          "another thing your product must do or be"
+        ],
+        "in_answer_parts_zh": [
+          "一条你的产品要做到的要求",
+          "另一条你的产品要做到的要求"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B1.criteria.q04",
+        "en": "A success criterion is checkable when, once your product is made, there's a way to find out whether it's been met. Pick two of your success criteria: once your product is made, how will you check each one?",
+        "zh": "一条成功标准能检验，说的是产品做出来以后，查得出它有没有做到。挑两条你的成功标准：产品做出来以后，你各用什么来查它们有没有做到？",
+        "in_answer_en": "① one success criterion, and the number, range or method you'll use to check it ② another success criterion, and the number, range or method you'll use to check it. Just an adjective (\"nice-looking\", \"durable\") doesn't count.",
+        "in_answer_zh": "① 一条成功标准，以及用什么数值、范围或办法查它有没有做到 ② 另一条成功标准，以及用什么数值、范围或办法查它有没有做到。只写“好看”“耐用”这类形容词不算。",
+        "primary_target": "sub:criteria.measurable",
+        "targets": [
+          "sub:criteria.measurable"
+        ],
+        "in_answer_parts_en": [
+          "one success criterion, and the number, range or method you'll use to check it",
+          "another success criterion, and the number, range or method you'll use to check it"
+        ],
+        "in_answer_parts_zh": [
+          "一条成功标准，以及用什么数值、范围或办法查它有没有做到",
+          "另一条成功标准，以及用什么数值、范围或办法查它有没有做到"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B1.criteria.q05",
+        "en": "Imagine your product is finished and you're going down your design specification, checking each line. Pick one success criterion: when you check that one, what will you measure, count or test?",
+        "zh": "想象你的产品做好了，你拿着设计规格，一条一条地查它有没有做到。挑一条成功标准：查这一条的时候，你要量什么、数什么，或者怎么试？",
+        "in_answer_en": "① which success criterion it is ② the number, range or method you'll use to check whether it's met.",
+        "in_answer_zh": "① 是哪一条成功标准 ② 用什么数值、范围或办法查它有没有做到。",
+        "primary_target": "sub:criteria.measurable",
+        "targets": [
+          "sub:criteria.measurable"
+        ],
+        "in_answer_parts_en": [
+          "which success criterion it is",
+          "the number, range or method you'll use to check whether it's met"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一条成功标准",
+          "用什么数值、范围或办法查它有没有做到"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B1.criteria.q06",
+        "en": "Pick one success criterion and finish this sentence in your own words: \"To find out whether this one is met, I'll…\"",
+        "zh": "挑一条成功标准，用你自己的话补完这句：「要知道这一条有没有做到，我会……」",
+        "in_answer_en": "① which success criterion it is ② the number, range or method you'll use to check whether it's met.",
+        "in_answer_zh": "① 是哪一条成功标准 ② 用什么数值、范围或办法查它有没有做到。",
+        "primary_target": "sub:criteria.measurable",
+        "targets": [
+          "sub:criteria.measurable"
+        ],
+        "in_answer_parts_en": [
+          "which success criterion it is",
+          "the number, range or method you'll use to check whether it's met"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一条成功标准",
+          "用什么数值、范围或办法查它有没有做到"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "rationale": [
+      {
+        "id": "B1.rationale.q01",
+        "en": "The success criteria in a design specification should be based on the research you've done. Pick one success criterion: which research result is it based on?",
+        "zh": "设计规格里的成功标准，要以你做过的研究为依据。挑一条成功标准：它是根据哪项研究的什么结果定下来的？",
+        "in_answer_en": "① which success criterion it is ② which piece of research it's based on, and what that research found. Just writing \"based on my research\" doesn't count.",
+        "in_answer_zh": "① 是哪一条成功标准 ② 它根据的是哪项研究的什么结果。光写“根据研究”不算。",
+        "primary_target": "sub:rationale.from_research",
+        "targets": [
+          "sub:rationale.from_research"
+        ],
+        "in_answer_parts_en": [
+          "which success criterion it is",
+          "which piece of research it's based on, and what that research found"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一条成功标准",
+          "它根据的是哪项研究的什么结果"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B1.rationale.q02",
+        "en": "Imagine you're looking back through your research notes to find where one of your success criteria came from. Which piece of research, and which result in it, would you end up at?",
+        "zh": "想象你回头翻自己的研究记录，要找出其中一条成功标准是从哪里来的。你会翻到哪一项研究的哪个结果？",
+        "in_answer_en": "① which success criterion it is ② which piece of research it's based on, and what that research found.",
+        "in_answer_zh": "① 是哪一条成功标准 ② 它根据的是哪项研究的什么结果。",
+        "primary_target": "sub:rationale.from_research",
+        "targets": [
+          "sub:rationale.from_research"
+        ],
+        "in_answer_parts_en": [
+          "which success criterion it is",
+          "which piece of research it's based on, and what that research found"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一条成功标准",
+          "它根据的是哪项研究的什么结果"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B1.rationale.q03",
+        "en": "Pick one success criterion and finish this sentence in your own words: \"I set this one because my research found that…\"",
+        "zh": "挑一条成功标准，用你自己的话补完这句：「我把这一条定下来，是因为研究里发现……」",
+        "in_answer_en": "① which success criterion it is ② which piece of research it's based on, and what that research found.",
+        "in_answer_zh": "① 是哪一条成功标准 ② 它根据的是哪项研究的什么结果。",
+        "primary_target": "sub:rationale.from_research",
+        "targets": [
+          "sub:rationale.from_research"
+        ],
+        "in_answer_parts_en": [
+          "which success criterion it is",
+          "which piece of research it's based on, and what that research found"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一条成功标准",
+          "它根据的是哪项研究的什么结果"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}

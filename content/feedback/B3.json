@@ -1,0 +1,226 @@
+{
+  "criterion_id": "B3",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "B3 scan-path rows. Each line states only what its trigger guarantees. No row asserts anything about the root checkpoint (chosen): the two anchor branches carry the same sentence on purpose, because the root can be skipped or confirmed from an answer. The uncertain branches are reached only when no judgment ran (AI unavailable, or the demo channel), so they say exactly that.",
+      "by_cause": {
+        "chosen.model_uncertain": "Something about your final design was mentioned, but which design you chose and its key features weren't confirmed.",
+        "selection.model_uncertain": "Something about why you chose your design was mentioned, but two reasons, one of them tied to a requirement from your design specification, weren't confirmed.",
+        "chosen.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "selection.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
+        "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the chosen design section of the draft you scanned, so this checkpoint isn't confirmed yet."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "both checkpoints missing on a draft that is not short; overrides every other row line. The chosen row adds one conditional next step.",
+        "chosen": "No chosen design was detected. If what you pasted isn't the text of your chosen design, or it's in a screenshot, copy its text in and scan again.",
+        "selection": "No reasons for choosing your design were detected."
+      },
+      "chosen": {
+        "missing": {
+          "anchor_na": "No chosen design was detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint."
+        }
+      },
+      "selection": {
+        "missing": {
+          "anchor_satisfied": "No reasons for choosing your design were detected.",
+          "anchor_unsatisfied": "No reasons for choosing your design were detected."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "rating_only": "Ratings or totals from a decision table were detected with no words saying why; numbers alone don't count as reasons.",
+          "preference_only": "A preference was detected as the reason (“I like it best”); liking a design doesn't count as a reason for choosing it.",
+          "generic_spec_claim": "A claim that the design meets the specification was detected, without saying which requirement; a claim like that doesn't count as tying a reason to your specification.",
+          "evaluation_not_selection": "Results from testing the finished product were detected; test results don't count as reasons for choosing the design."
+        }
+      }
+    },
+    "zh": {
+      "_when": "B3 扫描路径的行句。每句只说触发条件保证的事。行句不对第 1 格（选定的设计）的状态下断言：两支锚点句故意写成同一句，因为第 1 格可能被跳过，或者靠回答确认。uncertain 那几支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。",
+      "by_cause": {
+        "chosen.model_uncertain": "提到了和最终设计有关的内容，但没能确认你选定的是哪个设计，以及它的关键特征。",
+        "selection.model_uncertain": "提到了和为什么选这个设计有关的内容，但没能确认有两条理由，而且其中一条对照了设计规格里的要求。",
+        "chosen.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "selection.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
+        "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",
+        "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
+        "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在选定设计那一段外面，所以这一格还没确认。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "两格都是还没完成、草稿又不算短时出这一套，盖过别的行句；第 1 格那句多一句「如果贴进来的不是选定设计那部分」的下一步。",
+        "chosen": "没检测到选定的设计。如果贴进来的不是选定设计那部分的文字，或者它在截图里，把那部分的文字复制进来再扫描一次。",
+        "selection": "没检测到选这个设计的理由。"
+      },
+      "chosen": {
+        "missing": {
+          "anchor_na": "没检测到选定的设计。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。"
+        }
+      },
+      "selection": {
+        "missing": {
+          "anchor_satisfied": "没检测到选这个设计的理由。",
+          "anchor_unsatisfied": "没检测到选这个设计的理由。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "rating_only": "检测到了决策表里的打分或总数，没有一句话说为什么，光有打分不算理由。",
+          "preference_only": "检测到了用“我最喜欢”这类喜好当理由，光说喜欢不算选它的理由。",
+          "generic_spec_claim": "检测到了“符合规格”这类说法，没写出是规格里的哪一条要求，这样的说法不算对照规格。",
+          "evaluation_not_selection": "检测到了测试做好的产品得到的结果，测试结果不算选这个设计的理由。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "B3 answer-path line per checkpoint. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "chosen": "Your answer was read, but which design you chose and its key features aren't confirmed yet. The checkpoint stays open.",
+      "selection": "Your answer was read, but two reasons for choosing your design, one tied to a requirement from your design specification, aren't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "chosen": "已读取你的回答，其中还没能确认你选定的是哪个设计，以及它的关键特征。这一格还开着。",
+      "selection": "已读取你的回答，其中还没能确认两条选它的理由，以及其中一条对照了设计规格里的要求。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "B3 Summary line under each open row: what the chosen design part needs to show for this checkpoint. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "chosen": "The chosen design part first needs to say which design you chose and what its key features are.",
+      "selection": "The chosen design part needs two or more reasons for choosing it, one of them naming a requirement from your design specification and how the design meets it."
+    },
+    "zh": {
+      "chosen": "选定设计那一段先要写出选的是哪个设计，以及它的关键特征。",
+      "selection": "选这个设计的理由（两条以上，其中一条点出设计规格里的要求、说清怎样满足），选定设计那一段里要写出来。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "chosen": "✅  Your Chosen Design complete\nYou've written which design you chose and what its key features are.\nThe criterion wants the chosen design presented, so it's clear what you'll make.",
+      "selection": "✅  Why You Chose It complete\nYou've given more than one reason for choosing your design, and tied one of them to a requirement from your design specification.\nThe criterion wants the choice justified with reference to the design specification."
+    },
+    "zh": {
+      "chosen": "✅  选定的设计 已完成\n你写出了选定的是哪个设计，以及它的关键特征。\n标准要呈现选定的设计（chosen design），这样才看得出你要做的是什么。",
+      "selection": "✅  为什么选它 已完成\n你写出了不止一条选它的理由，其中一条对照了设计规格里的要求。\n标准要对照设计规格论证（justify）为什么选它。"
+    }
+  },
+  "answer_copy_table": {
+    "chosen": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by both checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "selection": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by both checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "Both checkpoints for your chosen design are confirmed, and each one has words in your draft behind it.",
+      "sep": " ",
+      "close": "Read it through once more, and check that the requirements you name really are in your design specification.",
+      "close_after_answers": "Read it through once more: move any answers you added to where they belong in your chosen design part, and check that the requirements you name really are in your design specification. Then copy your draft back into your own document."
+    },
+    "zh": {
+      "lead": "选定设计的两个检查点都确认了，每一项在草稿里都有对应的话。",
+      "sep": "",
+      "close": "自己再从头读一遍，看看你点到的要求，是不是真写在你的设计规格里。",
+      "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到选定设计那一段里该放的地方，再看看你点到的要求是不是真写在设计规格里。读完把草稿复制回你自己的文档。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.chosen.model_uncertain": [
+      "sub:chosen.which_one",
+      "sub:chosen.key_features"
+    ],
+    "by_cause.selection.model_uncertain": [
+      "sub:selection.reasons",
+      "sub:selection.against_spec"
+    ],
+    "by_cause.chosen.elements_unlinked": [],
+    "by_cause.selection.elements_unlinked": [],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.artifact_reference": [],
+    "by_cause.*.outside_own_section": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.shared.artifact_reference": [],
+    "low_information_row": [],
+    "cold_start.chosen": [
+      "sub:chosen.which_one",
+      "sub:chosen.key_features"
+    ],
+    "cold_start.selection": [
+      "sub:selection.reasons",
+      "sub:selection.against_spec"
+    ],
+    "chosen.missing.anchor_na": [
+      "sub:chosen.which_one",
+      "sub:chosen.key_features"
+    ],
+    "chosen.uncertain.anchor_na": [],
+    "chosen.reason_codes.template_echo": [],
+    "selection.missing.anchor_satisfied": [
+      "sub:selection.reasons",
+      "sub:selection.against_spec"
+    ],
+    "selection.uncertain.anchor_satisfied": [],
+    "selection.missing.anchor_unsatisfied": [
+      "sub:selection.reasons",
+      "sub:selection.against_spec"
+    ],
+    "selection.uncertain.anchor_unsatisfied": [],
+    "selection.reason_codes.template_echo": [],
+    "selection.reason_codes.rating_only": [],
+    "selection.reason_codes.preference_only": [],
+    "selection.reason_codes.generic_spec_claim": [],
+    "selection.reason_codes.evaluation_not_selection": [],
+    "revise.chosen": [
+      "sub:chosen.which_one",
+      "sub:chosen.key_features"
+    ],
+    "revise.selection": [
+      "sub:selection.reasons",
+      "sub:selection.against_spec"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

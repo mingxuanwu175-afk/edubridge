@@ -1,0 +1,148 @@
+{
+  "criterion_id": "B4",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2-A4: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every B4 question is tagged with its own point only. Each clause's parts, which the hint after a missed answer may name as still missing, are in in_answer_parts_* and in the B4 question master's parts table, word for word.",
+  "sets": {
+    "requirements": [
+      {
+        "id": "B4.requirements.q01",
+        "en": "Requirements for making simply means: the materials you need to get ready and the tools you'll use to make your chosen design. Start with the materials: what materials or parts will you use to make your chosen design?",
+        "zh": "requirements（制作要求）说的是：要把你选定的设计做出来，得准备的材料和要用的工具。先说材料：做出你选定的设计，要用哪些材料或零件？",
+        "in_answer_en": "the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use).",
+        "in_answer_zh": "要用的材料或零件（做数字作品的话，是要用的图片、文字、声音或字体这类素材）。",
+        "primary_target": "sub:requirements.materials",
+        "targets": [
+          "sub:requirements.materials"
+        ],
+        "in_answer_parts_en": [
+          "the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use)"
+        ],
+        "in_answer_parts_zh": [
+          "要用的材料或零件（做数字作品的话，是要用的图片、文字、声音或字体这类素材）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B4.requirements.q02",
+        "en": "Imagine you start making your chosen design tomorrow, and today you need to get all the materials ready. What materials or parts do you need?",
+        "zh": "想象你明天就要开始做选定的设计，今天得把材料都准备好。你要准备哪些材料或零件？",
+        "in_answer_en": "the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use).",
+        "in_answer_zh": "要用的材料或零件（做数字作品的话，是要用的图片、文字、声音或字体这类素材）。",
+        "primary_target": "sub:requirements.materials",
+        "targets": [
+          "sub:requirements.materials"
+        ],
+        "in_answer_parts_en": [
+          "the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use)"
+        ],
+        "in_answer_parts_zh": [
+          "要用的材料或零件（做数字作品的话，是要用的图片、文字、声音或字体这类素材）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B4.requirements.q03",
+        "en": "Finish this sentence in your own words: \"My chosen design will be made from…\"",
+        "zh": "用你自己的话补完这句：「我选定的设计要用……做成。」",
+        "in_answer_en": "the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use).",
+        "in_answer_zh": "要用的材料或零件（做数字作品的话，是要用的图片、文字、声音或字体这类素材）。",
+        "primary_target": "sub:requirements.materials",
+        "targets": [
+          "sub:requirements.materials"
+        ],
+        "in_answer_parts_en": [
+          "the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use)"
+        ],
+        "in_answer_parts_zh": [
+          "要用的材料或零件（做数字作品的话，是要用的图片、文字、声音或字体这类素材）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B4.requirements.q04",
+        "en": "Now the tools: what tools, equipment or software will you use to make your chosen design?",
+        "zh": "再说工具：做出你选定的设计，要用哪些工具、设备或软件？",
+        "in_answer_en": "the tools, equipment or software you'll use. Just listing every tool in the workshop doesn't count.",
+        "in_answer_zh": "要用的工具、设备或软件。光列出车间里所有的工具不算。",
+        "primary_target": "sub:requirements.tools",
+        "targets": [
+          "sub:requirements.tools"
+        ],
+        "in_answer_parts_en": [
+          "the tools, equipment or software you'll use"
+        ],
+        "in_answer_parts_zh": [
+          "要用的工具、设备或软件"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B4.requirements.q05",
+        "en": "Imagine you're doing the first step of making your chosen design. What tools, equipment or software does that step need?",
+        "zh": "想象你正在做选定的设计的第一步。这一步要用到哪些工具、设备或软件？",
+        "in_answer_en": "the tools, equipment or software you'll use.",
+        "in_answer_zh": "要用的工具、设备或软件。",
+        "primary_target": "sub:requirements.tools",
+        "targets": [
+          "sub:requirements.tools"
+        ],
+        "in_answer_parts_en": [
+          "the tools, equipment or software you'll use"
+        ],
+        "in_answer_parts_zh": [
+          "要用的工具、设备或软件"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B4.requirements.q06",
+        "en": "Finish this sentence in your own words: \"To make it, I'll use…\"",
+        "zh": "用你自己的话补完这句：「做它的时候，我要用……」",
+        "in_answer_en": "the tools, equipment or software you'll use.",
+        "in_answer_zh": "要用的工具、设备或软件。",
+        "primary_target": "sub:requirements.tools",
+        "targets": [
+          "sub:requirements.tools"
+        ],
+        "in_answer_parts_en": [
+          "the tools, equipment or software you'll use"
+        ],
+        "in_answer_parts_zh": [
+          "要用的工具、设备或软件"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}

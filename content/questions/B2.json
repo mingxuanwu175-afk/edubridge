@@ -1,0 +1,275 @@
+{
+  "criterion_id": "B2",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2-A4: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every B2 question is tagged with its own point only. Each clause's parts, which the hint after a missed answer may name as still missing, are in in_answer_parts_* and in the B2 question master's parts table, word for word.",
+  "sets": {
+    "ideas": [
+      {
+        "id": "B2.ideas.q01",
+        "en": "Design ideas simply means: the different designs you come up with to solve the problem before you make anything; later you choose one of them to make. What different design ideas have you come up with, and roughly what is each one?",
+        "zh": "design ideas（设计构想）说的是：动手做之前，你为解决问题想出的几种不同的设计，后面要从中选一个来做。你想出了哪几个不同的设计构想？每个大致是什么样的？",
+        "in_answer_en": "① one design idea, and how it solves the problem ② another design idea, and how it solves the problem. An idea that only changes the colour, pattern or size doesn't count as another idea.",
+        "in_answer_zh": "① 一个设计构想，以及它用什么办法解决问题 ② 另一个设计构想，以及它用什么办法解决问题。只换颜色、图案或大小的不算另一个构想。",
+        "primary_target": "sub:ideas.two_distinct",
+        "targets": [
+          "sub:ideas.two_distinct"
+        ],
+        "in_answer_parts_en": [
+          "one design idea, and how it solves the problem",
+          "another design idea, and how it solves the problem"
+        ],
+        "in_answer_parts_zh": [
+          "一个设计构想，以及它用什么办法解决问题",
+          "另一个设计构想，以及它用什么办法解决问题"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B2.ideas.q02",
+        "en": "Imagine you're showing your user your idea sketches one at a time and talking them through. What design is each sketch about?",
+        "zh": "想象你把几张构想草图一张一张地拿给你的使用者看，边看边讲。每一张讲的是一个什么样的设计？",
+        "in_answer_en": "① one design idea, and how it solves the problem ② another design idea, and how it solves the problem. Just writing \"see sketch\" doesn't count.",
+        "in_answer_zh": "① 一个设计构想，以及它用什么办法解决问题 ② 另一个设计构想，以及它用什么办法解决问题。光写“见草图”不算。",
+        "primary_target": "sub:ideas.two_distinct",
+        "targets": [
+          "sub:ideas.two_distinct"
+        ],
+        "in_answer_parts_en": [
+          "one design idea, and how it solves the problem",
+          "another design idea, and how it solves the problem"
+        ],
+        "in_answer_parts_zh": [
+          "一个设计构想，以及它用什么办法解决问题",
+          "另一个设计构想，以及它用什么办法解决问题"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B2.ideas.q03",
+        "en": "Finish these two sentences in your own words: \"My first idea is…, and it solves the problem by…\" \"Another idea is…, and it solves the problem by…\"",
+        "zh": "用你自己的话补完这两句：「我的第一个构想是……，它靠……解决问题。」「另一个构想是……，它靠……解决问题。」",
+        "in_answer_en": "① one design idea, and how it solves the problem ② another design idea, and how it solves the problem.",
+        "in_answer_zh": "① 一个设计构想，以及它用什么办法解决问题 ② 另一个设计构想，以及它用什么办法解决问题。",
+        "primary_target": "sub:ideas.two_distinct",
+        "targets": [
+          "sub:ideas.two_distinct"
+        ],
+        "in_answer_parts_en": [
+          "one design idea, and how it solves the problem",
+          "another design idea, and how it solves the problem"
+        ],
+        "in_answer_parts_zh": [
+          "一个设计构想，以及它用什么办法解决问题",
+          "另一个设计构想，以及它用什么办法解决问题"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "B2.features.q01",
+        "en": "Key features simply means: the main parts an idea has, what it's made of, or how it's used or works, so someone else reading about it understands the idea. Pick two of your ideas: what are the key features of each one?",
+        "zh": "key features（关键特征）说的是：一个构想主要由哪些部分组成、用什么材料、怎么用或怎么起作用，别人读了才看得懂这个构想。挑两个你的构想：每个的关键特征是什么？",
+        "in_answer_en": "① one idea's key features (its main parts, materials, or how it's used or works) ② another idea's key features (its main parts, materials, or how it's used or works).",
+        "in_answer_zh": "① 一个构想的关键特征（主要部分、材料，或者怎么用、怎么起作用） ② 另一个构想的关键特征（主要部分、材料，或者怎么用、怎么起作用）。",
+        "primary_target": "sub:features.key_features",
+        "targets": [
+          "sub:features.key_features"
+        ],
+        "in_answer_parts_en": [
+          "one idea's key features (its main parts, materials, or how it's used or works)",
+          "another idea's key features (its main parts, materials, or how it's used or works)"
+        ],
+        "in_answer_parts_zh": [
+          "一个构想的关键特征（主要部分、材料，或者怎么用、怎么起作用）",
+          "另一个构想的关键特征（主要部分、材料，或者怎么用、怎么起作用）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B2.features.q02",
+        "en": "Imagine a classmate can't see your sketches and can only read what you've written. Pick one idea: which of its parts, materials or ways of using it would you write down?",
+        "zh": "想象一个同学看不到你的草图，只能读你写下的字。挑一个构想：你会写出它的哪些部分、材料或用法？",
+        "in_answer_en": "① which idea it is ② its key features (its main parts, materials, or how it's used or works).",
+        "in_answer_zh": "① 是哪一个构想 ② 它的关键特征（主要部分、材料，或者怎么用、怎么起作用）。",
+        "primary_target": "sub:features.key_features",
+        "targets": [
+          "sub:features.key_features"
+        ],
+        "in_answer_parts_en": [
+          "which idea it is",
+          "its key features (its main parts, materials, or how it's used or works)"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一个构想",
+          "它的关键特征（主要部分、材料，或者怎么用、怎么起作用）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B2.features.q03",
+        "en": "Pick one idea and finish this sentence in your own words: \"This idea is made up of…, and when it's used…\"",
+        "zh": "挑一个构想，用你自己的话补完这句：「这个构想由……组成，用的时候……」",
+        "in_answer_en": "① which idea it is ② its key features (its main parts, materials, or how it's used or works).",
+        "in_answer_zh": "① 是哪一个构想 ② 它的关键特征（主要部分、材料，或者怎么用、怎么起作用）。",
+        "primary_target": "sub:features.key_features",
+        "targets": [
+          "sub:features.key_features"
+        ],
+        "in_answer_parts_en": [
+          "which idea it is",
+          "its key features (its main parts, materials, or how it's used or works)"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一个构想",
+          "它的关键特征（主要部分、材料，或者怎么用、怎么起作用）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "feasibility": [
+      {
+        "id": "B2.feasibility.q01",
+        "en": "Feasible simply means: it's possible for you to make it in the time you're given, with the tools, materials and skills you have. With your time and what you have, why can your ideas be made?",
+        "zh": "feasible（可行）说的是：在规定的时间里，用你手边的工具、材料和你会的技能，做得出来。在你们的时间和条件下，你的这些构想为什么做得出来？",
+        "in_answer_en": "① which ideas ② what makes them possible to make (time, tools, materials or skills). Just writing \"they're all feasible\" doesn't count.",
+        "in_answer_zh": "① 是哪些构想 ② 靠什么做得出来（时间、工具、材料或技能）。光写“都可行”不算。",
+        "primary_target": "sub:feasibility.can_be_made",
+        "targets": [
+          "sub:feasibility.can_be_made"
+        ],
+        "in_answer_parts_en": [
+          "which ideas",
+          "what makes them possible to make (time, tools, materials or skills)"
+        ],
+        "in_answer_parts_zh": [
+          "是哪些构想",
+          "靠什么做得出来（时间、工具、材料或技能）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B2.feasibility.q02",
+        "en": "Imagine you start making tomorrow, and you're checking which tools and materials the school has and how many lessons are left. What makes your ideas possible to make?",
+        "zh": "想象明天就要开始动手做，你在清点学校里有哪些工具和材料、还剩几节课。你的构想靠哪些条件做得出来？",
+        "in_answer_en": "① which ideas ② what makes them possible to make (time, tools, materials or skills).",
+        "in_answer_zh": "① 是哪些构想 ② 靠什么做得出来（时间、工具、材料或技能）。",
+        "primary_target": "sub:feasibility.can_be_made",
+        "targets": [
+          "sub:feasibility.can_be_made"
+        ],
+        "in_answer_parts_en": [
+          "which ideas",
+          "what makes them possible to make (time, tools, materials or skills)"
+        ],
+        "in_answer_parts_zh": [
+          "是哪些构想",
+          "靠什么做得出来（时间、工具、材料或技能）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "B2.feasibility.q03",
+        "en": "Finish this sentence in your own words: \"I'm able to make these ideas because…\"",
+        "zh": "用你自己的话补完这句：「这些构想我做得出来，因为……」",
+        "in_answer_en": "① which ideas ② what makes them possible to make (time, tools, materials or skills).",
+        "in_answer_zh": "① 是哪些构想 ② 靠什么做得出来（时间、工具、材料或技能）。",
+        "primary_target": "sub:feasibility.can_be_made",
+        "targets": [
+          "sub:feasibility.can_be_made"
+        ],
+        "in_answer_parts_en": [
+          "which ideas",
+          "what makes them possible to make (time, tools, materials or skills)"
+        ],
+        "in_answer_parts_zh": [
+          "是哪些构想",
+          "靠什么做得出来（时间、工具、材料或技能）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}
