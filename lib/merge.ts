@@ -1,4 +1,5 @@
 import type { ContentPack } from "@/content/registry";
+import { normalizeReasonCode } from "./reason-code";
 import type { RulesReport } from "./rules/engine";
 import { normalizeForSpan, normalizeText } from "./rules/normalize";
 import { matchAny } from "./rules/signals";
@@ -195,11 +196,9 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     let reasonCode: string | null = null;
     if (status !== "satisfied" && l1?.reasonCode) {
       reasonCode = l1.reasonCode;
-    } else if (
-      modelVerdict?.reason_code &&
-      allowed.has(modelVerdict.reason_code)
-    ) {
-      reasonCode = modelVerdict.reason_code;
+    } else {
+      const claimed = normalizeReasonCode(modelVerdict?.reason_code ?? null, cp.id);
+      if (claimed && allowed.has(claimed)) reasonCode = claimed;
     }
 
     // L1 VETO on contradicted explanations (spec J1.8, invariant 8).

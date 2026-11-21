@@ -1,4 +1,5 @@
 import type { AnswerVerdict } from "./ai/answer-schema";
+import { normalizeReasonCode } from "./reason-code";
 import { frameIsUsable } from "./frame";
 import { normalizeForSpan } from "./rules/normalize";
 import type { DowngradeCause, JudgmentRules, ProjectFrame } from "./types";
@@ -325,11 +326,12 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   const artifactWords = rules.answer_artifact_words;
   const mentionsArtifact = (): boolean =>
     answers.some((a) => artifactWords!.some((w) => a.text.toLowerCase().includes(w)));
+  const claimedCode = normalizeReasonCode(ai.reason_code, checkpointId);
   const reasonCode =
-    ai.reason_code !== null &&
-    (rules.answer_reason_codes?.[checkpointId] ?? []).includes(ai.reason_code) &&
-    !(ai.reason_code === "artifact_reference" && artifactWords && !mentionsArtifact())
-      ? ai.reason_code
+    claimedCode !== null &&
+    (rules.answer_reason_codes?.[checkpointId] ?? []).includes(claimedCode) &&
+    !(claimedCode === "artifact_reference" && artifactWords && !mentionsArtifact())
+      ? claimedCode
       : null;
 
   // ── Gate 2 · coherence (增补 B, limits 1-3) ──────────────────────────────

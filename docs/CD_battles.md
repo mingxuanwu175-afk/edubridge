@@ -12,3 +12,9 @@ As for B (docs/B_battles.md): the ten boards' words and judgment content (each d
 ## Predictions, first part (written before firing; `test/results/cd/prediction-cd-fire1.json`)
 
 C4, D3 and D4's scan and boundary, once each (tier 乙): their point ids need no rename and the architect's coming answer-prompt change leaves the scan prompt alone, so these results stand if the scan pins are unchanged when the new packs land. Numbers and the stop rule are in the file.
+
+## Reason-code prefix normalization (2026-11-21, the product owner's consent typed in chat)
+
+D2 fire 2 FA49 and FA51 lost their screenshot cause because the model wrote the code as `evidence:artifact_reference` / `spec:artifact_reference` (rule 7's "checkpoint: code" layout). `lib/reason-code.ts` strips the prefix when, and only when, it is the checkpoint being judged; what is left is still checked against that checkpoint's own list, and any other shape fails as before. Wired into `applyAnswerGates` and the scan merge's reason-code entry. Pinned in `test/reason-code.test.ts` with the two real D2 replies (red on the old code, green now; another checkpoint's prefix and an unlisted code still drop).
+
+Replay of all 148 recorded answer replies (20 record files, A1-D2): exactly 4 carry a prefix and change, no other reply changes. D2 FA49 and FA51 (cause null to artifact_reference, the expected cause). A3 FA18 and FA107 from the 2026-11-12 record (`products:artifact_reference`, status missing, cause null to artifact_reference, the expected cause on those photo fixtures). No scan record is affected. Inertness argument for the battle rule: the change only fires on a prefixed code; D2 answer battle re-fires with the rest of the fire-2 re-run.
