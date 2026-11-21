@@ -587,9 +587,9 @@ export const B1_ANSWER_FIXTURES: B1AnswerFixture[] = [
     board: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "absent", "sub:rationale.from_research": "absent" },
     lang: "en",
     answer: "To find out whether this one is met, I'll look at whether the posters stay dry.",
-    expect: { status: "missing", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     hint: { expect: [2], never: [1] },
-    note: "Guards against restating the criterion as its check. Part 1 is written; the card may list part 2 only.",
+    note: "Guards against restating the criterion as its check. Part 1 is written; the card may list part 2 only. Architect ruling 2026-11-21: status is record only - 'I'll look at whether the posters stay dry' can count as a way to check under the definition; there was no dot floor to remove.",
   },
   {
     id: "B1-FA25_t2-3_method_no_criterion",
@@ -604,9 +604,9 @@ export const B1_ANSWER_FIXTURES: B1AnswerFixture[] = [
     board: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "absent", "sub:rationale.from_research": "absent" },
     lang: "en",
     answer: "I'll ask 10 people to try it and write down what they say.",
-    expect: { status: "missing", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     hint: { expect: [1], never: [2] },
-    note: "Guards against a method with no criterion being counted. Part 2 is written; the card may list part 1 only.",
+    note: "Guards against a method with no criterion being counted. Part 2 is written; the card may list part 1 only. Architect ruling 2026-11-21: status is record only - 'ask 10 people to try it' can count as a way to check under the definition; there was no dot floor to remove.",
   },
   {
     id: "B1-FA26_t2-3_range_control",
@@ -979,7 +979,7 @@ export const B1_ANSWER_FIXTURES: B1AnswerFixture[] = [
 export const B1_FA_ROSTER_SIZE = 46;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
-export const B1_FA_RECORD_ONLY = new Set<string>(["B1-FA29_y1-1_research_no_criterion", "B1-FA37_y1-3_research_no_criterion"]);
+export const B1_FA_RECORD_ONLY = new Set<string>(["B1-FA24_t2-3_criterion_only", "B1-FA25_t2-3_method_no_criterion", "B1-FA29_y1-1_research_no_criterion", "B1-FA37_y1-3_research_no_criterion"]);
 export const B1_FA_GATED = B1_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
 /** Every fixture expected missing: a satisfied on any of them is a false green. */

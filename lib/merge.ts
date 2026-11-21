@@ -296,6 +296,22 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       cause = "elements_unlinked";
     }
 
+    // C1 scan battle 2, F33 (the product owner's consent, 2026-11-21): the model
+    // reported one of the row's own dots as present and still returned missing.
+    // Resolved toward its own claim, capped at uncertain (the mirror of the rule
+    // above). A rules-proven absence never reaches here (the L1 lock continues
+    // earlier), and only boards that declare the rule are touched.
+    if (
+      status === "missing" &&
+      source === "ai" &&
+      jr.missing_needs_absent_dots?.includes(cp.id) === true &&
+      (cp.sub_elements ?? []).some((se) => subElements[se.id] === "present")
+    ) {
+      status = "uncertain";
+      source = "ai_downgraded";
+      if (mayOverwrite(cause, "model_uncertain")) cause = "model_uncertain";
+    }
+
     // Native model uncertainty with no sharper explanation available: record
     // it as such rather than letting anchor-keyed copy assert un-detected
     // specifics. Lowest-priority cause; never set where a reason code exists.

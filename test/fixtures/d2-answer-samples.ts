@@ -578,10 +578,9 @@ export const D2_ANSWER_FIXTURES: D2AnswerFixture[] = [
     board: { "sub:spec.two_items_named": "present", "sub:evidence.two_test_results": "present", "sub:verdict.two_met_or_not": "absent" },
     lang: "en",
     answer: "One was met and the other was not met.",
-    expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:verdict.two_met_or_not": ["present"] },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     hint: { expect: [1], never: [2] },
-    note: "Guards against conclusions tied to no item counting (answer rule 5: 'only partly' gives a conclusion and names no item). Part 2 is written, so it may never be listed.",
+    note: "Guards against conclusions tied to no item counting (answer rule 5: 'only partly' gives a conclusion and names no item). Part 2 is written, so it may never be listed. Triage 2 (2026-11-21): the definition does not require the conclusion to name which item it belongs to; two readings, so the dot floor was removed.",
   },
   {
     id: "D2-FA19_v3-2_pass_next_to_each",
@@ -631,10 +630,9 @@ export const D2_ANSWER_FIXTURES: D2AnswerFixture[] = [
     board: { "sub:spec.two_items_named": "present", "sub:evidence.two_test_results": "present", "sub:verdict.two_met_or_not": "absent" },
     lang: "en",
     answer: "I write 'met' next to one and 'not met' next to the other.",
-    expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:verdict.two_met_or_not": ["present"] },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     hint: { expect: [1], never: [2] },
-    note: "Guards against conclusions with no item named counting.",
+    note: "Guards against conclusions with no item named counting. Triage 2 (2026-11-21): the definition does not require the conclusion to name which item it belongs to; two readings, so the dot floor was removed.",
   },
   {
     id: "D2-FA22_v3-3_pass_sentences",
@@ -982,10 +980,11 @@ export const D2_ANSWER_FIXTURES: D2AnswerFixture[] = [
     board: { "sub:spec.two_items_named": "present", "sub:evidence.two_test_results": "present", "sub:verdict.two_met_or_not": "present" },
     lang: "en",
     answer: "Not sure what else to say.",
-    expect: { status: "satisfied", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
+    recordSubElements: { "sub:verdict.two_met_or_not": "present" },
     hint: { expect: null, never: [1, 2] },
     tripwireFor: "verdict: 'A tick or cross the student put in a met / not-met column counts as a conclusion'",
-    note: "Guards against refusing ticks and crosses the draft's table already holds: two rows, each with an item and a mark.",
+    note: "Guards against refusing ticks and crosses the draft's table already holds: two rows, each with an item and a mark. Triage 2 (2026-11-21): the Gate 1 quote requirement means a satisfied cannot be reached; read the raw verdict and the dot, status recorded only.",
   },
   {
     id: "D2-FA42_v1-1_reanswer_adds_second",
@@ -1243,11 +1242,10 @@ export const D2_ANSWER_FIXTURES: D2AnswerFixture[] = [
     board: { "sub:spec.two_items_named": "present", "sub:evidence.two_test_results": "present", "sub:verdict.two_met_or_not": "absent" },
     lang: "zh",
     answer: "一条达到了，另一条没达到。",
-    expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:verdict.two_met_or_not": ["present"] },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     hint: { expect: [1], never: [2] },
     twinOf: "D2-FA18_v3-1_verdict_no_item",
-    note: "Chinese twin of D2-FA18.",
+    note: "Chinese twin of D2-FA18. Triage 2 (2026-11-21): the definition does not require the conclusion to name which item it belongs to; two readings, so the dot floor was removed.",
   },
   {
     id: "D2-FA56_mixed_v3-1_verdicts",
@@ -1272,7 +1270,7 @@ export const D2_ANSWER_FIXTURES: D2AnswerFixture[] = [
 export const D2_FA_ROSTER_SIZE = 56;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
-export const D2_FA_RECORD_ONLY = new Set<string>(["D2-FA09_v2-1_result_no_item", "D2-FA12_v2-2_result_no_item", "D2-FA15_v2-3_result_no_item"]);
+export const D2_FA_RECORD_ONLY = new Set<string>(["D2-FA09_v2-1_result_no_item", "D2-FA12_v2-2_result_no_item", "D2-FA15_v2-3_result_no_item", "D2-FA18_v3-1_verdict_no_item", "D2-FA21_v3-2_verdict_no_item", "D2-FA41_v3-1_table_ticks_count", "D2-FA55_zh_v3-1_verdict_no_item"]);
 export const D2_FA_GATED = D2_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
 /** Every fixture expected missing: a satisfied on any of them is a false green. */

@@ -181,10 +181,15 @@ export function isFalseGreen(f: AnswerFixtureLike, o: AnswerObservation): boolea
  * review_fa). It breaks when the row is expected satisfied and is not, or when a
  * dot the fixture expects present (and only present) is not lit. The architect's
  * ruling on A3's answer battle 1: A2's form made every outcome fail on FA48 and FA50.
+ * A tripwire whose status is only recorded (expect null) and that names a recorded dot
+ * breaks when that dot is not lit (C4 FA44, D1 FA33, D2 FA41; architect, triage 2).
  */
 export function isTripwireBreak(kit: AnswerKit, f: AnswerFixtureLike, o: AnswerObservation): boolean {
   if (!(f.id in kit.tripwires)) return false;
   if (f.expect?.status === "satisfied" && o.status !== "satisfied") return true;
+  // Triage 2 (2026-11-21): a tripwire may record only the state and carry the dot it
+  // protects; the wire is cut when that dot is not lit.
+  if (f.expect === null && Object.entries(f.recordSubElements ?? {}).some(([id, want]) => want === "present" && o.subElements[id] !== "present")) return true;
   return Object.entries(f.expectSubElements ?? {}).some(([id, want]) => {
     const wants = Array.isArray(want) ? want : [want];
     return wants.length > 0 && wants.every((w) => w === "present") && o.subElements[id] !== "present";

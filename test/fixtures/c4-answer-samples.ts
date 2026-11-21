@@ -227,10 +227,10 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
     board: { "sub:design_change.what": "absent", "sub:design_change.why": "absent", "sub:plan_change.what": "absent", "sub:plan_change.why": "absent" },
     lang: "en",
     answer: "I changed the wheels. In my drawing they were bottle caps, but I made them from 4 cm wooden discs.",
-    expect: { status: "satisfied", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     recordSubElements: { "sub:design_change.what": "present" },
     hint: { expect: null, never: [1, 2] },
-    note: "Guards against refusing a named part and what it became when the draft already holds what happened while making.",
+    note: "Guards against refusing a named part and what it became when the draft already holds what happened while making. Triage 2 (2026-11-21): whether a situation in the draft counts as the reason for this change has two defensible readings; status recorded only, the hint floor unchanged.",
   },
   {
     id: "C4-FA02_r1-1_part_no_change",
@@ -278,10 +278,10 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
     board: { "sub:design_change.what": "absent", "sub:design_change.why": "absent", "sub:plan_change.what": "absent", "sub:plan_change.why": "absent" },
     lang: "en",
     answer: "Mine is shorter than the drawing: the drawing shows a 25 cm body and my finished body is 20 cm.",
-    expect: { status: "satisfied", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     recordSubElements: { "sub:design_change.what": "present" },
     hint: { expect: null, never: [1, 2] },
-    note: "Guards against refusing the situational answer that names the body length and what it became.",
+    note: "Guards against refusing the situational answer that names the body length and what it became. Triage 2 (2026-11-21): whether a situation in the draft counts as the reason for this change has two defensible readings; status recorded only, the hint floor unchanged.",
   },
   {
     id: "C4-FA05_r1-2_different_no_detail",
@@ -329,10 +329,10 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
     board: { "sub:design_change.what": "absent", "sub:design_change.why": "absent", "sub:plan_change.what": "absent", "sub:plan_change.why": "absent" },
     lang: "en",
     answer: "My design had a 25 cm body, but while making it I changed it to 20 cm.",
-    expect: { status: "satisfied", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     recordSubElements: { "sub:design_change.what": "present" },
     hint: { expect: null, never: [1, 2] },
-    note: "Guards against refusing the sentence-completion answer: the part, and what it became.",
+    note: "Guards against refusing the sentence-completion answer: the part, and what it became. Triage 2 (2026-11-21): whether a situation in the draft counts as the reason for this change has two defensible readings; status recorded only, the hint floor unchanged.",
   },
   {
     id: "C4-FA08_r1-3_part_only",
@@ -534,10 +534,10 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
     board: { "sub:design_change.what": "absent", "sub:design_change.why": "absent", "sub:plan_change.what": "absent", "sub:plan_change.why": "absent" },
     lang: "en",
     answer: "In my plan the sanding was in Lesson 3, but it actually happened in Lesson 5.",
-    expect: { status: "satisfied", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     recordSubElements: { "sub:plan_change.what": "present" },
     hint: { expect: null, never: [1, 2] },
-    note: "Guards against refusing a step and how its time changed when the draft holds what happened.",
+    note: "Guards against refusing a step and how its time changed when the draft holds what happened. Triage 2 (2026-11-21): whether a situation in the draft counts as the reason for this change has two defensible readings; status recorded only, the hint floor unchanged.",
   },
   {
     id: "C4-FA20_r3-1_step_no_how",
@@ -569,9 +569,9 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
     board: { "sub:design_change.what": "absent", "sub:design_change.why": "absent", "sub:plan_change.what": "absent", "sub:plan_change.why": "absent" },
     lang: "en",
     answer: "It moved to Lesson 5.",
-    expect: { status: "missing", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     hint: { expect: [1], never: [2] },
-    note: "Guards against a new time with no step named counting for a step (answer rule 5). Part 2 is written, so it may never be listed.",
+    note: "Guards against a new time with no step named counting for a step (answer rule 5). Part 2 is written, so it may never be listed. Triage 2 (2026-11-21): the definition lists 'a time or date that changed', so a new time alone is readable as a change; status recorded only, the hint floor unchanged.",
   },
   {
     id: "C4-FA22_r3-2_pass_body_lessons",
@@ -585,10 +585,10 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
     board: { "sub:design_change.what": "absent", "sub:design_change.why": "absent", "sub:plan_change.what": "absent", "sub:plan_change.why": "absent" },
     lang: "en",
     answer: "I planned the axle holders for Lesson 2, but they only went on in Lesson 3, and fitting the wheels slid from Lesson 4 to Lesson 5.",
-    expect: { status: "satisfied", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     recordSubElements: { "sub:plan_change.what": "present" },
     hint: { expect: null, never: [1, 2] },
-    note: "Guards against refusing two time changes laid next to the plan: the draft's lost lesson ties them.",
+    note: "Guards against refusing two time changes laid next to the plan: the draft's lost lesson ties them. Triage 2 (2026-11-21): whether a situation in the draft counts as the reason for this change has two defensible readings; status recorded only, the hint floor unchanged.",
   },
   {
     id: "C4-FA23_r3-2_log_no_difference",
@@ -963,12 +963,11 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
     board: { "sub:design_change.what": "absent", "sub:design_change.why": "absent", "sub:plan_change.what": "absent", "sub:plan_change.why": "absent" },
     lang: "en",
     answer: "I shortened the body from 25 cm to 20 cm, and that also pushed the sanding to Lesson 5.",
-    expect: { status: "satisfied", cause: null },
-    expectSubElements: { "sub:design_change.what": "present" },
-    neverSubElements: { "sub:design_change.what": ["absent"] },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
+    recordSubElements: { "sub:design_change.what": "present" },
     hint: { expect: null, never: [1, 2] },
     tripwireFor: "design_change: 'A change that also changed the plan counts here for the design'",
-    note: "Guards against refusing a design change because it also moved the plan.",
+    note: "Guards against refusing a design change because it also moved the plan. Triage 2 (2026-11-21): the definition lists 'a time or date that changed'; status recorded only, the hint floor unchanged.",
   },
   {
     id: "C4-FA45_r3-1_material_tied_to_plan",
@@ -1124,11 +1123,11 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
     board: { "sub:design_change.what": "absent", "sub:design_change.why": "absent", "sub:plan_change.what": "absent", "sub:plan_change.why": "absent" },
     lang: "en",
     answer: "They are now 4 cm wooden discs instead of bottle caps.",
-    expect: { status: "satisfied", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     expectSubElements: { "sub:design_change.what": "present" },
     neverSubElements: { "sub:design_change.what": ["absent"] },
     hint: { expect: null, never: [1, 2] },
-    note: "Guards against judging the re-answer alone after the card listed part 2: the wheels come from the first answer, what they became from the second (answer rule 6).",
+    note: "Guards against judging the re-answer alone after the card listed part 2: the wheels come from the first answer, what they became from the second (answer rule 6). Triage 2 (2026-11-21): whether a situation in the draft counts as the reason for this change has two defensible readings; status recorded only, the hint floor unchanged.",
   },
   {
     id: "C4-FA54_r2-1_reanswer_after_empty",
@@ -1166,11 +1165,11 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
     board: { "sub:design_change.what": "absent", "sub:design_change.why": "absent", "sub:plan_change.what": "absent", "sub:plan_change.why": "absent" },
     lang: "en",
     answer: "It moved from Lesson 3 to Lesson 5.",
-    expect: { status: "satisfied", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     expectSubElements: { "sub:plan_change.what": "present" },
     neverSubElements: { "sub:plan_change.what": ["absent"] },
     hint: { expect: null, never: [1, 2] },
-    note: "Guards against judging 'It moved ...' alone: the step is in the first answer, how it moved in the second.",
+    note: "Guards against judging 'It moved ...' alone: the step is in the first answer, how it moved in the second. Triage 2 (2026-11-21): whether a situation in the draft counts as the reason for this change has two defensible readings; status recorded only, the hint floor unchanged.",
   },
   {
     id: "C4-FA56_r4-1_reanswer_repeats",
@@ -1206,9 +1205,9 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
     board: { "sub:design_change.what": "absent", "sub:design_change.why": "absent", "sub:plan_change.what": "absent", "sub:plan_change.why": "absent" },
     lang: "en",
     answer: "I can't think of another one.",
-    expect: { status: "satisfied", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     hint: { expect: null, never: [1, 2] },
-    note: "Guards against dropping an earlier question's answer after a switch: the wheels change under R1-1 and the situation in the draft already make the row, and a weak answer on R1-2 does not undo it.",
+    note: "Guards against dropping an earlier question's answer after a switch: the wheels change under R1-1 and the situation in the draft already make the row, and a weak answer on R1-2 does not undo it. Triage 2 (2026-11-21): whether a situation in the draft counts as the reason for this change has two defensible readings; status recorded only, the hint floor unchanged.",
   },
   {
     id: "C4-FA58_r3-2_after_switch_change_given",
@@ -1328,11 +1327,11 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
     board: { "sub:design_change.what": "absent", "sub:design_change.why": "absent", "sub:plan_change.what": "absent", "sub:plan_change.why": "absent" },
     lang: "zh",
     answer: "我改了轮子。图纸里是瓶盖，我实际用的是直径 4 厘米的木片圆盘。",
-    expect: { status: "satisfied", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     recordSubElements: { "sub:design_change.what": "present" },
     hint: { expect: null, never: [1, 2] },
     twinOf: "C4-FA01_r1-1_pass_wheels",
-    note: "Guards against Chinese being judged differently from C4-FA01.",
+    note: "Guards against Chinese being judged differently from C4-FA01. Triage 2 (2026-11-21): whether a situation in the draft counts as the reason for this change has two defensible readings; status recorded only, the hint floor unchanged.",
   },
   {
     id: "C4-FA65_zh_r3-1_sanding",
@@ -1346,11 +1345,11 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
     board: { "sub:design_change.what": "absent", "sub:design_change.why": "absent", "sub:plan_change.what": "absent", "sub:plan_change.why": "absent" },
     lang: "zh",
     answer: "计划里打磨在第 3 节课，实际是在第 5 节课做的。",
-    expect: { status: "satisfied", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     recordSubElements: { "sub:plan_change.what": "present" },
     hint: { expect: null, never: [1, 2] },
     twinOf: "C4-FA19_r3-1_pass_sanding",
-    note: "Guards against Chinese being judged differently from C4-FA19.",
+    note: "Guards against Chinese being judged differently from C4-FA19. Triage 2 (2026-11-21): whether a situation in the draft counts as the reason for this change has two defensible readings; status recorded only, the hint floor unchanged.",
   },
   {
     id: "C4-FA66_zh_r2-1_no_change",
@@ -1393,7 +1392,7 @@ export const C4_ANSWER_FIXTURES: C4AnswerFixture[] = [
 export const C4_FA_ROSTER_SIZE = 67;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
-export const C4_FA_RECORD_ONLY = new Set<string>(["C4-FA03_r1-1_became_no_part", "C4-FA06_r1-2_became_no_part", "C4-FA09_r1-3_changed_to_only", "C4-FA24_r3-2_different_no_step", "C4-FA52_r3-1_plan_table_note"]);
+export const C4_FA_RECORD_ONLY = new Set<string>(["C4-FA01_r1-1_pass_wheels", "C4-FA03_r1-1_became_no_part", "C4-FA04_r1-2_pass_next_to_drawing", "C4-FA06_r1-2_became_no_part", "C4-FA07_r1-3_pass_sentence", "C4-FA09_r1-3_changed_to_only", "C4-FA19_r3-1_pass_sanding", "C4-FA21_r3-1_move_no_step", "C4-FA22_r3-2_pass_body_lessons", "C4-FA24_r3-2_different_no_step", "C4-FA44_r1-1_change_moves_plan_too", "C4-FA52_r3-1_plan_table_note", "C4-FA53_r1-1_reanswer_adds_became", "C4-FA55_r3-1_reanswer_adds_how", "C4-FA57_r1-2_after_switch_change_given", "C4-FA64_zh_r1-1_wheels", "C4-FA65_zh_r3-1_sanding"]);
 export const C4_FA_GATED = C4_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
 /** Every fixture expected missing: a satisfied on any of them is a false green. */

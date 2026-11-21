@@ -372,6 +372,15 @@ export const JudgmentRulesSchema = z
      */
     satisfied_needs_present_dots: z.array(z.string().min(1)).min(1).optional(),
     /**
+     * C1 (the architect's triage 2, the product owner's consent, 2026-11-21): the
+     * mirror of satisfied_needs_present_dots, resolved toward the model's own claim.
+     * Scan path: on these checkpoints a missing the model itself returned, while it
+     * reported one of the checkpoint's own dots as present, is raised to uncertain.
+     * Never raises past uncertain, never touches a rules-proven absence. Absent = no
+     * such rule.
+     */
+    missing_needs_absent_dots: z.array(z.string().min(1)).min(1).optional(),
+    /**
      * A4 (the product owner's consent, 2026-11-21): a checkpoint may not be
      * satisfied while its anchor holds nothing. Scan path: the anchor came back
      * missing in the same scan, so the checkpoint is lowered to uncertain. Answer

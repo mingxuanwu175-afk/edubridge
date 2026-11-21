@@ -641,8 +641,8 @@ describe("B4: what reaches the model", () => {
 });
 
 describe("C1: what reaches the model", () => {
-  const SCAN_SYSTEM = "cc1f6b034a3682049e6d82416bb8e3227ab1913a121f69cfc279434b400a84ab";
-  const ANSWER_SYSTEM = "f0b99701335d6830f265c9cf37b7d4d0a0c5abad284fec9712414930d9b4abf4";
+  const SCAN_SYSTEM = "5df28f40c278f13b37a448f261d241c4d317104caf821b4acd184b8c7b5825bd";
+  const ANSWER_SYSTEM = "bd4a3c93639650f3038c0f014702403ab62776f1e7ad5bec1b40c3acff61743c";
   const SCAN_SCHEMA = "bcb40339a9dc64a7dcf42699c5abc2e991aae601461fe963a2f50de54510fde7";
   const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
   const c1 = getContentPack("C1")!;

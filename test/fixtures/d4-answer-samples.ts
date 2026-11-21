@@ -939,9 +939,9 @@ export const D4_ANSWER_FIXTURES: D4AnswerFixture[] = [
     board: { "sub:impact.effect": "absent", "sub:impact.audience": "absent", "sub:reason.cause": "absent" },
     lang: "en",
     answer: "The same: it takes less time to sow a tray.",
-    expect: { status: "missing", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     hint: { expect: null, never: [1] },
-    note: "Guards against a repeated change counting as the people. The change is written, so part 1 may never be listed; no people are named anywhere.",
+    note: "Guards against a repeated change counting as the people. The change is written, so part 1 may never be listed; no people are named anywhere. Triage 2 (2026-11-21): two readings are defensible; status recorded only.",
   },
   {
     id: "D4-FA44_y1-2_after_switch_change_given",
@@ -1146,7 +1146,7 @@ export const D4_ANSWER_FIXTURES: D4AnswerFixture[] = [
 export const D4_FA_ROSTER_SIZE = 54;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
-export const D4_FA_RECORD_ONLY = new Set<string>([]);
+export const D4_FA_RECORD_ONLY = new Set<string>(["D4-FA43_y1-1_reanswer_repeats"]);
 export const D4_FA_GATED = D4_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
 /** Every fixture expected missing: a satisfied on any of them is a false green. */

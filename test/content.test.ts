@@ -53,7 +53,7 @@ describe("content registry", () => {
     const raw = structuredClone(pack.criterion) as Record<string, unknown>;
     raw.judgment_rules = { ...(raw.judgment_rules as object), made_up_rule: ["persona"] };
     expect(CriterionSchema.safeParse(raw).success).toBe(false);
-    expect(Object.keys(JudgmentRulesSchema.shape).length).toBe(22);
+    expect(Object.keys(JudgmentRulesSchema.shape).length).toBe(23);
   });
 
   it("every checkpoint a judgment rule names exists in its pack", () => {
@@ -70,6 +70,8 @@ describe("content registry", () => {
             jr.dual_role?.checkpoint, jr.cold_start_variant?.source_checkpoint, jr.cold_start_variant?.target,
             jr.priority_exception?.checkpoint, jr.evidence_strictness_key?.checkpoint,
             jr.answer_column_name_gate?.checkpoint].filter((x): x is string => Boolean(x)),
+        ...(jr.missing_needs_absent_dots ?? []),
+        ...(jr.anchor_veto ?? []).flatMap((r) => [r.checkpoint, r.anchor]),
         ...Object.keys(jr.scan_extra_reason_codes ?? {}),
         ...Object.keys(jr.answer_reason_codes ?? {}),
       ];

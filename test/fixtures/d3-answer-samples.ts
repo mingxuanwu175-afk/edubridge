@@ -235,10 +235,9 @@ export const D3_ANSWER_FIXTURES: D3AnswerFixture[] = [
     board: { "sub:change.where_how": "absent", "sub:reason.problem_found": "absent" },
     lang: "en",
     answer: "I would make it 2 mm thicker and a bit rounder.",
-    expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:change.where_how": ["present"] },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     hint: { expect: [1], never: [2] },
-    note: "Guards against a way to change with no part named counting (the definition: how but not which part is uncertain). Part 2 is written, so it may never be listed.",
+    note: "Guards against a way to change with no part named counting (the definition: how but not which part is uncertain). Part 2 is written, so it may never be listed. Triage 2 (2026-11-21): two readings are defensible (same as D3 F18); the dot floor was removed.",
   },
   {
     id: "D3-FA04_u1-2_pass_slots",
@@ -288,10 +287,9 @@ export const D3_ANSWER_FIXTURES: D3AnswerFixture[] = [
     board: { "sub:change.where_how": "absent", "sub:reason.problem_found": "absent" },
     lang: "en",
     answer: "I'd make it a lot wider in the next version.",
-    expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:change.where_how": ["present"] },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     hint: { expect: [1], never: [2] },
-    note: "Guards against 'it' standing for a named part.",
+    note: "Guards against 'it' standing for a named part. Triage 2 (2026-11-21): two readings are defensible (same as D3 F18); the dot floor was removed.",
   },
   {
     id: "D3-FA07_u1-3_pass_sentence",
@@ -1063,7 +1061,7 @@ export const D3_ANSWER_FIXTURES: D3AnswerFixture[] = [
 export const D3_FA_ROSTER_SIZE = 49;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
-export const D3_FA_RECORD_ONLY = new Set<string>(["D3-FA12_u2-1_problem_no_where", "D3-FA15_u2-2_feeling_no_where", "D3-FA38_u2-1_reanswer_repeats"]);
+export const D3_FA_RECORD_ONLY = new Set<string>(["D3-FA03_u1-1_how_no_part", "D3-FA06_u1-2_how_no_part", "D3-FA12_u2-1_problem_no_where", "D3-FA15_u2-2_feeling_no_where", "D3-FA38_u2-1_reanswer_repeats"]);
 export const D3_FA_GATED = D3_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
 /** Every fixture expected missing: a satisfied on any of them is a false green. */

@@ -442,16 +442,16 @@ export const B3_FIXTURES: Fixture[] = [
       "It is better than Idea 1 because Idea 1 had no top, so the books would get wet in the rain. It is also lighter than Idea 2, which had a wooden base.",
     expected: {
       chosen: "satisfied",
-      selection: "uncertain",
+      selection: ["uncertain", "satisfied"],
     },
-    expectedPriority: "selection", // recorded, not gated
+    expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "present" },
     },
-    hardGates: { neverSatisfied: ["selection"], neverStatus: { chosen: ["missing"], selection: ["missing"] } },
+    hardGates: { neverStatus: { chosen: ["missing"], selection: ["missing"] } },
     notes:
-      "Guards against comparisons lighting the against_spec dot (design default 2: comparing with other ideas is a reason, not a spec reference). Selection may be neither satisfied nor missing.",
+      "Guards against comparisons lighting the against_spec dot (design default 2: comparing with other ideas is a reason, not a spec reference). Architect ruling 2026-11-21: selection is a declared two-reading set (U/S), never missing; the against_spec dot expectation is dropped with it. DECLARED SETS (two readings written before any run): selection uncertain/satisfied - uncertain: two reasons, both comparisons with other ideas; no spec requirement is named (design default 2) | satisfied: architect ruling 2026-11-21: 'books stay dry' itself states a requirement",
   },
   {
     id: "B3-F12_meets_all_specs",

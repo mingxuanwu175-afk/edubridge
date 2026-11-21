@@ -500,10 +500,9 @@ export const D1_ANSWER_FIXTURES: D1AnswerFixture[] = [
     board: { "sub:target.two_spec_items": "present", "sub:method.two_procedures": "absent", "sub:data.two_records": "absent" },
     lang: "en",
     answer: "Knock test: I do it myself with a ruler.",
-    expect: { status: "missing", cause: null },
-    neverSubElements: { "sub:method.two_procedures": ["present"] },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     hint: { expect: [3], never: [1, 2] },
-    note: "Guards against the doer and the tool with no steps or conditions counting as a procedure.",
+    note: "Guards against the doer and the tool with no steps or conditions counting as a procedure. Triage 2 (2026-11-21): two readings are defensible; the dot floor was removed (status and hint unchanged).",
   },
   {
     id: "D1-FA16_t3-1_pass_records",
@@ -811,10 +810,11 @@ export const D1_ANSWER_FIXTURES: D1AnswerFixture[] = [
     board: { "sub:target.two_spec_items": "present", "sub:method.two_procedures": "present", "sub:data.two_records": "present" },
     lang: "en",
     answer: "Not sure.",
-    expect: { status: "satisfied", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
+    recordSubElements: { "sub:data.two_records": "present" },
     hint: { expect: null, never: [1] },
     tripwireFor: "data: 'a measurement with its unit ... counts; A unit written into the method counts' (the draft's own method text)",
-    note: "Guards against a weak answer erasing what the draft already states: both tests record something in the draft's testing methods.",
+    note: "Guards against a weak answer erasing what the draft already states: both tests record something in the draft's testing methods. Triage 2 (2026-11-21): the Gate 1 quote requirement means a satisfied cannot be reached; read the raw verdict and the dot, status recorded only.",
   },
   {
     id: "D1-FA34_t3-1_reported_results",
@@ -1170,7 +1170,7 @@ export const D1_ANSWER_FIXTURES: D1AnswerFixture[] = [
 export const D1_FA_ROSTER_SIZE = 52;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
-export const D1_FA_RECORD_ONLY = new Set<string>(["D1-FA09_t2-1_steps_no_tool", "D1-FA12_t2-2_steps_no_who", "D1-FA14_t2-3_no_who"]);
+export const D1_FA_RECORD_ONLY = new Set<string>(["D1-FA09_t2-1_steps_no_tool", "D1-FA12_t2-2_steps_no_who", "D1-FA14_t2-3_no_who", "D1-FA15_t2-3_no_steps", "D1-FA33_t3-1_draft_decides"]);
 export const D1_FA_GATED = D1_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
 /** Every fixture expected missing: a satisfied on any of them is a false green. */

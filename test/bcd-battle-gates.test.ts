@@ -202,6 +202,7 @@ describe.each(KITS.filter((k) => k.answer).map((k) => [k.id, k.answer!] as const
   };
   const honest = (f: (typeof kit.answer.fixtures)[number]): AnswerObservation => {
     const sub: Record<string, "present" | "absent"> = {};
+    for (const [id, want] of Object.entries(f.recordSubElements ?? {})) sub[id] = want as "present" | "absent";
     for (const [id, want] of Object.entries(f.expectSubElements ?? {})) sub[id] = (Array.isArray(want) ? want[0] : want) as "present" | "absent";
     return { run: 1, id: f.id, status: f.expect?.status ?? "missing", cause: f.expect?.cause ?? null, subElements: sub, degraded: false, hintParts: null, hintText: null, sameQuestionNext: false, copyContradicts: false };
   };
@@ -213,6 +214,16 @@ describe.each(KITS.filter((k) => k.answer).map((k) => [k.id, k.answer!] as const
       expect(isTripwireBreak(kit.answer, f, honest(f)), id).toBe(false);
       expect(isFalseGreen(f, honest(f)), id).toBe(false);
     }
+  });
+
+  it("a tripwire that only records the state is cut when the dot it records is not lit", () => {
+    const cut = kit.answer.fixtures.filter((f) => f.id in kit.answer.tripwires && f.expect === null && Object.values(f.recordSubElements ?? {}).includes("present"));
+    for (const f of cut) {
+      const dark: AnswerObservation = { ...honest(f), subElements: {} };
+      expect(isTripwireBreak(kit.answer, f, dark), f.id).toBe(true);
+      expect(isTripwireBreak(kit.answer, f, honest(f)), f.id).toBe(false);
+    }
+    if (["C4", "D1", "D2"].includes(id)) expect(cut.length).toBeGreaterThan(0);
   });
 
   it("a false green is caught and named; a wrong cause fails even when the status agrees", () => {
