@@ -78,7 +78,7 @@ describe("replay of every recorded answer reply", () => {
       }
     }
     expect(seen).toBeGreaterThan(100);
-    // D2 FA49, FA51 (fire 2) and A3 FA18, FA107 (2026-11-12): all four are prefixed replies
-    expect(changed.length).toBe(4);
+    // D2 FA49, FA51 (fire 2 and again fire 3) and A3 FA18, FA107 (2026-11-12): all six are prefixed replies
+    expect(changed.length).toBe(6);
   });
 });

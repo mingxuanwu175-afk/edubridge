@@ -223,7 +223,7 @@ describe.each(KITS.filter((k) => k.answer).map((k) => [k.id, k.answer!] as const
       expect(isTripwireBreak(kit.answer, f, dark), f.id).toBe(true);
       expect(isTripwireBreak(kit.answer, f, honest(f)), f.id).toBe(false);
     }
-    if (["C4", "D1", "D2"].includes(id)) expect(cut.length).toBeGreaterThan(0);
+    if (["C4", "D2"].includes(id)) expect(cut.length).toBeGreaterThan(0);
   });
 
   it("a false green is caught and named; a wrong cause fails even when the status agrees", () => {

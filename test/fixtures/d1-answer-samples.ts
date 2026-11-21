@@ -801,7 +801,7 @@ export const D1_ANSWER_FIXTURES: D1AnswerFixture[] = [
   {
     id: "D1-FA33_t3-1_draft_decides",
     group: "answer",
-    roles: ["tripwire"],
+    roles: ["shape"],
     pointId: "data",
     questionId: "D1.data.q01",
     question: bankQuestion("D1.data.q01"),
@@ -813,8 +813,7 @@ export const D1_ANSWER_FIXTURES: D1AnswerFixture[] = [
     expect: null, // record only: status and cause gate nothing; the hint floor still gates
     recordSubElements: { "sub:data.two_records": "present" },
     hint: { expect: null, never: [1] },
-    tripwireFor: "data: 'a measurement with its unit ... counts; A unit written into the method counts' (the draft's own method text)",
-    note: "Guards against a weak answer erasing what the draft already states: both tests record something in the draft's testing methods. Triage 2 (2026-11-21): the Gate 1 quote requirement means a satisfied cannot be reached; read the raw verdict and the dot, status recorded only.",
+    note: "Guards against a weak answer erasing what the draft already states: both tests record something in the draft's testing methods. Triage 3 (2026-11-22): no longer a tripwire, status and dot are recorded only, because Gate 1 accepts only quotes from the answer, not grounds in the draft, so a satisfied can never be reached here and the dot cannot light.",
   },
   {
     id: "D1-FA34_t3-1_reported_results",
