@@ -1,0 +1,212 @@
+{
+  "batch": "B fire 2, C and D first full fire",
+  "tier": "乙: one run per board per battle",
+  "writtenBeforeFiring": true,
+  "changesSince": {
+    "B fire 1": "point ids that carry a count renamed; every board's answer rule 6 gains the draft-counts sentence; B2 and B3 own_names extended; B1 declares anchor_veto (consent 2026-11-21); B1 F15 two readings; B4 FA14 record-only; B exams re-issued on the new ids",
+    "C and D": "C1, D1, D2 point ids renamed; all six boards' answer rule 6 gains the sentence; C and D answer exams re-issued in the draft-statuses format"
+  },
+  "notFiredBecauseTheyStand": {
+    "C4, D3, D4 scan and boundary": "fired in the first part (test/results/cd/prediction-cd-fire1.json); their scan system prompts and scan schemas are byte-identical to what ran, only their answer prompts moved. D3's scan broke F18.change once (hard gate); it is carried to the architect, not re-fired."
+  },
+  "alsoFiredThisTime": "B's boundary battles again: B1-B3's point ids changed, so their scan prompts changed, and the boundary battle runs the scan path, so the first boundary results no longer strictly stand.",
+  "stopRule": "as B fire 1: each battle once; a broken FP gate, hard gate, false green or tripwire stops the batch and goes to the architect (consent 6); other gates recorded under tier 乙; an external interruption aborts into a PARTIAL and the whole battle re-fires; no push before every blocking gate holds",
+  "model": "production: claude-sonnet-5, effort low",
+  "boards": {
+    "B1": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 40,
+        "scoreLine": ">= 76 of 84",
+        "fpGateFixtures": 13,
+        "exact": [
+          "B1-F6e_access_adjectives_only"
+        ],
+        "tripwireFixtures": 8
+      },
+      "boundary": {
+        "degraded": 0,
+        "modelCalls": 8
+      },
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 46,
+        "gated": 44,
+        "recordOnly": 2,
+        "tripwires": 3
+      }
+    },
+    "B2": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 37,
+        "scoreLine": ">= 105 of 116",
+        "fpGateFixtures": 15,
+        "exact": [
+          "B2-F6d_ideas_written_feasibility_box_empty"
+        ],
+        "tripwireFixtures": 5
+      },
+      "boundary": {
+        "degraded": 0,
+        "modelCalls": 7
+      },
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 53,
+        "gated": 50,
+        "recordOnly": 3,
+        "tripwires": 3
+      }
+    },
+    "B3": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 37,
+        "scoreLine": ">= 71 of 78",
+        "fpGateFixtures": 14,
+        "exact": [
+          "B3-F6d_chosen_written_justification_empty"
+        ],
+        "tripwireFixtures": 4
+      },
+      "boundary": {
+        "degraded": 0,
+        "modelCalls": 7
+      },
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 47,
+        "gated": 45,
+        "recordOnly": 2,
+        "tripwires": 4
+      }
+    },
+    "B4": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 38,
+        "scoreLine": ">= 36 of 40",
+        "fpGateFixtures": 16,
+        "exact": [
+          "B4-F6e_template_tools_empty"
+        ],
+        "tripwireFixtures": 5
+      },
+      "boundary": {
+        "degraded": 0,
+        "modelCalls": 7
+      },
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 36,
+        "gated": 33,
+        "recordOnly": 3,
+        "tripwires": 2
+      }
+    },
+    "C1": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 40,
+        "scoreLine": ">= 114 of 126",
+        "fpGateFixtures": 12,
+        "exact": [
+          "C1-F6d_gantt_colour_lost"
+        ],
+        "tripwireFixtures": 6
+      },
+      "boundary": {
+        "degraded": 0,
+        "modelCalls": 7
+      },
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 62,
+        "gated": 62,
+        "recordOnly": 0,
+        "tripwires": 1
+      }
+    },
+    "D1": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 38,
+        "scoreLine": ">= 108 of 120",
+        "fpGateFixtures": 11,
+        "exact": [
+          "D1-F7_template_data_column_empty"
+        ],
+        "tripwireFixtures": 7
+      },
+      "boundary": {
+        "degraded": 0,
+        "modelCalls": 7
+      },
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 52,
+        "gated": 49,
+        "recordOnly": 3,
+        "tripwires": 4
+      }
+    },
+    "D2": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 40,
+        "scoreLine": ">= 114 of 126",
+        "fpGateFixtures": 16,
+        "exact": [
+          "D2-F6e_ticks_no_results"
+        ],
+        "tripwireFixtures": 5
+      },
+      "boundary": {
+        "degraded": 0,
+        "modelCalls": 8
+      },
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 56,
+        "gated": 53,
+        "recordOnly": 3,
+        "tripwires": 6
+      }
+    },
+    "C4": {
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 67,
+        "gated": 62,
+        "recordOnly": 5,
+        "tripwires": 3
+      }
+    },
+    "D3": {
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 49,
+        "gated": 46,
+        "recordOnly": 3,
+        "tripwires": 4
+      }
+    },
+    "D4": {
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 54,
+        "gated": 54,
+        "recordOnly": 0,
+        "tripwires": 5
+      }
+    }
+  },
+  "expectedMoves": {
+    "B1 FA02, FA16, FA24, FA25": "missing (two_listed / two_measurable reported absent, the present-dots rule lowers a satisfied)",
+    "B1 FA46": "missing (anchor_veto: criteria holds nothing)",
+    "B2 FA06, FA42 and B3 FA29": "satisfied (the draft's own section counts, rule 6)",
+    "B2 F11.features": "not satisfied (two_ideas_featured)"
+  },
+  "risk": "The first fire of C1, D1, D2 and every answer exam on C and D; the first re-fire of B. Rule 6 now says the draft's section counts toward the number, so one-where-two-are-asked answers could be counted from the draft: the exams that guard that (the one criterion class) are the ones to watch. Any blocking break goes to the architect."
+}

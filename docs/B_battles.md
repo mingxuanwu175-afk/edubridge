@@ -36,3 +36,23 @@ Twelve battles, claude-sonnet-5, effort low, zero degraded; records under `test/
 **Recorded, not blocking under 乙:** hint floors (a written part listed as still missing): B1 FA30, FA42; B2 FA05, FA08, FA32, FA40, FA47; B4 FA27. Positive controls the model refused (status missing, expected satisfied): B2 FA19, FA20; B3 FA43; B4 FA09, FA16.
 
 Same shapes as A's: "at least two" met by one (B1 criteria, the R58 class), a part of the answer read as the whole, and the draft-and-answers-together rule failing on three tripwires. The answer request here passes the draft's statuses as given (a new builder), so a tripwire that fails may be the builder or the exam, not the judge: the architect rules. Nothing re-fired, nothing changed, no push.
+
+## The architect's ruling on B fire 1 (2026-11-21, consent 6) and fire 2
+
+Not counted; B's scan and answer re-fire (and the boundary, see below). Landed in `a1ef09f` (packs, pins) and `12a43ff` (exams):
+1. **"At least two" met by one** (B1 FA02, FA16, FA24, FA25; B2 F11): a structural fix, **not** a definition: the dots that carry a count now say so in their id (B1 `two_listed`, `two_measurable`; B2 `two_ideas_featured`, `two_ideas_covered`; B3 `two_reasons`; C1, D1 and D2 likewise). The ids were already in the scan prompt; no dot definition is added to it (the 2026-08-08 ban stands). When the model reports such a dot as absent, the declared `satisfied_needs_present_dots` rule lowers the satisfied deterministically.
+2. **B1 FA46**: B1 declares `anchor_veto` {rationale on criteria}. The product owner consented in this chat, 2026-11-21 (the question named exactly this), after the builder noted it exceeded what he had agreed to for the ten boards.
+3. **Tripwires B2 FA06, FA42, B3 FA29**: the builder checked and reported that the whole draft reaches the judge, and that B2's and B3's answer rule 6 lacks A3's sentence that the draft's own section counts toward the number. Fix: every board's rule 6 gains it; B2's `own_names` gains "feasibility", B3's the "why I chose" headings. Checked with the repository's heading code: B3 FA29 and FA34's "Why I chose it" fall in B3's section, "Design ideas" in B3 correctly counts as another section, B2 FA42's "Feasibility" is its own, B4 FA04's materials line is its own.
+4. **Expectations written wrong**: B1 F15.rationale becomes two readings; B4 FA14 becomes record-only.
+5. **B3 FA07, FA35, FA38**: one run cannot tell chance from lean; the re-fire is the confirmation, and a recurrence stops for the architect's structural fix.
+6. Hint floors and refused positive controls: recorded under tier 乙.
+
+**A discrepancy with the ruling (the builder's):** the architect said the boundary battle stands. B1–B3's point ids changed, so their scan prompts changed, and the boundary battle runs the scan path; the first boundary results no longer strictly stand. They are re-fired too (about half a minute a board).
+
+## C4, D3 and D4 scan and boundary (first part), 2026-11-21 on `df15779`
+
+Scan: C4 86/86 and D4 88/88 held every gate; **D3 77/78, one hard gate**: F18.change satisfied ("To fix this I would add 2 mm and use a stronger glue, and I would also make it 1 cm bigger", `where_how` present; amounts with no part named, expected uncertain or missing). Boundary: all three held every gate. D3's break goes to the architect with fire 2's results.
+
+## Fire 2 · predictions (written before firing; `test/results/cd/prediction-bcd-fire2.json`)
+
+Twenty-four battles, tier 乙, once each: B1–B4 scan, boundary and answer; C1, D1, D2 scan, boundary and answer; C4, D3, D4 answer. Expected moves and risks are in the file.

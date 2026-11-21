@@ -1,0 +1,585 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 27785,
+  "gates": {
+    "gateDefinition": "D4 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 1,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-D4-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "subElements": {
+        "impact": {},
+        "reason": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-D4-template-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "subElements": {
+        "impact": {},
+        "reason": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 78
+    },
+    {
+      "id": "B-D4-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "subElements": {
+        "impact": {},
+        "reason": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 115
+    },
+    {
+      "id": "B-D4-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "impact": "satisfied",
+        "reason": "missing"
+      },
+      "subElements": {
+        "impact": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "reason": {
+          "sub:reason.cause": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "My grandmother can now open her pill box by herself in the morning, and she does not have to wait for my aunt Rosa now.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact"
+        ],
+        "uncertain": [],
+        "missing": [
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "reason",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 119
+    },
+    {
+      "id": "B-D4-prompts-plus-two-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "subElements": {
+        "impact": {
+          "sub:impact.effect": "unclear",
+          "sub:impact.audience": "absent"
+        },
+        "reason": {
+          "sub:reason.cause": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "generic_impact",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "unclear",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "impact"
+        ],
+        "missing": [
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 353
+    },
+    {
+      "id": "B-D4-generic-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "subElements": {
+        "impact": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "present"
+        },
+        "reason": {
+          "sub:reason.cause": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "generic_impact",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "impact"
+        ],
+        "missing": [
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 141
+    },
+    {
+      "id": "B-D4-designer-only-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "subElements": {
+        "impact": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "absent"
+        },
+        "reason": {
+          "sub:reason.cause": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "impact_on_designer",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 146
+    },
+    {
+      "id": "B-D4-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "impact": "satisfied",
+        "reason": "satisfied"
+      },
+      "subElements": {
+        "impact": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "reason": {
+          "sub:reason.cause": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "她每天早上能自己看完报纸，不用等孙子周末来读给她听",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "原因是支架把镜片固定在报纸上方十二厘米，她不用一直举着手",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 87
+    },
+    {
+      "id": "B-D4-whole-portfolio-weak-D4",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "subElements": {
+        "impact": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "present"
+        },
+        "reason": {
+          "sub:reason.cause": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "generic_impact",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "impact"
+        ],
+        "missing": [
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 828
+    },
+    {
+      "id": "B-D4-pptx-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "impact": "satisfied",
+        "reason": "satisfied"
+      },
+      "subElements": {
+        "impact": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "reason": {
+          "sub:reason.cause": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "Year 7 students in their first week\tThey get to lessons on time without asking a teacher",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "The app shows a photo of every corner on the route",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 182
+    },
+    {
+      "id": "B-D4-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "impact": "satisfied",
+        "reason": "satisfied"
+      },
+      "subElements": {
+        "impact": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "reason": {
+          "sub:reason.cause": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "The children point to a card when they want something instead of crying until a teacher guesses",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "This is because the 24 photo cards are 12 cm wide and hang at 70 cm, the eye level of a three-year-old, and they show the real objects from the classroom",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

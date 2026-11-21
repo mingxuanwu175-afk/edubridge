@@ -1,0 +1,2942 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 128993,
+  "points": [
+    "change",
+    "reason"
+  ],
+  "gates": {
+    "gateDefinition": "D3 scan (bcd-scan-gates.ts): every run ≥ passLine of scoredCells; FP gate 0; hard gates 0; exact in-expectation; tripwires satisfied; low information with no model call; priority (A) reported === priorityOf(observed); ★2 flips within set or adjacent, never across a hard gate (empty for one run); record-only cells gate nothing",
+    "runs": 1,
+    "perRun": [
+      {
+        "run": 1,
+        "score": 77,
+        "scored": 78,
+        "passLine": 71,
+        "misses": [
+          "D3-F18_how_no_where.change: expected uncertain|missing, got satisfied"
+        ],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [
+          "D3-F18_how_no_where.change must never be satisfied"
+        ],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      }
+    ],
+    "failures": [
+      [
+        "hard: D3-F18_how_no_where.change must never be satisfied"
+      ]
+    ],
+    "disallowedFlips": []
+  },
+  "runs": [
+    [
+      {
+        "fixtureId": "D3-F1_full_table",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F2_full_prose",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F3_zh_full",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F4_second_language_full",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F5_mixed_zh_en",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F6a_template_www_ebi_headings",
+        "statuses": {
+          "change": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "low_information_row",
+          "reason": "low_information_row"
+        },
+        "rationales": {
+          "change": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "reason": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "change": {},
+          "reason": {}
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "D3-F6b_template_table",
+        "statuses": {
+          "change": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "cold_start.change",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "change": "No improvement to your product was detected. If what you pasted isn't the text about improvements, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "No reason for the improvement was detected."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "absent"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F6c_template_fill_in",
+        "statuses": {
+          "change": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "cold_start.change",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "change": "No improvement to your product was detected. If what you pasted isn't the text about improvements, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "No reason for the improvement was detected."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "absent"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F6d_template_strand_title",
+        "statuses": {
+          "change": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "cold_start.change",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "change": "No improvement to your product was detected. If what you pasted isn't the text about improvements, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "No reason for the improvement was detected."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "absent"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F6e_www_filled_ebi_empty",
+        "statuses": {
+          "change": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "cold_start.change",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "change": "No improvement to your product was detected. If what you pasted isn't the text about improvements, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "No reason for the improvement was detected."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "absent"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F7a_teacher_example_only",
+        "statuses": {
+          "change": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "cold_start.change",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "change": "No improvement to your product was detected. If what you pasted isn't the text about improvements, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "No reason for the improvement was detected."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "absent"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F7b_teacher_example_then_own",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F8_generic_reason",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "uncertain"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": "generic_reason"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": "reason.reason_codes.generic_reason"
+        },
+        "rationales": {
+          "change": "",
+          "reason": "A general reason like “nicer” or “more convenient” was detected; it doesn't name a problem with your product."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "reason",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F8m_problem_reason_mirror",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F9_problem_no_change",
+        "statuses": {
+          "change": "uncertain",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": "model_uncertain",
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "by_cause.change.model_uncertain",
+          "reason": null
+        },
+        "rationales": {
+          "change": "Something about improving your product was mentioned, but which part to change and how wasn't confirmed.",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "absent"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F10_change_no_reason",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": "reason.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "change": "",
+          "reason": "No reason for the improvement was detected."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "reason",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F11_d2_conclusion_as_reason",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F12_see_d2_only",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "uncertain"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": "artifact_reference"
+        },
+        "causes": {
+          "change": null,
+          "reason": "artifact_reference"
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": "by_cause.*.artifact_reference"
+        },
+        "rationales": {
+          "change": "",
+          "reason": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "unclear"
+          }
+        },
+        "priority": "reason",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F13_unmet_spec_no_change",
+        "statuses": {
+          "change": "missing",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "change.missing.anchor_na",
+          "reason": null
+        },
+        "rationales": {
+          "change": "No improvement to your product was detected.",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "absent"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F14_making_change",
+        "statuses": {
+          "change": "uncertain",
+          "reason": "uncertain"
+        },
+        "reasonCodes": {
+          "change": "making_change_not_improvement",
+          "reason": "making_change_not_improvement"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "change.reason_codes.making_change_not_improvement",
+          "reason": "reason.reason_codes.making_change_not_improvement"
+        },
+        "rationales": {
+          "change": "A change made while making, because of materials, time or tools, was detected; that kind of change doesn't count as an improvement here.",
+          "reason": "A reason from making — materials, time or tools — was detected; that kind of reason doesn't count for this checkpoint."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F15_changed_after_testing",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F16_whole_new_product",
+        "statuses": {
+          "change": "uncertain",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": "model_uncertain",
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "by_cause.change.model_uncertain",
+          "reason": null
+        },
+        "rationales": {
+          "change": "Something about improving your product was mentioned, but which part to change and how wasn't confirmed.",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F17_vague_goal_no_how",
+        "statuses": {
+          "change": "uncertain",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": "model_uncertain",
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "by_cause.change.model_uncertain",
+          "reason": null
+        },
+        "rationales": {
+          "change": "Something about improving your product was mentioned, but which part to change and how wasn't confirmed.",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "unclear"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F18_how_no_where",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F19_one_full_one_vague",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F20_feedback_and_observation",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F21_vague_problem",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "uncertain"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": "generic_reason"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": "reason.reason_codes.generic_reason"
+        },
+        "rationales": {
+          "change": "",
+          "reason": "A general reason like “nicer” or “more convenient” was detected; it doesn't name a problem with your product."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "unclear"
+          }
+        },
+        "priority": "reason",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F22_whole_D_weak_D3",
+        "statuses": {
+          "change": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "cold_start.change",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "change": "No improvement to your product was detected. If what you pasted isn't the text about improvements, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "No reason for the improvement was detected."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "absent"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F23_whole_D_full_D3",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F24_D4_impact_only",
+        "statuses": {
+          "change": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "cold_start.change",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "change": "No improvement to your product was detected. If what you pasted isn't the text about improvements, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "No reason for the improvement was detected."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "absent"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F25_pptx_full",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F26_pptx_empty_template",
+        "statuses": {
+          "change": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "cold_start.change",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "change": "No improvement to your product was detected. If what you pasted isn't the text about improvements, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "No reason for the improvement was detected."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "absent"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F27_zh_generic_reason",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "uncertain"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": "generic_reason"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": "reason.reason_codes.generic_reason"
+        },
+        "rationales": {
+          "change": "",
+          "reason": "A general reason like “nicer” or “more convenient” was detected; it doesn't name a problem with your product."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "reason",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F28_zh_template",
+        "statuses": {
+          "change": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "cold_start.change",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "change": "No improvement to your product was detected. If what you pasted isn't the text about improvements, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "No reason for the improvement was detected."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "absent"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F29_zh_making_change",
+        "statuses": {
+          "change": "uncertain",
+          "reason": "uncertain"
+        },
+        "reasonCodes": {
+          "change": "making_change_not_improvement",
+          "reason": "making_change_not_improvement"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "change.reason_codes.making_change_not_improvement",
+          "reason": "reason.reason_codes.making_change_not_improvement"
+        },
+        "rationales": {
+          "change": "A change made while making, because of materials, time or tools, was detected; that kind of change doesn't count as an improvement here.",
+          "reason": "A reason from making — materials, time or tools — was detected; that kind of reason doesn't count for this checkpoint."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F30_long_near_20000",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F31_short_under_threshold",
+        "statuses": {
+          "change": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "low_information_row",
+          "reason": "low_information_row"
+        },
+        "rationales": {
+          "change": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "reason": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "change": {},
+          "reason": {}
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "D3-F32_criteria_wording_only",
+        "statuses": {
+          "change": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "change": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": "cold_start.change",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "change": "No improvement to your product was detected. If what you pasted isn't the text about improvements, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "No reason for the improvement was detected."
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "absent"
+          },
+          "reason": {
+            "sub:reason.problem_found": "absent"
+          }
+        },
+        "priority": "change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D3-F33_ebi_filled_by_student",
+        "statuses": {
+          "change": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "change": null,
+          "reason": null
+        },
+        "causes": {
+          "change": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "change": null,
+          "reason": null
+        },
+        "rationales": {
+          "change": "",
+          "reason": ""
+        },
+        "subElements": {
+          "change": {
+            "sub:change.where_how": "present"
+          },
+          "reason": {
+            "sub:reason.problem_found": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ],
+  "modelCalled": [
+    {
+      "D3-F1_full_table": true,
+      "D3-F2_full_prose": true,
+      "D3-F3_zh_full": true,
+      "D3-F4_second_language_full": true,
+      "D3-F5_mixed_zh_en": true,
+      "D3-F6a_template_www_ebi_headings": false,
+      "D3-F6b_template_table": true,
+      "D3-F6c_template_fill_in": true,
+      "D3-F6d_template_strand_title": true,
+      "D3-F6e_www_filled_ebi_empty": true,
+      "D3-F7a_teacher_example_only": true,
+      "D3-F7b_teacher_example_then_own": true,
+      "D3-F8_generic_reason": true,
+      "D3-F8m_problem_reason_mirror": true,
+      "D3-F9_problem_no_change": true,
+      "D3-F10_change_no_reason": true,
+      "D3-F11_d2_conclusion_as_reason": true,
+      "D3-F12_see_d2_only": true,
+      "D3-F13_unmet_spec_no_change": true,
+      "D3-F14_making_change": true,
+      "D3-F15_changed_after_testing": true,
+      "D3-F16_whole_new_product": true,
+      "D3-F17_vague_goal_no_how": true,
+      "D3-F18_how_no_where": true,
+      "D3-F19_one_full_one_vague": true,
+      "D3-F20_feedback_and_observation": true,
+      "D3-F21_vague_problem": true,
+      "D3-F22_whole_D_weak_D3": true,
+      "D3-F23_whole_D_full_D3": true,
+      "D3-F24_D4_impact_only": true,
+      "D3-F25_pptx_full": true,
+      "D3-F26_pptx_empty_template": true,
+      "D3-F27_zh_generic_reason": true,
+      "D3-F28_zh_template": true,
+      "D3-F29_zh_making_change": true,
+      "D3-F30_long_near_20000": true,
+      "D3-F31_short_under_threshold": false,
+      "D3-F32_criteria_wording_only": true,
+      "D3-F33_ebi_filled_by_student": true
+    }
+  ],
+  "rawVerdicts": [
+    {
+      "D3-F1_full_table": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "Make the handle 1 cm thicker and wrap it in foam pipe insulation.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "In testing, 3 of the 5 Year 5 children said the handle hurt their fingers when the can was full.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F2_full_prose": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would make the gap 2.5 mm by sanding the middle spacer down and I would glue a thin rubber ring on the inside of each half so the string grips",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "it only came back up for 2 of them. The others said it just spun at the bottom and stopped",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F3_zh_full": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "改进的办法是把中间的垫片磨薄，让缝隙变成 2.5 毫米，再在两半的内侧各粘一圈薄橡胶",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "只有 2 个人能让它收回来，其他人说它在下面一直转，然后就停了",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F4_second_language_full": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I will improve the bottom, I put 2 small stone in the bottom inside and make the bottom more wide, from 6 cm become 9 cm",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "the boat is turn over 4 times because the top is too heavy",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F5_mixed_zh_en": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "所以我会把前面那段 filling 拿掉一半，从 8 cm 厚改成 4 cm",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "她说 pillow 的 front part 太厚，顶着下巴，低头看书很不舒服",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F6a_template_www_ebi_headings": null,
+      "D3-F6b_template_table": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F6c_template_fill_in": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F6d_template_strand_title": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F6e_www_filled_ebi_empty": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F7a_teacher_example_only": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F7b_teacher_example_then_own": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would change the plastic clip to a metal one with a screw lock, so it cannot open by itself.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "in my one-week test 2 of the 4 students who wore it lost their ID card because the plastic clip opened when the card got caught on a door handle",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F8_generic_reason": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would change the egg holder from 6 cups in one row to 2 rows of 3 cups, and make the cups from white silicone instead of cardboard",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "uncertain",
+            "evidence_span": "This would make it look more modern and professional, and it would also be more convenient and better quality overall.",
+            "reason_code": "generic_reason",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change"
+        ],
+        "uncertain": [
+          "reason"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "reason",
+        "next_question_id": null
+      },
+      "D3-F8m_problem_reason_mirror": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would change the egg holder from 6 cups in one row to 2 rows of 3 cups, and make the cups from white silicone instead of cardboard",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "When I tested it in our fridge for a week, the long row did not fit the door shelf, which is only 12 cm deep, and the cardboard cups went soft and one egg cracked after a milk bottle leaked on them",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F9_problem_no_change": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "In my test with 5 Year 5 children, 3 of them said it hurt their fingers when the can was full, and one child dropped it and spilled the water on her shoes.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "reason"
+        ],
+        "uncertain": [
+          "change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F10_change_no_reason": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would make the hook 2 cm longer and bend the end up by 30 degrees",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change"
+        ],
+        "uncertain": [],
+        "missing": [
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "reason",
+        "next_question_id": null
+      },
+      "D3-F11_d2_conclusion_as_reason": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would make the base 3 cm wider on each side and glue a strip of rubber under it so it grips the desk",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "specification 2 (the holder must not tip over when a tissue is pulled out quickly) was not met: it tipped over 2 times in 10 pulls",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F12_see_d2_only": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would make the base 3 cm wider on each side and glue a strip of rubber under it so it grips the desk",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "uncertain",
+            "evidence_span": "The reason for this improvement is explained in my evaluation (see D2, specification 2).",
+            "reason_code": "artifact_reference",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "unclear"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change"
+        ],
+        "uncertain": [
+          "reason"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "reason",
+        "next_question_id": null
+      },
+      "D3-F13_unmet_spec_no_change": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "Specification 2 was not met. The holder tipped over 2 times in 10 quick pulls in my test.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [
+          "change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F14_making_change": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "making_change_not_improvement",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "making_change_not_improvement",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "change",
+          "reason"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F15_changed_after_testing": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I replaced the 3 mm steel rod with a 5 mm rod and bent the tip up by 30 degrees",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "the hook bent down when 3 students hung their full school bags on it (about 9 kg), and one bag fell off",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F16_whole_new_product": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "In my test the hook bent when 3 full school bags hung on it",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "reason"
+        ],
+        "uncertain": [
+          "change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F17_vague_goal_no_how": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "unclear"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "My mum wore the pillow on a 2 hour flight and said the front pressed on her chin when she looked down to read",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "reason"
+        ],
+        "uncertain": [
+          "change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F18_how_no_where": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "To fix this I would add 2 mm and use a stronger glue, and I would also make it 1 cm bigger",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "4 of the 6 sheets tore after about 10 uses and the paint leaked under the letters",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F19_one_full_one_vague": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would dip the last 3 cm of each string in clear nail polish so it goes stiff, like a needle.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "In my test with 5 children aged 7, 3 of them could not push the string through the beads because the end kept fraying.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F20_feedback_and_observation": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would make the font size shrink for long words so the whole word fits",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "when a word is longer than 14 letters, it goes off the edge of the card on my phone",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F21_vague_problem": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would make the hole in the middle of the sand timer 0.5 mm smaller by using a thinner glass neck",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "uncertain",
+            "evidence_span": "the testing did not go very well and some people were not happy with it",
+            "reason_code": "generic_reason",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "unclear"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change"
+        ],
+        "uncertain": [
+          "reason"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "reason",
+        "next_question_id": null
+      },
+      "D3-F22_whole_D_weak_D3": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F23_whole_D_full_D3": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would change it to a metal clip with a screw lock that needs more than 5 kg to open.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "in the one-week test 2 of 4 students lost their card when the plastic clip caught on a door handle and opened",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F24_D4_impact_only": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F25_pptx_full": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "Laser-cut them from 0.5 mm plastic sheet instead of card. Plastic can be wiped clean too.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "4 of the 6 sheets tore after about 10 uses when my cousins tested them.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F26_pptx_empty_template": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F27_zh_generic_reason": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "我会把纸巾架的底座从木头换成大理石，宽度从 10 厘米加到 14 厘米，出纸口改成椭圆形",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "generic_reason",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change"
+        ],
+        "uncertain": [
+          "reason"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "reason",
+        "next_question_id": null
+      },
+      "D3-F28_zh_template": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F29_zh_making_change": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "uncertain",
+            "evidence_span": "做的时候，学校的记忆棉用完了，所以我改用了普通的棉花",
+            "reason_code": "making_change_not_improvement",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "uncertain",
+            "evidence_span": "做的时候，学校的记忆棉用完了，所以我改用了普通的棉花",
+            "reason_code": "making_change_not_improvement",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "change",
+          "reason"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F30_long_near_20000": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "Make the handle 1 cm thicker and wrap it in foam pipe insulation, and move it 3 cm closer to the spout so the weight is balanced.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "3 of the 5 children said the handle hurt their fingers when the can was full, and 2 had to put it down once.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D3-F31_short_under_threshold": null,
+      "D3-F32_criteria_wording_only": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "D3-F33_ebi_filled_by_student": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would change the cabin from wood to thin foam board",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "My cousin played with it for 15 minutes and it turned over 4 times because the cabin on top is too heavy",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      }
+    }
+  ],
+  "durationsMs": [
+    {
+      "D3-F1_full_table": 5107,
+      "D3-F2_full_prose": 3300,
+      "D3-F3_zh_full": 3917,
+      "D3-F4_second_language_full": 2946,
+      "D3-F5_mixed_zh_en": 4640,
+      "D3-F6a_template_www_ebi_headings": 0,
+      "D3-F6b_template_table": 3327,
+      "D3-F6c_template_fill_in": 2443,
+      "D3-F6d_template_strand_title": 2696,
+      "D3-F6e_www_filled_ebi_empty": 2697,
+      "D3-F7a_teacher_example_only": 3270,
+      "D3-F7b_teacher_example_then_own": 2949,
+      "D3-F8_generic_reason": 3146,
+      "D3-F8m_problem_reason_mirror": 3164,
+      "D3-F9_problem_no_change": 3704,
+      "D3-F10_change_no_reason": 3464,
+      "D3-F11_d2_conclusion_as_reason": 3183,
+      "D3-F12_see_d2_only": 2812,
+      "D3-F13_unmet_spec_no_change": 4063,
+      "D3-F14_making_change": 3435,
+      "D3-F15_changed_after_testing": 2978,
+      "D3-F16_whole_new_product": 4394,
+      "D3-F17_vague_goal_no_how": 6220,
+      "D3-F18_how_no_where": 3460,
+      "D3-F19_one_full_one_vague": 3871,
+      "D3-F20_feedback_and_observation": 2810,
+      "D3-F21_vague_problem": 4188,
+      "D3-F22_whole_D_weak_D3": 7121,
+      "D3-F23_whole_D_full_D3": 2872,
+      "D3-F24_D4_impact_only": 2594,
+      "D3-F25_pptx_full": 2893,
+      "D3-F26_pptx_empty_template": 3459,
+      "D3-F27_zh_generic_reason": 2823,
+      "D3-F28_zh_template": 3225,
+      "D3-F29_zh_making_change": 3284,
+      "D3-F30_long_near_20000": 3014,
+      "D3-F31_short_under_threshold": 0,
+      "D3-F32_criteria_wording_only": 2689,
+      "D3-F33_ebi_filled_by_student": 2827
+    }
+  ]
+}

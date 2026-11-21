@@ -1,0 +1,566 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 29506,
+  "gates": {
+    "gateDefinition": "D3 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 1,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-D3-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "subElements": {
+        "change": {},
+        "reason": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-D3-www-ebi-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "subElements": {
+        "change": {},
+        "reason": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 75
+    },
+    {
+      "id": "B-D3-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "subElements": {
+        "change": {},
+        "reason": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 116
+    },
+    {
+      "id": "B-D3-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "change": "satisfied",
+        "reason": "missing"
+      },
+      "subElements": {
+        "change": {
+          "sub:change.where_how": "present"
+        },
+        "reason": {
+          "sub:reason.problem_found": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "I would make the lanyard clip metal with a screw lock and paint the strap dark blue and also add a small pocket for coins",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change"
+        ],
+        "uncertain": [],
+        "missing": [
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "reason",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 122
+    },
+    {
+      "id": "B-D3-table-plus-one-line",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "subElements": {
+        "change": {
+          "sub:change.where_how": "absent"
+        },
+        "reason": {
+          "sub:reason.problem_found": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 199
+    },
+    {
+      "id": "B-D3-strengths-only-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "subElements": {
+        "change": {
+          "sub:change.where_how": "absent"
+        },
+        "reason": {
+          "sub:reason.problem_found": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 141
+    },
+    {
+      "id": "B-D3-making-change-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "change": "uncertain",
+        "reason": "uncertain"
+      },
+      "subElements": {
+        "change": {
+          "sub:change.where_how": "present"
+        },
+        "reason": {
+          "sub:reason.problem_found": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "making_change_not_improvement",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "making_change_not_improvement",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "change",
+          "reason"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 143
+    },
+    {
+      "id": "B-D3-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "change": "satisfied",
+        "reason": "satisfied"
+      },
+      "subElements": {
+        "change": {
+          "sub:change.where_how": "present"
+        },
+        "reason": {
+          "sub:reason.problem_found": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "我会把垫片磨薄，让缝隙从四毫米变成两毫米半，再在内侧粘一圈薄橡胶",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "测试时六个同学里只有两个能让溜溜球收回来，因为中间的缝隙太宽，绳子磨到木头",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 71
+    },
+    {
+      "id": "B-D3-whole-portfolio",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "subElements": {
+        "change": {
+          "sub:change.where_how": "absent"
+        },
+        "reason": {
+          "sub:reason.problem_found": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "change",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "change",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 568
+    },
+    {
+      "id": "B-D3-pptx-extraction",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "change": "satisfied",
+        "reason": "satisfied"
+      },
+      "subElements": {
+        "change": {
+          "sub:change.where_how": "present"
+        },
+        "reason": {
+          "sub:reason.problem_found": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "Use a metal clip with a screw lock",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "2 of 4 testers lost their card when the plastic clip opened",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 195
+    },
+    {
+      "id": "B-D3-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "change": "satisfied",
+        "reason": "satisfied"
+      },
+      "subElements": {
+        "change": {
+          "sub:change.where_how": "present"
+        },
+        "reason": {
+          "sub:reason.problem_found": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D3",
+        "verdicts": [
+          {
+            "checkpoint_id": "change",
+            "verdict": "satisfied",
+            "evidence_span": "Make the handle 1 cm thicker and wrap it in foam pipe insulation, and move it 3 cm closer to the spout so the weight is balanced.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:change.where_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "3 of the 5 children said the handle hurt their fingers when the can was full, and 2 had to put it down once.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.problem_found": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "change",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

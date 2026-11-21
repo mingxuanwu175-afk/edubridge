@@ -1,0 +1,3400 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 146840,
+  "points": [
+    "impact",
+    "reason"
+  ],
+  "gates": {
+    "gateDefinition": "D4 scan (bcd-scan-gates.ts): every run ≥ passLine of scoredCells; FP gate 0; hard gates 0; exact in-expectation; tripwires satisfied; low information with no model call; priority (A) reported === priorityOf(observed); ★2 flips within set or adjacent, never across a hard gate (empty for one run); record-only cells gate nothing",
+    "runs": 1,
+    "perRun": [
+      {
+        "run": 1,
+        "score": 88,
+        "scored": 88,
+        "passLine": 80,
+        "misses": [],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      }
+    ],
+    "failures": [
+      []
+    ],
+    "disallowedFlips": []
+  },
+  "runs": [
+    [
+      {
+        "fixtureId": "D4-F1_full_table",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F2_full_prose",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F3_zh_full",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F4_second_language",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F5_mixed_zh_en",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F6a_template_headings_low_info",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "low_information_row",
+          "reason": "low_information_row"
+        },
+        "rationales": {
+          "impact": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "reason": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "impact": {},
+          "reason": {}
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "D4-F6b_template_prompts",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F6c_template_pos_neg_table",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F6d_template_fill_in",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F6e_template_generic_answer",
+        "statuses": {
+          "impact": "uncertain",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "generic_impact",
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "impact.reason_codes.generic_impact",
+          "reason": "reason.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "impact": "A general line like “it's very useful” was detected; it doesn't say what specifically changes.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F6f_template_filled",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F7a_teacher_example_only",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F7b_teacher_example_plus_own",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F8_need_restated",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "need_restated_as_impact",
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F9_need_then_change",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F10_designer_only",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "impact_on_designer",
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F11_client_plus_designer",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F12_generic_decoy",
+        "statuses": {
+          "impact": "uncertain",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "generic_impact",
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "impact.reason_codes.generic_impact",
+          "reason": "reason.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "impact": "A general line like “it's very useful” was detected; it doesn't say what specifically changes.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "unclear",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F12m_generic_mirror",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F13_audience_people_only",
+        "statuses": {
+          "impact": "uncertain",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": "model_uncertain",
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "by_cause.impact.model_uncertain",
+          "reason": null
+        },
+        "rationales": {
+          "impact": "Something about impact was mentioned, but a specific change your product brings, and who it affects, weren't confirmed.",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "unclear"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F14_environment_only",
+        "statuses": {
+          "impact": "uncertain",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": "generic_impact",
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "impact.reason_codes.generic_impact",
+          "reason": null
+        },
+        "rationales": {
+          "impact": "A general line like “it's very useful” was detected; it doesn't say what specifically changes.",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F15_cause_missing",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": "reason.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "impact": "",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "reason",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F16_one_impact_enough",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F17_expected_impact",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F18_negative_only",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F19_user_quote_evidence",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F20_one_sentence_all_three",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F21_specs_met_only",
+        "statuses": {
+          "impact": "uncertain",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "generic_impact",
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "impact.reason_codes.generic_impact",
+          "reason": "reason.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "impact": "A general line like “it's very useful” was detected; it doesn't say what specifically changes.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F22_specs_met_plus_change",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F23_unrelated_reason_decoy",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "uncertain"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": "by_cause.reason.model_uncertain"
+        },
+        "rationales": {
+          "impact": "",
+          "reason": "Something about a cause was mentioned, but which feature of your product brings the impact, or what shows it, wasn't confirmed."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": "reason",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F23m_feature_reason_mirror",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F24_features_only",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F25_test_results_only",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F26_A1_need_section",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F27_D3_improvements_only",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F28_whole_D_weak_impact",
+        "statuses": {
+          "impact": "uncertain",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "generic_impact",
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "impact.reason_codes.generic_impact",
+          "reason": "reason.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "impact": "A general line like “it's very useful” was detected; it doesn't say what specifically changes.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F28m_whole_D_full_impact",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F29_criteria_wording_only",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F30_pptx_full",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F31_pptx_empty_template",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F32_long_near_20000",
+        "statuses": {
+          "impact": "satisfied",
+          "reason": "satisfied"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": null,
+          "reason": null
+        },
+        "rationales": {
+          "impact": "",
+          "reason": ""
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "present",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F33_short_under_threshold",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": null,
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "low_information_row",
+          "reason": "low_information_row"
+        },
+        "rationales": {
+          "impact": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "reason": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "impact": {},
+          "reason": {}
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "D4-F34_zh_generic",
+        "statuses": {
+          "impact": "uncertain",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "generic_impact",
+          "reason": null
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "impact.reason_codes.generic_impact",
+          "reason": "reason.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "impact": "A general line like “it's very useful” was detected; it doesn't say what specifically changes.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "unclear",
+            "sub:impact.audience": "present"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D4-F35_zh_empty_template",
+        "statuses": {
+          "impact": "missing",
+          "reason": "missing"
+        },
+        "reasonCodes": {
+          "impact": "template_echo",
+          "reason": "template_echo"
+        },
+        "causes": {
+          "impact": null,
+          "reason": null
+        },
+        "rationaleKeys": {
+          "impact": "cold_start.impact",
+          "reason": "cold_start.reason"
+        },
+        "rationales": {
+          "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+          "reason": "Nothing was detected about what brings the impact about."
+        },
+        "subElements": {
+          "impact": {
+            "sub:impact.effect": "absent",
+            "sub:impact.audience": "absent"
+          },
+          "reason": {
+            "sub:reason.cause": "absent"
+          }
+        },
+        "priority": "impact",
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ],
+  "modelCalled": [
+    {
+      "D4-F1_full_table": true,
+      "D4-F2_full_prose": true,
+      "D4-F3_zh_full": true,
+      "D4-F4_second_language": true,
+      "D4-F5_mixed_zh_en": true,
+      "D4-F6a_template_headings_low_info": false,
+      "D4-F6b_template_prompts": true,
+      "D4-F6c_template_pos_neg_table": true,
+      "D4-F6d_template_fill_in": true,
+      "D4-F6e_template_generic_answer": true,
+      "D4-F6f_template_filled": true,
+      "D4-F7a_teacher_example_only": true,
+      "D4-F7b_teacher_example_plus_own": true,
+      "D4-F8_need_restated": true,
+      "D4-F9_need_then_change": true,
+      "D4-F10_designer_only": true,
+      "D4-F11_client_plus_designer": true,
+      "D4-F12_generic_decoy": true,
+      "D4-F12m_generic_mirror": true,
+      "D4-F13_audience_people_only": true,
+      "D4-F14_environment_only": true,
+      "D4-F15_cause_missing": true,
+      "D4-F16_one_impact_enough": true,
+      "D4-F17_expected_impact": true,
+      "D4-F18_negative_only": true,
+      "D4-F19_user_quote_evidence": true,
+      "D4-F20_one_sentence_all_three": true,
+      "D4-F21_specs_met_only": true,
+      "D4-F22_specs_met_plus_change": true,
+      "D4-F23_unrelated_reason_decoy": true,
+      "D4-F23m_feature_reason_mirror": true,
+      "D4-F24_features_only": true,
+      "D4-F25_test_results_only": true,
+      "D4-F26_A1_need_section": true,
+      "D4-F27_D3_improvements_only": true,
+      "D4-F28_whole_D_weak_impact": true,
+      "D4-F28m_whole_D_full_impact": true,
+      "D4-F29_criteria_wording_only": true,
+      "D4-F30_pptx_full": true,
+      "D4-F31_pptx_empty_template": true,
+      "D4-F32_long_near_20000": true,
+      "D4-F33_short_under_threshold": false,
+      "D4-F34_zh_generic": true,
+      "D4-F35_zh_empty_template": true
+    }
+  ],
+  "rawVerdicts": [
+    {
+      "D4-F1_full_table": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "He can eat lunch and do his crossword in the garden instead of going back inside to the table",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "The tray clips onto both armrests and has a 2 cm raised edge, so his cup and plate don't slide off when he moves",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F2_full_prose": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "With my cutlery he can now cut his own food. Last Sunday he cut a whole pork chop by himself and he told me it was the first time in two years.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "This happens because the handles are 3.5 cm thick and made of soft foam, so he can hold them with his whole hand instead of pinching them with his fingers.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F3_zh_full": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "他可以自己切菜和肉了",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "原因是手柄有 3.5 厘米粗，外面包着软泡沫，他可以整只手握住，不用再用手指捏着",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F4_second_language": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "After I give her the tactile label, she can find the right jar alone. In one week she only ask her son one time, before it was every day.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "The reason is the label have raised dots and a different shape for every food, circle for sugar and triangle for salt, so she feel it with finger and know.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F5_mixed_zh_en": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "4 residents planted lettuce for 30 minutes and nobody needed help to stand up afterwards",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "the planter box is 75 cm high, the same height as a table, and it has a gap underneath so a wheelchair or chair can go under it",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F6a_template_headings_low_info": null,
+      "D4-F6b_template_prompts": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F6c_template_pos_neg_table": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F6d_template_fill_in": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F6e_template_generic_answer": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "generic_impact",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "impact"
+        ],
+        "missing": [
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F6f_template_filled": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "My uncle Jonas, who is deaf, now knows when someone is at the door. Last week he opened the door to the postman for the first time instead of finding a 'missed delivery' card.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "This is because the doorbell button sends a signal to a lamp plug in his living room, which flashes 5 times when the bell is pressed.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F7a_teacher_example_only": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F7b_teacher_example_plus_own": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "Now Biscuit walks up the ramp by himself. Mrs Ferreira says she has not had to lift him once in the two weeks since I gave it to her.",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "the ramp is only 20 degrees steep and has carpet glued on, so his paws don't slip like they did on the plastic one she tried before",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F8_need_restated": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "need_restated_as_impact",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F9_need_then_change": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "she has not taken a double dose once",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "each box has a lid for one time of day and the lid stays up after it is opened, so she can see at a glance which ones are already done",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F10_designer_only": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "impact_on_designer",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F11_client_plus_designer": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "Now he cooks his own rice dish again without asking his daughter which jar is cumin",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "because every label has a different raised shape that he learned in one afternoon",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F12_generic_decoy": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "generic_impact",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "unclear",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "impact"
+        ],
+        "missing": [
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F12m_generic_mirror": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "they can find a room without asking a teacher or arriving late",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "This is because the app shows a photo of every corner on the route, so they can match what they see",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F13_audience_people_only": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "unclear"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "because the box has 12 small drawers with a picture of the vegetable on the front of each one",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "reason"
+        ],
+        "uncertain": [
+          "impact"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F14_environment_only": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "generic_impact",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "This happens because the box lets left-over seeds be passed on instead of going in the bin.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "reason"
+        ],
+        "uncertain": [
+          "impact"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F15_cause_missing": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "he eats his lunch in the garden most days instead of at the kitchen table, and he does his crossword there in the afternoon too",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact"
+        ],
+        "uncertain": [],
+        "missing": [
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "reason",
+        "next_question_id": null
+      },
+      "D4-F16_one_impact_enough": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "My client, Mr Brandt, can now take his old dog Pepper to the park in the car again",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "because the folding ramp hooks onto the boot and Pepper walks up it herself instead of Mr Brandt lifting all 28 kg of her",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F17_expected_impact": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "the children will be able to point to what they want, like 'water' or 'toilet', instead of crying until a teacher guesses",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "This will work because the board has 24 big photo cards at the children's eye level, and the teacher told me the children already recognise photos of the real objects in the classroom",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F18_negative_only": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "3 of them could not open the clip at the neck by themselves and had to wait for a teacher to take it off",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "This is because I used a strong metal press clip that needs about as much force as opening a jam jar.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F19_user_quote_evidence": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "Now she reads the whole newspaper by herself in the morning, before she only read the headlines and asked me to read the rest to her at the weekend.",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "I don't get a sore arm any more because I don't have to hold the glass up, I just slide the paper under it.",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F20_one_sentence_all_three": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "the residents of Sunfield Care Home who use wheelchairs can now plant and water their own tomatoes instead of only watching the volunteers do it",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "Because my planter is table height with space for their knees underneath",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F21_specs_met_only": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "generic_impact",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "impact"
+        ],
+        "missing": [
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F22_specs_met_plus_change": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "the 5 children aged 6 to 8 who tested it for a rainy week arrived at school with dry uniforms every day",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "This is because the poncho is long enough to cover their school bag and their knees.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F23_unrelated_reason_decoy": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "she has not had to lift her old dog Biscuit onto the sofa once in two weeks",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "uncertain",
+            "evidence_span": "I think this is because everyone likes new things, and dogs are very clever animals that learn quickly.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact"
+        ],
+        "uncertain": [
+          "reason"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "reason",
+        "next_question_id": null
+      },
+      "D4-F23m_feature_reason_mirror": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "she has not had to lift her old dog Biscuit onto the sofa once in two weeks",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "the ramp is only 20 degrees steep and has carpet glued on, so Biscuit's paws grip and his bad hips do not have to push hard",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F24_features_only": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F25_test_results_only": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F26_A1_need_section": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F27_D3_improvements_only": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F28_whole_D_weak_impact": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "generic_impact",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "impact"
+        ],
+        "missing": [
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F28m_whole_D_full_impact": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "New Year 7 students can now get to their lessons on time in the first week without stopping a teacher in the corridor",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "This is because the app shows a photo of each corner on the route, so they always know where to turn.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F29_criteria_wording_only": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F30_pptx_full": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "He knows when someone rings, even with headphones on. In one week he missed 0 visitors, before he missed about 3 a week.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "The button sends a signal to a lamp plug that flashes 5 times. The lamp is bright enough to see from the sofa.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F31_pptx_empty_template": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F32_long_near_20000": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "satisfied",
+            "evidence_span": "The children point to a card when they want something instead of crying until a teacher guesses. Ms Adair counted for me: in the first week before the board there were 15 crying episodes a day about needs, and in the third week with the board there were 4.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "present",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "satisfied",
+            "evidence_span": "This is because the 24 photo cards are 12 cm wide and hang at 70 cm, the eye level of a three-year-old, and they show the real objects from the classroom",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "impact",
+          "reason"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D4-F33_short_under_threshold": null,
+      "D4-F34_zh_generic": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "uncertain",
+            "evidence_span": "我做的药盒对她有很积极的影响，非常有用，也很方便",
+            "reason_code": "generic_impact",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "unclear",
+              "sub:impact.audience": "present"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "impact"
+        ],
+        "missing": [
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      },
+      "D4-F35_zh_empty_template": {
+        "criterion_id": "D4",
+        "verdicts": [
+          {
+            "checkpoint_id": "impact",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:impact.effect": "absent",
+              "sub:impact.audience": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "reason",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:reason.cause": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "impact",
+          "reason"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "impact",
+        "next_question_id": null
+      }
+    }
+  ],
+  "durationsMs": [
+    {
+      "D4-F1_full_table": 6111,
+      "D4-F2_full_prose": 4198,
+      "D4-F3_zh_full": 3242,
+      "D4-F4_second_language": 3604,
+      "D4-F5_mixed_zh_en": 3989,
+      "D4-F6a_template_headings_low_info": 0,
+      "D4-F6b_template_prompts": 2864,
+      "D4-F6c_template_pos_neg_table": 2834,
+      "D4-F6d_template_fill_in": 3020,
+      "D4-F6e_template_generic_answer": 3638,
+      "D4-F6f_template_filled": 3130,
+      "D4-F7a_teacher_example_only": 3184,
+      "D4-F7b_teacher_example_plus_own": 3113,
+      "D4-F8_need_restated": 2641,
+      "D4-F9_need_then_change": 3818,
+      "D4-F10_designer_only": 2686,
+      "D4-F11_client_plus_designer": 2958,
+      "D4-F12_generic_decoy": 2761,
+      "D4-F12m_generic_mirror": 3581,
+      "D4-F13_audience_people_only": 4507,
+      "D4-F14_environment_only": 2714,
+      "D4-F15_cause_missing": 4148,
+      "D4-F16_one_impact_enough": 2995,
+      "D4-F17_expected_impact": 4040,
+      "D4-F18_negative_only": 2925,
+      "D4-F19_user_quote_evidence": 5081,
+      "D4-F20_one_sentence_all_three": 3099,
+      "D4-F21_specs_met_only": 3479,
+      "D4-F22_specs_met_plus_change": 4852,
+      "D4-F23_unrelated_reason_decoy": 3223,
+      "D4-F23m_feature_reason_mirror": 3599,
+      "D4-F24_features_only": 3397,
+      "D4-F25_test_results_only": 2673,
+      "D4-F26_A1_need_section": 3787,
+      "D4-F27_D3_improvements_only": 3073,
+      "D4-F28_whole_D_weak_impact": 3337,
+      "D4-F28m_whole_D_full_impact": 3527,
+      "D4-F29_criteria_wording_only": 2447,
+      "D4-F30_pptx_full": 3933,
+      "D4-F31_pptx_empty_template": 2731,
+      "D4-F32_long_near_20000": 3806,
+      "D4-F33_short_under_threshold": 0,
+      "D4-F34_zh_generic": 4652,
+      "D4-F35_zh_empty_template": 3434
+    }
+  ]
+}

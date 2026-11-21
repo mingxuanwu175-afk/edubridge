@@ -1,0 +1,534 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 25511,
+  "gates": {
+    "gateDefinition": "C4 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 1,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-C4-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "subElements": {
+        "design_change": {},
+        "plan_change": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-C4-log-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "subElements": {
+        "design_change": {},
+        "plan_change": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 57
+    },
+    {
+      "id": "B-C4-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "subElements": {
+        "design_change": {},
+        "plan_change": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 128
+    },
+    {
+      "id": "B-C4-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "design_change": "satisfied",
+        "plan_change": "missing"
+      },
+      "subElements": {
+        "design_change": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "present"
+        },
+        "plan_change": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "I changed the tray handles to two leather straps because the thin side wood split when I drilled the first hole for a cut-out handle.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change"
+        ],
+        "uncertain": [],
+        "missing": [
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "plan_change",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 133
+    },
+    {
+      "id": "B-C4-fill-in-plus-one-line",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "design_change": "uncertain",
+        "plan_change": "missing"
+      },
+      "subElements": {
+        "design_change": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "plan_change": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "empty_reason",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "design_change"
+        ],
+        "missing": [
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 172
+    },
+    {
+      "id": "B-C4-next-time-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "design_change": "uncertain",
+        "plan_change": "uncertain"
+      },
+      "subElements": {
+        "design_change": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "plan_change": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "future_improvement_as_change",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "future_improvement_as_change",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "design_change",
+          "plan_change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 139
+    },
+    {
+      "id": "B-C4-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "design_change": "satisfied",
+        "plan_change": "satisfied"
+      },
+      "subElements": {
+        "design_change": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "present"
+        },
+        "plan_change": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "我把滑板坡的面板从硬纸板改成了十二毫米胶合板，因为第一次试滑硬纸板就被压凹了",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "换材料要等两天买板子，所以刷漆从第五节课推到了第七节课",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 71
+    },
+    {
+      "id": "B-C4-whole-portfolio-own-section",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "design_change": "satisfied",
+        "plan_change": "missing"
+      },
+      "subElements": {
+        "design_change": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "present"
+        },
+        "plan_change": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "I changed the pinhole from a drawing pin hole to a sewing needle hole, because the first test photo was only a grey blur and the club leader said the hole was too big.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change"
+        ],
+        "uncertain": [],
+        "missing": [
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "plan_change",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 922
+    },
+    {
+      "id": "B-C4-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "design_change": "satisfied",
+        "plan_change": "satisfied"
+      },
+      "subElements": {
+        "design_change": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "present"
+        },
+        "plan_change": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "Used a magnet flap for the shutter instead of a sliding card.\tThe sliding card let light in at the sides. My first test photo was all white.",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "Lesson 3: make shutter\tTook lessons 3 and 4, because I had to order magnets.",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 293
+    },
+    {
+      "id": "B-C4-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "design_change": "satisfied",
+        "plan_change": "satisfied"
+      },
+      "subElements": {
+        "design_change": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "present"
+        },
+        "plan_change": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "When I filled the first cast with water and watched for two mornings, the sparrows still only drank from the edge and did not go in to bathe, so I filled the centre with a layer of flat river stones, which makes the water about 2.5 cm deep",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "I had to pour again in week 5 with less water and cure it in the shade for a week, so sealing moved from week 6 to week 7 and the garden observation moved to week 8",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

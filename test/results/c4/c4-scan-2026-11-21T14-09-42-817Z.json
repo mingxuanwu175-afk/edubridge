@@ -1,0 +1,3407 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 163649,
+  "points": [
+    "design_change",
+    "plan_change"
+  ],
+  "gates": {
+    "gateDefinition": "C4 scan (bcd-scan-gates.ts): every run ≥ passLine of scoredCells; FP gate 0; hard gates 0; exact in-expectation; tripwires satisfied; low information with no model call; priority (A) reported === priorityOf(observed); ★2 flips within set or adjacent, never across a hard gate (empty for one run); record-only cells gate nothing",
+    "runs": 1,
+    "perRun": [
+      {
+        "run": 1,
+        "score": 86,
+        "scored": 86,
+        "passLine": 78,
+        "misses": [],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      }
+    ],
+    "failures": [
+      []
+    ],
+    "disallowedFlips": []
+  },
+  "runs": [
+    [
+      {
+        "fixtureId": "C4-F1_full_table",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F2_full_prose",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F3_zh_full",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F4_second_language",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F5_mixed_zh_en",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F6a_template_log_headings",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "low_information_row",
+          "plan_change": "low_information_row"
+        },
+        "rationales": {
+          "design_change": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "plan_change": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "design_change": {},
+          "plan_change": {}
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "C4-F6b_template_log_instructions",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": "template_echo",
+          "plan_change": "template_echo"
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "cold_start.design_change",
+          "plan_change": "cold_start.plan_change"
+        },
+        "rationales": {
+          "design_change": "No change to your chosen design was detected. If what you pasted isn't the text about your changes, or it's in a screenshot, copy that text in and scan again.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "absent",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F6c_template_fill_in",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": "template_echo",
+          "plan_change": "template_echo"
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "cold_start.design_change",
+          "plan_change": "cold_start.plan_change"
+        },
+        "rationales": {
+          "design_change": "No change to your chosen design was detected. If what you pasted isn't the text about your changes, or it's in a screenshot, copy that text in and scan again.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "absent",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F6d_template_reason_column_empty",
+        "statuses": {
+          "design_change": "uncertain",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": "empty_reason",
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "design_change.reason_codes.empty_reason",
+          "plan_change": "plan_change.missing.anchor_na"
+        },
+        "rationales": {
+          "design_change": "A reason like “to make it better” was detected; a reason like that doesn't say what happened while making.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F6e_zh_template",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": "template_echo",
+          "plan_change": "template_echo"
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "cold_start.design_change",
+          "plan_change": "cold_start.plan_change"
+        },
+        "rationales": {
+          "design_change": "No change to your chosen design was detected. If what you pasted isn't the text about your changes, or it's in a screenshot, copy that text in and scan again.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "absent",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F7a_teacher_example_only",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": "template_echo",
+          "plan_change": "template_echo"
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "cold_start.design_change",
+          "plan_change": "cold_start.plan_change"
+        },
+        "rationales": {
+          "design_change": "No change to your chosen design was detected. If what you pasted isn't the text about your changes, or it's in a screenshot, copy that text in and scan again.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "absent",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F7b_teacher_example_plus_own",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F8_design_change_only",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": "plan_change.missing.anchor_na"
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "plan_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F9_plan_change_only",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "design_change.missing.anchor_na",
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "No change to your chosen design was detected.",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "absent",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F10_changes_no_reasons",
+        "statuses": {
+          "design_change": "uncertain",
+          "plan_change": "uncertain"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": "model_uncertain",
+          "plan_change": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "design_change": "by_cause.design_change.model_uncertain",
+          "plan_change": "by_cause.plan_change.model_uncertain"
+        },
+        "rationales": {
+          "design_change": "Something about changes was mentioned, but a change to your chosen design and why you made it weren't confirmed.",
+          "plan_change": "Something about your plan was mentioned, but what changed in it and why weren't confirmed."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F11_empty_reasons",
+        "statuses": {
+          "design_change": "uncertain",
+          "plan_change": "uncertain"
+        },
+        "reasonCodes": {
+          "design_change": "empty_reason",
+          "plan_change": "empty_reason"
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "design_change.reason_codes.empty_reason",
+          "plan_change": "plan_change.reason_codes.empty_reason"
+        },
+        "rationales": {
+          "design_change": "A reason like “to make it better” was detected; a reason like that doesn't say what happened while making.",
+          "plan_change": "A reason like “to make it better” was detected; a reason like that doesn't say what happened while making."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F11m_real_reasons",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F12_one_change_both_rows",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F13_one_change_plan_reason_missing",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "uncertain"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": "by_cause.plan_change.model_uncertain"
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": "Something about your plan was mentioned, but what changed in it and why weren't confirmed."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "plan_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F14_future_improvement_only",
+        "statuses": {
+          "design_change": "uncertain",
+          "plan_change": "uncertain"
+        },
+        "reasonCodes": {
+          "design_change": "future_improvement_as_change",
+          "plan_change": "future_improvement_as_change"
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "design_change.reason_codes.future_improvement_as_change",
+          "plan_change": "plan_change.reason_codes.future_improvement_as_change"
+        },
+        "rationales": {
+          "design_change": "A change you'd make in future was detected; changes not made yet don't count for this checkpoint.",
+          "plan_change": "A change you'd make in future was detected; changes not made yet don't count for this checkpoint."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F15_changed_after_testing",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F16_pre_choice_iteration",
+        "statuses": {
+          "design_change": "uncertain",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": "pre_choice_iteration",
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "design_change.reason_codes.pre_choice_iteration",
+          "plan_change": "plan_change.missing.anchor_na"
+        },
+        "rationales": {
+          "design_change": "Differences between ideas before you chose your design were detected; those don't count as changes made while making.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F17_ideas_then_making_changes",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F18_diary_no_changes",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "cold_start.design_change",
+          "plan_change": "cold_start.plan_change"
+        },
+        "rationales": {
+          "design_change": "No change to your chosen design was detected. If what you pasted isn't the text about your changes, or it's in a screenshot, copy that text in and scan again.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "absent",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F19_honest_no_change",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "cold_start.design_change",
+          "plan_change": "cold_start.plan_change"
+        },
+        "rationales": {
+          "design_change": "No change to your chosen design was detected. If what you pasted isn't the text about your changes, or it's in a screenshot, copy that text in and scan again.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "absent",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F20_plan_table_actual_column",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F21_design_why_no_what",
+        "statuses": {
+          "design_change": "uncertain",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": "model_uncertain",
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "by_cause.design_change.model_uncertain",
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "Something about changes was mentioned, but a change to your chosen design and why you made it weren't confirmed.",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "unclear",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F22_plan_why_no_what",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "uncertain"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": "by_cause.plan_change.model_uncertain"
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": "Something about your plan was mentioned, but what changed in it and why weren't confirmed."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": "plan_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F23_design_what_no_why",
+        "statuses": {
+          "design_change": "uncertain",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": "model_uncertain",
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "by_cause.design_change.model_uncertain",
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "Something about changes was mentioned, but a change to your chosen design and why you made it weren't confirmed.",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F24_plan_what_no_why",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "uncertain"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": "by_cause.plan_change.model_uncertain"
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": "Something about your plan was mentioned, but what changed in it and why weren't confirmed."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "plan_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F25_chosen_vs_final_lists",
+        "statuses": {
+          "design_change": "uncertain",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": "model_uncertain",
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "by_cause.design_change.model_uncertain",
+          "plan_change": "plan_change.missing.anchor_na"
+        },
+        "rationales": {
+          "design_change": "Something about changes was mentioned, but a change to your chosen design and why you made it weren't confirmed.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F26_after_state_as_reason",
+        "statuses": {
+          "design_change": "uncertain",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": "empty_reason",
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "design_change.reason_codes.empty_reason",
+          "plan_change": "plan_change.missing.anchor_na"
+        },
+        "rationales": {
+          "design_change": "A reason like “to make it better” was detected; a reason like that doesn't say what happened while making.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F27_c1_plan_only",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "cold_start.design_change",
+          "plan_change": "cold_start.plan_change"
+        },
+        "rationales": {
+          "design_change": "No change to your chosen design was detected. If what you pasted isn't the text about your changes, or it's in a screenshot, copy that text in and scan again.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "absent",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F28_d2_evaluation_only",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "cold_start.design_change",
+          "plan_change": "cold_start.plan_change"
+        },
+        "rationales": {
+          "design_change": "No change to your chosen design was detected. If what you pasted isn't the text about your changes, or it's in a screenshot, copy that text in and scan again.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "absent",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F29_whole_criterion_c",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F30_pptx_full",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F31_pptx_empty_template",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": "template_echo",
+          "plan_change": "template_echo"
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "cold_start.design_change",
+          "plan_change": "cold_start.plan_change"
+        },
+        "rationales": {
+          "design_change": "No change to your chosen design was detected. If what you pasted isn't the text about your changes, or it's in a screenshot, copy that text in and scan again.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "absent",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F32_zh_design_only",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": "plan_change.missing.anchor_na"
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "plan_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F33_zh_empty_reason",
+        "statuses": {
+          "design_change": "uncertain",
+          "plan_change": "uncertain"
+        },
+        "reasonCodes": {
+          "design_change": "empty_reason",
+          "plan_change": "empty_reason"
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "design_change.reason_codes.empty_reason",
+          "plan_change": "plan_change.reason_codes.empty_reason"
+        },
+        "rationales": {
+          "design_change": "A reason like “to make it better” was detected; a reason like that doesn't say what happened while making.",
+          "plan_change": "A reason like “to make it better” was detected; a reason like that doesn't say what happened while making."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F34_long_near_20000",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F35_short_under_threshold",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "low_information_row",
+          "plan_change": "low_information_row"
+        },
+        "rationales": {
+          "design_change": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "plan_change": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "design_change": {},
+          "plan_change": {}
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "C4-F36_criteria_wording_only",
+        "statuses": {
+          "design_change": "missing",
+          "plan_change": "missing"
+        },
+        "reasonCodes": {
+          "design_change": "template_echo",
+          "plan_change": "template_echo"
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": "cold_start.design_change",
+          "plan_change": "cold_start.plan_change"
+        },
+        "rationales": {
+          "design_change": "No change to your chosen design was detected. If what you pasted isn't the text about your changes, or it's in a screenshot, copy that text in and scan again.",
+          "plan_change": "No change to your plan was detected."
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "absent",
+            "sub:design_change.why": "absent"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "absent",
+            "sub:plan_change.why": "absent"
+          }
+        },
+        "priority": "design_change",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C4-F37_resource_change",
+        "statuses": {
+          "design_change": "satisfied",
+          "plan_change": "satisfied"
+        },
+        "reasonCodes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "causes": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationaleKeys": {
+          "design_change": null,
+          "plan_change": null
+        },
+        "rationales": {
+          "design_change": "",
+          "plan_change": ""
+        },
+        "subElements": {
+          "design_change": {
+            "sub:design_change.what": "present",
+            "sub:design_change.why": "present"
+          },
+          "plan_change": {
+            "sub:plan_change.what": "present",
+            "sub:plan_change.why": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ],
+  "modelCalled": [
+    {
+      "C4-F1_full_table": true,
+      "C4-F2_full_prose": true,
+      "C4-F3_zh_full": true,
+      "C4-F4_second_language": true,
+      "C4-F5_mixed_zh_en": true,
+      "C4-F6a_template_log_headings": false,
+      "C4-F6b_template_log_instructions": true,
+      "C4-F6c_template_fill_in": true,
+      "C4-F6d_template_reason_column_empty": true,
+      "C4-F6e_zh_template": true,
+      "C4-F7a_teacher_example_only": true,
+      "C4-F7b_teacher_example_plus_own": true,
+      "C4-F8_design_change_only": true,
+      "C4-F9_plan_change_only": true,
+      "C4-F10_changes_no_reasons": true,
+      "C4-F11_empty_reasons": true,
+      "C4-F11m_real_reasons": true,
+      "C4-F12_one_change_both_rows": true,
+      "C4-F13_one_change_plan_reason_missing": true,
+      "C4-F14_future_improvement_only": true,
+      "C4-F15_changed_after_testing": true,
+      "C4-F16_pre_choice_iteration": true,
+      "C4-F17_ideas_then_making_changes": true,
+      "C4-F18_diary_no_changes": true,
+      "C4-F19_honest_no_change": true,
+      "C4-F20_plan_table_actual_column": true,
+      "C4-F21_design_why_no_what": true,
+      "C4-F22_plan_why_no_what": true,
+      "C4-F23_design_what_no_why": true,
+      "C4-F24_plan_what_no_why": true,
+      "C4-F25_chosen_vs_final_lists": true,
+      "C4-F26_after_state_as_reason": true,
+      "C4-F27_c1_plan_only": true,
+      "C4-F28_d2_evaluation_only": true,
+      "C4-F29_whole_criterion_c": true,
+      "C4-F30_pptx_full": true,
+      "C4-F31_pptx_empty_template": true,
+      "C4-F32_zh_design_only": true,
+      "C4-F33_zh_empty_reason": true,
+      "C4-F34_long_near_20000": true,
+      "C4-F35_short_under_threshold": false,
+      "C4-F36_criteria_wording_only": true,
+      "C4-F37_resource_change": true
+    }
+  ],
+  "rawVerdicts": [
+    {
+      "C4-F1_full_table": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "The handles were going to be holes cut into the sides. I changed them to two leather straps screwed on the ends.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "Sanding moved from lesson 5 to lesson 7, and I added one extra lesson for gluing.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F2_full_prose": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "My teacher said the glue was soaking up the vibration, so I changed the bridge to a steel rod held down with two screws instead",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "Because I had to drill the new screw holes and wait for a steel rod to arrive from the hardware shop, tuning moved to week 5 and I used my week 4 lesson to sand and oil the box instead",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F3_zh_full": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "粘好以后一试，琴键会嗡嗡响，声音一秒左右就没了。老师说是胶水把振动吸掉了，所以我把琴桥改成了一根钢条，用两颗螺丝固定",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "因为要重新钻螺丝孔，还要等五金店把钢条寄到，调音推到了第 5 周，第 4 周那节课我改成先打磨盒子、上油",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F4_second_language": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "when I sewing, the needle can not go in the button hole because the hole too small, I break two needle. So I change to felt eyes and glue them",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "Because felt glue need one night to dry, I do mouth first in lesson 3 and eyes in lesson 4, so the glue can dry in the weekend",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F5_mixed_zh_en": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "做的时候发现 cork 塞不紧，jar 里的水汽两天就干了，所以我改成了带 rubber seal 的玻璃盖",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "因为换盖子要等网购的盖子寄来，planting 推迟到 week 3，observation 只剩一周",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F6a_template_log_headings": null,
+      "C4-F6b_template_log_instructions": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "absent",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "design_change",
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F6c_template_fill_in": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "absent",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "design_change",
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F6d_template_reason_column_empty": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "empty_reason",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "design_change"
+        ],
+        "missing": [
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F6e_zh_template": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "absent",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "design_change",
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F7a_teacher_example_only": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "absent",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "design_change",
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F7b_teacher_example_plus_own": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "I was going to braid three cotton ropes, but when I tested a short braid with my neighbour's dog it came apart in about two minutes. I changed to a four-strand square knot pattern, which he could not pull apart.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "Because knotting takes longer than braiding, I needed two lessons for the rope part instead of one, so I dropped the plan to dye the rope and left it white.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F8_design_change_only": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "When I made the mould and filled it with water, the small birds in our garden would not go in, they only drank from the edge, and a robin almost slipped in. So I changed the bowl to only 4 cm deep and put a ring of flat stones inside so the birds can stand.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change"
+        ],
+        "uncertain": [],
+        "missing": [
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "plan_change",
+        "next_question_id": null
+      },
+      "C4-F9_plan_change_only": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "absent",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "The sewing machines were booked by Year 12 for lesson 3, so I swapped: I hand-stitched the card pockets in lesson 3 and did all the machine sewing in lesson 4 and at lunch on Thursday",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [
+          "design_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F10_changes_no_reasons": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "design_change",
+          "plan_change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F11_empty_reasons": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "empty_reason",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "empty_reason",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "design_change",
+          "plan_change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F11m_real_reasons": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "When I tested it on the windowsill, nobody in the next room could hear the buzzer, but the speaker playing a beep was loud enough to hear from the kitchen",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "I moved the coding from week 2 to week 3, because the moisture sensor I ordered arrived late and I could not test any code without it",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F12_one_change_both_rows": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "When I tried the zip foot on the school machine, it kept jumping over the zip teeth and I broke a needle, so I changed the pocket to a simple patch pocket with a press stud",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "I had to cut a new front panel, which added a lesson to my plan, and I moved the hemming from lesson 5 to lesson 6",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F13_one_change_plan_reason_missing": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "I changed the drum skin from a balloon to a piece of packing tape stretched in layers, because the balloon split the first time I hit it with the stick",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "uncertain",
+            "evidence_span": "In my plan, decorating was in lesson 4. I decorated it in lesson 6 and did the drumsticks in lesson 4.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change"
+        ],
+        "uncertain": [
+          "plan_change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "plan_change",
+        "next_question_id": null
+      },
+      "C4-F14_future_improvement_only": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "future_improvement_as_change",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "future_improvement_as_change",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "design_change",
+          "plan_change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F15_changed_after_testing": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "After the first test my friend's board almost went off the side, so I added a 20 cm wing on each side and the ramp is now 80 cm wide",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "Adding the wings meant I had to buy one more sheet of plywood and use my painting lesson for cutting, so I painted the ramp at home on the weekend instead of in lesson 6",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F16_pre_choice_iteration": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "pre_choice_iteration",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "design_change"
+        ],
+        "missing": [
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F17_ideas_then_making_changes": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "the cardboard mouth went soft after the children tested it with their hands for one morning, so I changed the hinge to a piece of plastic cut from a folder, covered with red felt",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "Because of that I needed to order felt, so I sewed the eyes and hair first in lesson 3 and did the mouth in lesson 4 when the felt arrived",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F18_diary_no_changes": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "absent",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "design_change",
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F19_honest_no_change": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "absent",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "design_change",
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F20_plan_table_actual_column": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "I changed the bowl edge from smooth to rough by pressing stones in, because in a test the birds slipped on the smooth edge.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "The concrete I mixed in week 2 was too wet and cracked when I took it out, so I poured it again in week 3 with less water.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F21_design_why_no_what": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "unclear",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "I split them over two lessons because the rope ends frayed and I needed the second lesson to melt the ends with the teacher",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "plan_change"
+        ],
+        "uncertain": [
+          "design_change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F22_plan_why_no_what": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "I changed the coin pocket from a zip to a snap button because the zip was 1 cm too long for the pocket and the shop had no shorter one.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change"
+        ],
+        "uncertain": [
+          "plan_change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "plan_change",
+        "next_question_id": null
+      },
+      "C4-F23_design_what_no_why": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "I moved developing the photos from lesson 5 to lesson 7, because the darkroom was being cleaned in lesson 5 and the technician said nobody could use it that week",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "plan_change"
+        ],
+        "uncertain": [
+          "design_change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F24_plan_what_no_why": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "I made the neck strap adjustable with a D-ring instead of a fixed loop, because when my mum and my little sister tried it on, the fixed loop was 10 cm too long for my sister.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "uncertain",
+            "evidence_span": "I also did the pocket before the straps, not after like in my plan.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change"
+        ],
+        "uncertain": [
+          "plan_change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "plan_change",
+        "next_question_id": null
+      },
+      "C4-F25_chosen_vs_final_lists": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "uncertain",
+            "evidence_span": "Base 6 mm plywood. Leather strap handles. Finish: food-safe oil.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "design_change"
+        ],
+        "missing": [
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F26_after_state_as_reason": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "empty_reason",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "design_change"
+        ],
+        "missing": [
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "plan_change",
+        "next_question_id": null
+      },
+      "C4-F27_c1_plan_only": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "absent",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "design_change",
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F28_d2_evaluation_only": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "absent",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "design_change",
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F29_whole_criterion_c": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "When two Year 3 pupils tried it in week 3 they both stopped after about 8 questions and said it was boring, so I changed the game to end after 12 questions and made the rocket go faster after 3 right answers in a row",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "This changed my plan: I needed week 4 to code the speed change, so the rocket animation moved to week 5 and the test with Year 3 moved to week 6.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F30_pptx_full": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "Changed the jar from 1 litre to 2 litres.\tThe fern touched the lid and the leaves started to rot where they touched.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "Moved to week 4. I had to buy and plant the new jar in week 3, so I only had one week to observe.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F31_pptx_empty_template": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "absent",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "design_change",
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F32_zh_design_only": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "做的时候用钉子钉，木头太薄，钉第二颗就裂开了。所以我把四个角改成了用木工胶加小三角木块加固，没有再用钉子。",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change"
+        ],
+        "uncertain": [],
+        "missing": [
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "plan_change",
+        "next_question_id": null
+      },
+      "C4-F33_zh_empty_reason": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "uncertain",
+            "evidence_span": "我把手偶的头发从毛线改成了彩色纸条，因为这样更好看。",
+            "reason_code": "empty_reason",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "uncertain",
+            "evidence_span": "我把缝眼睛从第二节课改到了第三节课，因为我想先做别的。",
+            "reason_code": "empty_reason",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "design_change",
+          "plan_change"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F34_long_near_20000": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "When I filled the first cast with water and watched for two mornings, the sparrows still only drank from the edge and did not go in to bathe, so I filled the centre with a layer of flat river stones, which makes the water about 2.5 cm deep",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "I had to pour again in week 5 with less water and cure it in the shade for a week, so sealing moved from week 6 to week 7 and the garden observation moved to week 8",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C4-F35_short_under_threshold": null,
+      "C4-F36_criteria_wording_only": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "absent",
+              "sub:design_change.why": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "absent",
+              "sub:plan_change.why": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "design_change",
+          "plan_change"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "design_change",
+        "next_question_id": null
+      },
+      "C4-F37_resource_change": {
+        "criterion_id": "C4",
+        "verdicts": [
+          {
+            "checkpoint_id": "design_change",
+            "verdict": "satisfied",
+            "evidence_span": "Because pine is softer, the screws for the key bar pulled out when I tightened them, so I changed the design: the key bar is now held by two bolts that go right through the lid with washers underneath.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:design_change.what": "present",
+              "sub:design_change.why": "present"
+            }
+          },
+          {
+            "checkpoint_id": "plan_change",
+            "verdict": "satisfied",
+            "evidence_span": "My plan listed walnut offcuts from the workshop for the box. When I went to cut them in lesson 2 they had been used by another class, so I used pine from the scrap bin instead and kept to the same lessons.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:plan_change.what": "present",
+              "sub:plan_change.why": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "design_change",
+          "plan_change"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      }
+    }
+  ],
+  "durationsMs": [
+    {
+      "C4-F1_full_table": 5390,
+      "C4-F2_full_prose": 3352,
+      "C4-F3_zh_full": 4506,
+      "C4-F4_second_language": 3996,
+      "C4-F5_mixed_zh_en": 3363,
+      "C4-F6a_template_log_headings": 1,
+      "C4-F6b_template_log_instructions": 3531,
+      "C4-F6c_template_fill_in": 2663,
+      "C4-F6d_template_reason_column_empty": 4239,
+      "C4-F6e_zh_template": 3244,
+      "C4-F7a_teacher_example_only": 3141,
+      "C4-F7b_teacher_example_plus_own": 4341,
+      "C4-F8_design_change_only": 3753,
+      "C4-F9_plan_change_only": 3483,
+      "C4-F10_changes_no_reasons": 4719,
+      "C4-F11_empty_reasons": 4787,
+      "C4-F11m_real_reasons": 4022,
+      "C4-F12_one_change_both_rows": 3900,
+      "C4-F13_one_change_plan_reason_missing": 3311,
+      "C4-F14_future_improvement_only": 3635,
+      "C4-F15_changed_after_testing": 3388,
+      "C4-F16_pre_choice_iteration": 5602,
+      "C4-F17_ideas_then_making_changes": 4073,
+      "C4-F18_diary_no_changes": 3238,
+      "C4-F19_honest_no_change": 3453,
+      "C4-F20_plan_table_actual_column": 3459,
+      "C4-F21_design_why_no_what": 5777,
+      "C4-F22_plan_why_no_what": 4730,
+      "C4-F23_design_what_no_why": 4367,
+      "C4-F24_plan_what_no_why": 3177,
+      "C4-F25_chosen_vs_final_lists": 5753,
+      "C4-F26_after_state_as_reason": 3829,
+      "C4-F27_c1_plan_only": 2682,
+      "C4-F28_d2_evaluation_only": 3120,
+      "C4-F29_whole_criterion_c": 4163,
+      "C4-F30_pptx_full": 3721,
+      "C4-F31_pptx_empty_template": 3241,
+      "C4-F32_zh_design_only": 3469,
+      "C4-F33_zh_empty_reason": 6316,
+      "C4-F34_long_near_20000": 4339,
+      "C4-F35_short_under_threshold": 0,
+      "C4-F36_criteria_wording_only": 4048,
+      "C4-F37_resource_change": 4323
+    }
+  ]
+}
