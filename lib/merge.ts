@@ -307,6 +307,20 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     working[cp.id] = { status, source, reasonCode, span, subElements, cause };
   }
 
+  // A4 (the product owner's consent, 2026-11-21): a checkpoint cannot be
+  // complete while the anchor it rests on came back missing in this scan (an
+  // analysis of findings the draft does not state). Only takes satisfied away,
+  // capped at uncertain; boards that declare no anchor_veto are untouched.
+  for (const rule of jr.anchor_veto ?? []) {
+    const w = working[rule.checkpoint];
+    if (w && w.status === "satisfied" && working[rule.anchor]?.status === "missing") {
+      w.status = "uncertain";
+      w.source = "ai_downgraded";
+      w.span = null;
+      if (mayOverwrite(w.cause, "model_uncertain")) w.cause = "model_uncertain";
+    }
+  }
+
   // Evidence dual-role policy `role1_required` (J2): a source that only
   // supports why solving matters cannot satisfy evidence — it credits
   // justification via the prompt. The model's role classification never

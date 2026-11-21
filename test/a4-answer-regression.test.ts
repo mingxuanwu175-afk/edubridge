@@ -125,6 +125,8 @@ async function observe(f: A4AnswerFixture, run: number): Promise<Record_> {
     frame: null,
     rules: pack.criterion.judgment_rules,
     subElementIds: (cp.sub_elements ?? []).map((se) => se.id),
+    knownStatuses: req.knownStatuses,
+    boardSubElements: req.boardSubElements,
   });
   const turnInput: AnswerTurnInput = {
     criterion: pack.criterion,

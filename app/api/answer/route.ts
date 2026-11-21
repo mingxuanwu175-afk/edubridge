@@ -115,6 +115,8 @@ export async function POST(req: Request) {
         frame: parsed.data.projectFrame ?? null,
         rules: pack.criterion.judgment_rules,
         subElementIds: (cp.sub_elements ?? []).map((se) => se.id),
+        knownStatuses: parsed.data.knownStatuses,
+        boardSubElements: parsed.data.boardSubElements,
       });
       status = assessed.status;
       span = assessed.span;

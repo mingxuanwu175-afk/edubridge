@@ -371,6 +371,24 @@ export const JudgmentRulesSchema = z
      * satisfied. Absent = no such rule.
      */
     satisfied_needs_present_dots: z.array(z.string().min(1)).min(1).optional(),
+    /**
+     * A4 (the product owner's consent, 2026-11-21): a checkpoint may not be
+     * satisfied while its anchor holds nothing. Scan path: the anchor came back
+     * missing in the same scan, so the checkpoint is lowered to uncertain. Answer
+     * path: the request says the anchor is missing and none of the anchor's dots
+     * is lit on the board, so the satisfied is vetoed. Absent = no such rule.
+     */
+    anchor_veto: z
+      .array(z.object({ checkpoint: z.string().min(1), anchor: z.string().min(1) }).strict())
+      .min(1)
+      .optional(),
+    /**
+     * A4 (the product owner's consent, 2026-11-21): on the answer path the
+     * artifact_reference reason counts only when some answer holds one of these
+     * words (lower case, matched as substrings). Absent = the reason counts as
+     * the model gives it.
+     */
+    answer_artifact_words: z.array(z.string().min(1)).min(1).optional(),
   })
   .strict();
 export type JudgmentRules = z.infer<typeof JudgmentRulesSchema>;

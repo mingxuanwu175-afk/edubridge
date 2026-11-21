@@ -186,6 +186,8 @@
     ],
     "template_echo_after_base": true,
     "satisfied_needs_present_dots": ["findings", "analysis", "brief"],
+    "anchor_veto": [{ "checkpoint": "analysis", "anchor": "findings" }],
+    "answer_artifact_words": ["screenshot", "screen shot", "photo", "picture", "image", "attach", "link", "http", "www.", "截图", "照片", "图片", "图", "附件", "链接"],
     "section_gate": {
       "own_parts": [
         "a4"
@@ -301,8 +303,8 @@
         {
           "id": "sub:findings.what_found",
           "weight": 2,
-          "label_en": "two specific findings",
-          "label_zh": "两条具体的发现",
+          "label_en": "a specific finding from research",
+          "label_zh": "具体的研究发现",
           "note": "At least two specific things learned from research already done (a result, a number, what people said or did, what a test or product showed, a fact looked up), each mattering for this product; counted across the draft's design brief and the answers. Not planned research, a design decision, the problem again, or template wording."
         },
         {

@@ -152,6 +152,9 @@ export interface AnswerGateInput {
    * reported dots of this checkpoint are read.
    */
   subElementIds?: readonly string[];
+  /** the request's statuses and board, for anchor_veto; without them that rule cannot fire */
+  knownStatuses?: Record<string, string>;
+  boardSubElements?: Record<string, Record<string, "present" | "absent" | "unclear">>;
 }
 
 export interface AnswerAssessment {
@@ -316,9 +319,16 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
   }
 
   // Reason code, validated against this checkpoint's list.
+  // A4 (the product owner's consent, 2026-11-21): a picture or attachment
+  // mention needs a word for one in the answers; without it the reason is
+  // dropped, so a quoted teacher brief does not get the screenshot sentence.
+  const artifactWords = rules.answer_artifact_words;
+  const mentionsArtifact = (): boolean =>
+    answers.some((a) => artifactWords!.some((w) => a.text.toLowerCase().includes(w)));
   const reasonCode =
     ai.reason_code !== null &&
-    (rules.answer_reason_codes?.[checkpointId] ?? []).includes(ai.reason_code)
+    (rules.answer_reason_codes?.[checkpointId] ?? []).includes(ai.reason_code) &&
+    !(ai.reason_code === "artifact_reference" && artifactWords && !mentionsArtifact())
       ? ai.reason_code
       : null;
 
@@ -388,6 +398,18 @@ export function applyAnswerGates(input: AnswerGateInput): AnswerAssessment {
     (rules.satisfied_needs_present_dots ?? []).includes(checkpointId) &&
     ownDots.some((id) => ai.sub_elements?.[id] !== "present");
   if (dotsRefuse) veto = true;
+
+  // ── Gate 6c · the anchor holds nothing (A4; the product owner's consent,
+  // 2026-11-21) ─────────────────────────────────────────────────────────────
+  // The request says the anchor checkpoint is missing and none of its dots is
+  // lit on the board: an answer here cannot be complete (an analysis of no
+  // finding). Names no cause, like Gate 6. Only takes satisfied away.
+  const anchorRule = (rules.anchor_veto ?? []).find((r) => r.checkpoint === checkpointId);
+  const anchorEmpty =
+    anchorRule !== undefined &&
+    input.knownStatuses?.[anchorRule.anchor] === "missing" &&
+    !Object.values(input.boardSubElements?.[anchorRule.anchor] ?? {}).some((s) => s === "present");
+  if (ai.verdict === "satisfied" && anchorEmpty) veto = true;
 
   // NOTE: model_uncertain is in ANSWER_CAUSE_PRIORITY because the ruling lists
   // it, but no gate here produces it, deliberately. On this path "missing"
