@@ -4,6 +4,17 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### B, C and D: ten boards live (2026-11-22)
+
+Ledgers: docs/B_battles.md, docs/CD_battles.md
+
+**What changed:**
+- **Ten boards are live:** B1-B4 (specification, ideas, final design, planning drawings), C1 and C4 (plan, changes), D1-D4 (testing, evaluation, improvements, impact); C ii, C iii and C v carry a static "not checked here" note.
+- **Host rules:** `satisfied_needs_present_dots` and `anchor_veto` (B1) on the answer path; C1 `missing_needs_absent_dots` (a missing the model contradicts with its own present dot is raised to uncertain); a reason code written as `<checkpoint>:<code>` is accepted when the prefix is its own checkpoint (D2 and A3 replies).
+- Each criterion is counted on its own in the "which parts are checked" note.
+
+**Registered:** R60 (dots and status contradict, toward less) and R61 (intermittent false greens the definition already excludes), full lists in docs/CD_battles.md. D4's `anchor_veto` was measured and not declared: it would also veto three positive controls.
+
 ### A4 · DESIGN BRIEF: the fourth board, and Criterion A is whole (2026-11-21)
 
 Ledger: docs/A4_battles.md

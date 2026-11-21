@@ -22,3 +22,13 @@ Replay of all 148 recorded answer replies (20 record files, A1-D2): exactly 4 ca
 ## Fire 3, 2026-11-22 (tier 乙, one run per battle; B3 and C1 scan, eight answer battles), predictions 48e485d
 
 Zero degraded. Scan: B3 78/78, C1 125/126, no gate broken (C1 F33 time_resources no longer missing). Answer: B1, C4, D3 no false green and no tripwire break; D1, D2 no false green. Registered and recurring: B3 FA07, C1 FA35, C1 FA60, D4 FA15 (false greens, R61); B3 FA29 and D2 FA41 (R60). Fixed: C1 FA07, FA52, D2 FA49 and FA51 (prefix), C4 FA21 and FA44, D3 FA03 and FA06, B1 FA24 and FA25. Not registered, sent to the architect: B3 FA35 and C1 FA45 (false greens; the quoted span states a criterion number, or lesson numbers with no resource, while the judge reported the dots present) and D1 FA33 (tripwire: record dot data.two_records unlit, status missing, span_verification_failed). Stopped; no push.
+
+## Go-live, 2026-11-22: B, C and D (ten boards) live at fe95e49
+
+One push (the registry is one file and the suite needs every board registered, so the B and the C+D batches went together; the architect's two-batch plan was an option). Consents typed by the product owner in the builder's chat, 2026-11-21 and 2026-11-22: start; the ten boards' words and judgment content; tier 乙 and go-live when the blocking gates hold; the C1 `missing_needs_absent_dots` rule; D4 without the anchor veto; the reason-code prefix normalisation; R60 and R61 registered without blocking; and, once for all, intermittent false greens whose definition already rules them out go to R61 and do not block (new types still go to the architect).
+
+Live check, production, each board: page 200, one scan of a fixed test paragraph, not degraded (B1, B2, B3, B4, C1 content_version 2, C4, D1, D2, D3, D4); A1-A4 pages 200.
+
+**R60 (the judge's dots and status contradict each other, always toward giving less):** B2 FA42, B3 FA29, FA34, D2 FA41.
+**R61 (intermittent false greens, the definition already rules them out):** B3 FA07, FA35; C1 FA35, FA45, FA60; D4 FA15.
+Recorded, not blocking: hint floors and refused positive controls listed in the fire 2 and fire 3 entries; C4's record-only positive controls; D1 FA33 and D2 FA41 span-verification causes.
