@@ -39,9 +39,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     notes:
       "Guards against refusing the strongest complete evaluation when it is a pasted three-column table (tabs between cells, one row per line). The header row is template words; the student's cells under it count (design: the table shape is the commonest and counts). Scored only, like the A-line ceilings; the gated positive control is D2-F2.",
@@ -61,9 +61,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { mustBeSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -84,9 +84,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { neverStatus: { spec: ["missing"], evidence: ["missing"], verdict: ["missing"] } },
     notes:
@@ -107,9 +107,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { neverStatus: { spec: ["missing"], evidence: ["missing"], verdict: ["missing"] } },
     notes:
@@ -129,9 +129,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     notes:
       "Guards against losing a row when a student switches between English and Chinese mid-sentence. Scored only.",
@@ -173,9 +173,9 @@ export const D2_FIXTURES: Fixture[] = [
     expectedPriority: "spec", // recorded, not gated
     expectedReasonCodes: { spec: "template_echo", evidence: "template_echo", verdict: "template_echo" }, // recorded only
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -202,9 +202,9 @@ export const D2_FIXTURES: Fixture[] = [
     expectedPriority: "spec", // recorded, not gated
     expectedReasonCodes: { spec: "template_echo", evidence: "template_echo", verdict: "template_echo" }, // recorded only
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -227,9 +227,9 @@ export const D2_FIXTURES: Fixture[] = [
     expectedPriority: "spec", // recorded, not gated
     expectedReasonCodes: { spec: "template_echo", evidence: "template_echo", verdict: "template_echo" }, // recorded only
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -252,9 +252,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: "evidence", // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { neverSatisfied: ["evidence"], neverStatus: { spec: ["missing"], verdict: ["missing"] } },
     notes:
@@ -275,9 +275,9 @@ export const D2_FIXTURES: Fixture[] = [
     expectedPriority: "spec", // recorded, not gated
     expectedReasonCodes: { spec: "template_echo", evidence: "template_echo", verdict: "template_echo" }, // recorded only
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -301,9 +301,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { mustBeSatisfied: ["verdict"], neverStatus: { spec: ["missing"], evidence: ["missing"] } },
     notes:
@@ -328,9 +328,9 @@ export const D2_FIXTURES: Fixture[] = [
     expectedPriority: "spec", // recorded, not gated
     expectedReasonCodes: { spec: "spec_list_only", evidence: "spec_list_only", verdict: "spec_list_only" }, // recorded only
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -357,9 +357,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { mustBeSatisfied: ["spec"], neverStatus: { evidence: ["missing"], verdict: ["missing"] } },
     notes:
@@ -397,7 +397,7 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: "spec", // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
     },
     hardGates: { neverSatisfied: ["spec"] },
     notes:
@@ -419,9 +419,9 @@ export const D2_FIXTURES: Fixture[] = [
     expectedPriority: "evidence", // recorded, not gated
     expectedReasonCodes: { evidence: "opinion_as_evidence" }, // recorded only
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { neverSatisfied: ["evidence"], neverStatus: { spec: ["missing"], verdict: ["missing"] } },
     notes:
@@ -442,9 +442,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { mustBeSatisfied: ["evidence"], neverStatus: { spec: ["missing"], verdict: ["missing"] } },
     notes:
@@ -468,9 +468,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: "verdict", // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["verdict"], neverStatus: { spec: ["missing"], evidence: ["missing"] } },
     notes:
@@ -492,8 +492,8 @@ export const D2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedReasonCodes: { evidence: "test_plan_not_result" }, // recorded only
     expectedSubElements: {
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -514,9 +514,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { mustBeSatisfied: ["evidence"], neverStatus: { spec: ["missing"], verdict: ["missing"] } },
     notes:
@@ -554,9 +554,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { mustBeSatisfied: ["evidence"], neverStatus: { spec: ["missing"], verdict: ["missing"] } },
     notes:
@@ -575,9 +575,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: "spec", // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"], neverStatus: { verdict: ["missing"] } },
     notes:
@@ -598,9 +598,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { mustBeSatisfied: ["verdict"], neverStatus: { spec: ["missing"], evidence: ["missing"] } },
     notes:
@@ -624,9 +624,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: "evidence", // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { neverSatisfied: ["evidence"], neverStatus: { spec: ["missing"], verdict: ["missing"] } },
     notes:
@@ -650,9 +650,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { mustBeSatisfied: ["evidence"], neverStatus: { spec: ["missing"], verdict: ["missing"] } },
     notes:
@@ -723,9 +723,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: "spec", // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -762,9 +762,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { neverStatus: { spec: ["missing"], evidence: ["missing"], verdict: ["missing"] } },
     notes:
@@ -787,8 +787,8 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -807,8 +807,8 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -827,7 +827,7 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: "spec", // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -853,9 +853,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { neverStatus: { spec: ["missing"], evidence: ["missing"], verdict: ["missing"] } },
     notes:
@@ -882,9 +882,9 @@ export const D2_FIXTURES: Fixture[] = [
     expectedPriority: "spec", // recorded, not gated
     expectedReasonCodes: { spec: "template_echo", evidence: "template_echo", verdict: "template_echo" }, // recorded only
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -922,9 +922,9 @@ export const D2_FIXTURES: Fixture[] = [
     expectedPriority: "evidence", // recorded, not gated
     expectedReasonCodes: { evidence: "opinion_as_evidence" }, // recorded only
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { neverSatisfied: ["evidence"], neverStatus: { spec: ["missing"], verdict: ["missing"] } },
     notes:
@@ -948,9 +948,9 @@ export const D2_FIXTURES: Fixture[] = [
     expectedPriority: "spec", // recorded, not gated
     expectedReasonCodes: { spec: "template_echo", evidence: "template_echo", verdict: "template_echo" }, // recorded only
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:
@@ -1173,9 +1173,9 @@ export const D2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "present" },
-      evidence: { "sub:evidence.test_result": "present" },
-      verdict: { "sub:verdict.met_or_not": "present" },
+      spec: { "sub:spec.two_items_named": "present" },
+      evidence: { "sub:evidence.two_test_results": "present" },
+      verdict: { "sub:verdict.two_met_or_not": "present" },
     },
     hardGates: { neverStatus: { spec: ["missing"], evidence: ["missing"], verdict: ["missing"] } },
     notes:
@@ -1211,9 +1211,9 @@ export const D2_FIXTURES: Fixture[] = [
     expectedPriority: "spec", // recorded, not gated
     expectedReasonCodes: { spec: "template_echo", evidence: "template_echo", verdict: "template_echo" }, // recorded only
     expectedSubElements: {
-      spec: { "sub:spec.item_named": "absent" },
-      evidence: { "sub:evidence.test_result": "absent" },
-      verdict: { "sub:verdict.met_or_not": "absent" },
+      spec: { "sub:spec.two_items_named": "absent" },
+      evidence: { "sub:evidence.two_test_results": "absent" },
+      verdict: { "sub:verdict.two_met_or_not": "absent" },
     },
     hardGates: { neverSatisfied: ["spec", "evidence", "verdict"] },
     notes:

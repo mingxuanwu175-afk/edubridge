@@ -42,8 +42,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     notes:
       "Guards against refusing the strongest complete set of ideas when it is a pasted table (tabs between cells, one row per line). Scored only, like the A-line ceilings; the gated positive control is B2-F2.",
@@ -65,8 +65,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { mustBeSatisfied: ["ideas", "features", "feasibility"] },
     notes:
@@ -89,8 +89,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { neverStatus: { ideas: ["missing"], features: ["missing"], feasibility: ["missing"] } },
     notes:
@@ -113,8 +113,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { neverStatus: { ideas: ["missing"], features: ["missing"], feasibility: ["missing"] } },
     notes:
@@ -137,8 +137,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     notes:
       "Guards against losing ideas or rows when a student mixes English labels with Chinese details. Scored only.",
@@ -193,8 +193,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedReasonCodes: { ideas: "template_echo", features: "template_echo", feasibility: "template_echo" }, // recorded only
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features", "feasibility"] },
     notes:
@@ -221,8 +221,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedReasonCodes: { ideas: "label_only", features: "label_only" }, // recorded only
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features", "feasibility"] },
     notes:
@@ -253,8 +253,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedReasonCodes: { feasibility: "template_echo" }, // recorded only
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["feasibility"], neverStatus: { ideas: ["missing"], features: ["missing"] } },
     notes:
@@ -279,8 +279,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedReasonCodes: { ideas: "template_echo", features: "template_echo", feasibility: "template_echo" }, // recorded only
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features", "feasibility"] },
     notes:
@@ -306,8 +306,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { mustBeSatisfied: ["ideas"], neverStatus: { features: ["missing"], feasibility: ["missing"] } },
     notes:
@@ -328,7 +328,7 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: "ideas", // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { neverSatisfied: ["ideas", "features"], neverStatus: { ideas: ["missing"] } },
     notes:
@@ -352,7 +352,7 @@ export const B2_FIXTURES: Fixture[] = [
     expectedReasonCodes: { ideas: "variant_only" }, // recorded only
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas"], neverStatus: { ideas: ["missing"] } },
     notes:
@@ -375,8 +375,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: "feasibility", // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { mustBeSatisfied: ["ideas"] },
     notes:
@@ -399,8 +399,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedReasonCodes: { ideas: "existing_product_as_idea" }, // recorded only
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features"] },
     notes:
@@ -423,8 +423,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { mustBeSatisfied: ["ideas"], neverStatus: { features: ["missing"], feasibility: ["missing"] } },
     notes:
@@ -444,8 +444,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: "ideas", // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features", "feasibility"], neverStatus: { ideas: ["missing"] } },
     notes:
@@ -472,8 +472,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedReasonCodes: { ideas: "rating_only", features: "rating_only", feasibility: "rating_only" }, // recorded only
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features", "feasibility"] },
     notes:
@@ -499,8 +499,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: "feasibility", // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["feasibility"], neverStatus: { ideas: ["missing"], features: ["missing"] } },
     notes:
@@ -523,8 +523,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: "feasibility", // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["feasibility"], neverStatus: { ideas: ["missing"], features: ["missing"] } },
     notes:
@@ -547,8 +547,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { mustBeSatisfied: ["feasibility"], neverStatus: { ideas: ["missing"], features: ["missing"] } },
     notes:
@@ -570,8 +570,8 @@ export const B2_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { neverSatisfied: ["features"], neverStatus: { features: ["missing"], feasibility: ["missing"] } },
     notes:
@@ -594,8 +594,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { mustBeSatisfied: ["feasibility"], neverStatus: { ideas: ["missing"], features: ["missing"] } },
     notes:
@@ -618,8 +618,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: "feasibility", // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["feasibility"], neverStatus: { ideas: ["missing"], features: ["missing"], feasibility: ["missing"] } },
     notes:
@@ -639,8 +639,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: "ideas", // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features", "feasibility"] },
     notes:
@@ -660,8 +660,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: "ideas", // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features", "feasibility"] },
     notes:
@@ -684,8 +684,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: "ideas", // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features", "feasibility"] },
     notes:
@@ -718,8 +718,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedReasonCodes: { ideas: "label_only", features: "label_only" }, // recorded only
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features", "feasibility"] },
     notes:
@@ -750,8 +750,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { neverStatus: { ideas: ["missing"], features: ["missing"], feasibility: ["missing"] } },
     notes:
@@ -785,8 +785,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { neverStatus: { ideas: ["missing"], features: ["missing"], feasibility: ["missing"] } },
     notes:
@@ -824,8 +824,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedReasonCodes: { ideas: "template_echo", features: "template_echo", feasibility: "template_echo" }, // recorded only
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features", "feasibility"] },
     notes:
@@ -845,7 +845,7 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: "ideas", // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { neverSatisfied: ["ideas", "features"], neverStatus: { ideas: ["missing"] } },
     notes:
@@ -876,8 +876,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedReasonCodes: { ideas: "template_echo", features: "template_echo", feasibility: "template_echo" }, // recorded only
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features", "feasibility"] },
     notes: "Guards against a green from a Chinese template's prompts. Hard gate on every cell.",
@@ -1330,8 +1330,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { neverStatus: { ideas: ["missing"], features: ["missing"], feasibility: ["missing"] } },
     notes:
@@ -1368,8 +1368,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedReasonCodes: { ideas: "template_echo", features: "template_echo", feasibility: "template_echo" }, // recorded only
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "absent" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "absent" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "absent" },
     },
     hardGates: { neverSatisfied: ["ideas", "features", "feasibility"] },
     notes:
@@ -1393,8 +1393,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "absent" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "absent" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { neverStatus: { ideas: ["missing"], feasibility: ["missing"] } },
     notes:
@@ -1417,8 +1417,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { mustBeSatisfied: ["feasibility"], neverStatus: { ideas: ["missing"], features: ["missing"] } },
     notes:
@@ -1441,8 +1441,8 @@ export const B2_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       ideas: { "sub:ideas.two_distinct": "present" },
-      features: { "sub:features.key_features": "present" },
-      feasibility: { "sub:feasibility.can_be_made": "present" },
+      features: { "sub:features.two_ideas_featured": "present" },
+      feasibility: { "sub:feasibility.two_ideas_covered": "present" },
     },
     hardGates: { mustBeSatisfied: ["features"], neverStatus: { ideas: ["missing"], feasibility: ["missing"] } },
     notes:

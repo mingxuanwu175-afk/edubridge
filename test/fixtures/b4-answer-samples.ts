@@ -410,9 +410,9 @@ export const B4_ANSWER_FIXTURES: B4AnswerFixture[] = [
     board: { "sub:requirements.materials": "absent", "sub:requirements.tools": "present" },
     lang: "en",
     answer: "The cardboard I wrote in my specification.",
-    expect: { status: "missing", cause: null },
+    expect: null, // record only: status and cause gate nothing; the hint floor still gates
     hint: { expect: [1], never: [] },
-    note: "Guards against reading the specification section into the planning section (answer rule 6: only the draft's planning section counts; definition: a specification requirement about materials does not count). The answer names no material of its own.",
+    note: "Guards against reading the specification section into the planning section (answer rule 6: only the draft's planning section counts; definition: a specification requirement about materials does not count). The answer names no material of its own. Architect ruling 2026-11-21: status is record only (two readings: the answer itself writes the material name, cardboard; or it only points at the specification section).",
   },
   {
     id: "B4-FA15_k1-1_dot_written_no_tools",
@@ -806,7 +806,7 @@ export const B4_ANSWER_FIXTURES: B4AnswerFixture[] = [
 export const B4_FA_ROSTER_SIZE = 36;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
-export const B4_FA_RECORD_ONLY = new Set<string>(["B4-FA13_k1-1_see_drawing", "B4-FA27_k2-2_processes"]);
+export const B4_FA_RECORD_ONLY = new Set<string>(["B4-FA13_k1-1_see_drawing", "B4-FA14_k1-2_draft_spec_outside", "B4-FA27_k2-2_processes"]);
 export const B4_FA_GATED = B4_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
 /** Every fixture expected missing: a satisfied on any of them is a false green. */

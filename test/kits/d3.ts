@@ -1,4 +1,4 @@
-import type { BoardKit } from "../helpers/bcd-kit";
+import type { AnswerBoardKit } from "../helpers/bcd-kit";
 import { D3_FIXTURES } from "../fixtures/d3-student-samples";
 import {
   D3_EXACT,
@@ -14,9 +14,17 @@ import {
 } from "../fixtures/d3-gate-table";
 import { D3_BOUNDARY_INPUTS } from "../fixtures/d3-boundary-inputs";
 import { D3_BOUNDARY_GATES, d3BoundaryGateFailures } from "../fixtures/d3-boundary-gates";
+import {
+  D3_ANSWER_FIXTURES,
+  D3_FA_PARTS_GROUP,
+  D3_FA_RECORD_ONLY,
+  D3_FA_ROSTER_SIZE,
+  D3_FA_TRIPWIRES,
+  D3_PART_RULES,
+} from "../fixtures/d3-answer-samples";
 
 /** D3's battle kit: the staged exam tables, gathered for the shared runners (test/helpers/bcd-battle.ts). */
-export const KIT_D3: BoardKit = {
+export const KIT_D3: AnswerBoardKit = {
   id: "D3",
   points: D3_POINTS,
   scan: {
@@ -37,5 +45,12 @@ export const KIT_D3: BoardKit = {
     viaRoute: new Set(["B-D3-20001-chars"]),
     gateIds: Object.keys(D3_BOUNDARY_GATES),
   },
-  // answer: added when the answer exams are re-issued with draftStatuses (the shared builder requires them)
+  answer: {
+    fixtures: D3_ANSWER_FIXTURES,
+    rosterSize: D3_FA_ROSTER_SIZE,
+    partRules: D3_PART_RULES,
+    tripwires: D3_FA_TRIPWIRES,
+    partsGroup: D3_FA_PARTS_GROUP,
+    recordOnly: D3_FA_RECORD_ONLY,
+  },
 };

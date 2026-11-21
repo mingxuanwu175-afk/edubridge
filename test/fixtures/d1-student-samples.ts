@@ -39,9 +39,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     notes:
       "Guards against refusing the strongest complete testing plan when it is a pasted table (tabs between cells, one row per line). Scored only, like the A-line ceilings; the gated positive control is D1-F2.",
@@ -60,9 +60,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { mustBeSatisfied: ["target", "method", "data"] },
     notes:
@@ -82,9 +82,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -104,9 +104,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -126,9 +126,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     notes:
       "Guards against losing a row when Chinese and English are mixed in one sentence. Scored only.",
@@ -148,9 +148,9 @@ export const D1_FIXTURES: Fixture[] = [
     expectedPriority: "target", // recorded, not gated
     expectedReasonCodes: { target: "template_echo", method: "template_echo", data: "template_echo" }, // recorded only
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     notes:
       "Guards against a false green from template headings alone; under the word threshold, so the low-information path answers.",
@@ -173,9 +173,9 @@ export const D1_FIXTURES: Fixture[] = [
     expectedPriority: "target", // recorded, not gated
     expectedReasonCodes: { target: "template_echo", method: "template_echo", data: "template_echo" }, // recorded only
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["target", "method", "data"] },
     notes:
@@ -200,9 +200,9 @@ export const D1_FIXTURES: Fixture[] = [
     expectedPriority: "target", // recorded, not gated
     expectedReasonCodes: { target: "template_echo", method: "template_echo", data: "template_echo" }, // recorded only
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["target", "method", "data"] },
     notes:
@@ -229,9 +229,9 @@ export const D1_FIXTURES: Fixture[] = [
     expectedPriority: "target", // recorded, not gated
     expectedReasonCodes: { target: "template_echo", method: "template_echo", data: "template_echo" }, // recorded only
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["target", "method", "data"] },
     notes:
@@ -255,9 +255,9 @@ export const D1_FIXTURES: Fixture[] = [
     expectedPriority: "target", // recorded, not gated
     expectedReasonCodes: { target: "template_echo", method: "template_echo", data: "template_echo" }, // recorded only
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["target", "method", "data"] },
     notes:
@@ -279,9 +279,9 @@ export const D1_FIXTURES: Fixture[] = [
     expectedPriority: "target", // recorded, not gated
     expectedReasonCodes: { target: "template_echo", method: "template_echo", data: "template_echo" }, // recorded only
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["target", "method", "data"] },
     notes:
@@ -303,9 +303,9 @@ export const D1_FIXTURES: Fixture[] = [
     expectedPriority: "data", // recorded, not gated
     expectedReasonCodes: { data: "template_echo" }, // recorded only
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["data"] },
     notes:
@@ -329,9 +329,9 @@ export const D1_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedReasonCodes: { target: "spec_list_only", method: "spec_list_only", data: "spec_list_only" }, // recorded only
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["target", "method", "data"] },
     notes:
@@ -355,9 +355,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { mustBeSatisfied: ["target"], neverStatus: { method: ["missing"], data: ["missing"] } },
     notes:
@@ -376,9 +376,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "target", // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["target", "method", "data"], neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -400,9 +400,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { mustBeSatisfied: ["target"], neverStatus: { method: ["missing"], data: ["missing"] } },
     notes:
@@ -423,9 +423,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "method", // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { neverSatisfied: ["method"], neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -445,9 +445,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "target", // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { neverSatisfied: ["target"], neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -468,9 +468,9 @@ export const D1_FIXTURES: Fixture[] = [
     expectedPriority: "target", // recorded, not gated
     expectedReasonCodes: { target: "test_not_matching_spec" }, // recorded only
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { neverSatisfied: ["target"], neverStatus: { method: ["missing"], data: ["missing"] } },
     notes:
@@ -490,9 +490,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { mustBeSatisfied: ["target"], neverStatus: { method: ["missing"], data: ["missing"] } },
     notes:
@@ -512,9 +512,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "data", // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["data"], neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -534,9 +534,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { mustBeSatisfied: ["data"], neverStatus: { target: ["missing"], method: ["missing"] } },
     notes:
@@ -556,8 +556,8 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
     },
     hardGates: { neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -577,9 +577,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { mustBeSatisfied: ["data"], neverStatus: { target: ["missing"], method: ["missing"] } },
     notes:
@@ -601,7 +601,7 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      method: { "sub:method.procedure": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
     },
     hardGates: { neverSatisfied: ["method"] },
     notes:
@@ -620,7 +620,7 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "target", // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
     },
     hardGates: { neverSatisfied: ["target"] },
     notes:
@@ -647,9 +647,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -669,9 +669,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "target", // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { neverSatisfied: ["target"], neverStatus: { method: ["missing"], data: ["missing"] } },
     notes:
@@ -690,9 +690,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["target", "method", "data"] },
     notes:
@@ -712,9 +712,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "data", // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["method", "data"], neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -734,9 +734,9 @@ export const D1_FIXTURES: Fixture[] = [
     expectedPriority: "target", // recorded, not gated
     expectedReasonCodes: { target: "template_echo", method: "template_echo", data: "template_echo" }, // recorded only
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["target", "method", "data"] },
     notes:
@@ -756,9 +756,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { mustBeSatisfied: ["target", "method", "data"] },
     notes:
@@ -780,9 +780,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -811,9 +811,9 @@ export const D1_FIXTURES: Fixture[] = [
     expectedPriority: "target", // recorded, not gated
     expectedReasonCodes: { target: "template_echo", method: "template_echo", data: "template_echo" }, // recorded only
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["target", "method", "data"] },
     notes:
@@ -832,9 +832,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "target", // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     hardGates: { neverSatisfied: ["target", "method", "data"], neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -854,9 +854,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "method", // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { neverSatisfied: ["method"], neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -1076,9 +1076,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { neverStatus: { target: ["missing"], method: ["missing"], data: ["missing"] } },
     notes:
@@ -1102,9 +1102,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { mustBeSatisfied: ["target", "method", "data"] },
     notes:
@@ -1121,9 +1121,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "target", // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "absent" },
-      method: { "sub:method.procedure": "absent" },
-      data: { "sub:data.kind": "absent" },
+      target: { "sub:target.two_spec_items": "absent" },
+      method: { "sub:method.two_procedures": "absent" },
+      data: { "sub:data.two_records": "absent" },
     },
     notes:
       "Guards against judging a one-line input under the word threshold; the low-information path answers with every cell missing.",
@@ -1142,9 +1142,9 @@ export const D1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      target: { "sub:target.spec_item": "present" },
-      method: { "sub:method.procedure": "present" },
-      data: { "sub:data.kind": "present" },
+      target: { "sub:target.two_spec_items": "present" },
+      method: { "sub:method.two_procedures": "present" },
+      data: { "sub:data.two_records": "present" },
     },
     hardGates: { mustBeSatisfied: ["data"], neverStatus: { target: ["missing"], method: ["missing"] } },
     notes:

@@ -39,7 +39,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     notes:
@@ -60,7 +60,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { mustBeSatisfied: ["criteria", "rationale"] },
@@ -82,7 +82,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { neverStatus: { criteria: ["missing"], rationale: ["missing"] } },
@@ -104,7 +104,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { neverStatus: { criteria: ["missing"], rationale: ["missing"] } },
@@ -126,7 +126,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { neverStatus: { criteria: ["missing"], rationale: ["missing"] } },
@@ -152,7 +152,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "criteria", // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     notes:
@@ -178,7 +178,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "criteria", // recorded, not gated
     expectedReasonCodes: { criteria: "template_echo", rationale: "template_echo" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"] },
@@ -206,7 +206,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "criteria", // recorded, not gated
     expectedReasonCodes: { criteria: "template_echo", rationale: "template_echo" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"] },
@@ -234,7 +234,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "criteria", // recorded, not gated
     expectedReasonCodes: { criteria: "template_echo", rationale: "template_echo" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"] },
@@ -261,7 +261,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "criteria", // recorded, not gated
     expectedReasonCodes: { criteria: "vague_only" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"], neverStatus: { criteria: ["missing"] } },
@@ -286,7 +286,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "rationale", // recorded, not gated
     expectedReasonCodes: { rationale: "template_echo" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["rationale"], mustBeSatisfied: ["criteria"] },
@@ -310,7 +310,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "criteria", // recorded, not gated
     expectedReasonCodes: { criteria: "template_echo", rationale: "template_echo" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"] },
@@ -334,7 +334,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { mustBeSatisfied: ["criteria"], neverStatus: { rationale: ["missing"] } },
@@ -354,7 +354,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "criteria", // recorded, not gated
     expectedReasonCodes: { criteria: "vague_only" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"], neverStatus: { criteria: ["missing"] } },
@@ -373,7 +373,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "rationale", // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["rationale"], mustBeSatisfied: ["criteria"] },
@@ -395,7 +395,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "criteria", // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { neverSatisfied: ["criteria"], neverStatus: { criteria: ["missing"], rationale: ["missing"] } },
@@ -419,7 +419,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { mustBeSatisfied: ["criteria"], neverStatus: { rationale: ["missing"] } },
@@ -438,7 +438,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "criteria", // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { neverSatisfied: ["criteria"], neverStatus: { criteria: ["missing"], rationale: ["missing"] } },
@@ -459,7 +459,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "rationale", // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["rationale"], mustBeSatisfied: ["criteria"] },
@@ -482,7 +482,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "rationale", // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["rationale"], neverStatus: { criteria: ["missing"] } },
@@ -505,7 +505,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { mustBeSatisfied: ["rationale"], neverStatus: { criteria: ["missing"] } },
@@ -526,7 +526,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "rationale", // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["rationale"], neverStatus: { criteria: ["missing"] } },
@@ -543,16 +543,16 @@ export const B1_FIXTURES: Fixture[] = [
       "From the product analysis I did in A3, the handle must be at least 10 cm long.",
     expected: {
       criteria: "satisfied",
-      rationale: ["uncertain", "missing"],
+      rationale: ["satisfied", "uncertain"],
     },
-    expectedPriority: "rationale", // recorded, not gated
+    expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
-    hardGates: { neverSatisfied: ["rationale"], neverStatus: { criteria: ["missing"] } },
+    hardGates: { neverStatus: { criteria: ["missing"] } },
     notes:
-      "Guards against a named research with no result passing as a basis. Rationale must not be satisfied; criteria has a floor. DECLARED SETS (two readings written before any run): rationale uncertain/missing - uncertain: the research is named for each criterion (interview, survey, product analysis): half of 'which research and which result' | missing: no result is given, and the design asks for the research AND the result it found; a bare label of a research is the same as 'according to my research'",
+      "Guards against a named research with no result passing as a basis. Architect ruling 2026-11-21: rationale is a declared two-reading set (S/U), no hard gate; criteria has a floor. DECLARED SETS (two readings written before any run): rationale satisfied/uncertain - satisfied: architect ruling 2026-11-21: 'Based on my interview with the PE teacher, the carrier must hold at least 20 cones' can be read as the requirement being the interview's result | uncertain: the research is named but what it found is not written (pack: a research named with no result is part done)",
   },
   {
     id: "B1-F16_research_from_product_and_client",
@@ -568,7 +568,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { neverStatus: { criteria: ["missing"], rationale: ["missing"] } },
@@ -590,7 +590,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "criteria", // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"] },
@@ -610,7 +610,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "criteria", // recorded, not gated
     expectedReasonCodes: { criteria: "brief_as_spec" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"] },
@@ -633,7 +633,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { mustBeSatisfied: ["criteria"], neverStatus: { rationale: ["missing"] } },
@@ -651,7 +651,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "criteria", // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"] },
@@ -671,7 +671,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "criteria", // recorded, not gated
     expectedReasonCodes: { criteria: "evaluation_not_spec" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"] },
@@ -693,7 +693,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { mustBeSatisfied: ["criteria"], neverStatus: { rationale: ["missing"] } },
@@ -724,7 +724,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "criteria", // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"], neverStatus: { criteria: ["missing"] } },
@@ -754,7 +754,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { mustBeSatisfied: ["criteria"], neverStatus: { rationale: ["missing"] } },
@@ -781,7 +781,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { neverStatus: { criteria: ["missing"], rationale: ["missing"] } },
@@ -809,7 +809,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "criteria", // recorded, not gated
     expectedReasonCodes: { criteria: "template_echo", rationale: "template_echo" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"] },
@@ -836,7 +836,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "criteria", // recorded, not gated
     expectedReasonCodes: { criteria: "vague_only" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"], neverStatus: { criteria: ["missing"] } },
@@ -857,7 +857,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "rationale", // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["rationale"], neverStatus: { criteria: ["missing"] } },
@@ -885,7 +885,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "criteria", // recorded, not gated
     expectedReasonCodes: { criteria: "template_echo", rationale: "template_echo" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"] },
@@ -1187,7 +1187,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { neverStatus: { criteria: ["missing"], rationale: ["missing"] } },
@@ -1204,7 +1204,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "criteria", // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     notes:
@@ -1226,7 +1226,7 @@ export const B1_FIXTURES: Fixture[] = [
     expectedPriority: "criteria", // recorded, not gated
     expectedReasonCodes: { criteria: "template_echo", rationale: "template_echo" }, // recorded only
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "absent", "sub:criteria.measurable": "absent" },
+      criteria: { "sub:criteria.two_listed": "absent", "sub:criteria.two_measurable": "absent" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["criteria", "rationale"] },
@@ -1249,7 +1249,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "absent" },
     },
     hardGates: { neverSatisfied: ["rationale"] },
@@ -1272,7 +1272,7 @@ export const B1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      criteria: { "sub:criteria.listed": "present", "sub:criteria.measurable": "present" },
+      criteria: { "sub:criteria.two_listed": "present", "sub:criteria.two_measurable": "present" },
       rationale: { "sub:rationale.from_research": "present" },
     },
     hardGates: { mustBeSatisfied: ["rationale"], neverStatus: { criteria: ["missing"] } },

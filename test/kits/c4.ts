@@ -1,4 +1,4 @@
-import type { BoardKit } from "../helpers/bcd-kit";
+import type { AnswerBoardKit } from "../helpers/bcd-kit";
 import { C4_FIXTURES } from "../fixtures/c4-student-samples";
 import {
   C4_EXACT,
@@ -14,9 +14,17 @@ import {
 } from "../fixtures/c4-gate-table";
 import { C4_BOUNDARY_INPUTS } from "../fixtures/c4-boundary-inputs";
 import { C4_BOUNDARY_GATES, c4BoundaryGateFailures } from "../fixtures/c4-boundary-gates";
+import {
+  C4_ANSWER_FIXTURES,
+  C4_FA_PARTS_GROUP,
+  C4_FA_RECORD_ONLY,
+  C4_FA_ROSTER_SIZE,
+  C4_FA_TRIPWIRES,
+  C4_PART_RULES,
+} from "../fixtures/c4-answer-samples";
 
 /** C4's battle kit: the staged exam tables, gathered for the shared runners (test/helpers/bcd-battle.ts). */
-export const KIT_C4: BoardKit = {
+export const KIT_C4: AnswerBoardKit = {
   id: "C4",
   points: C4_POINTS,
   scan: {
@@ -37,5 +45,12 @@ export const KIT_C4: BoardKit = {
     viaRoute: new Set(["B-C4-20001-chars"]),
     gateIds: Object.keys(C4_BOUNDARY_GATES),
   },
-  // answer: added when the answer exams are re-issued with draftStatuses (the shared builder requires them)
+  answer: {
+    fixtures: C4_ANSWER_FIXTURES,
+    rosterSize: C4_FA_ROSTER_SIZE,
+    partRules: C4_PART_RULES,
+    tripwires: C4_FA_TRIPWIRES,
+    partsGroup: C4_FA_PARTS_GROUP,
+    recordOnly: C4_FA_RECORD_ONLY,
+  },
 };

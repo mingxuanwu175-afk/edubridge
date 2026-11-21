@@ -42,8 +42,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "present" },
     },
     notes:
@@ -67,8 +67,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "present" },
     },
     hardGates: { mustBeSatisfied: ["steps", "time_resources", "efficiency"] },
@@ -93,8 +93,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "present" },
     },
     hardGates: { neverStatus: { steps: ["missing"], time_resources: ["missing"], efficiency: ["missing"] } },
@@ -119,8 +119,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "present" },
     },
     hardGates: { neverStatus: { steps: ["missing"], time_resources: ["missing"], efficiency: ["missing"] } },
@@ -144,8 +144,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "present" },
     },
     hardGates: { neverStatus: { steps: ["missing"], time_resources: ["missing"], efficiency: ["missing"] } },
@@ -164,8 +164,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "steps", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "absent", "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "absent" },
+      steps: { "sub:steps.two_steps_in_order": "absent", "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "absent" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     notes:
@@ -191,8 +191,8 @@ export const C1_FIXTURES: Fixture[] = [
     expectedPriority: "steps", // recorded, not gated
     expectedReasonCodes: { steps: "template_echo", time_resources: "template_echo", efficiency: "template_echo" }, // recorded only
     expectedSubElements: {
-      steps: { "sub:steps.order": "absent", "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "absent" },
+      steps: { "sub:steps.two_steps_in_order": "absent", "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "absent" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["steps", "time_resources", "efficiency"] },
@@ -222,8 +222,8 @@ export const C1_FIXTURES: Fixture[] = [
     expectedPriority: "steps", // recorded, not gated
     expectedReasonCodes: { steps: "template_echo", time_resources: "template_echo", efficiency: "template_echo" }, // recorded only
     expectedSubElements: {
-      steps: { "sub:steps.order": "absent", "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "absent" },
+      steps: { "sub:steps.two_steps_in_order": "absent", "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "absent" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["steps", "time_resources", "efficiency"] },
@@ -249,8 +249,8 @@ export const C1_FIXTURES: Fixture[] = [
     expectedPriority: "efficiency", // recorded, not gated
     expectedReasonCodes: { time_resources: "template_echo" }, // recorded only
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["time_resources", "efficiency"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -275,8 +275,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { mustBeSatisfied: ["time_resources"], neverStatus: { steps: ["missing"] } },
@@ -304,8 +304,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "present" },
     },
     hardGates: { mustBeSatisfied: ["steps", "time_resources"], neverStatus: { efficiency: ["missing"] } },
@@ -333,8 +333,8 @@ export const C1_FIXTURES: Fixture[] = [
     expectedPriority: "steps", // recorded, not gated
     expectedReasonCodes: { steps: "template_echo", time_resources: "template_echo", efficiency: "template_echo" }, // recorded only
     expectedSubElements: {
-      steps: { "sub:steps.order": "absent", "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "absent" },
+      steps: { "sub:steps.two_steps_in_order": "absent", "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "absent" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["steps", "time_resources", "efficiency"] },
@@ -360,8 +360,8 @@ export const C1_FIXTURES: Fixture[] = [
     expectedPriority: "steps", // recorded, not gated
     expectedReasonCodes: { steps: "design_cycle_as_plan" }, // recorded only
     expectedSubElements: {
-      steps: { "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.resources": "absent" },
+      steps: { "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.two_resources": "absent" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["steps", "time_resources", "efficiency"] },
@@ -386,8 +386,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { mustBeSatisfied: ["steps"], neverStatus: { time_resources: ["missing"] } },
@@ -414,8 +414,8 @@ export const C1_FIXTURES: Fixture[] = [
     expectedPriority: "steps", // recorded, not gated
     expectedReasonCodes: { steps: "parts_list_as_plan" }, // recorded only
     expectedSubElements: {
-      steps: { "sub:steps.order": "absent", "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "absent", "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["steps", "time_resources", "efficiency"], neverStatus: { time_resources: ["missing"] } },
@@ -439,8 +439,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { mustBeSatisfied: ["steps", "time_resources"] },
@@ -466,8 +466,8 @@ export const C1_FIXTURES: Fixture[] = [
     expectedPriority: "efficiency", // recorded, not gated
     expectedReasonCodes: { efficiency: "efficiency_claim_only" }, // recorded only
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["efficiency"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -492,8 +492,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "present" },
     },
     hardGates: { mustBeSatisfied: ["efficiency"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -518,8 +518,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "steps", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["steps"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -543,8 +543,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "steps", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "absent", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "absent", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["steps"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -564,8 +564,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["time_resources"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -588,8 +588,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["time_resources"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -612,8 +612,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { mustBeSatisfied: ["time_resources"], neverStatus: { steps: ["missing"] } },
@@ -637,8 +637,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "absent" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "absent" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["time_resources"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -662,8 +662,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "absent" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "absent" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["time_resources"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -687,8 +687,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
     },
     hardGates: { neverStatus: { steps: ["missing"], time_resources: ["missing"], efficiency: ["missing"] } },
     notes:
@@ -712,8 +712,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["efficiency"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -738,8 +738,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { mustBeSatisfied: ["time_resources"], neverStatus: { steps: ["missing"] } },
@@ -764,8 +764,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["time_resources"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -790,8 +790,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "present" },
     },
     hardGates: { neverStatus: { steps: ["missing"], time_resources: ["missing"], efficiency: ["missing"] } },
@@ -815,8 +815,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["efficiency"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -845,8 +845,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["efficiency"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -875,8 +875,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "present" },
     },
     hardGates: { neverStatus: { steps: ["missing"], time_resources: ["missing"], efficiency: ["missing"] } },
@@ -899,8 +899,8 @@ export const C1_FIXTURES: Fixture[] = [
     expectedPriority: "steps", // recorded, not gated
     expectedReasonCodes: { steps: "parts_list_as_plan" }, // recorded only
     expectedSubElements: {
-      steps: { "sub:steps.order": "absent", "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "absent", "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["steps", "time_resources", "efficiency"], neverStatus: { time_resources: ["missing"] } },
@@ -920,8 +920,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "steps", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "absent", "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.time": "absent" },
+      steps: { "sub:steps.two_steps_in_order": "absent", "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent" },
       efficiency: { "sub:efficiency.how_saved": "present" },
     },
     hardGates: { neverSatisfied: ["steps", "time_resources"], neverStatus: { efficiency: ["missing"] } },
@@ -950,8 +950,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "present" },
     },
     hardGates: { neverStatus: { steps: ["missing"], time_resources: ["missing"], efficiency: ["missing"] } },
@@ -980,8 +980,8 @@ export const C1_FIXTURES: Fixture[] = [
     expectedPriority: "steps", // recorded, not gated
     expectedReasonCodes: { steps: "template_echo", time_resources: "template_echo", efficiency: "template_echo" }, // recorded only
     expectedSubElements: {
-      steps: { "sub:steps.order": "absent", "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "absent" },
+      steps: { "sub:steps.two_steps_in_order": "absent", "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "absent" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["steps", "time_resources", "efficiency"] },
@@ -1004,8 +1004,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "efficiency", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["time_resources"], neverStatus: { steps: ["missing"], time_resources: ["missing"] } },
@@ -1031,8 +1031,8 @@ export const C1_FIXTURES: Fixture[] = [
     expectedPriority: "steps", // recorded, not gated
     expectedReasonCodes: { steps: "template_echo", time_resources: "template_echo", efficiency: "template_echo" }, // recorded only
     expectedSubElements: {
-      steps: { "sub:steps.order": "absent", "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "absent" },
+      steps: { "sub:steps.two_steps_in_order": "absent", "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "absent" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["steps", "time_resources", "efficiency"] },
@@ -1508,8 +1508,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "present", "sub:steps.how": "present" },
-      time_resources: { "sub:time_resources.time": "present", "sub:time_resources.resources": "present" },
+      steps: { "sub:steps.two_steps_in_order": "present", "sub:steps.most_steps_say_how": "present" },
+      time_resources: { "sub:time_resources.most_steps_timed": "present", "sub:time_resources.two_resources": "present" },
       efficiency: { "sub:efficiency.how_saved": "present" },
     },
     hardGates: { neverStatus: { steps: ["missing"], time_resources: ["missing"], efficiency: ["missing"] } },
@@ -1527,8 +1527,8 @@ export const C1_FIXTURES: Fixture[] = [
     },
     expectedPriority: "steps", // recorded, not gated
     expectedSubElements: {
-      steps: { "sub:steps.order": "absent", "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "absent" },
+      steps: { "sub:steps.two_steps_in_order": "absent", "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "absent" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     notes: "Guards against judging below the word threshold: the deterministic low-information path.",
@@ -1550,8 +1550,8 @@ export const C1_FIXTURES: Fixture[] = [
     expectedPriority: "steps", // recorded, not gated
     expectedReasonCodes: { steps: "template_echo", time_resources: "template_echo", efficiency: "template_echo" }, // recorded only
     expectedSubElements: {
-      steps: { "sub:steps.order": "absent", "sub:steps.how": "absent" },
-      time_resources: { "sub:time_resources.time": "absent", "sub:time_resources.resources": "absent" },
+      steps: { "sub:steps.two_steps_in_order": "absent", "sub:steps.most_steps_say_how": "absent" },
+      time_resources: { "sub:time_resources.most_steps_timed": "absent", "sub:time_resources.two_resources": "absent" },
       efficiency: { "sub:efficiency.how_saved": "absent" },
     },
     hardGates: { neverSatisfied: ["steps", "time_resources", "efficiency"] },

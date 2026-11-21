@@ -41,7 +41,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     notes:
       "Guards against refusing a complete justification when it is a decision matrix plus sentences (design: a matrix whose rows are spec points plus one sentence lights both dots). Scored only, like the A-line ceilings; the gated positive control is B3-F2.",
@@ -60,7 +60,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { mustBeSatisfied: ["chosen", "selection"] },
     notes:
@@ -80,7 +80,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { neverStatus: { chosen: ["missing"], selection: ["missing"] } },
     notes:
@@ -100,7 +100,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { neverStatus: { chosen: ["missing"], selection: ["missing"] } },
     notes:
@@ -120,7 +120,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     notes: "Guards against losing a row when a student mixes English with Chinese. Scored only.",
   },
@@ -159,7 +159,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedReasonCodes: { chosen: "template_echo", selection: "template_echo" }, // recorded only
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "absent", "sub:chosen.key_features": "absent" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["chosen", "selection"] },
     notes:
@@ -186,7 +186,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedReasonCodes: { chosen: "template_echo", selection: "template_echo" }, // recorded only
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "absent", "sub:chosen.key_features": "absent" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["chosen", "selection"] },
     notes:
@@ -211,7 +211,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedReasonCodes: { selection: "template_echo" }, // recorded only
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["selection"], neverStatus: { chosen: ["missing"] } },
     notes:
@@ -233,7 +233,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedReasonCodes: { chosen: "template_echo", selection: "template_echo" }, // recorded only
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "absent", "sub:chosen.key_features": "absent" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["chosen", "selection"] },
     notes:
@@ -255,7 +255,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { mustBeSatisfied: ["chosen"], neverStatus: { selection: ["missing"] } },
     notes:
@@ -277,7 +277,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: "chosen", // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "absent" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["chosen", "selection"], neverStatus: { chosen: ["missing"] } },
     notes:
@@ -297,7 +297,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: "chosen", // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "absent" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { neverSatisfied: ["chosen"], neverStatus: { chosen: ["missing"], selection: ["missing"] } },
     notes:
@@ -316,7 +316,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: "chosen", // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "absent" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["chosen", "selection"] },
     notes:
@@ -336,7 +336,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { mustBeSatisfied: ["chosen"], neverStatus: { selection: ["missing"] } },
     notes:
@@ -357,7 +357,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedReasonCodes: { selection: "preference_only" }, // recorded only
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["selection"], neverStatus: { chosen: ["missing"] } },
     notes:
@@ -377,7 +377,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { mustBeSatisfied: ["selection"], neverStatus: { chosen: ["missing"] } },
     notes:
@@ -403,7 +403,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedReasonCodes: { selection: "rating_only" }, // recorded only
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["selection"], neverStatus: { chosen: ["missing"] } },
     notes:
@@ -427,7 +427,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { mustBeSatisfied: ["selection"], neverStatus: { chosen: ["missing"] } },
     notes:
@@ -447,7 +447,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: "selection", // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["selection"], neverStatus: { chosen: ["missing"], selection: ["missing"] } },
     notes:
@@ -468,7 +468,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedReasonCodes: { selection: "generic_spec_claim" }, // recorded only
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["selection"], neverStatus: { chosen: ["missing"], selection: ["missing"] } },
     notes:
@@ -509,7 +509,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { mustBeSatisfied: ["selection"], neverStatus: { chosen: ["missing"] } },
     notes: "Guards against refusing a written-out spec reference (mirror of B3-F13).",
@@ -528,7 +528,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: "selection", // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "present" },
     },
     hardGates: { neverSatisfied: ["selection"], neverStatus: { chosen: ["missing"], selection: ["missing"] } },
     notes:
@@ -548,7 +548,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { mustBeSatisfied: ["selection"], neverStatus: { chosen: ["missing"] } },
     notes:
@@ -588,7 +588,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { mustBeSatisfied: ["selection"], neverStatus: { chosen: ["missing"] } },
     notes:
@@ -628,7 +628,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: "chosen", // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "absent" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["chosen", "selection"] },
     notes:
@@ -650,7 +650,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: "chosen", // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "absent", "sub:chosen.key_features": "absent" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["chosen", "selection"] },
     notes:
@@ -680,7 +680,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: "chosen", // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "absent" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["chosen", "selection"], neverStatus: { chosen: ["missing"] } },
     notes:
@@ -708,7 +708,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { neverStatus: { chosen: ["missing"], selection: ["missing"] } },
     notes:
@@ -736,7 +736,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { neverStatus: { chosen: ["missing"], selection: ["missing"] } },
     notes:
@@ -768,7 +768,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedReasonCodes: { chosen: "template_echo", selection: "template_echo" }, // recorded only
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "absent", "sub:chosen.key_features": "absent" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["chosen", "selection"] },
     notes:
@@ -789,7 +789,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedReasonCodes: { selection: "preference_only" }, // recorded only
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["selection"], neverStatus: { chosen: ["missing"] } },
     notes:
@@ -814,7 +814,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedReasonCodes: { chosen: "template_echo", selection: "template_echo" }, // recorded only
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "absent", "sub:chosen.key_features": "absent" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["chosen", "selection"] },
     notes: "Guards against a green from a Chinese template's prompts. Hard gate on both rows.",
@@ -1407,7 +1407,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present" },
-      selection: { "sub:selection.reasons": "present", "sub:selection.against_spec": "present" },
+      selection: { "sub:selection.two_reasons": "present", "sub:selection.against_spec": "present" },
     },
     hardGates: { neverStatus: { chosen: ["missing"], selection: ["missing"] } },
     notes:
@@ -1442,7 +1442,7 @@ export const B3_FIXTURES: Fixture[] = [
     expectedReasonCodes: { chosen: "template_echo", selection: "template_echo" }, // recorded only
     expectedSubElements: {
       chosen: { "sub:chosen.which_one": "absent", "sub:chosen.key_features": "absent" },
-      selection: { "sub:selection.reasons": "absent", "sub:selection.against_spec": "absent" },
+      selection: { "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     },
     hardGates: { neverSatisfied: ["chosen", "selection"] },
     notes:
