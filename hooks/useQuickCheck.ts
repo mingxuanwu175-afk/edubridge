@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type {
+  AnalyzeRequest,
   AnalyzeResponse,
   AnswerResponse,
-  ChecklistRowVM,
   PointStatus,
   ProjectFrame,
   QuestionHistory,
@@ -1295,6 +1295,78 @@ export function clearSession({ keepSelection = false, board }: { keepSelection?:
   }
 }
 
+/**
+ * The /api/analyze body the scan sends for a state. One function for the single-board
+ * hook and for the portfolio page (lib/portfolio-run.ts), so a scan started from the
+ * portfolio is byte for byte the scan the student would have started by pasting the
+ * same text on that board (test/portfolio-run.test.ts pins it). `lang` is the page's
+ * initial language, as before; nothing about how the text arrived is ever added.
+ */
+export function scanRequestBody(
+  state: Pick<QuickCheckState, "draft" | "statuses" | "carryAnchors" | "questionHistory">,
+  criterionId: string,
+  lang: Lang,
+  mock: boolean
+): AnalyzeRequest {
+  // J3②: skipped rides knownStatuses (user choice); satisfied rides
+  // previousAssessments with sentence anchors — the server decides carry.
+  const knownStatuses = knownStatusesOf(state.statuses);
+  const previousAssessments = previousAssessmentsOf({ carryAnchors: state.carryAnchors, statuses: state.statuses });
+  return {
+    criterionId,
+    text: state.draft,
+    knownStatuses,
+    previousAssessments,
+    questionHistory: state.questionHistory,
+    lang,
+    mock,
+  };
+}
+
+/**
+ * The cached-or-fetched scan for a body: the client cache layer, the network call under
+ * SCAN_CLIENT_TIMEOUT_MS, and the cache write for a response that may be cached. Moved
+ * out of `useQuickCheck.scan` unchanged so the portfolio page runs the same path.
+ * Never throws: any failure is `{ ok: false }`.
+ */
+export async function requestScan(args: {
+  body: AnalyzeRequest;
+  contentVersion: string;
+  charLimit?: number;
+}): Promise<{ ok: true; response: AnalyzeResponse; scannedText: string } | { ok: false }> {
+  const { body, contentVersion, charLimit } = args;
+  try {
+    // J3① client layer: identical full request state replays the identical
+    // response — same text, same judgment, zero latency, zero tokens —
+    // under the same content version only (fix round 2, item 4), and the same
+    // cap where the board declares one (A2 fix round 2, L).
+    const cacheKey = scanCacheKey(contentVersion, body, charLimit);
+    const hit = cachedScan(cacheKey);
+    // A2 fix round 2, V2: the text this scan reads, cut where the route cuts it:
+    // the board's own cap, which the page passes (A2: 20,000), or the site-wide
+    // 4,000 for a board that declares none, as app/api/analyze/route.ts does
+    const scannedText = truncateInput(body.text, charLimit).text;
+    if (hit) return { ok: true, response: hit, scannedText };
+
+    const controller = new AbortController();
+    // never shorter than the route may run (lib/request-timing.ts)
+    const timer = setTimeout(() => controller.abort(), SCAN_CLIENT_TIMEOUT_MS);
+    const res = await fetch("/api/analyze", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error(`scan failed (${res.status})`);
+    const response = (await res.json()) as AnalyzeResponse;
+    if (mayCacheScan(response)) storeScan(cacheKey, response);
+    return { ok: true, response, scannedText };
+  } catch {
+    return { ok: false };
+  }
+}
+
 // ---------------------------------------------------------------------------
 // hook
 // ---------------------------------------------------------------------------
@@ -1337,54 +1409,16 @@ export function useQuickCheck(
   const scan = useCallback(async () => {
     const seq = ++seqRef.current;
     dispatch({ type: "SCAN_START", seq, text: state.draft });
-    try {
-      // J3②: skipped rides knownStatuses (user choice); satisfied rides
-      // previousAssessments with sentence anchors — the server decides carry.
-      const knownStatuses = knownStatusesOf(state.statuses);
-      const previousAssessments = previousAssessmentsOf({ carryAnchors: state.carryAnchors, statuses: state.statuses });
-      const mock = new URLSearchParams(window.location.search).has("mock");
-      const body = {
-        criterionId,
-        text: state.draft,
-        knownStatuses,
-        previousAssessments,
-        questionHistory: state.questionHistory,
-        lang: initial.lang ?? "en",
-        mock,
-      };
-
-      // J3① client layer: identical full request state replays the identical
-      // response — same text, same judgment, zero latency, zero tokens —
-      // under the same content version only (fix round 2, item 4), and the same
-      // cap where the board declares one (A2 fix round 2, L).
-      const cacheKey = scanCacheKey(contentVersion, body, initial.charLimit);
-      const hit = cachedScan(cacheKey);
-      // A2 fix round 2, V2: the text this scan reads, cut where the route cuts it:
-      // the board's own cap, which the page passes (A2: 20,000), or the site-wide
-      // 4,000 for a board that declares none, as app/api/analyze/route.ts does
-      const scannedText = truncateInput(state.draft, initial.charLimit).text;
-      if (hit) {
-        dispatch({ type: "SCAN_OK", seq, response: hit, scannedText });
-        return;
-      }
-
-      const controller = new AbortController();
-      // never shorter than the route may run (lib/request-timing.ts)
-      const timer = setTimeout(() => controller.abort(), SCAN_CLIENT_TIMEOUT_MS);
-      const res = await fetch("/api/analyze", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(body),
-        signal: controller.signal,
-      });
-      clearTimeout(timer);
-      if (!res.ok) throw new Error(`scan failed (${res.status})`);
-      const response = (await res.json()) as AnalyzeResponse;
-      if (mayCacheScan(response)) storeScan(cacheKey, response);
-      dispatch({ type: "SCAN_OK", seq, response, scannedText });
-    } catch {
-      dispatch({ type: "SCAN_FAIL", seq });
-    }
+    const mock = new URLSearchParams(window.location.search).has("mock");
+    const body = scanRequestBody(
+      { draft: state.draft, statuses: state.statuses, carryAnchors: state.carryAnchors, questionHistory: state.questionHistory },
+      criterionId,
+      initial.lang ?? "en",
+      mock
+    );
+    const result = await requestScan({ body, contentVersion, charLimit: initial.charLimit });
+    if (result.ok) dispatch({ type: "SCAN_OK", seq, response: result.response, scannedText: result.scannedText });
+    else dispatch({ type: "SCAN_FAIL", seq });
   }, [criterionId, contentVersion, state.draft, state.statuses, state.carryAnchors, state.questionHistory, initial.lang, initial.charLimit]);
 
   const submitAnswer = useCallback(async () => {

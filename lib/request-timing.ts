@@ -38,6 +38,17 @@ export const ANSWER_CLIENT_TIMEOUT_MS = ROUTE_MAX_DURATION_S * 1_000 + CLIENT_MA
 export const TEACHER_CHECK_CLIENT_TIMEOUT_MS = 20_000;
 
 /**
+ * The whole-portfolio page's sort call: one call, no retry, 15 s (lib/ai/portfolio-sort.ts
+ * PORTFOLIO_SORT_TIMEOUT_MS, the same shape as the teacher check); the browser waits that
+ * plus the margin at least. At most four part scans run at once, in order, so a portfolio
+ * that grows to a dozen parts does not open a dozen requests against one rate limit.
+ *
+ *   PORTFOLIO_SORT_TIMEOUT_MS + CLIENT_MARGIN_MS <= PORTFOLIO_SORT_CLIENT_TIMEOUT_MS
+ */
+export const PORTFOLIO_SORT_CLIENT_TIMEOUT_MS = 20_000;
+export const PORTFOLIO_CONCURRENCY = 4;
+
+/**
  * The server's own deadline for the scan and the official answer (fix round 3,
  * item 2, the architect's ruling; the same shape as T1 addendum 3). Before it,
  * one model attempt could take a full 25 s and the SDK and the repair call could each

@@ -44,3 +44,8 @@ export function languageHref(currentSearch: string, next: "en" | "zh"): string {
   const q = params.toString();
   return q ? `/?${q}` : "/";
 }
+
+/** The whole-portfolio page's URL: "/portfolio", and "/portfolio?lang=zh" in Chinese. */
+export function portfolioHref(lang: "en" | "zh"): string {
+  return lang === "zh" ? "/portfolio?lang=zh" : "/portfolio";
+}

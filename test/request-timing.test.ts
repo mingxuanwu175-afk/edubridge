@@ -11,6 +11,8 @@ import {
   SCAN_CLIENT_TIMEOUT_MS,
   SERVER_DEADLINE_MS,
   TEACHER_CHECK_CLIENT_TIMEOUT_MS,
+  PORTFOLIO_SORT_CLIENT_TIMEOUT_MS,
+  PORTFOLIO_CONCURRENCY,
   answerHintBudgetMs,
 } from "@/lib/request-timing";
 
@@ -238,5 +240,20 @@ describe("the official hint: inside the answer route's deadline (A2 code order, 
       expect(json.degraded).toBe(false);
       expect(json.sameQuestionNext).toBe(false);
     });
+  });
+});
+
+describe("the whole-portfolio page's sort call: one call, inside the browser's wait", () => {
+  const SORT = read("lib/ai/portfolio-sort.ts");
+  const ROUTE = read("app/api/portfolio-sort/route.ts");
+  it("its own timeout plus the margin fits, no retry, and the route's cap is above it", () => {
+    const own = Number((SORT.match(/PORTFOLIO_SORT_TIMEOUT_MS = ([\d_]+);/)?.[1] ?? "NaN").replace(/_/g, ""));
+    expect(waitsLongEnough(PORTFOLIO_SORT_CLIENT_TIMEOUT_MS, own)).toBe(true);
+    expect(SORT).toMatch(/timeout: PORTFOLIO_SORT_TIMEOUT_MS, maxRetries: 0/);
+    const cap = Number(ROUTE.match(/export const maxDuration = (\d+);/)?.[1] ?? "NaN");
+    expect(cap * 1_000).toBeGreaterThan(own);
+  });
+  it("at most four part scans at once", () => {
+    expect(PORTFOLIO_CONCURRENCY).toBe(4);
   });
 });

@@ -50,6 +50,7 @@ import feedbackD3 from "./feedback/D3.json";
 import criterionD4 from "./criteria/D4.json";
 import questionsD4 from "./questions/D4.json";
 import feedbackD4 from "./feedback/D4.json";
+import portfolioJson from "./portfolio.json";
 import uiCopyJson from "./ui.json";
 import uiCopyZhJson from "./ui.zh.json";
 import {
@@ -57,6 +58,8 @@ import {
   QuestionBankSchema,
   FeedbackPackSchema,
   UiCopySchema,
+  PortfolioFileSchema,
+  type PortfolioStrand,
   type Criterion,
   type QuestionBank,
   type FeedbackPack,
@@ -159,4 +162,14 @@ export function getUiCopy(lang: "en" | "zh" = "en"): UiCopy {
 
 export function listCriterionIds(): string[] {
   return Object.keys(registry);
+}
+
+/**
+ * The strands of the whole-portfolio page (content/portfolio.json), zod-parsed at module
+ * load. A strand is "live" when a content pack is registered under its id; the page
+ * sorts into every strand but only scans the live ones (lib/portfolio-chrome.ts).
+ */
+const portfolioStrands: PortfolioStrand[] = PortfolioFileSchema.parse(portfolioJson).strands;
+export function getPortfolioStrands(): PortfolioStrand[] {
+  return portfolioStrands;
 }
