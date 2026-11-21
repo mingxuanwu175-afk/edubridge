@@ -215,10 +215,10 @@
       "sub:ideas.two_distinct"
     ],
     "by_cause.features.model_uncertain": [
-      "sub:features.key_features"
+      "sub:features.two_ideas_featured"
     ],
     "by_cause.feasibility.model_uncertain": [
-      "sub:feasibility.can_be_made"
+      "sub:feasibility.two_ideas_covered"
     ],
     "by_cause.*.span_verification_failed": [],
     "by_cause.*.artifact_reference": [],
@@ -230,10 +230,10 @@
       "sub:ideas.two_distinct"
     ],
     "cold_start.features": [
-      "sub:features.key_features"
+      "sub:features.two_ideas_featured"
     ],
     "cold_start.feasibility": [
-      "sub:feasibility.can_be_made"
+      "sub:feasibility.two_ideas_covered"
     ],
     "ideas.missing.anchor_na": [
       "sub:ideas.two_distinct"
@@ -244,22 +244,22 @@
     "ideas.reason_codes.variant_only": [],
     "ideas.reason_codes.existing_product_as_idea": [],
     "features.missing.anchor_satisfied": [
-      "sub:features.key_features"
+      "sub:features.two_ideas_featured"
     ],
     "features.uncertain.anchor_satisfied": [],
     "features.missing.anchor_unsatisfied": [
-      "sub:features.key_features"
+      "sub:features.two_ideas_featured"
     ],
     "features.uncertain.anchor_unsatisfied": [],
     "features.reason_codes.template_echo": [],
     "features.reason_codes.label_only": [],
     "features.reason_codes.rating_only": [],
     "feasibility.missing.anchor_satisfied": [
-      "sub:feasibility.can_be_made"
+      "sub:feasibility.two_ideas_covered"
     ],
     "feasibility.uncertain.anchor_satisfied": [],
     "feasibility.missing.anchor_unsatisfied": [
-      "sub:feasibility.can_be_made"
+      "sub:feasibility.two_ideas_covered"
     ],
     "feasibility.uncertain.anchor_unsatisfied": [],
     "feasibility.reason_codes.template_echo": [],
@@ -267,10 +267,10 @@
       "sub:ideas.two_distinct"
     ],
     "revise.features": [
-      "sub:features.key_features"
+      "sub:features.two_ideas_featured"
     ],
     "revise.feasibility": [
-      "sub:feasibility.can_be_made"
+      "sub:feasibility.two_ideas_covered"
     ],
     "ui.revise.whole_unconfirmed": []
   }

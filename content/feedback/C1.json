@@ -212,12 +212,12 @@
   },
   "rationale_denies": {
     "by_cause.steps.model_uncertain": [
-      "sub:steps.order",
-      "sub:steps.how"
+      "sub:steps.two_steps_in_order",
+      "sub:steps.most_steps_say_how"
     ],
     "by_cause.time_resources.model_uncertain": [
-      "sub:time_resources.time",
-      "sub:time_resources.resources"
+      "sub:time_resources.most_steps_timed",
+      "sub:time_resources.two_resources"
     ],
     "by_cause.efficiency.model_uncertain": [
       "sub:efficiency.how_saved"
@@ -231,32 +231,32 @@
     "by_cause.answer.shared.artifact_reference": [],
     "low_information_row": [],
     "cold_start.steps": [
-      "sub:steps.order",
-      "sub:steps.how"
+      "sub:steps.two_steps_in_order",
+      "sub:steps.most_steps_say_how"
     ],
     "cold_start.time_resources": [
-      "sub:time_resources.time",
-      "sub:time_resources.resources"
+      "sub:time_resources.most_steps_timed",
+      "sub:time_resources.two_resources"
     ],
     "cold_start.efficiency": [
       "sub:efficiency.how_saved"
     ],
     "steps.missing.anchor_na": [
-      "sub:steps.order",
-      "sub:steps.how"
+      "sub:steps.two_steps_in_order",
+      "sub:steps.most_steps_say_how"
     ],
     "steps.uncertain.anchor_na": [],
     "steps.reason_codes.template_echo": [],
     "steps.reason_codes.design_cycle_as_plan": [],
     "steps.reason_codes.parts_list_as_plan": [],
     "time_resources.missing.anchor_satisfied": [
-      "sub:time_resources.time",
-      "sub:time_resources.resources"
+      "sub:time_resources.most_steps_timed",
+      "sub:time_resources.two_resources"
     ],
     "time_resources.uncertain.anchor_satisfied": [],
     "time_resources.missing.anchor_unsatisfied": [
-      "sub:time_resources.time",
-      "sub:time_resources.resources"
+      "sub:time_resources.most_steps_timed",
+      "sub:time_resources.two_resources"
     ],
     "time_resources.uncertain.anchor_unsatisfied": [],
     "time_resources.reason_codes.template_echo": [],
@@ -271,12 +271,12 @@
     "efficiency.reason_codes.template_echo": [],
     "efficiency.reason_codes.efficiency_claim_only": [],
     "revise.steps": [
-      "sub:steps.order",
-      "sub:steps.how"
+      "sub:steps.two_steps_in_order",
+      "sub:steps.most_steps_say_how"
     ],
     "revise.time_resources": [
-      "sub:time_resources.time",
-      "sub:time_resources.resources"
+      "sub:time_resources.most_steps_timed",
+      "sub:time_resources.two_resources"
     ],
     "revise.efficiency": [
       "sub:efficiency.how_saved"

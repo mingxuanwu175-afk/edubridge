@@ -11,9 +11,9 @@
         "zh": "计划（plan）在这里说的是：把做出你的产品要经过的步骤按先后写下来，让同学照着也能做出来。先说步骤：要做出你的产品，你打算按什么顺序一步一步做？",
         "in_answer_en": "① the steps to make your product ② the order of those steps. Just naming stages like research, design, make and test doesn't count.",
         "in_answer_zh": "① 做出你的产品要经过的步骤 ② 这些步骤的先后顺序。光写调研、设计、制作、测试这些阶段名不算。",
-        "primary_target": "sub:steps.order",
+        "primary_target": "sub:steps.two_steps_in_order",
         "targets": [
-          "sub:steps.order"
+          "sub:steps.two_steps_in_order"
         ],
         "in_answer_parts_en": [
           "the steps to make your product",
@@ -40,9 +40,9 @@
         "zh": "想象明天就开始动手做你的产品。你第一步做什么？做完以后接着做什么，一直到做完？",
         "in_answer_en": "① the steps to make your product ② the order of those steps.",
         "in_answer_zh": "① 做出你的产品要经过的步骤 ② 这些步骤的先后顺序。",
-        "primary_target": "sub:steps.order",
+        "primary_target": "sub:steps.two_steps_in_order",
         "targets": [
-          "sub:steps.order"
+          "sub:steps.two_steps_in_order"
         ],
         "in_answer_parts_en": [
           "the steps to make your product",
@@ -69,9 +69,9 @@
         "zh": "用你自己的话补完这几句：「第一步，我先……」「接着，我……」「最后，我……」",
         "in_answer_en": "① the steps to make your product ② the order of those steps.",
         "in_answer_zh": "① 做出你的产品要经过的步骤 ② 这些步骤的先后顺序。",
-        "primary_target": "sub:steps.order",
+        "primary_target": "sub:steps.two_steps_in_order",
         "targets": [
-          "sub:steps.order"
+          "sub:steps.two_steps_in_order"
         ],
         "in_answer_parts_en": [
           "the steps to make your product",
@@ -98,9 +98,9 @@
         "zh": "你的计划里，每一步具体要对产品的哪个部分做什么？用什么来做？",
         "in_answer_en": "what you do in each step, to which part or material, and with which tool or machine (if one is used). Just writing a part's name, or just \"make\" or \"finish\", doesn't count.",
         "in_answer_zh": "每一步对哪个部分或哪样材料做什么、用什么工具或机器来做（用得到的话）。光写部件名，或者只写“制作”“完成”，不算。",
-        "primary_target": "sub:steps.how",
+        "primary_target": "sub:steps.most_steps_say_how",
         "targets": [
-          "sub:steps.how"
+          "sub:steps.most_steps_say_how"
         ],
         "in_answer_parts_en": [
           "what you do in each step, to which part or material, and with which tool or machine (if one is used)"
@@ -121,9 +121,9 @@
         "zh": "想象一个同学拿着你的计划，要照着把你的产品做出来。读到每一步时，他/她得知道要对哪个部分做什么、用什么来做。你的每一步具体是什么？",
         "in_answer_en": "what you do in each step, to which part or material, and with which tool or machine (if one is used).",
         "in_answer_zh": "每一步对哪个部分或哪样材料做什么、用什么工具或机器来做（用得到的话）。",
-        "primary_target": "sub:steps.how",
+        "primary_target": "sub:steps.most_steps_say_how",
         "targets": [
-          "sub:steps.how"
+          "sub:steps.most_steps_say_how"
         ],
         "in_answer_parts_en": [
           "what you do in each step, to which part or material, and with which tool or machine (if one is used)"
@@ -144,9 +144,9 @@
         "zh": "挑计划里的一步，用你自己的话补完这句：「这一步，我要用……把……」",
         "in_answer_en": "① which step it is ② what you use in this step, and what you do to which part.",
         "in_answer_zh": "① 是哪一步 ② 这一步用什么、对哪个部分做什么。",
-        "primary_target": "sub:steps.how",
+        "primary_target": "sub:steps.most_steps_say_how",
         "targets": [
-          "sub:steps.how"
+          "sub:steps.most_steps_say_how"
         ],
         "in_answer_parts_en": [
           "which step it is",
@@ -175,9 +175,9 @@
         "zh": "你计划里的每一步，大概要花多久，或者打算在哪天、第几节课做？",
         "in_answer_en": "about how long each step takes, or which day or lesson you'll do it in. Just one final deadline doesn't count.",
         "in_answer_zh": "每一步大概要多久，或者打算在哪天、第几节课做。只写一个总的截止日期不算。",
-        "primary_target": "sub:time_resources.time",
+        "primary_target": "sub:time_resources.most_steps_timed",
         "targets": [
-          "sub:time_resources.time"
+          "sub:time_resources.most_steps_timed"
         ],
         "in_answer_parts_en": [
           "about how long each step takes, or which day or lesson you'll do it in"
@@ -198,9 +198,9 @@
         "zh": "想象你在课表上给做产品的每一步排时间。每一步排在哪一周、哪一节课，各占多长时间？",
         "in_answer_en": "when each step happens, or how long it takes.",
         "in_answer_zh": "每一步排在什么时候，或者要多久。",
-        "primary_target": "sub:time_resources.time",
+        "primary_target": "sub:time_resources.most_steps_timed",
         "targets": [
-          "sub:time_resources.time"
+          "sub:time_resources.most_steps_timed"
         ],
         "in_answer_parts_en": [
           "when each step happens, or how long it takes"
@@ -221,9 +221,9 @@
         "zh": "从计划里挑一步，用你自己的话补完这句：「这一步大概要……，我打算在……做。」",
         "in_answer_en": "① which step it is ② about how long this step takes, or when you plan to do it.",
         "in_answer_zh": "① 是哪一步 ② 这一步大概要多久，或者打算什么时候做。",
-        "primary_target": "sub:time_resources.time",
+        "primary_target": "sub:time_resources.most_steps_timed",
         "targets": [
-          "sub:time_resources.time"
+          "sub:time_resources.most_steps_timed"
         ],
         "in_answer_parts_en": [
           "which step it is",
@@ -250,9 +250,9 @@
         "zh": "资源（resources）在这里说的是做你的产品要用到的东西：材料、工具、设备或软件。你的产品要用到哪些资源？",
         "in_answer_en": "① one material, tool, piece of equipment or software, by its name ② another one, by its name. Just writing \"materials\" or \"tools\" doesn't count.",
         "in_answer_zh": "① 一样写出具体名字的材料、工具、设备或软件 ② 另一样写出具体名字的材料、工具、设备或软件。光写“材料”“工具”这种总称不算。",
-        "primary_target": "sub:time_resources.resources",
+        "primary_target": "sub:time_resources.two_resources",
         "targets": [
-          "sub:time_resources.resources"
+          "sub:time_resources.two_resources"
         ],
         "in_answer_parts_en": [
           "one material, tool, piece of equipment or software, by its name",
@@ -279,9 +279,9 @@
         "zh": "想象开工前，你要先把做产品要用的东西都准备好。你会准备哪些材料和工具？",
         "in_answer_en": "① one material, tool, piece of equipment or software, by its name ② another one, by its name.",
         "in_answer_zh": "① 一样写出具体名字的材料、工具、设备或软件 ② 另一样写出具体名字的材料、工具、设备或软件。",
-        "primary_target": "sub:time_resources.resources",
+        "primary_target": "sub:time_resources.two_resources",
         "targets": [
-          "sub:time_resources.resources"
+          "sub:time_resources.two_resources"
         ],
         "in_answer_parts_en": [
           "one material, tool, piece of equipment or software, by its name",
@@ -308,9 +308,9 @@
         "zh": "从计划里挑一步，做这一步要用到哪些材料、工具、设备或软件？",
         "in_answer_en": "① which step it is ② the materials, tools, equipment or software that step needs, by name.",
         "in_answer_zh": "① 是哪一步 ② 这一步要用到的材料、工具、设备或软件，写出具体名字。",
-        "primary_target": "sub:time_resources.resources",
+        "primary_target": "sub:time_resources.two_resources",
         "targets": [
-          "sub:time_resources.resources"
+          "sub:time_resources.two_resources"
         ],
         "in_answer_parts_en": [
           "which step it is",

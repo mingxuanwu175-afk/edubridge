@@ -214,13 +214,13 @@
   },
   "rationale_denies": {
     "by_cause.spec.model_uncertain": [
-      "sub:spec.item_named"
+      "sub:spec.two_items_named"
     ],
     "by_cause.evidence.model_uncertain": [
-      "sub:evidence.test_result"
+      "sub:evidence.two_test_results"
     ],
     "by_cause.verdict.model_uncertain": [
-      "sub:verdict.met_or_not"
+      "sub:verdict.two_met_or_not"
     ],
     "by_cause.*.span_verification_failed": [],
     "by_cause.*.artifact_reference": [],
@@ -229,26 +229,26 @@
     "by_cause.answer.shared.artifact_reference": [],
     "low_information_row": [],
     "cold_start.spec": [
-      "sub:spec.item_named"
+      "sub:spec.two_items_named"
     ],
     "cold_start.evidence": [
-      "sub:evidence.test_result"
+      "sub:evidence.two_test_results"
     ],
     "cold_start.verdict": [
-      "sub:verdict.met_or_not"
+      "sub:verdict.two_met_or_not"
     ],
     "spec.missing.anchor_na": [
-      "sub:spec.item_named"
+      "sub:spec.two_items_named"
     ],
     "spec.uncertain.anchor_na": [],
     "spec.reason_codes.template_echo": [],
     "spec.reason_codes.spec_list_only": [],
     "evidence.missing.anchor_satisfied": [
-      "sub:evidence.test_result"
+      "sub:evidence.two_test_results"
     ],
     "evidence.uncertain.anchor_satisfied": [],
     "evidence.missing.anchor_unsatisfied": [
-      "sub:evidence.test_result"
+      "sub:evidence.two_test_results"
     ],
     "evidence.uncertain.anchor_unsatisfied": [],
     "evidence.reason_codes.template_echo": [],
@@ -257,23 +257,23 @@
     "evidence.reason_codes.opinion_as_evidence": [],
     "evidence.reason_codes.result_not_matching_spec": [],
     "verdict.missing.anchor_satisfied": [
-      "sub:verdict.met_or_not"
+      "sub:verdict.two_met_or_not"
     ],
     "verdict.uncertain.anchor_satisfied": [],
     "verdict.missing.anchor_unsatisfied": [
-      "sub:verdict.met_or_not"
+      "sub:verdict.two_met_or_not"
     ],
     "verdict.uncertain.anchor_unsatisfied": [],
     "verdict.reason_codes.template_echo": [],
     "verdict.reason_codes.spec_list_only": [],
     "revise.spec": [
-      "sub:spec.item_named"
+      "sub:spec.two_items_named"
     ],
     "revise.evidence": [
-      "sub:evidence.test_result"
+      "sub:evidence.two_test_results"
     ],
     "revise.verdict": [
-      "sub:verdict.met_or_not"
+      "sub:verdict.two_met_or_not"
     ],
     "ui.revise.whole_unconfirmed": []
   }

@@ -100,9 +100,9 @@
         "zh": "key features（关键特征）说的是：一个构想主要由哪些部分组成、用什么材料、怎么用或怎么起作用，别人读了才看得懂这个构想。挑两个你的构想：每个的关键特征是什么？",
         "in_answer_en": "① one idea's key features (its main parts, materials, or how it's used or works) ② another idea's key features (its main parts, materials, or how it's used or works).",
         "in_answer_zh": "① 一个构想的关键特征（主要部分、材料，或者怎么用、怎么起作用） ② 另一个构想的关键特征（主要部分、材料，或者怎么用、怎么起作用）。",
-        "primary_target": "sub:features.key_features",
+        "primary_target": "sub:features.two_ideas_featured",
         "targets": [
-          "sub:features.key_features"
+          "sub:features.two_ideas_featured"
         ],
         "in_answer_parts_en": [
           "one idea's key features (its main parts, materials, or how it's used or works)",
@@ -129,9 +129,9 @@
         "zh": "想象一个同学看不到你的草图，只能读你写下的字。挑一个构想：你会写出它的哪些部分、材料或用法？",
         "in_answer_en": "① which idea it is ② its key features (its main parts, materials, or how it's used or works).",
         "in_answer_zh": "① 是哪一个构想 ② 它的关键特征（主要部分、材料，或者怎么用、怎么起作用）。",
-        "primary_target": "sub:features.key_features",
+        "primary_target": "sub:features.two_ideas_featured",
         "targets": [
-          "sub:features.key_features"
+          "sub:features.two_ideas_featured"
         ],
         "in_answer_parts_en": [
           "which idea it is",
@@ -158,9 +158,9 @@
         "zh": "挑一个构想，用你自己的话补完这句：「这个构想由……组成，用的时候……」",
         "in_answer_en": "① which idea it is ② its key features (its main parts, materials, or how it's used or works).",
         "in_answer_zh": "① 是哪一个构想 ② 它的关键特征（主要部分、材料，或者怎么用、怎么起作用）。",
-        "primary_target": "sub:features.key_features",
+        "primary_target": "sub:features.two_ideas_featured",
         "targets": [
-          "sub:features.key_features"
+          "sub:features.two_ideas_featured"
         ],
         "in_answer_parts_en": [
           "which idea it is",
@@ -189,9 +189,9 @@
         "zh": "feasible（可行）说的是：在规定的时间里，用你手边的工具、材料和你会的技能，做得出来。在你们的时间和条件下，你的这些构想为什么做得出来？",
         "in_answer_en": "① which ideas ② what makes them possible to make (time, tools, materials or skills). Just writing \"they're all feasible\" doesn't count.",
         "in_answer_zh": "① 是哪些构想 ② 靠什么做得出来（时间、工具、材料或技能）。光写“都可行”不算。",
-        "primary_target": "sub:feasibility.can_be_made",
+        "primary_target": "sub:feasibility.two_ideas_covered",
         "targets": [
-          "sub:feasibility.can_be_made"
+          "sub:feasibility.two_ideas_covered"
         ],
         "in_answer_parts_en": [
           "which ideas",
@@ -218,9 +218,9 @@
         "zh": "想象明天就要开始动手做，你在清点学校里有哪些工具和材料、还剩几节课。你的构想靠哪些条件做得出来？",
         "in_answer_en": "① which ideas ② what makes them possible to make (time, tools, materials or skills).",
         "in_answer_zh": "① 是哪些构想 ② 靠什么做得出来（时间、工具、材料或技能）。",
-        "primary_target": "sub:feasibility.can_be_made",
+        "primary_target": "sub:feasibility.two_ideas_covered",
         "targets": [
-          "sub:feasibility.can_be_made"
+          "sub:feasibility.two_ideas_covered"
         ],
         "in_answer_parts_en": [
           "which ideas",
@@ -247,9 +247,9 @@
         "zh": "用你自己的话补完这句：「这些构想我做得出来，因为……」",
         "in_answer_en": "① which ideas ② what makes them possible to make (time, tools, materials or skills).",
         "in_answer_zh": "① 是哪些构想 ② 靠什么做得出来（时间、工具、材料或技能）。",
-        "primary_target": "sub:feasibility.can_be_made",
+        "primary_target": "sub:feasibility.two_ideas_covered",
         "targets": [
-          "sub:feasibility.can_be_made"
+          "sub:feasibility.two_ideas_covered"
         ],
         "in_answer_parts_en": [
           "which ideas",

@@ -147,14 +147,14 @@
       "rule_7": "7. Set reason_code when one of the listed patterns is what keeps THIS\n   checkpoint from being satisfied, otherwise null. When the only shortfall is\n   that something is not written yet, leave it null.\n   Allowed values:\n     chosen:     template_echo | artifact_reference\n     selection:  template_echo | rating_only | preference_only | generic_spec_claim | evaluation_not_selection | artifact_reference\n\n   template_echo: wording that was already on the template or task sheet is\n   what is offered for this checkpoint — a page title or heading (Chosen\n   Design, Final Design, Justification), a fill-in sentence left unfilled (\"I\n   chose design __ because __\"), an empty decision table (Criteria / Weight /\n   Idea 1 / Idea 2 / Idea 3 / Total), a Yes / No tick box (\"Does it meet the\n   specification?\"), an instruction addressed to the reader, or wording from\n   the assessment criteria. Set it only when such wording is in the text.\n   rating_only: on the selection checkpoint, ratings or totals from a decision\n   table are what is offered — numbers against headings, ticks or crosses,\n   stars — with no words saying why the design was chosen. A rating with a\n   reason written next to it is judged by the reason and is not this pattern.\n   preference_only: on the selection checkpoint, liking the design is the only\n   reason offered (\"I like it best\", \"it looks the best\"), with nothing tied\n   to what the design has to do.\n   generic_spec_claim: on the selection checkpoint, the specification is\n   invoked without saying which requirement — \"it meets all my\n   specifications\", \"it meets criterion 3\" with nothing about what that\n   criterion says.\n   evaluation_not_selection: on the selection checkpoint, results of testing\n   the made product, or an evaluation of how it turned out, are offered as the\n   reasons for choosing it.\n\n   artifact_reference: this is a TEXT-ONLY scan. A mention of a screenshot,\n   photo, image or attachment (\"my final design is in the screenshot\", \"see\n   the attached slide\"), or a bare link given in place of the text, cannot be\n   verified here. Never mark a checkpoint \"satisfied\" on the basis of such a\n   mention alone — at most \"uncertain\" with reason_code \"artifact_reference\".\n   Text DESCRIBING what it contains is judged as text, normally. NARROW: this\n   code is for material whose CONTENT sits outside the text. A link or a named\n   source whose substance IS stated in the text is not an artifact reference.\n   Reserve artifact_reference for screenshots, photos, images, attachments and\n   bare links.",
       "rule_9": "9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.\n   Ask: does the student's own writing contain material of the KIND this\n   checkpoint asks for? If it does, the verdict is at least \"uncertain\", even\n   when that material falls short. \"missing\" means the student's own writing\n   contains nothing of that kind AT ALL. Naming which idea was chosen with no\n   features is still about the chosen design; a preference is still a reason\n   given; \"it meets all my specifications\" is still a reason. Each definition\n   above says which material keeps that checkpoint at \"uncertain\" and which\n   leaves it \"missing\"; apply those sentences as written. Wording that was\n   already on the template or task sheet is not the student's own writing; a\n   rating or total in a decision table (a number against a heading, a tick, a\n   cross or stars) is not material of any kind on this board, and results of\n   testing the made product are not reasons for choosing it.\n   SCOPE: this rule decides only the boundary between \"missing\" and\n   \"uncertain\". The boundary between \"uncertain\" and \"satisfied\" is untouched\n   by it — rule 6's tie-break still governs that one.",
       "rule_10": "10. project_frame and frame_link. This board does not check whether the parts\n   of a chosen design section belong to one project. Set\n   project_frame.user_span and project_frame.problem_span to null, and set\n   every frame_link to \"unclear\". Neither affects any verdict.",
-      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     chosen:     sub:chosen.which_one\n                 sub:chosen.key_features\n     selection:  sub:selection.reasons\n                 sub:selection.against_spec\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
+      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     chosen:     sub:chosen.which_one\n                 sub:chosen.key_features\n     selection:  sub:selection.two_reasons\n                 sub:selection.against_spec\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
       "rule_8": "8. There is no source classification on this board.",
       "entries_rule": "exactly two entries, in the order above",
       "examples": "The verdict objects below omit \"sub_elements\" for readability. It is still\nrequired in your output — include it in every verdict, per rule 11.\n\n### Example 1\n\nstudent_text:\n\"Chosen Design\nI chose design __ because __\nCriteria / Weight / Idea 1 / Idea 2 / Idea 3 / Total\nDoes it meet the specification? Yes / No\"\n\nlayer1_priors: { chosen: unknown, selection: unknown }\n\noutput:\n{\"criterion_id\":\"B3\",\"verdicts\":[\n{\"checkpoint_id\":\"chosen\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"selection\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[],\"missing\":[\"chosen\",\"selection\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"chosen\",\"next_question_id\":null}\n\nNote: every line is template wording — a heading, a fill-in sentence left\nunfilled, the headings of an empty decision table and a tick-box row. None of\nit is the student's own writing, so both checkpoints are \"missing\" with\nreason_code \"template_echo\".\n\n### Example 2\n\nstudent_text:\n\"Final design: Idea 2\nDecision matrix totals: Idea 1 = 14, Idea 2 = 18\nI chose Idea 2 because I like it best.\"\n\nlayer1_priors: { chosen: unknown, selection: unknown }\n\noutput:\n{\"criterion_id\":\"B3\",\"verdicts\":[\n{\"checkpoint_id\":\"chosen\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"selection\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":\"preference_only\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[\"chosen\",\"selection\"],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"chosen\",\"next_question_id\":null}\n\nNote: the text says which idea was chosen but nothing about its parts,\nmaterials or use, so chosen is \"uncertain\". The totals give no reason, and the\nonly reason written is liking it, so selection is \"uncertain\" with reason_code\n\"preference_only\".\n\n### Example 3\n\nstudent_text:\n\"My chosen design\nI chose Idea 2, the roll-up neoprene pouch, and added the chamois flap from Idea 1 over the channels. Each reed slides into its own channel between two rows of rivets and the pouch closes with a velcro tab.\nI chose it because it is lighter than the balsa block and it will not split if it is dropped. My specification says the case must fit in the accessory compartment of an oboe case, at most 11 x 5 x 3 cm, and the rolled pouch is about 10 x 4 x 3 cm.\"\n\nlayer1_priors: { chosen: unknown, selection: unknown }\n\noutput:\n{\"criterion_id\":\"B3\",\"verdicts\":[\n{\"checkpoint_id\":\"chosen\",\"verdict\":\"satisfied\",\"evidence_span\":\"I chose Idea 2, the roll-up neoprene pouch, and added the chamois flap from Idea 1 over the channels\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"selection\",\"verdict\":\"satisfied\",\"evidence_span\":\"My specification says the case must fit in the accessory compartment of an oboe case, at most 11 x 5 x 3 cm, and the rolled pouch is about 10 x 4 x 3 cm\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[\"chosen\",\"selection\"],\"uncertain\":[],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":null,\"next_question_id\":null}\n\nNote: the first sentence says which design was chosen and what was combined\ninto it, and the next gives its parts and how it closes. Three reasons are\ngiven: it is lighter, it will not split, and it fits the size requirement,\nwhich is written out with how the pouch meets it."
     },
     "answer": {
       "rule_5": "5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the\n   object, not the sentence. A fragment takes its meaning from the question it\n   answers and must be read inside it:\n     asked which design was chosen, \"the neoprene pouch\" names it;\n     asked how the design meets a requirement, \"the limit is 11 cm and it\n     is 10 cm long\" says how it meets that requirement.\n   This is interpretation of what the student said, NOT generosity about what\n   they meant. A fragment supplies exactly what the question asked for and\n   nothing more: \"the neoprene pouch\" names the chosen design and gives no\n   reason for choosing it.",
-      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: a reason given in the first and the specification requirement it\n   meets named in the second together make one reason tied to the\n   specification. Earlier answers are not superseded by later ones. Where a\n   definition counts what the draft's chosen design section already states,\n   read only that part of the draft, never another section pasted with it.",
+      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: a reason given in the first and the specification requirement it\n   meets named in the second together make one reason tied to the\n   specification. Earlier answers are not superseded by later ones. Where a\n   definition counts what the draft's chosen design section already states,\n   read only that part of the draft, never another section pasted with it; the\n   reasons that part already gives count toward the two reasons a definition\n   needs.",
       "signals_preamble": "The fields below are classifications, not verdicts. The host applies each\npolicy deterministically. Report what you see and leave your verdict to\nrules 1-6.",
       "rule_7": "7. reason_code — the named way this answer falls short, or null. Use only a\n   code from THIS checkpoint's list; anything else is discarded:\n     chosen:     artifact_reference\n     selection:  artifact_reference\n\n   artifact_reference: this is a TEXT-ONLY tool. A mention of a screenshot,\n   photo, image or attachment (\"my final design is in the screenshot\", \"see\n   the attached slide\"), or a bare link given in place of an answer, cannot be\n   verified here. Text DESCRIBING what it contains is judged as text,\n   normally. NARROW: this code is for material whose CONTENT sits outside the\n   answer. A link or a named source whose substance IS stated is not an\n   artifact reference. Reserve it for screenshots, photos, images, attachments\n   and bare links.",
       "rule_8": "8. frame_link — this board does not check whether answers belong to one\n   project. Set \"unclear\". It affects nothing.",
@@ -163,23 +163,6 @@
     }
   },
   "judgment_rules": {
-    "answer_artifact_words": [
-      "screenshot",
-      "screen shot",
-      "photo",
-      "picture",
-      "image",
-      "attach",
-      "link",
-      "http",
-      "www.",
-      "截图",
-      "照片",
-      "图片",
-      "图",
-      "附件",
-      "链接"
-    ],
     "artifact_policy": [
       "chosen",
       "selection"
@@ -196,6 +179,23 @@
     "satisfied_needs_present_dots": [
       "chosen",
       "selection"
+    ],
+    "answer_artifact_words": [
+      "screenshot",
+      "screen shot",
+      "photo",
+      "picture",
+      "image",
+      "attach",
+      "link",
+      "http",
+      "www.",
+      "截图",
+      "照片",
+      "图片",
+      "图",
+      "附件",
+      "链接"
     ],
     "section_gate": {
       "own_parts": [
@@ -231,11 +231,18 @@
         "justification",
         "justification of the chosen design",
         "decision matrix",
+        "why i chose",
+        "reasons for choosing",
+        "reasons for my choice",
+        "my choice",
         "选定的设计",
         "选定设计",
         "最终设计",
         "选择理由",
-        "决策表"
+        "决策表",
+        "为什么选",
+        "选择的理由",
+        "选它的理由"
       ],
       "other_names": [
         "design specification",
@@ -251,6 +258,8 @@
         "specifications",
         "success criteria",
         "my success criteria",
+        "design criteria",
+        "access fm",
         "设计规格",
         "规格",
         "成功标准",
@@ -261,8 +270,13 @@
         "initial design ideas",
         "develop a range of feasible design ideas",
         "present a range of feasible design ideas",
+        "feasibility",
+        "annotations",
+        "annotation",
         "设计构想",
         "初步构想",
+        "可行性",
+        "标注",
         "planning drawings",
         "planning drawing",
         "planning diagrams",
@@ -275,12 +289,21 @@
         "requirements for making",
         "requirements for the creation",
         "materials and tools",
+        "tools and materials",
+        "materials and equipment",
+        "materials needed",
+        "tools needed",
+        "equipment list",
+        "resources needed",
         "tools and equipment",
         "规划图",
         "材料清单",
         "零件清单",
         "制作要求",
         "工具和设备",
+        "材料和工具",
+        "所需材料",
+        "工具清单",
         "testing methods",
         "testing method",
         "test methods",
@@ -406,7 +429,7 @@
       "question_set": "selection",
       "sub_elements": [
         {
-          "id": "sub:selection.reasons",
+          "id": "sub:selection.two_reasons",
           "weight": 2,
           "label_en": "reasons you chose it",
           "label_zh": "选它的理由",

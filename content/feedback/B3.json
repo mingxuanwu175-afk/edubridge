@@ -173,7 +173,7 @@
       "sub:chosen.key_features"
     ],
     "by_cause.selection.model_uncertain": [
-      "sub:selection.reasons",
+      "sub:selection.two_reasons",
       "sub:selection.against_spec"
     ],
     "by_cause.chosen.elements_unlinked": [],
@@ -189,7 +189,7 @@
       "sub:chosen.key_features"
     ],
     "cold_start.selection": [
-      "sub:selection.reasons",
+      "sub:selection.two_reasons",
       "sub:selection.against_spec"
     ],
     "chosen.missing.anchor_na": [
@@ -199,12 +199,12 @@
     "chosen.uncertain.anchor_na": [],
     "chosen.reason_codes.template_echo": [],
     "selection.missing.anchor_satisfied": [
-      "sub:selection.reasons",
+      "sub:selection.two_reasons",
       "sub:selection.against_spec"
     ],
     "selection.uncertain.anchor_satisfied": [],
     "selection.missing.anchor_unsatisfied": [
-      "sub:selection.reasons",
+      "sub:selection.two_reasons",
       "sub:selection.against_spec"
     ],
     "selection.uncertain.anchor_unsatisfied": [],
@@ -218,7 +218,7 @@
       "sub:chosen.key_features"
     ],
     "revise.selection": [
-      "sub:selection.reasons",
+      "sub:selection.two_reasons",
       "sub:selection.against_spec"
     ],
     "ui.revise.whole_unconfirmed": []

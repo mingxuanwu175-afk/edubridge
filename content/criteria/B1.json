@@ -144,14 +144,14 @@
       "rule_7": "7. Set reason_code when one of the listed patterns is what keeps THIS\n   checkpoint from being satisfied, otherwise null. When the only shortfall is\n   that something is not written yet, leave it null.\n   Allowed values:\n     criteria:   template_echo | vague_only | brief_as_spec | evaluation_not_spec | artifact_reference\n     rationale:  template_echo | artifact_reference\n\n   template_echo: wording that was already on the template or task sheet is\n   what is offered for this checkpoint — a page title or heading, a column\n   heading (Specification / Justification / How will it be tested), the\n   headings Aesthetics / Cost / Customer / Environment / Size / Safety /\n   Function / Materials, a prompt or fill-in sentence left unfilled (\"The\n   product must… because…\"), an instruction addressed to the reader, wording\n   from the assessment criteria, or an example specification written by the\n   teacher. Set it only when such wording is in the text.\n   vague_only: on the criteria checkpoint, the success criteria offered are\n   only adjectives or general wishes — \"looks good\", \"cheap\", \"durable\", \"easy\n   to use\", \"high quality\" — with no number, range, limit or way of checking,\n   so whether they are met cannot be checked. A specification that also has\n   two checkable criteria is not this pattern.\n   brief_as_spec: on the criteria checkpoint, a design brief is what is\n   offered — a paragraph saying what the student intends to design and roughly\n   how it solves the problem — instead of requirements every acceptable design\n   must meet.\n   evaluation_not_spec: on the criteria checkpoint, results of testing a made\n   product or an evaluation against the criteria are what is offered (\"after\n   testing, it met…\", \"it held 4 kg\") instead of requirements set before\n   designing.\n\n   artifact_reference: this is a TEXT-ONLY scan. A mention of a screenshot,\n   photo, image or attachment (\"the specification is in the screenshot\", \"see\n   the attached slide\"), or a bare link given in place of the text, cannot be\n   verified here. Never mark a checkpoint \"satisfied\" on the basis of such a\n   mention alone — at most \"uncertain\" with reason_code \"artifact_reference\".\n   Text DESCRIBING what it contains is judged as text, normally. NARROW: this\n   code is for material whose CONTENT sits outside the text. A link or a named\n   source whose substance IS stated in the text is not an artifact reference.\n   Reserve artifact_reference for screenshots, photos, images, attachments and\n   bare links.",
       "rule_9": "9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.\n   Ask: does the student's own writing contain material of the KIND this\n   checkpoint asks for? If it does, the verdict is at least \"uncertain\", even\n   when that material falls short. \"missing\" means the student's own writing\n   contains nothing of that kind AT ALL. A requirement written only as an\n   adjective is still a success criterion; \"based on my research\" is still a\n   reason given for a criterion. A design idea, a design brief, test results\n   and research findings on their own are not success criteria, and a list of\n   findings with no criterion is not a reason for one. Each definition above\n   says which material keeps that checkpoint at \"uncertain\" and which leaves\n   it \"missing\"; apply those sentences as written. Wording that was already on\n   the template or task sheet, and an example specification written by the\n   teacher, are not the student's own writing.\n   SCOPE: this rule decides only the boundary between \"missing\" and\n   \"uncertain\". The boundary between \"uncertain\" and \"satisfied\" is untouched\n   by it — rule 6's tie-break still governs that one.",
       "rule_10": "10. project_frame and frame_link. This board does not check whether the parts\n   of a design specification belong to one project. Set\n   project_frame.user_span and project_frame.problem_span to null, and set\n   every frame_link to \"unclear\". Neither affects any verdict.",
-      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     criteria:   sub:criteria.listed\n                 sub:criteria.measurable\n     rationale:  sub:rationale.from_research\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
+      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     criteria:   sub:criteria.two_listed\n                 sub:criteria.two_measurable\n     rationale:  sub:rationale.from_research\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
       "rule_8": "8. There is no source classification on this board.",
       "entries_rule": "exactly two entries, in the order above",
       "examples": "The verdict objects below omit \"sub_elements\" for readability. It is still\nrequired in your output — include it in every verdict, per rule 11.\n\n### Example 1\n\nstudent_text:\n\"Design Specification\nAesthetics:\nCost:\nCustomer:\nFunction:\nThe product must… because…\"\n\nlayer1_priors: { criteria: unknown, rationale: unknown }\n\noutput:\n{\"criterion_id\":\"B1\",\"verdicts\":[\n{\"checkpoint_id\":\"criteria\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"rationale\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[],\"missing\":[\"criteria\",\"rationale\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"criteria\",\"next_question_id\":null}\n\nNote: every line is template wording — a heading, the category headings and a\nfill-in sentence left unfilled. None of it is the student's own writing, so\nboth checkpoints are \"missing\" with reason_code \"template_echo\".\n\n### Example 2\n\nstudent_text:\n\"Success criteria for my oboe reed case\nThe case must look nice.\nIt must be cheap and strong.\nIt must protect the reeds, based on my research.\"\n\nlayer1_priors: { criteria: unknown, rationale: unknown }\n\noutput:\n{\"criterion_id\":\"B1\",\"verdicts\":[\n{\"checkpoint_id\":\"criteria\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":\"vague_only\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"rationale\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[\"criteria\",\"rationale\"],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"criteria\",\"next_question_id\":null}\n\nNote: requirements are stated, but only as adjectives and a general wish, with\nno number, range or way of checking, so criteria is \"uncertain\" with\nreason_code \"vague_only\". A reason is given for one criterion, but \"based on\nmy research\" says nothing about what the research found, so rationale is\n\"uncertain\".\n\n### Example 3\n\nstudent_text:\n\"Design specification: reed case for the school orchestra's oboe players\nSize: at most 11 x 5 x 3 cm, so it fits in the accessory compartment of an oboe case. Checked with calipers.\nThis size comes from my survey: 7 of the 9 oboe and bassoon players I asked keep spare reeds in that compartment.\nProtection: every reed has its own channel, so the tips never touch. Checked by shaking the closed case for 10 seconds and looking at the tips.\nWeight: no more than 60 g.\"\n\nlayer1_priors: { criteria: unknown, rationale: unknown }\n\noutput:\n{\"criterion_id\":\"B1\",\"verdicts\":[\n{\"checkpoint_id\":\"criteria\",\"verdict\":\"satisfied\",\"evidence_span\":\"Size: at most 11 x 5 x 3 cm, so it fits in the accessory compartment of an oboe case\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"rationale\",\"verdict\":\"satisfied\",\"evidence_span\":\"This size comes from my survey: 7 of the 9 oboe and bassoon players I asked keep spare reeds in that compartment\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[\"criteria\",\"rationale\"],\"uncertain\":[],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":null,\"next_question_id\":null}\n\nNote: three criteria are stated. The size and weight criteria give a limit and\nthe protection criterion says how it will be checked, so more than two can be\nchecked; quoting one is enough. The survey result is given as the reason for\nthe size criterion."
     },
     "answer": {
       "rule_5": "5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the\n   object, not the sentence. A fragment takes its meaning from the question it\n   answers and must be read inside it:\n     asked how a success criterion will be checked, \"measure it with calipers\"\n     says how it is checked;\n     asked which research a criterion is based on, \"7 of the 9 players I\n     surveyed keep reeds in that compartment\" names a research result.\n   This is interpretation of what the student said, NOT generosity about what\n   they meant. A fragment supplies exactly what the question asked for and\n   nothing more: \"measure it with calipers\" says how one criterion is checked\n   and states no criterion.",
-      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: a success criterion stated in the first and how it will be checked\n   in the second together make one checkable criterion. Earlier answers are\n   not superseded by later ones. Where a definition counts what the draft's\n   design specification already states, read only the part of the draft that\n   is the design specification, never another section pasted with it.",
+      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: a success criterion stated in the first and how it will be checked\n   in the second together make one checkable criterion. Earlier answers are\n   not superseded by later ones. Where a definition counts what the draft's\n   design specification already states, read only the part of the draft that\n   is the design specification, never another section pasted with it; the\n   success criteria that part already states, and those of them that can\n   already be checked, count toward the two criteria and the two checkable\n   criteria a definition needs.",
       "signals_preamble": "The fields below are classifications, not verdicts. The host applies each\npolicy deterministically. Report what you see and leave your verdict to\nrules 1-6.",
       "rule_7": "7. reason_code — the named way this answer falls short, or null. Use only a\n   code from THIS checkpoint's list; anything else is discarded:\n     criteria:   artifact_reference\n     rationale:  artifact_reference\n\n   artifact_reference: this is a TEXT-ONLY tool. A mention of a screenshot,\n   photo, image or attachment (\"my specification is in the screenshot\", \"see\n   the attached slide\"), or a bare link given in place of an answer, cannot be\n   verified here. Text DESCRIBING what it contains is judged as text,\n   normally. NARROW: this code is for material whose CONTENT sits outside the\n   answer. A link or a named source whose substance IS stated is not an\n   artifact reference. Reserve it for screenshots, photos, images, attachments\n   and bare links.",
       "rule_8": "8. frame_link — this board does not check whether answers belong to one\n   project. Set \"unclear\". It affects nothing.",
@@ -160,23 +160,6 @@
     }
   },
   "judgment_rules": {
-    "answer_artifact_words": [
-      "screenshot",
-      "screen shot",
-      "photo",
-      "picture",
-      "image",
-      "attach",
-      "link",
-      "http",
-      "www.",
-      "截图",
-      "照片",
-      "图片",
-      "图",
-      "附件",
-      "链接"
-    ],
     "artifact_policy": [
       "criteria",
       "rationale"
@@ -196,6 +179,29 @@
     "satisfied_needs_present_dots": [
       "criteria",
       "rationale"
+    ],
+    "anchor_veto": [
+      {
+        "checkpoint": "rationale",
+        "anchor": "criteria"
+      }
+    ],
+    "answer_artifact_words": [
+      "screenshot",
+      "screen shot",
+      "photo",
+      "picture",
+      "image",
+      "attach",
+      "link",
+      "http",
+      "www.",
+      "截图",
+      "照片",
+      "图片",
+      "图",
+      "附件",
+      "链接"
     ],
     "section_gate": {
       "own_parts": [
@@ -232,6 +238,8 @@
         "specifications",
         "success criteria",
         "my success criteria",
+        "design criteria",
+        "access fm",
         "设计规格",
         "规格",
         "成功标准"
@@ -262,8 +270,13 @@
         "initial design ideas",
         "develop a range of feasible design ideas",
         "present a range of feasible design ideas",
+        "feasibility",
+        "annotations",
+        "annotation",
         "设计构想",
         "初步构想",
+        "可行性",
+        "标注",
         "chosen design",
         "the chosen design",
         "my chosen design",
@@ -275,11 +288,18 @@
         "present the chosen design",
         "justification of the chosen design",
         "decision matrix",
+        "why i chose",
+        "reasons for choosing",
+        "reasons for my choice",
+        "my choice",
         "选定的设计",
         "选定设计",
         "最终设计",
         "选择理由",
         "决策表",
+        "为什么选",
+        "选择的理由",
+        "选它的理由",
         "planning drawings",
         "planning drawing",
         "planning diagrams",
@@ -292,12 +312,21 @@
         "requirements for making",
         "requirements for the creation",
         "materials and tools",
+        "tools and materials",
+        "materials and equipment",
+        "materials needed",
+        "tools needed",
+        "equipment list",
+        "resources needed",
         "tools and equipment",
         "规划图",
         "材料清单",
         "零件清单",
         "制作要求",
         "工具和设备",
+        "材料和工具",
+        "所需材料",
+        "工具清单",
         "production plan",
         "plan of production",
         "timeline",
@@ -369,14 +398,14 @@
       "question_set": "criteria",
       "sub_elements": [
         {
-          "id": "sub:criteria.listed",
+          "id": "sub:criteria.two_listed",
           "weight": 2,
           "label_en": "success criteria your product must meet",
           "label_zh": "成品要达到的成功标准",
           "note": "At least two requirements the finished product must meet (do, be, have or avoid), counted across the draft's specification and the answers. Not a design idea, a brief, test results, findings, or template headings."
         },
         {
-          "id": "sub:criteria.measurable",
+          "id": "sub:criteria.two_measurable",
           "weight": 1,
           "label_en": "how to check they're met",
           "label_zh": "能检验有没有做到",

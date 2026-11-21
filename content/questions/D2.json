@@ -11,9 +11,9 @@
         "zh": "对照设计规格（design specification）评价成功，说的是：拿你在规格里写下的要求，一条一条看做出来的产品达到了没有。先说对照哪几条：你要评价的是规格里的哪几条？它们分别写的是什么？",
         "in_answer_en": "① one item you're evaluating and what it says ② another item you're evaluating and what it says. Just writing the item's number doesn't count.",
         "in_answer_zh": "① 一条要评价的规格和它的内容 ② 另一条要评价的规格和它的内容。只写规格的编号不算。",
-        "primary_target": "sub:spec.item_named",
+        "primary_target": "sub:spec.two_items_named",
         "targets": [
-          "sub:spec.item_named"
+          "sub:spec.two_items_named"
         ],
         "in_answer_parts_en": [
           "one item you're evaluating and what it says",
@@ -40,9 +40,9 @@
         "zh": "想象你把设计规格和做好的产品放在一起，一条一条对照。你会拿哪几条来对照？它们写的是什么？",
         "in_answer_en": "① one item you're evaluating and what it says ② another item you're evaluating and what it says.",
         "in_answer_zh": "① 一条要评价的规格和它的内容 ② 另一条要评价的规格和它的内容。",
-        "primary_target": "sub:spec.item_named",
+        "primary_target": "sub:spec.two_items_named",
         "targets": [
-          "sub:spec.item_named"
+          "sub:spec.two_items_named"
         ],
         "in_answer_parts_en": [
           "one item you're evaluating and what it says",
@@ -69,9 +69,9 @@
         "zh": "用你自己的话补完这两句：「规格里有一条要求……」「还有一条要求……」",
         "in_answer_en": "① one item you're evaluating and what it says ② another item you're evaluating and what it says.",
         "in_answer_zh": "① 一条要评价的规格和它的内容 ② 另一条要评价的规格和它的内容。",
-        "primary_target": "sub:spec.item_named",
+        "primary_target": "sub:spec.two_items_named",
         "targets": [
-          "sub:spec.item_named"
+          "sub:spec.two_items_named"
         ],
         "in_answer_parts_en": [
           "one item you're evaluating and what it says",
@@ -100,9 +100,9 @@
         "zh": "你要评价的每条规格，测出来的结果是什么？",
         "in_answer_en": "① which item it is ② what the test found. Just giving your own opinion, like \"I think…\", doesn't count.",
         "in_answer_zh": "① 是哪条规格 ② 测试里得到的结果。只写“我觉得……”这种自己的看法不算。",
-        "primary_target": "sub:evidence.test_result",
+        "primary_target": "sub:evidence.two_test_results",
         "targets": [
-          "sub:evidence.test_result"
+          "sub:evidence.two_test_results"
         ],
         "in_answer_parts_en": [
           "which item it is",
@@ -129,9 +129,9 @@
         "zh": "想象你刚做完测试，手里是记下来的结果。拿其中一条规格来说，结果显示了什么？",
         "in_answer_en": "① which item it is ② what the test found.",
         "in_answer_zh": "① 是哪条规格 ② 测试里得到的结果。",
-        "primary_target": "sub:evidence.test_result",
+        "primary_target": "sub:evidence.two_test_results",
         "targets": [
-          "sub:evidence.test_result"
+          "sub:evidence.two_test_results"
         ],
         "in_answer_parts_en": [
           "which item it is",
@@ -158,9 +158,9 @@
         "zh": "挑一条规格，用你自己的话补完这句：「测试的时候，……」",
         "in_answer_en": "① which item it is ② what the test found.",
         "in_answer_zh": "① 是哪条规格 ② 测试里得到的结果。",
-        "primary_target": "sub:evidence.test_result",
+        "primary_target": "sub:evidence.two_test_results",
         "targets": [
-          "sub:evidence.test_result"
+          "sub:evidence.two_test_results"
         ],
         "in_answer_parts_en": [
           "which item it is",
@@ -189,9 +189,9 @@
         "zh": "根据测试结果，你评价的每条规格是达到了、部分达到，还是没达到？",
         "in_answer_en": "① which item it is ② met, partly met or not met. Just one line like \"overall it was a success\" doesn't count.",
         "in_answer_zh": "① 是哪条规格 ② 达到、部分达到还是没达到。只写一句“总的来说很成功”不算。",
-        "primary_target": "sub:verdict.met_or_not",
+        "primary_target": "sub:verdict.two_met_or_not",
         "targets": [
-          "sub:verdict.met_or_not"
+          "sub:verdict.two_met_or_not"
         ],
         "in_answer_parts_en": [
           "which item it is",
@@ -218,9 +218,9 @@
         "zh": "想象你在每条规格旁边写下结论。每一条旁边，你写的是什么？",
         "in_answer_en": "① which item it is ② met, partly met or not met.",
         "in_answer_zh": "① 是哪条规格 ② 达到、部分达到还是没达到。",
-        "primary_target": "sub:verdict.met_or_not",
+        "primary_target": "sub:verdict.two_met_or_not",
         "targets": [
-          "sub:verdict.met_or_not"
+          "sub:verdict.two_met_or_not"
         ],
         "in_answer_parts_en": [
           "which item it is",
@@ -247,9 +247,9 @@
         "zh": "挑一条规格，用你自己的话补完这句：「根据测试结果，这一条……」",
         "in_answer_en": "① which item it is ② met, partly met or not met.",
         "in_answer_zh": "① 是哪条规格 ② 达到、部分达到还是没达到。",
-        "primary_target": "sub:verdict.met_or_not",
+        "primary_target": "sub:verdict.two_met_or_not",
         "targets": [
-          "sub:verdict.met_or_not"
+          "sub:verdict.two_met_or_not"
         ],
         "in_answer_parts_en": [
           "which item it is",

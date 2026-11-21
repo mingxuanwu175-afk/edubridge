@@ -11,9 +11,9 @@
         "zh": "design specification（设计规格）说的是：你的产品做出来以后要做到的一条条要求，也就是 success criteria（成功标准），后面想出的每个设计构想都要满足它们。你的产品要做到哪些要求，才算设计成功？",
         "in_answer_en": "① one thing your product must do or be ② another thing your product must do or be. Just saying what kind of product you plan to make doesn't count.",
         "in_answer_zh": "① 一条你的产品要做到的要求 ② 另一条你的产品要做到的要求。光写你打算做一个什么样的产品不算。",
-        "primary_target": "sub:criteria.listed",
+        "primary_target": "sub:criteria.two_listed",
         "targets": [
-          "sub:criteria.listed"
+          "sub:criteria.two_listed"
         ],
         "in_answer_parts_en": [
           "one thing your product must do or be",
@@ -40,9 +40,9 @@
         "zh": "想象你的产品已经做好，正要交给你的使用者第一次用。要看到它做到哪几件事，你才会说这个设计成功了？",
         "in_answer_en": "① one thing your product must do or be ② another thing your product must do or be.",
         "in_answer_zh": "① 一条你的产品要做到的要求 ② 另一条你的产品要做到的要求。",
-        "primary_target": "sub:criteria.listed",
+        "primary_target": "sub:criteria.two_listed",
         "targets": [
-          "sub:criteria.listed"
+          "sub:criteria.two_listed"
         ],
         "in_answer_parts_en": [
           "one thing your product must do or be",
@@ -69,9 +69,9 @@
         "zh": "用你自己的话补完这两句：「我的产品必须……」「我的产品还必须……」",
         "in_answer_en": "① one thing your product must do or be ② another thing your product must do or be.",
         "in_answer_zh": "① 一条你的产品要做到的要求 ② 另一条你的产品要做到的要求。",
-        "primary_target": "sub:criteria.listed",
+        "primary_target": "sub:criteria.two_listed",
         "targets": [
-          "sub:criteria.listed"
+          "sub:criteria.two_listed"
         ],
         "in_answer_parts_en": [
           "one thing your product must do or be",
@@ -98,9 +98,9 @@
         "zh": "一条成功标准能检验，说的是产品做出来以后，查得出它有没有做到。挑两条你的成功标准：产品做出来以后，你各用什么来查它们有没有做到？",
         "in_answer_en": "① one success criterion, and the number, range or method you'll use to check it ② another success criterion, and the number, range or method you'll use to check it. Just an adjective (\"nice-looking\", \"durable\") doesn't count.",
         "in_answer_zh": "① 一条成功标准，以及用什么数值、范围或办法查它有没有做到 ② 另一条成功标准，以及用什么数值、范围或办法查它有没有做到。只写“好看”“耐用”这类形容词不算。",
-        "primary_target": "sub:criteria.measurable",
+        "primary_target": "sub:criteria.two_measurable",
         "targets": [
-          "sub:criteria.measurable"
+          "sub:criteria.two_measurable"
         ],
         "in_answer_parts_en": [
           "one success criterion, and the number, range or method you'll use to check it",
@@ -127,9 +127,9 @@
         "zh": "想象你的产品做好了，你拿着设计规格，一条一条地查它有没有做到。挑一条成功标准：查这一条的时候，你要量什么、数什么，或者怎么试？",
         "in_answer_en": "① which success criterion it is ② the number, range or method you'll use to check whether it's met.",
         "in_answer_zh": "① 是哪一条成功标准 ② 用什么数值、范围或办法查它有没有做到。",
-        "primary_target": "sub:criteria.measurable",
+        "primary_target": "sub:criteria.two_measurable",
         "targets": [
-          "sub:criteria.measurable"
+          "sub:criteria.two_measurable"
         ],
         "in_answer_parts_en": [
           "which success criterion it is",
@@ -156,9 +156,9 @@
         "zh": "挑一条成功标准，用你自己的话补完这句：「要知道这一条有没有做到，我会……」",
         "in_answer_en": "① which success criterion it is ② the number, range or method you'll use to check whether it's met.",
         "in_answer_zh": "① 是哪一条成功标准 ② 用什么数值、范围或办法查它有没有做到。",
-        "primary_target": "sub:criteria.measurable",
+        "primary_target": "sub:criteria.two_measurable",
         "targets": [
-          "sub:criteria.measurable"
+          "sub:criteria.two_measurable"
         ],
         "in_answer_parts_en": [
           "which success criterion it is",

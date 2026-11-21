@@ -11,9 +11,9 @@
         "zh": "测试方法（testing method）说的是：你打算怎样检验做出来的产品有没有达到设计规格（design specification）里的要求。先说测什么：你的每个测试，分别要检验设计规格里的哪一条？那一条写的是什么？",
         "in_answer_en": "① one test and what the specification item it checks says ② another test and what the specification item it checks says. Just writing the item's number doesn't count.",
         "in_answer_zh": "① 一个测试和它检验的那一条规格的内容 ② 另一个测试和它检验的那一条规格的内容。只写规格的编号不算。",
-        "primary_target": "sub:target.spec_item",
+        "primary_target": "sub:target.two_spec_items",
         "targets": [
-          "sub:target.spec_item"
+          "sub:target.two_spec_items"
         ],
         "in_answer_parts_en": [
           "one test and what the specification item it checks says",
@@ -40,9 +40,9 @@
         "zh": "想象你拿着设计规格，一条一条看你的产品要达到什么。你会挑哪几条来测？它们分别写的是什么？",
         "in_answer_en": "① one item you'll test and what it says ② another item you'll test and what it says.",
         "in_answer_zh": "① 一条要测的规格和它的内容 ② 另一条要测的规格和它的内容。",
-        "primary_target": "sub:target.spec_item",
+        "primary_target": "sub:target.two_spec_items",
         "targets": [
-          "sub:target.spec_item"
+          "sub:target.two_spec_items"
         ],
         "in_answer_parts_en": [
           "one item you'll test and what it says",
@@ -69,9 +69,9 @@
         "zh": "用你自己的话补完这两句：「测试 1 检验的是规格里的……」「测试 2 检验的是规格里的……」",
         "in_answer_en": "① one item you'll test and what it says ② another item you'll test and what it says.",
         "in_answer_zh": "① 一条要测的规格和它的内容 ② 另一条要测的规格和它的内容。",
-        "primary_target": "sub:target.spec_item",
+        "primary_target": "sub:target.two_spec_items",
         "targets": [
-          "sub:target.spec_item"
+          "sub:target.two_spec_items"
         ],
         "in_answer_parts_en": [
           "one item you'll test and what it says",
@@ -100,9 +100,9 @@
         "zh": "你的每个测试具体怎么做？",
         "in_answer_en": "① who does the test, or what tool is used ② under what conditions, and in what steps. Just naming a type of test, like \"user trial\" or \"questionnaire\", doesn't count.",
         "in_answer_zh": "① 谁来测，或者用什么工具来测 ② 在什么条件下、做哪几步。只写“用户试用”“问卷”这种测试类型的名字不算。",
-        "primary_target": "sub:method.procedure",
+        "primary_target": "sub:method.two_procedures",
         "targets": [
-          "sub:method.procedure"
+          "sub:method.two_procedures"
         ],
         "in_answer_parts_en": [
           "who does the test, or what tool is used",
@@ -129,9 +129,9 @@
         "zh": "想象你不在场，由一个同学照着你写的，替你把测试做完。他/她要做的是什么？",
         "in_answer_en": "① who does the test, or what tool is used ② under what conditions, and in what steps.",
         "in_answer_zh": "① 谁来测，或者用什么工具来测 ② 在什么条件下、做哪几步。",
-        "primary_target": "sub:method.procedure",
+        "primary_target": "sub:method.two_procedures",
         "targets": [
-          "sub:method.procedure"
+          "sub:method.two_procedures"
         ],
         "in_answer_parts_en": [
           "who does the test, or what tool is used",
@@ -158,9 +158,9 @@
         "zh": "挑一个测试，按顺序写出做这个测试的每一步。",
         "in_answer_en": "① which test it is ② who does it, or what tool is used ③ each step, and the conditions it's done in.",
         "in_answer_zh": "① 是哪个测试 ② 谁来测，或者用什么工具来测 ③ 做的每一步和当时的条件。",
-        "primary_target": "sub:method.procedure",
+        "primary_target": "sub:method.two_procedures",
         "targets": [
-          "sub:method.procedure"
+          "sub:method.two_procedures"
         ],
         "in_answer_parts_en": [
           "which test it is",
@@ -195,9 +195,9 @@
         "zh": "做完每个测试，你会记下什么？",
         "in_answer_en": "what each test records (a number with its unit, how many people chose each answer, how many people or times, users' own words, or observation notes). Just writing \"collect data\" doesn't count.",
         "in_answer_zh": "每个测试记下的是什么（带单位的数值、各选项有几个人选、几个人或几次、使用者的原话，或者观察记录）。只写“收集数据”不算。",
-        "primary_target": "sub:data.kind",
+        "primary_target": "sub:data.two_records",
         "targets": [
-          "sub:data.kind"
+          "sub:data.two_records"
         ],
         "in_answer_parts_en": [
           "what each test records (a number with its unit, how many people chose each answer, how many people or times, users' own words, or observation notes)"
@@ -218,9 +218,9 @@
         "zh": "想象一个测试刚做完，你正在把结果记下来。记下的是什么？",
         "in_answer_en": "what each test records.",
         "in_answer_zh": "每个测试记下的是什么。",
-        "primary_target": "sub:data.kind",
+        "primary_target": "sub:data.two_records",
         "targets": [
-          "sub:data.kind"
+          "sub:data.two_records"
         ],
         "in_answer_parts_en": [
           "what each test records"
@@ -241,9 +241,9 @@
         "zh": "挑一个测试，用你自己的话补完这句：「这个测试做完，我会记下……」",
         "in_answer_en": "① which test it is ② what you'll write down.",
         "in_answer_zh": "① 是哪个测试 ② 记下的是什么。",
-        "primary_target": "sub:data.kind",
+        "primary_target": "sub:data.two_records",
         "targets": [
-          "sub:data.kind"
+          "sub:data.two_records"
         ],
         "in_answer_parts_en": [
           "which test it is",

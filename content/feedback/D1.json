@@ -210,13 +210,13 @@
   },
   "rationale_denies": {
     "by_cause.target.model_uncertain": [
-      "sub:target.spec_item"
+      "sub:target.two_spec_items"
     ],
     "by_cause.method.model_uncertain": [
-      "sub:method.procedure"
+      "sub:method.two_procedures"
     ],
     "by_cause.data.model_uncertain": [
-      "sub:data.kind"
+      "sub:data.two_records"
     ],
     "by_cause.*.span_verification_failed": [],
     "by_cause.*.artifact_reference": [],
@@ -225,49 +225,49 @@
     "by_cause.answer.shared.artifact_reference": [],
     "low_information_row": [],
     "cold_start.target": [
-      "sub:target.spec_item"
+      "sub:target.two_spec_items"
     ],
     "cold_start.method": [
-      "sub:method.procedure"
+      "sub:method.two_procedures"
     ],
     "cold_start.data": [
-      "sub:data.kind"
+      "sub:data.two_records"
     ],
     "target.missing.anchor_na": [
-      "sub:target.spec_item"
+      "sub:target.two_spec_items"
     ],
     "target.uncertain.anchor_na": [],
     "target.reason_codes.template_echo": [],
     "target.reason_codes.spec_list_only": [],
     "target.reason_codes.test_not_matching_spec": [],
     "method.missing.anchor_satisfied": [
-      "sub:method.procedure"
+      "sub:method.two_procedures"
     ],
     "method.uncertain.anchor_satisfied": [],
     "method.missing.anchor_unsatisfied": [
-      "sub:method.procedure"
+      "sub:method.two_procedures"
     ],
     "method.uncertain.anchor_unsatisfied": [],
     "method.reason_codes.template_echo": [],
     "method.reason_codes.spec_list_only": [],
     "data.missing.anchor_satisfied": [
-      "sub:data.kind"
+      "sub:data.two_records"
     ],
     "data.uncertain.anchor_satisfied": [],
     "data.missing.anchor_unsatisfied": [
-      "sub:data.kind"
+      "sub:data.two_records"
     ],
     "data.uncertain.anchor_unsatisfied": [],
     "data.reason_codes.template_echo": [],
     "data.reason_codes.spec_list_only": [],
     "revise.target": [
-      "sub:target.spec_item"
+      "sub:target.two_spec_items"
     ],
     "revise.method": [
-      "sub:method.procedure"
+      "sub:method.two_procedures"
     ],
     "revise.data": [
-      "sub:data.kind"
+      "sub:data.two_records"
     ],
     "ui.revise.whole_unconfirmed": []
   }

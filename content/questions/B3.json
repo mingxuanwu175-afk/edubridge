@@ -151,9 +151,9 @@
         "zh": "justify（论证）说的是：给出站得住的理由，说清为什么选这个设计。你为什么选它，不选别的构想？",
         "in_answer_en": "① one reason you chose it ② another reason you chose it. Just writing \"I like it best\" doesn't count.",
         "in_answer_zh": "① 一条选它的理由 ② 另一条选它的理由。光写“我最喜欢”不算。",
-        "primary_target": "sub:selection.reasons",
+        "primary_target": "sub:selection.two_reasons",
         "targets": [
-          "sub:selection.reasons"
+          "sub:selection.two_reasons"
         ],
         "in_answer_parts_en": [
           "one reason you chose it",
@@ -180,9 +180,9 @@
         "zh": "想象你把选定的设计和另一个没选的构想并排放着。选定的这个比另一个好在哪儿？",
         "in_answer_en": "① one reason you chose it ② another reason you chose it.",
         "in_answer_zh": "① 一条选它的理由 ② 另一条选它的理由。",
-        "primary_target": "sub:selection.reasons",
+        "primary_target": "sub:selection.two_reasons",
         "targets": [
-          "sub:selection.reasons"
+          "sub:selection.two_reasons"
         ],
         "in_answer_parts_en": [
           "one reason you chose it",
@@ -209,9 +209,9 @@
         "zh": "用你自己的话补完这两句：「我选它，一是因为……」「二是因为……」",
         "in_answer_en": "① one reason you chose it ② another reason you chose it.",
         "in_answer_zh": "① 一条选它的理由 ② 另一条选它的理由。",
-        "primary_target": "sub:selection.reasons",
+        "primary_target": "sub:selection.two_reasons",
         "targets": [
-          "sub:selection.reasons"
+          "sub:selection.two_reasons"
         ],
         "in_answer_parts_en": [
           "one reason you chose it",

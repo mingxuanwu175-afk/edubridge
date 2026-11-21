@@ -165,8 +165,8 @@
   },
   "rationale_denies": {
     "by_cause.criteria.model_uncertain": [
-      "sub:criteria.listed",
-      "sub:criteria.measurable"
+      "sub:criteria.two_listed",
+      "sub:criteria.two_measurable"
     ],
     "by_cause.rationale.model_uncertain": [
       "sub:rationale.from_research"
@@ -179,15 +179,15 @@
     "by_cause.answer.shared.artifact_reference": [],
     "low_information_row": [],
     "cold_start.criteria": [
-      "sub:criteria.listed",
-      "sub:criteria.measurable"
+      "sub:criteria.two_listed",
+      "sub:criteria.two_measurable"
     ],
     "cold_start.rationale": [
       "sub:rationale.from_research"
     ],
     "criteria.missing.anchor_na": [
-      "sub:criteria.listed",
-      "sub:criteria.measurable"
+      "sub:criteria.two_listed",
+      "sub:criteria.two_measurable"
     ],
     "criteria.uncertain.anchor_na": [],
     "criteria.reason_codes.template_echo": [],
@@ -204,8 +204,8 @@
     "rationale.uncertain.anchor_unsatisfied": [],
     "rationale.reason_codes.template_echo": [],
     "revise.criteria": [
-      "sub:criteria.listed",
-      "sub:criteria.measurable"
+      "sub:criteria.two_listed",
+      "sub:criteria.two_measurable"
     ],
     "revise.rationale": [
       "sub:rationale.from_research"

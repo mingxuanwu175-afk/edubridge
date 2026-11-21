@@ -148,14 +148,14 @@
       "rule_7": "7. Set reason_code when one of the listed patterns is what keeps THIS\n   checkpoint from being satisfied, otherwise null. When the only shortfall is\n   that something is not written yet, leave it null.\n   Allowed values:\n     ideas:        template_echo | label_only | variant_only | existing_product_as_idea | artifact_reference\n     features:     template_echo | label_only | rating_only | artifact_reference\n     feasibility:  template_echo | artifact_reference\n\n   template_echo: wording that was already on the template or task sheet is\n   what is offered for this checkpoint — a page title or heading, an idea box\n   title left unfilled (Idea 1 / Idea 2 / Idea 3, \"Sketch here\"), an\n   annotation prompt (\"Annotate: materials, function, aesthetics,\n   ergonomics\"), a column heading (Pros / Cons, Feasibility), an instruction\n   addressed to the reader, wording from the assessment criteria, or an\n   example idea given by the teacher. Set it only when such wording is in the\n   text.\n   label_only: on the ideas checkpoint, only a label, number or caption is\n   offered for an idea (\"Idea 1\", \"Concept B\", \"see sketch\", a sketch title)\n   with nothing in words about what the idea is; on the features checkpoint,\n   only a pointer to a sketch or picture (\"see sketch\", \"labelled on the\n   drawing\") is offered for an idea's features.\n   variant_only: on the ideas checkpoint, the ideas offered differ only in\n   colour, pattern, decoration or size, so they are one idea.\n   existing_product_as_idea: on the ideas checkpoint, a product someone else\n   has already made — one analysed as an existing product — is offered as one\n   of the student's own design ideas.\n   rating_only: on the features checkpoint, ratings are what is offered — a\n   number score against a heading, ticks or crosses, stars, or scale words —\n   with no part, material or use written. A rating with a feature written next\n   to it is judged by the feature and is not this pattern.\n\n   artifact_reference: this is a TEXT-ONLY scan. A mention of a screenshot,\n   photo, image or attachment (\"my ideas are in the screenshot\", \"see the\n   attached slide\"), or a bare link given in place of the text, cannot be\n   verified here. Never mark a checkpoint \"satisfied\" on the basis of such a\n   mention alone — at most \"uncertain\" with reason_code \"artifact_reference\".\n   Text DESCRIBING what it contains is judged as text, normally. NARROW: this\n   code is for material whose CONTENT sits outside the text. A link or a named\n   source whose substance IS stated in the text is not an artifact reference.\n   Reserve artifact_reference for screenshots, photos, images, attachments and\n   bare links.",
       "rule_9": "9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.\n   Ask: does the student's own writing contain material of the KIND this\n   checkpoint asks for? If it does, the verdict is at least \"uncertain\", even\n   when that material falls short. \"missing\" means the student's own writing\n   contains nothing of that kind AT ALL. An idea that differs from another\n   only in colour is still a design idea; a product someone else made, offered\n   as an idea, is still something offered as an idea; praise for an idea is\n   still something said about its features; \"these ideas are feasible\" is\n   still something said about making them. Each definition above says which\n   material keeps that checkpoint at \"uncertain\" and which leaves it\n   \"missing\"; apply those sentences as written. Wording that was already on\n   the template or task sheet is not the student's own writing, and a label, a\n   caption or a rating (a number against a heading, a tick, a cross, stars or\n   a scale word) is not material of any kind on this board.\n   SCOPE: this rule decides only the boundary between \"missing\" and\n   \"uncertain\". The boundary between \"uncertain\" and \"satisfied\" is untouched\n   by it — rule 6's tie-break still governs that one.",
       "rule_10": "10. project_frame and frame_link. This board does not check whether the parts\n   of a set of design ideas belong to one project. Set project_frame.user_span\n   and project_frame.problem_span to null, and set every frame_link to\n   \"unclear\". Neither affects any verdict.",
-      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     ideas:        sub:ideas.two_distinct\n     features:     sub:features.key_features\n     feasibility:  sub:feasibility.can_be_made\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
+      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     ideas:        sub:ideas.two_distinct\n     features:     sub:features.two_ideas_featured\n     feasibility:  sub:feasibility.two_ideas_covered\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
       "rule_8": "8. There is no source classification on this board.",
       "entries_rule": "exactly three entries, in the order above",
       "examples": "The verdict objects below omit \"sub_elements\" for readability. It is still\nrequired in your output — include it in every verdict, per rule 11.\n\n### Example 1\n\nstudent_text:\n\"Design Ideas\nIdea 1\nIdea 2\nIdea 3\nAnnotate: materials, function, aesthetics, ergonomics\nFeasibility:\"\n\nlayer1_priors: { ideas: unknown, features: unknown, feasibility: unknown }\n\noutput:\n{\"criterion_id\":\"B2\",\"verdicts\":[\n{\"checkpoint_id\":\"ideas\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"features\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"feasibility\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[],\"missing\":[\"ideas\",\"features\",\"feasibility\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"ideas\",\"next_question_id\":null}\n\nNote: every line is template wording — a heading, empty idea slots, an\nannotation prompt and an empty heading. None of it is the student's own\nwriting, so all three checkpoints are \"missing\" with reason_code\n\"template_echo\".\n\n### Example 2\n\nstudent_text:\n\"Initial ideas\nIdea 1: a balsa block with six channels, one reed in each channel.\nIdea 2: the same balsa block, painted blue.\nThese ideas are feasible.\"\n\nlayer1_priors: { ideas: unknown, features: unknown, feasibility: unknown }\n\noutput:\n{\"criterion_id\":\"B2\",\"verdicts\":[\n{\"checkpoint_id\":\"ideas\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":\"variant_only\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"features\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"feasibility\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[\"ideas\",\"features\",\"feasibility\"],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"ideas\",\"next_question_id\":null}\n\nNote: the second idea is the first one in another colour, so there is only one\nidea: ideas is \"uncertain\" with reason_code \"variant_only\". The balsa block\nand its channels are the key features of that one idea only, so features is\n\"uncertain\". The last line says the ideas are feasible but gives no reason, so\nfeasibility is \"uncertain\".\n\n### Example 3\n\nstudent_text:\n\"Design ideas for a reed case for the orchestra's oboe players\nIdea 1: a balsa block with six channels cut into it. Each reed lies in its own channel, and a chamois flap folds over so the tips never touch.\nIdea 2: a roll-up neoprene pouch. Each reed slides into its own channel between two rows of rivets, and the pouch rolls up and closes with a velcro tab.\nBoth ideas only use balsa, chamois, neoprene and velcro from the design room cupboard and the rivet setter I learned to use last term, so I can make either one in the three weeks we have.\"\n\nlayer1_priors: { ideas: unknown, features: unknown, feasibility: unknown }\n\noutput:\n{\"criterion_id\":\"B2\",\"verdicts\":[\n{\"checkpoint_id\":\"ideas\",\"verdict\":\"satisfied\",\"evidence_span\":\"Idea 2: a roll-up neoprene pouch\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"features\",\"verdict\":\"satisfied\",\"evidence_span\":\"Each reed slides into its own channel between two rows of rivets, and the pouch rolls up and closes with a velcro tab\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"feasibility\",\"verdict\":\"satisfied\",\"evidence_span\":\"Both ideas only use balsa, chamois, neoprene and velcro from the design room cupboard and the rivet setter I learned to use last term\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[\"ideas\",\"features\",\"feasibility\"],\"uncertain\":[],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":null,\"next_question_id\":null}\n\nNote: two ideas solve the problem in different ways, a block with channels and\na pouch that rolls up. Each is given its parts and how it is used; quoting one\nis enough. The last sentence gives materials, a tool, a skill and the time as\nthe reason both ideas can be made."
     },
     "answer": {
       "rule_5": "5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the\n   object, not the sentence. A fragment takes its meaning from the question it\n   answers and must be read inside it:\n     asked what an idea is made of, \"balsa with six channels\" states its\n     key features;\n     asked why the ideas can be made, \"only neoprene and the rivet setter,\n     three weeks\" gives what makes them possible.\n   This is interpretation of what the student said, NOT generosity about what\n   they meant. A fragment supplies exactly what the question asked for and\n   nothing more: \"balsa with six channels\" gives one idea's features and\n   states no second idea.",
-      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: an idea stated in the first and a second idea stated in the next\n   together make two ideas. Earlier answers are not superseded by later ones.\n   Where a definition counts what the draft's design ideas already state, read\n   only the part of the draft that is the design ideas, never another section\n   pasted with them.",
+      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: an idea stated in the first and a second idea stated in the next\n   together make two ideas. Earlier answers are not superseded by later ones.\n   Where a definition counts what the draft's design ideas already state, read\n   only the part of the draft that is the design ideas, never another section\n   pasted with them; the ideas that part already states, and the ideas it\n   already gives key features or a reason to be made for, count toward the two\n   ideas a definition needs.",
       "signals_preamble": "The fields below are classifications, not verdicts. The host applies each\npolicy deterministically. Report what you see and leave your verdict to\nrules 1-6.",
       "rule_7": "7. reason_code — the named way this answer falls short, or null. Use only a\n   code from THIS checkpoint's list; anything else is discarded:\n     ideas:        artifact_reference\n     features:     artifact_reference\n     feasibility:  artifact_reference\n\n   artifact_reference: this is a TEXT-ONLY tool. A mention of a screenshot,\n   photo, image or attachment (\"my ideas are in the sketch\", \"see the attached\n   slide\"), or a bare link given in place of an answer, cannot be verified\n   here. Text DESCRIBING what it contains is judged as text, normally. NARROW:\n   this code is for material whose CONTENT sits outside the answer. A link or\n   a named source whose substance IS stated is not an artifact reference.\n   Reserve it for screenshots, photos, images, attachments and bare links.",
       "rule_8": "8. frame_link — this board does not check whether answers belong to one\n   project. Set \"unclear\". It affects nothing.",
@@ -164,23 +164,6 @@
     }
   },
   "judgment_rules": {
-    "answer_artifact_words": [
-      "screenshot",
-      "screen shot",
-      "photo",
-      "picture",
-      "image",
-      "attach",
-      "link",
-      "http",
-      "www.",
-      "截图",
-      "照片",
-      "图片",
-      "图",
-      "附件",
-      "链接"
-    ],
     "artifact_policy": [
       "ideas",
       "features",
@@ -199,14 +182,31 @@
     },
     "answer_miss_clears": [
       "sub:ideas.two_distinct",
-      "sub:features.key_features",
-      "sub:feasibility.can_be_made"
+      "sub:features.two_ideas_featured",
+      "sub:feasibility.two_ideas_covered"
     ],
     "template_echo_after_base": true,
     "satisfied_needs_present_dots": [
       "ideas",
       "features",
       "feasibility"
+    ],
+    "answer_artifact_words": [
+      "screenshot",
+      "screen shot",
+      "photo",
+      "picture",
+      "image",
+      "attach",
+      "link",
+      "http",
+      "www.",
+      "截图",
+      "照片",
+      "图片",
+      "图",
+      "附件",
+      "链接"
     ],
     "section_gate": {
       "own_parts": [
@@ -241,9 +241,14 @@
         "idea",
         "concepts",
         "concept",
+        "feasibility",
+        "annotations",
+        "annotation",
         "设计构想",
         "初步构想",
-        "构想"
+        "构想",
+        "可行性",
+        "标注"
       ],
       "other_names": [
         "analysis of existing products",
@@ -274,6 +279,8 @@
         "specifications",
         "success criteria",
         "my success criteria",
+        "design criteria",
+        "access fm",
         "设计规格",
         "规格",
         "成功标准",
@@ -289,11 +296,18 @@
         "justification",
         "justification of the chosen design",
         "decision matrix",
+        "why i chose",
+        "reasons for choosing",
+        "reasons for my choice",
+        "my choice",
         "选定的设计",
         "选定设计",
         "最终设计",
         "选择理由",
         "决策表",
+        "为什么选",
+        "选择的理由",
+        "选它的理由",
         "planning drawings",
         "planning drawing",
         "planning diagrams",
@@ -306,12 +320,21 @@
         "requirements for making",
         "requirements for the creation",
         "materials and tools",
+        "tools and materials",
+        "materials and equipment",
+        "materials needed",
+        "tools needed",
+        "equipment list",
+        "resources needed",
         "tools and equipment",
         "规划图",
         "材料清单",
         "零件清单",
         "制作要求",
-        "工具和设备"
+        "工具和设备",
+        "材料和工具",
+        "所需材料",
+        "工具清单"
       ]
     }
   },
@@ -432,7 +455,7 @@
       "question_set": "features",
       "sub_elements": [
         {
-          "id": "sub:features.key_features",
+          "id": "sub:features.two_ideas_featured",
           "weight": 1,
           "label_en": "the ideas' key features",
           "label_zh": "构想的关键特征",
@@ -478,7 +501,7 @@
       "question_set": "feasibility",
       "sub_elements": [
         {
-          "id": "sub:feasibility.can_be_made",
+          "id": "sub:feasibility.two_ideas_covered",
           "weight": 1,
           "label_en": "why they can be made",
           "label_zh": "做得出来的依据",
