@@ -1,0 +1,104 @@
+{
+  "batch": "B, C and D fire 3 (triage 2 landed)",
+  "tier": "乙: one run per board per battle",
+  "writtenBeforeFiring": true,
+  "changesSince": {
+    "fire 2": "reason-code prefix normalization (50517c7); C1 pack v2 (steps: no order when the student says none is set) and C1 declares missing_needs_absent_dots on time_resources; B3 F11 selection two-reading; B1 FA24/FA25 record-only; C4/D1/D2/D3/D4 answer exams re-issued (record-only expectations, record-dot tripwires); D4 does NOT declare anchor_veto (architect's ruling C, measured: it vetoes three positive controls)"
+  },
+  "fires": "answer: B1, B3, C1, C4, D1, D2, D3, D4; scan: B3, C1",
+  "expectations": {
+    "C1 scan": "F33 time_resources no longer missing (uncertain); every other gate as fire 2; the new pack changes the scan prompt, so cells near the steps row may move: recorded, not blocking unless a hard or FP gate breaks",
+    "C1 answer": "FA07 and FA52 stay missing (definition now says an order the student calls undecided is no order); FA25, FA35, FA60 may still go green at low frequency (R61, known, not blocking)",
+    "B3": "F11 selection may land satisfied or uncertain (two readings, not gated); FA07 may recur (R61); FA29, FA34 may recur as missing-with-dots (R60, recorded)",
+    "D4": "FA15 may go green once (R61, known); the other D4 cells as fire 2",
+    "D2": "FA49 and FA51 return artifact_reference when the model writes the checkpoint prefix"
+  },
+  "stopRule": "as fire 2: each battle once; a broken FP gate, hard gate, false green outside the registered ones (R61: B3 FA07, C1 FA35 FA60, D4 FA15) or tripwire stops the batch and goes to the architect; other gates recorded; no push before every blocking gate holds",
+  "model": "production: claude-sonnet-5, effort low",
+  "boards": {
+    "B1": {
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 46,
+        "gated": 42,
+        "recordOnly": 4,
+        "tripwires": 3
+      }
+    },
+    "B3": {
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 47,
+        "gated": 45,
+        "recordOnly": 2,
+        "tripwires": 4
+      },
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 39,
+        "scoreLine": ">= 71 of 78",
+        "fpGateFixtures": 14
+      }
+    },
+    "C1": {
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 62,
+        "gated": 61,
+        "recordOnly": 1,
+        "tripwires": 1
+      },
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 42,
+        "scoreLine": ">= 114 of 126",
+        "fpGateFixtures": 12
+      }
+    },
+    "C4": {
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 67,
+        "gated": 50,
+        "recordOnly": 17,
+        "tripwires": 3
+      }
+    },
+    "D1": {
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 52,
+        "gated": 47,
+        "recordOnly": 5,
+        "tripwires": 4
+      }
+    },
+    "D2": {
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 56,
+        "gated": 49,
+        "recordOnly": 7,
+        "tripwires": 6
+      }
+    },
+    "D3": {
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 49,
+        "gated": 44,
+        "recordOnly": 5,
+        "tripwires": 4
+      }
+    },
+    "D4": {
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 54,
+        "gated": 53,
+        "recordOnly": 1,
+        "tripwires": 5
+      }
+    }
+  }
+}
