@@ -97,3 +97,17 @@ As `test/results/a4/prediction-a4-boundary.json` and `prediction-a4-answer.json`
 - **Wrong cause**: FA41 ×2 and FA63 ×1 came back `artifact_reference` (a quoted teacher brief; a product only); status right, the card would show the screenshot sentence.
 
 Stopped for the architect; nothing re-fired, nothing changed, no push.
+
+## The product owner's decision (in the builder's chat, 2026-11-21)
+
+Verbatim: 「A4 那两条规则（没有发现时分析不给完成；没提截图就不给截图原因）我同意；"一条发现当两条"那类偶发假绿先登记，A4 照现状上线。」
+
+1. **Two host rules, A4 only** (`858daf4`): `anchor_veto` (analysis rests on findings) and `answer_artifact_words`. Pinned with the real records: the scan replay over all nine A4 scan runs changes nothing, and the boundary record's 24 judged observations replay unchanged too, so **neither the scan nor the boundary battle re-fires**; on the answer path the rule vetoes FA26's three real replies once the request carries findings as missing; the artifact words correct FA41 ×2 and FA63 ×1 and nothing else, and on A3's fire-3 record change 0 of 18. Both shown failing on the code before.
+2. **The findings dot's label** no longer says two (「具体的研究发现」 / "a specific finding from research"; the architect's ruling under consent ②).
+3. **Answer exams re-issued** (`c3cff9d`, sha256 551a58d400b7…): one-finding and research-only dot floors dropped (as A3's one-product floor), FA27's part 1 recorded only (R57).
+4. **FA26's request** (`9b84807`, runner only): built with findings missing, as a real client would send for a draft that states no finding.
+5. **Scan fire 3** is booked as **broken, known, go-live ruled by the product owner**: F9.findings (R58, 2 of 9) and F11.analysis (R59, 1 of 9), with FA07 (a problem-statement fact counted as the second finding) — "one finding read as two" false greens, registered, fixed first next round.
+
+## Answer fire 2 · predictions (written before firing; `test/results/a4/prediction-a4-answer-fire2.json`)
+
+66 exams ×3, 198 judgment calls, zero degraded. Every gate on every run. Expected moves: FA26 missing with no cause (the anchor rule; it was a false green ×3); FA41 and FA63 cause null (the artifact words); the dot floors dropped on FA02, FA05, FA11, FA13, FA55, FA56, FA62, FA19, FA23 no longer fire; FA27's part 1 recorded. **FA07 stays gated** (status missing): it broke twice in fire 1 and is registered as a known false green, so a recurrence is reported, not silently passed. If every gate holds, A4 goes live (consent ⑤ and the decision above).
