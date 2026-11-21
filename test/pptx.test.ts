@@ -148,3 +148,21 @@ describe("6. the switch", () => {
     }
   });
 });
+
+describe("7. the title placeholder (portfolio sort)", () => {
+  const titled = (type: string, ...paras: string[]) => `<p:sp><p:nvSpPr><p:nvPr><p:ph type="${type}"/></p:nvPr></p:nvSpPr><p:txBody>${paras.join("")}</p:txBody></p:sp>`;
+  it("title and ctrTitle are read even when the title shape is not first; a slide with none gets null", async () => {
+    const r = await ok(
+      pptx(
+        {
+          1: slide(shape(para("body line")), titled("title", para("B1 Research"))),
+          2: slide(titled("ctrTitle", para("Portfolio"), para("cover"))),
+          3: slide(shape(para("just text"))),
+        },
+        [1, 2, 3]
+      )
+    );
+    expect(r.slides.map((s) => s.title)).toEqual(["B1 Research", "Portfolio\ncover", null]);
+    expect(r.slides[0].text).toBe("body line\nB1 Research");
+  });
+});

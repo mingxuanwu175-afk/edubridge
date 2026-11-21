@@ -1,0 +1,256 @@
+{
+  "strands": [
+    {
+      "id": "A1",
+      "label_zh": "A1 · 识别需求",
+      "label_en": "A1 · Identify a Need",
+      "names": [
+        "identifying the need",
+        "identify the need",
+        "explain and justify the need",
+        "explains and justifies the need",
+        "the need",
+        "problem statement",
+        "design problem",
+        "识别需求",
+        "确定需求",
+        "问题陈述",
+        "设计问题"
+      ],
+      "official_en": "explain and justify the need for a solution to a problem for a specified client/target audience",
+      "checked": true
+    },
+    {
+      "id": "A2",
+      "label_zh": "A2 · 研究计划",
+      "label_en": "A2 · Research Plan",
+      "names": [
+        "research question",
+        "research questions",
+        "研究问题"
+      ],
+      "official_en": "identify and prioritize the primary and secondary research needed to develop a solution to the problem",
+      "checked": true
+    },
+    {
+      "id": "A3",
+      "label_zh": "A3 · 分析现有产品",
+      "label_en": "A3 · Existing Products",
+      "names": [],
+      "official_en": "analyse a range of existing products that inspire a solution to the problem",
+      "checked": true
+    },
+    {
+      "id": "A4",
+      "label_zh": "A4 · Design Brief（设计说明）",
+      "label_en": "A4 · Design Brief",
+      "names": [],
+      "official_en": "develop a detailed design brief which summarizes the analysis of relevant research.",
+      "checked": true
+    },
+    {
+      "id": "B1",
+      "label_zh": "B1 · Design Specification（设计规格）",
+      "label_en": "B1 · Design Specification",
+      "names": [
+        "design specification",
+        "design specifications",
+        "specification",
+        "specifications",
+        "success criteria",
+        "设计规格",
+        "规格说明",
+        "成功标准"
+      ],
+      "official_en": "develop a design specification which clearly states the success criteria for the design of a solution",
+      "checked": true
+    },
+    {
+      "id": "B2",
+      "label_zh": "B2 · Design Ideas（设计构想）",
+      "label_en": "B2 · Design Ideas",
+      "names": [
+        "design ideas",
+        "a range of design ideas",
+        "range of design ideas",
+        "initial ideas",
+        "initial designs",
+        "设计构思",
+        "设计想法",
+        "初步构思"
+      ],
+      "official_en": "develop a range of feasible design ideas which can be correctly interpreted by others",
+      "checked": true
+    },
+    {
+      "id": "B3",
+      "label_zh": "B3 · Chosen Design（选定的设计）",
+      "label_en": "B3 · Chosen Design",
+      "names": [
+        "final design",
+        "final chosen design",
+        "chosen design",
+        "justify the chosen design",
+        "最终设计",
+        "选定的设计",
+        "最终方案"
+      ],
+      "official_en": "present the final chosen design and justify its selection",
+      "checked": true
+    },
+    {
+      "id": "B4",
+      "label_zh": "B4 · Planning and Requirements（规划图和制作要求）",
+      "label_en": "B4 · Planning and Requirements",
+      "names": [
+        "planning drawings",
+        "working drawings",
+        "technical drawings",
+        "orthographic drawings",
+        "requirements for making",
+        "制作图纸",
+        "工程图",
+        "三视图"
+      ],
+      "official_en": "develop accurate and detailed planning drawings/diagrams and outline the requirements for the creation of the chosen solution.",
+      "checked": true
+    },
+    {
+      "id": "C1",
+      "label_zh": "C1 · 制作计划",
+      "label_en": "C1 · Plan",
+      "names": [
+        "production plan",
+        "making plan",
+        "logical plan",
+        "plan of production",
+        "plan for making",
+        "制作计划",
+        "生产计划"
+      ],
+      "official_en": "construct a logical plan, which describes the efficient use of time and resources, sufficient for peers to be able to follow to create the solution",
+      "checked": true
+    },
+    {
+      "id": "C2",
+      "label_zh": "C ii · 技术技能",
+      "label_en": "C ii · Technical Skills",
+      "names": [
+        "technical skills",
+        "demonstrate technical skills",
+        "making the solution",
+        "技术技能",
+        "制作技能"
+      ],
+      "official_en": "demonstrate excellent technical skills when making the solution",
+      "checked": false
+    },
+    {
+      "id": "C3",
+      "label_zh": "C iii · 按计划制作",
+      "label_en": "C iii · Following the Plan",
+      "names": [
+        "following the plan",
+        "follow the plan",
+        "creating the solution",
+        "create the solution",
+        "按计划制作",
+        "制作成品"
+      ],
+      "official_en": "follow the plan to create the solution, which functions as intended",
+      "checked": false
+    },
+    {
+      "id": "C4",
+      "label_zh": "C4 · 制作中的修改",
+      "label_en": "C4 · Changes",
+      "names": [
+        "changes made",
+        "justify changes",
+        "justifying changes",
+        "changes to the design",
+        "changes to the plan",
+        "修改说明",
+        "设计修改",
+        "计划修改"
+      ],
+      "official_en": "fully justify changes made to the chosen design and plan when making the solution",
+      "checked": true
+    },
+    {
+      "id": "C5",
+      "label_zh": "C v · 展示成品",
+      "label_en": "C v · Presenting the Solution",
+      "names": [
+        "final solution",
+        "the solution as a whole",
+        "presenting the solution",
+        "present the solution",
+        "final product",
+        "成品展示",
+        "最终成品"
+      ],
+      "official_en": "present the solution as a whole, either: a. in electronic form, or b. through photographs of the solution from different angles, showing details.",
+      "checked": false
+    },
+    {
+      "id": "D1",
+      "label_zh": "D1 · 测试方法",
+      "label_en": "D1 · Testing Methods",
+      "names": [
+        "testing methods",
+        "testing method",
+        "test plan",
+        "testing plan",
+        "测试方法",
+        "测试计划"
+      ],
+      "official_en": "design detailed and relevant testing methods, which generate data, to measure the success of the solution",
+      "checked": true
+    },
+    {
+      "id": "D2",
+      "label_zh": "D2 · 对照规格评价成功",
+      "label_en": "D2 · Evaluating Success",
+      "names": [
+        "evaluation",
+        "evaluate the solution",
+        "evaluation against the specification",
+        "evaluate against the specification",
+        "评估",
+        "对照规格评估"
+      ],
+      "official_en": "critically evaluate the success of the solution against the design specification",
+      "checked": true
+    },
+    {
+      "id": "D3",
+      "label_zh": "D3 · 怎么改进",
+      "label_en": "D3 · Improvements",
+      "names": [
+        "improvements",
+        "how the solution could be improved",
+        "improving the solution",
+        "改进",
+        "改进方案"
+      ],
+      "official_en": "explain how the solution could be improved",
+      "checked": true
+    },
+    {
+      "id": "D4",
+      "label_zh": "D4 · 对客户或目标用户的影响",
+      "label_en": "D4 · Impact",
+      "names": [
+        "impact",
+        "impact of the solution",
+        "impact on the client",
+        "impact on the target audience",
+        "影响",
+        "对客户的影响"
+      ],
+      "official_en": "explain the impact of the solution on the client/target audience.",
+      "checked": true
+    }
+  ]
+}

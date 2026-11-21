@@ -16,6 +16,15 @@ export interface PptxSlide {
   text: string;
   /** the first non-empty line, cut to 80 characters; null when the slide has no text */
   preview: string | null;
+  /**
+   * The text of the slide's title placeholder (a shape whose placeholder type is
+   * title or ctrTitle), lines joined by a newline; null when there is none or it
+   * is empty. Added for the portfolio sort (lib/portfolio-split.ts); the .pptx
+   * picker for a single board never reads it, so those pages are unchanged. A
+   * title placeholder need not come first in the shape tree, so this is what a
+   * slide's heading is, not "the first line".
+   */
+  title: string | null;
   images: number;
   hidden: boolean;
 }
@@ -110,7 +119,7 @@ function relationships(xml: string | undefined): Array<{ id: string; type: strin
 }
 
 /** The slide's lines: paragraphs as lines, tables as tab-separated rows, in document order. */
-function slideText(xml: string): { text: string; hidden: boolean } {
+function slideText(xml: string): { text: string; hidden: boolean; title: string | null } {
   const q = prefixMap(xml);
   const lines: string[] = [];
   let hidden = false;
@@ -122,10 +131,15 @@ function slideText(xml: string): { text: string; hidden: boolean } {
   let cell: string[] | null = null;
   let cellPara: string[] | null = null;
   let tableRows: string[] = [];
+  // the title placeholder: the paragraphs of a shape whose <p:ph> is a title
+  let shape: { title: boolean; lines: string[] } | null = null;
+  let title: string | null = null;
   for (const t of tokens(xml)) {
     if (t.kind === "open") {
       const n = q(t.name);
       if (n === "p:sld" && t.attrs.show === "0") hidden = true;
+      if (n === "p:sp") shape = { title: false, lines: [] };
+      if (n === "p:ph" && shape && (t.attrs.type === "title" || t.attrs.type === "ctrTitle")) shape.title = true;
       if (n === "p:spTree") inTree++;
       if (!inTree) continue;
       if (n === "a:tbl") {
@@ -145,6 +159,10 @@ function slideText(xml: string): { text: string; hidden: boolean } {
     } else if (t.kind === "close") {
       const n = q(t.name);
       if (n === "p:spTree") inTree = Math.max(0, inTree - 1);
+      if (n === "p:sp") {
+        if (shape?.title && title === null && shape.lines.length) title = shape.lines.join("\n");
+        shape = null;
+      }
       if (n === "a:t") inText = false;
       if (tableDepth > 0) {
         if (n === "a:p" && cell && cellPara) {
@@ -163,7 +181,10 @@ function slideText(xml: string): { text: string; hidden: boolean } {
         }
       } else if (n === "a:p" && para) {
         const s = para.join("").trim();
-        if (s) lines.push(s);
+        if (s) {
+          lines.push(s);
+          shape?.lines.push(s);
+        }
         para = null;
       }
     } else if (inText) {
@@ -172,7 +193,7 @@ function slideText(xml: string): { text: string; hidden: boolean } {
     }
   }
   const text = lines.join("\n").replace(/^\n+|\n+$/g, "").replace(/\n{3,}/g, "\n\n");
-  return { text, hidden };
+  return { text, hidden, title };
 }
 
 const slideNumber = (path: string) => Number(/slide(\d+)\.xml$/.exec(path)?.[1] ?? Infinity);
@@ -205,13 +226,13 @@ export async function readPptx(bytes: Uint8Array, unzip: Unzip): Promise<PptxRes
 
     let totalImages = 0;
     const slides: PptxSlide[] = paths.map((path, i) => {
-      const { text, hidden } = slideText(read(path) ?? "");
+      const { text, hidden, title } = slideText(read(path) ?? "");
       const relPath = path.replace(/slides\/(slide\d+\.xml)$/, "slides/_rels/$1.rels");
       const images = new Set(relationships(read(relPath)).filter((r) => /\/relationships\/image$/.test(r.type)).map((r) => r.target)).size;
       totalImages += images;
       const first = text.split("\n").map((l) => l.trim()).find(Boolean) ?? null;
       const preview = first === null ? null : first.length > 80 ? `${first.slice(0, 80)}…` : first;
-      return { position: i + 1, text, preview, images, hidden };
+      return { position: i + 1, text, preview, title, images, hidden };
     });
     if (!slides.some((s) => s.text.trim())) return { ok: false, error: "no_text" };
     return { ok: true, slides, images: totalImages };
