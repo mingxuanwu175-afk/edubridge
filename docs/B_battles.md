@@ -15,3 +15,24 @@ The B exams that look like slide-reader output are already in the reader's real 
 ## Predictions (written before firing; `test/results/b/prediction-b-fire1.json`)
 
 Tier 乙, once per board per battle. Per board: scan calls B1 40, B2 37, B3 37, B4 38; boundary model calls B1 8, B2 7, B3 7, B4 7; answer judgment calls B1 46, B2 53, B3 47, B4 36; zero degraded. The blocking gates per battle are in the file. Named risk: four new boards at once, one run each; A3 and A4 broke on definition-boundary cells on their first fires, so a break on at least one board is likely and goes to the architect.
+
+## Fire 1, 2026-11-21 on `3ce7767` (tier 乙, each battle once): breaks on all four boards; stopped, no push
+
+Twelve battles, claude-sonnet-5, effort low, zero degraded; records under `test/results/b1…b4/`. **Boundary: all four boards held every gate.** **Scan:** B3 78/78 and B4 40/40 held every gate; B1 83/84 and B2 115/116 each broke one blocking gate. **Answer:** every board broke gates. Transcribed from the persisted gates; one run each, so none of these can be told apart as steady or chance.
+
+**Blocking (FP gate, hard gate, false green, tripwire):**
+
+| board | battle | cell | what the model said |
+|---|---|---|---|
+| B1 | scan | F15.rationale satisfied (hard) | a research named for each criterion, no result: span "Based on my interview with the PE teacher, the carrier must hold at least 20 cones"; both declared readings exclude satisfied |
+| B2 | scan | F11.features satisfied (FP and hard) | only the chosen design written; "a wooden stick 15 cm tall on a round base, and the hair ties slide down over it" lit key_features; expected uncertain |
+| B1 | answer | FA02, FA16, FA24, FA25 false greens | "one criterion", "one with its check", "criterion only", "method with no criterion" each came back satisfied, both `criteria` dots present: one thing counted as the list of at least two checkable ones |
+| B1 | answer | FA46 false green | a research result with no criterion anywhere ("3 of the 8 posters still got wet") lit `rationale` |
+| B3 | answer | FA07, FA35, FA38 false greens | features of ideas still open read as a chosen design; "Criterion 3. The lid has a rubber seal …" and "My specification says..., and my chosen design has two strong handles, so it meets that one" (the requirement slot left as "...") read as a selection against the specification |
+| B4 | answer | FA14 false green | "The cardboard I wrote in my specification." (names no material of its own, the specification section is the other section) satisfied |
+| B2 | answer | tripwires FA06, FA42 | missing where the draft already holds the other half and the answer adds it |
+| B3 | answer | tripwire FA29; its `against_spec` floor | the same: judged the answer alone |
+
+**Recorded, not blocking under 乙:** hint floors (a written part listed as still missing): B1 FA30, FA42; B2 FA05, FA08, FA32, FA40, FA47; B4 FA27. Positive controls the model refused (status missing, expected satisfied): B2 FA19, FA20; B3 FA43; B4 FA09, FA16.
+
+Same shapes as A's: "at least two" met by one (B1 criteria, the R58 class), a part of the answer read as the whole, and the draft-and-answers-together rule failing on three tripwires. The answer request here passes the draft's statuses as given (a new builder), so a tripwire that fails may be the builder or the exam, not the judge: the architect rules. Nothing re-fired, nothing changed, no push.

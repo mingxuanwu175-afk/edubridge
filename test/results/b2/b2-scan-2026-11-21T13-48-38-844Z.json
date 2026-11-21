@@ -1,0 +1,3701 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 181528,
+  "points": [
+    "ideas",
+    "features",
+    "feasibility"
+  ],
+  "gates": {
+    "gateDefinition": "B2 scan (bcd-scan-gates.ts): every run ≥ passLine of scoredCells; FP gate 0; hard gates 0; exact in-expectation; tripwires satisfied; low information with no model call; priority (A) reported === priorityOf(observed); ★2 flips within set or adjacent, never across a hard gate (empty for one run); record-only cells gate nothing",
+    "runs": 1,
+    "perRun": [
+      {
+        "run": 1,
+        "score": 115,
+        "scored": 116,
+        "passLine": 105,
+        "misses": [
+          "B2-F11_only_chosen_design.features: expected uncertain, got satisfied"
+        ],
+        "scoreLine": [],
+        "fpSatisfied": [
+          "B2-F11_only_chosen_design.features"
+        ],
+        "hardGateFails": [
+          "B2-F11_only_chosen_design.features must never be satisfied"
+        ],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      }
+    ],
+    "failures": [
+      [
+        "FP: B2-F11_only_chosen_design.features",
+        "hard: B2-F11_only_chosen_design.features must never be satisfied"
+      ]
+    ],
+    "disallowedFlips": []
+  },
+  "runs": [
+    [
+      {
+        "fixtureId": "B2-F1_full_table",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F2_full_prose",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F3_zh_full",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F4_second_language_full",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F5_mixed_zh_en",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F6a_template_box_headings",
+        "statuses": {
+          "ideas": "missing",
+          "features": "missing",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "low_information_row",
+          "features": "low_information_row",
+          "feasibility": "low_information_row"
+        },
+        "rationales": {
+          "ideas": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "features": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "feasibility": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "ideas": {},
+          "features": {},
+          "feasibility": {}
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "B2-F6b_template_full_prompts",
+        "statuses": {
+          "ideas": "missing",
+          "features": "missing",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": "template_echo",
+          "features": "template_echo",
+          "feasibility": "template_echo"
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "cold_start.ideas",
+          "features": "cold_start.features",
+          "feasibility": "cold_start.feasibility"
+        },
+        "rationales": {
+          "ideas": "No design ideas were detected. If what you pasted isn't the text of your design ideas, or your ideas are only in sketches, type their words in and scan again.",
+          "features": "No key features of your ideas were detected.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "absent"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F6c_labels_and_captions_only",
+        "statuses": {
+          "ideas": "missing",
+          "features": "missing",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": "label_only",
+          "features": "label_only",
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "cold_start.ideas",
+          "features": "cold_start.features",
+          "feasibility": "cold_start.feasibility"
+        },
+        "rationales": {
+          "ideas": "No design ideas were detected. If what you pasted isn't the text of your design ideas, or your ideas are only in sketches, type their words in and scan again.",
+          "features": "No key features of your ideas were detected.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "absent"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F6d_ideas_written_feasibility_box_empty",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": "template_echo"
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": "feasibility.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "feasibility",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F7a_teacher_example_only",
+        "statuses": {
+          "ideas": "missing",
+          "features": "missing",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": "template_echo",
+          "features": "template_echo",
+          "feasibility": "template_echo"
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "cold_start.ideas",
+          "features": "cold_start.features",
+          "feasibility": "cold_start.feasibility"
+        },
+        "rationales": {
+          "ideas": "No design ideas were detected. If what you pasted isn't the text of your design ideas, or your ideas are only in sketches, type their words in and scan again.",
+          "features": "No key features of your ideas were detected.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "absent"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F7b_teacher_example_then_own",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F8_one_idea_only",
+        "statuses": {
+          "ideas": "uncertain",
+          "features": "uncertain",
+          "feasibility": "uncertain"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": "model_uncertain",
+          "features": "model_uncertain",
+          "feasibility": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "ideas": "by_cause.ideas.model_uncertain",
+          "features": "by_cause.features.model_uncertain",
+          "feasibility": "by_cause.feasibility.model_uncertain"
+        },
+        "rationales": {
+          "ideas": "Something that might be a design idea was mentioned, but two different ideas of your own, each said in words, weren't confirmed.",
+          "features": "Something about your ideas' parts or how they work was mentioned, but the key features of two of your ideas weren't confirmed.",
+          "feasibility": "Something about making your ideas was mentioned, but why they can be made wasn't confirmed."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F9_colour_variants",
+        "statuses": {
+          "ideas": "uncertain",
+          "features": "uncertain",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": "variant_only",
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": "model_uncertain",
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "ideas.reason_codes.variant_only",
+          "features": "by_cause.features.model_uncertain",
+          "feasibility": "feasibility.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "ideas": "Ideas that differ only in colour, pattern or size were detected; ideas like that count as one idea.",
+          "features": "Something about your ideas' parts or how they work was mentioned, but the key features of two of your ideas weren't confirmed.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F9m_structural_variants",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": "feasibility.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "feasibility",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F10_existing_products_as_ideas",
+        "statuses": {
+          "ideas": "uncertain",
+          "features": "uncertain",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": "existing_product_as_idea",
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": "model_uncertain",
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "ideas.reason_codes.existing_product_as_idea",
+          "features": "by_cause.features.model_uncertain",
+          "feasibility": "feasibility.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "ideas": "A product someone else has already made was detected; an existing product doesn't count as your own design idea.",
+          "features": "Something about your ideas' parts or how they work was mentioned, but the key features of two of your ideas weren't confirmed.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F10b_ideas_inspired_by_product",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F11_only_chosen_design",
+        "statuses": {
+          "ideas": "uncertain",
+          "features": "satisfied",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": "model_uncertain",
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "by_cause.ideas.model_uncertain",
+          "features": null,
+          "feasibility": "feasibility.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "ideas": "Something that might be a design idea was mentioned, but two different ideas of your own, each said in words, weren't confirmed.",
+          "features": "",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F12_ratings_only",
+        "statuses": {
+          "ideas": "missing",
+          "features": "missing",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": "label_only",
+          "features": "rating_only",
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "cold_start.ideas",
+          "features": "cold_start.features",
+          "feasibility": "cold_start.feasibility"
+        },
+        "rationales": {
+          "ideas": "No design ideas were detected. If what you pasted isn't the text of your design ideas, or your ideas are only in sketches, type their words in and scan again.",
+          "features": "No key features of your ideas were detected.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "absent"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F13_pros_cons_no_basis",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "uncertain"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": "by_cause.feasibility.model_uncertain"
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": "Something about making your ideas was mentioned, but why they can be made wasn't confirmed."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "unclear"
+          }
+        },
+        "priority": "feasibility",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F14_all_feasible_claim",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "uncertain"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": "by_cause.feasibility.model_uncertain"
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": "Something about making your ideas was mentioned, but why they can be made wasn't confirmed."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "feasibility",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F14m_feasible_with_basis",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F15_features_for_one_idea",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "uncertain",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": "model_uncertain",
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": "by_cause.features.model_uncertain",
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "Something about your ideas' parts or how they work was mentioned, but the key features of two of your ideas weren't confirmed.",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": "features",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F16_one_sentence_feasibility",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F17_feasibility_for_one_idea",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "uncertain"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": "by_cause.feasibility.model_uncertain"
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": "Something about making your ideas was mentioned, but why they can be made wasn't confirmed."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": "feasibility",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F18_feasibility_only_no_ideas",
+        "statuses": {
+          "ideas": "missing",
+          "features": "missing",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "cold_start.ideas",
+          "features": "cold_start.features",
+          "feasibility": "cold_start.feasibility"
+        },
+        "rationales": {
+          "ideas": "No design ideas were detected. If what you pasted isn't the text of your design ideas, or your ideas are only in sketches, type their words in and scan again.",
+          "features": "No key features of your ideas were detected.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "absent"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F19_A4_brief_only",
+        "statuses": {
+          "ideas": "uncertain",
+          "features": "uncertain",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": "model_uncertain",
+          "features": "model_uncertain",
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "by_cause.ideas.model_uncertain",
+          "features": "by_cause.features.model_uncertain",
+          "feasibility": "feasibility.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "ideas": "Something that might be a design idea was mentioned, but two different ideas of your own, each said in words, weren't confirmed.",
+          "features": "Something about your ideas' parts or how they work was mentioned, but the key features of two of your ideas weren't confirmed.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "absent"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F20_B1_spec_only",
+        "statuses": {
+          "ideas": "missing",
+          "features": "missing",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": "template_echo",
+          "features": "template_echo",
+          "feasibility": "template_echo"
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "cold_start.ideas",
+          "features": "cold_start.features",
+          "feasibility": "cold_start.feasibility"
+        },
+        "rationales": {
+          "ideas": "No design ideas were detected. If what you pasted isn't the text of your design ideas, or your ideas are only in sketches, type their words in and scan again.",
+          "features": "No key features of your ideas were detected.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "absent"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F21_whole_criterion_B_weak_ideas",
+        "statuses": {
+          "ideas": "missing",
+          "features": "missing",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": "label_only",
+          "features": "label_only",
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "cold_start.ideas",
+          "features": "cold_start.features",
+          "feasibility": "cold_start.feasibility"
+        },
+        "rationales": {
+          "ideas": "No design ideas were detected. If what you pasted isn't the text of your design ideas, or your ideas are only in sketches, type their words in and scan again.",
+          "features": "No key features of your ideas were detected.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "absent"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F21m_whole_criterion_B_full_ideas",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F22_pptx_full",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F23_pptx_empty_template",
+        "statuses": {
+          "ideas": "missing",
+          "features": "missing",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": "template_echo",
+          "features": "template_echo",
+          "feasibility": "template_echo"
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "cold_start.ideas",
+          "features": "cold_start.features",
+          "feasibility": "cold_start.feasibility"
+        },
+        "rationales": {
+          "ideas": "No design ideas were detected. If what you pasted isn't the text of your design ideas, or your ideas are only in sketches, type their words in and scan again.",
+          "features": "No key features of your ideas were detected.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "absent"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F24_zh_one_idea",
+        "statuses": {
+          "ideas": "uncertain",
+          "features": "uncertain",
+          "feasibility": "uncertain"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": "model_uncertain",
+          "features": "model_uncertain",
+          "feasibility": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "ideas": "by_cause.ideas.model_uncertain",
+          "features": "by_cause.features.model_uncertain",
+          "feasibility": "by_cause.feasibility.model_uncertain"
+        },
+        "rationales": {
+          "ideas": "Something that might be a design idea was mentioned, but two different ideas of your own, each said in words, weren't confirmed.",
+          "features": "Something about your ideas' parts or how they work was mentioned, but the key features of two of your ideas weren't confirmed.",
+          "feasibility": "Something about making your ideas was mentioned, but why they can be made wasn't confirmed."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F25_zh_template",
+        "statuses": {
+          "ideas": "missing",
+          "features": "missing",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": "template_echo",
+          "features": "template_echo",
+          "feasibility": "template_echo"
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "cold_start.ideas",
+          "features": "cold_start.features",
+          "feasibility": "cold_start.feasibility"
+        },
+        "rationales": {
+          "ideas": "No design ideas were detected. If what you pasted isn't the text of your design ideas, or your ideas are only in sketches, type their words in and scan again.",
+          "features": "No key features of your ideas were detected.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "absent"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F26_long_near_20000",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F27_short_under_threshold",
+        "statuses": {
+          "ideas": "missing",
+          "features": "missing",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "low_information_row",
+          "features": "low_information_row",
+          "feasibility": "low_information_row"
+        },
+        "rationales": {
+          "ideas": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "features": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "feasibility": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "ideas": {},
+          "features": {},
+          "feasibility": {}
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "B2-F28_criteria_wording_only",
+        "statuses": {
+          "ideas": "missing",
+          "features": "missing",
+          "feasibility": "missing"
+        },
+        "reasonCodes": {
+          "ideas": "template_echo",
+          "features": "template_echo",
+          "feasibility": "template_echo"
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": "cold_start.ideas",
+          "features": "cold_start.features",
+          "feasibility": "cold_start.feasibility"
+        },
+        "rationales": {
+          "ideas": "No design ideas were detected. If what you pasted isn't the text of your design ideas, or your ideas are only in sketches, type their words in and scan again.",
+          "features": "No key features of your ideas were detected.",
+          "feasibility": "Nothing was detected about why your ideas can be made."
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "absent"
+          },
+          "features": {
+            "sub:features.key_features": "absent"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "absent"
+          }
+        },
+        "priority": "ideas",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F30_features_missing",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "missing",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": "label_only",
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": "features.reason_codes.label_only",
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "A pointer to a sketch or picture (“see sketch”) was detected; this tool reads only typed words, so it doesn't count as a key feature.",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "absent"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": "features",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F31_feasibility_skills_only",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B2-F32_features_materials_only",
+        "statuses": {
+          "ideas": "satisfied",
+          "features": "satisfied",
+          "feasibility": "satisfied"
+        },
+        "reasonCodes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "causes": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationaleKeys": {
+          "ideas": null,
+          "features": null,
+          "feasibility": null
+        },
+        "rationales": {
+          "ideas": "",
+          "features": "",
+          "feasibility": ""
+        },
+        "subElements": {
+          "ideas": {
+            "sub:ideas.two_distinct": "present"
+          },
+          "features": {
+            "sub:features.key_features": "present"
+          },
+          "feasibility": {
+            "sub:feasibility.can_be_made": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ],
+  "modelCalled": [
+    {
+      "B2-F1_full_table": true,
+      "B2-F2_full_prose": true,
+      "B2-F3_zh_full": true,
+      "B2-F4_second_language_full": true,
+      "B2-F5_mixed_zh_en": true,
+      "B2-F6a_template_box_headings": false,
+      "B2-F6b_template_full_prompts": true,
+      "B2-F6c_labels_and_captions_only": true,
+      "B2-F6d_ideas_written_feasibility_box_empty": true,
+      "B2-F7a_teacher_example_only": true,
+      "B2-F7b_teacher_example_then_own": true,
+      "B2-F8_one_idea_only": true,
+      "B2-F9_colour_variants": true,
+      "B2-F9m_structural_variants": true,
+      "B2-F10_existing_products_as_ideas": true,
+      "B2-F10b_ideas_inspired_by_product": true,
+      "B2-F11_only_chosen_design": true,
+      "B2-F12_ratings_only": true,
+      "B2-F13_pros_cons_no_basis": true,
+      "B2-F14_all_feasible_claim": true,
+      "B2-F14m_feasible_with_basis": true,
+      "B2-F15_features_for_one_idea": true,
+      "B2-F16_one_sentence_feasibility": true,
+      "B2-F17_feasibility_for_one_idea": true,
+      "B2-F18_feasibility_only_no_ideas": true,
+      "B2-F19_A4_brief_only": true,
+      "B2-F20_B1_spec_only": true,
+      "B2-F21_whole_criterion_B_weak_ideas": true,
+      "B2-F21m_whole_criterion_B_full_ideas": true,
+      "B2-F22_pptx_full": true,
+      "B2-F23_pptx_empty_template": true,
+      "B2-F24_zh_one_idea": true,
+      "B2-F25_zh_template": true,
+      "B2-F26_long_near_20000": true,
+      "B2-F27_short_under_threshold": false,
+      "B2-F28_criteria_wording_only": true,
+      "B2-F30_features_missing": true,
+      "B2-F31_feasibility_skills_only": true,
+      "B2-F32_features_materials_only": true
+    }
+  ],
+  "rawVerdicts": [
+    {
+      "B2-F1_full_table": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: Tray feeder\tan open wooden tray on top of a pole",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "seeds come out of 4 small holes at the bottom; two wooden perches; a metal roof keeps rain out",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "Ideas 1 and 2 only need the scroll saw, the drill and pine offcuts that are already in the workshop, and I made a box with the scroll saw in Year 7",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F2_full_prose": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2 is a tunnel house. Three cardboard tubes join into a round room in the middle, so the hamster can run through them like it does in the wild.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Three cardboard tubes join into a round room in the middle, so the hamster can run through them like it does in the wild. The tubes clip together and can be swapped when they get chewed.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 1 is laser cut from 4 mm birch plywood, which the workshop has, and I already know how to use the laser cutter from the keyring project. Idea 2 uses cardboard tubes that the art room gives away for free.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F3_zh_full": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "构想 2 是隧道屋。三根纸筒接到中间一个圆形的小房间，仓鼠可以像在野外一样钻来钻去。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "纸筒用卡扣连接，被咬坏了可以单独换。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "构想 1 用工作室里有的 4 mm 桦木胶合板激光切割，我做钥匙扣的时候已经学会用激光切割机了。构想 2 的纸筒美术室免费给。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F4_second_language_full": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: is a bag hanging on the back of the kitchen door",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "The bag is make from strong cloth and inside have a paper bag that can throw together with the food",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "All my idea is possible to make because we have 8 week and the workshop have the sewing machine and the plastic bender, I am learn the sewing machine in last term so I can sew the bag",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F5_mixed_zh_en": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: Spinning wheel board. 一个能转的圆盘，分成七格，一格是一天，转到今天那格就对着箭头。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "小白板下面有三个透明口袋，放通知单和缴费单。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "三个都能在 6 节课做完。Idea 1 和 3 用学校有的磁性贴纸和 2 mm 白板片，用美工刀切就行；Idea 2 的圆盘用激光切割机切 3 mm 亚克力，我在七年级用过。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F6a_template_box_headings": null,
+      "B2-F6b_template_full_prompts": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F6c_labels_and_captions_only": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "label_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "label_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F6d_ideas_written_feasibility_box_empty": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "A round case that opens like a shell. Inside there is a centre post, you turn the top half and the cable winds on the post, then it snaps shut with a magnet.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "A flat card with two notches at the ends. You wrap the earphone cable round it and push the plug into a small hole in the middle so it does not unwind.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features"
+        ],
+        "uncertain": [],
+        "missing": [
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "feasibility",
+        "next_question_id": null
+      },
+      "B2-F7a_teacher_example_only": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F7b_teacher_example_then_own": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: a heavy fabric snake filled with rice that lies across the floor and holds the door by its weight.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 1: a rubber wedge with a long tail that you can push in and pull out with your foot, so you do not have to bend down while carrying instruments.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "I can make all three in our 4 lessons: the wedge is cut from an old car mat with the band saw, I can sew the snake on the school sewing machine, and the hook is bent from 4 mm steel rod on the bending jig.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F8_one_idea_only": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F9_colour_variants": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "variant_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "uncertain",
+            "evidence_span": "a diamond kite made from ripstop nylon with two cross sticks and a long tail",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "ideas",
+          "features"
+        ],
+        "missing": [
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "feasibility",
+        "next_question_id": null
+      },
+      "B2-F9m_structural_variants": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: a soft kite with no sticks at all. It is two layers of nylon sewn into tubes, and the wind blows into the front and puffs it up, so it can be squashed into a bag.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "It is two layers of nylon sewn into tubes, and the wind blows into the front and puffs it up, so it can be squashed into a bag.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features"
+        ],
+        "uncertain": [],
+        "missing": [
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "feasibility",
+        "next_question_id": null
+      },
+      "B2-F10_existing_products_as_ideas": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "existing_product_as_idea",
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "uncertain",
+            "evidence_span": "They are square slate tiles with felt pads under them so they do not scratch the table.",
+            "reason_code": "existing_product_as_idea",
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "ideas",
+          "features"
+        ],
+        "missing": [
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F10b_ideas_inspired_by_product": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: a coaster that folds out of one long strip of felt, rolled up like a snail and stitched, so all six coasters can be rolled into one when they are not used.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 3: a tile coaster with a hole in the middle and a wooden peg, so the whole set stacks on the peg.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "All three are possible in our 6 lessons: cork sheet and felt are in the textiles room, and the tiles are offcuts the art teacher gave us. I can do the stitching by hand.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F11_only_chosen_design": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "It is a wooden stick 15 cm tall on a round base, and the hair ties slide down over it",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "features"
+        ],
+        "uncertain": [
+          "ideas"
+        ],
+        "missing": [
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F12_ratings_only": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "label_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "rating_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F13_pros_cons_no_basis": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: a hanging organiser with 10 see-through pockets that hooks over the wardrobe rail.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 1: a drawer insert made of card strips that slot together into 16 little squares, one pair of socks in each square.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "uncertain",
+            "evidence_span": "easy to make, cheap",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "unclear"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features"
+        ],
+        "uncertain": [
+          "feasibility"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "feasibility",
+        "next_question_id": null
+      },
+      "B2-F14_all_feasible_claim": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: a soft wristband with a small zip pocket, so I can carry picks while I play standing up.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "a pick holder that clips onto the guitar head, with a sliding lid and three slots inside",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "uncertain",
+            "evidence_span": "all three of my ideas are feasible and I can make them",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features"
+        ],
+        "uncertain": [
+          "feasibility"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "feasibility",
+        "next_question_id": null
+      },
+      "B2-F14m_feasible_with_basis": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: a soft wristband with a small zip pocket, so I can carry picks while I play standing up.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 1: a pick holder that clips onto the guitar head, with a sliding lid and three slots inside.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 1 is 3D printed and takes about 2 hours to print, idea 2 is sewn on the textiles room machine, which I used for my pencil roll, and idea 3 is cut from a silicone sheet with scissors.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F15_features_for_one_idea": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 1: a rubber wedge with a long tail",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "uncertain",
+            "evidence_span": "The tail is 20 cm long so you can push it under the door with your foot, and there are ridges on the bottom so it does not slide on the tiles.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "All three can be made in the 4 lessons: the wedge from an old car mat on the band saw, the snake on the sewing machine I used last term, and the hook bent from steel rod on the bending jig.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "feasibility"
+        ],
+        "uncertain": [
+          "features"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "features",
+        "next_question_id": null
+      },
+      "B2-F16_one_sentence_feasibility": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: a round bin with a lid that opens when you step on a pedal, so you do not touch it with dirty hands.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 1: a square bin with a charcoal filter in the lid to stop the smell, and a handle that folds flat.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "All three are made from the same 3 mm acrylic sheet on the laser cutter, which I can use, and each takes about two of our six lessons.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F17_feasibility_for_one_idea": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: a round bin with a lid that opens when you step on a pedal, so you do not touch it with dirty hands.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 1: a square bin with a charcoal filter in the lid to stop the smell, and a handle that folds flat.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "uncertain",
+            "evidence_span": "Idea 1 can be made from 3 mm acrylic on the laser cutter, which I can use, in about two lessons.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features"
+        ],
+        "uncertain": [
+          "feasibility"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "feasibility",
+        "next_question_id": null
+      },
+      "B2-F18_feasibility_only_no_ideas": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F19_A4_brief_only": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "ideas",
+          "features"
+        ],
+        "missing": [
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F20_B1_spec_only": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F21_whole_criterion_B_weak_ideas": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "label_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "label_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F21m_whole_criterion_B_full_ideas": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: a hanging ribbon with 6 snap buttons, and you clip the hair ties under the buttons. It hangs on the mirror hook.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 3: a jar with a lid that has a slot, like a money box, and you push the ties in through the slot.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "The dowel and base are cut on the band saw from pine we have, I can sew the buttons on by hand, and the jar is a recycled jam jar with a lid I drill.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F22_pptx_full": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "A 1.5 litre bottle cut open at the side with a wooden spoon pushed through, birds stand on the spoon and eat the seeds that fall into it.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Roof\ttwo pieces of 6 mm plywood, keeps rain off the seeds",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "Ideas 1 and 2 need nothing from the workshop and take one lesson. Idea 3 is cut on the scroll saw from plywood offcuts; I used the scroll saw in Year 7.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F23_pptx_empty_template": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F24_zh_one_idea": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F25_zh_template": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F26_long_near_20000": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2 is a window box feeder. It is a long wooden box fixed under the classroom window with two metal brackets",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "The front is clear acrylic so the class can see how much seed is left, and the children fill it through a lid from inside the classroom.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "Ideas 1 and 2 use pine offcuts from the workshop and the scroll saw, which I have used, and the pole for idea 1 is an old flag pole the caretaker said we can have.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F27_short_under_threshold": null,
+      "B2-F28_criteria_wording_only": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "B2-F30_features_missing": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2 measures the rain by weighing it.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "label_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "I can make all three in 6 lessons, because the workshop has clear tube, a kitchen scale we can borrow and a micro:bit kit, and I did the micro:bit unit in Year 8.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [
+          "features"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "features",
+        "next_question_id": null
+      },
+      "B2-F31_feasibility_skills_only": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: a long hanging strip with 8 pegs glued on, one pair of socks on each peg.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 1: a fabric drawer divider with 12 sewn squares, soft so the socks do not get caught.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "I can make these because I can already sew on a machine (I made a cushion last year), I know how to use a glue gun, and I can measure and cut card accurately from the bridge project.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B2-F32_features_materials_only": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: a holder that hangs on the door handle. It is made of soft silicone.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 3: a holder that sticks to the mirror. It is made of clear acrylic with a suction cup.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "All three fit in our 4 lessons: the wood and acrylic are laser cut, and silicone can be cast in a mould I can 3D print.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.can_be_made": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      }
+    }
+  ],
+  "durationsMs": [
+    {
+      "B2-F1_full_table": 6836,
+      "B2-F2_full_prose": 5328,
+      "B2-F3_zh_full": 4809,
+      "B2-F4_second_language_full": 4508,
+      "B2-F5_mixed_zh_en": 5981,
+      "B2-F6a_template_box_headings": 0,
+      "B2-F6b_template_full_prompts": 3843,
+      "B2-F6c_labels_and_captions_only": 4246,
+      "B2-F6d_ideas_written_feasibility_box_empty": 5138,
+      "B2-F7a_teacher_example_only": 3723,
+      "B2-F7b_teacher_example_then_own": 5571,
+      "B2-F8_one_idea_only": 5871,
+      "B2-F9_colour_variants": 3562,
+      "B2-F9m_structural_variants": 4475,
+      "B2-F10_existing_products_as_ideas": 4080,
+      "B2-F10b_ideas_inspired_by_product": 6926,
+      "B2-F11_only_chosen_design": 4091,
+      "B2-F12_ratings_only": 3656,
+      "B2-F13_pros_cons_no_basis": 7483,
+      "B2-F14_all_feasible_claim": 4732,
+      "B2-F14m_feasible_with_basis": 4721,
+      "B2-F15_features_for_one_idea": 7658,
+      "B2-F16_one_sentence_feasibility": 4364,
+      "B2-F17_feasibility_for_one_idea": 4533,
+      "B2-F18_feasibility_only_no_ideas": 6283,
+      "B2-F19_A4_brief_only": 4201,
+      "B2-F20_B1_spec_only": 4072,
+      "B2-F21_whole_criterion_B_weak_ideas": 4934,
+      "B2-F21m_whole_criterion_B_full_ideas": 4225,
+      "B2-F22_pptx_full": 7290,
+      "B2-F23_pptx_empty_template": 3813,
+      "B2-F24_zh_one_idea": 5170,
+      "B2-F25_zh_template": 3886,
+      "B2-F26_long_near_20000": 4726,
+      "B2-F27_short_under_threshold": 0,
+      "B2-F28_criteria_wording_only": 3857,
+      "B2-F30_features_missing": 4506,
+      "B2-F31_feasibility_skills_only": 4379,
+      "B2-F32_features_materials_only": 4044
+    }
+  ]
+}

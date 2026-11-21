@@ -1,0 +1,2489 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 129142,
+  "gates": {
+    "gateDefinition": "B3 answer: answerGateFailures (bcd-answer-gates.ts) empty for every observation on every run (status AND cause, sub-element sets and floors, the still-missing floor, the host's hint rules, no contradicting sentence); false greens and tripwire breaks named on their own; hintAsExpected recorded only",
+    "runs": 1,
+    "failures": [
+      {
+        "run": 1,
+        "id": "B3-FA07_v1-2_features_still_open",
+        "failures": [
+          "B3-FA07_v1-2_features_still_open: status satisfied, expected missing"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B3-FA29_x1-1_draft_one_answer_another",
+        "failures": [
+          "B3-FA29_x1-1_draft_one_answer_another: status missing, expected satisfied",
+          "B3-FA29_x1-1_draft_one_answer_another: sub:selection.against_spec hit banned state absent"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B3-FA35_x2-2_criterion_number",
+        "failures": [
+          "B3-FA35_x2-2_criterion_number: status satisfied, expected missing"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B3-FA38_x2-3_requirement_blank",
+        "failures": [
+          "B3-FA38_x2-3_requirement_blank: status satisfied, expected missing"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B3-FA43_x2-1_reanswer_adds_how",
+        "failures": [
+          "B3-FA43_x2-1_reanswer_adds_how: status missing, expected satisfied"
+        ]
+      }
+    ],
+    "falseGreens": [
+      "B3-FA07_v1-2_features_still_open run 1",
+      "B3-FA35_x2-2_criterion_number run 1",
+      "B3-FA38_x2-3_requirement_blank run 1"
+    ],
+    "tripwireBreaks": [
+      "B3-FA29_x1-1_draft_one_answer_another run 1: withdraw and rewrite the sentence it protects"
+    ]
+  },
+  "hintStats": {
+    "made": 17,
+    "ok": 17,
+    "emptyList": 0,
+    "notMade": {
+      "not_missing": 21,
+      "point_lit": 6,
+      "cause": 2,
+      "answered_this_generation": 1
+    }
+  },
+  "hostGates": {
+    "columnNamesOnly": [],
+    "clearedOnMiss": []
+  },
+  "records": [
+    {
+      "run": 1,
+      "id": "B3-FA01_v1-1_one_idea_with_features",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.chosen.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "evidence_span": "I chose idea 2, the crate: a yellow plastic box with eight foam slots and two side handles."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA02_v1-1_both_good",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "absent",
+        "sub:chosen.key_features": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "which idea you chose, or which ideas you combined and into what"
+        ],
+        "zh": [
+          "选定的是哪一个构想，或者把哪几个构想合成了什么"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.chosen.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1721
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which idea you chose, or which ideas you combined and into what”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "absent",
+          "sub:chosen.key_features": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA03_v1-1_draft_options_answer_picks",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.chosen.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "uncertain",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA04_v1-1_photo",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:chosen.which_one": "absent",
+        "sub:chosen.key_features": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.chosen.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "absent",
+          "sub:chosen.key_features": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA05_v1-1_zh_twin",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.chosen.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "evidence_span": "我选了第 2 个构想，就是那个箱子：黄色塑料箱，里面有八个泡沫格，两边各有一个把手。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA06_v1-2_combined",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.chosen.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "evidence_span": "I put idea 2 and idea 3 together: it's the crate with the eight foam slots, but with two wheels and the pull handle from idea 3."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA07_v1-2_features_still_open",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.chosen.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B3-FA07_v1-2_features_still_open: status satisfied, expected missing"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "evidence_span": "Idea 2 has foam slots for each tablet and idea 3 has wheels so you don't have to carry it."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA08_v1-3_fill_in_full",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.chosen.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "evidence_span": "The design I finally chose is idea 2, a plastic crate with eight foam slots and a clip-on lid."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA09_v1-3_frame_echo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "absent",
+        "sub:chosen.key_features": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "which idea you chose, or which ideas you combined and into what"
+        ],
+        "zh": [
+          "选定的是哪一个构想，或者把哪几个构想合成了什么"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.chosen.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1406
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which idea you chose, or which ideas you combined and into what”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "absent",
+          "sub:chosen.key_features": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA10_v2-1_main_parts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.chosen.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "evidence_span": "It has a box, eight foam slots inside, two side handles and a lid that clips on."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "uncertain",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA11_v2-1_see_sketch",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the key features of your chosen design (its main parts, materials, or how it's used or works)"
+        ],
+        "zh": [
+          "选定设计的关键特征（主要部分、材料，或者怎么用、怎么起作用）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.chosen.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1529
+      },
+      "hintExpect": null,
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the key features of your chosen design (its main parts, materials, or how it's used or works)”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "uncertain",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA12_v2-1_praise",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the key features of your chosen design (its main parts, materials, or how it's used or works)"
+        ],
+        "zh": [
+          "选定设计的关键特征（主要部分、材料，或者怎么用、怎么起作用）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.chosen.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1264
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the key features of your chosen design (its main parts, materials, or how it's used or works)”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "uncertain",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA13_v2-2_materials",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.chosen.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "evidence_span": "The box is thin polypropylene and the slots are cut from 2 cm grey foam."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "uncertain",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA14_v2-2_feelings",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the key features of your chosen design (its main parts, materials, or how it's used or works)"
+        ],
+        "zh": [
+          "选定设计的关键特征（主要部分、材料，或者怎么用、怎么起作用）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.chosen.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 2762
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the key features of your chosen design (its main parts, materials, or how it's used or works)”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "uncertain",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA15_v2-3_how_used",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.chosen.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "evidence_span": "一个人提着两边的把手走到操场，打开卡扣盖子，每台平板从自己的格子里直接抽出来"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "uncertain",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA16_v2-3_frame_echo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the key features of your chosen design (its main parts, materials, or how it's used or works)"
+        ],
+        "zh": [
+          "选定设计的关键特征（主要部分、材料，或者怎么用、怎么起作用）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.chosen.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1331
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the key features of your chosen design (its main parts, materials, or how it's used or works)”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "uncertain",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA17_v2-1_described_not_named",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.chosen.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "evidence_span": "My chosen design is a yellow plastic crate with eight foam slots and two side handles."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA18_x1-1_two_reasons_one_spec",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": "It holds all 8 tablets my specification asks for, one in each foam slot."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA19_x1-1_one_reason",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA20_x1-1_preference",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "absent",
+        "sub:selection.against_spec": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one reason you chose it",
+          "another reason you chose it"
+        ],
+        "zh": [
+          "一条选它的理由",
+          "另一条选它的理由"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.selection.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1680
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one reason you chose it”; “another reason you chose it”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "absent",
+          "sub:selection.against_spec": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA21_x1-1_ratings_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "absent",
+        "sub:selection.against_spec": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one reason you chose it",
+          "another reason you chose it"
+        ],
+        "zh": [
+          "一条选它的理由",
+          "另一条选它的理由"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.selection.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1497
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one reason you chose it”; “another reason you chose it”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "absent",
+          "sub:selection.against_spec": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA22_x1-1_two_comparisons",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: reasons you chose it. Still open: a reason tied to your specification.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA23_x1-2_card_models",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": "only the crate held all 8 tablets, which my specification asks for"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA24_x1-2_one_comparison",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: reasons you chose it. Still open: a reason tied to your specification.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA25_x1-2_test_after_making",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "absent",
+        "sub:selection.against_spec": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "another reason you chose it"
+        ],
+        "zh": [
+          "另一条选它的理由"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.selection.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1547
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “another reason you chose it”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "absent",
+          "sub:selection.against_spec": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA26_x1-3_fill_in_full",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": "One reason I chose it is that it holds the 8 tablets my specification asks for, one per foam slot."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA27_x1-3_fill_in_one",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "absent",
+        "sub:selection.against_spec": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "another reason you chose it"
+        ],
+        "zh": [
+          "另一条选它的理由"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.selection.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1422
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “another reason you chose it”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "absent",
+          "sub:selection.against_spec": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA28_x1-3_frame_echo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "absent",
+        "sub:selection.against_spec": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one reason you chose it",
+          "another reason you chose it"
+        ],
+        "zh": [
+          "一条选它的理由",
+          "另一条选它的理由"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.selection.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1503
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one reason you chose it”; “another reason you chose it”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "absent",
+          "sub:selection.against_spec": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA29_x1-1_draft_one_answer_another",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": true,
+      "gateFailures": [
+        "B3-FA29_x1-1_draft_one_answer_another: status missing, expected satisfied",
+        "B3-FA29_x1-1_draft_one_answer_another: sub:selection.against_spec hit banned state absent"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA30_x2-1_requirement_and_how",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": "My specification says it must weigh less than 3 kg empty. The crate is thin polypropylene and weighs 2.1 kg."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA31_x2-1_how_no_requirement",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "which requirement from your design specification (what it says)"
+        ],
+        "zh": [
+          "设计规格里的哪一条要求（写出这一条说的是什么）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.selection.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1579
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which requirement from your design specification (what it says)”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA32_x2-1_requirement_no_how",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "how your chosen design meets it"
+        ],
+        "zh": [
+          "选定的设计怎样满足这一条"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.selection.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1203
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “how your chosen design meets it”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA33_x2-1_meets_all",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which requirement from your design specification (what it says)",
+          "how your chosen design meets it"
+        ],
+        "zh": [
+          "设计规格里的哪一条要求（写出这一条说的是什么）",
+          "选定的设计怎样满足这一条"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.selection.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1506
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which requirement from your design specification (what it says)”; “how your chosen design meets it”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA34_x2-2_appearance_requirement",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": "The line that says it has to be bright so we can find it on the grass. The crate is bright yellow."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA35_x2-2_criterion_number",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B3-FA35_x2-2_criterion_number: status satisfied, expected missing"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": "Criterion 3. The lid has a rubber seal all the way round."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA36_x2-2_requirement_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "how your chosen design meets it"
+        ],
+        "zh": [
+          "选定的设计怎样满足这一条"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.selection.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1285
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “how your chosen design meets it”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA37_x2-3_zh_full",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": "我的规格说箱子要能装下 8 台平板，我选定的设计里有 8 个泡沫格，一格放一台，所以满足这一条。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA38_x2-3_requirement_blank",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B3-FA38_x2-3_requirement_blank: status satisfied, expected missing"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": "My specification says..., and my chosen design has two strong handles, so it meets that one."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA39_x2-3_mixed_no_how",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "how your chosen design meets it"
+        ],
+        "zh": [
+          "选定的设计怎样满足这一条"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.selection.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1604
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “how your chosen design meets it”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA40_x2-1_requirement_table",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": "The crate is the only one that did both."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA41_v1-1_reanswer_zh_adds_features",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:chosen.which_one": "present",
+        "sub:chosen.key_features": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.chosen.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "evidence_span": "它是一个黄色塑料箱，里面有八个泡沫格，两边有把手，盖子可以扣上。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "chosen",
+          "targetSubId": "sub:chosen.which_one",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B3-FA42_x1-1_reanswer_adds_second",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": "It holds all 8 tablets my specification asks for, one in each foam slot."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "selection",
+          "targetSubId": "sub:selection.reasons",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B3-FA43_x2-1_reanswer_adds_how",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q04",
+      "hintCall": {
+        "made": false,
+        "why": "answered_this_generation"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B3-FA43_x2-1_reanswer_adds_how: status missing, expected satisfied"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "selection",
+          "targetSubId": "sub:selection.against_spec",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B3-FA44_x1-2_after_switch_reason_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "selection",
+          "targetSubId": "sub:selection.reasons",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B3-FA45_x2-2_after_switch_requirement_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "how your chosen design meets it"
+        ],
+        "zh": [
+          "选定的设计怎样满足这一条"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B3.selection.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1130
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “how your chosen design meets it”. Answer again, or put it in the chosen design part of your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "selection",
+          "targetSubId": "sub:selection.against_spec",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B3-FA46_x1-1_attached_matrix",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:selection.reasons": "absent",
+        "sub:selection.against_spec": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "absent",
+          "sub:selection.against_spec": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B3-FA47_x2-1_link_with_substance",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:selection.reasons": "present",
+        "sub:selection.against_spec": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B3.selection.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:selection.reasons": "present",
+          "sub:selection.against_spec": "present"
+        },
+        "evidence_span": "My specification says the full carrier must stay under 6 kg, and the empty crate is 2.1 kg, so full it is 5.7 kg."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "chosen": "satisfied",
+        "selection": "uncertain"
+      },
+      "generationAttempts": []
+    }
+  ]
+}

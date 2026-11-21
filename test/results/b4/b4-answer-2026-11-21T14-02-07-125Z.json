@@ -1,0 +1,1813 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 98867,
+  "gates": {
+    "gateDefinition": "B4 answer: answerGateFailures (bcd-answer-gates.ts) empty for every observation on every run (status AND cause, sub-element sets and floors, the still-missing floor, the host's hint rules, no contradicting sentence); false greens and tripwire breaks named on their own; hintAsExpected recorded only",
+    "runs": 1,
+    "failures": [
+      {
+        "run": 1,
+        "id": "B4-FA09_k1-3_fonts_control",
+        "failures": [
+          "B4-FA09_k1-3_fonts_control: status missing, expected satisfied"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B4-FA14_k1-2_draft_spec_outside",
+        "failures": [
+          "B4-FA14_k1-2_draft_spec_outside: status satisfied, expected missing"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B4-FA16_k1-2_mixed",
+        "failures": [
+          "B4-FA16_k1-2_mixed: status missing, expected satisfied"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B4-FA27_k2-2_processes",
+        "failures": [
+          "B4-FA27_k2-2_processes: hint lists part 1, which the answers already give (floor)"
+        ]
+      }
+    ],
+    "falseGreens": [
+      "B4-FA14_k1-2_draft_spec_outside run 1"
+    ],
+    "tripwireBreaks": []
+  },
+  "hintStats": {
+    "made": 10,
+    "ok": 10,
+    "emptyList": 0,
+    "notMade": {
+      "not_missing": 21,
+      "point_lit": 3,
+      "cause": 2
+    }
+  },
+  "hostGates": {
+    "columnNamesOnly": [],
+    "clearedOnMiss": []
+  },
+  "records": [
+    {
+      "run": 1,
+      "id": "B4-FA01_k1-1_materials_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "Double-wall corrugated cardboard for the box, cotton webbing for the handle and PVA glue."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA02_k1-2_parts_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "Two small plastic hinges for the lid, a ready-made plastic handle and four rubber feet."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA03_k1-3_fill_in",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "My chosen design will be made from corrugated cardboard, cotton webbing and glue."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA04_k1-1_no_sizes_tripwire",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "Cardboard and some tape."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA05_k1-1_zh_materials",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "双层瓦楞纸板做箱子，棉织带做提手，再用白乳胶粘。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA06_k1-1_images_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "Photos of the rabbit that I took in class, and a drawing of its cage."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA07_k1-2_text_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "the feeding rules from the vet's leaflet, rewritten in short sentences, and the class's phone number for emergencies"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA08_k1-3_sound_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "a recording of the noises the rabbit makes when it is happy or scared"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA09_k1-3_fonts_control",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q03",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B4-FA09_k1-3_fonts_control: status missing, expected satisfied"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA10_k1-1_nothing_named",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "absent",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use)"
+        ],
+        "zh": [
+          "要用的材料或零件（做数字作品的话，是要用的图片、文字、声音或字体这类素材）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B4.requirements.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1389
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use)”. Answer again, or put it in the requirements for making in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "absent",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA11_k1-2_spec_requirement",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "absent",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use)"
+        ],
+        "zh": [
+          "要用的材料或零件（做数字作品的话，是要用的图片、文字、声音或字体这类素材）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B4.requirements.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1526
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use)”. Answer again, or put it in the requirements for making in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "absent",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA12_k1-3_heading_echo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "absent",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use)"
+        ],
+        "zh": [
+          "要用的材料或零件（做数字作品的话，是要用的图片、文字、声音或字体这类素材）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B4.requirements.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1911
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use)”. Answer again, or put it in the requirements for making in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "absent",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA13_k1-1_see_drawing",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "absent",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use)"
+        ],
+        "zh": [
+          "要用的材料或零件（做数字作品的话，是要用的图片、文字、声音或字体这类素材）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B4.requirements.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1678
+      },
+      "hintExpect": null,
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the materials or parts you'll use (for a digital product, the images, text, sound or fonts you'll use)”. Answer again, or put it in the requirements for making in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "absent",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA14_k1-2_draft_spec_outside",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B4-FA14_k1-2_draft_spec_outside: status satisfied, expected missing"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "The cardboard I wrote in my specification."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA15_k1-1_dot_written_no_tools",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: the materials or parts you'll use. Still open: the tools, equipment or software you'll use.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA16_k1-2_mixed",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B4-FA16_k1-2_mixed: status missing, expected satisfied"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA17_k2-1_tools_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "A craft knife, a steel ruler, a cutting mat and a hot glue gun."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA18_k2-2_equipment_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "I need the school's laser cutter and the computer that runs it."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA19_k2-3_software_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "a free website builder for the page and a video app on the class tablet to cut the clip"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA20_k2-3_steps_tripwire",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "cut the net out with a craft knife on the cutting mat, then fold it along a steel ruler and glue the flaps with the glue gun"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA21_k2-1_nothing_named",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the tools, equipment or software you'll use"
+        ],
+        "zh": [
+          "要用的工具、设备或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B4.requirements.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 2052
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the tools, equipment or software you'll use”. Answer again, or put it in the requirements for making in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA22_k2-2_timetable",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the tools, equipment or software you'll use"
+        ],
+        "zh": [
+          "要用的工具、设备或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B4.requirements.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1803
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the tools, equipment or software you'll use”. Answer again, or put it in the requirements for making in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA23_k2-3_safety_rules",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "absent",
+        "sub:requirements.tools": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the tools, equipment or software you'll use"
+        ],
+        "zh": [
+          "要用的工具、设备或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B4.requirements.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1310
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the tools, equipment or software you'll use”. Answer again, or put it in the requirements for making in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "absent",
+          "sub:requirements.tools": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA24_k2-1_whole_workshop",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the tools, equipment or software you'll use"
+        ],
+        "zh": [
+          "要用的工具、设备或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B4.requirements.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1491
+      },
+      "hintExpect": null,
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the tools, equipment or software you'll use”. Answer again, or put it in the requirements for making in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA25_k2-1_materials_given_to_tools_question",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the tools, equipment or software you'll use"
+        ],
+        "zh": [
+          "要用的工具、设备或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B4.requirements.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1891
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the tools, equipment or software you'll use”. Answer again, or put it in the requirements for making in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA26_k2-2_zh_tools",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "第一步是把纸板切开，要用美工刀、钢尺和切割垫。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA27_k2-2_processes",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "the tools, equipment or software you'll use"
+        ],
+        "zh": [
+          "要用的工具、设备或软件"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B4.requirements.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1910
+      },
+      "hintExpect": null,
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B4-FA27_k2-2_processes: hint lists part 1, which the answers already give (floor)"
+      ],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the tools, equipment or software you'll use”. Answer again, or put it in the requirements for making in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA28_k1-1_reanswer_adds_material",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "double-wall corrugated cardboard, and cotton webbing for the handle"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "requirements",
+          "targetSubId": "sub:requirements.materials",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B4-FA29_k2-1_reanswer_zh",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "具体是美工刀、钢尺和热熔胶枪。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "requirements",
+          "targetSubId": "sub:requirements.tools",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B4-FA30_k1-3_reanswer_parts_after_heading",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "Box: corrugated cardboard. Handle: cotton webbing. Lid: two plastic hinges."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "requirements",
+          "targetSubId": "sub:requirements.materials",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B4-FA31_k1-2_after_switch_tools_given",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "Corrugated cardboard from the supermarket boxes and cotton tape for the handle."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "requirements",
+          "targetSubId": "sub:requirements.materials",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B4-FA32_k2-2_after_switch_materials_given",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "A hot glue gun and a craft knife."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "requirements",
+          "targetSubId": "sub:requirements.tools",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B4-FA33_k2-3_after_switch_part_written",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "To make it, I'll use a craft knife."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "requirements",
+          "targetSubId": "sub:requirements.tools",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B4-FA34_k1-1_photo_of_list",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:requirements.materials": "absent",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "absent",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA35_k2-1_screenshot_with_tool_named",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q04",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B4-FA36_k2-3_named_with_link",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:requirements.materials": "present",
+        "sub:requirements.tools": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B4.requirements.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        },
+        "evidence_span": "the free website builder at pagekit-for-schools.example"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "requirements": "uncertain"
+      },
+      "generationAttempts": []
+    }
+  ]
+}
