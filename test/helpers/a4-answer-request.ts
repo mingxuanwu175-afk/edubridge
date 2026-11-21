@@ -24,12 +24,21 @@ export function a4FirstCheckpoint(): string {
  * satisfied. Built any other way, "the next card is this question again" never
  * holds, and the still-missing path is never reached.
  */
-export function a4KnownStatuses(pointId: string): Record<string, PointStatus> {
+export function a4KnownStatuses(pointId: string, fixtureId?: string): Record<string, PointStatus> {
   if (pointId === a4FirstCheckpoint()) return {};
-  return Object.fromEntries(
+  const statuses: Record<string, PointStatus> = Object.fromEntries(
     pack().criterion.checkpoints.filter((c) => c.id !== pointId).map((c) => [c.id, "satisfied" as PointStatus])
   );
+  // Declared one by one (the architect's ruling, 2026-11-13): these exams' drafts
+  // state no finding, so the request a real client would send says findings is
+  // missing. Filling it "satisfied" for the start-here trick misrepresented them
+  // and kept anchor_veto from ever being exercised.
+  if (fixtureId && FINDINGS_MISSING.has(fixtureId)) statuses.findings = "missing";
+  return statuses;
 }
+
+/** A4 exams whose request carries findings as missing (see a4KnownStatuses). */
+export const FINDINGS_MISSING = new Set<string>(["A4-FA26_m1-1_meaning_no_finding"]);
 
 /** A question's primary target, from the bank. */
 export function a4PrimaryTarget(questionId: string): string {
@@ -106,7 +115,7 @@ export function a4AnswerRequest(f: A4AnswerFixture): AnswerRequest {
     targetLabels: {},
     priorAnswers: (f.priorAnswers ?? []).map((p) => ({ questionId: p.questionId, text: p.text })),
     boardSubElements: { [f.pointId]: f.board ?? {} },
-    knownStatuses: a4KnownStatuses(f.pointId),
+    knownStatuses: a4KnownStatuses(f.pointId, f.id),
     targetSubId: a4PrimaryTarget(f.questionId),
     generationAttempts: a4GenerationAttempts(f),
     questionHistory: a4QuestionHistory(f),

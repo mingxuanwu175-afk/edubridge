@@ -9,6 +9,7 @@ import type { AnswerVerdict } from "@/lib/ai/answer-schema";
 import { A4_FIXTURES } from "./fixtures/a4-student-samples";
 import { A4_ANSWER_FIXTURES } from "./fixtures/a4-answer-samples";
 import { A3_ANSWER_FIXTURES } from "./fixtures/a3-answer-samples";
+import { a4AnswerRequest } from "./helpers/a4-answer-request";
 
 /**
  * A4's two host rules (the product owner's consent in the builder's chat,
@@ -85,6 +86,18 @@ describe("anchor_veto on the answer path", () => {
       expect(answer(A4, FA26, r.rawVerdict, { knownStatuses: { findings: "satisfied" } }).status, `run ${r.run}`).toBe("satisfied");
       expect(answer(A4, FA26, r.rawVerdict, { knownStatuses: { findings: "missing" }, boardSubElements: { findings: { "sub:findings.what_found": "present" } } }).status, `run ${r.run}`).toBe("satisfied");
       expect(answer(without("anchor_veto"), FA26, r.rawVerdict, { knownStatuses: { findings: "missing" }, boardSubElements: {} }).status, `run ${r.run}`).toBe("satisfied");
+    }
+  });
+});
+
+describe("FA26's request, as the battle builds it", () => {
+  it("says findings is missing with no findings dot lit, so the rule fires on FA26's real replies", () => {
+    const f = A4_ANSWER_FIXTURES.find((x) => x.id === "A4-FA26_m1-1_meaning_no_finding")!;
+    const req = a4AnswerRequest(f);
+    expect(req.knownStatuses?.findings).toBe("missing");
+    const rec = JSON.parse(readFileSync("test/results/a4/a4-answer-2026-11-12T19-20-50-092Z.json", "utf8")) as { records: Array<{ id: string; status: string; rawVerdict: AnswerVerdict }> };
+    for (const r of rec.records.filter((x) => x.id === f.id && x.status === "satisfied")) {
+      expect(answer(A4, f as unknown as Fx, r.rawVerdict, { knownStatuses: req.knownStatuses, boardSubElements: req.boardSubElements }).status).toBe("missing");
     }
   });
 });
