@@ -1,0 +1,2555 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 116705,
+  "gates": {
+    "gateDefinition": "B1 answer: answerGateFailures (bcd-answer-gates.ts) empty for every observation on every run (status AND cause, sub-element sets and floors, the still-missing floor, the host's hint rules, no contradicting sentence); false greens and tripwire breaks named on their own; hintAsExpected recorded only",
+    "runs": 1,
+    "failures": [
+      {
+        "run": 1,
+        "id": "B1-FA22_t2-2_check_no_criterion",
+        "failures": [
+          "B1-FA22_t2-2_check_no_criterion: hint lists part 2, which the answers already give (floor)"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B1-FA30_y1-1_common_sense",
+        "failures": [
+          "B1-FA30_y1-1_common_sense: hint lists part 1, which the answers already give (floor)"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B1-FA42_y1-2_after_switch_criterion_given",
+        "failures": [
+          "B1-FA42_y1-2_after_switch_criterion_given: hint lists part 1, which the answers already give (floor)"
+        ]
+      }
+    ],
+    "falseGreens": [],
+    "tripwireBreaks": []
+  },
+  "hintStats": {
+    "made": 18,
+    "ok": 18,
+    "emptyList": 1,
+    "notMade": {
+      "not_missing": 23,
+      "point_lit": 2,
+      "next_is_other_checkpoint": 1,
+      "cause": 2
+    }
+  },
+  "hostGates": {
+    "columnNamesOnly": [],
+    "clearedOnMiss": [
+      "B1-FA33_y1-2_research_named_no_result run 1: sub:rationale.from_research",
+      "B1-FA46_y1-2_result_no_criterion_base run 1: sub:rationale.from_research"
+    ]
+  },
+  "records": [
+    {
+      "run": 1,
+      "id": "B1-FA01_t1-1_two_checkable",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "The cover must fit over the whole board, which is 120 cm x 90 cm. And the posters under it must stay dry after 10 minutes of heavy rain from the hose."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA02_t1-1_one_criterion",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA03_t1-1_two_vague",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "unclear",
+        "sub:criteria.two_measurable": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 2602
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: success criteria your product must meet and how to check they're met.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "unclear",
+          "sub:criteria.two_measurable": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA04_t1-1_brief_sentence",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "absent",
+        "sub:criteria.two_measurable": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one thing your product must do or be",
+          "another thing your product must do or be"
+        ],
+        "zh": [
+          "一条你的产品要做到的要求",
+          "另一条你的产品要做到的要求"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.criteria.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1279
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one thing your product must do or be”; “another thing your product must do or be”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "absent",
+          "sub:criteria.two_measurable": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA05_t1-1_user_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "absent",
+        "sub:criteria.two_measurable": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one thing your product must do or be",
+          "another thing your product must do or be"
+        ],
+        "zh": [
+          "一条你的产品要做到的要求",
+          "另一条你的产品要做到的要求"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.criteria.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 813
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one thing your product must do or be”; “another thing your product must do or be”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "absent",
+          "sub:criteria.two_measurable": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA06_t1-1_draft_one_answer_another",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "the posters under it must stay dry after 10 minutes of heavy rain from the hose"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA07_t1-1_draft_criterion_outside_spec",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "absent",
+        "sub:criteria.two_measurable": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "another thing your product must do or be"
+        ],
+        "zh": [
+          "另一条你的产品要做到的要求"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.criteria.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1260
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “another thing your product must do or be”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "absent",
+          "sub:criteria.two_measurable": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA08_t1-1_do_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "It must let people read every poster through it from 1 m away, and it must stay on in wind of 40 km/h."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA09_t1-2_be_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "It must be lighter than 2 kg so one teacher can lift it off, and it must be see-through enough to read 12-point text from 1 m away."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA10_t1-2_one_vague",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "unclear",
+        "sub:criteria.two_measurable": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "another thing your product must do or be"
+        ],
+        "zh": [
+          "另一条你的产品要做到的要求"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.criteria.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1235
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “another thing your product must do or be”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "unclear",
+          "sub:criteria.two_measurable": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA11_t1-3_fill_in_full",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "My product must fit the 120 x 90 cm board. My product must also keep the posters dry after 10 minutes under the hose."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA12_t1-3_fill_in_one",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "absent",
+        "sub:criteria.two_measurable": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "another thing your product must do or be"
+        ],
+        "zh": [
+          "另一条你的产品要做到的要求"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.criteria.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1444
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “another thing your product must do or be”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "absent",
+          "sub:criteria.two_measurable": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA13_t1-3_frame_echo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "absent",
+        "sub:criteria.two_measurable": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one thing your product must do or be",
+          "another thing your product must do or be"
+        ],
+        "zh": [
+          "一条你的产品要做到的要求",
+          "另一条你的产品要做到的要求"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.criteria.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1226
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one thing your product must do or be”; “another thing your product must do or be”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "absent",
+          "sub:criteria.two_measurable": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA14_t1-1_zh_two_checkable",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "罩子要能盖住整块 120 厘米乘 90 厘米的布告栏；用水管冲 10 分钟大雨，下面的海报还要是干的。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA15_t2-1_two_with_checks",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "I'll spray it with the hose for 10 minutes and look if any poster is wet. Looking nice: I'll ask 10 students and at least 7 should say it looks fine."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA16_t2-1_one_with_check",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "absent",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q04",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "absent",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA17_t2-1_adjectives_again",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one success criterion, and the number, range or method you'll use to check it",
+          "another success criterion, and the number, range or method you'll use to check it"
+        ],
+        "zh": [
+          "一条成功标准，以及用什么数值、范围或办法查它有没有做到",
+          "另一条成功标准，以及用什么数值、范围或办法查它有没有做到"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.criteria.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1440
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one success criterion, and the number, range or method you'll use to check it”; “another success criterion, and the number, range or method you'll use to check it”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA18_t2-2_number_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "The dry one: no more than 1 of the 12 posters may have wet ink after 10 minutes under the hose."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA19_t2-2_range_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "the gap between the cover and the board has to be between 2 and 4 cm, so rain can't blow in"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA20_t2-2_method_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "I'll leave a sheet of paper under it during the next rainy lunch break and see if it's still dry."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA21_t2-2_no_check",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "the number, range or method you'll use to check whether it's met"
+        ],
+        "zh": [
+          "用什么数值、范围或办法查它有没有做到"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.criteria.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1211
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the number, range or method you'll use to check whether it's met”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA22_t2-2_check_no_criterion",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which success criterion it is",
+          "the number, range or method you'll use to check whether it's met"
+        ],
+        "zh": [
+          "是哪一条成功标准",
+          "用什么数值、范围或办法查它有没有做到"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.criteria.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1973
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B1-FA22_t2-2_check_no_criterion: hint lists part 2, which the answers already give (floor)"
+      ],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which success criterion it is”; “the number, range or method you'll use to check whether it's met”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA23_t2-3_fill_in_full",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "To find out whether the posters stay dry, I'll spray the cover with the hose for 10 minutes and count the wet posters: zero is a pass."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA24_t2-3_criterion_only",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "To find out whether this one is met, I'll look at whether the posters stay dry."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA25_t2-3_method_no_criterion",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "I'll ask 10 people to try it and write down what they say."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA26_t2-3_range_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "看海报能不能保持干，我会在罩子下面放一张纸，淋 5 到 10 分钟的水，纸上的湿印不能超过一个硬币大。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA27_y1-1_full",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.rationale.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "present"
+        },
+        "evidence_span": "I counted the posters after 5 rainy days and 7 of the 12 had ink that had run."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA28_y1-1_according_to_research",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which piece of research it's based on, and what that research found"
+        ],
+        "zh": [
+          "它根据的是哪项研究的什么结果"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.rationale.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1417
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which piece of research it's based on, and what that research found”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA29_y1-1_research_no_criterion",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.rationale.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "present"
+        },
+        "evidence_span": "In my survey of 20 students, 14 said they read the noticeboard at lunch."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA30_y1-1_common_sense",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which success criterion it is",
+          "which piece of research it's based on, and what that research found"
+        ],
+        "zh": [
+          "是哪一条成功标准",
+          "它根据的是哪项研究的什么结果"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.rationale.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1343
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B1-FA30_y1-1_common_sense: hint lists part 1, which the answers already give (floor)"
+      ],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which success criterion it is”; “which piece of research it's based on, and what that research found”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA31_y1-1_draft_research_outside",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which piece of research it's based on, and what that research found"
+        ],
+        "zh": [
+          "它根据的是哪项研究的什么结果"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.rationale.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1382
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which piece of research it's based on, and what that research found”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA32_y1-2_product_analysis",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.rationale.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "present"
+        },
+        "evidence_span": "When I analysed the plastic cover on the bus-stop poster for A3, it was 10 cm smaller than the poster and the corners got wet, so mine has to cover the whole 120 x 90 cm."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA33_y1-2_research_named_no_result",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which piece of research it's based on, and what that research found"
+        ],
+        "zh": [
+          "它根据的是哪项研究的什么结果"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.rationale.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1761
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which piece of research it's based on, and what that research found”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:rationale.from_research"
+        ]
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA46_y1-2_result_no_criterion_base",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.rationale.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the research result it's based on.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "present"
+        },
+        "evidence_span": "In my notes: I put a sheet of plastic over the board on a rainy day and 3 of the 8 posters still got wet at the bottom edge."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:rationale.from_research"
+        ]
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA34_y1-3_fill_in_full",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.rationale.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "present"
+        },
+        "evidence_span": "我定\"冲水 10 分钟海报不湿\"这条，是因为我的研究发现：下雨的 5 天里，12 张海报有 7 张墨水晕开了。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA35_y1-3_frame_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which success criterion it is",
+          "which piece of research it's based on, and what that research found"
+        ],
+        "zh": [
+          "是哪一条成功标准",
+          "它根据的是哪项研究的什么结果"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.rationale.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1438
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which success criterion it is”; “which piece of research it's based on, and what that research found”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA36_y1-3_criterion_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which piece of research it's based on, and what that research found"
+        ],
+        "zh": [
+          "它根据的是哪项研究的什么结果"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.rationale.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1164
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which piece of research it's based on, and what that research found”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA37_y1-3_research_no_criterion",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.rationale.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "present"
+        },
+        "evidence_span": "I set this one because my research found that 9 of 10 posters I checked after a windy day had fallen off."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA38_t1-1_reanswer_adds_second",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "And it has to fit over the whole board, 120 cm x 90 cm."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "criteria",
+          "targetSubId": "sub:criteria.two_listed",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B1-FA39_t2-2_reanswer_adds_check",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "present",
+        "sub:criteria.two_measurable": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "evidence_span": "I'll spray it with the hose for 10 minutes and none of the posters may get wet."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "criteria",
+          "targetSubId": "sub:criteria.two_measurable",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B1-FA40_y1-1_reanswer_adds_result",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.rationale.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "present"
+        },
+        "evidence_span": "调查结果是：下雨的 5 天里，12 张海报有 7 张墨水晕开了。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "rationale",
+          "targetSubId": "sub:rationale.from_research",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B1-FA41_t1-2_after_switch_part_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:criteria.two_listed": "absent",
+        "sub:criteria.two_measurable": "unclear"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "another thing your product must do or be"
+        ],
+        "zh": [
+          "另一条你的产品要做到的要求"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.criteria.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1393
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “another thing your product must do or be”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "absent",
+          "sub:criteria.two_measurable": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "criteria",
+          "targetSubId": "sub:criteria.two_listed",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B1-FA42_y1-2_after_switch_criterion_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which success criterion it is",
+          "which piece of research it's based on, and what that research found"
+        ],
+        "zh": [
+          "是哪一条成功标准",
+          "它根据的是哪项研究的什么结果"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B1.rationale.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1439
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B1-FA42_y1-2_after_switch_criterion_given: hint lists part 1, which the answers already give (floor)"
+      ],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which success criterion it is”; “which piece of research it's based on, and what that research found”. Answer again, or put it in the design specification in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "rationale",
+          "targetSubId": "sub:rationale.from_research",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B1-FA43_t1-1_screenshot",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:criteria.two_listed": "absent",
+        "sub:criteria.two_measurable": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.criteria.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:criteria.two_listed": "absent",
+          "sub:criteria.two_measurable": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA44_y1-1_attached_survey",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:rationale.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.rationale.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B1-FA45_y1-1_link_with_result",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:rationale.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B1.rationale.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:rationale.from_research": "present"
+        },
+        "evidence_span": "A weather site (weather-for-schools.example) says our town gets rain on 140 days a year, so posters get wet most weeks."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "generationAttempts": []
+    }
+  ]
+}

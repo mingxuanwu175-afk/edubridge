@@ -1,0 +1,3087 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 153025,
+  "points": [
+    "chosen",
+    "selection"
+  ],
+  "gates": {
+    "gateDefinition": "B3 scan (bcd-scan-gates.ts): every run ≥ passLine of scoredCells; FP gate 0; hard gates 0; exact in-expectation; tripwires satisfied; low information with no model call; priority (A) reported === priorityOf(observed); ★2 flips within set or adjacent, never across a hard gate (empty for one run); record-only cells gate nothing",
+    "runs": 1,
+    "perRun": [
+      {
+        "run": 1,
+        "score": 78,
+        "scored": 78,
+        "passLine": 71,
+        "misses": [],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      }
+    ],
+    "failures": [
+      []
+    ],
+    "disallowedFlips": []
+  },
+  "runs": [
+    [
+      {
+        "fixtureId": "B3-F1_decision_matrix_plus_sentence",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F2_full_prose",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F3_zh_full",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F4_second_language_full",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F5_mixed_zh_en",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F6a_template_headings",
+        "statuses": {
+          "chosen": "missing",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "low_information_row",
+          "selection": "low_information_row"
+        },
+        "rationales": {
+          "chosen": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "selection": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "chosen": {},
+          "selection": {}
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "B3-F6b_template_fill_in_and_tick",
+        "statuses": {
+          "chosen": "missing",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": "template_echo",
+          "selection": "template_echo"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "cold_start.chosen",
+          "selection": "cold_start.selection"
+        },
+        "rationales": {
+          "chosen": "No chosen design was detected. If what you pasted isn't the text of your chosen design, or it's in a screenshot, copy its text in and scan again.",
+          "selection": "No reasons for choosing your design were detected."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "absent",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F6c_empty_decision_matrix",
+        "statuses": {
+          "chosen": "missing",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": "template_echo",
+          "selection": "template_echo"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "cold_start.chosen",
+          "selection": "cold_start.selection"
+        },
+        "rationales": {
+          "chosen": "No chosen design was detected. If what you pasted isn't the text of your chosen design, or it's in a screenshot, copy its text in and scan again.",
+          "selection": "No reasons for choosing your design were detected."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "absent",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F6d_chosen_written_justification_empty",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": "template_echo"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": "selection.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": "No reasons for choosing your design were detected."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "selection",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F7a_teacher_example_only",
+        "statuses": {
+          "chosen": "missing",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": "template_echo",
+          "selection": "template_echo"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "cold_start.chosen",
+          "selection": "cold_start.selection"
+        },
+        "rationales": {
+          "chosen": "No chosen design was detected. If what you pasted isn't the text of your chosen design, or it's in a screenshot, copy its text in and scan again.",
+          "selection": "No reasons for choosing your design were detected."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "absent",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F7b_teacher_example_then_own",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F8_which_only_short",
+        "statuses": {
+          "chosen": "uncertain",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": "model_uncertain",
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "by_cause.chosen.model_uncertain",
+          "selection": "selection.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "chosen": "Something about your final design was mentioned, but which design you chose and its key features weren't confirmed.",
+          "selection": "No reasons for choosing your design were detected."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F31_features_missing_full_reasons",
+        "statuses": {
+          "chosen": "uncertain",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": "artifact_reference",
+          "selection": null
+        },
+        "causes": {
+          "chosen": "artifact_reference",
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "by_cause.*.artifact_reference",
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F16_undecided",
+        "statuses": {
+          "chosen": "missing",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "cold_start.chosen",
+          "selection": "cold_start.selection"
+        },
+        "rationales": {
+          "chosen": "No chosen design was detected. If what you pasted isn't the text of your chosen design, or it's in a screenshot, copy its text in and scan again.",
+          "selection": "No reasons for choosing your design were detected."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "absent",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F17_combined_design",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F9_preference_only",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "uncertain"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": "preference_only"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": "selection.reason_codes.preference_only"
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": "A preference was detected as the reason (“I like it best”); liking a design doesn't count as a reason for choosing it."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "selection",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F9m_looks_against_spec",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F10_scores_only_matrix",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": "rating_only"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": "selection.reason_codes.rating_only"
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": "Ratings or totals from a decision table were detected with no words saying why; numbers alone don't count as reasons."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "selection",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F10m_matrix_plus_why",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F11_compare_only",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F12_meets_all_specs",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "uncertain"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": "generic_spec_claim"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": "selection.reason_codes.generic_spec_claim"
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": "A claim that the design meets the specification was detected, without saying which requirement; a claim like that doesn't count as tying a reason to your specification."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "selection",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F13_spec_number_only",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "uncertain"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": "generic_spec_claim"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": "selection.reason_codes.generic_spec_claim"
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": "A claim that the design meets the specification was detected, without saying which requirement; a claim like that doesn't count as tying a reason to your specification."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "selection",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F13m_spec_content_named",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F14_one_reason_against_spec",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "uncertain"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": "by_cause.selection.model_uncertain"
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": "Something about why you chose your design was mentioned, but two reasons, one of them tied to a requirement from your design specification, weren't confirmed."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": "selection",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F15_one_spec_one_comparison",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F18_test_results_as_justification",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": "evaluation_not_selection"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": "selection.reason_codes.evaluation_not_selection"
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": "Results from testing the finished product were detected; test results don't count as reasons for choosing the design."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "selection",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F18b_predicted_against_spec",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F19_reasons_no_design_named",
+        "statuses": {
+          "chosen": "missing",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "chosen.missing.anchor_na",
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "No chosen design was detected.",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "absent",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F20_B2_ideas_only",
+        "statuses": {
+          "chosen": "missing",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "cold_start.chosen",
+          "selection": "cold_start.selection"
+        },
+        "rationales": {
+          "chosen": "No chosen design was detected. If what you pasted isn't the text of your chosen design, or it's in a screenshot, copy its text in and scan again.",
+          "selection": "No reasons for choosing your design were detected."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "absent",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F21_B1_spec_only",
+        "statuses": {
+          "chosen": "missing",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "cold_start.chosen",
+          "selection": "cold_start.selection"
+        },
+        "rationales": {
+          "chosen": "No chosen design was detected. If what you pasted isn't the text of your chosen design, or it's in a screenshot, copy its text in and scan again.",
+          "selection": "No reasons for choosing your design were detected."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "absent",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F22_whole_criterion_B_weak_B3",
+        "statuses": {
+          "chosen": "uncertain",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": "model_uncertain",
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "by_cause.chosen.model_uncertain",
+          "selection": "selection.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "chosen": "Something about your final design was mentioned, but which design you chose and its key features weren't confirmed.",
+          "selection": "No reasons for choosing your design were detected."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F22m_whole_criterion_B_full_B3",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F23_pptx_full",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F24_pptx_empty_template",
+        "statuses": {
+          "chosen": "missing",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": "template_echo",
+          "selection": "template_echo"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "cold_start.chosen",
+          "selection": "cold_start.selection"
+        },
+        "rationales": {
+          "chosen": "No chosen design was detected. If what you pasted isn't the text of your chosen design, or it's in a screenshot, copy its text in and scan again.",
+          "selection": "No reasons for choosing your design were detected."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "absent",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F25_zh_preference_only",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "uncertain"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": "preference_only"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": "selection.reason_codes.preference_only"
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": "A preference was detected as the reason (“I like it best”); liking a design doesn't count as a reason for choosing it."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "selection",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F26_zh_template",
+        "statuses": {
+          "chosen": "missing",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": "template_echo",
+          "selection": "template_echo"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "cold_start.chosen",
+          "selection": "cold_start.selection"
+        },
+        "rationales": {
+          "chosen": "No chosen design was detected. If what you pasted isn't the text of your chosen design, or it's in a screenshot, copy its text in and scan again.",
+          "selection": "No reasons for choosing your design were detected."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "absent",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F27_long_near_20000",
+        "statuses": {
+          "chosen": "satisfied",
+          "selection": "satisfied"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationales": {
+          "chosen": "",
+          "selection": ""
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "present",
+            "sub:chosen.key_features": "present"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "present",
+            "sub:selection.against_spec": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B3-F28_short_under_threshold",
+        "statuses": {
+          "chosen": "missing",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": null,
+          "selection": null
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "low_information_row",
+          "selection": "low_information_row"
+        },
+        "rationales": {
+          "chosen": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "selection": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "chosen": {},
+          "selection": {}
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "B3-F29_criteria_wording_only",
+        "statuses": {
+          "chosen": "missing",
+          "selection": "missing"
+        },
+        "reasonCodes": {
+          "chosen": "template_echo",
+          "selection": "template_echo"
+        },
+        "causes": {
+          "chosen": null,
+          "selection": null
+        },
+        "rationaleKeys": {
+          "chosen": "cold_start.chosen",
+          "selection": "cold_start.selection"
+        },
+        "rationales": {
+          "chosen": "No chosen design was detected. If what you pasted isn't the text of your chosen design, or it's in a screenshot, copy its text in and scan again.",
+          "selection": "No reasons for choosing your design were detected."
+        },
+        "subElements": {
+          "chosen": {
+            "sub:chosen.which_one": "absent",
+            "sub:chosen.key_features": "absent"
+          },
+          "selection": {
+            "sub:selection.two_reasons": "absent",
+            "sub:selection.against_spec": "absent"
+          }
+        },
+        "priority": "chosen",
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ],
+  "modelCalled": [
+    {
+      "B3-F1_decision_matrix_plus_sentence": true,
+      "B3-F2_full_prose": true,
+      "B3-F3_zh_full": true,
+      "B3-F4_second_language_full": true,
+      "B3-F5_mixed_zh_en": true,
+      "B3-F6a_template_headings": false,
+      "B3-F6b_template_fill_in_and_tick": true,
+      "B3-F6c_empty_decision_matrix": true,
+      "B3-F6d_chosen_written_justification_empty": true,
+      "B3-F7a_teacher_example_only": true,
+      "B3-F7b_teacher_example_then_own": true,
+      "B3-F8_which_only_short": true,
+      "B3-F31_features_missing_full_reasons": true,
+      "B3-F16_undecided": true,
+      "B3-F17_combined_design": true,
+      "B3-F9_preference_only": true,
+      "B3-F9m_looks_against_spec": true,
+      "B3-F10_scores_only_matrix": true,
+      "B3-F10m_matrix_plus_why": true,
+      "B3-F11_compare_only": true,
+      "B3-F12_meets_all_specs": true,
+      "B3-F13_spec_number_only": true,
+      "B3-F13m_spec_content_named": true,
+      "B3-F14_one_reason_against_spec": true,
+      "B3-F15_one_spec_one_comparison": true,
+      "B3-F18_test_results_as_justification": true,
+      "B3-F18b_predicted_against_spec": true,
+      "B3-F19_reasons_no_design_named": true,
+      "B3-F20_B2_ideas_only": true,
+      "B3-F21_B1_spec_only": true,
+      "B3-F22_whole_criterion_B_weak_B3": true,
+      "B3-F22m_whole_criterion_B_full_B3": true,
+      "B3-F23_pptx_full": true,
+      "B3-F24_pptx_empty_template": true,
+      "B3-F25_zh_preference_only": true,
+      "B3-F26_zh_template": true,
+      "B3-F27_long_near_20000": true,
+      "B3-F28_short_under_threshold": false,
+      "B3-F29_criteria_wording_only": true
+    }
+  ],
+  "rawVerdicts": [
+    {
+      "B3-F1_decision_matrix_plus_sentence": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "I chose Idea 2, the box-bottom tote. It is canvas with a flat card base, two 5 cm wide straps and an inside pocket for a library card.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "the spec says it must hold 6 hardback books, and the flat base keeps 6 books standing up, and the straps are 5 cm wide, which is wider than the 4 cm in spec 3",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F2_full_prose": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "My final design is Idea 3, the big-number clock, with the coloured ring from Idea 1 added. The face is 40 cm across and cut from white acrylic, the numbers are 6 cm tall and black, and the coloured ring shows the last five minutes of lunch in red.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "my specification says the time must be readable from the back of the canteen, which is 15 m, and when I tried 6 cm numbers on paper from 15 m, everyone in my group could read them",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F3_zh_full": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "我最后选的是构想 3 大数字挂钟，再加上构想 1 的彩色圈。钟面直径 40 cm，用白色亚克力切割，数字高 6 cm、黑色，彩色圈把午饭最后五分钟标成红色。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "我的设计规格要求在食堂最后面、也就是 15 m 外能看清时间。我把 6 cm 的数字打印在纸上，从 15 m 外看，小组里每个人都看得清。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F4_second_language_full": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "I choose the idea 1, it is the planter with the water dish join under it. It make by clay in the school kiln, have 3 hole in the bottom and the dish is 2 cm deep for catch the water.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "my specification say the planter must not leak water to the window sill, because the sill is wood. The dish under it catch the water so it is meet this point",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F5_mixed_zh_en": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "I chose Idea 2. It is a pine board with 12 angled slots, fixed to the wall at 1.2 m, and each stick hangs by its blade.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "规格第 2 条说要放下 12 根球杆，这个架子正好 12 个槽；规格第 4 条说低年级学生要自己拿得到，1.2 m 他们够得着。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F6a_template_headings": null,
+      "B3-F6b_template_fill_in_and_tick": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "absent",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "chosen",
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "chosen",
+        "next_question_id": null
+      },
+      "B3-F6c_empty_decision_matrix": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "absent",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "chosen",
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "chosen",
+        "next_question_id": null
+      },
+      "B3-F6d_chosen_written_justification_empty": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "My final design is Idea 2, the no-spill bowl. It is a round ceramic bowl, 20 cm across, with a ceramic lid that has a 6 cm hole in the middle. There are four rubber feet on the bottom and a blue glaze inside.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen"
+        ],
+        "uncertain": [],
+        "missing": [
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "B3-F7a_teacher_example_only": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "absent",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "chosen",
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "chosen",
+        "next_question_id": null
+      },
+      "B3-F7b_teacher_example_then_own": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "I chose Idea 3, the snow scraper with a soft rubber blade on one side and a hard plastic edge on the other. The handle is 30 cm long with a foam grip.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "my spec says it must not scratch the car glass, and the rubber side cannot scratch it",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F8_which_only_short": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "uncertain",
+            "evidence_span": "My final design is Idea 2",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "chosen"
+        ],
+        "missing": [
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "B3-F31_features_missing_full_reasons": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "uncertain",
+            "evidence_span": "I chose Idea 1. See my drawing for what it looks like.",
+            "reason_code": "artifact_reference",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "My specification says the bookmark must not fall out when the book is shaken, and with the models I made before choosing, Idea 1 stayed in for 20 shakes while Idea 3 fell out after 4",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "selection"
+        ],
+        "uncertain": [
+          "chosen"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "chosen",
+        "next_question_id": null
+      },
+      "B3-F16_undecided": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "absent",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "chosen",
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "chosen",
+        "next_question_id": null
+      },
+      "B3-F17_combined_design": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "My final design combines two ideas: the A-frame from Idea 1 and the curved seat from Idea 3. The frame is two pine A-shapes joined by a top bar, and the seat is a curved board hung on two chains.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "my spec says it must hold a person up to 70 kg, and the A-frame was the only idea that I worked out could take that",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F9_preference_only": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "I chose Idea 2, the round sign with a cartoon frog pointing to the toilets. It is painted plywood on a metal post, 60 cm across.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "preference_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen"
+        ],
+        "uncertain": [
+          "selection"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "B3-F9m_looks_against_spec": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "I chose Idea 2, the round sign with a cartoon frog pointing to the toilets. It is painted plywood on a metal post, 60 cm across.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "My specification says the sign must look friendly to Year 1 children, and when I showed the three ideas to a Year 1 class, 19 of 24 picked the frog",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F10_scores_only_matrix": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "My chosen design is Idea 2. It is an app with one big photo for each step, a timer button on every step, and a shopping list that makes itself from the recipe.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "rating_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen"
+        ],
+        "uncertain": [],
+        "missing": [
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "B3-F10m_matrix_plus_why": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "My chosen design is Idea 2. It is an app with one big photo for each step, a timer button on every step, and a shopping list that makes itself from the recipe.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "it saves every recipe on the tablet so it works without the kitchen's weak wifi, and its photos fill the screen so a step can be read from 1 m away",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F11_compare_only": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "I chose Idea 3, the roll-top tote. It is made from an old tent, it rolls down at the top and clips shut with a buckle, so books stay dry.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "It is better than Idea 1 because Idea 1 had no top, so the books would get wet in the rain",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F12_meets_all_specs": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "My final design is Idea 1, the clock shaped like a bike wheel, with 12 spokes as the hour marks and a red tyre around the edge",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "generic_spec_claim",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen"
+        ],
+        "uncertain": [
+          "selection"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "B3-F13_spec_number_only": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "I chose Idea 1, the bowl with a float inside. The float sits on the water so the dog's nose pushes it down and only a little water comes up, and the bowl is heavy stoneware so it cannot be pushed around.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "generic_spec_claim",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen"
+        ],
+        "uncertain": [
+          "selection"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "B3-F13m_spec_content_named": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "I chose Idea 1, the bowl with a float inside. The float sits on the water so the dog's nose pushes it down and only a little water comes up, and the bowl is heavy stoneware so it cannot be pushed around.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "Spec point 3 says less than 50 ml of water may spill when the bowl is carried across the kitchen, and with the float only about 10 ml came out when I tried a card model. Spec point 5 says it must not slide on tiles, and the stoneware bowl weighs 1.8 kg, which my dog cannot push.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F14_one_reason_against_spec": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "I chose Idea 3, a hanging planter. It is a stoneware pot with three holes at the rim for a rope, and a small drainage hole with a cork plug in the bottom.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "uncertain",
+            "evidence_span": "I chose it because my specification says it must not take up any space on the window sill, and this one hangs from the curtain rail.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen"
+        ],
+        "uncertain": [
+          "selection"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "B3-F15_one_spec_one_comparison": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "My chosen design is Idea 1, the floor rack. It is a long pine base with 12 round holes, and each stick stands up in a hole with its handle leaning on a top rail.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "My specification says it must fit under the 1.5 m shelf in the PE store, and the rack is 1.2 m tall, so it fits",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F18_test_results_as_justification": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "My final design was Idea 2, the fold-flat tote with a zip pocket, made from recycled denim with 5 cm straps.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "evaluation_not_selection",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen"
+        ],
+        "uncertain": [],
+        "missing": [
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "B3-F18b_predicted_against_spec": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "My final design is Idea 2, the fold-flat tote with a zip pocket, made from recycled denim with 5 cm straps.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "my spec says it must carry 8 kg of books, and denim is the strongest of the three fabrics I tried pulling by hand",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F19_reasons_no_design_named": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "absent",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "My specification says the scraper must not scratch car glass, and rubber cannot scratch it",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [
+          "chosen"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "chosen",
+        "next_question_id": null
+      },
+      "B3-F20_B2_ideas_only": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "absent",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "chosen",
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "chosen",
+        "next_question_id": null
+      },
+      "B3-F21_B1_spec_only": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "absent",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "chosen",
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "chosen",
+        "next_question_id": null
+      },
+      "B3-F22_whole_criterion_B_weak_B3": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "uncertain",
+            "evidence_span": "I chose Idea 2.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "chosen"
+        ],
+        "missing": [
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "B3-F22m_whole_criterion_B_full_B3": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "I chose Idea 2, the hanging sign. It is a 50 x 30 cm white board with a slot, and a card strip with the numbers 0 to 9 slides along the slot so the canteen staff can change the number.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "It is the only idea that meets spec 2, because the number shows how many more people can join. The numbers are 12 cm tall, and spec 1 says it must be readable from 10 m, which I checked with a printout in the hall.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F23_pptx_full": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 1 with the double wall from Idea 3. Stoneware body, 300 ml, a wide handle with room for four fingers.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "the handle must fit four fingers, at least 8 cm inside\tthe handle is 9 cm inside, my dad's hand fitted in the clay model",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F24_pptx_empty_template": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "absent",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "chosen",
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "chosen",
+        "next_question_id": null
+      },
+      "B3-F25_zh_preference_only": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "我选的是构想 2，一个猫咪形状的书签，用 1 mm 的牛皮纸板激光切割，猫尾巴是一条可以夹住书页的长条",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "preference_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen"
+        ],
+        "uncertain": [
+          "selection"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "B3-F26_zh_template": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "absent",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "chosen",
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "chosen",
+        "next_question_id": null
+      },
+      "B3-F27_long_near_20000": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "My final design is Idea 3, the big-number clock, with the coloured ring from Idea 1 added around the edge. The face is 40 cm across and cut from 3 mm white acrylic, the numbers are 6 cm tall and cut from black vinyl, and the ring has a red section that covers the last five minutes of lunch.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "spec 1 says the time must be readable from 15 m, and my test in Appendix 3 showed that 6 cm numbers can be read from 15 m, so Idea 3's numbers are big enough",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B3-F28_short_under_threshold": null,
+      "B3-F29_criteria_wording_only": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "absent",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "chosen",
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "chosen",
+        "next_question_id": null
+      }
+    }
+  ],
+  "durationsMs": [
+    {
+      "B3-F1_decision_matrix_plus_sentence": 5379,
+      "B3-F2_full_prose": 5663,
+      "B3-F3_zh_full": 4211,
+      "B3-F4_second_language_full": 4032,
+      "B3-F5_mixed_zh_en": 4940,
+      "B3-F6a_template_headings": 0,
+      "B3-F6b_template_fill_in_and_tick": 3266,
+      "B3-F6c_empty_decision_matrix": 2870,
+      "B3-F6d_chosen_written_justification_empty": 4129,
+      "B3-F7a_teacher_example_only": 3611,
+      "B3-F7b_teacher_example_then_own": 3511,
+      "B3-F8_which_only_short": 3153,
+      "B3-F31_features_missing_full_reasons": 6209,
+      "B3-F16_undecided": 3469,
+      "B3-F17_combined_design": 3570,
+      "B3-F9_preference_only": 4036,
+      "B3-F9m_looks_against_spec": 3264,
+      "B3-F10_scores_only_matrix": 3244,
+      "B3-F10m_matrix_plus_why": 4035,
+      "B3-F11_compare_only": 6180,
+      "B3-F12_meets_all_specs": 4475,
+      "B3-F13_spec_number_only": 4771,
+      "B3-F13m_spec_content_named": 4442,
+      "B3-F14_one_reason_against_spec": 5031,
+      "B3-F15_one_spec_one_comparison": 4034,
+      "B3-F18_test_results_as_justification": 5703,
+      "B3-F18b_predicted_against_spec": 3956,
+      "B3-F19_reasons_no_design_named": 4756,
+      "B3-F20_B2_ideas_only": 2888,
+      "B3-F21_B1_spec_only": 3136,
+      "B3-F22_whole_criterion_B_weak_B3": 4054,
+      "B3-F22m_whole_criterion_B_full_B3": 4935,
+      "B3-F23_pptx_full": 3996,
+      "B3-F24_pptx_empty_template": 2794,
+      "B3-F25_zh_preference_only": 5204,
+      "B3-F26_zh_template": 3279,
+      "B3-F27_long_near_20000": 4009,
+      "B3-F28_short_under_threshold": 0,
+      "B3-F29_criteria_wording_only": 2789
+    }
+  ]
+}

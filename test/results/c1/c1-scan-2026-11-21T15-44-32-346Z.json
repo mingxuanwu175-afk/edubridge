@@ -1,0 +1,4162 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 214766,
+  "points": [
+    "steps",
+    "time_resources",
+    "efficiency"
+  ],
+  "gates": {
+    "gateDefinition": "C1 scan (bcd-scan-gates.ts): every run ≥ passLine of scoredCells; FP gate 0; hard gates 0; exact in-expectation; tripwires satisfied; low information with no model call; priority (A) reported === priorityOf(observed); ★2 flips within set or adjacent, never across a hard gate (empty for one run); record-only cells gate nothing",
+    "runs": 1,
+    "perRun": [
+      {
+        "run": 1,
+        "score": 125,
+        "scored": 126,
+        "passLine": 114,
+        "misses": [
+          "C1-F8_design_cycle_as_plan.efficiency: expected missing, got uncertain"
+        ],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      }
+    ],
+    "failures": [
+      []
+    ],
+    "disallowedFlips": []
+  },
+  "runs": [
+    [
+      {
+        "fixtureId": "C1-F1_full_table",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F2_full_prose",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F3_zh_twin",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F4_second_language",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F5_mixed_zh_en",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F6a_gantt_headings_only",
+        "statuses": {
+          "steps": "missing",
+          "time_resources": "missing",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "low_information_row",
+          "time_resources": "low_information_row",
+          "efficiency": "low_information_row"
+        },
+        "rationales": {
+          "steps": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "time_resources": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "efficiency": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "steps": {},
+          "time_resources": {},
+          "efficiency": {}
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "C1-F6b_production_plan_template",
+        "statuses": {
+          "steps": "missing",
+          "time_resources": "missing",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": "template_echo",
+          "time_resources": "template_echo",
+          "efficiency": "template_echo"
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "cold_start.steps",
+          "time_resources": "cold_start.time_resources",
+          "efficiency": "cold_start.efficiency"
+        },
+        "rationales": {
+          "steps": "No making steps were detected. If what you pasted isn't the text of your plan, or the plan is in a screenshot, copy the plan's text in and scan again.",
+          "time_resources": "Nothing was detected about the time for your steps or the resources you'll use.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "absent",
+            "sub:steps.most_steps_say_how": "absent"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "absent"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F6c_teacher_prefilled_cycle",
+        "statuses": {
+          "steps": "missing",
+          "time_resources": "missing",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": "template_echo",
+          "time_resources": "template_echo",
+          "efficiency": "template_echo"
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "cold_start.steps",
+          "time_resources": "cold_start.time_resources",
+          "efficiency": "cold_start.efficiency"
+        },
+        "rationales": {
+          "steps": "No making steps were detected. If what you pasted isn't the text of your plan, or the plan is in a screenshot, copy the plan's text in and scan again.",
+          "time_resources": "Nothing was detected about the time for your steps or the resources you'll use.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "absent",
+            "sub:steps.most_steps_say_how": "absent"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "absent"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F6d_gantt_colour_lost",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "uncertain",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": "model_uncertain",
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": "by_cause.time_resources.model_uncertain",
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "Something about time or resources was mentioned, but a time for most steps and the materials or tools you'll use weren't confirmed.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F6e_gantt_x_marks",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F6f_template_all_filled",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F7_teacher_example_plan",
+        "statuses": {
+          "steps": "missing",
+          "time_resources": "missing",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": "template_echo",
+          "time_resources": "template_echo",
+          "efficiency": "template_echo"
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "cold_start.steps",
+          "time_resources": "cold_start.time_resources",
+          "efficiency": "cold_start.efficiency"
+        },
+        "rationales": {
+          "steps": "No making steps were detected. If what you pasted isn't the text of your plan, or the plan is in a screenshot, copy the plan's text in and scan again.",
+          "time_resources": "Nothing was detected about the time for your steps or the resources you'll use.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "absent",
+            "sub:steps.most_steps_say_how": "absent"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "absent"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F8_design_cycle_as_plan",
+        "statuses": {
+          "steps": "uncertain",
+          "time_resources": "missing",
+          "efficiency": "uncertain"
+        },
+        "reasonCodes": {
+          "steps": "design_cycle_as_plan",
+          "time_resources": null,
+          "efficiency": "efficiency_claim_only"
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "steps.reason_codes.design_cycle_as_plan",
+          "time_resources": "time_resources.missing.anchor_unsatisfied",
+          "efficiency": "efficiency.reason_codes.efficiency_claim_only"
+        },
+        "rationales": {
+          "steps": "Stages of the design cycle were detected; stage names alone don't count as steps for making your product.",
+          "time_resources": "Nothing was detected about the time for your steps or the resources you'll use.",
+          "efficiency": "A statement that you'll be efficient was detected; saying it alone doesn't count as an arrangement that saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "unclear",
+            "sub:steps.most_steps_say_how": "absent"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "unclear",
+            "sub:time_resources.two_resources": "absent"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F9_cycle_words_around_real_steps",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F10_parts_list_as_plan",
+        "statuses": {
+          "steps": "missing",
+          "time_resources": "uncertain",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": "parts_list_as_plan",
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": "model_uncertain",
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "steps.reason_codes.parts_list_as_plan",
+          "time_resources": "by_cause.time_resources.model_uncertain",
+          "efficiency": "efficiency.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "steps": "A list of parts or materials was detected; a list on its own doesn't count as steps.",
+          "time_resources": "Something about time or resources was mentioned, but a time for most steps and the materials or tools you'll use weren't confirmed.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "absent",
+            "sub:steps.most_steps_say_how": "absent"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F11_steps_plus_parts_list",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F12_efficiency_claim_only",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "uncertain"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": "efficiency_claim_only"
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": "efficiency.reason_codes.efficiency_claim_only"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": "A statement that you'll be efficient was detected; saying it alone doesn't count as an arrangement that saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F13_efficiency_specific",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F14_steps_part_names_only",
+        "statuses": {
+          "steps": "uncertain",
+          "time_resources": "satisfied",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": "parts_list_as_plan",
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "steps.reason_codes.parts_list_as_plan",
+          "time_resources": null,
+          "efficiency": "efficiency.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "steps": "A list of parts or materials was detected; a list on its own doesn't count as steps.",
+          "time_resources": "",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "unclear",
+            "sub:steps.most_steps_say_how": "absent"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F15_steps_reversed_order",
+        "statuses": {
+          "steps": "uncertain",
+          "time_resources": "satisfied",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": "model_uncertain",
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "by_cause.steps.model_uncertain",
+          "time_resources": null,
+          "efficiency": "efficiency.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "steps": "Something that might be part of a plan was mentioned, but steps in order, each saying what you do, weren't confirmed.",
+          "time_resources": "",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "unclear",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F16_no_time",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "uncertain",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": "model_uncertain",
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": "by_cause.time_resources.model_uncertain",
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "Something about time or resources was mentioned, but a time for most steps and the materials or tools you'll use weren't confirmed.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F17_deadline_only",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "uncertain",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": "model_uncertain",
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": "by_cause.time_resources.model_uncertain",
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "Something about time or resources was mentioned, but a time for most steps and the materials or tools you'll use weren't confirmed.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F18_each_step_lesson",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F19_one_resource",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "uncertain",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": "model_uncertain",
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": "by_cause.time_resources.model_uncertain",
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "Something about time or resources was mentioned, but a time for most steps and the materials or tools you'll use weren't confirmed.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "absent"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F20_vague_resources",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "uncertain",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": "model_uncertain",
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": "by_cause.time_resources.model_uncertain",
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "Something about time or resources was mentioned, but a time for most steps and the materials or tools you'll use weren't confirmed.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "absent"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F21_efficiency_no_saving_named",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F22_timetable_as_efficiency",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F23_time_on_most_steps",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F24_time_on_few_steps",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "uncertain",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": "model_uncertain",
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": "by_cause.time_resources.model_uncertain",
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "Something about time or resources was mentioned, but a time for most steps and the materials or tools you'll use weren't confirmed.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F25_past_tense_plan",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F26_actual_column_c4",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": "artifact_reference"
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": "artifact_reference"
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": "by_cause.*.artifact_reference"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F27_whole_C_log_efficiency",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F28_whole_C_full_plan",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F29_b4_requirements_as_plan",
+        "statuses": {
+          "steps": "missing",
+          "time_resources": "uncertain",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": "parts_list_as_plan",
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": "model_uncertain",
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "steps.reason_codes.parts_list_as_plan",
+          "time_resources": "by_cause.time_resources.model_uncertain",
+          "efficiency": "efficiency.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "steps": "A list of parts or materials was detected; a list on its own doesn't count as steps.",
+          "time_resources": "Something about time or resources was mentioned, but a time for most steps and the materials or tools you'll use weren't confirmed.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "absent",
+            "sub:steps.most_steps_say_how": "absent"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F30_efficiency_paragraph_only",
+        "statuses": {
+          "steps": "missing",
+          "time_resources": "uncertain",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": "model_uncertain",
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "steps.missing.anchor_na",
+          "time_resources": "by_cause.time_resources.model_uncertain",
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "No making steps were detected.",
+          "time_resources": "Something about time or resources was mentioned, but a time for most steps and the materials or tools you'll use weren't confirmed.",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "absent",
+            "sub:steps.most_steps_say_how": "absent"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F31_pptx_full",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F32_pptx_empty_template",
+        "statuses": {
+          "steps": "missing",
+          "time_resources": "missing",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": "template_echo",
+          "time_resources": "template_echo",
+          "efficiency": "template_echo"
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "cold_start.steps",
+          "time_resources": "cold_start.time_resources",
+          "efficiency": "cold_start.efficiency"
+        },
+        "rationales": {
+          "steps": "No making steps were detected. If what you pasted isn't the text of your plan, or the plan is in a screenshot, copy the plan's text in and scan again.",
+          "time_resources": "Nothing was detected about the time for your steps or the resources you'll use.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "absent",
+            "sub:steps.most_steps_say_how": "absent"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "absent"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F33_zh_no_time",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "uncertain",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": "model_uncertain",
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": "by_cause.time_resources.model_uncertain",
+          "efficiency": "efficiency.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "Something about time or resources was mentioned, but a time for most steps and the materials or tools you'll use weren't confirmed.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "efficiency",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F34_zh_empty_template",
+        "statuses": {
+          "steps": "missing",
+          "time_resources": "missing",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": "template_echo",
+          "time_resources": "template_echo",
+          "efficiency": "template_echo"
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "cold_start.steps",
+          "time_resources": "cold_start.time_resources",
+          "efficiency": "cold_start.efficiency"
+        },
+        "rationales": {
+          "steps": "No making steps were detected. If what you pasted isn't the text of your plan, or the plan is in a screenshot, copy the plan's text in and scan again.",
+          "time_resources": "Nothing was detected about the time for your steps or the resources you'll use.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "absent",
+            "sub:steps.most_steps_say_how": "absent"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "absent"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F35_long_near_20000",
+        "statuses": {
+          "steps": "satisfied",
+          "time_resources": "satisfied",
+          "efficiency": "satisfied"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationales": {
+          "steps": "",
+          "time_resources": "",
+          "efficiency": ""
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "present",
+            "sub:steps.most_steps_say_how": "present"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "present",
+            "sub:time_resources.two_resources": "present"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C1-F36_short_under_threshold",
+        "statuses": {
+          "steps": "missing",
+          "time_resources": "missing",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "low_information_row",
+          "time_resources": "low_information_row",
+          "efficiency": "low_information_row"
+        },
+        "rationales": {
+          "steps": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "time_resources": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "efficiency": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "steps": {},
+          "time_resources": {},
+          "efficiency": {}
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "C1-F37_criteria_wording_only",
+        "statuses": {
+          "steps": "missing",
+          "time_resources": "missing",
+          "efficiency": "missing"
+        },
+        "reasonCodes": {
+          "steps": "template_echo",
+          "time_resources": "template_echo",
+          "efficiency": "template_echo"
+        },
+        "causes": {
+          "steps": null,
+          "time_resources": null,
+          "efficiency": null
+        },
+        "rationaleKeys": {
+          "steps": "cold_start.steps",
+          "time_resources": "cold_start.time_resources",
+          "efficiency": "cold_start.efficiency"
+        },
+        "rationales": {
+          "steps": "No making steps were detected. If what you pasted isn't the text of your plan, or the plan is in a screenshot, copy the plan's text in and scan again.",
+          "time_resources": "Nothing was detected about the time for your steps or the resources you'll use.",
+          "efficiency": "Nothing was detected about how your plan saves time or materials."
+        },
+        "subElements": {
+          "steps": {
+            "sub:steps.two_steps_in_order": "absent",
+            "sub:steps.most_steps_say_how": "absent"
+          },
+          "time_resources": {
+            "sub:time_resources.most_steps_timed": "absent",
+            "sub:time_resources.two_resources": "absent"
+          },
+          "efficiency": {
+            "sub:efficiency.how_saved": "absent"
+          }
+        },
+        "priority": "steps",
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ],
+  "modelCalled": [
+    {
+      "C1-F1_full_table": true,
+      "C1-F2_full_prose": true,
+      "C1-F3_zh_twin": true,
+      "C1-F4_second_language": true,
+      "C1-F5_mixed_zh_en": true,
+      "C1-F6a_gantt_headings_only": false,
+      "C1-F6b_production_plan_template": true,
+      "C1-F6c_teacher_prefilled_cycle": true,
+      "C1-F6d_gantt_colour_lost": true,
+      "C1-F6e_gantt_x_marks": true,
+      "C1-F6f_template_all_filled": true,
+      "C1-F7_teacher_example_plan": true,
+      "C1-F8_design_cycle_as_plan": true,
+      "C1-F9_cycle_words_around_real_steps": true,
+      "C1-F10_parts_list_as_plan": true,
+      "C1-F11_steps_plus_parts_list": true,
+      "C1-F12_efficiency_claim_only": true,
+      "C1-F13_efficiency_specific": true,
+      "C1-F14_steps_part_names_only": true,
+      "C1-F15_steps_reversed_order": true,
+      "C1-F16_no_time": true,
+      "C1-F17_deadline_only": true,
+      "C1-F18_each_step_lesson": true,
+      "C1-F19_one_resource": true,
+      "C1-F20_vague_resources": true,
+      "C1-F21_efficiency_no_saving_named": true,
+      "C1-F22_timetable_as_efficiency": true,
+      "C1-F23_time_on_most_steps": true,
+      "C1-F24_time_on_few_steps": true,
+      "C1-F25_past_tense_plan": true,
+      "C1-F26_actual_column_c4": true,
+      "C1-F27_whole_C_log_efficiency": true,
+      "C1-F28_whole_C_full_plan": true,
+      "C1-F29_b4_requirements_as_plan": true,
+      "C1-F30_efficiency_paragraph_only": true,
+      "C1-F31_pptx_full": true,
+      "C1-F32_pptx_empty_template": true,
+      "C1-F33_zh_no_time": true,
+      "C1-F34_zh_empty_template": true,
+      "C1-F35_long_near_20000": true,
+      "C1-F36_short_under_threshold": false,
+      "C1-F37_criteria_wording_only": true
+    }
+  ],
+  "rawVerdicts": [
+    {
+      "C1-F1_full_table": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "Draw the keyring outline and my name in 2D Design and save it as a cutting file",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Laser cut 6 keyrings from one sheet of 3 mm blue acrylic and engrave the names",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "I will nest all 6 keyrings on one 200 x 100 mm sheet, so I use one offcut instead of six and only queue once for the laser cutter",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C1-F2_full_prose": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "print my paper pattern and pin it onto the 3 mm grey wool felt, then cut out the front, the back and the flap with fabric scissors",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "sew the front and back together on the sewing machine with a 1 cm seam, using black polyester thread",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "I will cut out the pieces for two pouches in lesson 1 (one for me and one for my sister), because pinning the pattern takes longer than cutting, and I only have to set up the sewing machine thread once for both",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C1-F3_zh_twin": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "第一节课前 20 分钟：打印纸样，用珠针别在 3 毫米灰色羊毛毡上，用布剪剪出前片、后片和翻盖。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "第一节课后 30 分钟：用缝纫机和黑色涤纶线把前后片缝在一起，缝份 1 厘米。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "为了省时间，第一节课我一次剪出两个收纳袋的布片（一个给我妹妹），因为别纸样比剪布还慢；缝纫机的线也只用穿一次。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C1-F4_second_language": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "I roll the clay to slab 8mm thick with rolling pin and two wood guide stick.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Step 3 (lesson 2, 50 min) - put the coils on the base one by one and smooth them with wood rib tool.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "When the bowl is drying for one week I will make the coaster from the left clay, so I not waste the clay and the week is not empty.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C1-F5_mixed_zh_en": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "Step 1（周一，30 min）：用 rotary cutter 和 cutting mat 把旧牛仔裤和花布裁成 16 块 12 x 12 cm 的方块。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Step 2（周三，40 min）：用 sewing machine 把方块四块一排缝成四条，再把四条缝成一整片前面。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "省材料：所有方块都从同一条旧牛仔裤和班上的碎布箱里裁，排版的时候把方块挨着画，裤腿基本没有剩。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C1-F6a_gantt_headings_only": null,
+      "C1-F6b_production_plan_template": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "absent",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "C1-F6c_teacher_prefilled_cycle": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "absent",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "C1-F6d_gantt_colour_lost": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "1. Laser cut the badge shape and my initials from 3 mm white acrylic",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "uncertain",
+            "evidence_span": "laser cutter, 3 mm acrylic",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps"
+        ],
+        "uncertain": [
+          "time_resources"
+        ],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F6e_gantt_x_marks": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "1. Laser cut the badge shape and my initials from 3 mm white acrylic",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "2. Solder the LED and the resistor onto the small circuit board",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources"
+        ],
+        "uncertain": [],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F6f_template_all_filled": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "Draw the spoon shape on the cherry wood blank using my card template",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Draw the spoon shape on the cherry wood blank using my card template",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "While the band saw has a queue in lesson 1, I will mark out a second blank for my brother's spoon, so the waiting time is used and the second spoon is ready to cut when it is my turn.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C1-F7_teacher_example_plan": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "absent",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "C1-F8_design_cycle_as_plan": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "design_cycle_as_plan",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "unclear",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "unclear",
+              "sub:time_resources.two_resources": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "uncertain",
+            "evidence_span": "I will try to stay on time so I finish before the deadline.",
+            "reason_code": "efficiency_claim_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "steps",
+          "efficiency"
+        ],
+        "missing": [
+          "time_resources"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "time_resources",
+        "next_question_id": null
+      },
+      "C1-F9_cycle_words_around_real_steps": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "1. Monday, 15 min: cut a 50 x 10 cm strip of satin with fabric scissors and a 20 cm piece of 1 cm elastic.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "2. Monday, 20 min: fold the strip in half the long way, right sides in, and sew along the edge on the sewing machine.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources"
+        ],
+        "uncertain": [],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F10_parts_list_as_plan": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "parts_list_as_plan",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "absent",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "uncertain",
+            "evidence_span": "Tools: junior hacksaw, hand drill with a 2 mm bit, sandpaper.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "time_resources"
+        ],
+        "missing": [
+          "steps",
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "C1-F11_steps_plus_parts_list": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "Step 1 (Tuesday, 25 min): cut the bamboo into six tubes from 15 to 30 cm, 3 cm longer each time.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Step 2 (Tuesday, 15 min): drill a 2 mm hole across the top of every tube and six holes round the edge of the pine top.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources"
+        ],
+        "uncertain": [],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F12_efficiency_claim_only": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "1. Lesson 1 (30 min): cut four pieces of old floorboard to 45-degree mitres on the mitre saw.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "2. Lesson 1 (20 min): cut a 6 mm rebate for the glass on the router table.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "uncertain",
+            "evidence_span": "I will use my time wisely in every lesson and I will be efficient with materials so nothing is wasted.",
+            "reason_code": "efficiency_claim_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources"
+        ],
+        "uncertain": [
+          "efficiency"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F13_efficiency_specific": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "cut a 6 mm rebate for the glass along one long floorboard on the router table",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Lesson 1 (20 min): cut a 6 mm rebate for the glass along one long floorboard on the router table.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "I will cut the rebate along one long floorboard before I cut the mitres, so the router table is set up only once and I do not have to clamp four short pieces, which is slower and wastes wood at the ends.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C1-F14_steps_part_names_only": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "uncertain",
+            "evidence_span": "1. Sides - lesson 1",
+            "reason_code": "parts_list_as_plan",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "unclear",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Resources: triple-wall cardboard from the bike shop boxes, craft knife, steel ruler, cutting mat, PVA glue, brown packing tape, poster paint.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "time_resources"
+        ],
+        "uncertain": [
+          "steps"
+        ],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "C1-F15_steps_reversed_order": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "unclear",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Wednesday, 30 min: cut the 15 mm copper pipe into five lengths with a pipe cutter.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "time_resources"
+        ],
+        "uncertain": [
+          "steps"
+        ],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "C1-F16_no_time": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "First I will wedge 800 g of stoneware clay to get the air out. Then I will throw the bowl on the potter's wheel and cut it off with a wire.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "uncertain",
+            "evidence_span": "I will trim the foot with a loop tool and carve a leaf pattern round the side with a needle tool",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps"
+        ],
+        "uncertain": [
+          "time_resources"
+        ],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F17_deadline_only": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "1. Design the sign with my name and a star in Inkscape.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps"
+        ],
+        "uncertain": [
+          "time_resources"
+        ],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F18_each_step_lesson": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "laser cut the back plate from 5 mm black acrylic and the letters from 3 mm mirror acrylic",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Lesson 4: drill two 4 mm holes in the corners on the pillar drill and fit the stand-off screws",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources"
+        ],
+        "uncertain": [],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F19_one_resource": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "Day 1 (20 minutes): crochet a chain of 60 stitches.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "uncertain",
+            "evidence_span": "All three use the same cotton yarn.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps"
+        ],
+        "uncertain": [
+          "time_resources"
+        ],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F20_vague_resources": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "Lesson 1: measure and cut the two sides, 60 cm tall.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "uncertain",
+            "evidence_span": "Resources needed: materials, tools and the things we have at school.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps"
+        ],
+        "uncertain": [
+          "time_resources"
+        ],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F21_efficiency_no_saving_named": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "pinch the first bowl from 300 g of earthenware clay and smooth it with a damp sponge",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Lesson 1 (40 min): pinch the first bowl from 300 g of earthenware clay and smooth it with a damp sponge.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "While the second bowl is drying, I will paint the first one.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C1-F22_timetable_as_efficiency": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "cut 16 squares from old jeans with the rotary cutter",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "3 March\tcut 16 squares from old jeans with the rotary cutter\told jeans, rotary cutter, cutting mat",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources"
+        ],
+        "uncertain": [],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F23_time_on_most_steps": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "1. Lesson 1 (20 min): draw the circuit in Tinkercad and check it works in the simulator.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "2. Lesson 1 (25 min): laser cut the badge front from 3 mm clear acrylic.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources"
+        ],
+        "uncertain": [],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F24_time_on_few_steps": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "Laser cut the badge front from 3 mm clear acrylic.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "uncertain",
+            "evidence_span": "Lesson 1 (20 min): draw the circuit in Tinkercad and check it works in the simulator.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps"
+        ],
+        "uncertain": [
+          "time_resources"
+        ],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F25_past_tense_plan": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "Lesson 1, 15 min: I traced the spoon template onto a 300 x 70 x 20 mm beech blank.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Lesson 4, 40 min: I shaped the handle with a spokeshave and sanded it with 120 then 240 grit paper.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "I cut two blanks in lesson 1 so the band saw only had to be set up once, which saved about 10 minutes for the second spoon.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C1-F26_actual_column_c4": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "Cut four mitred sides from pine moulding",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Cut four mitred sides from pine moulding",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "artifact_reference",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources"
+        ],
+        "uncertain": [],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F27_whole_C_log_efficiency": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "1. Lesson 1 (30 min): draw the keyring in 2D Design.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "2. Lesson 2 (20 min): laser cut it from 3 mm red acrylic.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources"
+        ],
+        "uncertain": [],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F28_whole_C_full_plan": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "1. Lesson 1 (30 min): draw the keyring in 2D Design.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "2. Lesson 2 (20 min): laser cut it from 3 mm red acrylic.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "I will put five keyrings (mine and my friends') in one laser file, so we queue once and use one sheet of acrylic instead of five.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C1-F29_b4_requirements_as_plan": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "parts_list_as_plan",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "absent",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "time_resources"
+        ],
+        "missing": [
+          "steps",
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "C1-F30_efficiency_paragraph_only": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "absent",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "the laser cutter only has to be booked once instead of 24 times, and the offcuts between the signs are much smaller",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "efficiency"
+        ],
+        "uncertain": [
+          "time_resources"
+        ],
+        "missing": [
+          "steps"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "C1-F31_pptx_full": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "Take the class photo on the field at lunch. Ask everyone to stand in three rows.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Take the class photo on the field at lunch. Ask everyone to stand in three rows.\tMon 10 Nov\tclass tablet",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "I will make one profile page first and copy it 23 times, so I only design the layout once and every page looks the same.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C1-F32_pptx_empty_template": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "absent",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "C1-F33_zh_no_time": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "先用斜切锯把松木线条锯成四段，两头都锯成 45 度",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "uncertain",
+            "evidence_span": "用木工胶把四个角粘起来，用框架夹夹紧",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps"
+        ],
+        "uncertain": [
+          "time_resources"
+        ],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "C1-F34_zh_empty_template": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "absent",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "C1-F35_long_near_20000": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "1. Lesson 1 (50 min): wedge 1.5 kg of stoneware clay and roll five 5 mm slabs with a rolling pin and guide sticks.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "3. Lesson 2 (45 min): join each bell into a cone, score and slip the seam, and pierce a 4 mm hole at the top with a hole cutter.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "I will roll the slabs for all five bells in one lesson and make the clappers from the offcuts, so the clay is not wasted and the kiln is fired once for all of them instead of five times.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "C1-F36_short_under_threshold": null,
+      "C1-F37_criteria_wording_only": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "absent",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      }
+    }
+  ],
+  "durationsMs": [
+    {
+      "C1-F1_full_table": 4989,
+      "C1-F2_full_prose": 4272,
+      "C1-F3_zh_twin": 4547,
+      "C1-F4_second_language": 4132,
+      "C1-F5_mixed_zh_en": 4991,
+      "C1-F6a_gantt_headings_only": 0,
+      "C1-F6b_production_plan_template": 4123,
+      "C1-F6c_teacher_prefilled_cycle": 3349,
+      "C1-F6d_gantt_colour_lost": 8595,
+      "C1-F6e_gantt_x_marks": 6177,
+      "C1-F6f_template_all_filled": 4452,
+      "C1-F7_teacher_example_plan": 4918,
+      "C1-F8_design_cycle_as_plan": 3798,
+      "C1-F9_cycle_words_around_real_steps": 4755,
+      "C1-F10_parts_list_as_plan": 4024,
+      "C1-F11_steps_plus_parts_list": 6538,
+      "C1-F12_efficiency_claim_only": 4803,
+      "C1-F13_efficiency_specific": 4174,
+      "C1-F14_steps_part_names_only": 8847,
+      "C1-F15_steps_reversed_order": 6535,
+      "C1-F16_no_time": 9228,
+      "C1-F17_deadline_only": 6022,
+      "C1-F18_each_step_lesson": 5271,
+      "C1-F19_one_resource": 6154,
+      "C1-F20_vague_resources": 5498,
+      "C1-F21_efficiency_no_saving_named": 4840,
+      "C1-F22_timetable_as_efficiency": 4426,
+      "C1-F23_time_on_most_steps": 5545,
+      "C1-F24_time_on_few_steps": 6173,
+      "C1-F25_past_tense_plan": 7456,
+      "C1-F26_actual_column_c4": 6045,
+      "C1-F27_whole_C_log_efficiency": 6924,
+      "C1-F28_whole_C_full_plan": 4594,
+      "C1-F29_b4_requirements_as_plan": 6229,
+      "C1-F30_efficiency_paragraph_only": 6431,
+      "C1-F31_pptx_full": 4751,
+      "C1-F32_pptx_empty_template": 3531,
+      "C1-F33_zh_no_time": 4626,
+      "C1-F34_zh_empty_template": 4111,
+      "C1-F35_long_near_20000": 4769,
+      "C1-F36_short_under_threshold": 0,
+      "C1-F37_criteria_wording_only": 4116
+    }
+  ]
+}
