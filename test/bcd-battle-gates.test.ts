@@ -12,6 +12,12 @@ import { KIT_B1 } from "./kits/b1";
 import { KIT_B2 } from "./kits/b2";
 import { KIT_B3 } from "./kits/b3";
 import { KIT_B4 } from "./kits/b4";
+import { KIT_C1 } from "./kits/c1";
+import { KIT_C4 } from "./kits/c4";
+import { KIT_D1 } from "./kits/d1";
+import { KIT_D2 } from "./kits/d2";
+import { KIT_D3 } from "./kits/d3";
+import { KIT_D4 } from "./kits/d4";
 
 /**
  * The gates the B, C and D battles share, each shown biting on a run it must
@@ -21,7 +27,7 @@ import { KIT_B4 } from "./kits/b4";
  * board's kit to KITS when it lands.
  */
 
-const KITS: BoardKit[] = [KIT_B1, KIT_B2, KIT_B3, KIT_B4];
+const KITS: BoardKit[] = [KIT_B1, KIT_B2, KIT_B3, KIT_B4, KIT_C1, KIT_C4, KIT_D1, KIT_D2, KIT_D3, KIT_D4];
 const first = (e: Verdict | Verdict[]): Verdict => (Array.isArray(e) ? e[0] : e);
 const other = (v: Verdict): Verdict => (v === "satisfied" ? "missing" : "satisfied");
 
@@ -63,24 +69,28 @@ describe.each(KITS.map((k) => [k.id, k] as const))("%s: the exam sets against th
   });
 
   it("the answer roster is the declared size, every question and earlier question is in the bank on the fixture's own checkpoint, and the parts table covers the bank", () => {
+    const answer = kit.answer;
+    if (!answer) return; // the answer exams are not in the shared builder's format yet
     const pack = getContentPack(kit.id)!;
     const bank = Object.values(pack.questions.sets).flat();
-    expect(kit.answer.fixtures.length).toBe(kit.answer.rosterSize);
-    expect(new Set(kit.answer.fixtures.map((f) => f.id)).size).toBe(kit.answer.rosterSize);
-    for (const f of kit.answer.fixtures) {
+    expect(answer.fixtures.length).toBe(answer.rosterSize);
+    expect(new Set(answer.fixtures.map((f) => f.id)).size).toBe(answer.rosterSize);
+    for (const f of answer.fixtures) {
       const q = bank.find((x) => x.id === f.questionId);
       expect(q, f.id).toBeDefined();
       expect(f.question, f.id).toBe(q!.en);
       expect(f.questionId.split(".")[1], f.id).toBe(criterion.checkpoints.find((c) => c.id === f.pointId)!.question_set);
       for (const p of f.priorAnswers ?? []) expect(bank.some((x) => x.id === p.questionId), `${f.id} prior ${p.questionId}`).toBe(true);
     }
-    expect(Object.keys(kit.answer.partRules).sort()).toEqual(bank.map((q) => q.id).sort());
-    for (const q of bank) expect(kit.answer.partRules[q.id].rules.length, q.id).toBe(q.in_answer_parts_en!.length);
+    expect(Object.keys(answer.partRules).sort()).toEqual(bank.map((q) => q.id).sort());
+    for (const q of bank) expect(answer.partRules[q.id].rules.length, q.id).toBe(q.in_answer_parts_en!.length);
   });
 
   it("every answer fixture builds its request the one way: the draft's statuses and dots, passed unchanged, keyed by checkpoint", () => {
-    for (const f of kit.answer.fixtures) {
-      const r = answerRequest(kit, f);
+    const answer = kit.answer;
+    if (!answer) return;
+    for (const f of answer.fixtures) {
+      const r = answerRequest(kit as BoardKit & { answer: NonNullable<BoardKit["answer"]> }, f);
       expect(r.criterionId, f.id).toBe(kit.id);
       expect(r.knownStatuses, f.id).toEqual(f.draftStatuses);
       expect(Object.keys(f.draftStatuses).sort(), f.id).toEqual([...kit.points].sort());
@@ -184,7 +194,8 @@ describe.each(KITS.map((k) => [k.id, k] as const))("%s: the scan gates bite", (_
   });
 });
 
-describe.each(KITS.map((k) => [k.id, k] as const))("%s: the answer gates bite", (_id, kit) => {
+describe.each(KITS.filter((k) => k.answer).map((k) => [k.id, k.answer!] as const))("%s: the answer gates bite", (id, answer) => {
+  const kit = { id, answer };
   const partsOf = (qid: string) => {
     const q = Object.values(getContentPack(kit.id)!.questions.sets).flat().find((x) => x.id === qid)!;
     return { en: q.in_answer_parts_en!, zh: q.in_answer_parts_zh! };

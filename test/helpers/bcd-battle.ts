@@ -25,7 +25,7 @@ import { toRun, type FixtureRun } from "./gates";
 import { disallowedFlips, scanRunFailures, scanRunGates, type ScanRunGates } from "./bcd-scan-gates";
 import { answerGateFailures, hintAsExpected, isFalseGreen, isTripwireBreak, type AnswerObservation } from "./bcd-answer-gates";
 import { answerRequest } from "./bcd-answer-request";
-import type { AnswerFixtureLike, BoardKit } from "./bcd-kit";
+import type { AnswerBoardKit, AnswerFixtureLike, BoardKit } from "./bcd-kit";
 
 /**
  * The three paid battles for the B, C and D boards (the architect's order of
@@ -248,7 +248,7 @@ interface AnswerRecord extends AnswerObservation {
 
 class NotFinished extends Error {}
 
-async function observe(kit: BoardKit, f: AnswerFixtureLike, run: number): Promise<AnswerRecord> {
+async function observe(kit: AnswerBoardKit, f: AnswerFixtureLike, run: number): Promise<AnswerRecord> {
   const pack = getContentPack(kit.id)!;
   // as the route: the "still missing" frames are the board's own; the sentence choice gets the shared revise copy
   const hintFrames = { en: boardRevise(pack.criterion.display, "en"), zh: boardRevise(pack.criterion.display, "zh") };
@@ -374,7 +374,7 @@ async function observe(kit: BoardKit, f: AnswerFixtureLike, run: number): Promis
   };
 }
 
-export function registerAnswerBattle(kit: BoardKit): void {
+export function registerAnswerBattle(kit: AnswerBoardKit): void {
   const flag = `RUN_${kit.id}_ANSWER_BATTLE`;
   const enabled = process.env[flag] === "1";
   afterAll(() => {

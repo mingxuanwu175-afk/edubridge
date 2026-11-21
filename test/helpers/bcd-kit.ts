@@ -98,5 +98,9 @@ export interface BoardKit {
   points: string[];
   scan: ScanKit;
   boundary: BoundaryKit;
-  answer: AnswerKit;
+  /** absent while a board's answer exams are not in the draft-statuses format the shared builder needs */
+  answer?: AnswerKit;
 }
+
+/** A kit whose answer exams are in the draft-statuses format: the answer battle can be registered for it. */
+export type AnswerBoardKit = BoardKit & { answer: AnswerKit };

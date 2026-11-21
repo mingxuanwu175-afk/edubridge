@@ -1,4 +1,4 @@
-import type { BoardKit } from "../helpers/bcd-kit";
+import type { AnswerBoardKit } from "../helpers/bcd-kit";
 import { B2_FIXTURES } from "../fixtures/b2-student-samples";
 import {
   B2_EXACT,
@@ -24,7 +24,7 @@ import {
 } from "../fixtures/b2-answer-samples";
 
 /** B2's battle kit: the staged exam tables, gathered for the shared runners (test/helpers/bcd-battle.ts). */
-export const KIT_B2: BoardKit = {
+export const KIT_B2: AnswerBoardKit = {
   id: "B2",
   points: B2_POINTS,
   scan: {
