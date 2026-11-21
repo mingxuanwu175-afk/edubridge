@@ -123,3 +123,11 @@ What the changes did: FA26 missing with no cause ×3 (the anchor rule; it was a 
 ## Walkthrough (2026-11-21, local dev server, real model)
 
 A complete A4 draft (findings table, a design brief) lit 3 of 3 with the new dot label and A4's own two board lines; a draft holding only a design brief lit 1 of 3 (the analysis stayed open). Desktop and phone (375), light and dark, English and Chinese: no horizontal scroll, no console errors; the all-confirmed card keeps "design brief" in English, A4's one allowance. The .pptx reader is A3's code, walked on A3.
+
+## Go-live (2026-11-21)
+
+Consent ⑤ and the product owner's typed decision of the same day. Pushed as a plain fast-forward, `5fd852d..7263b4b`, 22 commits (A3's go-live record included). Before the push: 3950 tests passed, `tsc` and the build clean, the whole range privacy-scanned (77,663 added lines, zero hits).
+
+**Live check** on https://edubridge-weld.vercel.app: the page for A4 loads; a complete A4 draft pasted into it lit 3 of 3 with the new dot label ("a specific finding from research"), not degraded; one A3 and one A4 exam through the live `/api/analyze`: 200, full mode, not degraded; A1 and A2 pages carry no .pptx key, A3 and A4 carry it. (The wait for the deploy first matched on a phrase that the server-rendered HTML escapes, so it ran long; the site had been serving A4 for minutes.)
+
+**Criterion A is whole**: A1, A2, A3, A4 all live. Registered and open: R55, R56, R57, R58, R59.
