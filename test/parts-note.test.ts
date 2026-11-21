@@ -25,14 +25,25 @@ describe("U13 · when the note shows", () => {
   it("a board that declares no note: none", () => {
     expect(partsNote(undefined, ["A1", "A2"], en.submit.names_join)).toBeNull();
   });
+  it("each criterion is counted on its own: B1 alone live names B1 only, never A1-A4, and four B boards end the note", () => {
+    const ids = ["A1", "A2", "A3", "A4", "B1"];
+    expect(partsNote("For now this tool checks only {parts} of Criterion B.", ids, en.submit.names_join, "B1")).toBe("For now this tool checks only B1 of Criterion B.");
+    expect(partsNote(T, [...ids, "B2", "B3", "B4"], en.submit.names_join, "B1")).toBeNull();
+    // A stays whole whatever B does
+    expect(partsNote(T, ids, en.submit.names_join, "A1")).toBeNull();
+  });
+  it("Criterion C has five parts: C1 and C4 live is not the whole of it", () => {
+    expect(partsNote("only {parts}", ["C1", "C4"], en.submit.names_join, "C1")).toBe("only C1, C4");
+    expect(partsNote("only {parts}", ["C1", "C2", "C3", "C4", "C5"], en.submit.names_join, "C1")).toBeNull();
+  });
 });
 
 describe("U13 · what reaches the page", () => {
-  it("all four parts of Criterion A are registered (A4 landed): no board carries the line any more", () => {
-    // Was "A2: the registry's parts" while fewer than four were live. With A1-A4
-    // registered partsNote returns null and the line leaves every page.
-    expect(listCriterionIds()).toEqual(["A1", "A2", "A3", "A4"]);
-    for (const id of ["A2", "A3", "A4"]) {
+  it("all four parts of Criterion A and of Criterion B are registered: no board carries the line any more", () => {
+    // Was "A2: the registry's parts" while fewer than four were live. With
+    // A1-A4 and B1-B4 registered partsNote returns null for every board.
+    expect(listCriterionIds()).toEqual(["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4"]);
+    for (const id of ["A2", "A3", "A4", "B1", "B2", "B3", "B4"]) {
       for (const lang of ["en", "zh"] as const) expect(buildChrome(getContentPack(id)!, lang).partsNote, `${id} ${lang}`).toBeUndefined();
     }
   });

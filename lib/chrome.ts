@@ -45,11 +45,20 @@ export function buildTeacherCatalog(criterionId: string, lang: "en" | "zh"): Tea
  * a board that declares the note names the parts this tool checks, from the
  * registry, so a student does not wonder whether the others are checked
  * somewhere else. A count, never a board id (test/boards.test.ts).
+ *
+ * B/C/D build (the architect's order, the product owner's consent 2026-11-21):
+ * each criterion is counted on its own. The parts a board's note names, and the
+ * number it is held against, are those of its own criterion (the ids sharing its
+ * first letter), so a batch of B boards going live does not put A1-A4 in a
+ * sentence about Criterion B. Criterion C has five parts and A, B, D four.
  */
-const CRITERION_A_PARTS = 4;
-export function partsNote(template: string | undefined, ids: readonly string[], join: string): string | null {
-  if (!template || ids.length >= CRITERION_A_PARTS) return null;
-  return fillTemplate(template, { parts: ids.join(join) });
+const CRITERION_PARTS: Record<string, number> = { A: 4, B: 4, C: 5, D: 4 };
+export function partsNote(template: string | undefined, ids: readonly string[], join: string, boardId?: string): string | null {
+  if (!template) return null;
+  const letter = (boardId ?? ids[0] ?? "")[0];
+  const own = ids.filter((id) => id[0] === letter);
+  if (own.length >= (CRITERION_PARTS[letter] ?? 4)) return null;
+  return fillTemplate(template, { parts: own.join(join) });
 }
 
 /**
@@ -73,7 +82,7 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
   // A2 fix round 1, U7: the title the tab takes on an in-page language switch
   const tabTitle = zh ? d.tab_title_zh : d.tab_title_en;
   // A2 fix round 1, U13: absent where the board declares none (A1)
-  const parts = partsNote(zh ? d.parts_note_zh : d.parts_note_en, listCriterionIds(), ui.submit.names_join);
+  const parts = partsNote(zh ? d.parts_note_zh : d.parts_note_en, listCriterionIds(), ui.submit.names_join, pack.criterion.criterion_id);
   // A2 fix round 1, U14: the paste screen's line over the limit, absent on A1
   const truncationTemplate = zh ? d.truncation_notice_zh : d.truncation_notice_en;
   // A2 fix round 1, U15: absent on A1
