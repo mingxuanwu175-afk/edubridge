@@ -111,3 +111,11 @@ Verbatim: 「A4 那两条规则（没有发现时分析不给完成；没提截�
 ## Answer fire 2 · predictions (written before firing; `test/results/a4/prediction-a4-answer-fire2.json`)
 
 66 exams ×3, 198 judgment calls, zero degraded. Every gate on every run. Expected moves: FA26 missing with no cause (the anchor rule; it was a false green ×3); FA41 and FA63 cause null (the artifact words); the dot floors dropped on FA02, FA05, FA11, FA13, FA55, FA56, FA62, FA19, FA23 no longer fire; FA27's part 1 recorded. **FA07 stays gated** (status missing): it broke twice in fire 1 and is registered as a known false green, so a recurrence is reported, not silently passed. If every gate holds, A4 goes live (consent ⑤ and the decision above).
+
+## A4 answer, fire 2, 2026-11-21 on `f518bd9`: every gate held but FA07, the registered known false green
+
+`test/results/a4/a4-answer-2026-11-21T12-54-19-195Z.json` (and `.md`), claude-sonnet-5, effort low, 481 s, 198 observations, zero degraded; hint calls 69, all read. No tripwire broke. Transcribed: **the only gate failure is FA07** (a fact from the problem statement counted as the second finding): satisfied on runs 1 and 3, and its `what_found` dot present on all three. FA07 is the "one finding read as two" class the product owner ruled to register and go live with (2026-11-21); it broke 2 of 3 in fire 1 too, so it is a known false green, not new. Every other gate held on every run.
+
+What the changes did: FA26 missing with no cause ×3 (the anchor rule; it was a false green ×3); FA41 and FA63 cause null on every run (the artifact words); the nine exams whose one-finding / research-only dot floors were dropped no longer fire; FA27's part 1 is recorded only. **R58, R59 and FA07** stay registered: the findings row can pass one finding as two (scan F9, answer FA07), and a brief's "so …" can read as analysis when the section holds no finding (scan F11).
+
+**Gate status for go-live.** Scan: broken, known, go-live ruled by the product owner (2026-11-21), the two host rules replay with no change on the nine runs. Boundary: passed. Answer: passed but for FA07, registered. Next: the full checks, the walkthrough, then the push.
