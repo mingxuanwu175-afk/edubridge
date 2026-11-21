@@ -32,6 +32,24 @@ import feedbackB3 from "./feedback/B3.json";
 import criterionB4 from "./criteria/B4.json";
 import questionsB4 from "./questions/B4.json";
 import feedbackB4 from "./feedback/B4.json";
+import criterionC1 from "./criteria/C1.json";
+import questionsC1 from "./questions/C1.json";
+import feedbackC1 from "./feedback/C1.json";
+import criterionC4 from "./criteria/C4.json";
+import questionsC4 from "./questions/C4.json";
+import feedbackC4 from "./feedback/C4.json";
+import criterionD1 from "./criteria/D1.json";
+import questionsD1 from "./questions/D1.json";
+import feedbackD1 from "./feedback/D1.json";
+import criterionD2 from "./criteria/D2.json";
+import questionsD2 from "./questions/D2.json";
+import feedbackD2 from "./feedback/D2.json";
+import criterionD3 from "./criteria/D3.json";
+import questionsD3 from "./questions/D3.json";
+import feedbackD3 from "./feedback/D3.json";
+import criterionD4 from "./criteria/D4.json";
+import questionsD4 from "./questions/D4.json";
+import feedbackD4 from "./feedback/D4.json";
 import uiCopyJson from "./ui.json";
 import uiCopyZhJson from "./ui.zh.json";
 import {
@@ -91,6 +109,36 @@ const registry: Record<string, ContentPack> = {
     criterion: CriterionSchema.parse(criterionB4),
     questions: QuestionBankSchema.parse(questionsB4),
     feedback: FeedbackPackSchema.parse(feedbackB4),
+  },
+  C1: {
+    criterion: CriterionSchema.parse(criterionC1),
+    questions: QuestionBankSchema.parse(questionsC1),
+    feedback: FeedbackPackSchema.parse(feedbackC1),
+  },
+  C4: {
+    criterion: CriterionSchema.parse(criterionC4),
+    questions: QuestionBankSchema.parse(questionsC4),
+    feedback: FeedbackPackSchema.parse(feedbackC4),
+  },
+  D1: {
+    criterion: CriterionSchema.parse(criterionD1),
+    questions: QuestionBankSchema.parse(questionsD1),
+    feedback: FeedbackPackSchema.parse(feedbackD1),
+  },
+  D2: {
+    criterion: CriterionSchema.parse(criterionD2),
+    questions: QuestionBankSchema.parse(questionsD2),
+    feedback: FeedbackPackSchema.parse(feedbackD2),
+  },
+  D3: {
+    criterion: CriterionSchema.parse(criterionD3),
+    questions: QuestionBankSchema.parse(questionsD3),
+    feedback: FeedbackPackSchema.parse(feedbackD3),
+  },
+  D4: {
+    criterion: CriterionSchema.parse(criterionD4),
+    questions: QuestionBankSchema.parse(questionsD4),
+    feedback: FeedbackPackSchema.parse(feedbackD4),
   },
 };
 

@@ -1,0 +1,186 @@
+{
+  "criterion_id": "D3",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2-A4: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every D3 question is tagged with its own point only. Each clause's parts, which the hint after a missed answer may name as still missing, are in in_answer_parts_* and in the D3 question master's parts table, word for word.",
+  "sets": {
+    "change": [
+      {
+        "id": "D3.change.q01",
+        "en": "How it could be improved simply means: based on your testing and evaluation, which part of your product could work better, and exactly how to change it. Which part of your product could be improved, and what would you change it to?",
+        "zh": "怎么改进说的是：根据测试和评价，你的产品哪里还能做得更好、具体怎么改。你的产品有哪个部分可以改进？要改成什么样？",
+        "in_answer_en": "① which part of your product ② what you'd change it to. Just saying what's wrong, without how to change it, doesn't count.",
+        "in_answer_zh": "① 产品的哪个部分 ② 要改成什么样。只说哪里不好、没说怎么改，不算。",
+        "primary_target": "sub:change.where_how",
+        "targets": [
+          "sub:change.where_how"
+        ],
+        "in_answer_parts_en": [
+          "which part of your product",
+          "what you'd change it to"
+        ],
+        "in_answer_parts_zh": [
+          "产品的哪个部分",
+          "要改成什么样"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D3.change.q02",
+        "en": "Imagine you get to make your product again. This time, which part would you make differently, and how?",
+        "zh": "想象你有机会再做一次你的产品。这一次，你会把哪个部分做得不一样？怎么做？",
+        "in_answer_en": "① which part of your product ② what you'd change it to.",
+        "in_answer_zh": "① 产品的哪个部分 ② 要改成什么样。",
+        "primary_target": "sub:change.where_how",
+        "targets": [
+          "sub:change.where_how"
+        ],
+        "in_answer_parts_en": [
+          "which part of your product",
+          "what you'd change it to"
+        ],
+        "in_answer_parts_zh": [
+          "产品的哪个部分",
+          "要改成什么样"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D3.change.q03",
+        "en": "Finish this sentence in your own words: \"I would change the … of my product to…\"",
+        "zh": "用你自己的话补完这句：「我会把产品的……改成……」",
+        "in_answer_en": "① which part of your product ② what you'd change it to.",
+        "in_answer_zh": "① 产品的哪个部分 ② 要改成什么样。",
+        "primary_target": "sub:change.where_how",
+        "targets": [
+          "sub:change.where_how"
+        ],
+        "in_answer_parts_en": [
+          "which part of your product",
+          "what you'd change it to"
+        ],
+        "in_answer_parts_zh": [
+          "产品的哪个部分",
+          "要改成什么样"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "reason": [
+      {
+        "id": "D3.reason.q01",
+        "en": "Why does it need this change? What problem with your product does the improvement fix?",
+        "zh": "为什么要这样改？这个改进针对的是你的产品的什么问题？",
+        "in_answer_en": "① what problem your product has ② where that problem showed up (a test result, a specification it didn't meet, users' feedback, or a fault you noticed). Just saying \"it would look nicer\" or \"more convenient\" doesn't count.",
+        "in_answer_zh": "① 产品的什么问题 ② 这个问题是从哪里看出来的（测试结果、没达到的规格、使用者的反馈，或者你自己发现的毛病）。光说“更好看”“更方便”不算。",
+        "primary_target": "sub:reason.problem_found",
+        "targets": [
+          "sub:reason.problem_found"
+        ],
+        "in_answer_parts_en": [
+          "what problem your product has",
+          "where that problem showed up (a test result, a specification it didn't meet, users' feedback, or a fault you noticed)"
+        ],
+        "in_answer_parts_zh": [
+          "产品的什么问题",
+          "这个问题是从哪里看出来的（测试结果、没达到的规格、使用者的反馈，或者你自己发现的毛病）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D3.reason.q02",
+        "en": "Imagine you look back at your testing and evaluation notes. Which result made you feel this part of your product needs changing?",
+        "zh": "想象你回头看测试和评价的记录。是哪一处结果，让你觉得产品这里要改？",
+        "in_answer_en": "① what problem your product has ② where that problem showed up.",
+        "in_answer_zh": "① 产品的什么问题 ② 这个问题是从哪里看出来的。",
+        "primary_target": "sub:reason.problem_found",
+        "targets": [
+          "sub:reason.problem_found"
+        ],
+        "in_answer_parts_en": [
+          "what problem your product has",
+          "where that problem showed up"
+        ],
+        "in_answer_parts_zh": [
+          "产品的什么问题",
+          "这个问题是从哪里看出来的"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D3.reason.q03",
+        "en": "Finish this sentence in your own words: \"This needs changing because testing (or users' feedback) showed…\"",
+        "zh": "用你自己的话补完这句：「这里要改，是因为测试（或者使用者的反馈）显示……」",
+        "in_answer_en": "① what problem your product has ② where that problem showed up.",
+        "in_answer_zh": "① 产品的什么问题 ② 这个问题是从哪里看出来的。",
+        "primary_target": "sub:reason.problem_found",
+        "targets": [
+          "sub:reason.problem_found"
+        ],
+        "in_answer_parts_en": [
+          "what problem your product has",
+          "where that problem showed up"
+        ],
+        "in_answer_parts_zh": [
+          "产品的什么问题",
+          "这个问题是从哪里看出来的"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}

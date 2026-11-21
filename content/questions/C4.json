@@ -1,0 +1,360 @@
+{
+  "criterion_id": "C4",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2-A4: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every C4 question is tagged with its own point only. Each clause's parts, which the hint after a missed answer may name as still missing, are in in_answer_parts_* and in the C4 question master's parts table, word for word.",
+  "sets": {
+    "design_change": [
+      {
+        "id": "C4.design_change.q01",
+        "en": "While you were making it, what did you change in the design you'd chosen? What did it become?",
+        "zh": "做的时候，你对原来选定的设计改了哪里？改成了什么样？",
+        "in_answer_en": "① which part of the design changed ② what it changed to. A change you haven't made yet, like \"next time I would…\", doesn't count.",
+        "in_answer_zh": "① 设计的哪个部分改了 ② 改成了什么样。“下次我会改……”这种还没做的改动不算。",
+        "primary_target": "sub:design_change.what",
+        "targets": [
+          "sub:design_change.what"
+        ],
+        "in_answer_parts_en": [
+          "which part of the design changed",
+          "what it changed to"
+        ],
+        "in_answer_parts_zh": [
+          "设计的哪个部分改了",
+          "改成了什么样"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C4.design_change.q02",
+        "en": "Imagine you put your finished product next to the drawing of the design you chose. Where is it different from the drawing?",
+        "zh": "想象你把做好的成品和当初选定的设计图放在一起比。哪里和设计图不一样了？",
+        "in_answer_en": "① which part of the design changed ② what it changed to.",
+        "in_answer_zh": "① 设计的哪个部分改了 ② 改成了什么样。",
+        "primary_target": "sub:design_change.what",
+        "targets": [
+          "sub:design_change.what"
+        ],
+        "in_answer_parts_en": [
+          "which part of the design changed",
+          "what it changed to"
+        ],
+        "in_answer_parts_zh": [
+          "设计的哪个部分改了",
+          "改成了什么样"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C4.design_change.q03",
+        "en": "Finish this sentence in your own words: \"My design had…, but while making it I changed it to…\"",
+        "zh": "用你自己的话补完这句：「我原来设计的……，做的时候改成了……」",
+        "in_answer_en": "① which part of the design changed ② what it changed to.",
+        "in_answer_zh": "① 设计的哪个部分改了 ② 改成了什么样。",
+        "primary_target": "sub:design_change.what",
+        "targets": [
+          "sub:design_change.what"
+        ],
+        "in_answer_parts_en": [
+          "which part of the design changed",
+          "what it changed to"
+        ],
+        "in_answer_parts_zh": [
+          "设计的哪个部分改了",
+          "改成了什么样"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C4.design_change.q04",
+        "en": "Justify here simply means: giving the reason for a change, so it's clear the change had a cause. What happened while you were making it that led to this change in your design?",
+        "zh": "论证（justify）在这里说的是：说出改动的理由，让人看得出这样改是有根据的。你对设计做的这处改动，是因为做的时候碰到了什么情况？",
+        "in_answer_en": "① which change it is ② what happened while making that led you to change it. Just saying \"to make it better\" doesn't count.",
+        "in_answer_zh": "① 是哪一处改动 ② 做的时候碰到的、让你这样改的情况。光说“为了更好”不算。",
+        "primary_target": "sub:design_change.why",
+        "targets": [
+          "sub:design_change.why"
+        ],
+        "in_answer_parts_en": [
+          "which change it is",
+          "what happened while making that led you to change it"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一处改动",
+          "做的时候碰到的、让你这样改的情况"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C4.design_change.q05",
+        "en": "Think back to the moment you decided to change your design. What had just happened that made you decide?",
+        "zh": "想象你回到决定改设计的那一刻。当时发生了什么，让你决定这样改？",
+        "in_answer_en": "① which change it is ② what had just happened that made you decide.",
+        "in_answer_zh": "① 是哪一处改动 ② 当时发生了什么，让你决定这样改。",
+        "primary_target": "sub:design_change.why",
+        "targets": [
+          "sub:design_change.why"
+        ],
+        "in_answer_parts_en": [
+          "which change it is",
+          "what had just happened that made you decide"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一处改动",
+          "当时发生了什么，让你决定这样改"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C4.design_change.q06",
+        "en": "Finish this sentence in your own words: \"I changed…, because while I was making it…\"",
+        "zh": "用你自己的话补完这句：「我改了……，是因为做的时候……」",
+        "in_answer_en": "① which change it is ② what happened while you were making it.",
+        "in_answer_zh": "① 是哪一处改动 ② 做的时候碰到的情况。",
+        "primary_target": "sub:design_change.why",
+        "targets": [
+          "sub:design_change.why"
+        ],
+        "in_answer_parts_en": [
+          "which change it is",
+          "what happened while you were making it"
+        ],
+        "in_answer_parts_zh": [
+          "是哪一处改动",
+          "做的时候碰到的情况"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "plan_change": [
+      {
+        "id": "C4.plan_change.q01",
+        "en": "Compared with your original plan, which step, time or material changed when you were actually making it? How did it change?",
+        "zh": "实际做的时候，和你原来的计划比，哪一步、哪段时间或哪样材料变了？怎么变的？",
+        "in_answer_en": "① which step, time or material in your original plan ② how it actually changed. Just listing what you did, without showing how it differs from the plan, doesn't count.",
+        "in_answer_zh": "① 原计划里的哪一步、哪段时间或哪样材料 ② 实际怎么变了。只写做了什么、看不出和计划哪里不同的，不算。",
+        "primary_target": "sub:plan_change.what",
+        "targets": [
+          "sub:plan_change.what"
+        ],
+        "in_answer_parts_en": [
+          "which step, time or material in your original plan",
+          "how it actually changed"
+        ],
+        "in_answer_parts_zh": [
+          "原计划里的哪一步、哪段时间或哪样材料",
+          "实际怎么变了"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C4.plan_change.q02",
+        "en": "Imagine you lay your original plan next to what actually happened while making. Where don't they match?",
+        "zh": "想象你把原来的计划和实际做的过程摆在一起对照。哪里对不上？",
+        "in_answer_en": "① which step, time or material in your original plan ② how it actually changed.",
+        "in_answer_zh": "① 原计划里的哪一步、哪段时间或哪样材料 ② 实际怎么变了。",
+        "primary_target": "sub:plan_change.what",
+        "targets": [
+          "sub:plan_change.what"
+        ],
+        "in_answer_parts_en": [
+          "which step, time or material in your original plan",
+          "how it actually changed"
+        ],
+        "in_answer_parts_zh": [
+          "原计划里的哪一步、哪段时间或哪样材料",
+          "实际怎么变了"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C4.plan_change.q03",
+        "en": "Finish this sentence in your own words: \"My plan said…, but when I was making it, it became…\"",
+        "zh": "用你自己的话补完这句：「计划里……，实际做的时候变成了……」",
+        "in_answer_en": "① which step, time or material in your original plan ② how it actually changed.",
+        "in_answer_zh": "① 原计划里的哪一步、哪段时间或哪样材料 ② 实际怎么变了。",
+        "primary_target": "sub:plan_change.what",
+        "targets": [
+          "sub:plan_change.what"
+        ],
+        "in_answer_parts_en": [
+          "which step, time or material in your original plan",
+          "how it actually changed"
+        ],
+        "in_answer_parts_zh": [
+          "原计划里的哪一步、哪段时间或哪样材料",
+          "实际怎么变了"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C4.plan_change.q04",
+        "en": "Why did your plan change? What happened while you were making it?",
+        "zh": "你的计划为什么会变？做的时候碰到了什么情况？",
+        "in_answer_en": "① which change in your plan it is ② what happened while making that changed the plan.",
+        "in_answer_zh": "① 是计划里哪一处变化 ② 做的时候碰到的、让计划变了的情况。",
+        "primary_target": "sub:plan_change.why",
+        "targets": [
+          "sub:plan_change.why"
+        ],
+        "in_answer_parts_en": [
+          "which change in your plan it is",
+          "what happened while making that changed the plan"
+        ],
+        "in_answer_parts_zh": [
+          "是计划里哪一处变化",
+          "做的时候碰到的、让计划变了的情况"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C4.plan_change.q05",
+        "en": "Think back to the day your plan changed. What happened that day that made you change it?",
+        "zh": "想象你回到计划变了的那一天。那天发生了什么，让你改了计划？",
+        "in_answer_en": "① which change in your plan it is ② what happened that day.",
+        "in_answer_zh": "① 是计划里哪一处变化 ② 那天发生了什么。",
+        "primary_target": "sub:plan_change.why",
+        "targets": [
+          "sub:plan_change.why"
+        ],
+        "in_answer_parts_en": [
+          "which change in your plan it is",
+          "what happened that day"
+        ],
+        "in_answer_parts_zh": [
+          "是计划里哪一处变化",
+          "那天发生了什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C4.plan_change.q06",
+        "en": "Finish this sentence in your own words: \"The plan changed because…\"",
+        "zh": "用你自己的话补完这句：「计划改成这样，是因为……」",
+        "in_answer_en": "① which change in your plan it is ② why it changed.",
+        "in_answer_zh": "① 是计划里哪一处变化 ② 它为什么变。",
+        "primary_target": "sub:plan_change.why",
+        "targets": [
+          "sub:plan_change.why"
+        ],
+        "in_answer_parts_en": [
+          "which change in your plan it is",
+          "why it changed"
+        ],
+        "in_answer_parts_zh": [
+          "是计划里哪一处变化",
+          "它为什么变"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}

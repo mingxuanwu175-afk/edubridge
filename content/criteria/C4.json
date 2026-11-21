@@ -1,0 +1,449 @@
+{
+  "criterion_id": "C4",
+  "schema_version": "1.0.0",
+  "content_version": "1",
+  "input_char_limit": 20000,
+  "input_pptx": true,
+  "applied_addenda": [
+    "C4 design result (architect's design agent, 2026-11-21): two checkpoints, dots 2-2, ids fixed; built under the product owner's 2026-11-12 「一直做到A4做完 整个A做完」 and 2026-11-21 「我要abcd全部做好」; every open item decided by the content agent (CD_build_notes.md)",
+    "Copy status: every student-visible string in this pack is 已授权落地、上线后统一审. None of it is 已批.",
+    "Layer 1: zero absence locks, no rule families, every presence_prior map '0' -> unknown (same as A2-A4)",
+    "Short input threshold 25 words (kickoff ruling C: one number product-wide)",
+    "No coherence check in v1 (same as A2-A4): no coherence scope is declared and the scan prompt asks for a null project frame",
+    "input_pptx: the slide-upload switch A3 added to CriterionSchema (live)",
+    "display.hint_template*: this board's own still-missing frame (live schema fields since A3/A4)"
+  ],
+  "display": {
+    "label_en": "C4 · Changes",
+    "label_zh": "C4 · 制作中的修改",
+    "subtitle_en": "Explain changes made to the chosen design and the plan when making the solution.",
+    "subtitle_zh": "说明制作成品时，对选定的设计和计划做了哪些修改。",
+    "artifact_en": "Changes",
+    "artifact_zh": "制作中的修改",
+    "unit_noun_en": "checkpoint",
+    "unit_noun_zh": "检查点",
+    "provenance_en": "The criterion sentence at the top of the page is quoted from the official MYP Design assessment criteria, Criterion C, fourth strand. The two checkpoints are this tool's breakdown of it.",
+    "provenance_zh": "页面最上面那句标准，译自官方 MYP Design 评估标准里标准 C 的第四条；两个检查点是本工具按这一条拆出来的。",
+    "based_on_en": "Based on the official MYP Design assessment criteria, Criterion C.",
+    "based_on_zh": "依据官方 MYP Design 评估标准 C。",
+    "genre_note_en": "A table or a few paragraphs both work. The criteria ask what you changed in your design and your plan while making, and why. If you really changed nothing, the official notes say you don't need to describe any changes: these rows not turning green then doesn't mean you did something wrong, so write it as it was.",
+    "genre_note_zh": "写成表格还是几段话都行。官方标准要你写出做的时候对设计和计划各改了什么、为什么改；按官方说明，真的没有改动，就不用写。这时这两行没变绿，不代表你做错了，如实写就好。",
+    "no_pack_en": "For this part, the check uses the official criteria only for now; this tool doesn't have teachers' requirements for this part yet.",
+    "no_pack_zh": "这一部分暂时只按官方标准检查，本工具还没有收录老师在这一部分的要求。",
+    "coverage_note_en": "A green tick only means that item is written down, not that it's written well. Even an all-green checklist isn't your teacher's judgment, and this tool can't tell whether your reasons are strong enough.",
+    "coverage_note_zh": "清单上的绿勾只说明那一样写到了，不说明写得好；全部变绿，也不代表老师的评判。理由写得够不够有力，本工具判不了。",
+    "limits_note_en": "This tool can't tell whether these changes were really made, whether the reasons are true, whether the changes were good ones, or whether your reasons are strong enough. It can't read screenshots, images, handwriting or scans either, including before-and-after photos.",
+    "limits_note_zh": "本工具看不出：这些改动是不是真做了、理由是不是真的、改得好不好、理由写得够不够有力。截图、图片、手写和扫描件里的内容，包括改动前后的对比照片，本工具也读不到。",
+    "tab_title_en": "EduBridge — C4 Quick Check",
+    "tab_title_zh": "EduBridge — C4 快速检查",
+    "page_description_en": "Checks your record of changes for IB MYP Design Criterion C: what it covers, quoted from your own words, and what isn't confirmed yet.",
+    "page_description_zh": "检查你的修改记录（IB MYP Design 评估标准 C）：写到了的引你自己的原话为证，也说出哪些还没能确认。",
+    "degraded_note_en": "AI checking didn't run this time, so this part's checkpoints couldn't be checked. Scan again later.",
+    "degraded_note_zh": "AI 检查这次没能用上，这一部分的检查点都没能检查。稍后再扫描一次。",
+    "solid_dots_when_satisfied": true,
+    "dot_names_inline": true,
+    "parts_note_zh": "本工具现在只查 Criterion C 的 {parts}。C2、C3、C5 这三条不判：它们要看你做出来的东西、它实际用起来怎么样和成品照片，本工具只读文字；按官方标准，这几条老师看的是你的成品、制作过程和你交的电子文件或照片。",
+    "parts_note_en": "For now this tool checks only {parts} of Criterion C. It doesn't check C2, C3 or C5: those are judged from what you made, how it works and photos of it, and this tool reads only text. Under the official criteria, your teacher looks at your solution, your making process and the file or photos you hand in.",
+    "zh_in_draft_zh": "草稿里还有中文的回答，交之前记得自己把它写成英文。",
+    "zh_in_draft_en": "Part of your draft is still in Chinese. Write it in English yourself before you hand it in.",
+    "pointer_notice_zh": "扫描的那份草稿里有一行提到了本工具打不开的东西：“{line}”。这里只读得到文字；修改记录要是在那里面，就把它的文字复制进来。",
+    "pointer_notice_en": "One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your record of changes is in there, copy its text in.",
+    "char_limit_note_zh": "每次扫描最多读取前 20,000 个字符。",
+    "truncation_notice_zh": "贴进来的内容超过 20,000 个字符，扫描最多只判断前 20,000 个。修改记录要是在这之后，就只把修改记录贴进来。",
+    "draft_too_long_zh": "草稿超过 20,000 个字符了。下次扫描最多只判断前 20,000 个。",
+    "char_limit_note_en": "A scan reads at most the first 20,000 characters.",
+    "truncation_notice_en": "Your paste is longer than 20,000 characters, so a scan will judge at most the first 20,000. If your record of changes comes after that, paste only the record of changes.",
+    "draft_too_long_en": "Your draft is over 20,000 characters. The next scan will judge at most the first 20,000.",
+    "hint_template_en": "Still missing: {parts}. Answer again, or put it in the part of your draft about changes.",
+    "hint_template_any_en": "Still missing (any one will do): {parts}. Answer again, or put it in the part of your draft about changes.",
+    "hint_template_mixed_en": "Still missing: {parts}; and any one of {group}. Answer again, or put it in the part of your draft about changes.",
+    "hint_template_zh": "还差：{parts}。再答一次，或者写进草稿里写修改的那一段。",
+    "hint_template_any_zh": "还差（任写一样就行）：{parts}。再答一次，或者写进草稿里写修改的那一段。",
+    "hint_template_mixed_zh": "还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿里写修改的那一段。"
+  },
+  "naming_policy": {
+    "forbidden_display_strings": [
+      "Design Brief",
+      "设计任务书",
+      "scoring point",
+      "评分点",
+      "rubric level",
+      "5/5",
+      "0/5",
+      "detailed",
+      "详细",
+      "independently",
+      "独立",
+      "with some guidance",
+      "with minimal guidance",
+      "guidance",
+      "指导",
+      "fully",
+      "充分"
+    ],
+    "note": "Design Brief stays banned (it opens only on A4). The band words (detailed, independently, guidance and their Chinese) and, on this board, 'fully' / 充分 (Y5's 'fully justify') are not judged by this tool; the limit line says 'strong enough' / 够不够有力 instead. Nor may the teacher's scale words (high, med, medium, low, scale, 打分) appear in question stems, clauses, checkpoint names or dot labels. Nothing reads this list at run time; test/redlines.test.ts reads it per pack. Never render internal state names."
+  },
+  "detection_policy": {
+    "layer1_may_assign": [
+      "missing"
+    ],
+    "layer1_may_not_assign": [
+      "satisfied",
+      "uncertain"
+    ],
+    "layer1_default_when_absence_unproven": "unknown",
+    "layer2_required_for": [
+      "satisfied",
+      "uncertain"
+    ],
+    "span_grounding_required_for": [
+      "satisfied"
+    ],
+    "verified_by_code": [
+      "evidence_span must appear as a normalized substring of student_text, else downgrade satisfied -> uncertain",
+      "answer path: a satisfied answer needs a verbatim span from ONE answer, else missing with span_verification_failed"
+    ],
+    "short_input_bypass": {
+      "token_threshold": 25,
+      "action": "skip Layer 2 entirely; every checkpoint not carried or skipped is missing, and its row shows the board's low_information_row (no checkpoint has an absence proof on this board)"
+    }
+  },
+  "internal_states": {
+    "enum": [
+      "satisfied",
+      "uncertain",
+      "missing"
+    ],
+    "display_label_en": {
+      "satisfied": "Complete",
+      "uncertain": "Partly complete",
+      "missing": "Not yet"
+    },
+    "display_label_zh": {
+      "satisfied": "已完成",
+      "uncertain": "完成了一部分",
+      "missing": "还没完成"
+    },
+    "note": "The word 'uncertain' describes the system's confidence, not the student's work. Never show it. C4 reuses A1's three labels word for word (as A2-A4 do); on C4 they are 已授权落地、上线后统一审."
+  },
+  "lexicons": {},
+  "relations": {
+    "design_change": {
+      "role": "design"
+    },
+    "plan_change": {
+      "role": "plan"
+    }
+  },
+  "prompts": {
+    "_note": "Board-specific fragments of both system prompts for C4 (Criterion C, strand iv), written for the C4 design result (2026-11-21). A judgment input: any edit here is a prompt change and needs the C4 scan and answer battles. The scope sits in scan.rule_5 and answer.rule_6. This board has no project frame (rule_10 asks for nulls), no source classification and no distinct-span gate. Example project: a rock-pool viewing scope (chosen away from the everyday products the exam set is expected to use).",
+    "header": "IB MYP Design,\nCriterion C, strand iv",
+    "scan": {
+      "intro_scope": "for each of two checkpoints",
+      "definitions_heading": "## THE TWO CHECKPOINTS",
+      "rule_3": "3. Quote, for each checkpoint, the words that satisfy THAT checkpoint. One\n   change can serve both checkpoints — a change to the design often changes the\n   plan too — so spans for the two checkpoints may overlap.",
+      "rule_5": "5. Judge only what is written, and only within the part about changes: the text\n   that reports what changed in the chosen design or the plan while the\n   solution was being made (a section headed as changes, modifications, a\n   production log or a making record, the actual-progress or changes column of\n   a plan table, or the whole text when nothing else is pasted). Material in\n   another section pasted with it — the original plan, design ideas and the\n   chosen design, testing, evaluation, improvements — does not count. Do not\n   infer a change from a difference you notice between the plan and the log, a\n   reason from the order of events, or a change from a photo caption, and do\n   not credit a checkpoint because a competent student would obviously have\n   meant it.",
+      "rule_7": "7. Set reason_code when one of the listed patterns is what keeps THIS\n   checkpoint from being satisfied, otherwise null. When the only shortfall\n   is that something is not written yet, leave it null.\n   Allowed values:\n     design_change: template_echo | future_improvement_as_change | pre_choice_iteration | empty_reason | artifact_reference\n     plan_change:   template_echo | future_improvement_as_change | empty_reason | artifact_reference\n\n   template_echo: wording that was already on the template or task sheet is\n   what is offered for this checkpoint — a page title or heading, a column\n   heading (Change made / Reason / Impact / Date / Before / After), a fill-in\n   sentence left unfilled (\"I changed … because …\"), a placeholder row\n   (\"Modification 1: …\"), an instruction addressed to the reader, or wording\n   from the assessment criteria. Set it only when such wording is in the text.\n   future_improvement_as_change: a change the student says they would or could\n   make in future (\"next time I would…\", \"it could be improved by…\") is\n   offered instead of a change made while making the solution. A change\n   already made, also one made after testing, is not this pattern.\n   pre_choice_iteration: on the design_change checkpoint, differences between\n   ideas or sketches before the design was chosen are offered as changes,\n   instead of a change to the chosen design made while making.\n   empty_reason: the only reason given is empty — \"to make it better\",\n   \"because I wanted to\", \"because of some problems\" — with no situation or\n   evidence from making.\n\n   artifact_reference: this is a TEXT-ONLY scan. A mention of a screenshot,\n   photo, image or attachment (\"see the before and after photos\", \"the change\n   is shown in the picture\"), or a bare link given in place of the record of\n   changes, cannot be verified here. Never mark a checkpoint \"satisfied\" on\n   the basis of such a mention alone — at most \"uncertain\" with reason_code\n   \"artifact_reference\". Text DESCRIBING what it contains is judged as text,\n   normally. NARROW: this code is for material whose CONTENT sits outside the\n   text. A link or a named source whose substance IS stated in the text is not\n   an artifact reference. Reserve artifact_reference for screenshots, photos,\n   images, attachments and bare links.",
+      "rule_9": "9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.\n   Ask: does the student's own writing contain material of the KIND this\n   checkpoint asks for? If it does, the verdict is at least \"uncertain\", even\n   when that material falls short. \"missing\" means the student's own writing\n   contains nothing of that kind AT ALL. A change the student says they would\n   make in future is still about changes; differences between ideas before the\n   design was chosen are still about the design; a log of what was done is\n   still about the plan; a statement that nothing was changed is not a change.\n   Each definition above says which material keeps that checkpoint at\n   \"uncertain\" and which leaves it \"missing\"; apply those sentences as\n   written. Wording that was already on the template or task sheet is not the\n   student's own writing.\n   SCOPE: this rule decides only the boundary between \"missing\" and\n   \"uncertain\". The boundary between \"uncertain\" and \"satisfied\" is untouched\n   by it — rule 6's tie-break still governs that one.",
+      "rule_10": "10. project_frame and frame_link. This board does not check whether the\n   parts of the record of changes belong to one project. Set\n   project_frame.user_span and project_frame.problem_span to null, and set\n   every frame_link to \"unclear\". Neither affects any verdict.",
+      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     design_change: sub:design_change.what\n                    sub:design_change.why\n     plan_change:   sub:plan_change.what\n                    sub:plan_change.why\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
+      "rule_8": "8. There is no source classification on this board.",
+      "entries_rule": "exactly two entries, in the order above",
+      "examples": "The verdict objects below omit \"sub_elements\" for readability. It is still\nrequired in your output — include it in every verdict, per rule 11.\n\n### Example 1\n\nstudent_text:\n\"Changes made\nChange made | Reason | Impact | Date\nI changed … because …\"\n\nlayer1_priors: { design_change: unknown, plan_change: unknown }\n\noutput:\n{\"criterion_id\":\"C4\",\"verdicts\":[\n{\"checkpoint_id\":\"design_change\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"plan_change\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[],\"missing\":[\"design_change\",\"plan_change\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"design_change\",\"next_question_id\":null}\n\nNote: every line is template wording — a heading, column headings and a\nfill-in sentence left unfilled. None of it is the student's own writing, so\nboth checkpoints are \"missing\" with reason_code \"template_echo\".\n\n### Example 2\n\nstudent_text:\n\"Modifications\nIn my sketches, idea 2 had a square tube, but I chose the round tube design.\nThe plan changed a bit because of some problems.\"\n\nlayer1_priors: { design_change: unknown, plan_change: unknown }\n\noutput:\n{\"criterion_id\":\"C4\",\"verdicts\":[\n{\"checkpoint_id\":\"design_change\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":\"pre_choice_iteration\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"plan_change\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":\"empty_reason\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[\"design_change\",\"plan_change\"],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"design_change\",\"next_question_id\":null}\n\nNote: the first sentence is about ideas before the design was chosen, not a\nchange made while making, so design_change is \"uncertain\" with reason_code\n\"pre_choice_iteration\". The second says only that the plan changed, with a\nreason that names nothing that happened, so plan_change is \"uncertain\" with\nreason_code \"empty_reason\".\n\n### Example 3\n\nstudent_text:\n\"Changes while making\nMy chosen design for the rock-pool viewing scope had a flat acrylic window glued into the end of the PVC tube. When I tested it in the lab's water tank, water leaked in at the glue line, so I changed the window to sit in a screw-on cap with a gasket.\nBecause of this change, I added one extra lesson to fit and test the cap, and painting the tube moved from week 3 to week 4.\"\n\nlayer1_priors: { design_change: unknown, plan_change: unknown }\n\noutput:\n{\"criterion_id\":\"C4\",\"verdicts\":[\n{\"checkpoint_id\":\"design_change\",\"verdict\":\"satisfied\",\"evidence_span\":\"When I tested it in the lab's water tank, water leaked in at the glue line, so I changed the window to sit in a screw-on cap with a gasket\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"plan_change\",\"verdict\":\"satisfied\",\"evidence_span\":\"Because of this change, I added one extra lesson to fit and test the cap\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[\"design_change\",\"plan_change\"],\"uncertain\":[],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":null,\"next_question_id\":null}\n\nNote: the window change is a change to the chosen design made while making,\nwith its reason from a test. The design change is itself the reason for the\nextra lesson, so the plan change and its reason are written too. One change\nlights both checkpoints."
+    },
+    "answer": {
+      "rule_5": "5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the\n   object, not the sentence. A fragment takes its meaning from the question it\n   answers and must be read inside it:\n     asked why the design was changed, \"the glue line leaked in the tank test\"\n     gives a reason from making;\n     asked what changed in the plan, \"painting moved a week later\" names a\n     change to a step's time.\n   This is interpretation of what the student said, NOT generosity about what\n   they meant. A fragment supplies exactly what the question asked for and\n   nothing more: \"the glue line leaked in the tank test\" gives a reason and\n   names no change.",
+      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: a change stated in the first and its reason given in the second\n   together make one change with its reason. Earlier answers are not superseded\n   by later ones. Where a definition counts what the draft's record of changes\n   already states, read only the part of the draft that is the record of\n   changes, never another section pasted with it.",
+      "signals_preamble": "The fields below are classifications, not verdicts. The host applies each\npolicy deterministically. Report what you see and leave your verdict to\nrules 1-6.",
+      "rule_7": "7. reason_code — the named way this answer falls short, or null. Use only a\n   code from THIS checkpoint's list; anything else is discarded:\n     design_change: artifact_reference\n     plan_change:   artifact_reference\n\n   artifact_reference: this is a TEXT-ONLY tool. A mention of a screenshot,\n   photo, image or attachment (\"see the before and after photos\", \"the change\n   is shown in the picture\"), or a bare link given in place of an answer,\n   cannot be verified here. Text DESCRIBING what it contains is judged as\n   text, normally. NARROW: this code is for material whose CONTENT sits\n   outside the answer. A link or a named source whose substance IS stated is\n   not an artifact reference. Reserve it for screenshots, photos, images,\n   attachments and bare links.",
+      "rule_8": "8. frame_link — this board does not check whether answers belong to one\n   project. Set \"unclear\". It affects nothing.",
+      "rule_9": "9. There is no source classification on this board.",
+      "rule_10": "10. sub_elements — which parts of THIS checkpoint the answers now supply. Use\n    only the ids listed in the request. Mark each \"present\", \"absent\", or\n    \"unclear\". Judge them ACROSS ALL the answers shown, per rule 6. An id that\n    names how many things are needed counts the things the draft's record of\n    changes already states together with those the answers add. These never\n    decide the verdict; rules 1-6 do. An answer that supplies one part marks\n    that part present and leaves the others absent — that is the point of the\n    field, and understating it makes the student re-answer something they have\n    already given."
+    }
+  },
+  "judgment_rules": {
+    "artifact_policy": [
+      "design_change",
+      "plan_change"
+    ],
+    "answer_reason_codes": {
+      "design_change": [
+        "artifact_reference"
+      ],
+      "plan_change": [
+        "artifact_reference"
+      ]
+    },
+    "answer_artifact_words": [
+      "screenshot",
+      "screen shot",
+      "photo",
+      "picture",
+      "image",
+      "attach",
+      "link",
+      "http",
+      "www.",
+      "截图",
+      "照片",
+      "图片",
+      "图",
+      "附件",
+      "链接"
+    ],
+    "template_echo_after_base": true,
+    "satisfied_needs_present_dots": [
+      "design_change",
+      "plan_change"
+    ],
+    "section_gate": {
+      "own_parts": [
+        "c4"
+      ],
+      "other_parts": [
+        "c1",
+        "c2",
+        "c3",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "d1",
+        "d2",
+        "d3",
+        "d4"
+      ],
+      "own_names": [
+        "changes",
+        "changes made",
+        "changes made while making",
+        "changes to the design",
+        "changes to the plan",
+        "design changes",
+        "plan changes",
+        "modifications",
+        "modification log",
+        "record of changes",
+        "justify changes",
+        "justification of changes",
+        "production log",
+        "making log",
+        "making record",
+        "diary of making",
+        "修改",
+        "改动",
+        "修改记录",
+        "制作日志",
+        "制作过程",
+        "制作记录",
+        "设计的修改",
+        "计划的修改"
+      ],
+      "other_names": [
+        "plan",
+        "my plan",
+        "the plan",
+        "production plan",
+        "making plan",
+        "plan of making",
+        "construct a logical plan",
+        "constructs a logical plan",
+        "gantt chart",
+        "timeline",
+        "time plan",
+        "制作计划",
+        "计划表",
+        "甘特图",
+        "时间表",
+        "时间安排",
+        "technical skills",
+        "the solution",
+        "the final product",
+        "final product",
+        "final solution",
+        "photos of the solution",
+        "presenting the solution",
+        "成品",
+        "成品照片",
+        "最终成品",
+        "技术技能",
+        "design specification",
+        "design specifications",
+        "design ideas",
+        "chosen design",
+        "the chosen design",
+        "planning drawings",
+        "planning drawing",
+        "requirements for making",
+        "设计规格",
+        "设计方案",
+        "设计草图",
+        "选定的设计",
+        "制作图纸",
+        "testing methods",
+        "testing method",
+        "test plan",
+        "testing results",
+        "test results",
+        "evaluation",
+        "improvements",
+        "impact on the client",
+        "impact on the target audience",
+        "测试方法",
+        "测试结果",
+        "评价",
+        "改进",
+        "影响"
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "design_change",
+      "order": 1,
+      "weight": 4,
+      "anchor": null,
+      "name_en": "Changes to Your Design",
+      "name_zh": "对设计的改动",
+      "estimated_minutes": 2,
+      "why_it_matters_en": "The criterion asks you to explain what you changed in your chosen design while making it. The reason shows the change had a cause.",
+      "why_it_matters_zh": "标准要你说明做的时候对选定设计改了什么；写出理由，才看得出改动是有根据的。",
+      "student_description_en": "A change you made to your chosen design while making it: which part, what it became, and why.",
+      "student_description_zh": "做的时候，你对选定设计的哪个部分改了、改成什么样，以及为什么改。",
+      "satisfied_test_en": "Within the part about changes, at least one change the student made to their chosen design while making the solution is stated — which part or feature of the design changed and what it changed to — AND the reason for that same change: a situation or evidence met during making (a problem that came up, a trial fit, a test, a measurement, a material, tool or time limit). One change with its reason is enough; quote the change with its reason as the span when they share a sentence. A change already built into the solution counts, also one made after testing. A part made from a different material than designed is a change to the design. A change that also changed the plan counts here for the design. On the answer path, the student's answers count as part of the part about changes, together with what the draft already states there. These are not changes to the chosen design: changes the student says they would or could make in future (\"next time I would…\", \"it could be improved by…\"); differences between ideas or sketches before the design was chosen; a general statement that some things changed; template headings, fill-in sentences left unfilled (\"I changed … because …\"), instructions or criteria wording. These are not reasons: \"to make it better\", \"because I wanted to\", or only a description of what it looks like now. If the student's own writing states a change with no reason, or only an empty reason, or says only that something changed, or describes only future changes or changes between ideas before the choice, the checkpoint is uncertain. If no change to the design is mentioned at all — including a statement that nothing was changed — the checkpoint is missing.",
+      "definition": "design_change — Within the part about changes, at least one change the student\n  made to their chosen design while making the solution is stated — which part\n  or feature of the design changed and what it changed to — AND the reason for\n  that same change: a situation or evidence met during making (a problem that\n  came up, a trial fit, a test, a measurement, a material, tool or time limit).\n  One change with its reason is enough; quote the change with its reason as the\n  span when they share a sentence.\n  A change already built into the solution counts, also one made after testing.\n  A part made from a different material than designed is a change to the\n  design. A change that also changed the plan counts here for the design. On\n  the answer path, the student's answers count as part of the part about\n  changes, together with what the draft already states there.\n  These are not changes to the chosen design: changes the student says they\n  would or could make in future (\"next time I would…\", \"it could be improved\n  by…\"); differences between ideas or sketches before the design was chosen; a\n  general statement that some things changed; template headings, fill-in\n  sentences left unfilled (\"I changed … because …\"), instructions or criteria\n  wording. These are not reasons: \"to make it better\", \"because I wanted to\",\n  or only a description of what it looks like now.\n  If the student's own writing states a change with no reason, or only an empty\n  reason, or says only that something changed, or describes only future changes\n  or changes between ideas before the choice, the checkpoint is uncertain. If\n  no change to the design is mentioned at all — including a statement that\n  nothing was changed — the checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand C iv, union of the Y1/Y3/Y5 criteria. Y1: \"list the changes made to the chosen design and plan when making the solution\" (3-4 \"states one change made to the chosen design or plan\", 5-6 \"… design and plan\"); Y3: \"explain changes made to the chosen design and the plan\"; Y5: \"fully justify changes made to the chosen design and plan\". Command terms (guide p.51): explain = a detailed account including reasons or causes; justify = valid reasons or evidence. 'What changed' and 'why' split because Y1 lists changes without reasons (C4 design result)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a placeholder row or fill-in sentence left unfilled, an instruction addressed to the reader, rows or stages the teacher filled in, or wording from the assessment criteria (also the strand sentence pasted as a heading)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): a blank change-record table (Change made / Reason / Impact / Date / Before / After); the fill-in 'I changed …… because ……'; placeholder rows ('Modification 1: ……'). Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint."
+          },
+          {
+            "id": "future_improvement_as_change",
+            "rule": "model-judged, no layer-1 family (documentation only): a change the student would or could make in future is offered, not a change made while making",
+            "reason_code": "future_improvement_as_change",
+            "note": "Shape: 'next time I would…', 'it could be improved by…'. That belongs to D iii (D3); judged by whether it was done, not by where it is written."
+          },
+          {
+            "id": "pre_choice_iteration",
+            "rule": "model-judged, no layer-1 family (documentation only): differences between ideas or sketches before the design was chosen are offered as changes",
+            "reason_code": "pre_choice_iteration",
+            "note": "Shape: 'idea 2 had a square tube, but I chose the round one'. That is Criterion B (design ideas, chosen design)."
+          },
+          {
+            "id": "empty_reason",
+            "rule": "model-judged, no layer-1 family (documentation only): the reason given is empty ('to make it better', 'because I wanted to'), with no situation or evidence from making",
+            "reason_code": "empty_reason",
+            "note": "Guide p.51, justify: valid reasons or evidence. A reason that names nothing that happened is not one."
+          }
+        ]
+      },
+      "question_set": "design_change",
+      "sub_elements": [
+        {
+          "id": "sub:design_change.what",
+          "weight": 2,
+          "label_en": "what you changed in the design",
+          "label_zh": "对设计改了什么",
+          "note": "One change to the chosen design made while making: which part or feature, and what it became. Not future improvements, changes between ideas before the choice, or 'I changed some things'."
+        },
+        {
+          "id": "sub:design_change.why",
+          "weight": 1,
+          "label_en": "why you changed the design",
+          "label_zh": "为什么改设计",
+          "note": "The reason for that same change, from a situation or evidence met during making (a problem, a trial fit, a test, a measurement, a material, tool or time limit). Not 'to make it better' or 'because I wanted to'."
+        }
+      ]
+    },
+    {
+      "id": "plan_change",
+      "order": 2,
+      "weight": 4,
+      "anchor": null,
+      "name_en": "Changes to Your Plan",
+      "name_zh": "对计划的改动",
+      "estimated_minutes": 2,
+      "why_it_matters_en": "The criterion asks for changes to both the design and the plan. What changed in your plan, and why, shows how you dealt with what happened while making.",
+      "why_it_matters_zh": "官方要的是对设计和计划的改动两样都写；计划哪里变了、为什么变，看得出你是怎么应对制作中的情况的。",
+      "student_description_en": "Which step, time or resource in your original plan changed while you were making, how, and why.",
+      "student_description_zh": "原计划里的哪一步、哪段时间或哪样资源，实际做的时候怎么变了，以及为什么变。",
+      "satisfied_test_en": "Within the part about changes, at least one change to the original plan is stated — a step added, dropped or moved, a time or date that changed, or a resource that was swapped — saying how it differs from what was planned, AND the reason for that same change, from what happened during making. One change with its reason is enough. A note in a plan table's actual-progress or changes column counts. A swapped material counts here only when the writing ties it to the plan (the plan listed one material and another was used); a part made from a different material, with nothing about the plan, is a change to the design only. The design change itself can be the reason for a change to the plan; a reason written only for a change to the design, with nothing about the plan, does not count here. On the answer path, the student's answers count as part of the part about changes, together with what the draft already states there. These are not changes to the plan: a log of what was done with nothing showing how it differs from the plan; a general statement that the plan changed; future changes (\"next time I would…\"); template headings, fill-in sentences, instructions or criteria wording. Empty reasons (\"to make it better\", \"because of some problems\") are not reasons. If the student's own writing states a change to the plan with no reason or an empty one, or says only that the plan changed, or describes only future changes, the checkpoint is uncertain. If no change to the plan is mentioned at all — including a statement that nothing was changed — the checkpoint is missing.",
+      "definition": "plan_change — Within the part about changes, at least one change to the\n  original plan is stated — a step added, dropped or moved, a time or date that\n  changed, or a resource that was swapped — saying how it differs from what was\n  planned, AND the reason for that same change, from what happened during\n  making. One change with its reason is enough. A note in a plan table's\n  actual-progress or changes column counts. A swapped material counts here only\n  when the writing ties it to the plan (the plan listed one material and\n  another was used); a part made from a different material, with nothing about\n  the plan, is a change to the design only. The design change itself can be the\n  reason for a change to the plan; a reason written only for a change to the\n  design, with nothing about the plan, does not count here.\n  On the answer path, the student's answers count as part of the part about\n  changes, together with what the draft already states there.\n  These are not changes to the plan: a log of what was done with nothing\n  showing how it differs from the plan; a general statement that the plan\n  changed; future changes (\"next time I would…\"); template headings, fill-in\n  sentences, instructions or criteria wording. Empty reasons (\"to make it\n  better\", \"because of some problems\") are not reasons.\n  If the student's own writing states a change to the plan with no reason or an\n  empty one, or says only that the plan changed, or describes only future\n  changes, the checkpoint is uncertain. If no change to the plan is mentioned\n  at all — including a statement that nothing was changed — the checkpoint is\n  missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand C iv. Y1/Y3 3-4 \"changes made to the chosen design or plan\" rise to 5-6 \"… design and plan\"; Y5 \"design and plan\" from the lowest band, so the plan is its own row. Guide p.46 note: \"If there are no changes to the plan, students are not required to describe or justify any changes\" (the genre note says so on screen; the row still needs a change to light)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a placeholder row or fill-in sentence left unfilled, an instruction addressed to the reader, rows or stages the teacher filled in, or wording from the assessment criteria (also the strand sentence pasted as a heading)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): a blank change-record table (Change made / Reason / Impact / Date / Before / After); the fill-in 'I changed …… because ……'; placeholder rows ('Modification 1: ……'). Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint."
+          },
+          {
+            "id": "future_improvement_as_change",
+            "rule": "model-judged, no layer-1 family (documentation only): a change the student would or could make in future is offered, not a change made while making",
+            "reason_code": "future_improvement_as_change",
+            "note": "Shape: 'next time I would plan more time for painting'. That belongs to D iii (D3)."
+          },
+          {
+            "id": "empty_reason",
+            "rule": "model-judged, no layer-1 family (documentation only): the reason given is empty ('to make it better', 'because of some problems'), with no situation or evidence from making",
+            "reason_code": "empty_reason",
+            "note": "Guide p.51, justify: valid reasons or evidence."
+          }
+        ]
+      },
+      "question_set": "plan_change",
+      "sub_elements": [
+        {
+          "id": "sub:plan_change.what",
+          "weight": 2,
+          "label_en": "what changed in your plan",
+          "label_zh": "计划哪里变了",
+          "note": "One change to the original plan (a step added, dropped or moved, a time changed, a resource swapped), saying how it differs from the plan. Not a log with nothing showing a difference, or 'the plan changed'."
+        },
+        {
+          "id": "sub:plan_change.why",
+          "weight": 1,
+          "label_en": "why your plan changed",
+          "label_zh": "计划为什么变",
+          "note": "The reason for that same change to the plan, from what happened during making (the design change itself can be it). Not an empty reason, or a reason written only for a design change."
+        }
+      ]
+    }
+  ],
+  "task_layer": {
+    "input_guidance_en": "Paste the part of your work about changes you made while making (it's often in your production log). If it's a table, open the original file it's in (your slides or document) and copy the text in the table.",
+    "input_guidance_zh": "把作业里写制作时修改的那部分文字粘贴进来（常常在制作日志里）。如果是表格，就打开表格所在的原文件（PPT 或文档），选中表格里的文字复制。"
+  },
+  "orchestration": {
+    "fuse_newly_lit_only": true
+  }
+}

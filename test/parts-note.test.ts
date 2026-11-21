@@ -39,13 +39,20 @@ describe("U13 · when the note shows", () => {
 });
 
 describe("U13 · what reaches the page", () => {
-  it("all four parts of Criterion A and of Criterion B are registered: no board carries the line any more", () => {
-    // Was "A2: the registry's parts" while fewer than four were live. With
-    // A1-A4 and B1-B4 registered partsNote returns null for every board.
-    expect(listCriterionIds()).toEqual(["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4"]);
-    for (const id of ["A2", "A3", "A4", "B1", "B2", "B3", "B4"]) {
+  it("Criteria A, B and D are whole, so none of their boards carries the line; Criterion C has only C1 and C4, so its boards name them, in both languages", () => {
+    expect(listCriterionIds()).toEqual(["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "C1", "C4", "D1", "D2", "D3", "D4"]);
+    for (const id of ["A2", "A3", "A4", "B1", "B2", "B3", "B4", "D1", "D2", "D3", "D4"]) {
       for (const lang of ["en", "zh"] as const) expect(buildChrome(getContentPack(id)!, lang).partsNote, `${id} ${lang}`).toBeUndefined();
     }
+    const en = buildChrome(getContentPack("C1")!, "en").partsNote;
+    const zh = buildChrome(getContentPack("C4")!, "zh").partsNote;
+    expect(en).toContain("C1, C4");
+    expect(en).not.toMatch(/A1|B1|D1/);
+    expect(zh).toContain("C1、C4");
+    expect(zh).not.toMatch(/A1|B1|D1/);
+    // the note carries the three strands this tool does not judge
+    expect(en).toMatch(/C2, C3 or C5/);
+    expect(zh).toMatch(/C2、C3、C5/);
   });
   it("A1: no key at all", () => {
     expect("partsNote" in buildChrome(getContentPack("A1")!, "en")).toBe(false);

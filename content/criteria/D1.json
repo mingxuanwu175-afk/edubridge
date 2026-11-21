@@ -1,0 +1,456 @@
+{
+  "criterion_id": "D1",
+  "schema_version": "1.0.0",
+  "content_version": "1",
+  "input_char_limit": 20000,
+  "input_pptx": true,
+  "applied_addenda": [
+    "D1 design result (architect's design agent, 2026-11-21): three checkpoints, dots 1-1-1, ids fixed; built under the product owner's 2026-11-12 「一直做到A4做完 整个A做完」 and 2026-11-21 「我要abcd全部做好」; every open item decided by the content agent (CD_build_notes.md)",
+    "Copy status: every student-visible string in this pack is 已授权落地、上线后统一审. None of it is 已批.",
+    "Layer 1: zero absence locks, no rule families, every presence_prior map '0' -> unknown (same as A2-A4)",
+    "Short input threshold 25 words (kickoff ruling C: one number product-wide)",
+    "No coherence check in v1 (same as A2-A4): no coherence scope is declared and the scan prompt asks for a null project frame",
+    "input_pptx: the slide-upload switch A3 added to CriterionSchema (live)",
+    "display.hint_template*: this board's own still-missing frame (live schema fields since A3/A4)"
+  ],
+  "display": {
+    "label_en": "D1 · Testing Methods",
+    "label_zh": "D1 · 测试方法",
+    "subtitle_en": "Design relevant testing methods, which generate data, to measure the success of the solution.",
+    "subtitle_zh": "设计相关的测试方法，能产生数据，用来衡量方案是否成功。",
+    "artifact_en": "Testing Methods",
+    "artifact_zh": "测试方法",
+    "unit_noun_en": "checkpoint",
+    "unit_noun_zh": "检查点",
+    "provenance_en": "The criterion sentence at the top of the page follows the official MYP Design assessment criteria, Criterion D, first strand. The three checkpoints are this tool's breakdown of it.",
+    "provenance_zh": "页面最上面那句标准，按官方 MYP Design 评估标准里标准 D 的第一条写；三个检查点是本工具按这一条拆出来的。",
+    "based_on_en": "Based on the official MYP Design assessment criteria, Criterion D.",
+    "based_on_zh": "依据官方 MYP Design 评估标准 D。",
+    "genre_note_en": "A table or a few paragraphs both work. For each test, write out what the specification it checks says: a number alone doesn't show what's being tested. Text in charts and screenshots can't be read, so type it in.",
+    "genre_note_zh": "写成表格还是几段话都行。每个测试检验规格里的哪一条，要把那一条的内容写出来，只写编号看不出测的是什么。图表和截图里的字读不到，要用文字写出来。",
+    "no_pack_en": "For this part, the check uses the official criteria only for now; this tool doesn't have teachers' requirements for this part yet.",
+    "no_pack_zh": "这一部分暂时只按官方标准检查，本工具还没有收录老师在这一部分的要求。",
+    "coverage_note_en": "A green tick only means that item is written down, not that it's written well. Even an all-green checklist isn't your teacher's judgment, and this tool can't tell whether your testing methods say enough, or whether the data will be accurate.",
+    "coverage_note_zh": "清单上的绿勾只说明那一样写到了，不说明写得好；全部变绿，也不代表老师的评判。测试方法写得够不够细、得到的数据准不准，本工具判不了。",
+    "limits_note_en": "This tool can't tell whether the tests were really done, whether the data is accurate, whether a test is a good way to check its specification, or whether your testing methods say enough. It can't read screenshots, images, handwriting, scans or charts either.",
+    "limits_note_zh": "本工具看不出：测试有没有真做、数据准不准、测法能不能真测出那条规格、测试方法写得够不够细。截图、图片、手写、扫描件和图表里的内容，本工具也读不到。",
+    "tab_title_en": "EduBridge — D1 Quick Check",
+    "tab_title_zh": "EduBridge — D1 快速检查",
+    "page_description_en": "Checks your section on testing methods for IB MYP Design Criterion D: what it covers, quoted from your own words, and what isn't confirmed yet.",
+    "page_description_zh": "检查你的测试方法（IB MYP Design 评估标准 D）：写到了的引你自己的原话为证，也说出哪些还没能确认。",
+    "degraded_note_en": "AI checking didn't run this time, so this part's checkpoints couldn't be checked. Scan again later.",
+    "degraded_note_zh": "AI 检查这次没能用上，这一部分的检查点都没能检查。稍后再扫描一次。",
+    "solid_dots_when_satisfied": true,
+    "dot_names_inline": true,
+    "parts_note_zh": "本工具现在只查 Criterion D 的 {parts}。",
+    "parts_note_en": "For now this tool checks only {parts} of Criterion D.",
+    "zh_in_draft_zh": "草稿里还有中文的回答，交之前记得自己把它写成英文。",
+    "zh_in_draft_en": "Part of your draft is still in Chinese. Write it in English yourself before you hand it in.",
+    "pointer_notice_zh": "扫描的那份草稿里有一行提到了本工具打不开的东西：“{line}”。这里只读得到文字；测试方法要是在那里面，就把它的文字复制进来。",
+    "pointer_notice_en": "One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your section on testing methods is in there, copy its text in.",
+    "char_limit_note_zh": "每次扫描最多读取前 20,000 个字符。",
+    "truncation_notice_zh": "贴进来的内容超过 20,000 个字符，扫描最多只判断前 20,000 个。测试方法要是在这之后，就只把测试方法贴进来。",
+    "draft_too_long_zh": "草稿超过 20,000 个字符了。下次扫描最多只判断前 20,000 个。",
+    "char_limit_note_en": "A scan reads at most the first 20,000 characters.",
+    "truncation_notice_en": "Your paste is longer than 20,000 characters, so a scan will judge at most the first 20,000. If your section on testing methods comes after that, paste only the section on testing methods.",
+    "draft_too_long_en": "Your draft is over 20,000 characters. The next scan will judge at most the first 20,000.",
+    "hint_template_en": "Still missing: {parts}. Answer again, or put it in the testing methods in your draft.",
+    "hint_template_any_en": "Still missing (any one will do): {parts}. Answer again, or put it in the testing methods in your draft.",
+    "hint_template_mixed_en": "Still missing: {parts}; and any one of {group}. Answer again, or put it in the testing methods in your draft.",
+    "hint_template_zh": "还差：{parts}。再答一次，或者写进草稿里的测试方法。",
+    "hint_template_any_zh": "还差（任写一样就行）：{parts}。再答一次，或者写进草稿里的测试方法。",
+    "hint_template_mixed_zh": "还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿里的测试方法。"
+  },
+  "naming_policy": {
+    "forbidden_display_strings": [
+      "Design Brief",
+      "设计任务书",
+      "scoring point",
+      "评分点",
+      "rubric level",
+      "5/5",
+      "0/5",
+      "detailed",
+      "详细",
+      "independently",
+      "独立",
+      "with some guidance",
+      "with minimal guidance",
+      "guidance",
+      "指导"
+    ],
+    "note": "Design Brief stays banned (it opens only on A4). The band words (detailed, independently, guidance and their Chinese) are not judged by this tool; the limit line says what this tool can't tell instead. Nor may the teacher's scale words (high, med, medium, low, scale, 打分) appear in question stems, clauses, checkpoint names or dot labels. Nothing reads this list at run time; test/redlines.test.ts reads it per pack. Never render internal state names."
+  },
+  "detection_policy": {
+    "layer1_may_assign": [
+      "missing"
+    ],
+    "layer1_may_not_assign": [
+      "satisfied",
+      "uncertain"
+    ],
+    "layer1_default_when_absence_unproven": "unknown",
+    "layer2_required_for": [
+      "satisfied",
+      "uncertain"
+    ],
+    "span_grounding_required_for": [
+      "satisfied"
+    ],
+    "verified_by_code": [
+      "evidence_span must appear as a normalized substring of student_text, else downgrade satisfied -> uncertain",
+      "answer path: a satisfied answer needs a verbatim span from ONE answer, else missing with span_verification_failed"
+    ],
+    "short_input_bypass": {
+      "token_threshold": 25,
+      "action": "skip Layer 2 entirely; every checkpoint not carried or skipped is missing, and its row shows the board's low_information_row (no checkpoint has an absence proof on this board)"
+    }
+  },
+  "internal_states": {
+    "enum": [
+      "satisfied",
+      "uncertain",
+      "missing"
+    ],
+    "display_label_en": {
+      "satisfied": "Complete",
+      "uncertain": "Partly complete",
+      "missing": "Not yet"
+    },
+    "display_label_zh": {
+      "satisfied": "已完成",
+      "uncertain": "完成了一部分",
+      "missing": "还没完成"
+    },
+    "note": "The word 'uncertain' describes the system's confidence, not the student's work. Never show it. D1 reuses A1's three labels word for word (as A2-A4 do); on D1 they are 已授权落地、上线后统一审."
+  },
+  "lexicons": {},
+  "relations": {
+    "target": {
+      "role": "target"
+    },
+    "method": {
+      "role": "procedure",
+      "anchor": "target"
+    },
+    "data": {
+      "role": "data",
+      "anchor": "target"
+    }
+  },
+  "prompts": {
+    "_note": "Board-specific fragments of both system prompts for D1 (Criterion D, strand i), written for the D1 design result (2026-11-21). A judgment input: any edit here is a prompt change and needs the D1 scan and answer battles. The scope sits in scan.rule_5 and answer.rule_6. This board has no project frame (rule_10 asks for nulls), no source classification and no distinct-span gate. Example project: a map board for an orienteering club (chosen away from the everyday products the exam set is expected to use).",
+    "header": "IB MYP Design,\nCriterion D, strand i",
+    "scan": {
+      "intro_scope": "for each of three checkpoints",
+      "definitions_heading": "## THE THREE CHECKPOINTS",
+      "rule_3": "3. Quote, for each checkpoint, the words that satisfy THAT checkpoint. One\n   sentence of a testing method can serve several checkpoints at once — the\n   specification a test checks, how it is done and what it records can share\n   one line — so spans for different checkpoints may overlap.",
+      "rule_5": "5. Judge only what is written, and only within the testing methods: the part of\n   the text that sets out how the finished product will be tested (a section\n   headed as testing methods, a test plan or a testing table, or the whole text\n   when nothing else is pasted). Material in another section pasted with it —\n   the design specification list, test results, the evaluation, improvements,\n   impact — does not count, except that a result reported inside the testing\n   methods may show what a test records. Do not infer which specification a\n   test checks from a specification list elsewhere, a procedure from the name\n   of a type of test, or what is recorded from the procedure, and do not credit\n   a checkpoint because a competent student would obviously have meant it.",
+      "rule_7": "7. Set reason_code when one of the listed patterns is what keeps THIS\n   checkpoint from being satisfied, otherwise null. When the only shortfall\n   is that something is not written yet, leave it null.\n   Allowed values:\n     target: template_echo | spec_list_only | test_not_matching_spec | artifact_reference\n     method: template_echo | spec_list_only | artifact_reference\n     data:   template_echo | spec_list_only | artifact_reference\n\n   template_echo: wording that was already on the template or task sheet is\n   what is offered for this checkpoint — a page title or heading, a column\n   heading (Test / What do I need to know / Specification / Method / Data, Who\n   / What / How / Where / When), a placeholder row or fill-in sentence left\n   unfilled (\"Test 1: ___\", \"Testing method:\"), options left as printed with\n   none chosen, an instruction addressed to the reader, or wording from the\n   assessment criteria, including the strand sentence pasted as a heading. Set\n   it only when such wording is in the text.\n   spec_list_only: a specification list or table is all that is offered, with\n   no test of the finished product described anywhere.\n   test_not_matching_spec: on the target checkpoint, a test names a\n   specification item but checks something other than what that item says (the\n   item is about how firmly a part holds, the test asks which colour people\n   like). Only a plain mismatch; a test that fits its item but could be better\n   is not this pattern.\n\n   artifact_reference: this is a TEXT-ONLY scan. A mention of a screenshot,\n   photo, image or attachment (\"the results are in the chart\", \"see the\n   screenshot of the table\"), or a bare link given in place of the section on\n   testing methods, cannot be verified here. Never mark a checkpoint\n   \"satisfied\" on the basis of such a mention alone — at most \"uncertain\" with\n   reason_code \"artifact_reference\". Text DESCRIBING what it contains is\n   judged as text, normally. NARROW: this code is for material whose CONTENT\n   sits outside the text. A link or a named source whose substance IS stated\n   in the text is not an artifact reference. Reserve artifact_reference for\n   screenshots, photos, images, attachments and bare links.",
+      "rule_9": "9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.\n   Ask: does the student's own writing contain material of the KIND this\n   checkpoint asks for? If it does, the verdict is at least \"uncertain\", even\n   when that material falls short. \"missing\" means the student's own writing\n   contains nothing of that kind AT ALL. A test named only by its type (\"user\n   trial\") is still about testing; a specification item named only by its\n   number is still about what a test checks; \"collect data\" is still about\n   data. A specification list with no test at all is not testing, so it leaves\n   all three checkpoints missing. Each definition above says which material\n   keeps that checkpoint at \"uncertain\" and which leaves it \"missing\"; apply\n   those sentences as written. Wording that was already on the template or\n   task sheet is not the student's own writing.\n   SCOPE: this rule decides only the boundary between \"missing\" and\n   \"uncertain\". The boundary between \"uncertain\" and \"satisfied\" is untouched\n   by it — rule 6's tie-break still governs that one.",
+      "rule_10": "10. project_frame and frame_link. This board does not check whether the\n   parts of the section on testing methods belong to one project. Set\n   project_frame.user_span and project_frame.problem_span to null, and set\n   every frame_link to \"unclear\". Neither affects any verdict.",
+      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     target: sub:target.spec_item\n     method: sub:method.procedure\n     data:   sub:data.kind\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
+      "rule_8": "8. There is no source classification on this board.",
+      "entries_rule": "exactly three entries, in the order above",
+      "examples": "The verdict objects below omit \"sub_elements\" for readability. It is still\nrequired in your output — include it in every verdict, per rule 11.\n\n### Example 1\n\nstudent_text:\n\"Testing methods\nTest | What do I need to know | Specification | Method | Data\nTest 1: ___\nDi: Design detailed and relevant testing methods, which generate data, to measure the success of the solution\"\n\nlayer1_priors: { target: unknown, method: unknown, data: unknown }\n\noutput:\n{\"criterion_id\":\"D1\",\"verdicts\":[\n{\"checkpoint_id\":\"target\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"method\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"data\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[],\"missing\":[\"target\",\"method\",\"data\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"target\",\"next_question_id\":null}\n\nNote: every line is template wording — a heading, column headings, a\nplaceholder row and the strand sentence pasted as a heading. None of it is the\nstudent's own writing, so all three checkpoints are \"missing\" with reason_code\n\"template_echo\".\n\n### Example 2\n\nstudent_text:\n\"Testing\nSpecification 2: The map must stay dry in light rain.\nSpecification 3: The compass clip must hold the compass while running.\nTest 1 (specification 3): I will ask 6 club runners which shade of green they like best and count their answers.\"\n\nlayer1_priors: { target: unknown, method: unknown, data: unknown }\n\noutput:\n{\"criterion_id\":\"D1\",\"verdicts\":[\n{\"checkpoint_id\":\"target\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":\"test_not_matching_spec\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"method\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"data\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[\"target\",\"method\",\"data\"],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"target\",\"next_question_id\":null}\n\nNote: there is only one test, and it asks about a shade of green while the\nitem it names is about holding the compass, so target is \"uncertain\" with\nreason_code \"test_not_matching_spec\". The one test has a procedure and says\nwhat it records (the answers), but one test is fewer than two, so method and\ndata are \"uncertain\".\n\n### Example 3\n\nstudent_text:\n\"Testing methods\nTest 1 checks specification 1, the board must weigh less than 150 g: I will weigh the finished board with the map and compass clipped on, on a digital balance, and note the mass in grams.\nTest 2 checks specification 3, the compass clip must hold the compass while running: 5 club runners will each run the 1 km forest loop with the board, and I will count how many times the compass comes loose.\"\n\nlayer1_priors: { target: unknown, method: unknown, data: unknown }\n\noutput:\n{\"criterion_id\":\"D1\",\"verdicts\":[\n{\"checkpoint_id\":\"target\",\"verdict\":\"satisfied\",\"evidence_span\":\"Test 1 checks specification 1, the board must weigh less than 150 g\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"method\",\"verdict\":\"satisfied\",\"evidence_span\":\"5 club runners will each run the 1 km forest loop with the board\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"data\",\"verdict\":\"satisfied\",\"evidence_span\":\"I will count how many times the compass comes loose\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[\"target\",\"method\",\"data\"],\"uncertain\":[],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":null,\"next_question_id\":null}\n\nNote: two tests, each naming the item it checks with what the item says, each\nwith who or what does the test and what is done, and each saying what is\nrecorded (a mass in grams; a count). Quoting one test's words is enough for\neach checkpoint."
+    },
+    "answer": {
+      "rule_5": "5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the\n   object, not the sentence. A fragment takes its meaning from the question it\n   answers and must be read inside it:\n     asked which specification a test checks, \"the one about staying dry in rain\"\n     names the item and what it says;\n     asked what a test records, \"the grams\" says what is written down.\n   This is interpretation of what the student said, NOT generosity about what\n   they meant. A fragment supplies exactly what the question asked for and\n   nothing more: \"the grams\" says what is recorded and names no test.",
+      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: a test named in the first and the specification it checks given in\n   the second together make one test with its specification. Earlier answers\n   are not superseded by later ones. Where a definition counts what the draft's\n   section on testing methods already states, read only the part of the draft\n   that is the section on testing methods, never another section pasted with\n   it.",
+      "signals_preamble": "The fields below are classifications, not verdicts. The host applies each\npolicy deterministically. Report what you see and leave your verdict to\nrules 1-6.",
+      "rule_7": "7. reason_code — the named way this answer falls short, or null. Use only a\n   code from THIS checkpoint's list; anything else is discarded:\n     target: artifact_reference\n     method: artifact_reference\n     data:   artifact_reference\n\n   artifact_reference: this is a TEXT-ONLY tool. A mention of a screenshot,\n   photo, image or attachment (\"the results are in the chart\", \"see the\n   screenshot of the table\"), or a bare link given in place of an answer,\n   cannot be verified here. Text DESCRIBING what it contains is judged as\n   text, normally. NARROW: this code is for material whose CONTENT sits\n   outside the answer. A link or a named source whose substance IS stated is\n   not an artifact reference. Reserve it for screenshots, photos, images,\n   attachments and bare links.",
+      "rule_8": "8. frame_link — this board does not check whether answers belong to one\n   project. Set \"unclear\". It affects nothing.",
+      "rule_9": "9. There is no source classification on this board.",
+      "rule_10": "10. sub_elements — which parts of THIS checkpoint the answers now supply. Use\n    only the ids listed in the request. Mark each \"present\", \"absent\", or\n    \"unclear\". Judge them ACROSS ALL the answers shown, per rule 6. An id that\n    names how many things are needed counts the things the draft's section on\n    testing methods already states together with those the answers add. These\n    never decide the verdict; rules 1-6 do. An answer that supplies one part\n    marks that part present and leaves the others absent — that is the point of\n    the field, and understating it makes the student re-answer something they\n    have already given."
+    }
+  },
+  "judgment_rules": {
+    "artifact_policy": [
+      "target",
+      "method",
+      "data"
+    ],
+    "answer_reason_codes": {
+      "target": [
+        "artifact_reference"
+      ],
+      "method": [
+        "artifact_reference"
+      ],
+      "data": [
+        "artifact_reference"
+      ]
+    },
+    "answer_artifact_words": [
+      "screenshot",
+      "screen shot",
+      "photo",
+      "picture",
+      "image",
+      "attach",
+      "link",
+      "http",
+      "www.",
+      "截图",
+      "照片",
+      "图片",
+      "图",
+      "附件",
+      "链接"
+    ],
+    "answer_miss_clears": [
+      "sub:target.spec_item",
+      "sub:method.procedure",
+      "sub:data.kind"
+    ],
+    "template_echo_after_base": true,
+    "satisfied_needs_present_dots": [
+      "target",
+      "method",
+      "data"
+    ],
+    "section_gate": {
+      "own_parts": [
+        "d1"
+      ],
+      "other_parts": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "d2",
+        "d3",
+        "d4"
+      ],
+      "own_names": [
+        "testing methods",
+        "testing method",
+        "test methods",
+        "test method",
+        "testing plan",
+        "test plan",
+        "design testing methods",
+        "designs testing methods",
+        "测试方法",
+        "测试计划"
+      ],
+      "other_names": [
+        "evaluation",
+        "evaluating the solution",
+        "evaluate the success",
+        "评价",
+        "评估",
+        "evaluation against the specification",
+        "evaluation against the design specification",
+        "success of the solution",
+        "success against the specification",
+        "success against the design specification",
+        "testing results",
+        "test results",
+        "对照规格评价",
+        "测试结果",
+        "improvements",
+        "improvement",
+        "how the solution could be improved",
+        "how my solution could be improved",
+        "future improvements",
+        "further improvements",
+        "改进",
+        "改进方案",
+        "impact",
+        "the impact",
+        "impact of the solution",
+        "impact on the client",
+        "impact on the target audience",
+        "impact on the client/target audience",
+        "对客户的影响",
+        "对目标用户的影响",
+        "影响",
+        "design specification",
+        "design specifications",
+        "specifications",
+        "设计规格",
+        "规格"
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "target",
+      "order": 1,
+      "weight": 4,
+      "anchor": null,
+      "name_en": "What Each Test Checks",
+      "name_zh": "测什么",
+      "estimated_minutes": 2,
+      "why_it_matters_en": "Testing checks your product against your design specification. Naming which specification each test checks shows it measures success.",
+      "why_it_matters_zh": "测试是拿来检验你的产品有没有达到设计规格的；每个测试点名规格里的哪一条，才看得出它在衡量成功。",
+      "student_description_en": "Which specification each test checks, written out, for two or more tests.",
+      "student_description_zh": "每个测试要检验设计规格里的哪一条，写出那一条的内容；两个或更多测试。",
+      "satisfied_test_en": "Within the testing methods, at least two tests are described, AND each names the item of the design specification it checks, with what that item says (its content, not only its number). A test is one specification item with one way of testing it: one questionnaire asking about two items counts as two tests when each is written out. The tests may sit apart; quote one test with the item it checks as the span. The test must fit the item: a test that checks something other than what the named item says does not count for it. On the answer path, the student's answers count as part of the testing methods, together with what the draft's testing methods already state. These do not count: a specification list or table with no tests; an item named only by its number (\"tests spec 2\"); \"test if it works\" with no item; template column headings, placeholder rows (\"Test 1: ___\"), instructions, or criteria wording, including the strand sentence pasted as a heading. If the student's own writing describes tests but fewer than two of them with the item they check, or names items only by number, or a test does not fit the item it names, the checkpoint is uncertain. If there are no tests at all — only a specification list, headings, template rows or nothing — the checkpoint is missing.",
+      "definition": "target — Within the testing methods, at least two tests are described, AND each\n  names the item of the design specification it checks, with what that item\n  says (its content, not only its number). A test is one specification item\n  with one way of testing it: one questionnaire asking about two items counts\n  as two tests when each is written out. The tests may sit apart; quote one\n  test with the item it checks as the span.\n  The test must fit the item: a test that checks something other than what the\n  named item says does not count for it. On the answer path, the student's\n  answers count as part of the testing methods, together with what the draft's\n  testing methods already state.\n  These do not count: a specification list or table with no tests; an item\n  named only by its number (\"tests spec 2\"); \"test if it works\" with no item;\n  template column headings, placeholder rows (\"Test 1: ___\"), instructions, or\n  criteria wording, including the strand sentence pasted as a heading.\n  If the student's own writing describes tests but fewer than two of them with\n  the item they check, or names items only by number, or a test does not fit\n  the item it names, the checkpoint is uncertain. If there are no tests at all\n  — only a specification list, headings, template rows or nothing — the\n  checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand D i, union of the Y1/Y3/Y5 criteria: \"outline simple, relevant testing methods, which generate data, to measure the success of the solution\" (Y1), \"describe detailed and relevant testing methods, which generate accurate data\" (Y3), \"design detailed and relevant testing methods, which generate data\" (Y5). 'Relevant' and 'to measure the success' land on the specification item (guide p.46 note: product testing is against the design need, the specification). Plural methods: at least two tests, one specification item plus one way of testing = one test (architect default 1)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a placeholder row or fill-in sentence left unfilled, an instruction addressed to the reader, rows or stages the teacher filled in, or wording from the assessment criteria (also the strand sentence pasted as a heading)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): a blank testing table (Test / What do I need to know / Specification / Method / Data); 'Testing method:', 'Who / What / How / Where / When', 'Test 1: ___'; the official strand sentence pasted as a heading. Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint."
+          },
+          {
+            "id": "spec_list_only",
+            "rule": "model-judged, no layer-1 family (documentation only): only a specification list or table is offered, with no test",
+            "reason_code": "spec_list_only",
+            "note": "Shape: the B i specification table pasted as the testing methods. Specifications belong to B; D1 only needs each test to name its item."
+          },
+          {
+            "id": "test_not_matching_spec",
+            "rule": "model-judged, no layer-1 family (documentation only): a test checks something other than what the specification item it names says",
+            "reason_code": "test_not_matching_spec",
+            "note": "Shape: the item is about holding firm, the test asks which colour people like. Only the plain mismatch; whether a test is a good one is a limit-line item."
+          }
+        ]
+      },
+      "question_set": "target",
+      "sub_elements": [
+        {
+          "id": "sub:target.spec_item",
+          "weight": 1,
+          "label_en": "the specification each test checks",
+          "label_zh": "每个测试检验的规格",
+          "note": "At least two tests, each naming the specification item it checks with what that item says (not only its number), and fitting it. One specification item plus one way of testing = one test."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "order": 2,
+      "weight": 3,
+      "anchor": "target",
+      "name_en": "How You'll Test",
+      "name_zh": "怎么测",
+      "estimated_minutes": 2,
+      "why_it_matters_en": "The criterion asks you to design the testing methods. Saying who tests or with what, under which conditions and in which steps, makes each test something that can be carried out.",
+      "why_it_matters_zh": "标准要你设计测试方法；写出谁来测或用什么工具、在什么条件下做哪几步，测试才做得起来。",
+      "student_description_en": "How each test is done: who tests or what tool is used, under what conditions, and in what steps.",
+      "student_description_zh": "每个测试具体怎么做：谁来测或用什么工具、在什么条件下、做哪几步。",
+      "satisfied_test_en": "Within the testing methods, at least two tests each give a procedure someone could carry out: who carries out the test, or what tool or instrument is used, AND what is done, in what conditions. Future or past tense both count. On the answer path, the student's answers count as part of the testing methods, together with what the draft's testing methods already state. These do not count: only the name of a type of test (\"user trial\", \"questionnaire\", \"performance test\"); \"I will test it\"; a specification list with no tests; template headings, placeholder rows, instructions or criteria wording. If the student's own writing names tests but gives a procedure for fewer than two of them, or only names types of test, the checkpoint is uncertain. If there are no tests at all, the checkpoint is missing.",
+      "definition": "method — Within the testing methods, at least two tests each give a procedure\n  someone could carry out: who carries out the test, or what tool or instrument\n  is used, AND what is done, in what conditions. Future or past tense both\n  count.\n  On the answer path, the student's answers count as part of the testing\n  methods, together with what the draft's testing methods already state.\n  These do not count: only the name of a type of test (\"user trial\",\n  \"questionnaire\", \"performance test\"); \"I will test it\"; a specification list\n  with no tests; template headings, placeholder rows, instructions or criteria\n  wording.\n  If the student's own writing names tests but gives a procedure for fewer than\n  two of them, or only names types of test, the checkpoint is uncertain. If\n  there are no tests at all, the checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand D i. Y5 command term design: \"Produce a plan, simulation or model\" (guide p.51), so the procedure itself is what is written. Guide p.46 note, product testing types (user trial, field or performance test, expert appraisal) are directions for questions, not dots. Who and which steps are one dot: half of it is usually one sentence (D1 design result)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a placeholder row or fill-in sentence left unfilled, an instruction addressed to the reader, rows or stages the teacher filled in, or wording from the assessment criteria (also the strand sentence pasted as a heading)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): a blank testing table (Test / What do I need to know / Specification / Method / Data); 'Testing method:', 'Who / What / How / Where / When', 'Test 1: ___'; the official strand sentence pasted as a heading. Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint."
+          },
+          {
+            "id": "spec_list_only",
+            "rule": "model-judged, no layer-1 family (documentation only): only a specification list or table is offered, with no test",
+            "reason_code": "spec_list_only",
+            "note": "Same shape as on the target checkpoint."
+          }
+        ]
+      },
+      "question_set": "method",
+      "sub_elements": [
+        {
+          "id": "sub:method.procedure",
+          "weight": 1,
+          "label_en": "how each test is done",
+          "label_zh": "每个测试怎么做",
+          "note": "At least two tests each with a procedure: who tests or what tool or instrument, and what is done in what conditions. Not a test type's name alone, or 'I will test it'."
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "order": 3,
+      "weight": 4,
+      "anchor": "target",
+      "name_en": "What You'll Record",
+      "name_zh": "记下什么数据",
+      "estimated_minutes": 1,
+      "why_it_matters_en": "Testing methods should generate data. Saying what each test records shows what success will be judged on.",
+      "why_it_matters_zh": "测试方法要能产生数据；写清每个测试记下什么，才看得出靠什么判断成功。",
+      "student_description_en": "What each test records: numbers with units, how many people chose each answer, how many people or times, users' own words, or observation notes.",
+      "student_description_zh": "每个测试会记下什么：带单位的数值、问卷里各选项有几个人选、几个人或几次、使用者的原话，或者观察记录。",
+      "satisfied_test_en": "Within the testing methods, at least two tests each say what will be recorded: a measurement with its unit, a rating, a count (how many people, how many times), what users say, or observation notes. A unit written into the method (\"weigh it and note the grams\") counts. A result the student already reports also shows what was recorded. On the answer path, the student's answers count as part of the testing methods, together with what the draft's testing methods already state. These do not count: \"see if it works\"; \"collect data\" with no word on what data; a specification list with no tests; template headings, placeholder rows, instructions or criteria wording. If the student's own writing says what is recorded for fewer than two tests, or only says data will be collected, the checkpoint is uncertain. If there are no tests at all, the checkpoint is missing.",
+      "definition": "data — Within the testing methods, at least two tests each say what will be\n  recorded: a measurement with its unit, a rating, a count (how many people,\n  how many times), what users say, or observation notes. A unit written into\n  the method (\"weigh it and note the grams\") counts. A result the student\n  already reports also shows what was recorded.\n  On the answer path, the student's answers count as part of the testing\n  methods, together with what the draft's testing methods already state.\n  These do not count: \"see if it works\"; \"collect data\" with no word on what\n  data; a specification list with no tests; template headings, placeholder\n  rows, instructions or criteria wording.\n  If the student's own writing says what is recorded for fewer than two tests,\n  or only says data will be collected, the checkpoint is uncertain. If there\n  are no tests at all, the checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand D i: \"which generate data\" (Y1, Y5), \"which generate accurate data\" (Y3); Y1/Y3/Y5 3-4 \"a relevant testing method, which generates data\" against 1-2 \"a testing method\": generating data is the step up, so it is its own row. Accuracy is a limit-line item (architect default 2: a unit written into the method counts)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a placeholder row or fill-in sentence left unfilled, an instruction addressed to the reader, rows or stages the teacher filled in, or wording from the assessment criteria (also the strand sentence pasted as a heading)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): a blank testing table (Test / What do I need to know / Specification / Method / Data); 'Testing method:', 'Who / What / How / Where / When', 'Test 1: ___'; the official strand sentence pasted as a heading. Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint."
+          },
+          {
+            "id": "spec_list_only",
+            "rule": "model-judged, no layer-1 family (documentation only): only a specification list or table is offered, with no test",
+            "reason_code": "spec_list_only",
+            "note": "Same shape as on the target checkpoint."
+          }
+        ]
+      },
+      "question_set": "data",
+      "sub_elements": [
+        {
+          "id": "sub:data.kind",
+          "weight": 1,
+          "label_en": "what each test records",
+          "label_zh": "每个测试记下什么",
+          "note": "At least two tests each say what is recorded: a measurement with its unit, a rating, a count, users' words, observation notes. A unit in the method counts. Not 'see if it works' or 'collect data'."
+        }
+      ]
+    }
+  ],
+  "task_layer": {
+    "input_guidance_en": "Paste the testing methods part of your work. If it's a table, open the original file it's in (your slides or document) and copy the text in the table.",
+    "input_guidance_zh": "把作业里测试方法那部分的文字粘贴进来。如果是表格，就打开表格所在的原文件（PPT 或文档），选中表格里的文字复制。"
+  },
+  "orchestration": {
+    "fuse_newly_lit_only": true
+  }
+}

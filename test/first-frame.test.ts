@@ -33,7 +33,7 @@ describe("U8 · which main panel to draw", () => {
 });
 
 describe("U8 · the first frame, before any effect has run", () => {
-  for (const board of ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4"]) {
+  for (const board of ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "C1", "C4", "D1", "D2", "D3", "D4"]) {
     it(`${board}: no empty paste box; the title and the integrity notice are there`, () => {
       const pack = getContentPack(board)!;
       const chrome = { en: buildChrome(pack, "en"), zh: buildChrome(pack, "zh") };

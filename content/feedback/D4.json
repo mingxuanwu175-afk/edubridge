@@ -1,0 +1,215 @@
+{
+  "criterion_id": "D4",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "D4 scan-path rows. Each line states only what its trigger guarantees. No row asserts anything about the root checkpoint (impact): the two anchor branches carry the same sentence on purpose, because the root can be skipped or confirmed from an answer. The uncertain branches are reached only when no judgment ran (AI unavailable, or the demo channel), so they say exactly that.",
+      "by_cause": {
+        "impact.model_uncertain": "Something about impact was mentioned, but a specific change your product brings, and who it affects, weren't confirmed.",
+        "reason.model_uncertain": "Something about a cause was mentioned, but which feature of your product brings the impact, or what shows it, wasn't confirmed.",
+        "impact.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
+        "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the part about impact of the draft you scanned, so this checkpoint isn't confirmed yet."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "all two checkpoints missing on a draft that is not short; overrides every other row line. The impact row adds one conditional next step.",
+        "impact": "No impact on your client or target audience was detected. If what you pasted isn't the text about impact, or it's in a screenshot, copy that text in and scan again.",
+        "reason": "Nothing was detected about what brings the impact about."
+      },
+      "impact": {
+        "missing": {
+          "anchor_na": "No impact on your client or target audience was detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "need_restated_as_impact": "A description of the need was detected; the need on its own doesn't count as the impact of your product.",
+          "impact_on_designer": "An impact on you was detected; this checkpoint is about your client or target audience.",
+          "generic_impact": "A general line like “it's very useful” was detected; it doesn't say what specifically changes."
+        }
+      },
+      "reason": {
+        "missing": {
+          "anchor_satisfied": "Nothing was detected about what brings the impact about.",
+          "anchor_unsatisfied": "Nothing was detected about what brings the impact about."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint."
+        }
+      }
+    },
+    "zh": {
+      "_when": "D4 扫描路径的行句。每句只说触发条件保证的事。行句不对第 1 格（带来的影响）的状态下断言：两支锚点句故意写成同一句，因为第 1 格可能被跳过，或者靠回答确认。uncertain 那几支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。",
+      "by_cause": {
+        "impact.model_uncertain": "提到了和影响有关的内容，但没能确认写出了产品带来的具体变化，以及受影响的是谁。",
+        "reason.model_uncertain": "提到了和原因有关的内容，但没能确认写出了影响是产品的什么带来的，或者有什么依据。",
+        "impact.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
+        "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",
+        "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
+        "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在写影响的那一段外面，所以这一格还没确认。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "两格全是还没完成、草稿又不算短时出这一套，盖过别的行句；第 1 格那句多一句「如果贴进来的不是这一部分」的下一步。",
+        "impact": "没检测到对客户或目标用户的影响。如果贴进来的不是写影响的那段文字，或者它在截图里，把那部分的文字复制进来再扫描一次。",
+        "reason": "没检测到影响从哪来。"
+      },
+      "impact": {
+        "missing": {
+          "anchor_na": "没检测到对客户或目标用户的影响。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "need_restated_as_impact": "检测到了对需求的描述，只写需求不算写出了产品带来的影响。",
+          "impact_on_designer": "检测到了对你自己的影响，这一格要的是对客户或目标用户的影响。",
+          "generic_impact": "检测到了“很有用”这类笼统的话，它没说出具体变了什么。"
+        }
+      },
+      "reason": {
+        "missing": {
+          "anchor_satisfied": "没检测到影响从哪来。",
+          "anchor_unsatisfied": "没检测到影响从哪来。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "D4 answer-path line per checkpoint. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "impact": "Your answer was read, but a specific change your product brings, and who it affects, aren't confirmed yet. The checkpoint stays open.",
+      "reason": "Your answer was read, but which feature of your product brings the impact, or what shows it, isn't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "impact": "已读取你的回答，其中还没能确认产品带来的具体变化，以及受影响的是谁。这一格还开着。",
+      "reason": "已读取你的回答，其中还没能确认影响是产品的什么带来的，或者有什么依据。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "D4 Summary line under each open row: what the section on impact needs to show for this checkpoint. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "impact": "The part about impact first needs a specific change your product brings, and to whom.",
+      "reason": "The part about impact needs what about your product brings that impact, or what shows it."
+    },
+    "zh": {
+      "impact": "写影响的那一段先要写出产品给谁带来了什么具体变化。",
+      "reason": "影响是产品的什么带来的、或者有什么依据，写影响的那一段要写出来。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "impact": "✅  The Impact complete\nYou've written a specific change your product brings, and who it affects.\nThe criterion asks for the impact of the solution on the client or target audience.",
+      "reason": "✅  Where the Impact Comes From complete\nYou've written which feature of your product brings the impact, or what shows it.\nThe criterion asks you to explain the impact, and explaining means giving the cause."
+    },
+    "zh": {
+      "impact": "✅  带来的影响 已完成\n你写出了产品带来的一个具体变化，以及受影响的是谁。\n标准要你写出方案对客户或目标用户的影响。",
+      "reason": "✅  影响从哪来 已完成\n你写出了这个影响是产品的什么带来的，或者有什么依据。\n标准要你解释影响，解释就要写出原因。"
+    }
+  },
+  "answer_copy_table": {
+    "impact": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all two checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "reason": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all two checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "Both checkpoints for the impact are confirmed, and each one has words in your draft behind it.",
+      "sep": " ",
+      "close": "Read it through once more, and check that each impact is about your client or target audience.",
+      "close_after_answers": "Read it through once more: move any answers you added to where they belong in the part about impact, and check that each impact is about your client or target audience. Then copy your draft back into your own document."
+    },
+    "zh": {
+      "lead": "影响这一部分的两个检查点都确认了，每一项在草稿里都有对应的话。",
+      "sep": "",
+      "close": "自己再从头读一遍，看看每个影响是不是落在客户或目标用户身上。",
+      "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到写影响的那一段里该放的地方，再看看每个影响是不是落在客户或目标用户身上。读完把草稿复制回你自己的文档。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.impact.model_uncertain": [
+      "sub:impact.effect",
+      "sub:impact.audience"
+    ],
+    "by_cause.reason.model_uncertain": [
+      "sub:reason.cause"
+    ],
+    "by_cause.impact.elements_unlinked": [],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.artifact_reference": [],
+    "by_cause.*.outside_own_section": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.shared.artifact_reference": [],
+    "low_information_row": [],
+    "cold_start.impact": [
+      "sub:impact.effect",
+      "sub:impact.audience"
+    ],
+    "cold_start.reason": [
+      "sub:reason.cause"
+    ],
+    "impact.missing.anchor_na": [
+      "sub:impact.effect",
+      "sub:impact.audience"
+    ],
+    "impact.uncertain.anchor_na": [],
+    "impact.reason_codes.template_echo": [],
+    "impact.reason_codes.need_restated_as_impact": [],
+    "impact.reason_codes.impact_on_designer": [],
+    "impact.reason_codes.generic_impact": [],
+    "reason.missing.anchor_satisfied": [
+      "sub:reason.cause"
+    ],
+    "reason.uncertain.anchor_satisfied": [],
+    "reason.missing.anchor_unsatisfied": [
+      "sub:reason.cause"
+    ],
+    "reason.uncertain.anchor_unsatisfied": [],
+    "reason.reason_codes.template_echo": [],
+    "revise.impact": [
+      "sub:impact.effect",
+      "sub:impact.audience"
+    ],
+    "revise.reason": [
+      "sub:reason.cause"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

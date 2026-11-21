@@ -1,0 +1,286 @@
+{
+  "criterion_id": "C1",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "C1 scan-path rows. Each line states only what its trigger guarantees. No row asserts anything about the root checkpoint (steps): the two anchor branches carry the same sentence on purpose, because the root can be skipped or confirmed from an answer. The uncertain branches are reached only when no judgment ran (AI unavailable, or the demo channel), so they say exactly that.",
+      "by_cause": {
+        "steps.model_uncertain": "Something that might be part of a plan was mentioned, but steps in order, each saying what you do, weren't confirmed.",
+        "time_resources.model_uncertain": "Something about time or resources was mentioned, but a time for most steps and the materials or tools you'll use weren't confirmed.",
+        "efficiency.model_uncertain": "Something about using time or resources well was mentioned, but an arrangement in your plan and what it saves weren't confirmed.",
+        "steps.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "time_resources.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
+        "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the plan of the draft you scanned, so this checkpoint isn't confirmed yet."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "all three checkpoints missing on a draft that is not short; overrides every other row line. The steps row adds one conditional next step.",
+        "steps": "No making steps were detected. If what you pasted isn't the text of your plan, or the plan is in a screenshot, copy the plan's text in and scan again.",
+        "time_resources": "Nothing was detected about the time for your steps or the resources you'll use.",
+        "efficiency": "Nothing was detected about how your plan saves time or materials."
+      },
+      "steps": {
+        "missing": {
+          "anchor_na": "No making steps were detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "design_cycle_as_plan": "Stages of the design cycle were detected; stage names alone don't count as steps for making your product.",
+          "parts_list_as_plan": "A list of parts or materials was detected; a list on its own doesn't count as steps."
+        }
+      },
+      "time_resources": {
+        "missing": {
+          "anchor_satisfied": "Nothing was detected about the time for your steps or the resources you'll use.",
+          "anchor_unsatisfied": "Nothing was detected about the time for your steps or the resources you'll use."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint."
+        }
+      },
+      "efficiency": {
+        "missing": {
+          "anchor_satisfied": "Nothing was detected about how your plan saves time or materials.",
+          "anchor_unsatisfied": "Nothing was detected about how your plan saves time or materials."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "efficiency_claim_only": "A statement that you'll be efficient was detected; saying it alone doesn't count as an arrangement that saves time or materials."
+        }
+      }
+    },
+    "zh": {
+      "_when": "C1 扫描路径的行句。每句只说触发条件保证的事。行句不对第 1 格（制作步骤）的状态下断言：两支锚点句故意写成同一句，因为第 1 格可能被跳过，或者靠回答确认。uncertain 那几支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。",
+      "by_cause": {
+        "steps.model_uncertain": "提到了可能算计划的内容，但没能确认写出了按先后排的步骤、每一步具体做什么。",
+        "time_resources.model_uncertain": "提到了和时间或资源有关的内容，但没能确认大部分步骤写了时间、也写出了用到的材料或工具。",
+        "efficiency.model_uncertain": "提到了和高效安排有关的内容，但没能确认写出了计划里的一个安排，以及它省了什么。",
+        "steps.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "time_resources.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
+        "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",
+        "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
+        "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在计划那一段外面，所以这一格还没确认。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "三格全是还没完成、草稿又不算短时出这一套，盖过别的行句；第 1 格那句多一句「如果贴进来的不是计划」的下一步。",
+        "steps": "没检测到制作步骤。如果贴进来的不是计划的文字，或者计划在截图里，把计划的文字复制进来再扫描一次。",
+        "time_resources": "没检测到步骤的时间和用到的资源。",
+        "efficiency": "没检测到计划怎样省时间或省材料。"
+      },
+      "steps": {
+        "missing": {
+          "anchor_na": "没检测到制作步骤。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "design_cycle_as_plan": "检测到了设计循环的阶段名，只有阶段名不算做出产品的步骤。",
+          "parts_list_as_plan": "检测到了一份零件或材料清单，只有清单不算步骤。"
+        }
+      },
+      "time_resources": {
+        "missing": {
+          "anchor_satisfied": "没检测到步骤的时间和用到的资源。",
+          "anchor_unsatisfied": "没检测到步骤的时间和用到的资源。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。"
+        }
+      },
+      "efficiency": {
+        "missing": {
+          "anchor_satisfied": "没检测到计划怎样省时间或省材料。",
+          "anchor_unsatisfied": "没检测到计划怎样省时间或省材料。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "efficiency_claim_only": "检测到了“会高效安排”这类说法，光这样说不算写出了省时间或省材料的安排。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "C1 answer-path line per checkpoint. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "steps": "Your answer was read, but steps in order, each saying what you do, aren't confirmed yet. The checkpoint stays open.",
+      "time_resources": "Your answer was read, but a time for most steps and the materials or tools you'll use aren't confirmed yet. The checkpoint stays open.",
+      "efficiency": "Your answer was read, but an arrangement in your plan and what it saves aren't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "steps": "已读取你的回答，其中还没能确认按先后排的步骤，以及每一步具体做什么。这一格还开着。",
+      "time_resources": "已读取你的回答，其中还没能确认大部分步骤的时间，以及用到的材料或工具。这一格还开着。",
+      "efficiency": "已读取你的回答，其中还没能确认计划里的一个安排，以及它省了什么。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "C1 Summary line under each open row: what the plan needs to show for this checkpoint. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "steps": "The plan first needs the steps to make your product, in order, with what you do in each one.",
+      "time_resources": "The plan needs a time for most steps, and the materials, tools or equipment you'll use.",
+      "efficiency": "The plan needs to say which arrangement saves time or materials."
+    },
+    "zh": {
+      "steps": "计划先要写出做出产品的步骤，按先后排好，每一步写清具体做什么。",
+      "time_resources": "大部分步骤要多久或者哪天做，要用到哪些材料、工具或设备，计划里要写出来。",
+      "efficiency": "哪个安排能省时间或省材料，计划里要写出来。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "steps": "✅  Making Steps complete\nYou've written the steps to make your product in an order that works, and what you do in most of them.\nThe criterion wants a plan a classmate could follow to make the solution, and that starts with clear steps in order.",
+      "time_resources": "✅  Time and Resources complete\nYou've written a time for most of your steps, and named the materials or tools you'll use.\nThe criterion asks the plan to consider the use of time and resources.",
+      "efficiency": "✅  Efficient Planning complete\nYou've written an arrangement in your plan and what it saves.\nThe criterion wants a plan that uses time and resources efficiently, not just a timetable."
+    },
+    "zh": {
+      "steps": "✅  制作步骤 已完成\n你按说得通的先后写出了做产品的步骤，大部分步骤也写清了具体做什么。\n标准要的是同学照着就能做出成品的计划，这要从按先后写清的步骤开始。",
+      "time_resources": "✅  时间和资源 已完成\n你给大部分步骤写了时间，也写出了要用到的材料或工具。\n标准要计划考虑时间和资源的使用。",
+      "efficiency": "✅  高效安排 已完成\n你写出了计划里的一个安排，以及它省下了什么。\n标准要的是高效使用时间和资源的计划，不只是一张时间表。"
+    }
+  },
+  "answer_copy_table": {
+    "steps": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all three checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "time_resources": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all three checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "efficiency": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all three checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "All three checkpoints for your plan are confirmed, and each one has words in your draft behind it.",
+      "sep": " ",
+      "close": "Read it through once more, and check that a classmate could follow each step.",
+      "close_after_answers": "Read it through once more: move any answers you added to where they belong in your plan, and check that a classmate could follow each step. Then copy your draft back into your own document."
+    },
+    "zh": {
+      "lead": "计划的三个检查点都确认了，每一项在草稿里都有对应的话。",
+      "sep": "",
+      "close": "自己再从头读一遍，看看同学能不能照着每一步做下去。",
+      "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到计划里该放的地方，再看看同学能不能照着每一步做下去。读完把草稿复制回你自己的文档。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.steps.model_uncertain": [
+      "sub:steps.order",
+      "sub:steps.how"
+    ],
+    "by_cause.time_resources.model_uncertain": [
+      "sub:time_resources.time",
+      "sub:time_resources.resources"
+    ],
+    "by_cause.efficiency.model_uncertain": [
+      "sub:efficiency.how_saved"
+    ],
+    "by_cause.steps.elements_unlinked": [],
+    "by_cause.time_resources.elements_unlinked": [],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.artifact_reference": [],
+    "by_cause.*.outside_own_section": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.shared.artifact_reference": [],
+    "low_information_row": [],
+    "cold_start.steps": [
+      "sub:steps.order",
+      "sub:steps.how"
+    ],
+    "cold_start.time_resources": [
+      "sub:time_resources.time",
+      "sub:time_resources.resources"
+    ],
+    "cold_start.efficiency": [
+      "sub:efficiency.how_saved"
+    ],
+    "steps.missing.anchor_na": [
+      "sub:steps.order",
+      "sub:steps.how"
+    ],
+    "steps.uncertain.anchor_na": [],
+    "steps.reason_codes.template_echo": [],
+    "steps.reason_codes.design_cycle_as_plan": [],
+    "steps.reason_codes.parts_list_as_plan": [],
+    "time_resources.missing.anchor_satisfied": [
+      "sub:time_resources.time",
+      "sub:time_resources.resources"
+    ],
+    "time_resources.uncertain.anchor_satisfied": [],
+    "time_resources.missing.anchor_unsatisfied": [
+      "sub:time_resources.time",
+      "sub:time_resources.resources"
+    ],
+    "time_resources.uncertain.anchor_unsatisfied": [],
+    "time_resources.reason_codes.template_echo": [],
+    "efficiency.missing.anchor_satisfied": [
+      "sub:efficiency.how_saved"
+    ],
+    "efficiency.uncertain.anchor_satisfied": [],
+    "efficiency.missing.anchor_unsatisfied": [
+      "sub:efficiency.how_saved"
+    ],
+    "efficiency.uncertain.anchor_unsatisfied": [],
+    "efficiency.reason_codes.template_echo": [],
+    "efficiency.reason_codes.efficiency_claim_only": [],
+    "revise.steps": [
+      "sub:steps.order",
+      "sub:steps.how"
+    ],
+    "revise.time_resources": [
+      "sub:time_resources.time",
+      "sub:time_resources.resources"
+    ],
+    "revise.efficiency": [
+      "sub:efficiency.how_saved"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

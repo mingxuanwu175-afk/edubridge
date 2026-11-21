@@ -639,3 +639,357 @@ describe("B4: what reaches the model", () => {
     expect(sha(buildAnswerSystemPrompt(edited))).not.toBe(ANSWER_SYSTEM);
   });
 });
+
+describe("C1: what reaches the model", () => {
+  const SCAN_SYSTEM = "4f9758f635955e14b9d9d2e5b1ed7e66dc0a7e66fad2c6587ba06e752fc949bf";
+  const ANSWER_SYSTEM = "ac7869c012fe089667d7470f80ed62837d8a4d07af75148b8c79cdcafecadbfb";
+  const SCAN_SCHEMA = "b4d93dbdac8dd6c651890cddc21afab1c87c6ca15ccecc0cdc4088c32edb2c5c";
+  const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
+  const c1 = getContentPack("C1")!;
+  const scanC1 = buildSystemPrompt(c1.criterion);
+  const answerSystemC1 = buildAnswerSystemPrompt(c1.criterion);
+  const subBlocksC1 = c1.criterion.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n");
+  const subsC1 = c1.criterion.checkpoints.flatMap((c) => c.sub_elements ?? []);
+
+  it("sends the five sub-element ids to both paths, the answer path only in its sub blocks", () => {
+    expect(subsC1.length).toBe(5);
+    for (const se of subsC1) {
+      expect(scanC1).toContain(se.id);
+      expect(subBlocksC1).toContain(se.id);
+      expect(answerSystemC1).not.toContain(se.id);
+    }
+  });
+
+  it("sends no sub-element label or note to either path", () => {
+    // Byte-level, not substring: a label can also be a phrase of its row's
+    // definition (A3 found one), so a substring test cannot tell a leak from a
+    // coincidence. Every label and note replaced by a
+    // sentinel must leave both paths' prompts byte for byte the same.
+    const blind = structuredClone(c1.criterion);
+    for (const c of blind.checkpoints) {
+      for (const se of c.sub_elements ?? []) {
+        se.label_en = "§LABEL_EN§";
+        se.label_zh = "§LABEL_ZH§";
+        if (se.note) se.note = "§NOTE§";
+      }
+    }
+    expect(buildSystemPrompt(blind)).toBe(scanC1);
+    expect(buildAnswerSystemPrompt(blind)).toBe(answerSystemC1);
+    expect(blind.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n")).toBe(subBlocksC1);
+  });
+
+  it("sends none of the 15 questions' clauses to either path", () => {
+    const clauses = Object.values(c1.questions.sets).flat().flatMap((q) => [q.in_answer_en, q.in_answer_zh]);
+    expect(clauses.length).toBe(30);
+    const leaked = clauses.filter((c) => scanC1.includes(c) || answerSystemC1.includes(c) || subBlocksC1.includes(c));
+    expect(leaked).toEqual([]);
+  });
+
+  it("the scan and answer system prompts and the scan schema, byte for byte", () => {
+    expect(sha(scanC1)).toBe(SCAN_SYSTEM);
+    expect(sha(answerSystemC1)).toBe(ANSWER_SYSTEM);
+    expect(sha(JSON.stringify(buildVerdictJsonSchema(c1.criterion)))).toBe(SCAN_SCHEMA);
+  });
+
+  it("the pin bites: one character of the English subtitle moves both system prompts", () => {
+    const edited = structuredClone(c1.criterion);
+    edited.display.subtitle_en = edited.display.subtitle_en + " ";
+    expect(sha(buildSystemPrompt(edited))).not.toBe(SCAN_SYSTEM);
+    expect(sha(buildAnswerSystemPrompt(edited))).not.toBe(ANSWER_SYSTEM);
+  });
+});
+
+describe("C4: what reaches the model", () => {
+  const SCAN_SYSTEM = "7646ccfe147a9a0fc55118ed98c22158f2e103b2d02ad702a60357c82fb2e766";
+  const ANSWER_SYSTEM = "4b822e608b964532499e5cc9fe8c58983d8cdfc62e67bd878f30b1205eaaf03a";
+  const SCAN_SCHEMA = "7422b28f370b76e41b01b9e7dbc794d2154ffe429c5a74bf1e045be8e91fb660";
+  const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
+  const c4 = getContentPack("C4")!;
+  const scanC4 = buildSystemPrompt(c4.criterion);
+  const answerSystemC4 = buildAnswerSystemPrompt(c4.criterion);
+  const subBlocksC4 = c4.criterion.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n");
+  const subsC4 = c4.criterion.checkpoints.flatMap((c) => c.sub_elements ?? []);
+
+  it("sends the four sub-element ids to both paths, the answer path only in its sub blocks", () => {
+    expect(subsC4.length).toBe(4);
+    for (const se of subsC4) {
+      expect(scanC4).toContain(se.id);
+      expect(subBlocksC4).toContain(se.id);
+      expect(answerSystemC4).not.toContain(se.id);
+    }
+  });
+
+  it("sends no sub-element label or note to either path", () => {
+    // Byte-level, not substring: a label can also be a phrase of its row's
+    // definition (A3 found one), so a substring test cannot tell a leak from a
+    // coincidence. Every label and note replaced by a
+    // sentinel must leave both paths' prompts byte for byte the same.
+    const blind = structuredClone(c4.criterion);
+    for (const c of blind.checkpoints) {
+      for (const se of c.sub_elements ?? []) {
+        se.label_en = "§LABEL_EN§";
+        se.label_zh = "§LABEL_ZH§";
+        if (se.note) se.note = "§NOTE§";
+      }
+    }
+    expect(buildSystemPrompt(blind)).toBe(scanC4);
+    expect(buildAnswerSystemPrompt(blind)).toBe(answerSystemC4);
+    expect(blind.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n")).toBe(subBlocksC4);
+  });
+
+  it("sends none of the 12 questions' clauses to either path", () => {
+    const clauses = Object.values(c4.questions.sets).flat().flatMap((q) => [q.in_answer_en, q.in_answer_zh]);
+    expect(clauses.length).toBe(24);
+    const leaked = clauses.filter((c) => scanC4.includes(c) || answerSystemC4.includes(c) || subBlocksC4.includes(c));
+    expect(leaked).toEqual([]);
+  });
+
+  it("the scan and answer system prompts and the scan schema, byte for byte", () => {
+    expect(sha(scanC4)).toBe(SCAN_SYSTEM);
+    expect(sha(answerSystemC4)).toBe(ANSWER_SYSTEM);
+    expect(sha(JSON.stringify(buildVerdictJsonSchema(c4.criterion)))).toBe(SCAN_SCHEMA);
+  });
+
+  it("the pin bites: one character of the English subtitle moves both system prompts", () => {
+    const edited = structuredClone(c4.criterion);
+    edited.display.subtitle_en = edited.display.subtitle_en + " ";
+    expect(sha(buildSystemPrompt(edited))).not.toBe(SCAN_SYSTEM);
+    expect(sha(buildAnswerSystemPrompt(edited))).not.toBe(ANSWER_SYSTEM);
+  });
+});
+
+describe("D1: what reaches the model", () => {
+  const SCAN_SYSTEM = "c5cbd93365adeb3d4a93e90fc60006f21e840e1d36e3916823c4239d2d86ceef";
+  const ANSWER_SYSTEM = "311f7cf8bd9fde26723a78b33644c21afc7f61cfde5d9a7d76ee11d4fa59a399";
+  const SCAN_SCHEMA = "6f3958a547c56a50203e8ecb4e2e94cd0896dff18cc90c3d57ed4509f3091470";
+  const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
+  const d1 = getContentPack("D1")!;
+  const scanD1 = buildSystemPrompt(d1.criterion);
+  const answerSystemD1 = buildAnswerSystemPrompt(d1.criterion);
+  const subBlocksD1 = d1.criterion.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n");
+  const subsD1 = d1.criterion.checkpoints.flatMap((c) => c.sub_elements ?? []);
+
+  it("sends the three sub-element ids to both paths, the answer path only in its sub blocks", () => {
+    expect(subsD1.length).toBe(3);
+    for (const se of subsD1) {
+      expect(scanD1).toContain(se.id);
+      expect(subBlocksD1).toContain(se.id);
+      expect(answerSystemD1).not.toContain(se.id);
+    }
+  });
+
+  it("sends no sub-element label or note to either path", () => {
+    // Byte-level, not substring: a label can also be a phrase of its row's
+    // definition (A3 found one), so a substring test cannot tell a leak from a
+    // coincidence. Every label and note replaced by a
+    // sentinel must leave both paths' prompts byte for byte the same.
+    const blind = structuredClone(d1.criterion);
+    for (const c of blind.checkpoints) {
+      for (const se of c.sub_elements ?? []) {
+        se.label_en = "§LABEL_EN§";
+        se.label_zh = "§LABEL_ZH§";
+        if (se.note) se.note = "§NOTE§";
+      }
+    }
+    expect(buildSystemPrompt(blind)).toBe(scanD1);
+    expect(buildAnswerSystemPrompt(blind)).toBe(answerSystemD1);
+    expect(blind.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n")).toBe(subBlocksD1);
+  });
+
+  it("sends none of the 9 questions' clauses to either path", () => {
+    const clauses = Object.values(d1.questions.sets).flat().flatMap((q) => [q.in_answer_en, q.in_answer_zh]);
+    expect(clauses.length).toBe(18);
+    const leaked = clauses.filter((c) => scanD1.includes(c) || answerSystemD1.includes(c) || subBlocksD1.includes(c));
+    expect(leaked).toEqual([]);
+  });
+
+  it("the scan and answer system prompts and the scan schema, byte for byte", () => {
+    expect(sha(scanD1)).toBe(SCAN_SYSTEM);
+    expect(sha(answerSystemD1)).toBe(ANSWER_SYSTEM);
+    expect(sha(JSON.stringify(buildVerdictJsonSchema(d1.criterion)))).toBe(SCAN_SCHEMA);
+  });
+
+  it("the pin bites: one character of the English subtitle moves both system prompts", () => {
+    const edited = structuredClone(d1.criterion);
+    edited.display.subtitle_en = edited.display.subtitle_en + " ";
+    expect(sha(buildSystemPrompt(edited))).not.toBe(SCAN_SYSTEM);
+    expect(sha(buildAnswerSystemPrompt(edited))).not.toBe(ANSWER_SYSTEM);
+  });
+});
+
+describe("D2: what reaches the model", () => {
+  const SCAN_SYSTEM = "0930d1fde5e7ba7fce38e709357b96f26ed9d7b7bb5bfcaf4adb6ac7ea8d80d8";
+  const ANSWER_SYSTEM = "dc9f6d1f7faeafd1e3e9b4b3fbc8a44fbd7664ac77822645b4731d89bfc8de18";
+  const SCAN_SCHEMA = "b5eac0735272c7d00f802a6bf9558afc51689688ad97202d95d325b3d2073eb4";
+  const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
+  const d2 = getContentPack("D2")!;
+  const scanD2 = buildSystemPrompt(d2.criterion);
+  const answerSystemD2 = buildAnswerSystemPrompt(d2.criterion);
+  const subBlocksD2 = d2.criterion.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n");
+  const subsD2 = d2.criterion.checkpoints.flatMap((c) => c.sub_elements ?? []);
+
+  it("sends the three sub-element ids to both paths, the answer path only in its sub blocks", () => {
+    expect(subsD2.length).toBe(3);
+    for (const se of subsD2) {
+      expect(scanD2).toContain(se.id);
+      expect(subBlocksD2).toContain(se.id);
+      expect(answerSystemD2).not.toContain(se.id);
+    }
+  });
+
+  it("sends no sub-element label or note to either path", () => {
+    // Byte-level, not substring: a label can also be a phrase of its row's
+    // definition (A3 found one), so a substring test cannot tell a leak from a
+    // coincidence. Every label and note replaced by a
+    // sentinel must leave both paths' prompts byte for byte the same.
+    const blind = structuredClone(d2.criterion);
+    for (const c of blind.checkpoints) {
+      for (const se of c.sub_elements ?? []) {
+        se.label_en = "§LABEL_EN§";
+        se.label_zh = "§LABEL_ZH§";
+        if (se.note) se.note = "§NOTE§";
+      }
+    }
+    expect(buildSystemPrompt(blind)).toBe(scanD2);
+    expect(buildAnswerSystemPrompt(blind)).toBe(answerSystemD2);
+    expect(blind.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n")).toBe(subBlocksD2);
+  });
+
+  it("sends none of the 9 questions' clauses to either path", () => {
+    const clauses = Object.values(d2.questions.sets).flat().flatMap((q) => [q.in_answer_en, q.in_answer_zh]);
+    expect(clauses.length).toBe(18);
+    const leaked = clauses.filter((c) => scanD2.includes(c) || answerSystemD2.includes(c) || subBlocksD2.includes(c));
+    expect(leaked).toEqual([]);
+  });
+
+  it("the scan and answer system prompts and the scan schema, byte for byte", () => {
+    expect(sha(scanD2)).toBe(SCAN_SYSTEM);
+    expect(sha(answerSystemD2)).toBe(ANSWER_SYSTEM);
+    expect(sha(JSON.stringify(buildVerdictJsonSchema(d2.criterion)))).toBe(SCAN_SCHEMA);
+  });
+
+  it("the pin bites: one character of the English subtitle moves both system prompts", () => {
+    const edited = structuredClone(d2.criterion);
+    edited.display.subtitle_en = edited.display.subtitle_en + " ";
+    expect(sha(buildSystemPrompt(edited))).not.toBe(SCAN_SYSTEM);
+    expect(sha(buildAnswerSystemPrompt(edited))).not.toBe(ANSWER_SYSTEM);
+  });
+});
+
+describe("D3: what reaches the model", () => {
+  const SCAN_SYSTEM = "327cd20a598dfb3837f73ae5d0cc60d6b1f7acbe7a7b435a544cab5fa8ae340d";
+  const ANSWER_SYSTEM = "3c116604806d58224e693a752b0230b831205ec5943e2b8a3fa65a60615b7320";
+  const SCAN_SCHEMA = "23af9a6bae631e163cc5e4ae99e20953dd4706d608fa4a93e41e10678468629f";
+  const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
+  const d3 = getContentPack("D3")!;
+  const scanD3 = buildSystemPrompt(d3.criterion);
+  const answerSystemD3 = buildAnswerSystemPrompt(d3.criterion);
+  const subBlocksD3 = d3.criterion.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n");
+  const subsD3 = d3.criterion.checkpoints.flatMap((c) => c.sub_elements ?? []);
+
+  it("sends the two sub-element ids to both paths, the answer path only in its sub blocks", () => {
+    expect(subsD3.length).toBe(2);
+    for (const se of subsD3) {
+      expect(scanD3).toContain(se.id);
+      expect(subBlocksD3).toContain(se.id);
+      expect(answerSystemD3).not.toContain(se.id);
+    }
+  });
+
+  it("sends no sub-element label or note to either path", () => {
+    // Byte-level, not substring: a label can also be a phrase of its row's
+    // definition (A3 found one), so a substring test cannot tell a leak from a
+    // coincidence. Every label and note replaced by a
+    // sentinel must leave both paths' prompts byte for byte the same.
+    const blind = structuredClone(d3.criterion);
+    for (const c of blind.checkpoints) {
+      for (const se of c.sub_elements ?? []) {
+        se.label_en = "§LABEL_EN§";
+        se.label_zh = "§LABEL_ZH§";
+        if (se.note) se.note = "§NOTE§";
+      }
+    }
+    expect(buildSystemPrompt(blind)).toBe(scanD3);
+    expect(buildAnswerSystemPrompt(blind)).toBe(answerSystemD3);
+    expect(blind.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n")).toBe(subBlocksD3);
+  });
+
+  it("sends none of the 6 questions' clauses to either path", () => {
+    const clauses = Object.values(d3.questions.sets).flat().flatMap((q) => [q.in_answer_en, q.in_answer_zh]);
+    expect(clauses.length).toBe(12);
+    const leaked = clauses.filter((c) => scanD3.includes(c) || answerSystemD3.includes(c) || subBlocksD3.includes(c));
+    expect(leaked).toEqual([]);
+  });
+
+  it("the scan and answer system prompts and the scan schema, byte for byte", () => {
+    expect(sha(scanD3)).toBe(SCAN_SYSTEM);
+    expect(sha(answerSystemD3)).toBe(ANSWER_SYSTEM);
+    expect(sha(JSON.stringify(buildVerdictJsonSchema(d3.criterion)))).toBe(SCAN_SCHEMA);
+  });
+
+  it("the pin bites: one character of the English subtitle moves both system prompts", () => {
+    const edited = structuredClone(d3.criterion);
+    edited.display.subtitle_en = edited.display.subtitle_en + " ";
+    expect(sha(buildSystemPrompt(edited))).not.toBe(SCAN_SYSTEM);
+    expect(sha(buildAnswerSystemPrompt(edited))).not.toBe(ANSWER_SYSTEM);
+  });
+});
+
+describe("D4: what reaches the model", () => {
+  const SCAN_SYSTEM = "0613ccfb5cb564c8edf6a29d04e14cc784c4d6a7751e6a5aa393ca69a7d31862";
+  const ANSWER_SYSTEM = "25a567abf4f5f54a2d5614e3bc812bce2924341c508bff1876deb63c1d1e1f4a";
+  const SCAN_SCHEMA = "2cb32b5521f9581bdd18b0da3b719cc3aa46c84707f4d2737d1200b75bdb75d2";
+  const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
+  const d4 = getContentPack("D4")!;
+  const scanD4 = buildSystemPrompt(d4.criterion);
+  const answerSystemD4 = buildAnswerSystemPrompt(d4.criterion);
+  const subBlocksD4 = d4.criterion.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n");
+  const subsD4 = d4.criterion.checkpoints.flatMap((c) => c.sub_elements ?? []);
+
+  it("sends the three sub-element ids to both paths, the answer path only in its sub blocks", () => {
+    expect(subsD4.length).toBe(3);
+    for (const se of subsD4) {
+      expect(scanD4).toContain(se.id);
+      expect(subBlocksD4).toContain(se.id);
+      expect(answerSystemD4).not.toContain(se.id);
+    }
+  });
+
+  it("sends no sub-element label or note to either path", () => {
+    // Byte-level, not substring: a label can also be a phrase of its row's
+    // definition (A3 found one), so a substring test cannot tell a leak from a
+    // coincidence. Every label and note replaced by a
+    // sentinel must leave both paths' prompts byte for byte the same.
+    const blind = structuredClone(d4.criterion);
+    for (const c of blind.checkpoints) {
+      for (const se of c.sub_elements ?? []) {
+        se.label_en = "§LABEL_EN§";
+        se.label_zh = "§LABEL_ZH§";
+        if (se.note) se.note = "§NOTE§";
+      }
+    }
+    expect(buildSystemPrompt(blind)).toBe(scanD4);
+    expect(buildAnswerSystemPrompt(blind)).toBe(answerSystemD4);
+    expect(blind.checkpoints.map((c) => buildAnswerSubBlock(c)).join("\n")).toBe(subBlocksD4);
+  });
+
+  it("sends none of the 9 questions' clauses to either path", () => {
+    const clauses = Object.values(d4.questions.sets).flat().flatMap((q) => [q.in_answer_en, q.in_answer_zh]);
+    expect(clauses.length).toBe(18);
+    const leaked = clauses.filter((c) => scanD4.includes(c) || answerSystemD4.includes(c) || subBlocksD4.includes(c));
+    expect(leaked).toEqual([]);
+  });
+
+  it("the scan and answer system prompts and the scan schema, byte for byte", () => {
+    expect(sha(scanD4)).toBe(SCAN_SYSTEM);
+    expect(sha(answerSystemD4)).toBe(ANSWER_SYSTEM);
+    expect(sha(JSON.stringify(buildVerdictJsonSchema(d4.criterion)))).toBe(SCAN_SCHEMA);
+  });
+
+  it("the pin bites: one character of the English subtitle moves both system prompts", () => {
+    const edited = structuredClone(d4.criterion);
+    edited.display.subtitle_en = edited.display.subtitle_en + " ";
+    expect(sha(buildSystemPrompt(edited))).not.toBe(SCAN_SYSTEM);
+    expect(sha(buildAnswerSystemPrompt(edited))).not.toBe(ANSWER_SYSTEM);
+  });
+});

@@ -1,0 +1,243 @@
+{
+  "criterion_id": "D4",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2-A4: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every D4 question is tagged with its own point only. Each clause's parts, which the hint after a missed answer may name as still missing, are in in_answer_parts_* and in the D4 question master's parts table, word for word.",
+  "sets": {
+    "impact": [
+      {
+        "id": "D4.impact.q01",
+        "en": "Impact simply means: the change your product brings to the people who use it, once it's made. What change will your product bring to your client or target audience?",
+        "zh": "影响（impact）说的是：你的产品做出来以后，给用它的人带来了什么变化。你的产品会给客户或目标用户（client/target audience）带来什么变化？",
+        "in_answer_en": "one specific change your product brings (something they can do now, time or trouble saved, or a new problem it causes them). Just saying \"it has a positive impact\" or \"it's very useful\" doesn't count.",
+        "in_answer_zh": "产品带来的一个具体变化（能做到以前做不到的事、省了时间或麻烦，或者带来了新的问题）。光说“有积极影响”“很有用”不算。",
+        "primary_target": "sub:impact.effect",
+        "targets": [
+          "sub:impact.effect"
+        ],
+        "in_answer_parts_en": [
+          "one specific change your product brings (something they can do now, time or trouble saved, or a new problem it causes them)"
+        ],
+        "in_answer_parts_zh": [
+          "产品带来的一个具体变化（能做到以前做不到的事、省了时间或麻烦，或者带来了新的问题）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D4.impact.q02",
+        "en": "Imagine your client or target audience has been using your product for a while. What's different for them compared with before?",
+        "zh": "想象你的产品已经交到客户或目标用户手里，用了一段时间。和以前比，他们那里有什么不一样了？",
+        "in_answer_en": "one specific change your product brings.",
+        "in_answer_zh": "产品带来的一个具体变化。",
+        "primary_target": "sub:impact.effect",
+        "targets": [
+          "sub:impact.effect"
+        ],
+        "in_answer_parts_en": [
+          "one specific change your product brings"
+        ],
+        "in_answer_parts_zh": [
+          "产品带来的一个具体变化"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D4.impact.q03",
+        "en": "Finish this sentence in your own words: \"With my product, they now…\"",
+        "zh": "用你自己的话补完这句：「有了我的产品，他们现在……」",
+        "in_answer_en": "one specific change your product brings.",
+        "in_answer_zh": "产品带来的一个具体变化。",
+        "primary_target": "sub:impact.effect",
+        "targets": [
+          "sub:impact.effect"
+        ],
+        "in_answer_parts_en": [
+          "one specific change your product brings"
+        ],
+        "in_answer_parts_zh": [
+          "产品带来的一个具体变化"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D4.impact.q04",
+        "en": "Who does this impact fall on: your client, or which group of target users?",
+        "zh": "这个影响落在谁身上？是你的客户，还是哪一群目标用户？",
+        "in_answer_en": "who is affected (your client, or which group of target users). Just writing \"people\" or \"everyone\" doesn't count.",
+        "in_answer_zh": "受影响的是谁（你的客户，或者是哪一群目标用户）。只写“人们”“大家”不算。",
+        "primary_target": "sub:impact.audience",
+        "targets": [
+          "sub:impact.audience"
+        ],
+        "in_answer_parts_en": [
+          "who is affected (your client, or which group of target users)"
+        ],
+        "in_answer_parts_zh": [
+          "受影响的是谁（你的客户，或者是哪一群目标用户）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D4.impact.q05",
+        "en": "Imagine you go and watch your product being used for real. Who is using it, and what does it change for them?",
+        "zh": "想象你去看你的产品真正被人用着的样子。用它的是谁？它给这些人带来了什么变化？",
+        "in_answer_en": "① who is affected ② what it changes for them.",
+        "in_answer_zh": "① 受影响的是谁 ② 它给这些人带来的变化。",
+        "primary_target": "sub:impact.audience",
+        "targets": [
+          "sub:impact.audience"
+        ],
+        "in_answer_parts_en": [
+          "who is affected",
+          "what it changes for them"
+        ],
+        "in_answer_parts_zh": [
+          "受影响的是谁",
+          "它给这些人带来的变化"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D4.impact.q06",
+        "en": "Finish this sentence in your own words: \"The people my product affects most are…\"",
+        "zh": "用你自己的话补完这句：「受我的产品影响最大的，是……」",
+        "in_answer_en": "who is affected (your client, or which group of target users).",
+        "in_answer_zh": "受影响的是谁（你的客户，或者是哪一群目标用户）。",
+        "primary_target": "sub:impact.audience",
+        "targets": [
+          "sub:impact.audience"
+        ],
+        "in_answer_parts_en": [
+          "who is affected (your client, or which group of target users)"
+        ],
+        "in_answer_parts_zh": [
+          "受影响的是谁（你的客户，或者是哪一群目标用户）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "reason": [
+      {
+        "id": "D4.reason.q01",
+        "en": "What about your product brings this impact?",
+        "zh": "这个影响是你的产品的什么带来的？",
+        "in_answer_en": "① which impact it is ② the feature of your product that brings it, or what shows it (test results, users' own words).",
+        "in_answer_zh": "① 是哪个影响 ② 带来它的产品特点，或者能看出这个影响的依据（测试结果、使用者的原话）。",
+        "primary_target": "sub:reason.cause",
+        "targets": [
+          "sub:reason.cause"
+        ],
+        "in_answer_parts_en": [
+          "which impact it is",
+          "the feature of your product that brings it, or what shows it (test results, users' own words)"
+        ],
+        "in_answer_parts_zh": [
+          "是哪个影响",
+          "带来它的产品特点，或者能看出这个影响的依据（测试结果、使用者的原话）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D4.reason.q02",
+        "en": "Imagine you're watching someone use your product and you see that change happen. Which part of your product makes it happen?",
+        "zh": "想象你在旁边看着使用者用你的产品，看到了那个变化。是产品的哪个地方让这个变化发生的？",
+        "in_answer_en": "① which impact it is ② the feature of your product that brings it.",
+        "in_answer_zh": "① 是哪个影响 ② 带来它的产品特点。",
+        "primary_target": "sub:reason.cause",
+        "targets": [
+          "sub:reason.cause"
+        ],
+        "in_answer_parts_en": [
+          "which impact it is",
+          "the feature of your product that brings it"
+        ],
+        "in_answer_parts_zh": [
+          "是哪个影响",
+          "带来它的产品特点"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D4.reason.q03",
+        "en": "Finish this sentence in your own words: \"Because my product…, they…\"",
+        "zh": "用你自己的话补完这句：「因为我的产品……，所以他们……」",
+        "in_answer_en": "① which feature of your product ② the impact it brings.",
+        "in_answer_zh": "① 产品的哪个特点 ② 它带来的影响。",
+        "primary_target": "sub:reason.cause",
+        "targets": [
+          "sub:reason.cause"
+        ],
+        "in_answer_parts_en": [
+          "which feature of your product",
+          "the impact it brings"
+        ],
+        "in_answer_parts_zh": [
+          "产品的哪个特点",
+          "它带来的影响"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}

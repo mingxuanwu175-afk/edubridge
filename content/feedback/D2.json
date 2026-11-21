@@ -1,0 +1,280 @@
+{
+  "criterion_id": "D2",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "D2 scan-path rows. Each line states only what its trigger guarantees. No row asserts anything about the root checkpoint (spec): the two anchor branches carry the same sentence on purpose, because the root can be skipped or confirmed from an answer. The uncertain branches are reached only when no judgment ran (AI unavailable, or the demo channel), so they say exactly that.",
+      "by_cause": {
+        "spec.model_uncertain": "Something about your specification was mentioned, but two specification items, each written out, weren't confirmed.",
+        "evidence.model_uncertain": "Something about testing was mentioned, but a test result for two of your specification items wasn't confirmed.",
+        "verdict.model_uncertain": "Something about success was mentioned, but whether two of your specification items were met wasn't confirmed.",
+        "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
+        "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the evaluation of the draft you scanned, so this checkpoint isn't confirmed yet."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "all three checkpoints missing on a draft that is not short; overrides every other row line. The spec row adds one conditional next step.",
+        "spec": "No specification you're evaluating against was detected. If what you pasted isn't the text of your evaluation, or it's in a screenshot, copy that text in and scan again.",
+        "evidence": "No test results were detected.",
+        "verdict": "No conclusion about whether your specifications were met was detected."
+      },
+      "spec": {
+        "missing": {
+          "anchor_na": "No specification you're evaluating against was detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "spec_list_only": "A specification list was detected with nothing evaluated against it; a list on its own doesn't count as an evaluation."
+        }
+      },
+      "evidence": {
+        "missing": {
+          "anchor_satisfied": "No test results were detected.",
+          "anchor_unsatisfied": "No test results were detected."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "spec_list_only": "A specification list was detected with nothing evaluated against it; a list on its own doesn't count as an evaluation.",
+          "test_plan_not_result": "A test you plan to do was detected; a test not done yet doesn't count as a result.",
+          "opinion_as_evidence": "An opinion was detected where a test result goes; an opinion doesn't count as a result.",
+          "result_not_matching_spec": "A result was detected that doesn't fit the specification it's given for."
+        }
+      },
+      "verdict": {
+        "missing": {
+          "anchor_satisfied": "No conclusion about whether your specifications were met was detected.",
+          "anchor_unsatisfied": "No conclusion about whether your specifications were met was detected."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "spec_list_only": "A specification list was detected with nothing evaluated against it; a list on its own doesn't count as an evaluation."
+        }
+      }
+    },
+    "zh": {
+      "_when": "D2 扫描路径的行句。每句只说触发条件保证的事。行句不对第 1 格（对照哪条规格）的状态下断言：两支锚点句故意写成同一句，因为第 1 格可能被跳过，或者靠回答确认。uncertain 那几支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。",
+      "by_cause": {
+        "spec.model_uncertain": "提到了和规格有关的内容，但没能确认评价里写出了两条规格的内容。",
+        "evidence.model_uncertain": "提到了和测试有关的内容，但没能确认两条规格各有测出来的结果。",
+        "verdict.model_uncertain": "提到了和成功有关的内容，但没能确认两条规格各自达到没有。",
+        "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
+        "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",
+        "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
+        "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在评价那一段外面，所以这一格还没确认。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "三格全是还没完成、草稿又不算短时出这一套，盖过别的行句；第 1 格那句多一句「如果贴进来的不是这一部分」的下一步。",
+        "spec": "没检测到评价里对照的规格。如果贴进来的不是评价的文字，或者它在截图里，把那部分的文字复制进来再扫描一次。",
+        "evidence": "没检测到测试结果。",
+        "verdict": "没检测到规格达到没有的结论。"
+      },
+      "spec": {
+        "missing": {
+          "anchor_na": "没检测到评价里对照的规格。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "spec_list_only": "检测到了规格清单，但没有对照它的评价，只有清单不算评价。"
+        }
+      },
+      "evidence": {
+        "missing": {
+          "anchor_satisfied": "没检测到测试结果。",
+          "anchor_unsatisfied": "没检测到测试结果。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "spec_list_only": "检测到了规格清单，但没有对照它的评价，只有清单不算评价。",
+          "test_plan_not_result": "检测到了打算去做的测试，还没做的测试不算结果。",
+          "opinion_as_evidence": "检测到了自己的看法，看法不算测试结果。",
+          "result_not_matching_spec": "检测到了一个结果，它和写在一起的那条规格对不上。"
+        }
+      },
+      "verdict": {
+        "missing": {
+          "anchor_satisfied": "没检测到规格达到没有的结论。",
+          "anchor_unsatisfied": "没检测到规格达到没有的结论。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "spec_list_only": "检测到了规格清单，但没有对照它的评价，只有清单不算评价。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "D2 answer-path line per checkpoint. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "spec": "Your answer was read, but two specification items, each written out, aren't confirmed yet. The checkpoint stays open.",
+      "evidence": "Your answer was read, but a test result for two of your specification items isn't confirmed yet. The checkpoint stays open.",
+      "verdict": "Your answer was read, but whether two of your specification items were met isn't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "spec": "已读取你的回答，其中还没能确认评价里两条规格的内容。这一格还开着。",
+      "evidence": "已读取你的回答，其中还没能确认两条规格各自测出来的结果。这一格还开着。",
+      "verdict": "已读取你的回答，其中还没能确认两条规格各自达到没有。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "D2 Summary line under each open row: what the evaluation needs to show for this checkpoint. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "spec": "The evaluation first needs two or more items of your specification, each written out.",
+      "evidence": "The evaluation needs the test result for each item you evaluate.",
+      "verdict": "The evaluation needs to say, for each item, whether it was met, partly met or not met."
+    },
+    "zh": {
+      "spec": "评价先要写出两条以上的规格，每条写出它的内容。",
+      "evidence": "每条要评价的规格测出来的结果，评价里要写出来。",
+      "verdict": "每条规格达到、部分达到还是没达到，评价里要写出来。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "spec": "✅  Which Specifications complete\nYou've written out more than one item of your specification in your evaluation.\nThe criterion asks you to evaluate success against the design specification, so the evaluation needs to say which items.",
+      "evidence": "✅  Test Results complete\nYou've written a test result for more than one item of your specification.\nThe criterion wants the evaluation based on relevant product testing.",
+      "verdict": "✅  Met or Not complete\nYou've said, for more than one item, whether it was met.\nEvaluating means making a judgement against the criteria you chose: here, your specification."
+    },
+    "zh": {
+      "spec": "✅  对照哪条规格 已完成\n你在评价里写出了不止一条规格的内容。\n标准要你对照设计规格评价成功，评价里就要写出对照的是哪几条。",
+      "evidence": "✅  测试结果 已完成\n你给不止一条规格写出了测出来的结果。\n标准要评价以相关的产品测试为依据。",
+      "verdict": "✅  达到没有 已完成\n你给不止一条规格写出了达到没有的结论。\n评价就是对照选定的标准下判断，这里的标准就是你的规格。"
+    }
+  },
+  "answer_copy_table": {
+    "spec": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all three checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "evidence": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all three checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "verdict": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all three checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "All three checkpoints for your evaluation are confirmed, and each one has words in your draft behind it.",
+      "sep": " ",
+      "close": "Read it through once more, and check that each result really comes from testing you did.",
+      "close_after_answers": "Read it through once more: move any answers you added to where they belong in your evaluation, and check that each result really comes from testing you did. Then copy your draft back into your own document."
+    },
+    "zh": {
+      "lead": "评价的三个检查点都确认了，每一项在草稿里都有对应的话。",
+      "sep": "",
+      "close": "自己再从头读一遍，看看每个结果是不是真从你做过的测试里来的。",
+      "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到评价里该放的地方，再看看每个结果是不是真从你做过的测试里来的。读完把草稿复制回你自己的文档。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.spec.model_uncertain": [
+      "sub:spec.item_named"
+    ],
+    "by_cause.evidence.model_uncertain": [
+      "sub:evidence.test_result"
+    ],
+    "by_cause.verdict.model_uncertain": [
+      "sub:verdict.met_or_not"
+    ],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.artifact_reference": [],
+    "by_cause.*.outside_own_section": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.shared.artifact_reference": [],
+    "low_information_row": [],
+    "cold_start.spec": [
+      "sub:spec.item_named"
+    ],
+    "cold_start.evidence": [
+      "sub:evidence.test_result"
+    ],
+    "cold_start.verdict": [
+      "sub:verdict.met_or_not"
+    ],
+    "spec.missing.anchor_na": [
+      "sub:spec.item_named"
+    ],
+    "spec.uncertain.anchor_na": [],
+    "spec.reason_codes.template_echo": [],
+    "spec.reason_codes.spec_list_only": [],
+    "evidence.missing.anchor_satisfied": [
+      "sub:evidence.test_result"
+    ],
+    "evidence.uncertain.anchor_satisfied": [],
+    "evidence.missing.anchor_unsatisfied": [
+      "sub:evidence.test_result"
+    ],
+    "evidence.uncertain.anchor_unsatisfied": [],
+    "evidence.reason_codes.template_echo": [],
+    "evidence.reason_codes.spec_list_only": [],
+    "evidence.reason_codes.test_plan_not_result": [],
+    "evidence.reason_codes.opinion_as_evidence": [],
+    "evidence.reason_codes.result_not_matching_spec": [],
+    "verdict.missing.anchor_satisfied": [
+      "sub:verdict.met_or_not"
+    ],
+    "verdict.uncertain.anchor_satisfied": [],
+    "verdict.missing.anchor_unsatisfied": [
+      "sub:verdict.met_or_not"
+    ],
+    "verdict.uncertain.anchor_unsatisfied": [],
+    "verdict.reason_codes.template_echo": [],
+    "verdict.reason_codes.spec_list_only": [],
+    "revise.spec": [
+      "sub:spec.item_named"
+    ],
+    "revise.evidence": [
+      "sub:evidence.test_result"
+    ],
+    "revise.verdict": [
+      "sub:verdict.met_or_not"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

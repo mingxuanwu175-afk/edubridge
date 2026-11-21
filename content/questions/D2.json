@@ -1,0 +1,275 @@
+{
+  "criterion_id": "D2",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2-A4: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every D2 question is tagged with its own point only. Each clause's parts, which the hint after a missed answer may name as still missing, are in in_answer_parts_* and in the D2 question master's parts table, word for word.",
+  "sets": {
+    "spec": [
+      {
+        "id": "D2.spec.q01",
+        "en": "Evaluating success against your design specification simply means: taking the requirements you wrote in your specification and checking, one by one, whether your finished product meets them. So start with which ones: which items of your specification are you evaluating, and what does each one say?",
+        "zh": "对照设计规格（design specification）评价成功，说的是：拿你在规格里写下的要求，一条一条看做出来的产品达到了没有。先说对照哪几条：你要评价的是规格里的哪几条？它们分别写的是什么？",
+        "in_answer_en": "① one item you're evaluating and what it says ② another item you're evaluating and what it says. Just writing the item's number doesn't count.",
+        "in_answer_zh": "① 一条要评价的规格和它的内容 ② 另一条要评价的规格和它的内容。只写规格的编号不算。",
+        "primary_target": "sub:spec.item_named",
+        "targets": [
+          "sub:spec.item_named"
+        ],
+        "in_answer_parts_en": [
+          "one item you're evaluating and what it says",
+          "another item you're evaluating and what it says"
+        ],
+        "in_answer_parts_zh": [
+          "一条要评价的规格和它的内容",
+          "另一条要评价的规格和它的内容"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D2.spec.q02",
+        "en": "Imagine you put your design specification next to your finished product and go through it item by item. Which items do you check, and what do they say?",
+        "zh": "想象你把设计规格和做好的产品放在一起，一条一条对照。你会拿哪几条来对照？它们写的是什么？",
+        "in_answer_en": "① one item you're evaluating and what it says ② another item you're evaluating and what it says.",
+        "in_answer_zh": "① 一条要评价的规格和它的内容 ② 另一条要评价的规格和它的内容。",
+        "primary_target": "sub:spec.item_named",
+        "targets": [
+          "sub:spec.item_named"
+        ],
+        "in_answer_parts_en": [
+          "one item you're evaluating and what it says",
+          "another item you're evaluating and what it says"
+        ],
+        "in_answer_parts_zh": [
+          "一条要评价的规格和它的内容",
+          "另一条要评价的规格和它的内容"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D2.spec.q03",
+        "en": "Finish these two sentences in your own words: \"One item in my specification says…\" \"Another item says…\"",
+        "zh": "用你自己的话补完这两句：「规格里有一条要求……」「还有一条要求……」",
+        "in_answer_en": "① one item you're evaluating and what it says ② another item you're evaluating and what it says.",
+        "in_answer_zh": "① 一条要评价的规格和它的内容 ② 另一条要评价的规格和它的内容。",
+        "primary_target": "sub:spec.item_named",
+        "targets": [
+          "sub:spec.item_named"
+        ],
+        "in_answer_parts_en": [
+          "one item you're evaluating and what it says",
+          "another item you're evaluating and what it says"
+        ],
+        "in_answer_parts_zh": [
+          "一条要评价的规格和它的内容",
+          "另一条要评价的规格和它的内容"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "D2.evidence.q01",
+        "en": "For each item you're evaluating, what did your testing show?",
+        "zh": "你要评价的每条规格，测出来的结果是什么？",
+        "in_answer_en": "① which item it is ② what the test found. Just giving your own opinion, like \"I think…\", doesn't count.",
+        "in_answer_zh": "① 是哪条规格 ② 测试里得到的结果。只写“我觉得……”这种自己的看法不算。",
+        "primary_target": "sub:evidence.test_result",
+        "targets": [
+          "sub:evidence.test_result"
+        ],
+        "in_answer_parts_en": [
+          "which item it is",
+          "what the test found"
+        ],
+        "in_answer_parts_zh": [
+          "是哪条规格",
+          "测试里得到的结果"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D2.evidence.q02",
+        "en": "Imagine you've just finished testing and you're holding what you recorded. For one item of your specification, what do the results show?",
+        "zh": "想象你刚做完测试，手里是记下来的结果。拿其中一条规格来说，结果显示了什么？",
+        "in_answer_en": "① which item it is ② what the test found.",
+        "in_answer_zh": "① 是哪条规格 ② 测试里得到的结果。",
+        "primary_target": "sub:evidence.test_result",
+        "targets": [
+          "sub:evidence.test_result"
+        ],
+        "in_answer_parts_en": [
+          "which item it is",
+          "what the test found"
+        ],
+        "in_answer_parts_zh": [
+          "是哪条规格",
+          "测试里得到的结果"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D2.evidence.q03",
+        "en": "Pick one item and finish this sentence in your own words: \"When I tested it, …\"",
+        "zh": "挑一条规格，用你自己的话补完这句：「测试的时候，……」",
+        "in_answer_en": "① which item it is ② what the test found.",
+        "in_answer_zh": "① 是哪条规格 ② 测试里得到的结果。",
+        "primary_target": "sub:evidence.test_result",
+        "targets": [
+          "sub:evidence.test_result"
+        ],
+        "in_answer_parts_en": [
+          "which item it is",
+          "what the test found"
+        ],
+        "in_answer_parts_zh": [
+          "是哪条规格",
+          "测试里得到的结果"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "verdict": [
+      {
+        "id": "D2.verdict.q01",
+        "en": "Based on your test results, was each item you're evaluating met, partly met or not met?",
+        "zh": "根据测试结果，你评价的每条规格是达到了、部分达到，还是没达到？",
+        "in_answer_en": "① which item it is ② met, partly met or not met. Just one line like \"overall it was a success\" doesn't count.",
+        "in_answer_zh": "① 是哪条规格 ② 达到、部分达到还是没达到。只写一句“总的来说很成功”不算。",
+        "primary_target": "sub:verdict.met_or_not",
+        "targets": [
+          "sub:verdict.met_or_not"
+        ],
+        "in_answer_parts_en": [
+          "which item it is",
+          "met, partly met or not met"
+        ],
+        "in_answer_parts_zh": [
+          "是哪条规格",
+          "达到、部分达到还是没达到"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D2.verdict.q02",
+        "en": "Imagine you're writing a conclusion next to each item of your specification. What do you write next to each one?",
+        "zh": "想象你在每条规格旁边写下结论。每一条旁边，你写的是什么？",
+        "in_answer_en": "① which item it is ② met, partly met or not met.",
+        "in_answer_zh": "① 是哪条规格 ② 达到、部分达到还是没达到。",
+        "primary_target": "sub:verdict.met_or_not",
+        "targets": [
+          "sub:verdict.met_or_not"
+        ],
+        "in_answer_parts_en": [
+          "which item it is",
+          "met, partly met or not met"
+        ],
+        "in_answer_parts_zh": [
+          "是哪条规格",
+          "达到、部分达到还是没达到"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D2.verdict.q03",
+        "en": "Pick one item and finish this sentence in your own words: \"Based on the results, this item was…\"",
+        "zh": "挑一条规格，用你自己的话补完这句：「根据测试结果，这一条……」",
+        "in_answer_en": "① which item it is ② met, partly met or not met.",
+        "in_answer_zh": "① 是哪条规格 ② 达到、部分达到还是没达到。",
+        "primary_target": "sub:verdict.met_or_not",
+        "targets": [
+          "sub:verdict.met_or_not"
+        ],
+        "in_answer_parts_en": [
+          "which item it is",
+          "met, partly met or not met"
+        ],
+        "in_answer_parts_zh": [
+          "是哪条规格",
+          "达到、部分达到还是没达到"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}

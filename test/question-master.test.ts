@@ -187,3 +187,93 @@ describe("B4: the question bank is the master", () => {
     expect(departures(bankB4, masterB4, {})).toEqual([]);
   });
 });
+
+describe("C1: the question bank is the master", () => {
+  const masterC1 = parseMaster(readFileSync("docs/C1_question_master.md", "utf8"));
+  const bankC1 = Object.values(getContentPack("C1")!.questions.sets).flat() as Q[];
+
+  it("the master parses to 15 questions with distinct labels, and the bank has the same 15", () => {
+    expect(masterC1.length).toBe(15);
+    expect(new Set(masterC1.map((e) => e.label)).size).toBe(15);
+    expect(bankC1.length).toBe(15);
+  });
+
+  it("every text field of every question equals its master entry, with no exceptions", () => {
+    expect(departures(bankC1, masterC1, {})).toEqual([]);
+  });
+});
+
+describe("C4: the question bank is the master", () => {
+  const masterC4 = parseMaster(readFileSync("docs/C4_question_master.md", "utf8"));
+  const bankC4 = Object.values(getContentPack("C4")!.questions.sets).flat() as Q[];
+
+  it("the master parses to 12 questions with distinct labels, and the bank has the same 12", () => {
+    expect(masterC4.length).toBe(12);
+    expect(new Set(masterC4.map((e) => e.label)).size).toBe(12);
+    expect(bankC4.length).toBe(12);
+  });
+
+  it("every text field of every question equals its master entry, with no exceptions", () => {
+    expect(departures(bankC4, masterC4, {})).toEqual([]);
+  });
+});
+
+describe("D1: the question bank is the master", () => {
+  const masterD1 = parseMaster(readFileSync("docs/D1_question_master.md", "utf8"));
+  const bankD1 = Object.values(getContentPack("D1")!.questions.sets).flat() as Q[];
+
+  it("the master parses to 9 questions with distinct labels, and the bank has the same 9", () => {
+    expect(masterD1.length).toBe(9);
+    expect(new Set(masterD1.map((e) => e.label)).size).toBe(9);
+    expect(bankD1.length).toBe(9);
+  });
+
+  it("every text field of every question equals its master entry, with no exceptions", () => {
+    expect(departures(bankD1, masterD1, {})).toEqual([]);
+  });
+});
+
+describe("D2: the question bank is the master", () => {
+  const masterD2 = parseMaster(readFileSync("docs/D2_question_master.md", "utf8"));
+  const bankD2 = Object.values(getContentPack("D2")!.questions.sets).flat() as Q[];
+
+  it("the master parses to 9 questions with distinct labels, and the bank has the same 9", () => {
+    expect(masterD2.length).toBe(9);
+    expect(new Set(masterD2.map((e) => e.label)).size).toBe(9);
+    expect(bankD2.length).toBe(9);
+  });
+
+  it("every text field of every question equals its master entry, with no exceptions", () => {
+    expect(departures(bankD2, masterD2, {})).toEqual([]);
+  });
+});
+
+describe("D3: the question bank is the master", () => {
+  const masterD3 = parseMaster(readFileSync("docs/D3_question_master.md", "utf8"));
+  const bankD3 = Object.values(getContentPack("D3")!.questions.sets).flat() as Q[];
+
+  it("the master parses to 6 questions with distinct labels, and the bank has the same 6", () => {
+    expect(masterD3.length).toBe(6);
+    expect(new Set(masterD3.map((e) => e.label)).size).toBe(6);
+    expect(bankD3.length).toBe(6);
+  });
+
+  it("every text field of every question equals its master entry, with no exceptions", () => {
+    expect(departures(bankD3, masterD3, {})).toEqual([]);
+  });
+});
+
+describe("D4: the question bank is the master", () => {
+  const masterD4 = parseMaster(readFileSync("docs/D4_question_master.md", "utf8"));
+  const bankD4 = Object.values(getContentPack("D4")!.questions.sets).flat() as Q[];
+
+  it("the master parses to 9 questions with distinct labels, and the bank has the same 9", () => {
+    expect(masterD4.length).toBe(9);
+    expect(new Set(masterD4.map((e) => e.label)).size).toBe(9);
+    expect(bankD4.length).toBe(9);
+  });
+
+  it("every text field of every question equals its master entry, with no exceptions", () => {
+    expect(departures(bankD4, masterD4, {})).toEqual([]);
+  });
+});

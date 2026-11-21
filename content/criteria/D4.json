@@ -1,0 +1,400 @@
+{
+  "criterion_id": "D4",
+  "schema_version": "1.0.0",
+  "content_version": "1",
+  "input_char_limit": 20000,
+  "input_pptx": true,
+  "applied_addenda": [
+    "D4 design result (architect's design agent, 2026-11-21): two checkpoints, dots 2-1, ids fixed; built under the product owner's 2026-11-12 「一直做到A4做完 整个A做完」 and 2026-11-21 「我要abcd全部做好」; every open item decided by the content agent (CD_build_notes.md)",
+    "Copy status: every student-visible string in this pack is 已授权落地、上线后统一审. None of it is 已批.",
+    "Layer 1: zero absence locks, no rule families, every presence_prior map '0' -> unknown (same as A2-A4)",
+    "Short input threshold 25 words (kickoff ruling C: one number product-wide)",
+    "No coherence check in v1 (same as A2-A4): no coherence scope is declared and the scan prompt asks for a null project frame",
+    "input_pptx: the slide-upload switch A3 added to CriterionSchema (live)",
+    "display.hint_template*: this board's own still-missing frame (live schema fields since A3/A4)"
+  ],
+  "display": {
+    "label_en": "D4 · Impact",
+    "label_zh": "D4 · 对客户或目标用户的影响",
+    "subtitle_en": "Explain the impact of the solution on the client/target audience.",
+    "subtitle_zh": "解释方案对客户或目标用户的影响。",
+    "artifact_en": "Impact",
+    "artifact_zh": "影响",
+    "unit_noun_en": "checkpoint",
+    "unit_noun_zh": "检查点",
+    "provenance_en": "The criterion sentence at the top of the page is quoted from the official MYP Design assessment criteria, Criterion D, fourth strand. The two checkpoints are this tool's breakdown of it.",
+    "provenance_zh": "页面最上面那句标准，译自官方 MYP Design 评估标准里标准 D 的第四条；两个检查点是本工具按这一条拆出来的。",
+    "based_on_en": "Based on the official MYP Design assessment criteria, Criterion D.",
+    "based_on_zh": "依据官方 MYP Design 评估标准 D。",
+    "genre_note_en": "A table or a few paragraphs both work. Text in charts and screenshots, including screenshots of users' feedback, can't be read, so type it in.",
+    "genre_note_zh": "写成表格还是几段话都行。图表和截图里的字读不到，使用者反馈的截图也一样，要用文字写出来。",
+    "no_pack_en": "For this part, the check uses the official criteria only for now; this tool doesn't have teachers' requirements for this part yet.",
+    "no_pack_zh": "这一部分暂时只按官方标准检查，本工具还没有收录老师在这一部分的要求。",
+    "coverage_note_en": "A green tick only means that item is written down, not that it's written well. Even an all-green checklist isn't your teacher's judgment, and this tool can't tell whether you've explained the impact deeply enough.",
+    "coverage_note_zh": "清单上的绿勾只说明那一样写到了，不说明写得好；全部变绿，也不代表老师的评判。影响解释得够不够深入，本工具判不了。",
+    "limits_note_en": "This tool can't tell whether the impact really happened, whether users really said what you quote, or whether you wrote it yourself or with your teacher's help. It can't read screenshots, images, handwriting or scans either, including screenshots of users' feedback.",
+    "limits_note_zh": "本工具看不出：影响是不是真的发生了、使用者是不是真这么说、是你自己写的还是在老师帮助下写的。截图、图片、手写和扫描件里的内容，包括使用者反馈的截图，本工具也读不到。",
+    "tab_title_en": "EduBridge — D4 Quick Check",
+    "tab_title_zh": "EduBridge — D4 快速检查",
+    "page_description_en": "Checks your section on impact for IB MYP Design Criterion D: what it covers, quoted from your own words, and what isn't confirmed yet.",
+    "page_description_zh": "检查你的影响部分（IB MYP Design 评估标准 D）：写到了的引你自己的原话为证，也说出哪些还没能确认。",
+    "degraded_note_en": "AI checking didn't run this time, so this part's checkpoints couldn't be checked. Scan again later.",
+    "degraded_note_zh": "AI 检查这次没能用上，这一部分的检查点都没能检查。稍后再扫描一次。",
+    "solid_dots_when_satisfied": true,
+    "dot_names_inline": true,
+    "parts_note_zh": "本工具现在只查 Criterion D 的 {parts}。",
+    "parts_note_en": "For now this tool checks only {parts} of Criterion D.",
+    "zh_in_draft_zh": "草稿里还有中文的回答，交之前记得自己把它写成英文。",
+    "zh_in_draft_en": "Part of your draft is still in Chinese. Write it in English yourself before you hand it in.",
+    "pointer_notice_zh": "扫描的那份草稿里有一行提到了本工具打不开的东西：“{line}”。这里只读得到文字；影响部分要是在那里面，就把它的文字复制进来。",
+    "pointer_notice_en": "One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your section on impact is in there, copy its text in.",
+    "char_limit_note_zh": "每次扫描最多读取前 20,000 个字符。",
+    "truncation_notice_zh": "贴进来的内容超过 20,000 个字符，扫描最多只判断前 20,000 个。影响部分要是在这之后，就只把影响部分贴进来。",
+    "draft_too_long_zh": "草稿超过 20,000 个字符了。下次扫描最多只判断前 20,000 个。",
+    "char_limit_note_en": "A scan reads at most the first 20,000 characters.",
+    "truncation_notice_en": "Your paste is longer than 20,000 characters, so a scan will judge at most the first 20,000. If your section on impact comes after that, paste only the section on impact.",
+    "draft_too_long_en": "Your draft is over 20,000 characters. The next scan will judge at most the first 20,000.",
+    "hint_template_en": "Still missing: {parts}. Answer again, or put it in the part of your draft about the impact.",
+    "hint_template_any_en": "Still missing (any one will do): {parts}. Answer again, or put it in the part of your draft about the impact.",
+    "hint_template_mixed_en": "Still missing: {parts}; and any one of {group}. Answer again, or put it in the part of your draft about the impact.",
+    "hint_template_zh": "还差：{parts}。再答一次，或者写进草稿里写影响的那一段。",
+    "hint_template_any_zh": "还差（任写一样就行）：{parts}。再答一次，或者写进草稿里写影响的那一段。",
+    "hint_template_mixed_zh": "还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿里写影响的那一段。"
+  },
+  "naming_policy": {
+    "forbidden_display_strings": [
+      "Design Brief",
+      "设计任务书",
+      "scoring point",
+      "评分点",
+      "rubric level",
+      "5/5",
+      "0/5",
+      "detailed",
+      "详细",
+      "independently",
+      "独立",
+      "with some guidance",
+      "with minimal guidance",
+      "guidance",
+      "指导"
+    ],
+    "note": "Design Brief stays banned (it opens only on A4). The band words (detailed, independently, guidance and their Chinese) are not judged by this tool; the limit line says what this tool can't tell instead. Nor may the teacher's scale words (high, med, medium, low, scale, 打分) appear in question stems, clauses, checkpoint names or dot labels. Nothing reads this list at run time; test/redlines.test.ts reads it per pack. Never render internal state names."
+  },
+  "detection_policy": {
+    "layer1_may_assign": [
+      "missing"
+    ],
+    "layer1_may_not_assign": [
+      "satisfied",
+      "uncertain"
+    ],
+    "layer1_default_when_absence_unproven": "unknown",
+    "layer2_required_for": [
+      "satisfied",
+      "uncertain"
+    ],
+    "span_grounding_required_for": [
+      "satisfied"
+    ],
+    "verified_by_code": [
+      "evidence_span must appear as a normalized substring of student_text, else downgrade satisfied -> uncertain",
+      "answer path: a satisfied answer needs a verbatim span from ONE answer, else missing with span_verification_failed"
+    ],
+    "short_input_bypass": {
+      "token_threshold": 25,
+      "action": "skip Layer 2 entirely; every checkpoint not carried or skipped is missing, and its row shows the board's low_information_row (no checkpoint has an absence proof on this board)"
+    }
+  },
+  "internal_states": {
+    "enum": [
+      "satisfied",
+      "uncertain",
+      "missing"
+    ],
+    "display_label_en": {
+      "satisfied": "Complete",
+      "uncertain": "Partly complete",
+      "missing": "Not yet"
+    },
+    "display_label_zh": {
+      "satisfied": "已完成",
+      "uncertain": "完成了一部分",
+      "missing": "还没完成"
+    },
+    "note": "The word 'uncertain' describes the system's confidence, not the student's work. Never show it. D4 reuses A1's three labels word for word (as A2-A4 do); on D4 they are 已授权落地、上线后统一审."
+  },
+  "lexicons": {},
+  "relations": {
+    "impact": {
+      "role": "impact"
+    },
+    "reason": {
+      "role": "cause",
+      "anchor": "impact"
+    }
+  },
+  "prompts": {
+    "_note": "Board-specific fragments of both system prompts for D4 (Criterion D, strand iv), written for the D4 design result (2026-11-21). A judgment input: any edit here is a prompt change and needs the D4 scan and answer battles. The scope sits in scan.rule_5 and answer.rule_6. This board has no project frame (rule_10 asks for nulls), no source classification and no distinct-span gate. Example project: a map board for an orienteering club (chosen away from the everyday products the exam set is expected to use).",
+    "header": "IB MYP Design,\nCriterion D, strand iv",
+    "scan": {
+      "intro_scope": "for each of two checkpoints",
+      "definitions_heading": "## THE TWO CHECKPOINTS",
+      "rule_3": "3. Quote, for each checkpoint, the words that satisfy THAT checkpoint. One\n   sentence can serve both checkpoints at once — an impact and what brings it\n   about often share one line — so spans for the two checkpoints may overlap.",
+      "rule_5": "5. Judge only what is written, and only within the part about impact: the text\n   that says how the solution affects the client or target audience (a section\n   headed as impact, impact on the client or impact on the target audience, or\n   the whole text when nothing else is pasted). Material in another section\n   pasted with it — the problem or need, specifications, testing, evaluation,\n   improvements — does not count. Do not infer an impact from the need, who is\n   affected from the project's topic, or a cause from a list of features, and\n   do not credit a checkpoint because a competent student would obviously have\n   meant it.",
+      "rule_7": "7. Set reason_code when one of the listed patterns is what keeps THIS\n   checkpoint from being satisfied, otherwise null. When the only shortfall\n   is that something is not written yet, leave it null.\n   Allowed values:\n     impact: template_echo | need_restated_as_impact | impact_on_designer | generic_impact | artifact_reference\n     reason: template_echo | artifact_reference\n\n   template_echo: wording that was already on the template or task sheet is\n   what is offered for this checkpoint — a page title or heading, a column\n   heading (Positive impact / Negative impact), a placeholder row or fill-in\n   sentence left unfilled (\"Impact on client:\", \"My solution will help ___ by\n   ___\", the printed words \"client/target audience\"), options left as printed\n   with none chosen, an instruction addressed to the reader, or wording from\n   the assessment criteria, including the strand sentence pasted as a heading.\n   Set it only when such wording is in the text.\n   need_restated_as_impact: on the impact checkpoint, the problem, the need or\n   the reason a solution was needed is written again — what the users lack —\n   with nothing about what the product changes for them.\n   impact_on_designer: on the impact checkpoint, the only impact written is on\n   the student themselves (\"I learned to use the tenon saw\", \"I got better at\n   CAD\").\n   generic_impact: on the impact checkpoint, only a general claim is offered\n   (\"it has a positive impact\", \"it is very useful\", \"it met every\n   specification, so the impact is good\"), with no specific change for anyone.\n\n   artifact_reference: this is a TEXT-ONLY scan. A mention of a screenshot,\n   photo, image or attachment (\"the results are in the chart\", \"see the\n   screenshot of the table\"), or a bare link given in place of the section on\n   impact, cannot be verified here. Never mark a checkpoint \"satisfied\" on the\n   basis of such a mention alone — at most \"uncertain\" with reason_code\n   \"artifact_reference\". Text DESCRIBING what it contains is judged as text,\n   normally. NARROW: this code is for material whose CONTENT sits outside the\n   text. A link or a named source whose substance IS stated in the text is not\n   an artifact reference. Reserve artifact_reference for screenshots, photos,\n   images, attachments and bare links.",
+      "rule_9": "9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.\n   Ask: does the student's own writing contain material of the KIND this\n   checkpoint asks for? If it does, the verdict is at least \"uncertain\", even\n   when that material falls short. \"missing\" means the student's own writing\n   contains nothing of that kind AT ALL. A general claim of a positive impact\n   is still about impact; an impact on the student, on the environment or on\n   society is still about impact; the need written again is not an impact, so\n   it leaves the impact checkpoint missing. Each definition above says which\n   material keeps that checkpoint at \"uncertain\" and which leaves it\n   \"missing\"; apply those sentences as written. Wording that was already on\n   the template or task sheet is not the student's own writing.\n   SCOPE: this rule decides only the boundary between \"missing\" and\n   \"uncertain\". The boundary between \"uncertain\" and \"satisfied\" is untouched\n   by it — rule 6's tie-break still governs that one.",
+      "rule_10": "10. project_frame and frame_link. This board does not check whether the\n   parts of the section on impact belong to one project. Set\n   project_frame.user_span and project_frame.problem_span to null, and set\n   every frame_link to \"unclear\". Neither affects any verdict.",
+      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     impact: sub:impact.effect\n             sub:impact.audience\n     reason: sub:reason.cause\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
+      "rule_8": "8. There is no source classification on this board.",
+      "entries_rule": "exactly two entries, in the order above",
+      "examples": "The verdict objects below omit \"sub_elements\" for readability. It is still\nrequired in your output — include it in every verdict, per rule 11.\n\n### Example 1\n\nstudent_text:\n\"Impact on client/target audience\nHow will my solution impact the client/target audience?\nPositive impact | Negative impact\nMy solution will help ___ by ___\"\n\nlayer1_priors: { impact: unknown, reason: unknown }\n\noutput:\n{\"criterion_id\":\"D4\",\"verdicts\":[\n{\"checkpoint_id\":\"impact\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"reason\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[],\"missing\":[\"impact\",\"reason\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"impact\",\"next_question_id\":null}\n\nNote: every line is template wording — a heading, a prompt, column headings\nand a fill-in sentence left unfilled. The printed words \"client/target\naudience\" do not name the people affected. None of it is the student's own\nwriting, so both checkpoints are \"missing\" with reason_code \"template_echo\".\n\n### Example 2\n\nstudent_text:\n\"Impact\nJunior members of our orienteering club often lose their way because their maps get wet and torn.\nMy map board has a very positive impact.\"\n\nlayer1_priors: { impact: unknown, reason: unknown }\n\noutput:\n{\"criterion_id\":\"D4\",\"verdicts\":[\n{\"checkpoint_id\":\"impact\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":\"generic_impact\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"reason\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[\"impact\"],\"missing\":[\"reason\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"impact\",\"next_question_id\":null}\n\nNote: the first sentence describes the need again, which is not an impact. The\nsecond claims a positive impact with no specific change, so impact is\n\"uncertain\" with reason_code \"generic_impact\". Nothing says what brings an\nimpact about, so reason is \"missing\".\n\n### Example 3\n\nstudent_text:\n\"Impact on the target audience\nBecause the map now sits under a clear cover clipped to the board, the junior members of our orienteering club can read it in the rain without stopping, and in the trial run none of them had to turn back for a new map.\"\n\nlayer1_priors: { impact: unknown, reason: unknown }\n\noutput:\n{\"criterion_id\":\"D4\",\"verdicts\":[\n{\"checkpoint_id\":\"impact\",\"verdict\":\"satisfied\",\"evidence_span\":\"the junior members of our orienteering club can read it in the rain without stopping\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"reason\",\"verdict\":\"satisfied\",\"evidence_span\":\"Because the map now sits under a clear cover clipped to the board\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[\"impact\",\"reason\"],\"uncertain\":[],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":null,\"next_question_id\":null}\n\nNote: one sentence names the group affected, the specific change for them, and\nthe feature that brings it about. The trial run adds evidence."
+    },
+    "answer": {
+      "rule_5": "5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the\n   object, not the sentence. A fragment takes its meaning from the question it\n   answers and must be read inside it:\n     asked who the impact falls on, \"the junior members of our club\" names a group;\n     asked what causes the impact, \"the clear cover\" names a feature.\n   This is interpretation of what the student said, NOT generosity about what\n   they meant. A fragment supplies exactly what the question asked for and\n   nothing more: \"the clear cover\" names a feature and states no impact.",
+      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: an impact stated in the first and who it affects given in the\n   second together make one impact with its audience. Earlier answers are not\n   superseded by later ones. Where a definition counts what the draft's section\n   on impact already states, read only the part of the draft that is the\n   section on impact, never another section pasted with it.",
+      "signals_preamble": "The fields below are classifications, not verdicts. The host applies each\npolicy deterministically. Report what you see and leave your verdict to\nrules 1-6.",
+      "rule_7": "7. reason_code — the named way this answer falls short, or null. Use only a\n   code from THIS checkpoint's list; anything else is discarded:\n     impact: artifact_reference\n     reason: artifact_reference\n\n   artifact_reference: this is a TEXT-ONLY tool. A mention of a screenshot,\n   photo, image or attachment (\"the results are in the chart\", \"see the\n   screenshot of the table\"), or a bare link given in place of an answer,\n   cannot be verified here. Text DESCRIBING what it contains is judged as\n   text, normally. NARROW: this code is for material whose CONTENT sits\n   outside the answer. A link or a named source whose substance IS stated is\n   not an artifact reference. Reserve it for screenshots, photos, images,\n   attachments and bare links.",
+      "rule_8": "8. frame_link — this board does not check whether answers belong to one\n   project. Set \"unclear\". It affects nothing.",
+      "rule_9": "9. There is no source classification on this board.",
+      "rule_10": "10. sub_elements — which parts of THIS checkpoint the answers now supply. Use\n    only the ids listed in the request. Mark each \"present\", \"absent\", or\n    \"unclear\". Judge them ACROSS ALL the answers shown, per rule 6. An id that\n    names how many things are needed counts the things the draft's section on\n    impact already states together with those the answers add. These never\n    decide the verdict; rules 1-6 do. An answer that supplies one part marks\n    that part present and leaves the others absent — that is the point of the\n    field, and understating it makes the student re-answer something they have\n    already given."
+    }
+  },
+  "judgment_rules": {
+    "artifact_policy": [
+      "impact",
+      "reason"
+    ],
+    "answer_reason_codes": {
+      "impact": [
+        "artifact_reference"
+      ],
+      "reason": [
+        "artifact_reference"
+      ]
+    },
+    "answer_artifact_words": [
+      "screenshot",
+      "screen shot",
+      "photo",
+      "picture",
+      "image",
+      "attach",
+      "link",
+      "http",
+      "www.",
+      "截图",
+      "照片",
+      "图片",
+      "图",
+      "附件",
+      "链接"
+    ],
+    "answer_miss_clears": [
+      "sub:reason.cause"
+    ],
+    "template_echo_after_base": true,
+    "satisfied_needs_present_dots": [
+      "impact",
+      "reason"
+    ],
+    "section_gate": {
+      "own_parts": [
+        "d4"
+      ],
+      "other_parts": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "own_names": [
+        "impact",
+        "the impact",
+        "impact of the solution",
+        "impact on the client",
+        "impact on the target audience",
+        "impact on the client/target audience",
+        "对客户的影响",
+        "对目标用户的影响",
+        "影响"
+      ],
+      "other_names": [
+        "testing methods",
+        "testing method",
+        "test methods",
+        "test method",
+        "testing plan",
+        "test plan",
+        "design testing methods",
+        "designs testing methods",
+        "测试方法",
+        "测试计划",
+        "evaluation against the specification",
+        "evaluation against the design specification",
+        "success of the solution",
+        "success against the specification",
+        "success against the design specification",
+        "testing results",
+        "test results",
+        "对照规格评价",
+        "测试结果",
+        "improvements",
+        "improvement",
+        "how the solution could be improved",
+        "how my solution could be improved",
+        "future improvements",
+        "further improvements",
+        "改进",
+        "改进方案",
+        "design specification",
+        "design specifications",
+        "specifications",
+        "设计规格",
+        "规格",
+        "identifying the need",
+        "identify the need",
+        "problem statement",
+        "需求分析",
+        "问题陈述"
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "impact",
+      "order": 1,
+      "weight": 4,
+      "anchor": null,
+      "name_en": "The Impact",
+      "name_zh": "带来的影响",
+      "estimated_minutes": 2,
+      "why_it_matters_en": "The criterion asks you to explain your solution's impact on the client or target audience. Saying what changes, and for whom, shows what your solution means to them.",
+      "why_it_matters_zh": "标准要你解释方案对客户或目标用户的影响；写清给谁带来了什么变化，才看得出这个方案对他们意味着什么。",
+      "student_description_en": "One specific change your product brings to the client or target audience, and who they are.",
+      "student_description_zh": "你的产品给客户或目标用户带来的一个具体变化，以及受影响的是谁。",
+      "satisfied_test_en": "Within the part about impact, at least one impact of the solution is stated: a specific change it brings, or will bring, to the people it is for — something they can now do, time or trouble saved, a difficulty removed, or a new problem it causes them — AND the people affected: the client, or a named group of target users (more specific than \"people\" or \"everyone\"). Expected impacts and bad impacts both count. One impact is enough; quote it as the span. On the answer path, the student's answers count as part of the part about impact, together with what the draft already states there. These do not count: \"it has a positive impact\" or \"it is very useful\" with no specific change; the problem, need or reason a solution was needed written again; meeting the specification on its own; an impact only on the student themselves (\"I learned to solder\"); an impact only on the environment or society with no client or target users named; template headings, fill-in sentences (\"My solution will help ___ by ___\"), the printed words \"client/target audience\", instructions or criteria wording. If the student's own writing states a specific change but not for whom (or only for \"people\", the student, the environment or society), or names the users but gives only a general impact, the checkpoint is uncertain. If only the need is written again, or nothing about impact at all, the checkpoint is missing.",
+      "definition": "impact — Within the part about impact, at least one impact of the solution is\n  stated: a specific change it brings, or will bring, to the people it is for —\n  something they can now do, time or trouble saved, a difficulty removed, or a\n  new problem it causes them — AND the people affected: the client, or a named\n  group of target users (more specific than \"people\" or \"everyone\"). Expected\n  impacts and bad impacts both count. One impact is enough; quote it as the\n  span.\n  On the answer path, the student's answers count as part of the part about\n  impact, together with what the draft already states there.\n  These do not count: \"it has a positive impact\" or \"it is very useful\" with no\n  specific change; the problem, need or reason a solution was needed written\n  again; meeting the specification on its own; an impact only on the student\n  themselves (\"I learned to solder\"); an impact only on the environment or\n  society with no client or target users named; template headings, fill-in\n  sentences (\"My solution will help ___ by ___\"), the printed words\n  \"client/target audience\", instructions or criteria wording.\n  If the student's own writing states a specific change but not for whom (or\n  only for \"people\", the student, the environment or society), or names the\n  users but gives only a general impact, the checkpoint is uncertain. If only\n  the need is written again, or nothing about impact at all, the checkpoint is\n  missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand D iv, union of the Y1/Y3/Y5 criteria: \"outline / describe / explain the impact of the solution on the client/target audience\" (Y5 7-8 prints 'product', sic); objective overview: \"explain how their solution will impact on the client or target audience\" (expected impacts count). Glossary: client (guide p.49), target audience (p.50). Guide p.21: a solution for one group may create problems for another (bad impacts count, architect default 1). Who is its own dot: single-board scans rarely carry A1's user (D4 design result)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a placeholder row or fill-in sentence left unfilled, an instruction addressed to the reader, rows or stages the teacher filled in, or wording from the assessment criteria (also the strand sentence pasted as a heading)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): 'Impact on client:', 'How will my solution impact the client/target audience?', Positive impact / Negative impact columns, 'My solution will help ___ by ___' left unfilled; the official strand sentence pasted as a heading. The printed words 'client/target audience' on a template do not name who is affected. Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint."
+          },
+          {
+            "id": "need_restated_as_impact",
+            "rule": "model-judged, no layer-1 family (documentation only): the problem, need or reason a solution was needed is written again, with nothing the product changes",
+            "reason_code": "need_restated_as_impact",
+            "note": "Shape: the A1 need pasted under the Impact heading. The line: an impact sentence says what the product brings; an A1 sentence says what people lack."
+          },
+          {
+            "id": "impact_on_designer",
+            "rule": "model-judged, no layer-1 family (documentation only): the only impact is on the student themselves",
+            "reason_code": "impact_on_designer",
+            "note": "Shape: 'I learned to solder', 'I got better at CAD'."
+          },
+          {
+            "id": "generic_impact",
+            "rule": "model-judged, no layer-1 family (documentation only): only a general claim of impact ('it has a positive impact', 'it is very useful'), with no specific change",
+            "reason_code": "generic_impact",
+            "note": "Shape: 'my product has a very positive impact'; 'it met all the specifications, so the impact is good'."
+          }
+        ]
+      },
+      "question_set": "impact",
+      "sub_elements": [
+        {
+          "id": "sub:impact.effect",
+          "weight": 2,
+          "label_en": "what changes for them",
+          "label_zh": "带来什么变化",
+          "note": "A specific change the product brings or will bring (something they can now do, time or trouble saved, a difficulty removed, a new problem). Expected and bad impacts count. Not 'positive impact' alone, the need again, or meeting the specification."
+        },
+        {
+          "id": "sub:impact.audience",
+          "weight": 1,
+          "label_en": "who is affected",
+          "label_zh": "受影响的是谁",
+          "note": "The client, or a named group of target users, more specific than 'people' or 'everyone'. Not the student, or only the environment or society; not the printed 'client/target audience'."
+        }
+      ]
+    },
+    {
+      "id": "reason",
+      "order": 2,
+      "weight": 4,
+      "anchor": "impact",
+      "name_en": "Where the Impact Comes From",
+      "name_zh": "影响从哪来",
+      "estimated_minutes": 1,
+      "why_it_matters_en": "Explaining means giving the cause: which feature of your product brings the impact, or what shows it.",
+      "why_it_matters_zh": "解释（explain）要给出原因：说清影响是产品的哪个特点带来的，或者有什么依据，才是解释，不只是说出来。",
+      "student_description_en": "Which feature of your product brings the impact, or what shows it (test results, users' own words).",
+      "student_description_zh": "这个影响是产品的哪个特点带来的，或者从哪里看出来（测试结果、使用者的原话）。",
+      "satisfied_test_en": "Within the part about impact, at least one impact has its cause: which feature or way of working of the product brings it about, or what shows it (a test result, what users said). The cause and the impact may share one sentence (\"because it …, they no longer …\"). On the answer path, the student's answers count as part of the part about impact, together with what the draft already states there. These do not count: a conclusion with no cause; a cause that has nothing to do with the product (\"because everyone likes new things\"); template headings, fill-in sentences, instructions or criteria wording. If the student's own writing gives a cause unrelated to the product, or a cause tied to no impact, the checkpoint is uncertain. If no cause is given at all, the checkpoint is missing.",
+      "definition": "reason — Within the part about impact, at least one impact has its cause: which\n  feature or way of working of the product brings it about, or what shows it (a\n  test result, what users said). The cause and the impact may share one\n  sentence (\"because it …, they no longer …\").\n  On the answer path, the student's answers count as part of the part about\n  impact, together with what the draft already states there.\n  These do not count: a conclusion with no cause; a cause that has nothing to\n  do with the product (\"because everyone likes new things\"); template headings,\n  fill-in sentences, instructions or criteria wording.\n  If the student's own writing gives a cause unrelated to the product, or a\n  cause tied to no impact, the checkpoint is uncertain. If no cause is given at\n  all, the checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand D iv, Y5 \"explain the impact\"; command term explain: \"give a detailed account including reasons or causes\" (guide p.51), against the lower bands' outline / states. The cause is the one more thing explain asks for (D4 design result)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a placeholder row or fill-in sentence left unfilled, an instruction addressed to the reader, rows or stages the teacher filled in, or wording from the assessment criteria (also the strand sentence pasted as a heading)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): 'Impact on client:', 'How will my solution impact the client/target audience?', Positive impact / Negative impact columns, 'My solution will help ___ by ___' left unfilled; the official strand sentence pasted as a heading. The printed words 'client/target audience' on a template do not name who is affected. Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint."
+          }
+        ]
+      },
+      "question_set": "reason",
+      "sub_elements": [
+        {
+          "id": "sub:reason.cause",
+          "weight": 1,
+          "label_en": "what brings the impact about",
+          "label_zh": "影响从哪来",
+          "note": "For at least one impact, the feature or way of working of the product that brings it, or what shows it (test result, users' words). Not a conclusion with no cause, or a cause unrelated to the product."
+        }
+      ]
+    }
+  ],
+  "task_layer": {
+    "input_guidance_en": "Paste the part of your work about the impact of your product on your client or target audience. If it's a table, open the original file it's in (your slides or document) and copy the text in the table.",
+    "input_guidance_zh": "把作业里写产品对客户或目标用户的影响的那部分文字粘贴进来。如果是表格，就打开表格所在的原文件（PPT 或文档），选中表格里的文字复制。"
+  },
+  "orchestration": {
+    "fuse_newly_lit_only": true
+  }
+}

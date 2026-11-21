@@ -1,0 +1,220 @@
+{
+  "criterion_id": "C4",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "C4 scan-path rows. Each line states only what its trigger guarantees. Both checkpoints are roots (anchor null): a change to the design and a change to the plan are parallel, so neither row says anything about the other. The uncertain branches are reached only when no judgment ran (AI unavailable, or the demo channel), so they say exactly that.",
+      "by_cause": {
+        "design_change.model_uncertain": "Something about changes was mentioned, but a change to your chosen design and why you made it weren't confirmed.",
+        "plan_change.model_uncertain": "Something about your plan was mentioned, but what changed in it and why weren't confirmed.",
+        "design_change.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "plan_change.elements_unlinked": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "*.artifact_reference": "The text refers to a screenshot, image, attachment or link, and this tool can't read what's inside it.",
+        "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the part about changes of the draft you scanned, so this checkpoint isn't confirmed yet."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "both checkpoints missing on a draft that is not short; overrides every other row line. The design-change row adds one conditional next step.",
+        "design_change": "No change to your chosen design was detected. If what you pasted isn't the text about your changes, or it's in a screenshot, copy that text in and scan again.",
+        "plan_change": "No change to your plan was detected."
+      },
+      "design_change": {
+        "missing": {
+          "anchor_na": "No change to your chosen design was detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "future_improvement_as_change": "A change you'd make in future was detected; changes not made yet don't count for this checkpoint.",
+          "pre_choice_iteration": "Differences between ideas before you chose your design were detected; those don't count as changes made while making.",
+          "empty_reason": "A reason like “to make it better” was detected; a reason like that doesn't say what happened while making."
+        }
+      },
+      "plan_change": {
+        "missing": {
+          "anchor_na": "No change to your plan was detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording from the template, the task sheet or the official criteria doesn't count for this checkpoint.",
+          "future_improvement_as_change": "A change you'd make in future was detected; changes not made yet don't count for this checkpoint.",
+          "empty_reason": "A reason like “to make it better” was detected; a reason like that doesn't say what happened while making."
+        }
+      }
+    },
+    "zh": {
+      "_when": "C4 扫描路径的行句。每句只说触发条件保证的事。两格都是根（anchor 为 null）：对设计的改动和对计划的改动是并列的，行句不对另一格下断言。uncertain 那几支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。",
+      "by_cause": {
+        "design_change.model_uncertain": "提到了和改动有关的内容，但没能确认写出了对选定设计改了什么、为什么改。",
+        "plan_change.model_uncertain": "提到了和计划有关的内容，但没能确认写出了计划哪里变了、为什么变。",
+        "design_change.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "plan_change.elements_unlinked": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
+        "*.artifact_reference": "文字里提到了截图、图片、附件或链接，本工具读不到里面的内容。",
+        "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
+        "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在写修改的那一段外面，所以这一格还没确认。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "两格全是还没完成、草稿又不算短时出这一套，盖过别的行句；第 1 格那句多一句「如果贴进来的不是写修改的那段」的下一步。",
+        "design_change": "没检测到对选定设计的改动。如果贴进来的不是写修改的那段文字，或者它在截图里，把那部分的文字复制进来再扫描一次。",
+        "plan_change": "没检测到对计划的改动。"
+      },
+      "design_change": {
+        "missing": {
+          "anchor_na": "没检测到对选定设计的改动。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "future_improvement_as_change": "检测到了以后打算做的改动，还没做的改动不算这一格的内容。",
+          "pre_choice_iteration": "检测到了选定设计之前、方案之间的变化，这些不算制作时的改动。",
+          "empty_reason": "检测到了“为了更好”这类理由，这样的理由没说出做的时候碰到了什么情况。"
+        }
+      },
+      "plan_change": {
+        "missing": {
+          "anchor_na": "没检测到对计划的改动。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字，不算这一格的内容。",
+          "future_improvement_as_change": "检测到了以后打算做的改动，还没做的改动不算这一格的内容。",
+          "empty_reason": "检测到了“为了更好”这类理由，这样的理由没说出做的时候碰到了什么情况。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "C4 answer-path line per checkpoint. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "design_change": "Your answer was read, but a change to your chosen design and why you made it aren't confirmed yet. The checkpoint stays open.",
+      "plan_change": "Your answer was read, but what changed in your plan and why aren't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "design_change": "已读取你的回答，其中还没能确认对选定设计改了什么、为什么改。这一格还开着。",
+      "plan_change": "已读取你的回答，其中还没能确认计划哪里变了、为什么变。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "C4 Summary line under each open row: what the record of changes needs to show for this checkpoint. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "design_change": "The part about changes needs a change you made to your chosen design while making, and why.",
+      "plan_change": "The part about changes needs what changed in your plan while making, and why."
+    },
+    "zh": {
+      "design_change": "做的时候对选定设计改了什么、为什么改，写修改的那一段要写出来。",
+      "plan_change": "做的时候计划哪里变了、为什么变，写修改的那一段要写出来。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "design_change": "✅  Changes to Your Design complete\nYou've written a change you made to your chosen design while making it, and why.\nThe criterion asks you to explain the changes made to the chosen design when making the solution.",
+      "plan_change": "✅  Changes to Your Plan complete\nYou've written what changed in your plan while making, and why.\nThe criterion asks for the changes to both the chosen design and the plan."
+    },
+    "zh": {
+      "design_change": "✅  对设计的改动 已完成\n你写出了做的时候对选定设计的一处改动，以及为什么改。\n标准要你说明制作时对选定设计做的改动，并写出理由。",
+      "plan_change": "✅  对计划的改动 已完成\n你写出了做的时候计划哪里变了，以及为什么变。\n标准要的是对选定设计和计划两样的改动都写出来。"
+    }
+  },
+  "answer_copy_table": {
+    "design_change": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all two checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    },
+    "plan_change": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "artifact_reference": {
+        "key": "answer.shared.artifact_reference",
+        "note": "Shared by all two checkpoints: the trigger (a screenshot, image, attachment or bare link named in the answer) and what the tool knows about it are the same on every checkpoint."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "Both checkpoints for your changes are confirmed, and each one has words in your draft behind it.",
+      "sep": " ",
+      "close": "Read it through once more, and check that each change and its reason are what really happened while you were making.",
+      "close_after_answers": "Read it through once more: move any answers you added to where they belong in the part about changes, and check that each change and its reason are what really happened. Then copy your draft back into your own document."
+    },
+    "zh": {
+      "lead": "修改这一部分的两个检查点都确认了，每一项在草稿里都有对应的话。",
+      "sep": "",
+      "close": "自己再从头读一遍，看看每处改动和理由是不是做的时候真发生的事。",
+      "close_after_answers": "自己再从头读一遍：要是加进过回答，把它挪到写修改的那一段里该放的地方，再看看每处改动和理由是不是真发生的事。读完把草稿复制回你自己的文档。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.design_change.model_uncertain": [
+      "sub:design_change.what",
+      "sub:design_change.why"
+    ],
+    "by_cause.plan_change.model_uncertain": [
+      "sub:plan_change.what",
+      "sub:plan_change.why"
+    ],
+    "by_cause.design_change.elements_unlinked": [],
+    "by_cause.plan_change.elements_unlinked": [],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.artifact_reference": [],
+    "by_cause.*.outside_own_section": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.shared.artifact_reference": [],
+    "low_information_row": [],
+    "cold_start.design_change": [
+      "sub:design_change.what",
+      "sub:design_change.why"
+    ],
+    "cold_start.plan_change": [
+      "sub:plan_change.what",
+      "sub:plan_change.why"
+    ],
+    "design_change.missing.anchor_na": [
+      "sub:design_change.what",
+      "sub:design_change.why"
+    ],
+    "design_change.uncertain.anchor_na": [],
+    "design_change.reason_codes.template_echo": [],
+    "design_change.reason_codes.future_improvement_as_change": [],
+    "design_change.reason_codes.pre_choice_iteration": [],
+    "design_change.reason_codes.empty_reason": [],
+    "plan_change.missing.anchor_na": [
+      "sub:plan_change.what",
+      "sub:plan_change.why"
+    ],
+    "plan_change.uncertain.anchor_na": [],
+    "plan_change.reason_codes.template_echo": [],
+    "plan_change.reason_codes.future_improvement_as_change": [],
+    "plan_change.reason_codes.empty_reason": [],
+    "revise.design_change": [
+      "sub:design_change.what",
+      "sub:design_change.why"
+    ],
+    "revise.plan_change": [
+      "sub:plan_change.what",
+      "sub:plan_change.why"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

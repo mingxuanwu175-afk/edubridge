@@ -1,0 +1,470 @@
+{
+  "criterion_id": "D2",
+  "schema_version": "1.0.0",
+  "content_version": "1",
+  "input_char_limit": 20000,
+  "input_pptx": true,
+  "applied_addenda": [
+    "D2 design result (architect's design agent, 2026-11-21): three checkpoints, dots 1-1-1, ids fixed; built under the product owner's 2026-11-12 「一直做到A4做完 整个A做完」 and 2026-11-21 「我要abcd全部做好」; every open item decided by the content agent (CD_build_notes.md)",
+    "Copy status: every student-visible string in this pack is 已授权落地、上线后统一审. None of it is 已批.",
+    "Layer 1: zero absence locks, no rule families, every presence_prior map '0' -> unknown (same as A2-A4)",
+    "Short input threshold 25 words (kickoff ruling C: one number product-wide)",
+    "No coherence check in v1 (same as A2-A4): no coherence scope is declared and the scan prompt asks for a null project frame",
+    "input_pptx: the slide-upload switch A3 added to CriterionSchema (live)",
+    "display.hint_template*: this board's own still-missing frame (live schema fields since A3/A4)"
+  ],
+  "display": {
+    "label_en": "D2 · Evaluating Success",
+    "label_zh": "D2 · 对照规格评价成功",
+    "subtitle_en": "Explain the success of the solution against the design specification.",
+    "subtitle_zh": "对照设计规格，解释方案是否成功。",
+    "artifact_en": "Evaluation",
+    "artifact_zh": "评价",
+    "unit_noun_en": "checkpoint",
+    "unit_noun_zh": "检查点",
+    "provenance_en": "The criterion sentence at the top of the page is quoted from the official MYP Design assessment criteria, Criterion D, second strand. The three checkpoints are this tool's breakdown of it.",
+    "provenance_zh": "页面最上面那句标准，译自官方 MYP Design 评估标准里标准 D 的第二条；三个检查点是本工具按这一条拆出来的。",
+    "based_on_en": "Based on the official MYP Design assessment criteria, Criterion D.",
+    "based_on_zh": "依据官方 MYP Design 评估标准 D。",
+    "genre_note_en": "A table or a few paragraphs both work. Write out what each specification says in your evaluation: a number alone doesn't show which one you're judging against. Results shown only in a chart or screenshot can't be read, so type them in.",
+    "genre_note_zh": "写成表格还是几段话都行。规格要在评价里写出内容，只写编号看不出对照的是哪一条。结果画在图表或截图里的，要用文字写出来。",
+    "no_pack_en": "For this part, the check uses the official criteria only for now; this tool doesn't have teachers' requirements for this part yet.",
+    "no_pack_zh": "这一部分暂时只按官方标准检查，本工具还没有收录老师在这一部分的要求。",
+    "coverage_note_en": "A green tick only means that item is written down, not that it's written well. Even an all-green checklist isn't your teacher's judgment, and this tool can't tell whether your evaluation goes deep enough, or whether the people who tested it were the right ones.",
+    "coverage_note_zh": "清单上的绿勾只说明那一样写到了，不说明写得好；全部变绿，也不代表老师的评判。评价得够不够深入、测试的人合不合适，本工具判不了。",
+    "limits_note_en": "This tool can't tell whether the tests were really done, whether the results are real, how many items your specification has, or whether you left one out. It can't read screenshots, images, handwriting, scans or charts either.",
+    "limits_note_zh": "本工具看不出：测试有没有真做、结果是不是真的、你的规格一共有几条、有没有漏评哪一条。截图、图片、手写、扫描件和图表里的内容，本工具也读不到。",
+    "tab_title_en": "EduBridge — D2 Quick Check",
+    "tab_title_zh": "EduBridge — D2 快速检查",
+    "page_description_en": "Checks your evaluation for IB MYP Design Criterion D: what it covers, quoted from your own words, and what isn't confirmed yet.",
+    "page_description_zh": "检查你的评价（IB MYP Design 评估标准 D）：写到了的引你自己的原话为证，也说出哪些还没能确认。",
+    "degraded_note_en": "AI checking didn't run this time, so this part's checkpoints couldn't be checked. Scan again later.",
+    "degraded_note_zh": "AI 检查这次没能用上，这一部分的检查点都没能检查。稍后再扫描一次。",
+    "solid_dots_when_satisfied": true,
+    "dot_names_inline": true,
+    "parts_note_zh": "本工具现在只查 Criterion D 的 {parts}。",
+    "parts_note_en": "For now this tool checks only {parts} of Criterion D.",
+    "zh_in_draft_zh": "草稿里还有中文的回答，交之前记得自己把它写成英文。",
+    "zh_in_draft_en": "Part of your draft is still in Chinese. Write it in English yourself before you hand it in.",
+    "pointer_notice_zh": "扫描的那份草稿里有一行提到了本工具打不开的东西：“{line}”。这里只读得到文字；评价要是在那里面，就把它的文字复制进来。",
+    "pointer_notice_en": "One line in the draft you scanned refers to something this tool can't open: “{line}”. Only text can be read here; if your evaluation is in there, copy its text in.",
+    "char_limit_note_zh": "每次扫描最多读取前 20,000 个字符。",
+    "truncation_notice_zh": "贴进来的内容超过 20,000 个字符，扫描最多只判断前 20,000 个。评价要是在这之后，就只把评价贴进来。",
+    "draft_too_long_zh": "草稿超过 20,000 个字符了。下次扫描最多只判断前 20,000 个。",
+    "char_limit_note_en": "A scan reads at most the first 20,000 characters.",
+    "truncation_notice_en": "Your paste is longer than 20,000 characters, so a scan will judge at most the first 20,000. If your evaluation comes after that, paste only the evaluation.",
+    "draft_too_long_en": "Your draft is over 20,000 characters. The next scan will judge at most the first 20,000.",
+    "hint_template_en": "Still missing: {parts}. Answer again, or put it in the evaluation in your draft.",
+    "hint_template_any_en": "Still missing (any one will do): {parts}. Answer again, or put it in the evaluation in your draft.",
+    "hint_template_mixed_en": "Still missing: {parts}; and any one of {group}. Answer again, or put it in the evaluation in your draft.",
+    "hint_template_zh": "还差：{parts}。再答一次，或者写进草稿里的评价。",
+    "hint_template_any_zh": "还差（任写一样就行）：{parts}。再答一次，或者写进草稿里的评价。",
+    "hint_template_mixed_zh": "还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿里的评价。"
+  },
+  "naming_policy": {
+    "forbidden_display_strings": [
+      "Design Brief",
+      "设计任务书",
+      "scoring point",
+      "评分点",
+      "rubric level",
+      "5/5",
+      "0/5",
+      "detailed",
+      "详细",
+      "independently",
+      "独立",
+      "with some guidance",
+      "with minimal guidance",
+      "guidance",
+      "指导",
+      "critically",
+      "批判性"
+    ],
+    "note": "Design Brief stays banned (it opens only on A4). The band words (detailed, independently, guidance and their Chinese) and, on this board, 'critically' / 批判性 (Y5's 'critically evaluate') are not judged by this tool; the limit line says what this tool can't tell instead. Nor may the teacher's scale words (high, med, medium, low, scale, 打分) appear in question stems, clauses, checkpoint names or dot labels. Nothing reads this list at run time; test/redlines.test.ts reads it per pack. Never render internal state names."
+  },
+  "detection_policy": {
+    "layer1_may_assign": [
+      "missing"
+    ],
+    "layer1_may_not_assign": [
+      "satisfied",
+      "uncertain"
+    ],
+    "layer1_default_when_absence_unproven": "unknown",
+    "layer2_required_for": [
+      "satisfied",
+      "uncertain"
+    ],
+    "span_grounding_required_for": [
+      "satisfied"
+    ],
+    "verified_by_code": [
+      "evidence_span must appear as a normalized substring of student_text, else downgrade satisfied -> uncertain",
+      "answer path: a satisfied answer needs a verbatim span from ONE answer, else missing with span_verification_failed"
+    ],
+    "short_input_bypass": {
+      "token_threshold": 25,
+      "action": "skip Layer 2 entirely; every checkpoint not carried or skipped is missing, and its row shows the board's low_information_row (no checkpoint has an absence proof on this board)"
+    }
+  },
+  "internal_states": {
+    "enum": [
+      "satisfied",
+      "uncertain",
+      "missing"
+    ],
+    "display_label_en": {
+      "satisfied": "Complete",
+      "uncertain": "Partly complete",
+      "missing": "Not yet"
+    },
+    "display_label_zh": {
+      "satisfied": "已完成",
+      "uncertain": "完成了一部分",
+      "missing": "还没完成"
+    },
+    "note": "The word 'uncertain' describes the system's confidence, not the student's work. Never show it. D2 reuses A1's three labels word for word (as A2-A4 do); on D2 they are 已授权落地、上线后统一审."
+  },
+  "lexicons": {},
+  "relations": {
+    "spec": {
+      "role": "criteria"
+    },
+    "evidence": {
+      "role": "evidence",
+      "anchor": "spec"
+    },
+    "verdict": {
+      "role": "judgement",
+      "anchor": "spec"
+    }
+  },
+  "prompts": {
+    "_note": "Board-specific fragments of both system prompts for D2 (Criterion D, strand ii), written for the D2 design result (2026-11-21). A judgment input: any edit here is a prompt change and needs the D2 scan and answer battles. The scope sits in scan.rule_5 and answer.rule_6. This board has no project frame (rule_10 asks for nulls), no source classification and no distinct-span gate. Example project: a map board for an orienteering club (chosen away from the everyday products the exam set is expected to use).",
+    "header": "IB MYP Design,\nCriterion D, strand ii",
+    "scan": {
+      "intro_scope": "for each of three checkpoints",
+      "definitions_heading": "## THE THREE CHECKPOINTS",
+      "rule_3": "3. Quote, for each checkpoint, the words that satisfy THAT checkpoint. One row\n   of an evaluation can serve several checkpoints at once — a specification\n   item, its test result and the conclusion can share one line — so spans for\n   different checkpoints may overlap.",
+      "rule_5": "5. Judge only what is written, and only within the evaluation: the part of the\n   text that judges the finished product against its design specification (a\n   section headed as an evaluation, success against the specification or test\n   results, or the whole text when nothing else is pasted). Material in another\n   section pasted with it — the specification list itself, the testing methods,\n   improvements, impact — does not count. Do not infer what a specification\n   item says from its number, a result from a test plan, or a conclusion from a\n   result, and do not credit a checkpoint because a competent student would\n   obviously have meant it.",
+      "rule_7": "7. Set reason_code when one of the listed patterns is what keeps THIS\n   checkpoint from being satisfied, otherwise null. When the only shortfall\n   is that something is not written yet, leave it null.\n   Allowed values:\n     spec:     template_echo | spec_list_only | artifact_reference\n     evidence: template_echo | spec_list_only | test_plan_not_result | opinion_as_evidence | result_not_matching_spec | artifact_reference\n     verdict:  template_echo | spec_list_only | artifact_reference\n\n   template_echo: wording that was already on the template or task sheet is\n   what is offered for this checkpoint — a page title or heading, a column\n   heading (Specification / Testing results / Evaluation), a placeholder row\n   or fill-in sentence left unfilled (\"Success:\", \"Met / Partially met / Not\n   met\" or \"Achieved? Yes / No\" with none chosen), options left as printed\n   with none chosen, an instruction addressed to the reader, or wording from\n   the assessment criteria, including the strand sentence pasted as a heading.\n   Set it only when such wording is in the text.\n   spec_list_only: on the spec checkpoint, a specification list or table is\n   offered with nothing evaluated against it: no result and no conclusion for\n   any item.\n   test_plan_not_result: on the evidence checkpoint, a test still to be done\n   (\"I will ask 5 people to try it\") is offered where a result goes. A result\n   written next to a note about further testing is still a result, and is not\n   this pattern.\n   opinion_as_evidence: on the evidence checkpoint, the student's own opinion\n   (\"I think it is strong enough\", \"it looks good\") is offered where a test\n   result goes, with nothing a test found.\n   result_not_matching_spec: on the evidence checkpoint, a result is given for\n   an item but has nothing to do with what that item says (the item is about\n   weight, the result is how many people liked the colour). Only a plain\n   mismatch.\n\n   artifact_reference: this is a TEXT-ONLY scan. A mention of a screenshot,\n   photo, image or attachment (\"the results are in the chart\", \"see the\n   screenshot of the table\"), or a bare link given in place of the evaluation,\n   cannot be verified here. Never mark a checkpoint \"satisfied\" on the basis\n   of such a mention alone — at most \"uncertain\" with reason_code\n   \"artifact_reference\". Text DESCRIBING what it contains is judged as text,\n   normally. NARROW: this code is for material whose CONTENT sits outside the\n   text. A link or a named source whose substance IS stated in the text is not\n   an artifact reference. Reserve artifact_reference for screenshots, photos,\n   images, attachments and bare links.",
+      "rule_9": "9. PRESENCE AND FIT ARE SEPARATE QUESTIONS — decide presence first.\n   Ask: does the student's own writing contain material of the KIND this\n   checkpoint asks for? If it does, the verdict is at least \"uncertain\", even\n   when that material falls short. \"missing\" means the student's own writing\n   contains nothing of that kind AT ALL. An item evaluated but named only by\n   its number is still about specifications; an opinion or a test still to be\n   done is still about results; one overall conclusion is still about whether\n   items were met. A specification list with nothing evaluated against it is\n   not an evaluation, so it leaves all three checkpoints missing. Each\n   definition above says which material keeps that checkpoint at \"uncertain\"\n   and which leaves it \"missing\"; apply those sentences as written. Wording\n   that was already on the template or task sheet is not the student's own\n   writing.\n   SCOPE: this rule decides only the boundary between \"missing\" and\n   \"uncertain\". The boundary between \"uncertain\" and \"satisfied\" is untouched\n   by it — rule 6's tie-break still governs that one.",
+      "rule_10": "10. project_frame and frame_link. This board does not check whether the\n   parts of the evaluation belong to one project. Set project_frame.user_span\n   and project_frame.problem_span to null, and set every frame_link to\n   \"unclear\". Neither affects any verdict.",
+      "rule_11": "11. sub_elements. Report which of each checkpoint's listed parts the text\n   contains, using ONLY the ids listed for that checkpoint below. Mark each\n   \"present\", \"absent\", or \"unclear\".\n\n     spec:     sub:spec.item_named\n     evidence: sub:evidence.test_result\n     verdict:  sub:verdict.met_or_not\n\n   These do NOT decide anything. Report them as you find them and do not let\n   them pull your verdict in either direction — a checkpoint with every part\n   present is not thereby satisfied, and one with a part absent is not\n   thereby missing. Rules 1-6 alone decide the verdict; these describe it.",
+      "rule_8": "8. There is no source classification on this board.",
+      "entries_rule": "exactly three entries, in the order above",
+      "examples": "The verdict objects below omit \"sub_elements\" for readability. It is still\nrequired in your output — include it in every verdict, per rule 11.\n\n### Example 1\n\nstudent_text:\n\"Evaluation\nSpecification | Testing results | Evaluation\nMet / Partially met / Not met\nDii: Explain the success of the solution against the design specification\"\n\nlayer1_priors: { spec: unknown, evidence: unknown, verdict: unknown }\n\noutput:\n{\"criterion_id\":\"D2\",\"verdicts\":[\n{\"checkpoint_id\":\"spec\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"evidence\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"verdict\",\"verdict\":\"missing\",\"evidence_span\":null,\"reason_code\":\"template_echo\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[],\"missing\":[\"spec\",\"evidence\",\"verdict\"],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"spec\",\"next_question_id\":null}\n\nNote: every line is template wording — a heading, column headings, options\nleft as printed with none chosen, and the strand sentence pasted as a heading.\nNone of it is the student's own writing, so all three checkpoints are\n\"missing\" with reason_code \"template_echo\".\n\n### Example 2\n\nstudent_text:\n\"Evaluation\nSpecification 2: The map must stay dry in light rain. I think the cover is strong enough.\nSpecification 3: I will ask 5 club runners to run with it.\nOverall my map board was successful.\"\n\nlayer1_priors: { spec: unknown, evidence: unknown, verdict: unknown }\n\noutput:\n{\"criterion_id\":\"D2\",\"verdicts\":[\n{\"checkpoint_id\":\"spec\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"evidence\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":\"opinion_as_evidence\",\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"verdict\",\"verdict\":\"uncertain\",\"evidence_span\":null,\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[],\"uncertain\":[\"spec\",\"evidence\",\"verdict\"],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":\"spec\",\"next_question_id\":null}\n\nNote: one item is written out and the other is only a number, so spec is\n\"uncertain\". Where a result should be there is an opinion and a test still to\nbe done, so evidence is \"uncertain\" with reason_code \"opinion_as_evidence\".\nThe only conclusion is an overall one, tied to no item, so verdict is\n\"uncertain\".\n\n### Example 3\n\nstudent_text:\n\"Evaluation against the specification\nSpecification 1, the board must weigh less than 150 g: on the digital balance it was 132 g with the map and compass on, so this is met.\nSpecification 3, the compass clip must hold the compass while running: in the 1 km run test the compass came loose in 2 of the 5 runs, so this is only partly met.\"\n\nlayer1_priors: { spec: unknown, evidence: unknown, verdict: unknown }\n\noutput:\n{\"criterion_id\":\"D2\",\"verdicts\":[\n{\"checkpoint_id\":\"spec\",\"verdict\":\"satisfied\",\"evidence_span\":\"Specification 1, the board must weigh less than 150 g\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"evidence\",\"verdict\":\"satisfied\",\"evidence_span\":\"on the digital balance it was 132 g with the map and compass on\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"},\n{\"checkpoint_id\":\"verdict\",\"verdict\":\"satisfied\",\"evidence_span\":\"so this is only partly met\",\"reason_code\":null,\"layer1_agreement\":true,\"frame_link\":\"unclear\"}],\n\"satisfied\":[\"spec\",\"evidence\",\"verdict\"],\"uncertain\":[],\"missing\":[],\n\"project_frame\":{\"user_span\":null,\"problem_span\":null},\n\"priority_checkpoint_id\":null,\"next_question_id\":null}\n\nNote: two items are written out, each with a result that fits it and a\nconclusion. A conclusion that an item was only partly met counts like any\nother. Quoting one item's words is enough for each checkpoint."
+    },
+    "answer": {
+      "rule_5": "5. READ EACH ANSWER AS A REPLY TO ITS OWN QUESTION. Students answer the\n   object, not the sentence. A fragment takes its meaning from the question it\n   answers and must be read inside it:\n     asked what testing showed for an item, \"132 g on the balance\" gives a\n     result;\n     asked whether an item was met, \"only partly\" gives a conclusion.\n   This is interpretation of what the student said, NOT generosity about what\n   they meant. A fragment supplies exactly what the question asked for and\n   nothing more: \"only partly\" gives a conclusion and names no item or result.",
+      "rule_6": "6. WHEN SEVERAL ANSWERS ARE SHOWN, JUDGE THEM TOGETHER. They are successive\n   replies about the same checkpoint in one sitting, so read them as one\n   account: an item named in the first and its result given in the second\n   together make one item with its result. Earlier answers are not superseded\n   by later ones. Where a definition counts what the draft's evaluation already\n   states, read only the part of the draft that is the evaluation, never\n   another section pasted with it.",
+      "signals_preamble": "The fields below are classifications, not verdicts. The host applies each\npolicy deterministically. Report what you see and leave your verdict to\nrules 1-6.",
+      "rule_7": "7. reason_code — the named way this answer falls short, or null. Use only a\n   code from THIS checkpoint's list; anything else is discarded:\n     spec:     artifact_reference\n     evidence: artifact_reference\n     verdict:  artifact_reference\n\n   artifact_reference: this is a TEXT-ONLY tool. A mention of a screenshot,\n   photo, image or attachment (\"the results are in the chart\", \"see the\n   screenshot of the table\"), or a bare link given in place of an answer,\n   cannot be verified here. Text DESCRIBING what it contains is judged as\n   text, normally. NARROW: this code is for material whose CONTENT sits\n   outside the answer. A link or a named source whose substance IS stated is\n   not an artifact reference. Reserve it for screenshots, photos, images,\n   attachments and bare links.",
+      "rule_8": "8. frame_link — this board does not check whether answers belong to one\n   project. Set \"unclear\". It affects nothing.",
+      "rule_9": "9. There is no source classification on this board.",
+      "rule_10": "10. sub_elements — which parts of THIS checkpoint the answers now supply. Use\n    only the ids listed in the request. Mark each \"present\", \"absent\", or\n    \"unclear\". Judge them ACROSS ALL the answers shown, per rule 6. An id that\n    names how many things are needed counts the things the draft's evaluation\n    already states together with those the answers add. These never decide the\n    verdict; rules 1-6 do. An answer that supplies one part marks that part\n    present and leaves the others absent — that is the point of the field, and\n    understating it makes the student re-answer something they have already\n    given."
+    }
+  },
+  "judgment_rules": {
+    "artifact_policy": [
+      "spec",
+      "evidence",
+      "verdict"
+    ],
+    "answer_reason_codes": {
+      "spec": [
+        "artifact_reference"
+      ],
+      "evidence": [
+        "artifact_reference"
+      ],
+      "verdict": [
+        "artifact_reference"
+      ]
+    },
+    "answer_artifact_words": [
+      "screenshot",
+      "screen shot",
+      "photo",
+      "picture",
+      "image",
+      "attach",
+      "link",
+      "http",
+      "www.",
+      "截图",
+      "照片",
+      "图片",
+      "图",
+      "附件",
+      "链接"
+    ],
+    "answer_miss_clears": [
+      "sub:spec.item_named",
+      "sub:evidence.test_result",
+      "sub:verdict.met_or_not"
+    ],
+    "template_echo_after_base": true,
+    "satisfied_needs_present_dots": [
+      "spec",
+      "evidence",
+      "verdict"
+    ],
+    "section_gate": {
+      "own_parts": [
+        "d2"
+      ],
+      "other_parts": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "d1",
+        "d3",
+        "d4"
+      ],
+      "own_names": [
+        "evaluation against the specification",
+        "evaluation against the design specification",
+        "success of the solution",
+        "success against the specification",
+        "success against the design specification",
+        "testing results",
+        "test results",
+        "对照规格评价",
+        "测试结果",
+        "evaluation",
+        "evaluating the solution",
+        "evaluate the success",
+        "评价",
+        "评估"
+      ],
+      "other_names": [
+        "testing methods",
+        "testing method",
+        "test methods",
+        "test method",
+        "testing plan",
+        "test plan",
+        "design testing methods",
+        "designs testing methods",
+        "测试方法",
+        "测试计划",
+        "improvements",
+        "improvement",
+        "how the solution could be improved",
+        "how my solution could be improved",
+        "future improvements",
+        "further improvements",
+        "改进",
+        "改进方案",
+        "impact",
+        "the impact",
+        "impact of the solution",
+        "impact on the client",
+        "impact on the target audience",
+        "impact on the client/target audience",
+        "对客户的影响",
+        "对目标用户的影响",
+        "影响",
+        "design specification",
+        "design specifications",
+        "specifications",
+        "设计规格",
+        "规格"
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "spec",
+      "order": 1,
+      "weight": 4,
+      "anchor": null,
+      "name_en": "Which Specifications",
+      "name_zh": "对照哪条规格",
+      "estimated_minutes": 2,
+      "why_it_matters_en": "Success is judged against your design specification. Writing out each item in your evaluation shows what you're judging against.",
+      "why_it_matters_zh": "评价成功是对照设计规格来的；在评价里写出每条规格的内容，才看得出你拿什么当标准。",
+      "student_description_en": "Two or more specification items you evaluate against, each written out.",
+      "student_description_zh": "评价里对照的规格，两条或更多，每条写出它的内容。",
+      "satisfied_test_en": "Within the evaluation, at least two items of the design specification are evaluated, AND each is named with what it says (its content, not only its number). A table counts: read each row the student filled in as one item; column headings do not count. On the answer path, the student's answers count as part of the evaluation, together with what the draft's evaluation already states. These do not count: an item named only by its number; \"my specification\" in general; a specification list or table with nothing evaluated against it; template headings, options left as printed (\"Met / Partially met / Not met\"), instructions or criteria wording, including the strand sentence pasted as a heading. If the student's own writing evaluates only one item, or names the items it evaluates only by number, the checkpoint is uncertain. If no item is evaluated at all — only a specification list with nothing evaluated against it, headings, options or nothing — the checkpoint is missing.",
+      "definition": "spec — Within the evaluation, at least two items of the design specification\n  are evaluated, AND each is named with what it says (its content, not only its\n  number). A table counts: read each row the student filled in as one item;\n  column headings do not count.\n  On the answer path, the student's answers count as part of the evaluation,\n  together with what the draft's evaluation already states.\n  These do not count: an item named only by its number; \"my specification\" in\n  general; a specification list or table with nothing evaluated against it;\n  template headings, options left as printed (\"Met / Partially met / Not met\"),\n  instructions or criteria wording, including the strand sentence pasted as a\n  heading.\n  If the student's own writing evaluates only one item, or names the items it\n  evaluates only by number, the checkpoint is uncertain. If no item is\n  evaluated at all — only a specification list with nothing evaluated against\n  it, headings, options or nothing — the checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand D ii, union of the Y1/Y3/Y5 criteria: \"against the design specification\" in all three. IB glossary: a design specification is \"a precise and accurate list of facts\" (guide p.49), so evaluating against it means against its items: at least two (architect default 1). Single-board scans rarely carry the B i specification, so the item's content is written in the evaluation."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a placeholder row or fill-in sentence left unfilled, an instruction addressed to the reader, rows or stages the teacher filled in, or wording from the assessment criteria (also the strand sentence pasted as a heading)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): a blank evaluation table (Specification / Testing results / Evaluation); 'Met / Partially met / Not met', 'Achieved? Yes / No' left as printed with none chosen; 'Success:'; the official strand sentence pasted as a heading. Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint."
+          },
+          {
+            "id": "spec_list_only",
+            "rule": "model-judged, no layer-1 family (documentation only): only a specification list or table is offered, with nothing evaluated against it",
+            "reason_code": "spec_list_only",
+            "note": "Shape: the B i specification table pasted as the evaluation. Nothing is evaluated, so all three rows stay missing (the exam set's reading of the design's 一格都不亮)."
+          }
+        ]
+      },
+      "question_set": "spec",
+      "sub_elements": [
+        {
+          "id": "sub:spec.item_named",
+          "weight": 1,
+          "label_en": "what each specification says",
+          "label_zh": "每条规格写的是什么",
+          "note": "At least two specification items evaluated, each named with what it says (not only its number). A filled-in table row counts; column headings do not."
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "order": 2,
+      "weight": 4,
+      "anchor": "spec",
+      "name_en": "Test Results",
+      "name_zh": "测试结果",
+      "estimated_minutes": 2,
+      "why_it_matters_en": "The criterion wants the evaluation based on relevant product testing. A test result for each item gives your judgement something to stand on.",
+      "why_it_matters_zh": "标准要评价以相关的产品测试为依据；每条规格写出测出来的结果，结论才有根据。",
+      "student_description_en": "The result your testing gave for each item you evaluate.",
+      "student_description_zh": "每条要评价的规格，测出来的结果是什么。",
+      "satisfied_test_en": "Within the evaluation, for at least two of the specification items evaluated, a result from testing the product is given — what a test found (a measurement, a count, what users did or said, an observation) — and the result fits the item it is given for. A result counts even when it shows the item was not met. On the answer path, the student's answers count as part of the evaluation, together with what the draft's evaluation already states. These do not count: the student's own opinion offered as the result (\"I think it is strong\"); a test still to be done (\"I will ask 5 people\"); a result that has nothing to do with the item it is given for; template headings, options, instructions or criteria wording. If the student's own writing gives a test result for only one item, or gives opinions, tests still to be done or results that do not fit their items, the checkpoint is uncertain. If no test result is given at all, the checkpoint is missing.",
+      "definition": "evidence — Within the evaluation, for at least two of the specification items\n  evaluated, a result from testing the product is given — what a test found (a\n  measurement, a count, what users did or said, an observation) — and the\n  result fits the item it is given for. A result counts even when it shows the\n  item was not met.\n  On the answer path, the student's answers count as part of the evaluation,\n  together with what the draft's evaluation already states.\n  These do not count: the student's own opinion offered as the result (\"I think\n  it is strong\"); a test still to be done (\"I will ask 5 people\"); a result\n  that has nothing to do with the item it is given for; template headings,\n  options, instructions or criteria wording.\n  If the student's own writing gives a test result for only one item, or gives\n  opinions, tests still to be done or results that do not fit their items, the\n  checkpoint is uncertain. If no test result is given at all, the checkpoint is\n  missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand D ii: Y1/Y3/Y5 3-4 and 5-6 \"… based on relevant product testing\" (Y1 3-4 \"based on the results of one relevant test\"), the step up from 1-2 \"states the success of the solution\". 'Authentic product testing' (top) is a limit-line item. 'Relevant' lands on the result fitting its item (result_not_matching_spec)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a placeholder row or fill-in sentence left unfilled, an instruction addressed to the reader, rows or stages the teacher filled in, or wording from the assessment criteria (also the strand sentence pasted as a heading)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): a blank evaluation table (Specification / Testing results / Evaluation); 'Met / Partially met / Not met', 'Achieved? Yes / No' left as printed with none chosen; 'Success:'; the official strand sentence pasted as a heading. Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint."
+          },
+          {
+            "id": "spec_list_only",
+            "rule": "model-judged, no layer-1 family (documentation only): only a specification list or table is offered, with nothing evaluated against it",
+            "reason_code": "spec_list_only",
+            "note": "Same shape as on the spec checkpoint: nothing is evaluated, so the row stays missing."
+          },
+          {
+            "id": "test_plan_not_result",
+            "rule": "model-judged, no layer-1 family (documentation only): a test still to be done is offered where a result goes",
+            "reason_code": "test_plan_not_result",
+            "note": "Shape: 'I will ask 5 club runners to run with it'. That belongs to D1."
+          },
+          {
+            "id": "opinion_as_evidence",
+            "rule": "model-judged, no layer-1 family (documentation only): the student's own opinion is offered where a test result goes",
+            "reason_code": "opinion_as_evidence",
+            "note": "Shape: 'I think it is strong enough'."
+          },
+          {
+            "id": "result_not_matching_spec",
+            "rule": "model-judged, no layer-1 family (documentation only): a result is given that has nothing to do with the specification item it is given for",
+            "reason_code": "result_not_matching_spec",
+            "note": "Shape: the item is about weight, the result is how many people liked the colour. Only the plain mismatch."
+          }
+        ]
+      },
+      "question_set": "evidence",
+      "sub_elements": [
+        {
+          "id": "sub:evidence.test_result",
+          "weight": 1,
+          "label_en": "the test result",
+          "label_zh": "测出来的结果",
+          "note": "For at least two evaluated items, a result from testing (measurement, count, what users did or said, observation) that fits the item. Not an opinion, a test still to be done, or an unrelated result."
+        }
+      ]
+    },
+    {
+      "id": "verdict",
+      "order": 3,
+      "weight": 3,
+      "anchor": "spec",
+      "name_en": "Met or Not",
+      "name_zh": "达到没有",
+      "estimated_minutes": 1,
+      "why_it_matters_en": "Evaluating means making a judgement: for each item, saying whether it was met, partly met or not met.",
+      "why_it_matters_zh": "评价最后要下判断：对照每条规格，说达到了、部分达到还是没达到。",
+      "student_description_en": "Your conclusion for each item: met, partly met or not met.",
+      "student_description_zh": "对每条规格的结论：达到、部分达到还是没达到。",
+      "satisfied_test_en": "Within the evaluation, for at least two of the specification items evaluated, the student states whether that item was met, partly met or not met. A tick or cross the student put in a met / not-met column counts as a conclusion. \"Not met\" is a conclusion like any other. On the answer path, the student's answers count as part of the evaluation, together with what the draft's evaluation already states. These do not count: one overall conclusion (\"overall it was successful\") tied to no item; options left as printed with none chosen; template headings, instructions or criteria wording. If the student's own writing gives a conclusion for only one item, or only an overall conclusion, the checkpoint is uncertain. If no conclusion is given at all, the checkpoint is missing.",
+      "definition": "verdict — Within the evaluation, for at least two of the specification items\n  evaluated, the student states whether that item was met, partly met or not\n  met. A tick or cross the student put in a met / not-met column counts as a\n  conclusion. \"Not met\" is a conclusion like any other.\n  On the answer path, the student's answers count as part of the evaluation,\n  together with what the draft's evaluation already states.\n  These do not count: one overall conclusion (\"overall it was successful\") tied\n  to no item; options left as printed with none chosen; template headings,\n  instructions or criteria wording.\n  If the student's own writing gives a conclusion for only one item, or only an\n  overall conclusion, the checkpoint is uncertain. If no conclusion is given at\n  all, the checkpoint is missing.",
+      "basis": {
+        "kind": "official",
+        "source": "Official strand D ii: \"the success of the solution\" (all three years); command term evaluate: \"make an appraisal by weighing up the strengths and limitations\" / \"make judgments in relation to selected criteria\" (guide p.51). Y1/Y3/Y5 1-2 \"states the success of the solution\": an overall conclusion alone holds the row at uncertain (architect default 2)."
+      },
+      "layer1": {
+        "presence_prior": {
+          "gating": false,
+          "families": [],
+          "map": {
+            "0": "unknown"
+          }
+        },
+        "anti_signals": [
+          {
+            "id": "template_echo",
+            "rule": "model-judged, no layer-1 family (documentation only): wording that was already on the template or task sheet is what is offered for this checkpoint — a page title or heading, a column heading, a placeholder row or fill-in sentence left unfilled, an instruction addressed to the reader, rows or stages the teacher filled in, or wording from the assessment criteria (also the strand sentence pasted as a heading)",
+            "reason_code": "template_echo",
+            "note": "Shapes (design result, 模板原字): a blank evaluation table (Specification / Testing results / Evaluation); 'Met / Partially met / Not met', 'Achieved? Yes / No' left as printed with none chosen; 'Success:'; the official strand sentence pasted as a heading. Its copy may say only that template, task-sheet or criteria wording was found and does not count for this checkpoint."
+          },
+          {
+            "id": "spec_list_only",
+            "rule": "model-judged, no layer-1 family (documentation only): only a specification list or table is offered, with nothing evaluated against it",
+            "reason_code": "spec_list_only",
+            "note": "Same shape as on the spec checkpoint: nothing is evaluated, so the row stays missing."
+          }
+        ]
+      },
+      "question_set": "verdict",
+      "sub_elements": [
+        {
+          "id": "sub:verdict.met_or_not",
+          "weight": 1,
+          "label_en": "whether it was met",
+          "label_zh": "达到没有",
+          "note": "For at least two evaluated items, met, partly met or not met; a student's tick or cross in a met/not-met column counts. Not one overall conclusion, or printed options with none chosen."
+        }
+      ]
+    }
+  ],
+  "task_layer": {
+    "input_guidance_en": "Paste the evaluation part of your work, where you judge your product against your specification. If it's a table, open the original file it's in (your slides or document) and copy the text in the table.",
+    "input_guidance_zh": "把作业里对照规格评价产品的那部分文字粘贴进来。如果是表格，就打开表格所在的原文件（PPT 或文档），选中表格里的文字复制。"
+  },
+  "orchestration": {
+    "fuse_newly_lit_only": true
+  }
+}

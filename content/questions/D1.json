@@ -1,0 +1,269 @@
+{
+  "criterion_id": "D1",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2-A4: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every D1 question is tagged with its own point only. Each clause's parts, which the hint after a missed answer may name as still missing, are in in_answer_parts_* and in the D1 question master's parts table, word for word.",
+  "sets": {
+    "target": [
+      {
+        "id": "D1.target.q01",
+        "en": "A testing method simply means: how you'll check whether your finished product meets the requirements in your design specification. So start with what you're testing: which item of your design specification does each of your tests check, and what does that item say?",
+        "zh": "测试方法（testing method）说的是：你打算怎样检验做出来的产品有没有达到设计规格（design specification）里的要求。先说测什么：你的每个测试，分别要检验设计规格里的哪一条？那一条写的是什么？",
+        "in_answer_en": "① one test and what the specification item it checks says ② another test and what the specification item it checks says. Just writing the item's number doesn't count.",
+        "in_answer_zh": "① 一个测试和它检验的那一条规格的内容 ② 另一个测试和它检验的那一条规格的内容。只写规格的编号不算。",
+        "primary_target": "sub:target.spec_item",
+        "targets": [
+          "sub:target.spec_item"
+        ],
+        "in_answer_parts_en": [
+          "one test and what the specification item it checks says",
+          "another test and what the specification item it checks says"
+        ],
+        "in_answer_parts_zh": [
+          "一个测试和它检验的那一条规格的内容",
+          "另一个测试和它检验的那一条规格的内容"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D1.target.q02",
+        "en": "Imagine you go through your design specification item by item, looking at what your product has to meet. Which items will you test, and what does each one say?",
+        "zh": "想象你拿着设计规格，一条一条看你的产品要达到什么。你会挑哪几条来测？它们分别写的是什么？",
+        "in_answer_en": "① one item you'll test and what it says ② another item you'll test and what it says.",
+        "in_answer_zh": "① 一条要测的规格和它的内容 ② 另一条要测的规格和它的内容。",
+        "primary_target": "sub:target.spec_item",
+        "targets": [
+          "sub:target.spec_item"
+        ],
+        "in_answer_parts_en": [
+          "one item you'll test and what it says",
+          "another item you'll test and what it says"
+        ],
+        "in_answer_parts_zh": [
+          "一条要测的规格和它的内容",
+          "另一条要测的规格和它的内容"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D1.target.q03",
+        "en": "Finish these two sentences in your own words: \"Test 1 checks the specification that…\" \"Test 2 checks the specification that…\"",
+        "zh": "用你自己的话补完这两句：「测试 1 检验的是规格里的……」「测试 2 检验的是规格里的……」",
+        "in_answer_en": "① one item you'll test and what it says ② another item you'll test and what it says.",
+        "in_answer_zh": "① 一条要测的规格和它的内容 ② 另一条要测的规格和它的内容。",
+        "primary_target": "sub:target.spec_item",
+        "targets": [
+          "sub:target.spec_item"
+        ],
+        "in_answer_parts_en": [
+          "one item you'll test and what it says",
+          "another item you'll test and what it says"
+        ],
+        "in_answer_parts_zh": [
+          "一条要测的规格和它的内容",
+          "另一条要测的规格和它的内容"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "method": [
+      {
+        "id": "D1.method.q01",
+        "en": "How exactly is each of your tests done?",
+        "zh": "你的每个测试具体怎么做？",
+        "in_answer_en": "① who does the test, or what tool is used ② under what conditions, and in what steps. Just naming a type of test, like \"user trial\" or \"questionnaire\", doesn't count.",
+        "in_answer_zh": "① 谁来测，或者用什么工具来测 ② 在什么条件下、做哪几步。只写“用户试用”“问卷”这种测试类型的名字不算。",
+        "primary_target": "sub:method.procedure",
+        "targets": [
+          "sub:method.procedure"
+        ],
+        "in_answer_parts_en": [
+          "who does the test, or what tool is used",
+          "under what conditions, and in what steps"
+        ],
+        "in_answer_parts_zh": [
+          "谁来测，或者用什么工具来测",
+          "在什么条件下、做哪几步"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D1.method.q02",
+        "en": "Imagine you're not there and a classmate runs your tests for you, following what you wrote. What do they do?",
+        "zh": "想象你不在场，由一个同学照着你写的，替你把测试做完。他/她要做的是什么？",
+        "in_answer_en": "① who does the test, or what tool is used ② under what conditions, and in what steps.",
+        "in_answer_zh": "① 谁来测，或者用什么工具来测 ② 在什么条件下、做哪几步。",
+        "primary_target": "sub:method.procedure",
+        "targets": [
+          "sub:method.procedure"
+        ],
+        "in_answer_parts_en": [
+          "who does the test, or what tool is used",
+          "under what conditions, and in what steps"
+        ],
+        "in_answer_parts_zh": [
+          "谁来测，或者用什么工具来测",
+          "在什么条件下、做哪几步"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D1.method.q03",
+        "en": "Pick one test and write out each step of doing it, in order.",
+        "zh": "挑一个测试，按顺序写出做这个测试的每一步。",
+        "in_answer_en": "① which test it is ② who does it, or what tool is used ③ each step, and the conditions it's done in.",
+        "in_answer_zh": "① 是哪个测试 ② 谁来测，或者用什么工具来测 ③ 做的每一步和当时的条件。",
+        "primary_target": "sub:method.procedure",
+        "targets": [
+          "sub:method.procedure"
+        ],
+        "in_answer_parts_en": [
+          "which test it is",
+          "who does it, or what tool is used",
+          "each step, and the conditions it's done in"
+        ],
+        "in_answer_parts_zh": [
+          "是哪个测试",
+          "谁来测，或者用什么工具来测",
+          "做的每一步和当时的条件"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "data": [
+      {
+        "id": "D1.data.q01",
+        "en": "What will you record after each test?",
+        "zh": "做完每个测试，你会记下什么？",
+        "in_answer_en": "what each test records (a number with its unit, how many people chose each answer, how many people or times, users' own words, or observation notes). Just writing \"collect data\" doesn't count.",
+        "in_answer_zh": "每个测试记下的是什么（带单位的数值、各选项有几个人选、几个人或几次、使用者的原话，或者观察记录）。只写“收集数据”不算。",
+        "primary_target": "sub:data.kind",
+        "targets": [
+          "sub:data.kind"
+        ],
+        "in_answer_parts_en": [
+          "what each test records (a number with its unit, how many people chose each answer, how many people or times, users' own words, or observation notes)"
+        ],
+        "in_answer_parts_zh": [
+          "每个测试记下的是什么（带单位的数值、各选项有几个人选、几个人或几次、使用者的原话，或者观察记录）"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D1.data.q02",
+        "en": "Imagine a test has just finished and you're writing down what happened. What do you write down?",
+        "zh": "想象一个测试刚做完，你正在把结果记下来。记下的是什么？",
+        "in_answer_en": "what each test records.",
+        "in_answer_zh": "每个测试记下的是什么。",
+        "primary_target": "sub:data.kind",
+        "targets": [
+          "sub:data.kind"
+        ],
+        "in_answer_parts_en": [
+          "what each test records"
+        ],
+        "in_answer_parts_zh": [
+          "每个测试记下的是什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "D1.data.q03",
+        "en": "Pick one test and finish this sentence in your own words: \"After this test, I'll write down…\"",
+        "zh": "挑一个测试，用你自己的话补完这句：「这个测试做完，我会记下……」",
+        "in_answer_en": "① which test it is ② what you'll write down.",
+        "in_answer_zh": "① 是哪个测试 ② 记下的是什么。",
+        "primary_target": "sub:data.kind",
+        "targets": [
+          "sub:data.kind"
+        ],
+        "in_answer_parts_en": [
+          "which test it is",
+          "what you'll write down"
+        ],
+        "in_answer_parts_zh": [
+          "是哪个测试",
+          "记下的是什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}
