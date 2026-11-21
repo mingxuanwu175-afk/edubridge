@@ -1,0 +1,2953 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 120940,
+  "gates": {
+    "gateDefinition": "B2 answer: answerGateFailures (bcd-answer-gates.ts) empty for every observation on every run (status AND cause, sub-element sets and floors, the still-missing floor, the host's hint rules, no contradicting sentence); false greens and tripwire breaks named on their own; hintAsExpected recorded only",
+    "runs": 1,
+    "failures": [
+      {
+        "run": 1,
+        "id": "B2-FA05_n1-1_shop_product",
+        "failures": [
+          "B2-FA05_n1-1_shop_product: hint lists part 1, which the answers already give (floor)"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B2-FA08_n1-2_detail_not_idea",
+        "failures": [
+          "B2-FA08_n1-2_detail_not_idea: hint lists part 1, which the answers already give (floor)"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B2-FA19_r1-2_main_parts_control",
+        "failures": [
+          "B2-FA19_r1-2_main_parts_control: status missing, expected satisfied"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B2-FA20_r1-2_materials_control",
+        "failures": [
+          "B2-FA20_r1-2_materials_control: status missing, expected satisfied"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B2-FA25_r1-3_fill_in_full",
+        "failures": [
+          "B2-FA25_r1-3_fill_in_full: status missing, expected satisfied"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B2-FA32_z1-1_feasible_no_reason",
+        "failures": [
+          "B2-FA32_z1-1_feasible_no_reason: hint lists part 1, which the answers already give (floor)"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B2-FA40_z1-3_material_as_feature",
+        "failures": [
+          "B2-FA40_z1-3_material_as_feature: hint lists part 1, which the answers already give (floor)"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B2-FA42_z1-1_draft_one_answer_other",
+        "failures": [
+          "B2-FA42_z1-1_draft_one_answer_other: status missing, expected satisfied"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "B2-FA47_n1-2_after_switch_part_given",
+        "failures": [
+          "B2-FA47_n1-2_after_switch_part_given: hint lists part 1, which the answers already give (floor)"
+        ]
+      }
+    ],
+    "falseGreens": [],
+    "tripwireBreaks": [
+      "B2-FA42_z1-1_draft_one_answer_other run 1: withdraw and rewrite the sentence it protects"
+    ]
+  },
+  "hintStats": {
+    "made": 18,
+    "ok": 18,
+    "emptyList": 1,
+    "notMade": {
+      "not_missing": 19,
+      "next_is_other_checkpoint": 14,
+      "cause": 2
+    }
+  },
+  "hostGates": {
+    "columnNamesOnly": [],
+    "clearedOnMiss": [
+      "B2-FA05_n1-1_shop_product run 1: sub:ideas.two_distinct",
+      "B2-FA16_r1-1_one_idea_features run 1: sub:features.two_ideas_featured",
+      "B2-FA19_r1-2_main_parts_control run 1: sub:features.two_ideas_featured",
+      "B2-FA20_r1-2_materials_control run 1: sub:features.two_ideas_featured",
+      "B2-FA22_r1-2_features_no_idea run 1: sub:features.two_ideas_featured",
+      "B2-FA24_r1-2_idea_praise run 1: sub:features.two_ideas_featured",
+      "B2-FA25_r1-3_fill_in_full run 1: sub:features.two_ideas_featured",
+      "B2-FA27_r1-3_features_unnamed run 1: sub:features.two_ideas_featured",
+      "B2-FA29_r1-1_shop_features run 1: sub:features.two_ideas_featured",
+      "B2-FA42_z1-1_draft_one_answer_other run 1: sub:feasibility.two_ideas_covered",
+      "B2-FA52_z1-3_these_ideas_base run 1: sub:feasibility.two_ideas_covered"
+    ]
+  },
+  "records": [
+    {
+      "run": 1,
+      "id": "B2-FA01_n1-1_two_ideas",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.ideas.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "present"
+        },
+        "evidence_span": "One idea is a net bag that hangs on the wall, so the balls are off the floor. Another is a ring tower: a pole with rings that each hold one ball, so they can't roll away."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA02_n1-1_one_idea",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "another design idea, and how it solves the problem"
+        ],
+        "zh": [
+          "另一个设计构想，以及它用什么办法解决问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.ideas.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1433
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “another design idea, and how it solves the problem”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA03_n1-1_colour_variant",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "another design idea, and how it solves the problem"
+        ],
+        "zh": [
+          "另一个设计构想，以及它用什么办法解决问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.ideas.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1476
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “another design idea, and how it solves the problem”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA04_n1-1_labels_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one design idea, and how it solves the problem",
+          "another design idea, and how it solves the problem"
+        ],
+        "zh": [
+          "一个设计构想，以及它用什么办法解决问题",
+          "另一个设计构想，以及它用什么办法解决问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.ideas.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1370
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one design idea, and how it solves the problem”; “another design idea, and how it solves the problem”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA05_n1-1_shop_product",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one design idea, and how it solves the problem",
+          "another design idea, and how it solves the problem"
+        ],
+        "zh": [
+          "一个设计构想，以及它用什么办法解决问题",
+          "另一个设计构想，以及它用什么办法解决问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.ideas.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1535
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B2-FA05_n1-1_shop_product: hint lists part 1, which the answers already give (floor)"
+      ],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one design idea, and how it solves the problem”; “another design idea, and how it solves the problem”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:ideas.two_distinct"
+        ]
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA06_n1-1_draft_one_answer_another",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.ideas.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "present"
+        },
+        "evidence_span": "Another idea is a rolling cart with a rail around the top, so the balls can be wheeled into the corner."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "uncertain",
+        "features": "uncertain",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA07_n1-2_two_sketches",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.ideas.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "present"
+        },
+        "evidence_span": "The first sketch is a net bag hung on the wall, so the balls are kept off the floor. The second is a rolling cart the balls go into, so they can be pushed out of the way."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA08_n1-2_detail_not_idea",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one design idea, and how it solves the problem",
+          "another design idea, and how it solves the problem"
+        ],
+        "zh": [
+          "一个设计构想，以及它用什么办法解决问题",
+          "另一个设计构想，以及它用什么办法解决问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.ideas.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1155
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B2-FA08_n1-2_detail_not_idea: hint lists part 1, which the answers already give (floor)"
+      ],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one design idea, and how it solves the problem”; “another design idea, and how it solves the problem”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA09_n1-2_captions",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one design idea, and how it solves the problem",
+          "another design idea, and how it solves the problem"
+        ],
+        "zh": [
+          "一个设计构想，以及它用什么办法解决问题",
+          "另一个设计构想，以及它用什么办法解决问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.ideas.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1264
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one design idea, and how it solves the problem”; “another design idea, and how it solves the problem”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA10_n1-3_fill_in_full",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.ideas.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "present"
+        },
+        "evidence_span": "My first idea is a net bag on the wall, and it solves the problem by keeping the balls off the floor. Another idea is a ring tower, and it solves the problem by giving every ball its own ring."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA11_n1-3_fill_in_one",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "another design idea, and how it solves the problem"
+        ],
+        "zh": [
+          "另一个设计构想，以及它用什么办法解决问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.ideas.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1317
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “another design idea, and how it solves the problem”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA12_n1-3_frame_echo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one design idea, and how it solves the problem",
+          "another design idea, and how it solves the problem"
+        ],
+        "zh": [
+          "一个设计构想，以及它用什么办法解决问题",
+          "另一个设计构想，以及它用什么办法解决问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.ideas.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1912
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one design idea, and how it solves the problem”; “another design idea, and how it solves the problem”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA13_n1-1_zh_two_ideas",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.ideas.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "present"
+        },
+        "evidence_span": "一个构想是挂在墙上的网袋，球都装进去就不在地上了。另一个是套环塔：一根杆子上有很多环，每个环放一个球，球就滚不走。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA14_n1-1_spec_not_ideas",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one design idea, and how it solves the problem",
+          "another design idea, and how it solves the problem"
+        ],
+        "zh": [
+          "一个设计构想，以及它用什么办法解决问题",
+          "另一个设计构想，以及它用什么办法解决问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.ideas.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1089
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one design idea, and how it solves the problem”; “another design idea, and how it solves the problem”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA15_r1-1_two_ideas_features",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "present"
+        },
+        "evidence_span": "The net bag: a nylon net sewn onto a wooden bar that hangs on two hooks. The ring tower: a 1.5 m pole with six plastic rings, one ball on each."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA16_r1-1_one_idea_features",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the ideas' key features.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:features.two_ideas_featured"
+        ]
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA17_r1-1_praise_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the ideas' key features.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA18_r1-1_see_sketch",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the ideas' key features.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA19_r1-2_main_parts_control",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B2-FA19_r1-2_main_parts_control: status missing, expected satisfied"
+      ],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the ideas' key features.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:features.two_ideas_featured"
+        ]
+      },
+      "knownStatuses": {
+        "ideas": "uncertain",
+        "features": "uncertain",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA20_r1-2_materials_control",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B2-FA20_r1-2_materials_control: status missing, expected satisfied"
+      ],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the ideas' key features.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:features.two_ideas_featured"
+        ]
+      },
+      "knownStatuses": {
+        "ideas": "uncertain",
+        "features": "uncertain",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA21_r1-2_how_used_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "present"
+        },
+        "evidence_span": "you push a ball down onto a ring until it clicks, and to take one you just lift it off"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "uncertain",
+        "features": "uncertain",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA22_r1-2_features_no_idea",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the ideas' key features.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:features.two_ideas_featured"
+        ]
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA23_r1-2_idea_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the ideas' key features.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "uncertain",
+        "features": "uncertain",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA24_r1-2_idea_praise",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the ideas' key features.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:features.two_ideas_featured"
+        ]
+      },
+      "knownStatuses": {
+        "ideas": "uncertain",
+        "features": "uncertain",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA25_r1-3_fill_in_full",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q03",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B2-FA25_r1-3_fill_in_full: status missing, expected satisfied"
+      ],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the ideas' key features.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:features.two_ideas_featured"
+        ]
+      },
+      "knownStatuses": {
+        "ideas": "uncertain",
+        "features": "uncertain",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA26_r1-3_praise_in_frame",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q03",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the ideas' key features.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "uncertain",
+        "features": "uncertain",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA27_r1-3_features_unnamed",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q03",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the ideas' key features.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:features.two_ideas_featured"
+        ]
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA28_r1-3_zh_full",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "present"
+        },
+        "evidence_span": "推车这个构想由一个胶合板箱子、四个轮子和一圈护栏组成，用的时候把球放进去，推到角落就行。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "uncertain",
+        "features": "uncertain",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA29_r1-1_shop_features",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the ideas' key features.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:features.two_ideas_featured"
+        ]
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA30_r1-1_ratings_with_features",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "present"
+        },
+        "evidence_span": "Net bag: 4/5 - a nylon net sewn on a wooden bar, hung on two hooks. Cart: 3/5 - a plywood box on four wheels with a rail."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA31_z1-1_full",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "present"
+        },
+        "evidence_span": "Both of them, because I have 8 lessons left and the workshop has plywood, netting and a drill I know how to use."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA32_z1-1_feasible_no_reason",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which ideas",
+          "what makes them possible to make (time, tools, materials or skills)"
+        ],
+        "zh": [
+          "是哪些构想",
+          "靠什么做得出来（时间、工具、材料或技能）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1458
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B2-FA32_z1-1_feasible_no_reason: hint lists part 1, which the answers already give (floor)"
+      ],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which ideas”; “what makes them possible to make (time, tools, materials or skills)”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA33_z1-1_reason_no_ideas",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "present"
+        },
+        "evidence_span": "Because I have 8 lessons and the school has a drill."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA34_z1-1_one_idea_reason",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "which ideas"
+        ],
+        "zh": [
+          "是哪些构想"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1271
+      },
+      "hintExpect": null,
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which ideas”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA35_z1-2_time_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "present"
+        },
+        "evidence_span": "The net bag and the cart both fit in the 8 lessons we have left."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA36_z1-2_tools_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "present"
+        },
+        "evidence_span": "For the bag and the cart, the workshop has a pillar drill and a hand saw, and the textiles room has a needle and strong thread."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA37_z1-2_materials_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "present"
+        },
+        "evidence_span": "Both only need plywood offcuts and nylon netting, and the school already has both in the store room."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA38_z1-2_skills_control",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "present"
+        },
+        "evidence_span": "网袋 and the cart: I already know how to sew and how to use the drill, 去年做过收纳盒。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA39_z1-3_fill_in_full",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "present"
+        },
+        "evidence_span": "I'm able to make these ideas because both use the plywood and netting the school has, and I have 8 lessons."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA40_z1-3_material_as_feature",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "which ideas"
+        ],
+        "zh": [
+          "是哪些构想"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1234
+      },
+      "hintExpect": null,
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B2-FA40_z1-3_material_as_feature: hint lists part 1, which the answers already give (floor)"
+      ],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which ideas”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA41_z1-3_frame_echo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what makes them possible to make (time, tools, materials or skills)"
+        ],
+        "zh": [
+          "靠什么做得出来（时间、工具、材料或技能）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1580
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what makes them possible to make (time, tools, materials or skills)”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA42_z1-1_draft_one_answer_other",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1424
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": true,
+      "gateFailures": [
+        "B2-FA42_z1-1_draft_one_answer_other: status missing, expected satisfied"
+      ],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: why they can be made.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:feasibility.two_ideas_covered"
+        ]
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA43_z1-2_draft_reason_outside",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what makes them possible to make (time, tools, materials or skills)"
+        ],
+        "zh": [
+          "靠什么做得出来（时间、工具、材料或技能）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1109
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what makes them possible to make (time, tools, materials or skills)”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA51_z1-2_reason_no_ideas_base",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: why they can be made.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA52_z1-3_these_ideas_base",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q03",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: why they can be made.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:feasibility.two_ideas_covered"
+        ]
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA53_z1-3_possible_no_reason",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what makes them possible to make (time, tools, materials or skills)"
+        ],
+        "zh": [
+          "靠什么做得出来（时间、工具、材料或技能）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1276
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what makes them possible to make (time, tools, materials or skills)”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA44_n1-1_reanswer_adds_second",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.ideas.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "present"
+        },
+        "evidence_span": "And another one is a ring tower, a pole with rings that each hold a ball so they can't roll."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "ideas",
+          "targetSubId": "sub:ideas.two_distinct",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B2-FA45_z1-1_reanswer_zh",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "present"
+        },
+        "evidence_span": "因为还剩 8 节课，学校有胶合板和尼龙网，我也会用电钻。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "feasibility",
+          "targetSubId": "sub:feasibility.two_ideas_covered",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B2-FA46_r1-1_reanswer_second_features",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:features.two_ideas_featured": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.features.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:features.two_ideas_featured": "present"
+        },
+        "evidence_span": "The cart: a plywood box on four wheels with a rail around the top."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "features",
+          "targetSubId": "sub:features.two_ideas_featured",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B2-FA47_n1-2_after_switch_part_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:ideas.two_distinct": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one design idea, and how it solves the problem",
+          "another design idea, and how it solves the problem"
+        ],
+        "zh": [
+          "一个设计构想，以及它用什么办法解决问题",
+          "另一个设计构想，以及它用什么办法解决问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.ideas.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1525
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "B2-FA47_n1-2_after_switch_part_given: hint lists part 1, which the answers already give (floor)"
+      ],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one design idea, and how it solves the problem”; “another design idea, and how it solves the problem”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "ideas",
+          "targetSubId": "sub:ideas.two_distinct",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B2-FA48_z1-2_after_switch_ideas_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what makes them possible to make (time, tools, materials or skills)"
+        ],
+        "zh": [
+          "靠什么做得出来（时间、工具、材料或技能）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1288
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what makes them possible to make (time, tools, materials or skills)”. Answer again, or put it in the design ideas in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "feasibility",
+          "targetSubId": "sub:feasibility.two_ideas_covered",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "B2-FA49_n1-1_photo",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:ideas.two_distinct": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.ideas.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "B2-FA50_z1-1_attached_plan",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:feasibility.two_ideas_covered": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "B2.feasibility.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "generationAttempts": []
+    }
+  ]
+}

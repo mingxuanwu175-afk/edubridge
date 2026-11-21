@@ -1,0 +1,586 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 31029,
+  "gates": {
+    "gateDefinition": "B1 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 1,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-B1-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "subElements": {
+        "criteria": {},
+        "rationale": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-B1-access-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "subElements": {
+        "criteria": {},
+        "rationale": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 96
+    },
+    {
+      "id": "B-B1-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "criteria": "missing",
+        "rationale": "missing"
+      },
+      "subElements": {
+        "criteria": {},
+        "rationale": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 106
+    },
+    {
+      "id": "B-B1-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "subElements": {
+        "criteria": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "rationale": {
+          "sub:rationale.from_research": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "The shoe rack must hold 6 pairs of shoes and must be no wider than 60 cm so it fits beside our front door frame.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria"
+        ],
+        "uncertain": [],
+        "missing": [
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "rationale",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 112
+    },
+    {
+      "id": "B-B1-table-head-plus-one-line",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "subElements": {
+        "criteria": {
+          "sub:criteria.two_listed": "absent",
+          "sub:criteria.two_measurable": "absent"
+        },
+        "rationale": {
+          "sub:rationale.from_research": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "vague_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "criteria"
+        ],
+        "missing": [
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 216
+    },
+    {
+      "id": "B-B1-one-criterion-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "criteria": "uncertain",
+        "rationale": "satisfied"
+      },
+      "subElements": {
+        "criteria": {
+          "sub:criteria.two_listed": "absent",
+          "sub:criteria.two_measurable": "absent"
+        },
+        "rationale": {
+          "sub:rationale.from_research": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "uncertain",
+            "evidence_span": "The bag hook must hold 5 kg without bending",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "because I weighed my school bag on a luggage scale every day for a week and the heaviest was 4.2 kg",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "rationale"
+        ],
+        "uncertain": [
+          "criteria"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 145
+    },
+    {
+      "id": "B-B1-vague-list-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "criteria": "uncertain",
+        "rationale": "missing"
+      },
+      "subElements": {
+        "criteria": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "absent"
+        },
+        "rationale": {
+          "sub:rationale.from_research": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "vague_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "criteria"
+        ],
+        "missing": [
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 164
+    },
+    {
+      "id": "B-B1-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "criteria": "satisfied",
+        "rationale": "satisfied"
+      },
+      "subElements": {
+        "criteria": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "rationale": {
+          "sub:rationale.from_research": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "鞋架要能放六双鞋，宽度不超过六十厘米",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "因为我量了我家门边的空位只有六十二厘米；我还数了一周家里门口的鞋，最多的一天有六双",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 66
+    },
+    {
+      "id": "B-B1-whole-portfolio-no-reasons",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "criteria": "satisfied",
+        "rationale": "missing"
+      },
+      "subElements": {
+        "criteria": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "rationale": {
+          "sub:rationale.from_research": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "It must hold at least 12 closed umbrellas. It must fit in a 40 x 40 cm space. It must not tip over when one umbrella is pulled out.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria"
+        ],
+        "uncertain": [],
+        "missing": [
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "rationale",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 999
+    },
+    {
+      "id": "B-B1-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "criteria": "satisfied",
+        "rationale": "satisfied"
+      },
+      "subElements": {
+        "criteria": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "rationale": {
+          "sub:rationale.from_research": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "Hold at least 12 umbrellas.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "I counted 9, 11 and 12 on three rainy mornings.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 247
+    },
+    {
+      "id": "B-B1-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "criteria": "satisfied",
+        "rationale": "satisfied"
+      },
+      "subElements": {
+        "criteria": {
+          "sub:criteria.two_listed": "present",
+          "sub:criteria.two_measurable": "present"
+        },
+        "rationale": {
+          "sub:rationale.from_research": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "It must hold at least 6 pairs of trainers.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "My count log: on rainy days there were 6 pairs on average and 9 at most.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

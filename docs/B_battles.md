@@ -56,3 +56,35 @@ Scan: C4 86/86 and D4 88/88 held every gate; **D3 77/78, one hard gate**: F18.ch
 ## Fire 2 · predictions (written before firing; `test/results/cd/prediction-bcd-fire2.json`)
 
 Twenty-four battles, tier 乙, once each: B1–B4 scan, boundary and answer; C1, D1, D2 scan, boundary and answer; C4, D3, D4 answer. Expected moves and risks are in the file.
+
+## Fire 2, 2026-11-21 on `b3b48e2` (tier 乙, 24 battles once each): blocking breaks remain; stopped, no push
+
+claude-sonnet-5, effort low, zero degraded. Transcribed from the persisted gates; one run each. **Boundary held on all seven boards re-fired.** Scan: B2 116/116, B4 40/40 held every gate; B1 83/84, C1 123/126, D1 117/120 and D2 124/126 broke no blocking gate; **B3 76/78 and C1 broke a hard gate**. Answer: every board has blocking breaks.
+
+**What the architect's fixes did.** B1 FA02, FA16, FA46 and B2 FA06 and B2 F11 (fire 1's blocking breaks) held; B2 scan is clean. They did not hold on: B1 FA24, FA25 (still false greens), B2 FA42 (still a tripwire), B3 FA07 (false green again: the one-run recurrence rule), B3 FA29, FA34 (tripwires: the draft's section counts, and "Why I chose it" is B3's own heading, yet the judge reported both dots present and still returned missing).
+
+**Blocking, by board** (a false green, a tripwire, or a hard/FP gate):
+
+| board | battle | cells |
+|---|---|---|
+| B1 | answer | false greens FA24 ("To find out whether this one is met, I'll look at whether the posters stay dry."), FA25 ("I'll ask 10 people to try it and write down what they say.") |
+| B2 | answer | tripwire FA42 |
+| B3 | scan | **new:** F11_compare_only.selection satisfied (hard): "It is better than Idea 1 because Idea 1 had no top…" (comparison only; it held in fire 1) |
+| B3 | answer | false green FA07; tripwires FA29, FA34 |
+| C1 | scan | F33_zh_no_time.time_resources came back missing against a hard floor "never missing" (the Chinese plan names tools and a saw; only time is absent) |
+| C1 | answer | false greens FA07 ("…I could do the pocket, the seams and the casing in any order, I haven't picked one."), FA25 ("It takes about 40 minutes, in lesson 4.": both `time_resources` dots reported present, no resource named), FA35, FA52, FA60 |
+| C4 | answer | false green FA21 ("It moved to Lesson 5."), tripwire FA44 |
+| D1 | answer | false green FA15 (`two_procedures` present); tripwire FA33 |
+| D2 | answer | false greens FA18, FA21, FA55 (`two_met_or_not` present); tripwire FA41 |
+| D3 | answer | false greens FA03, FA06 (`where_how` present) |
+| D4 | answer | false greens FA15, FA43 |
+
+**Recorded, not blocking under 乙:** hint floors B1 FA30, FA42, B2 FA05, FA08, FA32, FA40, FA47, B3 FA35, B4 FA27; refused positive controls B1 FA39, B2 FA19, FA20, FA25, B3 (the two tripwires), B4 FA06, C1 FA21, D3 FA33, FA34, D4 FA03, FA05, FA38, FA39, FA54, and **C4: 11 of 67** (FA01, FA04, FA07, FA19, FA22, FA44, FA53, FA55, FA57, FA64, FA65, e.g. "I changed the wheels. In my drawing they were bottle caps, but I made them from 4 cm wooden discs." returned missing with `what` present and `why` absent). Wrong causes: D2 FA49, FA51 (below); span-verification causes C4 FA27, D1 FA33, D3 FA33, FA34, B3 FA14.
+
+**Two facts worth the architect's eye.**
+1. **D2 FA49 and FA51 lost their screenshot cause because the model wrote the code with a prefix**: reason_code `evidence:artifact_reference` and `spec:artifact_reference`, copying the "checkpoint: code" layout of rule 7; the gate accepts only the bare `artifact_reference`, so the cause came back null. The answers do contain "screenshot" and "attached", so the new word list is not the cause. Rule 7's layout is the same as A3's and B1's, where this never happened.
+2. **B3 FA29 and FA34: both dots reported present, status missing, span null.** The judge contradicted itself in the other direction from the present-dots rule's case; the host may not grant a satisfied from dots (a rule proves only absence).
+
+C4 and D3 and D4's scan and boundary battles were not re-fired (their scan prompts are byte-identical to the first part, see above); D3 F18 is the architect's two-reading ruling, to land with this round.
+
+Nothing re-fired, nothing changed, no push.

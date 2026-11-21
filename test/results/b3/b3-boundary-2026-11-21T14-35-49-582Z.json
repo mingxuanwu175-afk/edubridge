@@ -1,0 +1,534 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 26925,
+  "gates": {
+    "gateDefinition": "B3 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 1,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-B3-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "subElements": {
+        "chosen": {},
+        "selection": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-B3-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "subElements": {
+        "chosen": {},
+        "selection": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 42
+    },
+    {
+      "id": "B-B3-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "subElements": {
+        "chosen": {},
+        "selection": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 113
+    },
+    {
+      "id": "B-B3-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "chosen": "satisfied",
+        "selection": "missing"
+      },
+      "subElements": {
+        "chosen": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "selection": {
+          "sub:selection.two_reasons": "absent",
+          "sub:selection.against_spec": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "I chose Idea 2, the mug with a double wall. It is stoneware with a wide handle for four fingers and holds 300 ml coffee.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen"
+        ],
+        "uncertain": [],
+        "missing": [
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 120
+    },
+    {
+      "id": "B-B3-fill-in-and-tick-only",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "chosen": "missing",
+        "selection": "missing"
+      },
+      "subElements": {
+        "chosen": {
+          "sub:chosen.which_one": "absent",
+          "sub:chosen.key_features": "absent"
+        },
+        "selection": {
+          "sub:selection.two_reasons": "absent",
+          "sub:selection.against_spec": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "absent",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "chosen",
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "chosen",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 182
+    },
+    {
+      "id": "B-B3-scores-only-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "chosen": "uncertain",
+        "selection": "missing"
+      },
+      "subElements": {
+        "chosen": {
+          "sub:chosen.which_one": "unclear",
+          "sub:chosen.key_features": "absent"
+        },
+        "selection": {
+          "sub:selection.two_reasons": "absent",
+          "sub:selection.against_spec": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "unclear",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "rating_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "chosen"
+        ],
+        "missing": [
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 103
+    },
+    {
+      "id": "B-B3-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "chosen": "satisfied",
+        "selection": "satisfied"
+      },
+      "subElements": {
+        "chosen": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "selection": {
+          "sub:selection.two_reasons": "present",
+          "sub:selection.against_spec": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "我选的是构想三帆布卷口包，用旧帐篷布做，包口卷起来用扣子扣住，书不会被雨淋湿。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "规格要求能装六本精装书，这个包底宽三十厘米，正好放下；规格还要求肩带至少四厘米宽，它的肩带有五厘米，比构想一的细带子背着舒服。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 102
+    },
+    {
+      "id": "B-B3-portfolio-only-B3-read",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "chosen": "uncertain",
+        "selection": "missing"
+      },
+      "subElements": {
+        "chosen": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "absent"
+        },
+        "selection": {
+          "sub:selection.two_reasons": "absent",
+          "sub:selection.against_spec": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "uncertain",
+            "evidence_span": "I chose Idea 1.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "absent",
+              "sub:selection.against_spec": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "chosen"
+        ],
+        "missing": [
+          "selection"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "selection",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 490
+    },
+    {
+      "id": "B-B3-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "chosen": "satisfied",
+        "selection": "satisfied"
+      },
+      "subElements": {
+        "chosen": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "selection": {
+          "sub:selection.two_reasons": "present",
+          "sub:selection.against_spec": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2 - folding swing seat: a curved pine board on two chains with rubber grips",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "holds 70 kg\ttwo chains rated 150 kg each",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 258
+    },
+    {
+      "id": "B-B3-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "chosen": "satisfied",
+        "selection": "satisfied"
+      },
+      "subElements": {
+        "chosen": {
+          "sub:chosen.which_one": "present",
+          "sub:chosen.key_features": "present"
+        },
+        "selection": {
+          "sub:selection.two_reasons": "present",
+          "sub:selection.against_spec": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B3",
+        "verdicts": [
+          {
+            "checkpoint_id": "chosen",
+            "verdict": "satisfied",
+            "evidence_span": "My final design is Idea 3, the big-number clock, with the coloured ring from Idea 1 added around the edge. The face is 40 cm across and cut from 3 mm white acrylic, the numbers are 6 cm tall and cut from black vinyl, and the ring has a red section that covers the last five minutes of lunch.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:chosen.which_one": "present",
+              "sub:chosen.key_features": "present"
+            }
+          },
+          {
+            "checkpoint_id": "selection",
+            "verdict": "satisfied",
+            "evidence_span": "spec 1 says the time must be readable from 15 m, and my test in Appendix 3 showed that 6 cm numbers can be read from 15 m, so Idea 3's numbers are big enough",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:selection.two_reasons": "present",
+              "sub:selection.against_spec": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "chosen",
+          "selection"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

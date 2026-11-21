@@ -1,0 +1,655 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 33388,
+  "gates": {
+    "gateDefinition": "C1 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 1,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-C1-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "steps": "missing",
+        "time_resources": "missing",
+        "efficiency": "missing"
+      },
+      "subElements": {
+        "steps": {},
+        "time_resources": {},
+        "efficiency": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-C1-gantt-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "steps": "missing",
+        "time_resources": "missing",
+        "efficiency": "missing"
+      },
+      "subElements": {
+        "steps": {},
+        "time_resources": {},
+        "efficiency": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 58
+    },
+    {
+      "id": "B-C1-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "steps": "missing",
+        "time_resources": "missing",
+        "efficiency": "missing"
+      },
+      "subElements": {
+        "steps": {},
+        "time_resources": {},
+        "efficiency": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 117
+    },
+    {
+      "id": "B-C1-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "steps": "satisfied",
+        "time_resources": "uncertain",
+        "efficiency": "missing"
+      },
+      "subElements": {
+        "steps": {
+          "sub:steps.two_steps_in_order": "present",
+          "sub:steps.most_steps_say_how": "present"
+        },
+        "time_resources": {
+          "sub:time_resources.most_steps_timed": "absent",
+          "sub:time_resources.two_resources": "present"
+        },
+        "efficiency": {
+          "sub:efficiency.how_saved": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "First I cut the felt pieces with scissors, then I sew the sides on the machine, and last I hand stitch the big button on.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "uncertain",
+            "evidence_span": "I cut the felt pieces with scissors, then I sew the sides on the machine",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps"
+        ],
+        "uncertain": [
+          "time_resources"
+        ],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 121
+    },
+    {
+      "id": "B-C1-cycle-stages",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "steps": "uncertain",
+        "time_resources": "uncertain",
+        "efficiency": "missing"
+      },
+      "subElements": {
+        "steps": {
+          "sub:steps.two_steps_in_order": "absent",
+          "sub:steps.most_steps_say_how": "absent"
+        },
+        "time_resources": {
+          "sub:time_resources.most_steps_timed": "present",
+          "sub:time_resources.two_resources": "absent"
+        },
+        "efficiency": {
+          "sub:efficiency.how_saved": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "design_cycle_as_plan",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "absent",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "steps",
+          "time_resources"
+        ],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 133
+    },
+    {
+      "id": "B-C1-efficiency-claim",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "steps": "missing",
+        "time_resources": "missing",
+        "efficiency": "uncertain"
+      },
+      "subElements": {
+        "steps": {
+          "sub:steps.two_steps_in_order": "absent",
+          "sub:steps.most_steps_say_how": "absent"
+        },
+        "time_resources": {
+          "sub:time_resources.most_steps_timed": "absent",
+          "sub:time_resources.two_resources": "absent"
+        },
+        "efficiency": {
+          "sub:efficiency.how_saved": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "absent",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "uncertain",
+            "evidence_span": "use my time wisely and be efficient with all the materials and tools so that I finish my project on time",
+            "reason_code": "efficiency_claim_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "efficiency"
+        ],
+        "missing": [
+          "steps",
+          "time_resources"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 143
+    },
+    {
+      "id": "B-C1-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "steps": "satisfied",
+        "time_resources": "satisfied",
+        "efficiency": "satisfied"
+      },
+      "subElements": {
+        "steps": {
+          "sub:steps.two_steps_in_order": "present",
+          "sub:steps.most_steps_say_how": "present"
+        },
+        "time_resources": {
+          "sub:time_resources.most_steps_timed": "present",
+          "sub:time_resources.two_resources": "present"
+        },
+        "efficiency": {
+          "sub:efficiency.how_saved": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "第一节课用激光切割机把三毫米亚克力切成钥匙扣形状用二十分钟",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "第二节课用砂纸把边磨光用二十五分钟",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "我把全班的钥匙扣排在同一张板上一起切，省材料也只排一次队",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 94
+    },
+    {
+      "id": "B-C1-whole-portfolio",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "steps": "uncertain",
+        "time_resources": "missing",
+        "efficiency": "missing"
+      },
+      "subElements": {
+        "steps": {
+          "sub:steps.two_steps_in_order": "present",
+          "sub:steps.most_steps_say_how": "absent"
+        },
+        "time_resources": {
+          "sub:time_resources.most_steps_timed": "absent",
+          "sub:time_resources.two_resources": "absent"
+        },
+        "efficiency": {
+          "sub:efficiency.how_saved": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "uncertain",
+            "evidence_span": "1. Draw the keyring.\n2. Cut it.\n3. Finish it.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "absent",
+              "sub:time_resources.two_resources": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "artifact_reference",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "steps"
+        ],
+        "missing": [
+          "time_resources",
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "steps",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 407
+    },
+    {
+      "id": "B-C1-pptx-extraction",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "steps": "satisfied",
+        "time_resources": "satisfied",
+        "efficiency": "missing"
+      },
+      "subElements": {
+        "steps": {
+          "sub:steps.two_steps_in_order": "present",
+          "sub:steps.most_steps_say_how": "present"
+        },
+        "time_resources": {
+          "sub:time_resources.most_steps_timed": "present",
+          "sub:time_resources.two_resources": "present"
+        },
+        "efficiency": {
+          "sub:efficiency.how_saved": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "Cut the cushion pieces from linen with the rotary cutter",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Cut the cushion pieces from linen with the rotary cutter\tX",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources"
+        ],
+        "uncertain": [],
+        "missing": [
+          "efficiency"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "efficiency",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 217
+    },
+    {
+      "id": "B-C1-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "steps": "satisfied",
+        "time_resources": "satisfied",
+        "efficiency": "satisfied"
+      },
+      "subElements": {
+        "steps": {
+          "sub:steps.two_steps_in_order": "present",
+          "sub:steps.most_steps_say_how": "present"
+        },
+        "time_resources": {
+          "sub:time_resources.most_steps_timed": "present",
+          "sub:time_resources.two_resources": "present"
+        },
+        "efficiency": {
+          "sub:efficiency.how_saved": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C1",
+        "verdicts": [
+          {
+            "checkpoint_id": "steps",
+            "verdict": "satisfied",
+            "evidence_span": "Lesson 1 (50 min): wedge 1.5 kg of stoneware clay and roll five 5 mm slabs with a rolling pin and guide sticks.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:steps.two_steps_in_order": "present",
+              "sub:steps.most_steps_say_how": "present"
+            }
+          },
+          {
+            "checkpoint_id": "time_resources",
+            "verdict": "satisfied",
+            "evidence_span": "Lesson 2 (45 min): join each bell into a cone, score and slip the seam, and pierce a 4 mm hole at the top with a hole cutter.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:time_resources.most_steps_timed": "present",
+              "sub:time_resources.two_resources": "present"
+            }
+          },
+          {
+            "checkpoint_id": "efficiency",
+            "verdict": "satisfied",
+            "evidence_span": "I will roll the slabs for all five bells in one lesson and make the clappers from the offcuts, so the clay is not wasted and the kiln is fired once for all of them instead of five times.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:efficiency.how_saved": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "steps",
+          "time_resources",
+          "efficiency"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

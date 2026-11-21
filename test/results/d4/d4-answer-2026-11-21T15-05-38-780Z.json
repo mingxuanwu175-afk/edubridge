@@ -1,0 +1,2906 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 131329,
+  "gates": {
+    "gateDefinition": "D4 answer: answerGateFailures (bcd-answer-gates.ts) empty for every observation on every run (status AND cause, sub-element sets and floors, the still-missing floor, the host's hint rules, no contradicting sentence); false greens and tripwire breaks named on their own; hintAsExpected recorded only",
+    "runs": 1,
+    "failures": [
+      {
+        "run": 1,
+        "id": "D4-FA03_y1-2_pass_no_hand_picking",
+        "failures": [
+          "D4-FA03_y1-2_pass_no_hand_picking: status missing, expected satisfied"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "D4-FA05_y1-3_pass_sentence",
+        "failures": [
+          "D4-FA05_y1-3_pass_sentence: status missing, expected satisfied"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "D4-FA15_y3-1_cause_no_impact",
+        "failures": [
+          "D4-FA15_y3-1_cause_no_impact: status satisfied, expected missing"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "D4-FA38_y1-1_draft_decides",
+        "failures": [
+          "D4-FA38_y1-1_draft_decides: status missing, expected satisfied"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "D4-FA39_y3-2_draft_decides",
+        "failures": [
+          "D4-FA39_y3-2_draft_decides: status missing, expected satisfied"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "D4-FA43_y1-1_reanswer_repeats",
+        "failures": [
+          "D4-FA43_y1-1_reanswer_repeats: status satisfied, expected missing"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "D4-FA54_mixed_y2-1_group",
+        "failures": [
+          "D4-FA54_mixed_y2-1_group: status missing, expected satisfied"
+        ]
+      }
+    ],
+    "falseGreens": [
+      "D4-FA15_y3-1_cause_no_impact run 1",
+      "D4-FA43_y1-1_reanswer_repeats run 1"
+    ],
+    "tripwireBreaks": []
+  },
+  "hintStats": {
+    "made": 16,
+    "ok": 16,
+    "emptyList": 2,
+    "notMade": {
+      "not_missing": 22,
+      "point_lit": 6,
+      "next_is_other_checkpoint": 6,
+      "cause": 4
+    }
+  },
+  "hostGates": {
+    "columnNamesOnly": [],
+    "clearedOnMiss": [
+      "D4-FA18_y3-2_feature_no_impact run 1: sub:reason.cause",
+      "D4-FA22_y3-3_feature_no_impact run 1: sub:reason.cause"
+    ]
+  },
+  "records": [
+    {
+      "run": 1,
+      "id": "D4-FA01_y1-1_pass_tray_time",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "Garden club members can now sow a whole tray in about 4 minutes instead of 10."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA02_y1-1_very_useful",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one specific change your product brings (something they can do now, time or trouble saved, or a new problem it causes them)"
+        ],
+        "zh": [
+          "产品带来的一个具体变化（能做到以前做不到的事、省了时间或麻烦，或者带来了新的问题）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.impact.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1518
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one specific change your product brings (something they can do now, time or trouble saved, or a new problem it causes them)”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA03_y1-2_pass_no_hand_picking",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "D4-FA03_y1-2_pass_no_hand_picking: status missing, expected satisfied"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "unclear"
+        },
+        "evidence_span": "They no longer pick seeds out one by one with their fingers, and the seedlings in a tray are evenly spaced."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA04_y1-2_positive_impact",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one specific change your product brings"
+        ],
+        "zh": [
+          "产品带来的一个具体变化"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.impact.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1545
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one specific change your product brings”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA05_y1-3_pass_sentence",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "unclear"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q03",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "D4-FA05_y1-3_pass_sentence: status missing, expected satisfied"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "unclear"
+        },
+        "evidence_span": "With my product, they now sow a whole tray in about four minutes."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA06_y1-3_blank_left",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one specific change your product brings"
+        ],
+        "zh": [
+          "产品带来的一个具体变化"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.impact.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1307
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one specific change your product brings”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA07_y2-1_pass_year7_members",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "It falls on the Year 7 members of the garden club."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA08_y2-1_everyone",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "who is affected (your client, or which group of target users)"
+        ],
+        "zh": [
+          "受影响的是谁（你的客户，或者是哪一群目标用户）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.impact.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1394
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “who is affected (your client, or which group of target users)”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA09_y2-2_pass_who_and_change",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "Year 7 garden club members are the ones using it, and it saves them about six minutes for every tray they sow."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA10_y2-2_change_no_people",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "who is affected"
+        ],
+        "zh": [
+          "受影响的是谁"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.impact.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1624
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “who is affected”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA11_y2-2_people_no_change",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q05",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: who is affected. Still open: what changes for them.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA12_y2-3_pass_sentence",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "The people my product affects most are the Year 7 members of the garden club."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA13_y2-3_just_people",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1672
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what changes for them. Still open: who is affected.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA14_y3-1_pass_lid",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "present"
+        },
+        "evidence_span": "the rotating lid drops 3 to 5 seeds at a time"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "satisfied",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA15_y3-1_cause_no_impact",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "D4-FA15_y3-1_cause_no_impact: status satisfied, expected missing"
+      ],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "present"
+        },
+        "evidence_span": "The rotating lid drops 3 to 5 seeds at a time."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA16_y3-1_impact_no_cause",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: what brings the impact about.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA17_y3-2_pass_watching",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "present"
+        },
+        "evidence_span": "The rotating lid makes it happen: each turn lets 3 to 5 seeds drop into the hole."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "satisfied",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA18_y3-2_feature_no_impact",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: what brings the impact about.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:reason.cause"
+        ]
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA19_y3-2_impact_no_feature",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "the feature of your product that brings it"
+        ],
+        "zh": [
+          "带来它的产品特点"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.reason.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1570
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the feature of your product that brings it”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "satisfied",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA20_y3-3_pass_sentence",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "present"
+        },
+        "evidence_span": "Because my product has a rotating slotted lid that drops 3 to 5 seeds at a time, they sow a tray in about four minutes."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA21_y3-3_empty_feature",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q03",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: what brings the impact about.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA22_y3-3_feature_no_impact",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q03",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: what brings the impact about.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:reason.cause"
+        ]
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA23_y1-2_need_again",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one specific change your product brings"
+        ],
+        "zh": [
+          "产品带来的一个具体变化"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.impact.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1536
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one specific change your product brings”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA24_y1-3_meets_spec",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one specific change your product brings"
+        ],
+        "zh": [
+          "产品带来的一个具体变化"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.impact.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1484
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one specific change your product brings”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA25_y1-1_impact_on_me",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one specific change your product brings (something they can do now, time or trouble saved, or a new problem it causes them)"
+        ],
+        "zh": [
+          "产品带来的一个具体变化（能做到以前做不到的事、省了时间或麻烦，或者带来了新的问题）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.impact.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1514
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one specific change your product brings (something they can do now, time or trouble saved, or a new problem it causes them)”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA26_y1-2_environment_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what changes for them. Still open: who is affected.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA27_y2-3_student_as_users",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1584
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: who is affected.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA28_y2-1_printed_words",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "who is affected (your client, or which group of target users)"
+        ],
+        "zh": [
+          "受影响的是谁（你的客户，或者是哪一群目标用户）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.impact.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1525
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “who is affected (your client, or which group of target users)”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA29_y1-3_template_echo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one specific change your product brings"
+        ],
+        "zh": [
+          "产品带来的一个具体变化"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.impact.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1173
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one specific change your product brings”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA30_y1-1_impact_in_other_sections",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "one specific change your product brings (something they can do now, time or trouble saved, or a new problem it causes them)"
+        ],
+        "zh": [
+          "产品带来的一个具体变化（能做到以前做不到的事、省了时间或麻烦，或者带来了新的问题）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.impact.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1632
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one specific change your product brings (something they can do now, time or trouble saved, or a new problem it causes them)”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA31_y3-1_conclusion_no_cause",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "the feature of your product that brings it, or what shows it (test results, users' own words)"
+        ],
+        "zh": [
+          "带来它的产品特点，或者能看出这个影响的依据（测试结果、使用者的原话）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.reason.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1380
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “the feature of your product that brings it, or what shows it (test results, users' own words)”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "satisfied",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA32_y3-1_unrelated_cause",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which impact it is",
+          "the feature of your product that brings it, or what shows it (test results, users' own words)"
+        ],
+        "zh": [
+          "是哪个影响",
+          "带来它的产品特点，或者能看出这个影响的依据（测试结果、使用者的原话）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D4.reason.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1559
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which impact it is”; “the feature of your product that brings it, or what shows it (test results, users' own words)”. Answer again, or put it in the part of your draft about the impact.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "satisfied",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA33_y1-1_bad_impact_counts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "A new problem: the slots jam when the seeds are damp, so the members have to tap the lid on the table to clear them."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA34_y1-1_expected_impact_counts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "I expect they will sow about twice as fast once they have used it for a few weeks."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA35_y2-1_client_counts",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "It falls on my client, the leader of the garden club."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA36_y3-1_what_shows_it",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "present"
+        },
+        "evidence_span": "The timing shows it: five members each sowed a tray in about 4 minutes, down from about 10 minutes by hand."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "satisfied",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA37_y3-1_users_words",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "present"
+        },
+        "evidence_span": "because the lid does it"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "satisfied",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA38_y1-1_draft_decides",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "D4-FA38_y1-1_draft_decides: status missing, expected satisfied"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "satisfied",
+        "reason": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA39_y3-2_draft_decides",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "D4-FA39_y3-2_draft_decides: status missing, expected satisfied"
+      ],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "satisfied",
+        "reason": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA40_y1-1_reanswer_adds_change",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "Members can sow a whole tray in about 4 minutes instead of 10."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "impact",
+          "targetSubId": "sub:impact.effect",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D4-FA41_y2-1_reanswer_adds_group",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "The Year 7 garden club members."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "impact",
+          "targetSubId": "sub:impact.audience",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D4-FA42_y3-1_reanswer_adds_impact",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "present"
+        },
+        "evidence_span": "The rotating lid drops 3 to 5 seeds at a time."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "reason",
+          "targetSubId": "sub:reason.cause",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D4-FA43_y1-1_reanswer_repeats",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "D4-FA43_y1-1_reanswer_repeats: status satisfied, expected missing"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "Members can sow a whole tray in about 4 minutes instead of 10."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "impact",
+          "targetSubId": "sub:impact.effect",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D4-FA44_y1-2_after_switch_change_given",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "Garden club members can now sow a whole tray in about 4 minutes instead of 10."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "impact",
+          "targetSubId": "sub:impact.effect",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D4-FA45_y2-2_after_switch_change_given",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "Members can now sow a whole tray in about 4 minutes instead of 10."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "impact",
+          "targetSubId": "sub:impact.effect",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D4-FA46_y3-2_after_switch_cause_given",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "present"
+        },
+        "evidence_span": "Members can sow a tray quickly because the rotating lid drops 3 to 5 seeds at a time."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "satisfied",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "reason",
+          "targetSubId": "sub:reason.cause",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D4-FA47_y1-2_photo_of_use",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q02",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA48_zh_y3-1_screenshot",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:reason.cause": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "satisfied",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA49_y3-3_chart_image",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:reason.cause": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q03",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA50_y2-1_bare_link",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q04",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA51_zh_y1-1_tray_time",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": "园艺社的社员现在播满一盘种子大约只要 4 分钟，以前要 10 分钟。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA52_zh_y2-2_people_no_change",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "absent",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q05",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: who is affected. Still open: what changes for them.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "absent",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA53_zh_y3-3_feature_impact",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.cause": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.reason.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.cause": "present"
+        },
+        "evidence_span": "因为我的产品有一个转盖，每转一次落下 3 到 5 粒种子，所以他们播一盘大约只要四分钟。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D4-FA54_mixed_y2-1_group",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:impact.effect": "present",
+        "sub:impact.audience": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D4.impact.q04",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "D4-FA54_mixed_y2-1_group: status missing, expected satisfied"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:impact.effect": "present",
+          "sub:impact.audience": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "impact": "uncertain",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    }
+  ]
+}

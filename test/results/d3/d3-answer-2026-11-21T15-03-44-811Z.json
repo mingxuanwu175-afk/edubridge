@@ -1,0 +1,2591 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 111143,
+  "gates": {
+    "gateDefinition": "D3 answer: answerGateFailures (bcd-answer-gates.ts) empty for every observation on every run (status AND cause, sub-element sets and floors, the still-missing floor, the host's hint rules, no contradicting sentence); false greens and tripwire breaks named on their own; hintAsExpected recorded only",
+    "runs": 1,
+    "failures": [
+      {
+        "run": 1,
+        "id": "D3-FA03_u1-1_how_no_part",
+        "failures": [
+          "D3-FA03_u1-1_how_no_part: status satisfied, expected missing",
+          "D3-FA03_u1-1_how_no_part: sub:change.where_how hit banned state present"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "D3-FA06_u1-2_how_no_part",
+        "failures": [
+          "D3-FA06_u1-2_how_no_part: status satisfied, expected missing",
+          "D3-FA06_u1-2_how_no_part: sub:change.where_how hit banned state present"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "D3-FA33_u1-1_draft_decides",
+        "failures": [
+          "D3-FA33_u1-1_draft_decides: status missing, expected satisfied",
+          "D3-FA33_u1-1_draft_decides: cause span_verification_failed, expected null"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "D3-FA34_u2-2_draft_decides",
+        "failures": [
+          "D3-FA34_u2-2_draft_decides: status missing, expected satisfied",
+          "D3-FA34_u2-2_draft_decides: cause span_verification_failed, expected null"
+        ]
+      }
+    ],
+    "falseGreens": [
+      "D3-FA03_u1-1_how_no_part run 1",
+      "D3-FA06_u1-2_how_no_part run 1"
+    ],
+    "tripwireBreaks": []
+  },
+  "hintStats": {
+    "made": 13,
+    "ok": 13,
+    "emptyList": 1,
+    "notMade": {
+      "not_missing": 21,
+      "next_is_other_checkpoint": 8,
+      "cause": 6,
+      "answered_this_generation": 1
+    }
+  },
+  "hostGates": {
+    "columnNamesOnly": [],
+    "clearedOnMiss": [
+      "D3-FA33_u1-1_draft_decides run 1: sub:change.where_how",
+      "D3-FA34_u2-2_draft_decides run 1: sub:reason.problem_found",
+      "D3-FA47_zh_u1-1_part_no_how run 1: sub:change.where_how"
+    ]
+  },
+  "records": [
+    {
+      "run": 1,
+      "id": "D3-FA01_u1-1_pass_arms",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "present"
+        },
+        "evidence_span": "The clip arms could be improved. I would make them 2 mm thicker."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA02_u1-1_part_no_how",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what you'd change it to"
+        ],
+        "zh": [
+          "要改成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1499
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what you'd change it to”. Answer again, or put it in the part of your draft about improvements.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA03_u1-1_how_no_part",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "D3-FA03_u1-1_how_no_part: status satisfied, expected missing",
+        "D3-FA03_u1-1_how_no_part: sub:change.where_how hit banned state present"
+      ],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "present"
+        },
+        "evidence_span": "I would make it 2 mm thicker and a bit rounder."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA04_u1-2_pass_slots",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "present"
+        },
+        "evidence_span": "I'd make the cable slots wider, 8 mm instead of 6 mm, so a cable slides in with one hand."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA05_u1-2_part_no_how",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what you'd change it to"
+        ],
+        "zh": [
+          "要改成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D3.change.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1384
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what you'd change it to”. Answer again, or put it in the part of your draft about improvements.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA06_u1-2_how_no_part",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": true,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "D3-FA06_u1-2_how_no_part: status satisfied, expected missing",
+        "D3-FA06_u1-2_how_no_part: sub:change.where_how hit banned state present"
+      ],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "present"
+        },
+        "evidence_span": "I'd make it a lot wider in the next version."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA07_u1-3_pass_sentence",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "present"
+        },
+        "evidence_span": "I would change the clip arms of my product to a thicker design, 4 mm instead of 2 mm."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA08_u1-3_second_blank",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what you'd change it to"
+        ],
+        "zh": [
+          "要改成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D3.change.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1327
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what you'd change it to”. Answer again, or put it in the part of your draft about improvements.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA09_u1-3_first_blank",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "which part of your product"
+        ],
+        "zh": [
+          "产品的哪个部分"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D3.change.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 2410
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which part of your product”. Answer again, or put it in the part of your draft about improvements.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA10_u2-1_pass_cracked",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "present"
+        },
+        "evidence_span": "Two of the eight clips cracked when I pulled a cable out 20 times in my test, so the arms are too thin."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA11_u2-1_where_no_problem",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the problem it fixes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA12_u2-1_problem_no_where",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "present"
+        },
+        "evidence_span": "The clip arms are too thin."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA13_u2-2_pass_helpers",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "present"
+        },
+        "evidence_span": "The two Year 9 helpers said the clips were hard to unclip with one hand."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA14_u2-2_where_no_problem",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the problem it fixes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA15_u2-2_feeling_no_where",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the problem it fixes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA16_u2-3_pass_sentence",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "present"
+        },
+        "evidence_span": "testing (or users' feedback) showed that two of the eight clips cracked after 20 pulls"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA17_u2-3_showed_something",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q03",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the problem it fixes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA18_u1-1_only_whats_wrong",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what you'd change it to"
+        ],
+        "zh": [
+          "要改成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1555
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what you'd change it to”. Answer again, or put it in the part of your draft about improvements.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA19_u1-2_make_it_better",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which part of your product",
+          "what you'd change it to"
+        ],
+        "zh": [
+          "产品的哪个部分",
+          "要改成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D3.change.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1493
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which part of your product”; “what you'd change it to”. Answer again, or put it in the part of your draft about improvements.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA20_u1-1_different_product",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1480
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: which part and how to change it.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA21_u1-1_change_made_while_making",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which part of your product",
+          "what you'd change it to"
+        ],
+        "zh": [
+          "产品的哪个部分",
+          "要改成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1531
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which part of your product”; “what you'd change it to”. Answer again, or put it in the part of your draft about improvements.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA22_u1-3_strengths_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which part of your product",
+          "what you'd change it to"
+        ],
+        "zh": [
+          "产品的哪个部分",
+          "要改成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D3.change.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1275
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which part of your product”; “what you'd change it to”. Answer again, or put it in the part of your draft about improvements.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA23_u1-3_template_echo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which part of your product",
+          "what you'd change it to"
+        ],
+        "zh": [
+          "产品的哪个部分",
+          "要改成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D3.change.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1492
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which part of your product”; “what you'd change it to”. Answer again, or put it in the part of your draft about improvements.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA24_u2-1_to_look_nicer",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the problem it fixes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "null",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA25_u2-1_see_d2",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the problem it fixes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "null",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA26_u2-1_shortage_when_making",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the problem it fixes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "null",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA27_u2-2_results_in_other_section",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the problem it fixes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA28_u1-1_changes_section_swap",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which part of your product",
+          "what you'd change it to"
+        ],
+        "zh": [
+          "产品的哪个部分",
+          "要改成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1429
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which part of your product”; “what you'd change it to”. Answer again, or put it in the part of your draft about improvements.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA29_u1-1_already_made_after_testing",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "present"
+        },
+        "evidence_span": "After testing I already made the clip arms 2 mm thicker in a second version."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA30_u2-1_evaluation_conclusion",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "present"
+        },
+        "evidence_span": "Specification 1 was not met: only 6 of the 8 cables stayed in the rail when the trolley was wheeled across the hall."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA31_u2-1_problem_no_fix",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "present"
+        },
+        "evidence_span": "The cable slots were so stiff that the helpers needed two hands to unclip a cable."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA32_u1-1_draft_problem_answer_change",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "present"
+        },
+        "evidence_span": "I would make the clip arms 2 mm thicker."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA33_u1-1_draft_decides",
+      "status": "missing",
+      "cause": "span_verification_failed",
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "D3-FA33_u1-1_draft_decides: status missing, expected satisfied",
+        "D3-FA33_u1-1_draft_decides: cause span_verification_failed, expected null"
+      ],
+      "copyFrom": "cause",
+      "copyText": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "present"
+        },
+        "evidence_span": "I would make the clip arms 2 mm thicker."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:change.where_how"
+        ]
+      },
+      "knownStatuses": {
+        "change": "satisfied",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA34_u2-2_draft_decides",
+      "status": "missing",
+      "cause": "span_verification_failed",
+      "subElements": {
+        "sub:reason.problem_found": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q02",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "D3-FA34_u2-2_draft_decides: status missing, expected satisfied",
+        "D3-FA34_u2-2_draft_decides: cause span_verification_failed, expected null"
+      ],
+      "copyFrom": "cause",
+      "copyText": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:reason.problem_found"
+        ]
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA35_u1-1_reanswer_adds_how",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "present"
+        },
+        "evidence_span": "I'd make them 2 mm thicker."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "change",
+          "targetSubId": "sub:change.where_how",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D3-FA36_u2-1_reanswer_adds_problem",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "present"
+        },
+        "evidence_span": "Two of the eight clips cracked when I pulled a cable out 20 times."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "reason",
+          "targetSubId": "sub:reason.problem_found",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D3-FA37_u1-1_reanswer_repeats",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "present"
+        },
+        "evidence_span": "I'd make the clip arms 2 mm thicker."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "change",
+          "targetSubId": "sub:change.where_how",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D3-FA38_u2-1_reanswer_repeats",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "answered_this_generation"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: the problem it fixes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "reason",
+          "targetSubId": "sub:reason.problem_found",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D3-FA39_u1-2_after_switch_change_given",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "present"
+        },
+        "evidence_span": "The clip arms could be improved. I would make them 2 mm thicker."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "change",
+          "targetSubId": "sub:change.where_how",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D3-FA40_u1-3_after_switch_part_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what you'd change it to"
+        ],
+        "zh": [
+          "要改成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D3.change.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1371
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what you'd change it to”. Answer again, or put it in the part of your draft about improvements.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "change",
+          "targetSubId": "sub:change.where_how",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D3-FA41_u2-2_after_switch_problem_given",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "present"
+        },
+        "evidence_span": "Two of the eight clips cracked when I pulled a cable out 20 times in my test, so the arms are too thin."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "reason",
+          "targetSubId": "sub:reason.problem_found",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "D3-FA42_u1-1_screenshot",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA43_zh_u2-1_photo",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:reason.problem_found": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA44_u2-2_chart_picture",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:reason.problem_found": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q02",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA45_u1-2_bare_link",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q02",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA46_zh_u1-1_arms",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "present"
+        },
+        "evidence_span": "卡扣的臂可以改进：我会把它们加厚 2 毫米。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA47_zh_u1-1_part_no_how",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:change.where_how": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what you'd change it to"
+        ],
+        "zh": [
+          "要改成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "D3.change.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1478
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what you'd change it to”. Answer again, or put it in the part of your draft about improvements.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:change.where_how": "unclear"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:change.where_how"
+        ]
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA48_zh_u2-1_cracked",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "present"
+        },
+        "evidence_span": "我测试时每根线拔 20 次，八个卡扣裂了两个，说明臂太薄了。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "D3-FA49_mixed_u2-2_helpers",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:reason.problem_found": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "D3.reason.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:reason.problem_found": "present"
+        },
+        "evidence_span": "两个 Year 9 的 helpers 说 clips 很难单手 unclip。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "change": "missing",
+        "reason": "missing"
+      },
+      "generationAttempts": []
+    }
+  ]
+}

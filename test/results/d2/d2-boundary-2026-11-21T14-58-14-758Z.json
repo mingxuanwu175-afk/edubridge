@@ -1,0 +1,701 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 33957,
+  "gates": {
+    "gateDefinition": "D2 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 1,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-D2-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "spec": "missing",
+        "evidence": "missing",
+        "verdict": "missing"
+      },
+      "subElements": {
+        "spec": {},
+        "evidence": {},
+        "verdict": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-D2-table-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "spec": "missing",
+        "evidence": "missing",
+        "verdict": "missing"
+      },
+      "subElements": {
+        "spec": {},
+        "evidence": {},
+        "verdict": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 119
+    },
+    {
+      "id": "B-D2-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "spec": "missing",
+        "evidence": "missing",
+        "verdict": "missing"
+      },
+      "subElements": {
+        "spec": {},
+        "evidence": {},
+        "verdict": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 98
+    },
+    {
+      "id": "B-D2-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "spec": "uncertain",
+        "evidence": "uncertain",
+        "verdict": "uncertain"
+      },
+      "subElements": {
+        "spec": {
+          "sub:spec.two_items_named": "absent"
+        },
+        "evidence": {
+          "sub:evidence.two_test_results": "absent"
+        },
+        "verdict": {
+          "sub:verdict.two_met_or_not": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D2",
+        "verdicts": [
+          {
+            "checkpoint_id": "spec",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:spec.two_items_named": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "evidence",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:evidence.two_test_results": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "verdict",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:verdict.two_met_or_not": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "spec",
+          "evidence",
+          "verdict"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "spec",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 104
+    },
+    {
+      "id": "B-D2-options-plus-one-line",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "spec": "missing",
+        "evidence": "missing",
+        "verdict": "missing"
+      },
+      "subElements": {
+        "spec": {
+          "sub:spec.two_items_named": "absent"
+        },
+        "evidence": {
+          "sub:evidence.two_test_results": "absent"
+        },
+        "verdict": {
+          "sub:verdict.two_met_or_not": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D2",
+        "verdicts": [
+          {
+            "checkpoint_id": "spec",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:spec.two_items_named": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:evidence.two_test_results": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "verdict",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:verdict.two_met_or_not": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "spec",
+          "evidence",
+          "verdict"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "spec",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 303
+    },
+    {
+      "id": "B-D2-ticks-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "spec": "satisfied",
+        "evidence": "missing",
+        "verdict": "satisfied"
+      },
+      "subElements": {
+        "spec": {
+          "sub:spec.two_items_named": "present"
+        },
+        "evidence": {
+          "sub:evidence.two_test_results": "absent"
+        },
+        "verdict": {
+          "sub:verdict.two_met_or_not": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D2",
+        "verdicts": [
+          {
+            "checkpoint_id": "spec",
+            "verdict": "satisfied",
+            "evidence_span": "The bag must hold a bottle, phone and wallet.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:spec.two_items_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "evidence",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:evidence.two_test_results": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "verdict",
+            "verdict": "satisfied",
+            "evidence_span": "The strap must not hurt after 30 minutes.\t\t✗",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:verdict.two_met_or_not": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "spec",
+          "verdict"
+        ],
+        "uncertain": [],
+        "missing": [
+          "evidence"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 179
+    },
+    {
+      "id": "B-D2-plan-only-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "spec": "uncertain",
+        "evidence": "uncertain",
+        "verdict": "missing"
+      },
+      "subElements": {
+        "spec": {
+          "sub:spec.two_items_named": "present"
+        },
+        "evidence": {
+          "sub:evidence.two_test_results": "absent"
+        },
+        "verdict": {
+          "sub:verdict.two_met_or_not": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D2",
+        "verdicts": [
+          {
+            "checkpoint_id": "spec",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:spec.two_items_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "evidence",
+            "verdict": "uncertain",
+            "evidence_span": "I will ask 5 people to read it",
+            "reason_code": "test_plan_not_result",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:evidence.two_test_results": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "verdict",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:verdict.two_met_or_not": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "spec",
+          "evidence"
+        ],
+        "missing": [
+          "verdict"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "evidence",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 162
+    },
+    {
+      "id": "B-D2-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "spec": "satisfied",
+        "evidence": "satisfied",
+        "verdict": "satisfied"
+      },
+      "subElements": {
+        "spec": {
+          "sub:spec.two_items_named": "present"
+        },
+        "evidence": {
+          "sub:evidence.two_test_results": "present"
+        },
+        "verdict": {
+          "sub:verdict.two_met_or_not": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D2",
+        "verdicts": [
+          {
+            "checkpoint_id": "spec",
+            "verdict": "satisfied",
+            "evidence_span": "规格一：帽檐至少七厘米宽",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:spec.two_items_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "evidence",
+            "verdict": "satisfied",
+            "evidence_span": "我用尺子量了八个地方，最窄的是七点五厘米",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:evidence.two_test_results": "present"
+            }
+          },
+          {
+            "checkpoint_id": "verdict",
+            "verdict": "satisfied",
+            "evidence_span": "只在弯腰时掉了一次，部分达到",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:verdict.two_met_or_not": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "spec",
+          "evidence",
+          "verdict"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 79
+    },
+    {
+      "id": "B-D2-whole-portfolio",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "spec": "uncertain",
+        "evidence": "uncertain",
+        "verdict": "uncertain"
+      },
+      "subElements": {
+        "spec": {
+          "sub:spec.two_items_named": "absent"
+        },
+        "evidence": {
+          "sub:evidence.two_test_results": "absent"
+        },
+        "verdict": {
+          "sub:verdict.two_met_or_not": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D2",
+        "verdicts": [
+          {
+            "checkpoint_id": "spec",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:spec.two_items_named": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "evidence",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:evidence.two_test_results": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "verdict",
+            "verdict": "uncertain",
+            "evidence_span": "Overall I think my glasses case was a success and it met my specification.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:verdict.two_met_or_not": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "spec",
+          "evidence",
+          "verdict"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "spec",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 600
+    },
+    {
+      "id": "B-D2-pptx-extraction",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "spec": "satisfied",
+        "evidence": "satisfied",
+        "verdict": "satisfied"
+      },
+      "subElements": {
+        "spec": {
+          "sub:spec.two_items_named": "present"
+        },
+        "evidence": {
+          "sub:evidence.two_test_results": "present"
+        },
+        "verdict": {
+          "sub:verdict.two_met_or_not": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D2",
+        "verdicts": [
+          {
+            "checkpoint_id": "spec",
+            "verdict": "satisfied",
+            "evidence_span": "Spins in a light wind",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:spec.two_items_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "evidence",
+            "verdict": "satisfied",
+            "evidence_span": "Spun on 3 of 4 days, hardly moved on the calm day",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:evidence.two_test_results": "present"
+            }
+          },
+          {
+            "checkpoint_id": "verdict",
+            "verdict": "satisfied",
+            "evidence_span": "Partly met",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:verdict.two_met_or_not": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "spec",
+          "evidence",
+          "verdict"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 237
+    },
+    {
+      "id": "B-D2-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "spec": "satisfied",
+        "evidence": "satisfied",
+        "verdict": "satisfied"
+      },
+      "subElements": {
+        "spec": {
+          "sub:spec.two_items_named": "present"
+        },
+        "evidence": {
+          "sub:evidence.two_test_results": "present"
+        },
+        "verdict": {
+          "sub:verdict.two_met_or_not": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D2",
+        "verdicts": [
+          {
+            "checkpoint_id": "spec",
+            "verdict": "satisfied",
+            "evidence_span": "1. Accurate to within 2 jumps in 100",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:spec.two_items_named": "present"
+            }
+          },
+          {
+            "checkpoint_id": "evidence",
+            "verdict": "satisfied",
+            "evidence_span": "5 testers did 100 jumps each. The counter read 98, 99, 100, 97 and 99, so 4 of 5 were within 2 and one was 3 off.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:evidence.two_test_results": "present"
+            }
+          },
+          {
+            "checkpoint_id": "verdict",
+            "verdict": "satisfied",
+            "evidence_span": "Mostly met. Very fast jumps sometimes miss a count.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:verdict.two_met_or_not": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "spec",
+          "evidence",
+          "verdict"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

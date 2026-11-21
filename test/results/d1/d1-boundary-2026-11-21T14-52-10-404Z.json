@@ -1,0 +1,621 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 31673,
+  "gates": {
+    "gateDefinition": "D1 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 1,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-D1-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "target": "missing",
+        "method": "missing",
+        "data": "missing"
+      },
+      "subElements": {
+        "target": {},
+        "method": {},
+        "data": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-D1-table-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "target": "missing",
+        "method": "missing",
+        "data": "missing"
+      },
+      "subElements": {
+        "target": {},
+        "method": {},
+        "data": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 62
+    },
+    {
+      "id": "B-D1-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "target": "missing",
+        "method": "missing",
+        "data": "missing"
+      },
+      "subElements": {
+        "target": {},
+        "method": {},
+        "data": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 104
+    },
+    {
+      "id": "B-D1-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "target": "uncertain",
+        "method": "uncertain",
+        "data": "uncertain"
+      },
+      "subElements": {
+        "target": {
+          "sub:target.two_spec_items": "absent"
+        },
+        "method": {
+          "sub:method.two_procedures": "absent"
+        },
+        "data": {
+          "sub:data.two_records": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "target",
+          "method",
+          "data"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 109
+    },
+    {
+      "id": "B-D1-w5h-plus-one-line",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "target": "missing",
+        "method": "missing",
+        "data": "missing"
+      },
+      "subElements": {
+        "target": {
+          "sub:target.two_spec_items": "absent"
+        },
+        "method": {
+          "sub:method.two_procedures": "absent"
+        },
+        "data": {
+          "sub:data.two_records": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "target",
+          "method",
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 161
+    },
+    {
+      "id": "B-D1-spec-list-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "target": "missing",
+        "method": "missing",
+        "data": "missing"
+      },
+      "subElements": {
+        "target": {
+          "sub:target.two_spec_items": "absent"
+        },
+        "method": {
+          "sub:method.two_procedures": "absent"
+        },
+        "data": {
+          "sub:data.two_records": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "target",
+          "method",
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 136
+    },
+    {
+      "id": "B-D1-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "target": "satisfied",
+        "method": "satisfied",
+        "data": "satisfied"
+      },
+      "subElements": {
+        "target": {
+          "sub:target.two_spec_items": "present"
+        },
+        "method": {
+          "sub:method.two_procedures": "present"
+        },
+        "data": {
+          "sub:data.two_records": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "测试一检验规格第一条杯套拿两分钟手不能烫",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "我请五个同学各拿一杯热茶记下谁觉得烫",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "我拿三种杯子量缝隙记下毫米数",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 74
+    },
+    {
+      "id": "B-D1-whole-portfolio-own-section",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "target": "uncertain",
+        "method": "uncertain",
+        "data": "uncertain"
+      },
+      "subElements": {
+        "target": {
+          "sub:target.two_spec_items": "absent"
+        },
+        "method": {
+          "sub:method.two_procedures": "absent"
+        },
+        "data": {
+          "sub:data.two_records": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "target",
+          "method",
+          "data"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 855
+    },
+    {
+      "id": "B-D1-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "target": "satisfied",
+        "method": "satisfied",
+        "data": "satisfied"
+      },
+      "subElements": {
+        "target": {
+          "sub:target.two_spec_items": "present"
+        },
+        "method": {
+          "sub:method.two_procedures": "present"
+        },
+        "data": {
+          "sub:data.two_records": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Spec 2: hold 6 cans",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "Zip it closed with 6, 7, 8 cans",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "Most cans that still close",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 267
+    },
+    {
+      "id": "B-D1-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "target": "satisfied",
+        "method": "satisfied",
+        "data": "satisfied"
+      },
+      "subElements": {
+        "target": {
+          "sub:target.two_spec_items": "present"
+        },
+        "method": {
+          "sub:method.two_procedures": "present"
+        },
+        "data": {
+          "sub:data.two_records": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 checks spec 1, the inside must reach at least 70 degrees C within one hour of full sun",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "I will set the cooker up on the camping field with an oven thermometer in the black pot and the lid closed",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "I will read the thermometer every 15 minutes for one hour and write down each temperature in degrees C",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

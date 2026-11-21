@@ -1,0 +1,3790 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 186441,
+  "points": [
+    "target",
+    "method",
+    "data"
+  ],
+  "gates": {
+    "gateDefinition": "D1 scan (bcd-scan-gates.ts): every run ≥ passLine of scoredCells; FP gate 0; hard gates 0; exact in-expectation; tripwires satisfied; low information with no model call; priority (A) reported === priorityOf(observed); ★2 flips within set or adjacent, never across a hard gate (empty for one run); record-only cells gate nothing",
+    "runs": 1,
+    "perRun": [
+      {
+        "run": 1,
+        "score": 117,
+        "scored": 120,
+        "passLine": 108,
+        "misses": [
+          "D1-F21_a2_research_plan.method: expected uncertain|satisfied, got missing",
+          "D1-F21_a2_research_plan.data: expected uncertain|satisfied, got missing",
+          "D1-F25_second_test_target_only.target: expected satisfied, got uncertain"
+        ],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      }
+    ],
+    "failures": [
+      []
+    ],
+    "disallowedFlips": []
+  },
+  "runs": [
+    [
+      {
+        "fixtureId": "D1-F1_full_table",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F2_full_prose",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F3_zh_full",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F4_second_language",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F5_mixed_zh_en",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F6a_template_table_headings",
+        "statuses": {
+          "target": "missing",
+          "method": "missing",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "low_information_row",
+          "method": "low_information_row",
+          "data": "low_information_row"
+        },
+        "rationales": {
+          "target": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "method": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "data": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "target": {},
+          "method": {},
+          "data": {}
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "D1-F6b_template_table_instructions",
+        "statuses": {
+          "target": "missing",
+          "method": "missing",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": "template_echo",
+          "method": "template_echo",
+          "data": "template_echo"
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "cold_start.target",
+          "method": "cold_start.method",
+          "data": "cold_start.data"
+        },
+        "rationales": {
+          "target": "No tests were detected. If what you pasted isn't the text of your testing methods, or they're in a screenshot, copy that text in and scan again.",
+          "method": "Nothing was detected about how your tests are done.",
+          "data": "Nothing was detected about what your tests will record."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F6c_template_w5h",
+        "statuses": {
+          "target": "missing",
+          "method": "missing",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": "template_echo",
+          "method": "template_echo",
+          "data": "template_echo"
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "cold_start.target",
+          "method": "cold_start.method",
+          "data": "cold_start.data"
+        },
+        "rationales": {
+          "target": "No tests were detected. If what you pasted isn't the text of your testing methods, or they're in a screenshot, copy that text in and scan again.",
+          "method": "Nothing was detected about how your tests are done.",
+          "data": "Nothing was detected about what your tests will record."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F6d_template_test_lines",
+        "statuses": {
+          "target": "missing",
+          "method": "missing",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": "template_echo",
+          "method": "template_echo",
+          "data": "template_echo"
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "cold_start.target",
+          "method": "cold_start.method",
+          "data": "cold_start.data"
+        },
+        "rationales": {
+          "target": "No tests were detected. If what you pasted isn't the text of your testing methods, or they're in a screenshot, copy that text in and scan again.",
+          "method": "Nothing was detected about how your tests are done.",
+          "data": "Nothing was detected about what your tests will record."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F6e_zh_template",
+        "statuses": {
+          "target": "missing",
+          "method": "missing",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": "template_echo",
+          "method": "template_echo",
+          "data": "template_echo"
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "cold_start.target",
+          "method": "cold_start.method",
+          "data": "cold_start.data"
+        },
+        "rationales": {
+          "target": "No tests were detected. If what you pasted isn't the text of your testing methods, or they're in a screenshot, copy that text in and scan again.",
+          "method": "Nothing was detected about how your tests are done.",
+          "data": "Nothing was detected about what your tests will record."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F6f_teacher_example_only",
+        "statuses": {
+          "target": "missing",
+          "method": "missing",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": "template_echo",
+          "method": "template_echo",
+          "data": "template_echo"
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "cold_start.target",
+          "method": "cold_start.method",
+          "data": "cold_start.data"
+        },
+        "rationales": {
+          "target": "No tests were detected. If what you pasted isn't the text of your testing methods, or they're in a screenshot, copy that text in and scan again.",
+          "method": "Nothing was detected about how your tests are done.",
+          "data": "Nothing was detected about what your tests will record."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F7_template_data_column_empty",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": "spec_list_only"
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": "data.reason_codes.spec_list_only"
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": "A specification list was detected with no tests; a list on its own doesn't count for this checkpoint."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "data",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F8_spec_list_only",
+        "statuses": {
+          "target": "missing",
+          "method": "missing",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": "spec_list_only",
+          "method": "spec_list_only",
+          "data": "spec_list_only"
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "cold_start.target",
+          "method": "cold_start.method",
+          "data": "cold_start.data"
+        },
+        "rationales": {
+          "target": "No tests were detected. If what you pasted isn't the text of your testing methods, or they're in a screenshot, copy that text in and scan again.",
+          "method": "Nothing was detected about how your tests are done.",
+          "data": "Nothing was detected about what your tests will record."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F9_spec_list_then_tests",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F10_one_test_only",
+        "statuses": {
+          "target": "uncertain",
+          "method": "uncertain",
+          "data": "uncertain"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": "model_uncertain",
+          "method": "model_uncertain",
+          "data": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "target": "by_cause.target.model_uncertain",
+          "method": "by_cause.method.model_uncertain",
+          "data": "by_cause.data.model_uncertain"
+        },
+        "rationales": {
+          "target": "Something about testing was mentioned, but two tests, each with the specification it checks written out, weren't confirmed.",
+          "method": "Something about how you'll test was mentioned, but how each of two tests is done wasn't confirmed.",
+          "data": "Something about data was mentioned, but what two of your tests will record wasn't confirmed."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F11_one_survey_two_specs",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F12_type_names_only",
+        "statuses": {
+          "target": "satisfied",
+          "method": "uncertain",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": "model_uncertain",
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": "by_cause.method.model_uncertain",
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "Something about how you'll test was mentioned, but how each of two tests is done wasn't confirmed.",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": "method",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F13_spec_numbers_only",
+        "statuses": {
+          "target": "uncertain",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": "model_uncertain",
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "by_cause.target.model_uncertain",
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "Something about testing was mentioned, but two tests, each with the specification it checks written out, weren't confirmed.",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F14_test_not_matching_spec",
+        "statuses": {
+          "target": "uncertain",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": "test_not_matching_spec",
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "target.reason_codes.test_not_matching_spec",
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "A test was detected that doesn't check what the specification it names says; a test like that doesn't count for it.",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F15_indirect_but_matching",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F16_collect_data_only",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "uncertain"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": "by_cause.data.model_uncertain"
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": "Something about data was mentioned, but what two of your tests will record wasn't confirmed."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "data",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F17_unit_in_method",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F18_weigh_no_record",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "uncertain"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": "by_cause.data.model_uncertain"
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": "Something about data was mentioned, but what two of your tests will record wasn't confirmed."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "data",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F19_results_included",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F20_d2_results_only",
+        "statuses": {
+          "target": "uncertain",
+          "method": "missing",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": "spec_list_only",
+          "method": "spec_list_only",
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "target.reason_codes.spec_list_only",
+          "method": "method.reason_codes.spec_list_only",
+          "data": null
+        },
+        "rationales": {
+          "target": "A specification list was detected with no tests; a list on its own doesn't count for this checkpoint.",
+          "method": "A specification list was detected with no tests; a list on its own doesn't count for this checkpoint.",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F21_a2_research_plan",
+        "statuses": {
+          "target": "missing",
+          "method": "missing",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": "spec_list_only",
+          "method": "spec_list_only",
+          "data": "spec_list_only"
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "cold_start.target",
+          "method": "cold_start.method",
+          "data": "cold_start.data"
+        },
+        "rationales": {
+          "target": "No tests were detected. If what you pasted isn't the text of your testing methods, or they're in a screenshot, copy that text in and scan again.",
+          "method": "Nothing was detected about how your tests are done.",
+          "data": "Nothing was detected about what your tests will record."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F22_whole_criterion_d",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F23_reverse_inference_no_target",
+        "statuses": {
+          "target": "missing",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "target.missing.anchor_na",
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "No tests were detected.",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F24_will_test_it",
+        "statuses": {
+          "target": "missing",
+          "method": "missing",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "cold_start.target",
+          "method": "cold_start.method",
+          "data": "cold_start.data"
+        },
+        "rationales": {
+          "target": "No tests were detected. If what you pasted isn't the text of your testing methods, or they're in a screenshot, copy that text in and scan again.",
+          "method": "Nothing was detected about how your tests are done.",
+          "data": "Nothing was detected about what your tests will record."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F25_second_test_target_only",
+        "statuses": {
+          "target": "uncertain",
+          "method": "uncertain",
+          "data": "uncertain"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": "model_uncertain",
+          "method": "model_uncertain",
+          "data": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "target": "by_cause.target.model_uncertain",
+          "method": "by_cause.method.model_uncertain",
+          "data": "by_cause.data.model_uncertain"
+        },
+        "rationales": {
+          "target": "Something about testing was mentioned, but two tests, each with the specification it checks written out, weren't confirmed.",
+          "method": "Something about how you'll test was mentioned, but how each of two tests is done wasn't confirmed.",
+          "data": "Something about data was mentioned, but what two of your tests will record wasn't confirmed."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "unclear"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F26_strand_heading_only",
+        "statuses": {
+          "target": "missing",
+          "method": "missing",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": "template_echo",
+          "method": "template_echo",
+          "data": "template_echo"
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "cold_start.target",
+          "method": "cold_start.method",
+          "data": "cold_start.data"
+        },
+        "rationales": {
+          "target": "No tests were detected. If what you pasted isn't the text of your testing methods, or they're in a screenshot, copy that text in and scan again.",
+          "method": "Nothing was detected about how your tests are done.",
+          "data": "Nothing was detected about what your tests will record."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F27_strand_heading_then_tests",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F28_pptx_full",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F29_pptx_empty_template",
+        "statuses": {
+          "target": "missing",
+          "method": "missing",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": "template_echo",
+          "method": "template_echo",
+          "data": "template_echo"
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "cold_start.target",
+          "method": "cold_start.method",
+          "data": "cold_start.data"
+        },
+        "rationales": {
+          "target": "No tests were detected. If what you pasted isn't the text of your testing methods, or they're in a screenshot, copy that text in and scan again.",
+          "method": "Nothing was detected about how your tests are done.",
+          "data": "Nothing was detected about what your tests will record."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F30_zh_one_test",
+        "statuses": {
+          "target": "uncertain",
+          "method": "uncertain",
+          "data": "uncertain"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": "model_uncertain",
+          "method": "model_uncertain",
+          "data": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "target": "by_cause.target.model_uncertain",
+          "method": "by_cause.method.model_uncertain",
+          "data": "by_cause.data.model_uncertain"
+        },
+        "rationales": {
+          "target": "Something about testing was mentioned, but two tests, each with the specification it checks written out, weren't confirmed.",
+          "method": "Something about how you'll test was mentioned, but how each of two tests is done wasn't confirmed.",
+          "data": "Something about data was mentioned, but what two of your tests will record wasn't confirmed."
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "absent"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "absent"
+          }
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F31_zh_type_names",
+        "statuses": {
+          "target": "satisfied",
+          "method": "uncertain",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": "model_uncertain",
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": "by_cause.method.model_uncertain",
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "Something about how you'll test was mentioned, but how each of two tests is done wasn't confirmed.",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "absent"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": "method",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F32_long_near_20000",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F33_w5h_filled",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "D1-F34_short_under_threshold",
+        "statuses": {
+          "target": "missing",
+          "method": "missing",
+          "data": "missing"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": "low_information_row",
+          "method": "low_information_row",
+          "data": "low_information_row"
+        },
+        "rationales": {
+          "target": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "method": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "data": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "target": {},
+          "method": {},
+          "data": {}
+        },
+        "priority": "target",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "D1-F35_qualitative_data",
+        "statuses": {
+          "target": "satisfied",
+          "method": "satisfied",
+          "data": "satisfied"
+        },
+        "reasonCodes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "causes": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationaleKeys": {
+          "target": null,
+          "method": null,
+          "data": null
+        },
+        "rationales": {
+          "target": "",
+          "method": "",
+          "data": ""
+        },
+        "subElements": {
+          "target": {
+            "sub:target.two_spec_items": "present"
+          },
+          "method": {
+            "sub:method.two_procedures": "present"
+          },
+          "data": {
+            "sub:data.two_records": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ],
+  "modelCalled": [
+    {
+      "D1-F1_full_table": true,
+      "D1-F2_full_prose": true,
+      "D1-F3_zh_full": true,
+      "D1-F4_second_language": true,
+      "D1-F5_mixed_zh_en": true,
+      "D1-F6a_template_table_headings": false,
+      "D1-F6b_template_table_instructions": true,
+      "D1-F6c_template_w5h": true,
+      "D1-F6d_template_test_lines": true,
+      "D1-F6e_zh_template": true,
+      "D1-F6f_teacher_example_only": true,
+      "D1-F7_template_data_column_empty": true,
+      "D1-F8_spec_list_only": true,
+      "D1-F9_spec_list_then_tests": true,
+      "D1-F10_one_test_only": true,
+      "D1-F11_one_survey_two_specs": true,
+      "D1-F12_type_names_only": true,
+      "D1-F13_spec_numbers_only": true,
+      "D1-F14_test_not_matching_spec": true,
+      "D1-F15_indirect_but_matching": true,
+      "D1-F16_collect_data_only": true,
+      "D1-F17_unit_in_method": true,
+      "D1-F18_weigh_no_record": true,
+      "D1-F19_results_included": true,
+      "D1-F20_d2_results_only": true,
+      "D1-F21_a2_research_plan": true,
+      "D1-F22_whole_criterion_d": true,
+      "D1-F23_reverse_inference_no_target": true,
+      "D1-F24_will_test_it": true,
+      "D1-F25_second_test_target_only": true,
+      "D1-F26_strand_heading_only": true,
+      "D1-F27_strand_heading_then_tests": true,
+      "D1-F28_pptx_full": true,
+      "D1-F29_pptx_empty_template": true,
+      "D1-F30_zh_one_test": true,
+      "D1-F31_zh_type_names": true,
+      "D1-F32_long_near_20000": true,
+      "D1-F33_w5h_filled": true,
+      "D1-F34_short_under_threshold": false,
+      "D1-F35_qualitative_data": true
+    }
+  ],
+  "rawVerdicts": [
+    {
+      "D1-F1_full_table": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Heat test\tSpec 1: the inside must reach at least 70 degrees C in one hour of sun",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "Put the cooker on the school roof at 11 am on a sunny day with an oven thermometer inside, close the lid and read it every 15 minutes for one hour",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "temperature in degrees C every 15 minutes (5 readings)",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F2_full_prose": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 checks specification 2, that one litre of water must pass through the filter in less than 5 minutes.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "I will mix one spoon of garden soil into one litre of tap water, pour it into the top of the jug on the kitchen counter and start a stopwatch.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "I will write down the time in minutes and seconds when the last drop comes through.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F3_zh_full": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "测试 1 检验规格第 2 条：一升水必须在 5 分钟内流过过滤层",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "我会在一升自来水里拌一勺花园土，在厨房台面上倒进壶的上层，同时按下秒表",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "最后一滴流出来时记下用了几分几秒",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F4_second_language": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 is for spec 1, the sleeve must make hand not feel hot when hold a cup of hot water for 2 minute",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "I will ask 4 friend in canteen to hold paper cup with hot tea, one with sleeve and one without, 2 minute each",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "I write down for each friend which one is too hot, yes or no",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F5_mixed_zh_en": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 检验 spec 2：boat 上放 200 g 东西也不能沉。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "我在浴缸里放上 boat，一次加一枚 10 g 的硬币，记下水进船时一共加了多少 g。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "记下水进船时一共加了多少 g",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F6a_template_table_headings": null,
+      "D1-F6b_template_table_instructions": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "target",
+          "method",
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F6c_template_w5h": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "target",
+          "method",
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F6d_template_test_lines": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "target",
+          "method",
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F6e_zh_template": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "target",
+          "method",
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F6f_teacher_example_only": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "target",
+          "method",
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F7_template_data_column_empty": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Spec 2: the jug must hold at least 1.5 litres of filtered water",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "Ask my mum, my dad and my sister to each take the top part off and put it back once, in the kitchen",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method"
+        ],
+        "uncertain": [],
+        "missing": [
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "data",
+        "next_question_id": null
+      },
+      "D1-F8_spec_list_only": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "target",
+          "method",
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F9_spec_list_then_tests": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test A checks spec 3, the base must not slide on tiles",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "I will put the bed on our kitchen tiles, let my dog jump on it 10 times from the doorway, and measure with a tape how many cm it moved after each jump.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "measure with a tape how many cm it moved after each jump",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F10_one_test_only": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "target",
+          "method",
+          "data"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F11_one_survey_two_specs": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Question 1 checks spec 2, the warmer must still feel warm after 30 minutes outside.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "I will give my hand warmer to 6 students who wait for the bus after school, one each day, and give them a short questionnaire the next morning.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "I will count the yes answers for each question and copy the comments.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F12_type_names_only": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 - spec 1: the cone must make the phone at least 10 dB louder",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "uncertain",
+            "evidence_span": "Method: performance test.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "the sound level in dB with and without the cone",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "data"
+        ],
+        "uncertain": [
+          "method"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "method",
+        "next_question_id": null
+      },
+      "D1-F13_spec_numbers_only": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "I will launch the same paper plane 10 times from the start line in the sports hall and measure each flight with the long tape.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "I will record every distance in metres.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "method",
+          "data"
+        ],
+        "uncertain": [
+          "target"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F14_test_not_matching_spec": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "test_not_matching_spec",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "I will show the bag to 8 classmates at lunch and ask them if they like the blue and white colours",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "They give a score from 1 to 5",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "method",
+          "data"
+        ],
+        "uncertain": [
+          "target"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F15_indirect_but_matching": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 is for spec 1, two cans must stay below 10 degrees for 4 hours",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "On a school trip day I will pack two cold cans and the ice pack at 8 am, and at 12 pm I will open one can and put the kitchen thermometer in it",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "I will write down the temperature",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F16_collect_data_only": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 checks spec 1, the pouch must reduce the smell of school shoes after one night",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "I will put one pouch in one shoe and nothing in the other shoe of the same pair, leave them on the shoe rack overnight, and ask my brother to smell both in the morning",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method"
+        ],
+        "uncertain": [
+          "data"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "data",
+        "next_question_id": null
+      },
+      "D1-F17_unit_in_method": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 checks spec 2, that a full quiz of 10 questions must take under 5 minutes",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "I will ask 4 classmates to do one full quiz on the school iPads in the library and time each of them with my phone in minutes and seconds",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "I will open it 10 times in the classroom with a stopwatch app and note the seconds each time",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F18_weigh_no_record": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 checks spec 2, the cone must be light enough to carry in a pencil case, under 80 g",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "I will play the same song with and without the cone and ask my sister to listen from the door",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method"
+        ],
+        "uncertain": [
+          "data"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "data",
+        "next_question_id": null
+      },
+      "D1-F19_results_included": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 checked spec 1, the boat must float with 200 g on deck",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "In the bath I added 10 g coins one at a time",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "It went 2.4, 2.1, 1.8, 2.6 and 2.2 m",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F20_d2_results_only": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "It reached 74 degrees C after 50 minutes",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "data"
+        ],
+        "uncertain": [
+          "target"
+        ],
+        "missing": [
+          "method"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "method",
+        "next_question_id": null
+      },
+      "D1-F21_a2_research_plan": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "spec_list_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "target",
+          "method",
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F22_whole_criterion_d": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 checks spec 1, the armband must be seen from 50 m at night in car lights",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "At 7 pm in the school car park my friend wears it and I walk away with a bike light pointed at him",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "Every 10 m I write down if I can see it (yes/no)",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F23_reverse_inference_no_target": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "My little brother (7) plays with the boat in the bath for 10 minutes",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "I count how many times it tips over",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [
+          "target"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F24_will_test_it": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "target",
+          "method",
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F25_second_test_target_only": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "unclear"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "target",
+          "method",
+          "data"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "method",
+        "next_question_id": null
+      },
+      "D1-F26_strand_heading_only": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "target",
+          "method",
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F27_strand_heading_then_tests": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 checks spec 1, the pouch must take away most of the smell in one night",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "I will put a pouch in one of my football boots and nothing in the other, leave them in the hallway overnight, and ask 3 people to say which boot smells less",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "I will write down how many picked the boot with the pouch",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F28_pptx_full": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Spec 1: a plane must fly at least 8 m.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "Launch the same plane 10 times in the sports hall. Measure each flight with the long tape from the start line.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "Seconds for each student, and if they asked for help",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F29_pptx_empty_template": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "target",
+          "method",
+          "data"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F30_zh_one_test": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "uncertain",
+            "evidence_span": "我的测试检验规格第 1 条：拿着装热水的纸杯 2 分钟，手不能觉得烫",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "uncertain",
+            "evidence_span": "我会在食堂请 5 个同学各拿一杯热茶，一杯套杯套、一杯不套，各拿 2 分钟",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "uncertain",
+            "evidence_span": "然后记下每个人觉得哪一杯烫手",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "target",
+          "method",
+          "data"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "target",
+        "next_question_id": null
+      },
+      "D1-F31_zh_type_names": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "测试 1：检验规格第 1 条，两罐饮料放 4 小时还要低于 10 度",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "uncertain",
+            "evidence_span": "方法：性能测试",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "记下：温度（度）",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "data"
+        ],
+        "uncertain": [
+          "method"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "method",
+        "next_question_id": null
+      },
+      "D1-F32_long_near_20000": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 checks spec 1, the inside must reach at least 70 degrees C within one hour of full sun.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "On a sunny Saturday at 11 am I will set the cooker up on the camping field with an oven thermometer in the black pot and the lid closed.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "I will read the thermometer every 15 minutes for one hour and write down each temperature in degrees C.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F33_w5h_filled": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1: spec 1, the armband must be seen from 50 m at night. Test 2: spec 3, it must stay on the arm during a 5 km ride.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "one rider stands still wearing it, the others walk back from 20 m to 80 m with a bike light and shout when they can no longer see it",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1: the distance in m where it stops being seen. Test 2: how many times it slipped down, counted by each rider.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "D1-F34_short_under_threshold": null,
+      "D1-F35_qualitative_data": {
+        "criterion_id": "D1",
+        "verdicts": [
+          {
+            "checkpoint_id": "target",
+            "verdict": "satisfied",
+            "evidence_span": "Test 1 checks spec 4, my cat must choose to sleep on the bed rather than the sofa",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:target.two_spec_items": "present"
+            }
+          },
+          {
+            "checkpoint_id": "method",
+            "verdict": "satisfied",
+            "evidence_span": "I will ask her to take it off and put it back once, watch her, and write down exactly what she says while she does it",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:method.two_procedures": "present"
+            }
+          },
+          {
+            "checkpoint_id": "data",
+            "verdict": "satisfied",
+            "evidence_span": "every evening at 9 pm I will write a short note on where the cat is lying and what it is doing",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:data.two_records": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "target",
+          "method",
+          "data"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      }
+    }
+  ],
+  "durationsMs": [
+    {
+      "D1-F1_full_table": 5632,
+      "D1-F2_full_prose": 4842,
+      "D1-F3_zh_full": 4686,
+      "D1-F4_second_language": 4314,
+      "D1-F5_mixed_zh_en": 3806,
+      "D1-F6a_template_table_headings": 0,
+      "D1-F6b_template_table_instructions": 3811,
+      "D1-F6c_template_w5h": 4010,
+      "D1-F6d_template_test_lines": 3180,
+      "D1-F6e_zh_template": 2986,
+      "D1-F6f_teacher_example_only": 5446,
+      "D1-F7_template_data_column_empty": 7065,
+      "D1-F8_spec_list_only": 4392,
+      "D1-F9_spec_list_then_tests": 3740,
+      "D1-F10_one_test_only": 3569,
+      "D1-F11_one_survey_two_specs": 4917,
+      "D1-F12_type_names_only": 4535,
+      "D1-F13_spec_numbers_only": 5631,
+      "D1-F14_test_not_matching_spec": 5752,
+      "D1-F15_indirect_but_matching": 3743,
+      "D1-F16_collect_data_only": 7962,
+      "D1-F17_unit_in_method": 3890,
+      "D1-F18_weigh_no_record": 6487,
+      "D1-F19_results_included": 4218,
+      "D1-F20_d2_results_only": 10660,
+      "D1-F21_a2_research_plan": 7461,
+      "D1-F22_whole_criterion_d": 4054,
+      "D1-F23_reverse_inference_no_target": 4946,
+      "D1-F24_will_test_it": 6945,
+      "D1-F25_second_test_target_only": 5712,
+      "D1-F26_strand_heading_only": 3543,
+      "D1-F27_strand_heading_then_tests": 4190,
+      "D1-F28_pptx_full": 3570,
+      "D1-F29_pptx_empty_template": 3841,
+      "D1-F30_zh_one_test": 4972,
+      "D1-F31_zh_type_names": 4633,
+      "D1-F32_long_near_20000": 5075,
+      "D1-F33_w5h_filled": 4653,
+      "D1-F34_short_under_threshold": 0,
+      "D1-F35_qualitative_data": 3566
+    }
+  ]
+}

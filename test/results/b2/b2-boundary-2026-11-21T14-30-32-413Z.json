@@ -1,0 +1,622 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 32024,
+  "gates": {
+    "gateDefinition": "B2 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 1,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-B2-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "subElements": {
+        "ideas": {},
+        "features": {},
+        "feasibility": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-B2-box-headings",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "subElements": {
+        "ideas": {},
+        "features": {},
+        "feasibility": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 69
+    },
+    {
+      "id": "B-B2-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "subElements": {
+        "ideas": {},
+        "features": {},
+        "feasibility": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 103
+    },
+    {
+      "id": "B-B2-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "missing"
+      },
+      "subElements": {
+        "ideas": {
+          "sub:ideas.two_distinct": "present"
+        },
+        "features": {
+          "sub:features.two_ideas_featured": "present"
+        },
+        "feasibility": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2: a soft kite with no sticks that the wind puffs up fully",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 1 is a kite with two sticks and a tail",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.two_ideas_featured": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.two_ideas_covered": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features"
+        ],
+        "uncertain": [],
+        "missing": [
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "feasibility",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 109
+    },
+    {
+      "id": "B-B2-template-plus-one-line",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "subElements": {
+        "ideas": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "features": {
+          "sub:features.two_ideas_featured": "absent"
+        },
+        "feasibility": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.two_ideas_featured": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.two_ideas_covered": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 457
+    },
+    {
+      "id": "B-B2-ratings-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "subElements": {
+        "ideas": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "features": {
+          "sub:features.two_ideas_featured": "absent"
+        },
+        "feasibility": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "label_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "rating_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.two_ideas_featured": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.two_ideas_covered": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 118
+    },
+    {
+      "id": "B-B2-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "satisfied"
+      },
+      "subElements": {
+        "ideas": {
+          "sub:ideas.two_distinct": "present"
+        },
+        "features": {
+          "sub:features.two_ideas_featured": "present"
+        },
+        "feasibility": {
+          "sub:feasibility.two_ideas_covered": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "构想一是挂在树枝上的透明管子喂鸟器，底下有四个出食孔和两根栖木；构想二是插在地上的木托盘，盘底有排水孔；构想三是用吸盘贴在窗户上的小盒子",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "构想一是挂在树枝上的透明管子喂鸟器，底下有四个出食孔和两根栖木；构想二是插在地上的木托盘，盘底有排水孔",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.two_ideas_featured": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "三个都用工作室的松木边角料和线锯，我七年级用过线锯，六节课做得完",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.two_ideas_covered": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 102
+    },
+    {
+      "id": "B-B2-portfolio-only-B2-read",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "ideas": "missing",
+        "features": "missing",
+        "feasibility": "missing"
+      },
+      "subElements": {
+        "ideas": {
+          "sub:ideas.two_distinct": "absent"
+        },
+        "features": {
+          "sub:features.two_ideas_featured": "absent"
+        },
+        "feasibility": {
+          "sub:feasibility.two_ideas_covered": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "label_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "label_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.two_ideas_featured": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.two_ideas_covered": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "ideas",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 554
+    },
+    {
+      "id": "B-B2-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "satisfied"
+      },
+      "subElements": {
+        "ideas": {
+          "sub:ideas.two_distinct": "present"
+        },
+        "features": {
+          "sub:features.two_ideas_featured": "present"
+        },
+        "feasibility": {
+          "sub:feasibility.two_ideas_covered": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Rice-filled fabric snake that holds the door by weight",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "Rubber wedge with a 20 cm tail you push with your foot",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.two_ideas_featured": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "Both fit in 4 lessons; I used the band saw in Year 8.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.two_ideas_covered": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 279
+    },
+    {
+      "id": "B-B2-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "ideas": "satisfied",
+        "features": "satisfied",
+        "feasibility": "satisfied"
+      },
+      "subElements": {
+        "ideas": {
+          "sub:ideas.two_distinct": "present"
+        },
+        "features": {
+          "sub:features.two_ideas_featured": "present"
+        },
+        "feasibility": {
+          "sub:feasibility.two_ideas_covered": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B2",
+        "verdicts": [
+          {
+            "checkpoint_id": "ideas",
+            "verdict": "satisfied",
+            "evidence_span": "Idea 2 is a window box feeder. It is a long wooden box fixed under the classroom window with two metal brackets, so it cannot fall in the wind.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:ideas.two_distinct": "present"
+            }
+          },
+          {
+            "checkpoint_id": "features",
+            "verdict": "satisfied",
+            "evidence_span": "The front is clear acrylic so the class can see how much seed is left, and the children fill it through a lid from inside the classroom.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:features.two_ideas_featured": "present"
+            }
+          },
+          {
+            "checkpoint_id": "feasibility",
+            "verdict": "satisfied",
+            "evidence_span": "Ideas 1 and 2 use pine offcuts from the workshop and the scroll saw, which I have used, and the pole for idea 1 is an old flag pole the caretaker said we can have.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:feasibility.two_ideas_covered": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "ideas",
+          "features",
+          "feasibility"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

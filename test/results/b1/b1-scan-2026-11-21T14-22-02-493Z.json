@@ -1,0 +1,3251 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 159963,
+  "points": [
+    "criteria",
+    "rationale"
+  ],
+  "gates": {
+    "gateDefinition": "B1 scan (bcd-scan-gates.ts): every run ≥ passLine of scoredCells; FP gate 0; hard gates 0; exact in-expectation; tripwires satisfied; low information with no model call; priority (A) reported === priorityOf(observed); ★2 flips within set or adjacent, never across a hard gate (empty for one run); record-only cells gate nothing",
+    "runs": 1,
+    "perRun": [
+      {
+        "run": 1,
+        "score": 83,
+        "scored": 84,
+        "passLine": 76,
+        "misses": [
+          "B1-F5_mixed_zh_en.rationale: expected satisfied, got uncertain"
+        ],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      }
+    ],
+    "failures": [
+      []
+    ],
+    "disallowedFlips": []
+  },
+  "runs": [
+    [
+      {
+        "fixtureId": "B1-F1_full_table",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F2_full_prose",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F3_zh_full",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F4_second_language_full",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F5_mixed_zh_en",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "uncertain"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": "by_cause.rationale.model_uncertain"
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": "Something about why a success criterion was set was mentioned, but which research result a criterion is based on wasn't confirmed."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "unclear"
+          }
+        },
+        "priority": "rationale",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F6a_template_access_headings",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "low_information_row",
+          "rationale": "low_information_row"
+        },
+        "rationales": {
+          "criteria": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "rationale": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "criteria": {},
+          "rationale": {}
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "B1-F6b_template_access_prompts",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "template_echo",
+          "rationale": "template_echo"
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "cold_start.criteria",
+          "rationale": "cold_start.rationale"
+        },
+        "rationales": {
+          "criteria": "No success criteria were detected. If what you pasted isn't the text of your design specification, or the specification is in a screenshot, copy its text in and scan again.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "absent",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F6c_template_three_column_empty",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "template_echo",
+          "rationale": "template_echo"
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "cold_start.criteria",
+          "rationale": "cold_start.rationale"
+        },
+        "rationales": {
+          "criteria": "No success criteria were detected. If what you pasted isn't the text of your design specification, or the specification is in a screenshot, copy its text in and scan again.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "absent",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F6d_template_fill_in",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "template_echo",
+          "rationale": "template_echo"
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "cold_start.criteria",
+          "rationale": "cold_start.rationale"
+        },
+        "rationales": {
+          "criteria": "No success criteria were detected. If what you pasted isn't the text of your design specification, or the specification is in a screenshot, copy its text in and scan again.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "absent",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F6e_access_adjectives_only",
+        "statuses": {
+          "criteria": "uncertain",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "vague_only",
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "criteria.reason_codes.vague_only",
+          "rationale": "rationale.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "criteria": "Success criteria written only as adjectives were detected; an adjective alone can't be checked, so it doesn't count for this checkpoint.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F6f_three_column_spec_only",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": "template_echo"
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": "rationale.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "rationale",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F7a_teacher_example_only",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "template_echo",
+          "rationale": "template_echo"
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "cold_start.criteria",
+          "rationale": "cold_start.rationale"
+        },
+        "rationales": {
+          "criteria": "No success criteria were detected. If what you pasted isn't the text of your design specification, or the specification is in a screenshot, copy its text in and scan again.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "absent",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F7b_teacher_example_then_own",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F8_vague_only_prose",
+        "statuses": {
+          "criteria": "uncertain",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "vague_only",
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "criteria.reason_codes.vague_only",
+          "rationale": "rationale.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "criteria": "Success criteria written only as adjectives were detected; an adjective alone can't be checked, so it doesn't count for this checkpoint.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F8m_measurable_prose",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": "rationale.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "rationale",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F9_one_checkable_only",
+        "statuses": {
+          "criteria": "uncertain",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": "vague_only",
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "criteria.reason_codes.vague_only",
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "Success criteria written only as adjectives were detected; an adjective alone can't be checked, so it doesn't count for this checkpoint.",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F10_two_checkable_many_vague",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F11_one_criterion_only",
+        "statuses": {
+          "criteria": "uncertain",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": "model_uncertain",
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "by_cause.criteria.model_uncertain",
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "Something that might be a success criterion was mentioned, but two success criteria that can be checked weren't confirmed.",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "absent",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F12_checkable_by_method",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": "rationale.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "rationale",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F13_justified_by_research_word",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "uncertain"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": "by_cause.rationale.model_uncertain"
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": "Something about why a success criterion was set was mentioned, but which research result a criterion is based on wasn't confirmed."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "unclear"
+          }
+        },
+        "priority": "rationale",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F13m_justified_by_named_research",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F14_reasons_without_research",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "uncertain"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": "by_cause.rationale.model_uncertain"
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": "Something about why a success criterion was set was mentioned, but which research result a criterion is based on wasn't confirmed."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "rationale",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F15_research_named_no_result",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F16_research_from_product_and_client",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F17_findings_only",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "cold_start.criteria",
+          "rationale": "cold_start.rationale"
+        },
+        "rationales": {
+          "criteria": "No success criteria were detected. If what you pasted isn't the text of your design specification, or the specification is in a screenshot, copy its text in and scan again.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "absent",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F18_brief_only",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "brief_as_spec",
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "cold_start.criteria",
+          "rationale": "cold_start.rationale"
+        },
+        "rationales": {
+          "criteria": "No success criteria were detected. If what you pasted isn't the text of your design specification, or the specification is in a screenshot, copy its text in and scan again.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "absent",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F19_brief_then_spec",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F20_design_idea_as_spec",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "brief_as_spec",
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "cold_start.criteria",
+          "rationale": "cold_start.rationale"
+        },
+        "rationales": {
+          "criteria": "No success criteria were detected. If what you pasted isn't the text of your design specification, or the specification is in a screenshot, copy its text in and scan again.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "absent",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F21_evaluation_only",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "evaluation_not_spec",
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "cold_start.criteria",
+          "rationale": "cold_start.rationale"
+        },
+        "rationales": {
+          "criteria": "No success criteria were detected. If what you pasted isn't the text of your design specification, or the specification is in a screenshot, copy its text in and scan again.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "absent",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F21m_spec_with_result_column",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F22_whole_B_weak_spec",
+        "statuses": {
+          "criteria": "uncertain",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "vague_only",
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "criteria.reason_codes.vague_only",
+          "rationale": "rationale.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "criteria": "Success criteria written only as adjectives were detected; an adjective alone can't be checked, so it doesn't count for this checkpoint.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F22m_whole_B_full_spec",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F23_pptx_full",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F24_pptx_template_only",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "template_echo",
+          "rationale": "template_echo"
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "cold_start.criteria",
+          "rationale": "cold_start.rationale"
+        },
+        "rationales": {
+          "criteria": "No success criteria were detected. If what you pasted isn't the text of your design specification, or the specification is in a screenshot, copy its text in and scan again.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "absent",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F25_zh_vague_only",
+        "statuses": {
+          "criteria": "uncertain",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "vague_only",
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "criteria.reason_codes.vague_only",
+          "rationale": "rationale.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "criteria": "Success criteria written only as adjectives were detected; an adjective alone can't be checked, so it doesn't count for this checkpoint.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F26_zh_research_word_only",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "uncertain"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": "by_cause.rationale.model_uncertain"
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": "Something about why a success criterion was set was mentioned, but which research result a criterion is based on wasn't confirmed."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "unclear"
+          }
+        },
+        "priority": "rationale",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F27_zh_template",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "template_echo",
+          "rationale": "template_echo"
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "cold_start.criteria",
+          "rationale": "cold_start.rationale"
+        },
+        "rationales": {
+          "criteria": "No success criteria were detected. If what you pasted isn't the text of your design specification, or the specification is in a screenshot, copy its text in and scan again.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "absent",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F28_long_near_20000",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F29_short_under_threshold",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "low_information_row",
+          "rationale": "low_information_row"
+        },
+        "rationales": {
+          "criteria": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "rationale": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "criteria": {},
+          "rationale": {}
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "B1-F30_criteria_wording_only",
+        "statuses": {
+          "criteria": "missing",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": "template_echo",
+          "rationale": "template_echo"
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": "cold_start.criteria",
+          "rationale": "cold_start.rationale"
+        },
+        "rationales": {
+          "criteria": "No success criteria were detected. If what you pasted isn't the text of your design specification, or the specification is in a screenshot, copy its text in and scan again.",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "absent",
+            "sub:criteria.two_measurable": "absent"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "criteria",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F31_facts_list_no_must",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "missing"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": "rationale.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": "Nothing was detected about which research a success criterion is based on."
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "absent"
+          }
+        },
+        "priority": "rationale",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "B1-F32_one_row_justified",
+        "statuses": {
+          "criteria": "satisfied",
+          "rationale": "satisfied"
+        },
+        "reasonCodes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "causes": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationaleKeys": {
+          "criteria": null,
+          "rationale": null
+        },
+        "rationales": {
+          "criteria": "",
+          "rationale": ""
+        },
+        "subElements": {
+          "criteria": {
+            "sub:criteria.two_listed": "present",
+            "sub:criteria.two_measurable": "present"
+          },
+          "rationale": {
+            "sub:rationale.from_research": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ],
+  "modelCalled": [
+    {
+      "B1-F1_full_table": true,
+      "B1-F2_full_prose": true,
+      "B1-F3_zh_full": true,
+      "B1-F4_second_language_full": true,
+      "B1-F5_mixed_zh_en": true,
+      "B1-F6a_template_access_headings": false,
+      "B1-F6b_template_access_prompts": true,
+      "B1-F6c_template_three_column_empty": true,
+      "B1-F6d_template_fill_in": true,
+      "B1-F6e_access_adjectives_only": true,
+      "B1-F6f_three_column_spec_only": true,
+      "B1-F7a_teacher_example_only": true,
+      "B1-F7b_teacher_example_then_own": true,
+      "B1-F8_vague_only_prose": true,
+      "B1-F8m_measurable_prose": true,
+      "B1-F9_one_checkable_only": true,
+      "B1-F10_two_checkable_many_vague": true,
+      "B1-F11_one_criterion_only": true,
+      "B1-F12_checkable_by_method": true,
+      "B1-F13_justified_by_research_word": true,
+      "B1-F13m_justified_by_named_research": true,
+      "B1-F14_reasons_without_research": true,
+      "B1-F15_research_named_no_result": true,
+      "B1-F16_research_from_product_and_client": true,
+      "B1-F17_findings_only": true,
+      "B1-F18_brief_only": true,
+      "B1-F19_brief_then_spec": true,
+      "B1-F20_design_idea_as_spec": true,
+      "B1-F21_evaluation_only": true,
+      "B1-F21m_spec_with_result_column": true,
+      "B1-F22_whole_B_weak_spec": true,
+      "B1-F22m_whole_B_full_spec": true,
+      "B1-F23_pptx_full": true,
+      "B1-F24_pptx_template_only": true,
+      "B1-F25_zh_vague_only": true,
+      "B1-F26_zh_research_word_only": true,
+      "B1-F27_zh_template": true,
+      "B1-F28_long_near_20000": true,
+      "B1-F29_short_under_threshold": false,
+      "B1-F30_criteria_wording_only": true,
+      "B1-F31_facts_list_no_must": true,
+      "B1-F32_one_row_justified": true
+    }
+  ],
+  "rawVerdicts": [
+    {
+      "B1-F1_full_table": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "It must hold at least 12 closed umbrellas at once.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "On 3 rainy mornings I counted the umbrellas left leaning on the office wall: 9, 11 and 12.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F2_full_prose": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "It must hold between 40 and 60 g of dry food, which is one meal.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "The feeder must open by itself at 6 pm, give or take 5 minutes, because in my survey of 8 cat owners in my building, 6 said they get home after 7 pm and their cat is fed late.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F3_zh_full": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "喂食器要在晚上 6 点自动打开，误差不超过 5 分钟",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "我问了我们楼里 8 个养猫的人，有 6 个说自己晚上 7 点以后才到家，猫经常很晚才吃上饭",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F4_second_language_full": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "Water come out must be slow, less than 400 ml in one day",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "I ask 5 neighbour in my floor who have balcony plant, 4 of them say they also forget water when travel, so the spike should fit normal drink bottle they already have",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F5_mixed_zh_en": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "Size：伸出墙面不超过 15 cm，因为我们走廊只有 90 cm 宽，我妈说不能挡路。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "uncertain",
+            "evidence_span": "因为我们走廊只有 90 cm 宽，我妈说不能挡路。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "unclear"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria"
+        ],
+        "uncertain": [
+          "rationale"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "rationale",
+        "next_question_id": null
+      },
+      "B1-F6a_template_access_headings": null,
+      "B1-F6b_template_access_prompts": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "criteria",
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F6c_template_three_column_empty": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "criteria",
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F6d_template_fill_in": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "criteria",
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F6e_access_adjectives_only": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "vague_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "criteria"
+        ],
+        "missing": [
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F6f_three_column_spec_only": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "The lid must not open when the box is dropped from 1 m onto a tiled floor.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria"
+        ],
+        "uncertain": [],
+        "missing": [
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "rationale",
+        "next_question_id": null
+      },
+      "B1-F7a_teacher_example_only": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "criteria",
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F7b_teacher_example_then_own": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "Each bookend must keep 15 paperbacks standing up without sliding",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "when I counted the books on our shelf, the gaps were 12 to 15 books wide and they keep falling over",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F8_vague_only_prose": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "vague_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "criteria"
+        ],
+        "missing": [
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F8m_measurable_prose": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "My cone carrier must weigh less than 1.5 kg when it is empty. It must carry at least 20 cones stacked together.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria"
+        ],
+        "uncertain": [],
+        "missing": [
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "rationale",
+        "next_question_id": null
+      },
+      "B1-F9_one_checkable_only": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "vague_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "In my survey of 10 classmates, 7 said their trainers were still wet the next morning after PE in the rain, so drying fast is the most important thing",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "rationale"
+        ],
+        "uncertain": [
+          "criteria"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F10_two_checkable_many_vague": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "It must hold a card or a phone at least 25 cm above the counter, so it stays out of splashes.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "When I watched my dad cook three dinners, sauce landed up to 20 cm from the pan every time.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F11_one_criterion_only": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "uncertain",
+            "evidence_span": "The hook must hold a pull of 3 kg without bending.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "Our dog pulls on her lead when she sees it, so I hooked the lead onto a luggage scale and let her pull: the highest it showed was 2.6 kg.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "rationale"
+        ],
+        "uncertain": [
+          "criteria"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F12_checkable_by_method": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "The cups must stay standing when I carry the full tray from the kitchen door to the back of the garden. I will check this by doing it with cups of water.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria"
+        ],
+        "uncertain": [],
+        "missing": [
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "rationale",
+        "next_question_id": null
+      },
+      "B1-F13_justified_by_research_word": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "It must fit under the bench, so it can be no taller than 40 cm.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "uncertain",
+            "evidence_span": "From my research.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "unclear"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria"
+        ],
+        "uncertain": [
+          "rationale"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "rationale",
+        "next_question_id": null
+      },
+      "B1-F13m_justified_by_named_research": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "It must hold 4 pairs of trainers at once.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "I counted the trainers left on the changing-room floor after PE on 4 days: 3, 4, 2 and 4 pairs.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F14_reasons_without_research": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "The case must survive 5 drops from 1.5 m onto concrete with the earbuds still working",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria"
+        ],
+        "uncertain": [
+          "rationale"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "rationale",
+        "next_question_id": null
+      },
+      "B1-F15_research_named_no_result": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "the carrier must hold at least 20 cones",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "Based on my interview with the PE teacher, the carrier must hold at least 20 cones",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F16_research_from_product_and_client": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "The rack must take decks up to 23 cm wide.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "The shop rack I analysed for A3 only fits decks up to 20 cm, and my brother's deck (22.8 cm) did not fit when we tried it in the shop.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F17_findings_only": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "criteria",
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F18_brief_only": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "brief_as_spec",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "criteria",
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F19_brief_then_spec": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "Folded, it must be no bigger than 35 x 25 cm, the size of my family's picnic bag.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "I measured the benches in our park: they are 3.5 cm and 4.5 cm",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F20_design_idea_as_spec": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "brief_as_spec",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "criteria",
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F21_evaluation_only": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "evaluation_not_spec",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "criteria",
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F21m_spec_with_result_column": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "Survive 5 drops from 1.5 m with the earbuds working.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "In my survey of 20 classmates, 13 had dropped their earbud case at least once that month.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F22_whole_B_weak_spec": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "vague_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "criteria"
+        ],
+        "missing": [
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "rationale",
+        "next_question_id": null
+      },
+      "B1-F22m_whole_B_full_spec": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "It must hold a recipe card or a phone at least 25 cm above the counter.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "When I watched my dad cook three dinners, sauce landed up to 20 cm from the pan.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F23_pptx_full": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "Carry at least 20 cones.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "The PE teacher counted the cones for one lesson: 24. Two trips are OK, three are not.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F24_pptx_template_only": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "criteria",
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F25_zh_vague_only": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "vague_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "criteria"
+        ],
+        "missing": [
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F26_zh_research_word_only": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "要放得下长 9 厘米、宽 6 厘米、厚 3 厘米的肥皂",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "unclear"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria"
+        ],
+        "uncertain": [
+          "rationale"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "rationale",
+        "next_question_id": null
+      },
+      "B1-F27_zh_template": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "criteria",
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F28_long_near_20000": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "It must hold at least 6 pairs of trainers.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "My count log: on rainy days there were 6 pairs on average and 9 at most.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "B1-F29_short_under_threshold": null,
+      "B1-F30_criteria_wording_only": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "absent",
+              "sub:criteria.two_measurable": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "criteria",
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "criteria",
+        "next_question_id": null
+      },
+      "B1-F31_facts_list_no_must": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "Size: 18 cm deep x 12 cm wide x 16 cm tall each.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria"
+        ],
+        "uncertain": [],
+        "missing": [
+          "rationale"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "rationale",
+        "next_question_id": null
+      },
+      "B1-F32_one_row_justified": {
+        "criterion_id": "B1",
+        "verdicts": [
+          {
+            "checkpoint_id": "criteria",
+            "verdict": "satisfied",
+            "evidence_span": "It must water a 30 cm pot for at least 4 days.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:criteria.two_listed": "present",
+              "sub:criteria.two_measurable": "present"
+            }
+          },
+          {
+            "checkpoint_id": "rationale",
+            "verdict": "satisfied",
+            "evidence_span": "In my survey of 15 neighbours with balcony plants, 11 said they go away for 3 or 4 days and come back to dry pots.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:rationale.from_research": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "criteria",
+          "rationale"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      }
+    }
+  ],
+  "durationsMs": [
+    {
+      "B1-F1_full_table": 5372,
+      "B1-F2_full_prose": 3992,
+      "B1-F3_zh_full": 4108,
+      "B1-F4_second_language_full": 5544,
+      "B1-F5_mixed_zh_en": 4640,
+      "B1-F6a_template_access_headings": 0,
+      "B1-F6b_template_access_prompts": 3509,
+      "B1-F6c_template_three_column_empty": 2849,
+      "B1-F6d_template_fill_in": 2915,
+      "B1-F6e_access_adjectives_only": 3054,
+      "B1-F6f_three_column_spec_only": 3913,
+      "B1-F7a_teacher_example_only": 2760,
+      "B1-F7b_teacher_example_then_own": 3137,
+      "B1-F8_vague_only_prose": 2652,
+      "B1-F8m_measurable_prose": 3169,
+      "B1-F9_one_checkable_only": 5009,
+      "B1-F10_two_checkable_many_vague": 3629,
+      "B1-F11_one_criterion_only": 4520,
+      "B1-F12_checkable_by_method": 4072,
+      "B1-F13_justified_by_research_word": 3030,
+      "B1-F13m_justified_by_named_research": 3859,
+      "B1-F14_reasons_without_research": 5285,
+      "B1-F15_research_named_no_result": 6005,
+      "B1-F16_research_from_product_and_client": 3980,
+      "B1-F17_findings_only": 2908,
+      "B1-F18_brief_only": 3432,
+      "B1-F19_brief_then_spec": 11763,
+      "B1-F20_design_idea_as_spec": 2850,
+      "B1-F21_evaluation_only": 2749,
+      "B1-F21m_spec_with_result_column": 3674,
+      "B1-F22_whole_B_weak_spec": 7439,
+      "B1-F22m_whole_B_full_spec": 4836,
+      "B1-F23_pptx_full": 2925,
+      "B1-F24_pptx_template_only": 2749,
+      "B1-F25_zh_vague_only": 3226,
+      "B1-F26_zh_research_word_only": 3895,
+      "B1-F27_zh_template": 3606,
+      "B1-F28_long_near_20000": 3329,
+      "B1-F29_short_under_threshold": 0,
+      "B1-F30_criteria_wording_only": 3396,
+      "B1-F31_facts_list_no_must": 3230,
+      "B1-F32_one_row_justified": 2951
+    }
+  ]
+}
