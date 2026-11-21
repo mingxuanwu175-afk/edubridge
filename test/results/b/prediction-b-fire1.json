@@ -1,0 +1,118 @@
+{
+  "batch": "B (B1-B4)",
+  "tier": "乙: one run per board per battle",
+  "writtenBeforeFiring": true,
+  "stopRule": "tier 乙 (the product owner's choice, 2026-11-21): each battle fires ONCE per board (BATTLE_RUNS=1). Nothing is re-rolled or changed after a run. A broken FP gate or hard gate (and a tripwire or false green) stops the batch and goes to the architect, who rules by the three-way method (consent ⑥); the other gates (score line, exact, low information, priority, hint floors) are recorded and, under tier 乙, do not block go-live. The cross-run flip gate is empty with one run. An external interruption before a gate verdict (API or key failure, the computer sleeping) aborts into a PARTIAL file: the cause is recorded and the whole battle re-fires, without asking. No push before every blocking gate holds.",
+  "model": "production: claude-sonnet-5, effort low",
+  "boards": {
+    "B1": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 40,
+        "scoreLine": ">= 76 of 84",
+        "fpGateFixtures": 13,
+        "exact": [
+          "B1-F6e_access_adjectives_only"
+        ],
+        "tripwireFixtures": 8,
+        "blocking": "FP gate, hard gates, tripwires (a break is a withdraw-and-rewrite)"
+      },
+      "boundary": {
+        "degraded": 0,
+        "inputs": 11,
+        "modelCalls": 8,
+        "blocking": "the board's own boundary gates (a green the input cannot carry, a dot it cannot light, the model called on the cut cap input)"
+      },
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 46,
+        "gated": 44,
+        "recordOnly": 2,
+        "tripwires": 3,
+        "blocking": "false greens (an exam expected missing returning satisfied), tripwires, hard sub-element floors"
+      }
+    },
+    "B2": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 37,
+        "scoreLine": ">= 105 of 116",
+        "fpGateFixtures": 15,
+        "exact": [
+          "B2-F6d_ideas_written_feasibility_box_empty"
+        ],
+        "tripwireFixtures": 5,
+        "blocking": "FP gate, hard gates, tripwires (a break is a withdraw-and-rewrite)"
+      },
+      "boundary": {
+        "degraded": 0,
+        "inputs": 10,
+        "modelCalls": 7,
+        "blocking": "the board's own boundary gates (a green the input cannot carry, a dot it cannot light, the model called on the cut cap input)"
+      },
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 53,
+        "gated": 50,
+        "recordOnly": 3,
+        "tripwires": 3,
+        "blocking": "false greens (an exam expected missing returning satisfied), tripwires, hard sub-element floors"
+      }
+    },
+    "B3": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 37,
+        "scoreLine": ">= 71 of 78",
+        "fpGateFixtures": 14,
+        "exact": [
+          "B3-F6d_chosen_written_justification_empty"
+        ],
+        "tripwireFixtures": 4,
+        "blocking": "FP gate, hard gates, tripwires (a break is a withdraw-and-rewrite)"
+      },
+      "boundary": {
+        "degraded": 0,
+        "inputs": 10,
+        "modelCalls": 7,
+        "blocking": "the board's own boundary gates (a green the input cannot carry, a dot it cannot light, the model called on the cut cap input)"
+      },
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 47,
+        "gated": 45,
+        "recordOnly": 2,
+        "tripwires": 4,
+        "blocking": "false greens (an exam expected missing returning satisfied), tripwires, hard sub-element floors"
+      }
+    },
+    "B4": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 38,
+        "scoreLine": ">= 36 of 40",
+        "fpGateFixtures": 16,
+        "exact": [
+          "B4-F6e_template_tools_empty"
+        ],
+        "tripwireFixtures": 5,
+        "blocking": "FP gate, hard gates, tripwires (a break is a withdraw-and-rewrite)"
+      },
+      "boundary": {
+        "degraded": 0,
+        "inputs": 10,
+        "modelCalls": 7,
+        "blocking": "the board's own boundary gates (a green the input cannot carry, a dot it cannot light, the model called on the cut cap input)"
+      },
+      "answer": {
+        "degraded": 0,
+        "judgmentCalls": 36,
+        "gated": 34,
+        "recordOnly": 2,
+        "tripwires": 2,
+        "blocking": "false greens (an exam expected missing returning satisfied), tripwires, hard sub-element floors"
+      }
+    }
+  },
+  "risk": "Four new boards at once, first battle each, one run: A3 and A4 broke on definition-boundary cells on their first fires, so a break on at least one board is likely and goes to the architect. B3 and B4 declare no answer_miss_clears. The answer request passes the draft's statuses as given (bcd-answer-request.ts), so the hint's 'same question next' gate depends on the draft states the exams declare; a disagreement there is a builder or exam fault to report, not a judgment."
+}
