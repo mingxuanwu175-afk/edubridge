@@ -119,3 +119,7 @@ Verbatim: 「A4 那两条规则（没有发现时分析不给完成；没提截�
 What the changes did: FA26 missing with no cause ×3 (the anchor rule; it was a false green ×3); FA41 and FA63 cause null on every run (the artifact words); the nine exams whose one-finding / research-only dot floors were dropped no longer fire; FA27's part 1 is recorded only. **R58, R59 and FA07** stay registered: the findings row can pass one finding as two (scan F9, answer FA07), and a brief's "so …" can read as analysis when the section holds no finding (scan F11).
 
 **Gate status for go-live.** Scan: broken, known, go-live ruled by the product owner (2026-11-21), the two host rules replay with no change on the nine runs. Boundary: passed. Answer: passed but for FA07, registered. Next: the full checks, the walkthrough, then the push.
+
+## Walkthrough (2026-11-21, local dev server, real model)
+
+A complete A4 draft (findings table, a design brief) lit 3 of 3 with the new dot label and A4's own two board lines; a draft holding only a design brief lit 1 of 3 (the analysis stayed open). Desktop and phone (375), light and dark, English and Chinese: no horizontal scroll, no console errors; the all-confirmed card keeps "design brief" in English, A4's one allowance. The .pptx reader is A3's code, walked on A3.

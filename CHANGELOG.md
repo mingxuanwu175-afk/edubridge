@@ -4,6 +4,21 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### A4 · DESIGN BRIEF: the fourth board, and Criterion A is whole (2026-11-21)
+
+Ledger: docs/A4_battles.md
+
+**Sources.** The architect's A3/A4 order v1, section 2, and the A4 build from the staging area. **Release:** the six consents the product owner ticked in the builder's chat on 2026-11-12, and his typed decision on 2026-11-21: 「A4 那两条规则（没有发现时分析不给完成；没提截图就不给截图原因）我同意；"一条发现当两条"那类偶发假绿先登记，A4 照现状上线。」
+
+**What changed:**
+- **A4 is live**: three checkpoints (Research Findings, What It Means for Your Design, How You'll Solve the Problem), four dots, 12 questions, a 20,000-character scan, the .pptx reader and the board's own "still missing" frames (A3's fields, no schema change). All four parts of Criterion A are now registered, so the line saying only some parts are live leaves every page. "Design Brief" is allowed in student-visible words on A4 only.
+- **Two host rules, declared by A4 only:** a complete analysis needs findings that hold something (`anchor_veto`; scan path lowers to uncertain, answer path vetoes), and the screenshot reason needs a picture or attachment word in the answers (`answer_artifact_words`). Both were measured on the battle records before landing and change nothing on A1-A3. The findings dot is labelled "a specific finding from research".
+- All A4 student-visible words are authorised to land and reviewed after go-live, not approved.
+
+**Battles.** Scan: three fires and a confirmation battle; the last left F9.findings (2 of 9 runs) and F11.analysis (1 of 9) broken, and the product owner ruled go-live with them registered. Boundary: every gate on 33 observations. Answer: fire 1 broke widely; fire 2 held every gate except FA07, the registered known false green, and fixed the false greens the two rules target. The architect's first structural fix (dot notes in the scan prompt) was withdrawn because CLAUDE.md bans it on measured evidence (2026-08-08).
+
+**Registered:** R58 (the findings row can pass one finding as two; scan F9, answer FA07), R59 (a brief's "so …" read as analysis when the section holds no finding; scan F11), and R57 from A3. Next round first: R58 and R59.
+
 ### A3 · EXISTING PRODUCTS: the third board, a .pptx reader, and five battles (2026-11-13)
 
 Ledger: docs/A3_battles.md
