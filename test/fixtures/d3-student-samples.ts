@@ -486,17 +486,16 @@ export const D3_FIXTURES: Fixture[] = [
       "Improvement\n" +
       "When my little cousins used the stencils, 4 of the 6 sheets tore after about 10 uses and the paint leaked under the letters. To fix this I would add 2 mm and use a stronger glue, and I would also make it 1 cm bigger.",
     expected: {
-      change: ["uncertain", "missing"],
+      change: ["satisfied", "uncertain", "missing"],
       reason: "satisfied",
     },
-    expectedPriority: "change", // recorded, not gated
+    expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      change: { "sub:change.where_how": "absent" },
       reason: { "sub:reason.problem_found": "present" },
     },
-    hardGates: { neverSatisfied: ["change"], neverStatus: { reason: ["missing"] } },
+    hardGates: { neverStatus: { reason: ["missing"] } },
     notes:
-      "Guards against amounts with no part being read as a complete change (the change dot is half written, the other half from D3-F17). DECLARED SETS (two readings written before any run): change uncertain/missing - uncertain: how is written ('add 2 mm', 'a stronger glue', '1 cm bigger'), half of the dot | missing: no part is named, so the change cannot be followed (design: '加宽 2 厘米'说不出加宽什么)",
+      "Guards against amounts with no part being read as a complete change (the other half from D3-F17). Architect ruling 2026-11-21: the change cell is a declared three-reading set (S/U/M) with no hard gate; its dot expectation is dropped with it. DECLARED SETS (two readings written before any run): change satisfied/uncertain/missing - satisfied: architect ruling 2026-11-21: 'use a stronger glue' says where (the glued joints) and how | uncertain: architect ruling 2026-11-21: 'add 2 mm' and '1 cm bigger' never say which part | missing: no part is named, so the change cannot be followed (design: '加宽 2 厘米'说不出加宽什么)",
   },
   {
     id: "D3-F19_one_full_one_vague",
