@@ -1,0 +1,62 @@
+{
+  "batch": "C and D, first part: C4, D3, D4 scan and boundary",
+  "tier": "乙: one run per board per battle",
+  "writtenBeforeFiring": true,
+  "why these three now": "their point ids need no rename; the architect's coming answer-rule_6 sentence changes only the answer prompt, so these scan and boundary results stand if the scan system prompt and scan schema pins are unchanged when the new packs land (checked then)",
+  "stopRule": "as B fire 1 (docs/B_battles.md): each battle once; a broken FP gate, hard gate, false green or tripwire stops the batch and goes to the architect (consent ⑥); the other gates are recorded under tier 乙; an external interruption aborts into a PARTIAL file and the whole battle re-fires; no push before every blocking gate holds",
+  "model": "production: claude-sonnet-5, effort low",
+  "boards": {
+    "C4": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 41,
+        "scoreLine": ">= 78 of 86",
+        "fpGateFixtures": 15,
+        "exact": [
+          "C4-F6d_template_reason_column_empty"
+        ],
+        "tripwireFixtures": 5
+      },
+      "boundary": {
+        "degraded": 0,
+        "inputs": 10,
+        "modelCalls": 7
+      }
+    },
+    "D3": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 37,
+        "scoreLine": ">= 71 of 78",
+        "fpGateFixtures": 13,
+        "exact": [
+          "D3-F6e_www_filled_ebi_empty"
+        ],
+        "tripwireFixtures": 5
+      },
+      "boundary": {
+        "degraded": 0,
+        "inputs": 11,
+        "modelCalls": 8
+      }
+    },
+    "D4": {
+      "scan": {
+        "degraded": 0,
+        "scanCalls": 42,
+        "scoreLine": ">= 80 of 88",
+        "fpGateFixtures": 17,
+        "exact": [
+          "D4-F6e_template_generic_answer"
+        ],
+        "tripwireFixtures": 12
+      },
+      "boundary": {
+        "degraded": 0,
+        "inputs": 11,
+        "modelCalls": 8
+      }
+    }
+  },
+  "risk": "First battle on each; B's first fire broke blocking gates on every board, mostly 'at least two met by one' and the draft-and-answers-together rule. C4, D3 and D4 have no quantity-bearing dots, so the first class is less likely here; any break goes to the architect."
+}
