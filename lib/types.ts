@@ -1297,6 +1297,56 @@ export const UiCopySchema = z.object({
     about_standards_label: z.string(),
     session_note: z.string(),
   }),
+  /** The whole-portfolio page's words (lib/portfolio-chrome.ts); every key required, so a missing one fails the build. */
+  portfolio: z.object({
+    entry_link: z.string(),
+    title: z.string(),
+    subtitle: z.string(),
+    paste_label: z.string(),
+    sort_button: z.string(),
+    file_note: z.string(),
+    ai_sort_note: z.string(),
+    sorting: z.string(),
+    preview_heading: z.string(),
+    preview_note: z.string(),
+    summary_pages_template: z.string(),
+    summary_segments_template: z.string(),
+    unassigned_template: z.string(),
+    unassigned_one: z.string(),
+    blank_skipped_template: z.string(),
+    sort_failed: z.string(),
+    slide_label: z.string(),
+    segment_label: z.string(),
+    by_heading: z.string(),
+    by_carry: z.string(),
+    by_ai: z.string(),
+    by_none: z.string(),
+    hidden_tag: z.string(),
+    no_text_row: z.string(),
+    images_row_template: z.string(),
+    contents_row: z.string(),
+    divider_row: z.string(),
+    option_none: z.string(),
+    option_not_live_suffix: z.string(),
+    option_not_checked_suffix: z.string(),
+    add_part_button: z.string(),
+    not_live_note: z.string(),
+    not_checked_note: z.string(),
+    over_limit_template: z.string(),
+    run_button_template: z.string(),
+    run_button_one: z.string(),
+    replace_note_template: z.string(),
+    queued: z.string(),
+    running: z.string(),
+    done_degraded: z.string(),
+    failed: z.string(),
+    retry_button: z.string(),
+    not_run: z.string(),
+    all_done: z.string(),
+    open_button: z.string(),
+    back_to_sort_button: z.string(),
+    start_over_button: z.string(),
+  }),
 });
 export type UiCopy = z.infer<typeof UiCopySchema>;
 /** The site's words as a page receives them: the .pptx picker's block goes separately, and only to a board that accepts a .pptx (lib/chrome.ts). */
@@ -1778,3 +1828,48 @@ export const AnswerResponseSchema = z.object({
   next: z.object({ en: NextStepSchema, zh: NextStepSchema }),
 });
 export type AnswerResponse = z.infer<typeof AnswerResponseSchema>;
+
+/**
+ * The whole-portfolio page (content/portfolio.json, app/api/portfolio-sort). One entry
+ * per strand of the four criteria: its two display names, the extra heading names the
+ * sort recognises (the registered boards' own section_gate names join them on the
+ * server), the official wording the model call is shown, and whether the tool checks it.
+ */
+export const PortfolioStrandSchema = z
+  .object({
+    id: z.string().regex(/^[A-D][1-5]$/),
+    label_zh: z.string().min(1),
+    label_en: z.string().min(1),
+    names: z.array(z.string().min(1)),
+    official_en: z.string().min(1),
+    checked: z.boolean(),
+  })
+  .strict();
+export const PortfolioFileSchema = z.object({ strands: z.array(PortfolioStrandSchema).min(1) }).strict();
+export type PortfolioStrand = z.infer<typeof PortfolioStrandSchema>;
+
+/** At most this many units go to the sort call in one request (lib/portfolio-split.ts MAX_UNITS). */
+export const PORTFOLIO_SORT_MAX_UNITS = 120;
+export const PortfolioSortRequestSchema = z.object({
+  units: z
+    .array(
+      z.object({
+        id: z.string().min(1).max(40),
+        // the first few lines of a page, never its whole text
+        text: z.string().max(600),
+        // the criterion letter a bare "criterion b" heading named
+        hint: z.string().regex(/^[A-D]$/).nullable(),
+      })
+    )
+    .min(1)
+    .max(PORTFOLIO_SORT_MAX_UNITS),
+  mock: z.boolean().optional(),
+});
+export type PortfolioSortRequest = z.infer<typeof PortfolioSortRequestSchema>;
+
+/** A strand id, "none" (not part of any strand) or "uncertain" for every unit the request named. */
+export const PortfolioSortResponseSchema = z.object({
+  state: z.enum(["ok", "unavailable"]),
+  results: z.record(z.string(), z.string()),
+});
+export type PortfolioSortResponse = z.infer<typeof PortfolioSortResponseSchema>;
