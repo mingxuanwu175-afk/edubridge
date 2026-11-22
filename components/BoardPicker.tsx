@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { boardHref, portfolioHref } from "@/lib/boards";
+import { boardHref, homeHref, portfolioHref } from "@/lib/boards";
 import { fillTemplate } from "@/lib/viewmodel";
 import type { UiCopy } from "@/lib/types";
 
@@ -16,6 +16,8 @@ interface Props {
   partsNote?: string | null;
   /** the link to the whole-portfolio page, in this page's language (ui.portfolio.entry_link) */
   portfolioLabel?: string;
+  /** the link back to the home page, in this page's language (ui.home.back_link) */
+  homeLabel?: string;
 }
 
 /**
@@ -25,7 +27,7 @@ interface Props {
  * from the last board comes along. With one board registered it renders
  * nothing, so A1's page is unchanged until a second board exists.
  */
-export function BoardPicker({ copy, boards, current, lang, partsNote = null, portfolioLabel }: Props) {
+export function BoardPicker({ copy, boards, current, lang, partsNote = null, portfolioLabel, homeLabel }: Props) {
   const [open, setOpen] = useState(false);
   const listId = useId();
   if (boards.length <= 1) return null;
@@ -46,6 +48,11 @@ export function BoardPicker({ copy, boards, current, lang, partsNote = null, por
         >
           {copy.change}
         </button>
+        {homeLabel && (
+          <a href={homeHref(lang)} className="text-blue-700 underline-offset-2 hover:underline dark:text-blue-400">
+            {homeLabel}
+          </a>
+        )}
         {portfolioLabel && (
           <a href={portfolioHref(lang)} className="text-blue-700 underline-offset-2 hover:underline dark:text-blue-400">
             {portfolioLabel}

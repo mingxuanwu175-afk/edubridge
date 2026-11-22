@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getUiCopy } from "@/content/registry";
-import { DEFAULT_BOARD, boardHref, languageHref, pickBoard } from "@/lib/boards";
+import { DEFAULT_BOARD, boardHref, homeHref, languageHref, pickBoard } from "@/lib/boards";
 import { BoardPicker } from "@/components/BoardPicker";
 
 /**
@@ -18,22 +18,27 @@ const en = getUiCopy("en");
 
 describe("which board a request opens", () => {
   const known = ["A1", "Z9"];
-  it("no parameter: the default board", () => {
-    expect(pickBoard(undefined, known)).toBe(DEFAULT_BOARD);
+  it("no parameter: none, which the page answers with the home page", () => {
+    expect(pickBoard(undefined, known)).toBeNull();
+  });
+  it("A1 is named like any other board", () => {
+    expect(pickBoard("A1", known)).toBe("A1");
   });
   it("a registered board: that board", () => {
     expect(pickBoard("Z9", known)).toBe("Z9");
   });
-  it("an id the registry does not know, or a repeated parameter: the default board, never an error", () => {
-    expect(pickBoard("nope", known)).toBe(DEFAULT_BOARD);
-    expect(pickBoard(["Z9", "A1"], known)).toBe(DEFAULT_BOARD);
+  it("an id the registry does not know, or a repeated parameter: the home page, never an error", () => {
+    expect(pickBoard("nope", known)).toBeNull();
+    expect(pickBoard(["Z9", "A1"], known)).toBeNull();
   });
 });
 
 describe("each board's own URL", () => {
-  it("the default board keeps / and /?lang=zh; another board carries ?board=", () => {
-    expect(boardHref(DEFAULT_BOARD, "en")).toBe("/");
-    expect(boardHref(DEFAULT_BOARD, "zh")).toBe("/?lang=zh");
+  it("every board, A1 included, carries ?board=; / and /?lang=zh are the home page", () => {
+    expect(boardHref(DEFAULT_BOARD, "en")).toBe("/?board=A1");
+    expect(boardHref(DEFAULT_BOARD, "zh")).toBe("/?board=A1&lang=zh");
+    expect(homeHref("en")).toBe("/");
+    expect(homeHref("zh")).toBe("/?lang=zh");
     expect(boardHref("Z9", "en")).toBe("/?board=Z9");
     expect(boardHref("Z9", "zh")).toBe("/?board=Z9&lang=zh");
   });

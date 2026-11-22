@@ -20,6 +20,7 @@ import { ANSWER_CLIENT_TIMEOUT_MS, SCAN_CLIENT_TIMEOUT_MS, TEACHER_CHECK_CLIENT_
 import { mayCacheScan, scanCacheKey } from "@/lib/scan-cache";
 import { celebrationStep } from "@/lib/celebrate";
 import { DEFAULT_BOARD } from "@/lib/boards";
+import { LAST_BOARD_KEY } from "@/lib/home";
 import { normalizeForSpan } from "@/lib/rules/normalize";
 
 /**
@@ -1195,6 +1196,9 @@ export function saveSession(state: QuickCheckState, board: string) {
   try {
     const snapshot = { ...state, error: null, criterionId: board };
     sessionStorage.setItem(sessionKeyFor(board), JSON.stringify(snapshot));
+    // the home page's "pick up where you left off": the id of the board saved last, and only
+    // once it holds a scan (a visit that has scanned nothing is not progress); never a draft
+    if (state.views) sessionStorage.setItem(LAST_BOARD_KEY, board);
   } catch {
     // storage full or unavailable — session persistence is best-effort
   }
@@ -1288,6 +1292,8 @@ export function clearSession({ keepSelection = false, board }: { keepSelection?:
       for (const k of sessions) sessionStorage.removeItem(k);
       sessionStorage.removeItem(SCAN_CACHE_KEY);
       sessionStorage.removeItem(TEACHER_CACHE_KEY);
+      // every board's session is gone, so the home page's "last board" has nothing to point at
+      sessionStorage.removeItem(LAST_BOARD_KEY);
     }
     if (!keepSelection) sessionStorage.removeItem(SELECTION_KEY);
   } catch {

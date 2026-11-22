@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
-import { getContentPack, listCriterionIds } from "@/content/registry";
+import { getContentPack, getUiCopy, listCriterionIds } from "@/content/registry";
 import { pickBoard } from "@/lib/boards";
 import { QuickCheckScreen } from "@/components/QuickCheckScreen";
 import { boardMetadata, buildChrome } from "@/lib/chrome";
+import { HomeScreen } from "@/components/HomeScreen";
+import { buildHomeChrome } from "@/lib/home-chrome";
 
 /**
  * Server component: with lib/chrome.ts, the ONLY place criterion content (and
  * the teacher layer's display block) meets the page. The client receives
  * rendering-ready strings and stays criterion-blind (architecture invariant 1).
  * The board comes from `?board=` (A2 code order, item 3); none, or one the
- * registry does not know, opens the default board — never an error page.
+ * registry does not know, opens the home page (every part on one page) — never
+ * an error page. A1's own URL is `/?board=A1`.
  *
  * W1: chrome ships in BOTH languages. `?lang=zh` only picks which one renders
  * first — the in-page toggle then switches locally, so changing language can
@@ -22,8 +25,11 @@ export async function generateMetadata({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<Metadata> {
   const params = await searchParams;
-  const pack = getContentPack(pickBoard(params.board, listCriterionIds()));
-  return pack ? boardMetadata(pack, params.lang === "zh" ? "zh" : "en") : {};
+  const lang = params.lang === "zh" ? "zh" : "en";
+  const board = pickBoard(params.board, listCriterionIds());
+  const pack = board ? getContentPack(board) : null;
+  if (pack) return boardMetadata(pack, lang);
+  return { title: "EduBridge", description: getUiCopy(lang).home.subtitle };
 }
 
 export default async function Home({
@@ -35,6 +41,7 @@ export default async function Home({
   const lang: "en" | "zh" = params.lang === "zh" ? "zh" : "en";
 
   const board = pickBoard(params.board, listCriterionIds());
+  if (!board) return <HomeScreen chrome={buildHomeChrome()} initialLang={lang} />;
   const pack = getContentPack(board);
   if (!pack) throw new Error(`content pack ${board} missing from registry`);
 

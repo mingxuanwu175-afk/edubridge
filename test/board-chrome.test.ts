@@ -29,9 +29,15 @@ describe("the tab title and page description (item 5)", () => {
   const search = (q: Record<string, string>) => ({ searchParams: Promise.resolve(q) });
 
   it("A1 declares none: the page gives nothing, so the layout's two lines stand in both languages", async () => {
-    expect(await generateMetadata(search({}))).toEqual({});
-    expect(await generateMetadata(search({ lang: "zh" }))).toEqual({});
+    expect(await generateMetadata(search({ board: "A1" }))).toEqual({});
+    expect(await generateMetadata(search({ board: "A1", lang: "zh" }))).toEqual({});
     expect(boardMetadata(getContentPack("A1")!, "en")).toEqual({});
+  });
+
+  it("the home page ('/', or a board id the registry does not know) is titled EduBridge with its own subtitle", async () => {
+    expect(await generateMetadata(search({}))).toEqual({ title: "EduBridge", description: getUiCopy("en").home.subtitle });
+    expect(await generateMetadata(search({ lang: "zh" }))).toEqual({ title: "EduBridge", description: getUiCopy("zh").home.subtitle });
+    expect(await generateMetadata(search({ board: "XX" }))).toEqual({ title: "EduBridge", description: getUiCopy("en").home.subtitle });
   });
 
   it("a board that declares them gets them, in the URL's language", () => {

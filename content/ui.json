@@ -286,5 +286,29 @@
     "open_button": "Open this part",
     "back_to_sort_button": "Change the sorting",
     "start_over_button": "Start over"
+  },
+  "home": {
+    "title": "MYP Design portfolio check",
+    "subtitle": "Pick a part to check, or put in your whole portfolio at once.",
+    "resume_heading": "Pick up where you left off",
+    "left_template": "{count} checkpoints to go",
+    "left_one": "1 checkpoint to go",
+    "resume_button": "Continue",
+    "portfolio_button": "Choose a file or paste text",
+    "legend_satisfied": "Confirmed",
+    "legend_uncertain": "Not confirmed yet",
+    "legend_missing": "Not found",
+    "legend_none": "Not checked yet",
+    "group_a": "Inquiring and analysing",
+    "group_b": "Developing ideas",
+    "group_c": "Creating the solution",
+    "group_d": "Evaluating",
+    "action_start": "Start",
+    "action_continue": "Continue",
+    "action_results": "See results",
+    "off_note": "Your teacher checks this from the product or photos. This tool doesn't.",
+    "off_tag": "Not checked here",
+    "footer": "Your progress is kept in this browser only. Green is this tool's judgment, not your teacher's.",
+    "back_link": "All parts"
   }
 }

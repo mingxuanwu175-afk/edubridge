@@ -286,5 +286,29 @@
     "open_button": "打开这一部分",
     "back_to_sort_button": "改一下分法",
     "start_over_button": "重新开始"
+  },
+  "home": {
+    "title": "MYP Design 作品集检查",
+    "subtitle": "选一部分开始查，也可以把整份作品集一次放进来。",
+    "resume_heading": "接着上次",
+    "left_template": "还差 {count} 个检查点",
+    "left_one": "还差 1 个检查点",
+    "resume_button": "接着查",
+    "portfolio_button": "选文件或粘贴文字",
+    "legend_satisfied": "已确认",
+    "legend_uncertain": "还没能确认",
+    "legend_missing": "没找到",
+    "legend_none": "还没查",
+    "group_a": "探究与分析",
+    "group_b": "构思设计",
+    "group_c": "制作方案",
+    "group_d": "评估",
+    "action_start": "开始查",
+    "action_continue": "接着查",
+    "action_results": "看结果",
+    "off_note": "要老师看实物或照片，这里不查",
+    "off_tag": "不查",
+    "footer": "进度只存在这个浏览器里。绿色是这个工具的判断，不是老师的。",
+    "back_link": "所有部分"
   }
 }

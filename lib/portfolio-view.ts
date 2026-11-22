@@ -25,6 +25,8 @@ export interface PortfolioLangChrome {
   integrity: UiCopy["integrity"];
   progressTemplate: string;
   sessionNote: string;
+  /** the link back to the home page (ui.home.back_link) */
+  homeBackLink: string;
 }
 
 export interface PortfolioChrome {

@@ -43,6 +43,7 @@ function langChrome(lang: "en" | "zh"): PortfolioLangChrome {
     integrity: ui.integrity,
     progressTemplate: ui.checklist.progress_template,
     sessionNote: ui.footer.session_note,
+    homeBackLink: ui.home.back_link,
   };
 }
 

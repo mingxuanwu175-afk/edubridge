@@ -4,6 +4,18 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Home page: every part on one page (2026-11-22)
+
+Walkthrough: docs/HOME_walkthrough.md
+
+**What changed:**
+- **`/` is now the home page** (and `/?board=` with an id the registry does not know): one row per part, A to D in four groups, one square per checkpoint (green confirmed, yellow not confirmed yet, empty box not found, grey not checked yet), read from this browser's own sessions. A1's own address is `/?board=A1`; A1's session key is unchanged, so an open A1 tab keeps its draft.
+- **"Pick up where you left off":** `saveSession` also stores the id of the board saved last (`edubridge.lastboard.v1`, id only, only once the board holds a scan). The card shows when that board still has checkpoints not confirmed.
+- **Only a board's own count is shown, in the board page's own sentence** (architect ruling, DESIGN_LAWS §七): no total across boards, no per-group count, nothing for a board nobody has scanned. C ii, C iii and C v are grey rows with a reason.
+- **"All parts" link** on every board page (beside "Check a different part") and on /portfolio. The whole-portfolio card on the home page links to /portfolio.
+- `UiCopySchema` gains a `home` block (words land now, reviewed after go-live).
+- Tests changed: test/boards.test.ts (pickBoard returns null when no board is named, A1's href carries `board`, new home href), test/board-chrome.test.ts (the metadata for `/` is the home page's), test/sessions.test.ts untouched but the crash restart now also clears the last-board key. Judgment recordings, replay and prompt-dump pins are byte for byte unchanged; no battle (nothing in prompts, merge, schemas of judgment, cache keys, content packs or fixtures moved).
+
 ### Check your whole portfolio (2026-11-22)
 
 Walkthrough: docs/PORTFOLIO_walkthrough.md

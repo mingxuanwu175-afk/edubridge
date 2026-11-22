@@ -330,7 +330,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
             {title}
           </h1>
           <p className="mt-1 text-sm leading-relaxed text-neutral-500">{subtitle}</p>
-          <BoardPicker copy={ui.board} boards={boards} current={board} lang={state.lang} partsNote={partsNote ?? null} portfolioLabel={ui.portfolio.entry_link} />
+          <BoardPicker copy={ui.board} boards={boards} current={board} lang={state.lang} partsNote={partsNote ?? null} portfolioLabel={ui.portfolio.entry_link} homeLabel={ui.home.back_link} />
         </div>
         {/* W1: a pure client re-render — both languages are already in state,
             so the toggle cannot reach the server and therefore cannot move a

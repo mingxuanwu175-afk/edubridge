@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { usePortfolio } from "@/hooks/usePortfolio";
 import type { Lang } from "@/hooks/useQuickCheck";
+import { homeHref } from "@/lib/boards";
 import { fillTemplate } from "@/lib/viewmodel";
 import type { PortfolioChrome } from "@/lib/portfolio-view";
 import { IntegrityNotice } from "./IntegrityNotice";
@@ -32,6 +33,9 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">{c.title}</h1>
           <p className="mt-1 text-sm leading-relaxed text-neutral-500">{c.subtitle}</p>
+          <a href={homeHref(p.lang)} className="mt-2 inline-block text-sm text-blue-700 underline-offset-2 hover:underline dark:text-blue-400">
+            {ui.homeBackLink}
+          </a>
         </div>
         <button
           type="button"
