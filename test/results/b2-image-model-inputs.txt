@@ -413,18 +413,21 @@ the reason both ideas can be made.
             ]
           },
           "evidence_image_id": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "enum": [
-              "img1",
-              "img2",
-              "img3",
-              "img4",
-              "img5",
-              "img6",
-              null
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "img1",
+                  "img2",
+                  "img3",
+                  "img4",
+                  "img5",
+                  "img6"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "reason_code": {
