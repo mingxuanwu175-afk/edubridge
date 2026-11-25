@@ -50,7 +50,7 @@ export interface SessionLite {
 }
 
 export interface BoardState {
-  /** the board has a scan result in its session (not "has a draft") */
+  /** the board has a scan result in its session (not "has a draft"); see `short` for one that checked nothing */
   scanned: boolean;
   cells: CellState[];
   satisfied: number;
@@ -81,6 +81,9 @@ export function boardState(board: Pick<HomeBoardVM, "checkpoints">, session: Ses
   });
   const views = session.views as { en?: { mode?: string } };
   const short = views?.en?.mode === "low_information";
+  // The architect (2026-11-26): a part whose last scan was a short draft's was not checked,
+  // so its squares are grey ("not checked yet") and it shows no count, never empty boxes.
+  if (short) return { scanned: true, short: true, cells: board.checkpoints.map(() => "none" as const), satisfied: 0, total };
   return { scanned: true, cells, satisfied: cells.filter((c) => c === "satisfied").length, total, ...(short ? { short: true } : {}) };
 }
 
@@ -88,6 +91,8 @@ export type RowAction = "start" | "continue" | "results";
 
 export function rowAction(state: BoardState): RowAction {
   if (!state.scanned) return "start";
+  // a short draft is still there to write on
+  if (state.short) return "continue";
   return state.satisfied === state.total ? "results" : "continue";
 }
 
@@ -103,7 +108,7 @@ export function resumeTarget(
   if (!lastBoard) return null;
   const board = boards.find((b) => b.id === lastBoard && b.checked);
   const state = board ? states[board.id] : undefined;
-  if (!board || !state || !state.scanned) return null;
+  if (!board || !state || !state.scanned || state.short) return null;
   const left = state.total - state.satisfied;
   return left > 0 ? { board, left } : null;
 }

@@ -222,7 +222,7 @@ function Row({
     );
   }
   // a scanned row's count is the board page's own sentence; a board nobody scanned shows no number
-  const count = state.scanned ? fillTemplate(progressTemplate, { satisfied: String(state.satisfied), total: String(state.total) }) : "";
+  const count = state.scanned && !state.short ? fillTemplate(progressTemplate, { satisfied: String(state.satisfied), total: String(state.total) }) : "";
   const label = `${board.id} ${name}${count ? `, ${count}` : ""}`;
   return (
     <div className={`${rowBase} relative hover:bg-neutral-50 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-blue-600 dark:hover:bg-neutral-900`}>

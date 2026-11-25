@@ -55,6 +55,22 @@ describe("boardState: what each square shows", () => {
   });
 });
 
+describe("a part whose last scan was a short draft's (architect, 2026-11-26)", () => {
+  const short = boardState(board, { views: { en: { mode: "low_information" }, zh: { mode: "low_information" } }, statuses: { a: "missing", b: "missing", c: "missing" } });
+  it("grey squares, no count, the action is continue, and no pick-up card", () => {
+    expect(short.cells).toEqual(["none", "none", "none"]);
+    expect(short.short).toBe(true);
+    expect(short.satisfied).toBe(0);
+    expect(rowAction(short)).toBe("continue");
+    expect(resumeTarget("X1", [board], { X1: short })).toBeNull();
+  });
+  it("bites: the same statuses from a full scan are empty boxes", () => {
+    const full = boardState(board, { views: { en: { mode: "full" }, zh: { mode: "full" } }, statuses: { a: "missing", b: "missing", c: "missing" } });
+    expect(full.cells).toEqual(["missing", "missing", "missing"]);
+    expect(full.short).toBeUndefined();
+  });
+});
+
 describe("the pick-up-where-you-left-off card", () => {
   const boards = [board, vm("C2", [], false)];
   const part = boardState(board, { views, statuses: { a: "satisfied" } });
