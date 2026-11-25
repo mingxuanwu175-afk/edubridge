@@ -12,6 +12,7 @@ Walkthrough: docs/STATS_walkthrough.md
 - **Behaviour only, no text:** six events (visit, scan done, answer sent, summary opened, portfolio run, active minute), each with a random browser id, a session id, a board and one small number, plus the server's time. A strict schema drops any event with another field. No draft, answer, file name, address or browser string is recorded.
 - **New:** `POST /api/event` (always 204; 120 a minute per address, the address held in memory only), `GET /api/stats` (key in the Authorization header; 404 otherwise), `UsageEvent` schemas, the pinned dependency `@upstash/redis` 1.41.1. Events are kept 180 days.
 - **One random id in localStorage** (`edubridge.anon.v1`), the only thing kept there; the footer says what is recorded (words land now, reviewed after go-live).
+- The home page footer carries the same sentence. The database is shared with another project, so the app connects only with `EDUBRIDGE_REDIS_REST_URL`/`_TOKEN`, the token of an ACL user limited to `edubridge:*` keys and RPUSH, EXPIRE, LRANGE.
 - Without a store configured nothing is written and the pages behave as before. Judgment recordings, replay and prompt-dump pins unchanged; no battle.
 
 ### Home page: every part on one page (2026-11-22)

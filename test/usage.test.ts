@@ -99,6 +99,20 @@ describe("the browser side", () => {
   });
 });
 
+describe("the store connects with the restricted pair only", () => {
+  it("ignores the integration's full-access variables", async () => {
+    const real = await vi.importActual<typeof import("@/lib/usage-store")>("@/lib/usage-store");
+    for (const name of ["KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"]) vi.stubEnv(name, "https://example.invalid");
+    for (const name of ["KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN"]) vi.stubEnv(name, "full-access");
+    vi.stubEnv("EDUBRIDGE_REDIS_REST_URL", "");
+    vi.stubEnv("EDUBRIDGE_REDIS_REST_TOKEN", "");
+    expect(real.usageRedis()).toBeNull();
+    vi.stubEnv("EDUBRIDGE_REDIS_REST_URL", "https://example.invalid");
+    vi.stubEnv("EDUBRIDGE_REDIS_REST_TOKEN", "restricted");
+    expect(real.usageRedis()).not.toBeNull();
+  });
+});
+
 describe("POST /api/event", () => {
   const post = async (body: string, address = "10.0.0.1") => {
     const { POST } = await import("@/app/api/event/route");

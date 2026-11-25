@@ -308,7 +308,7 @@
     "action_results": "See results",
     "off_note": "Your teacher checks this from the product or photos. This tool doesn't.",
     "off_tag": "Not checked here",
-    "footer": "Your progress is kept in this browser only. Green is this tool's judgment, not your teacher's.",
+    "footer": "Your progress is kept in this browser only. Green is this tool's judgment, not your teacher's. We only record whether this browser used the tool and how far it got (a random ID), never what you write.",
     "back_link": "All parts"
   }
 }
