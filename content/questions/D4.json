@@ -153,8 +153,8 @@
     "reason": [
       {
         "id": "D4.reason.q01",
-        "en": "Name one impact your product has, then say what about your product brings it, or what shows the impact (test results, users' own words).",
-        "zh": "说出你的产品带来的一个影响，再说是产品的什么带来了它，或者什么能看出有这个影响（测试结果、使用者的原话）。",
+        "en": "Name one impact your product has, then say what backs it up: the feature of your product that brings it, or a test result or a user's own words that show it.",
+        "zh": "说出你的产品带来的一个影响，再说你凭什么这样说：是产品的哪个特点带来了它，或者哪个测试结果、哪句使用者的原话能看出它。",
         "in_answer_en": "① which impact it is ② the feature of your product that brings it, or what shows it (test results, users' own words).",
         "in_answer_zh": "① 是哪个影响 ② 带来它的产品特点，或者能看出这个影响的依据（测试结果、使用者的原话）。",
         "primary_target": "sub:reason.cause",
