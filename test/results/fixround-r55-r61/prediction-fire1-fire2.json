@@ -16,7 +16,22 @@
     "fire 2": "A4 scan x1 and A4 boundary x1. The A4 answer battle of fire 1 is the only A4 answer fire: all of this round's changes are landed before fire 1, so a second A4 answer fire would measure the same code; attribution inside it is split by fixture (below)."
   },
   "callCounts": {
-    "answer judgment calls (fire 1)": { "A2": 96, "A3": 94, "A4": 67, "B1": 46, "B2": 53, "B3": 51, "B4": 36, "C1": 62, "C4": 67, "D1": 52, "D2": 57, "D3": 49, "D4": 54, "total": 784 },
+    "answer judgment calls (fire 1)": {
+      "A2": 96,
+      "A3": 94,
+      "A4": 67,
+      "B1": 46,
+      "B2": 53,
+      "B3": 51,
+      "B4": 36,
+      "C1": 62,
+      "C4": 67,
+      "D1": 52,
+      "D2": 57,
+      "D3": 49,
+      "D4": 54,
+      "total": 784
+    },
     "plus": "one hint call after every miss on a question with parts",
     "A4 scan (fire 2)": "52 fixtures x1",
     "A4 boundary (fire 2)": "11 inputs x1"
@@ -26,7 +41,7 @@
       "where it can act": "only the hint call, and only on a fixture whose earlier answers were given under another question (A2 17, A3 23, A4 3, B1 2, B2 2, B3 2, B4 3, C1 2, C4 3, D1 3, D2 3, D3 3, D4 3). Every other hint call is byte for byte the old prompt. No verdict reads the hint (app/api/answer/route.ts), so status, cause and dots on every board cannot move because of R57.",
       "prediction": "A3 FA91, B1 FA42 and B2 FA47 stop listing part 1 more often than before (baseline: FA91 listed part 1 on 2 of 3, FA42 1 of 1, FA47 1 of 1). The 'same part, already given' cross-question cells that held (A3 FA17, FA33, A4 FA57, FA58, B1 FA41, B2 FA48, B3 FA44, FA45, C1 FA52, D2 FA46, D3 FA40) keep listing only their open part.",
       "stopRule": "the reverse direction, counted on the 11 cells named by the refutation: C4-FA59, A3-FA65, A3-FA73, A3-FA76, A2-FA33, A2-FA35, A2-FA37, A2-FA53, A2-FA54, A2-FA55, A2-FA113. Baseline (last records): C4-FA59 no hint (expected [1]); A3-FA65 and FA73 satisfied, no hint (status record only); A3-FA76 [1] on 2 of 3; every A2 cell listed exactly its expected parts 3 of 3. Any one of these cells that lists one part fewer than its baseline listed stops the batch and goes to the architect. 'The list became empty' (the card falls back to the fixed line) and 'part of the list dropped' (the card shows an incomplete still-missing list) are counted apart; the second is the one a student would read.",
-      "FA91 and FA65": "the two readings were sent to the architect before firing; how each is counted follows his ruling"
+      "FA91 and FA65": "Architect's supplementary ruling 1 (2026-11-26), written before firing. A3-FA91: reading A, part 1 was given by the earlier answer, hint.expect [2]; listing [1] is the error R57 is meant to fix, counted as R57's efficacy (baseline 2 of 3 listed it), not a stop. A3-FA65: reading B, the answer names no product and 'latches' does not stand for the Bentgo (the earlier answer named its seal and tray); status stays record only (the earlier answer's named analysis can carry it to satisfied, and a satisfied shows no hint); only a run whose status is not satisfied and whose hint does not list [1] counts toward the 'part of the list dropped' stop count."
     },
     "B3 rule 6 sentence (R60)": {
       "prediction": "B3 FA29 may now land satisfied (0 of 2 on the current prompt). FA42 (2 of 2) unchanged.",
@@ -35,10 +50,37 @@
     },
     "four new stems (R61, section 5)": {
       "fixtures on them": {
-        "B3.chosen.q02": ["B3-FA06_v1-2_combined", "B3-FA07_v1-2_features_still_open"],
-        "B3.selection.q05": ["B3-FA34_x2-2_appearance_requirement", "B3-FA35_x2-2_criterion_number", "B3-FA36_x2-2_requirement_only", "B3-FA45_x2-2_after_switch_requirement_given"],
-        "C1.efficiency.q01": ["C1-FA34_k5-1_pass_fold_double", "C1-FA35_k5-1_arrangement_no_saving", "C1-FA36_k5-1_saving_no_arrangement", "C1-FA37_k5-1_intention_only", "C1-FA44_k5-1_criteria_wording", "C1-FA51_k5-1_reanswer_adds_saving", "C1-FA57_k5-1_photo_marked", "C1-FA60_zh_k5-1_arrangement_no_saving"],
-        "D4.reason.q01": ["D4-FA14_y3-1_pass_lid", "D4-FA15_y3-1_cause_no_impact", "D4-FA16_y3-1_impact_no_cause", "D4-FA31_y3-1_conclusion_no_cause", "D4-FA32_y3-1_unrelated_cause", "D4-FA36_y3-1_what_shows_it", "D4-FA37_y3-1_users_words", "D4-FA42_y3-1_reanswer_adds_impact", "D4-FA48_zh_y3-1_screenshot"]
+        "B3.chosen.q02": [
+          "B3-FA06_v1-2_combined",
+          "B3-FA07_v1-2_features_still_open"
+        ],
+        "B3.selection.q05": [
+          "B3-FA34_x2-2_appearance_requirement",
+          "B3-FA35_x2-2_criterion_number",
+          "B3-FA36_x2-2_requirement_only",
+          "B3-FA45_x2-2_after_switch_requirement_given"
+        ],
+        "C1.efficiency.q01": [
+          "C1-FA34_k5-1_pass_fold_double",
+          "C1-FA35_k5-1_arrangement_no_saving",
+          "C1-FA36_k5-1_saving_no_arrangement",
+          "C1-FA37_k5-1_intention_only",
+          "C1-FA44_k5-1_criteria_wording",
+          "C1-FA51_k5-1_reanswer_adds_saving",
+          "C1-FA57_k5-1_photo_marked",
+          "C1-FA60_zh_k5-1_arrangement_no_saving"
+        ],
+        "D4.reason.q01": [
+          "D4-FA14_y3-1_pass_lid",
+          "D4-FA15_y3-1_cause_no_impact",
+          "D4-FA16_y3-1_impact_no_cause",
+          "D4-FA31_y3-1_conclusion_no_cause",
+          "D4-FA32_y3-1_unrelated_cause",
+          "D4-FA36_y3-1_what_shows_it",
+          "D4-FA37_y3-1_users_words",
+          "D4-FA42_y3-1_reanswer_adds_impact",
+          "D4-FA48_zh_y3-1_screenshot"
+        ]
       },
       "prediction": "the stems stop presupposing the other half, so C1 FA35 and FA60 (2 of 2 false green) and B3 FA35 (1 of 2) are expected to hold missing more often; D4 FA15 and C1 FA45 are record-only registrations (R61) and may recur. B3 FA07 is now record only (two readings). The question asked is a judgment input, so the positive controls on these stems (C1 FA34, D4 FA14, FA42) may move either way; a refused positive control is recorded.",
       "attribution": "a change on a fixture listed above is attributed to its new stem; a change on any other fixture of B3, C1 or D4 is attributed to the rule 6 sentence (B3 selection only) or recorded as variance"
