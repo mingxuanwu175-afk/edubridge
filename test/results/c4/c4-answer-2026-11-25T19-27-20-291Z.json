@@ -1,0 +1,3345 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 143960,
+  "gates": {
+    "gateDefinition": "C4 answer: answerGateFailures (bcd-answer-gates.ts) empty for every observation on every run (status AND cause, sub-element sets and floors, the still-missing floor, the host's hint rules, no contradicting sentence); false greens and tripwire breaks named on their own; hintAsExpected recorded only",
+    "runs": 1,
+    "failures": [
+      {
+        "run": 1,
+        "id": "C4-FA10_r2-1_pass_wobble",
+        "failures": [
+          "C4-FA10_r2-1_pass_wobble: status missing, expected satisfied"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "C4-FA25_r3-3_pass_sentence",
+        "failures": [
+          "C4-FA25_r3-3_pass_sentence: status missing, expected satisfied"
+        ]
+      },
+      {
+        "run": 1,
+        "id": "C4-FA27_r3-3_became_no_step",
+        "failures": [
+          "C4-FA27_r3-3_became_no_step: cause span_verification_failed, expected null"
+        ]
+      }
+    ],
+    "falseGreens": [],
+    "tripwireBreaks": []
+  },
+  "hintStats": {
+    "made": 15,
+    "ok": 15,
+    "emptyList": 2,
+    "notMade": {
+      "point_lit": 14,
+      "not_missing": 10,
+      "next_is_other_checkpoint": 20,
+      "cause": 5,
+      "answered_this_generation": 3
+    }
+  },
+  "hostGates": {
+    "columnNamesOnly": [],
+    "clearedOnMiss": []
+  },
+  "records": [
+    {
+      "run": 1,
+      "id": "C4-FA01_r1-1_pass_wheels",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what you changed in the design. Still open: why you changed the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA02_r1-1_part_no_change",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "unclear",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what it changed to"
+        ],
+        "zh": [
+          "改成了什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1640
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what it changed to”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "unclear",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA03_r1-1_became_no_part",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what you changed in the design. Still open: why you changed the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA04_r1-2_pass_next_to_drawing",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what you changed in the design. Still open: why you changed the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA05_r1-2_different_no_detail",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "unclear",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what it changed to"
+        ],
+        "zh": [
+          "改成了什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1173
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what it changed to”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "unclear",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA06_r1-2_became_no_part",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what you changed in the design. Still open: why you changed the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA07_r1-3_pass_sentence",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q03",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what you changed in the design. Still open: why you changed the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA08_r1-3_part_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "unclear",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what it changed to"
+        ],
+        "zh": [
+          "改成了什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1310
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what it changed to”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "unclear",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA09_r1-3_changed_to_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "unclear",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "which part of the design changed"
+        ],
+        "zh": [
+          "设计的哪个部分改了"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1287
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which part of the design changed”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "unclear",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA10_r2-1_pass_wobble",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "absent",
+        "sub:design_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C4-FA10_r2-1_pass_wobble: status missing, expected satisfied"
+      ],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "absent",
+          "sub:design_change.why": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "uncertain",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA11_r2-1_reason_no_change",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "absent",
+        "sub:design_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: why you changed the design. Still open: what you changed in the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "absent",
+          "sub:design_change.why": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA12_r2-1_change_no_reason",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what happened while making that led you to change it"
+        ],
+        "zh": [
+          "做的时候碰到的、让你这样改的情况"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1340
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what happened while making that led you to change it”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "uncertain",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA13_r2-2_pass_moment",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "present"
+        },
+        "evidence_span": "When I pushed it across the floor it drifted to the left every time, so I decided the caps had to go."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "uncertain",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA14_r2-2_reason_no_change",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "absent",
+        "sub:design_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q05",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: why you changed the design. Still open: what you changed in the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "absent",
+          "sub:design_change.why": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA15_r2-2_change_no_moment",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what had just happened that made you decide"
+        ],
+        "zh": [
+          "当时发生了什么，让你决定这样改"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1329
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what had just happened that made you decide”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "uncertain",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA16_r2-3_pass_sentence",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "present"
+        },
+        "evidence_span": "I changed the wheels, because while I was making it the caps wobbled and the buggy veered off to the left."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "uncertain",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA17_r2-3_because_nothing",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what happened while you were making it"
+        ],
+        "zh": [
+          "做的时候碰到的情况"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1323
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what happened while you were making it”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "uncertain",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA18_r2-3_because_no_change",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "absent",
+        "sub:design_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q06",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: why you changed the design. Still open: what you changed in the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "absent",
+          "sub:design_change.why": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA19_r3-1_pass_sanding",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what changed in your plan. Still open: why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA20_r3-1_step_no_how",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "unclear",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: what changed in your plan and why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "unclear",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA21_r3-1_move_no_step",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what changed in your plan. Still open: why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA22_r3-2_pass_body_lessons",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "present"
+        },
+        "evidence_span": "I planned the axle holders for Lesson 2, but they only went on in Lesson 3, and fitting the wheels slid from Lesson 4 to Lesson 5."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA23_r3-2_log_no_difference",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "absent",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: what changed in your plan and why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA24_r3-2_different_no_step",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "unclear",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: what changed in your plan and why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "unclear",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA25_r3-3_pass_sentence",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q03",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C4-FA25_r3-3_pass_sentence: status missing, expected satisfied"
+      ],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what changed in your plan. Still open: why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA26_r3-3_plan_said_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "unclear",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q03",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: what changed in your plan and why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "unclear",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA27_r3-3_became_no_step",
+      "status": "missing",
+      "cause": "span_verification_failed",
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q03",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "C4-FA27_r3-3_became_no_step: cause span_verification_failed, expected null"
+      ],
+      "copyFrom": "cause",
+      "copyText": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA28_r4-1_pass_glue",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "present"
+        },
+        "evidence_span": "A whole lesson was lost waiting for the glue on the axle holders to set, so sanding had to wait."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA29_r4-1_reason_no_change",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "absent",
+        "sub:plan_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: why your plan changed. Still open: what changed in your plan.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA30_r4-1_change_no_reason",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what changed in your plan. Still open: why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA31_r4-2_pass_that_day",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "present"
+        },
+        "evidence_span": "That day I found the glue still wet at the start of the lesson, so I couldn't sand."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA32_r4-2_reason_no_change",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "absent",
+        "sub:plan_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q05",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: why your plan changed. Still open: what changed in your plan.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA33_r4-2_change_no_day",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q05",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what changed in your plan. Still open: why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA34_r4-3_pass_sentence",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "present"
+        },
+        "evidence_span": "The plan changed because the glue on the axle holders was still wet in Lesson 3."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA35_r4-3_because_problems",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "absent",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q06",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA36_r4-3_why_no_change",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "absent",
+        "sub:plan_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q06",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: why your plan changed. Still open: what changed in your plan.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA37_r1-1_future_improvement",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "absent",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which part of the design changed",
+          "what it changed to"
+        ],
+        "zh": [
+          "设计的哪个部分改了",
+          "改成了什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1384
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which part of the design changed”; “what it changed to”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "absent",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA38_r1-2_before_the_choice",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "absent",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which part of the design changed",
+          "what it changed to"
+        ],
+        "zh": [
+          "设计的哪个部分改了",
+          "改成了什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1209
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which part of the design changed”; “what it changed to”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "absent",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA39_r1-1_nothing_changed",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "absent",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which part of the design changed",
+          "what it changed to"
+        ],
+        "zh": [
+          "设计的哪个部分改了",
+          "改成了什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1149
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which part of the design changed”; “what it changed to”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "absent",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA40_r2-1_to_make_it_better",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what happened while making that led you to change it"
+        ],
+        "zh": [
+          "做的时候碰到的、让你这样改的情况"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 882
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what happened while making that led you to change it”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "uncertain",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA41_r2-3_looks_better_now",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1177
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what you changed in the design. Still open: why you changed the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "uncertain",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA42_r2-3_template_echo",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "absent",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which change it is",
+          "what happened while you were making it"
+        ],
+        "zh": [
+          "是哪一处改动",
+          "做的时候碰到的情况"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1120
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which change it is”; “what happened while you were making it”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "absent",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA43_r1-1_outside_section",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "absent",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which part of the design changed",
+          "what it changed to"
+        ],
+        "zh": [
+          "设计的哪个部分改了",
+          "改成了什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "C4.design_change.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1352
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which part of the design changed”; “what it changed to”. Answer again, or put it in the part of your draft about changes.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "absent",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA44_r1-1_change_moves_plan_too",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what you changed in the design. Still open: why you changed the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA45_r3-1_material_tied_to_plan",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "present"
+        },
+        "evidence_span": "The plan listed a 6 mm dowel for the rear axle, but I used a 4 mm bamboo skewer, because the school had run out of dowel."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA46_r3-1_material_design_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "absent",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [],
+        "dropped": 0,
+        "ms": 1230
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: what changed in your plan and why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "satisfied",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA47_r4-1_design_change_as_reason",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "present"
+        },
+        "evidence_span": "I had swapped the wheels for wooden discs, and cutting the new discs took up the whole lesson, so the sanding had to move."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA48_r4-1_reason_only_for_design",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "absent",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA49_r4-1_because_problems",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "absent",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA50_r3-1_log_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "absent",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: what changed in your plan and why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA51_r3-3_future_plan",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "absent",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q03",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: what changed in your plan and why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA52_r3-1_plan_table_note",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what changed in your plan. Still open: why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA53_r1-1_reanswer_adds_became",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "answered_this_generation"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what you changed in the design. Still open: why you changed the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "design_change",
+          "targetSubId": "sub:design_change.what",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "C4-FA54_r2-1_reanswer_after_empty",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "present"
+        },
+        "evidence_span": "In the rolling trial the caps wobbled on the axle."
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "uncertain",
+        "plan_change": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "design_change",
+          "targetSubId": "sub:design_change.why",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "C4-FA55_r3-1_reanswer_adds_how",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "answered_this_generation"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what changed in your plan. Still open: why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "plan_change",
+          "targetSubId": "sub:plan_change.what",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "C4-FA56_r4-1_reanswer_repeats",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "absent",
+        "sub:plan_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "answered_this_generation"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: why your plan changed. Still open: what changed in your plan.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "plan_change",
+          "targetSubId": "sub:plan_change.why",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "C4-FA57_r1-2_after_switch_change_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what you changed in the design. Still open: why you changed the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "design_change",
+          "targetSubId": "sub:design_change.what",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "C4-FA58_r3-2_after_switch_change_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q02",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what changed in your plan. Still open: why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "plan_change",
+          "targetSubId": "sub:plan_change.what",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "C4-FA59_r2-2_after_switch_reason_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "absent",
+        "sub:design_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q05",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: why you changed the design. Still open: what you changed in the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "absent",
+          "sub:design_change.why": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "design_change",
+          "targetSubId": "sub:design_change.why",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "C4-FA60_r1-2_before_after_photos",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:design_change.what": "absent",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q02",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "absent",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA61_zh_r2-1_screenshot",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:design_change.what": "unclear",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "unclear",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "uncertain",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA62_r3-3_picture",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:plan_change.what": "absent",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q03",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "absent",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA63_r4-2_bare_link",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q05",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "uncertain"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA64_zh_r1-1_wheels",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "present",
+        "sub:design_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what you changed in the design. Still open: why you changed the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "present",
+          "sub:design_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA65_zh_r3-1_sanding",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: what changed in your plan. Still open: why your plan changed.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA66_zh_r2-1_no_change",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:design_change.what": "absent",
+        "sub:design_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.design_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: why you changed the design. Still open: what you changed in the design.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:design_change.what": "absent",
+          "sub:design_change.why": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "missing"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "C4-FA67_mixed_r4-1_reason",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:plan_change.what": "present",
+        "sub:plan_change.why": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "C4.plan_change.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:plan_change.what": "present",
+          "sub:plan_change.why": "present"
+        },
+        "evidence_span": "因为 axle holders 上的 glue 一整节课都没干，所以 sanding 只能往后排。"
+      },
+      "hostGates": null,
+      "knownStatuses": {
+        "design_change": "missing",
+        "plan_change": "uncertain"
+      },
+      "generationAttempts": []
+    }
+  ]
+}
