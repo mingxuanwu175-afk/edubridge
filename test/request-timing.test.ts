@@ -257,3 +257,16 @@ describe("the whole-portfolio page's sort call: one call, inside the browser's w
     expect(PORTFOLIO_CONCURRENCY).toBe(4);
   });
 });
+
+describe("the expression check (F14): one call, inside the browser's wait and the route's cap", () => {
+  it("call + margins fit the client wait and the route's maxDuration, read from the route file", async () => {
+    const t = await import("@/lib/request-timing");
+    expect(t.EXPRESSION_TIMEOUT_MS + t.CLIENT_MARGIN_MS).toBeLessThanOrEqual(t.EXPRESSION_CLIENT_TIMEOUT_MS);
+    const route = routeMaxDurationS(read("app/api/expression/route.ts"));
+    expect(route).toBe(t.EXPRESSION_ROUTE_MAX_DURATION_S);
+    expect(t.EXPRESSION_TIMEOUT_MS + t.SERVER_MARGIN_MS).toBeLessThanOrEqual(route * 1000);
+    // the call itself uses that timeout and never retries
+    const src = read("lib/ai/expression.ts");
+    expect(src).toMatch(/timeout: EXPRESSION_TIMEOUT_MS, maxRetries: 0/);
+  });
+});

@@ -1014,3 +1014,37 @@ describe("D4: what reaches the model", () => {
     expect(sha(buildAnswerSystemPrompt(edited))).not.toBe(ANSWER_SYSTEM);
   });
 });
+
+// ── F14 the expression layer (design §7, T7): only this section is added ─────────────
+describe("what reaches the model on the expression check (not a judgment)", () => {
+  it("writes its prompts and schema to disk and pins them byte for byte", async () => {
+    const { EXPRESSION_SYSTEM_PROMPT, expressionUserPrompt, expressionCacheKey } = await import("@/lib/ai/expression");
+    const { EXPRESSION_JSON_SCHEMA } = await import("@/lib/ai/expression-schema");
+    const sha = (t: string) => createHash("sha256").update(t, "utf8").digest("hex");
+    writeFileSync(
+      join(process.cwd(), "test", "results", "expression-model-inputs.txt"),
+      ["===== EXPRESSION SYSTEM PROMPT =====", EXPRESSION_SYSTEM_PROMPT, "", "===== EXPRESSION USER PROMPT =====", expressionUserPrompt("<draft>"), "", "===== EXPRESSION JSON SCHEMA =====", JSON.stringify(EXPRESSION_JSON_SCHEMA, null, 2), ""].join("\n"),
+      "utf8"
+    );
+    // a change to any of these means re-running the whole expression evaluation
+    expect(sha(EXPRESSION_SYSTEM_PROMPT)).toBe("ffbd981abc3f335cc634455ff791b5bd88e62c5c564be348697759510c935b56");
+    expect(sha(expressionUserPrompt("X"))).toBe("3ea68b6aeeee9f59da6a588751e69371dd25fa04f7b43f347ab7c995eb78650d");
+    expect(sha(JSON.stringify(EXPRESSION_JSON_SCHEMA))).toBe("b62bab3cf6c0ecca9fda2d7447f5bf491bac05037f4c116c43b10744f6373017");
+    // the prompt carries nothing about a board or a checkpoint
+    for (const id of pack.criterion.checkpoints.map((c) => c.name_en)) expect(EXPRESSION_SYSTEM_PROMPT).not.toContain(id);
+  });
+  it("bites: the cache key moves with the model, and with one changed word", async () => {
+    const { expressionCacheKey } = await import("@/lib/ai/expression");
+    const before = expressionCacheKey("My lamp is too bright.");
+    expect(expressionCacheKey("My lamp is too dim.")).not.toBe(before);
+    expect(expressionCacheKey("  My lamp   is too bright. ")).toBe(before); // white space only: the same draft
+    const prev = process.env.ANALYSIS_MODEL;
+    process.env.ANALYSIS_MODEL = "another-model";
+    try {
+      expect(expressionCacheKey("My lamp is too bright.")).not.toBe(before);
+    } finally {
+      if (prev === undefined) delete process.env.ANALYSIS_MODEL;
+      else process.env.ANALYSIS_MODEL = prev;
+    }
+  });
+});
