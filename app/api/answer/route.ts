@@ -169,9 +169,12 @@ export async function POST(req: Request) {
   // were confirmed. Without the field (an older client, a session saved before
   // the deploy), assume it could have wherever the scan can record it.
   const boardCauses = parsed.data.boardCauses;
+  // Fix round R55-R61, item 1: the same holds when the scan refused this
+  // checkpoint's quote; the card then follows the row (revise.whole_unconfirmed).
+  // An older client sends no causes, and a refused quote cannot be foreseen.
   const boardCoherence =
     boardCauses != null
-      ? boardCauses[pointId] === "coherence_mismatch"
+      ? boardCauses[pointId] === "coherence_mismatch" || boardCauses[pointId] === "span_verification_failed"
       : (pack.criterion.judgment_rules.coherence_scope_scan ?? []).includes(pointId);
   // A2 code order, item 11: after a plain miss on a question with parts, a
   // second call names which of its parts are still missing; the verdict above

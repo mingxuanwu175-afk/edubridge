@@ -13297,7 +13297,7 @@ sha256: b2aae16d5f6ea5e2b9161557607580b3a060d88feb0530b3dfaba27a6069aa03
 }
 
 == scan.viewmodels (buildScanViewModel) ==
-sha256: ab5963ab9c140de4cfeb3673b50100e954a77cfed98621bf68f380f5869b2c82
+sha256: 085b870ded2baa2394423950978a21d4129b453d08a072a72d201e2f0cb50ca4
 {
   "input": "F1_vague_intent",
   "lang": "en",
@@ -13832,7 +13832,7 @@ sha256: ab5963ab9c140de4cfeb3673b50100e954a77cfed98621bf68f380f5869b2c82
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+        "rationaleAllLit": null,
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -13868,7 +13868,7 @@ sha256: ab5963ab9c140de4cfeb3673b50100e954a77cfed98621bf68f380f5869b2c82
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
-        "rationaleAllLit": "A place and a time were each detected, but they weren't confirmed as the same moment of use.",
+        "rationaleAllLit": null,
         "subElementsDefined": [
           {
             "id": "sub:context.place",
@@ -14069,7 +14069,7 @@ sha256: ab5963ab9c140de4cfeb3673b50100e954a77cfed98621bf68f380f5869b2c82
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但这一格整体还没能确认。",
+        "rationaleAllLit": null,
         "subElementsDefined": [
           {
             "id": "sub:problem.stated_deficiency",
@@ -14105,7 +14105,7 @@ sha256: ab5963ab9c140de4cfeb3673b50100e954a77cfed98621bf68f380f5869b2c82
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
-        "rationaleAllLit": "分别检测到了地点和时间，但没能确认是同一个使用的时刻。",
+        "rationaleAllLit": null,
         "subElementsDefined": [
           {
             "id": "sub:context.place",
@@ -14778,7 +14778,7 @@ sha256: ab5963ab9c140de4cfeb3673b50100e954a77cfed98621bf68f380f5869b2c82
         "statusLabel": "Partly complete",
         "subElements": [],
         "rationale": "The sentence this judgment quoted wasn't found in your text, so this one counts as not confirmed.",
-        "rationaleAllLit": "Both parts were confirmed from what you have written, but not that they're about the same user.",
+        "rationaleAllLit": null,
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",
@@ -15005,7 +15005,7 @@ sha256: ab5963ab9c140de4cfeb3673b50100e954a77cfed98621bf68f380f5869b2c82
         "statusLabel": "完成了一部分",
         "subElements": [],
         "rationale": "这次判断引用的那句话在你的文字里没找到，这一项按没确认算。",
-        "rationaleAllLit": "两部分都已从你写下的内容中确认，但还没能确认说的是同一个使用者。",
+        "rationaleAllLit": null,
         "subElementsDefined": [
           {
             "id": "sub:persona.named_user",

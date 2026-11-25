@@ -147,8 +147,14 @@ export function buildScanViewModel(
       // coherence_mismatch. "Each part was found" is true of such a row, but the
       // sharper truth is that it belongs to a different matter — and that
       // sentence asserts no absence, so it cannot contradict the lit dots.
+      // Fix round R55-R61, item 1 (product owner, 2026-11-26): nor over a quote
+      // the host refused (span_verification_failed). Its sentence is the true
+      // reason, it denies no half (rationale_denies is empty), and "both parts
+      // were confirmed" would send the student to join halves that are fine.
       rationaleAllLit:
-        (cp.sub_elements ?? []).length >= 2 && a?.cause !== "coherence_mismatch"
+        (cp.sub_elements ?? []).length >= 2 &&
+        a?.cause !== "coherence_mismatch" &&
+        a?.cause !== "span_verification_failed"
           ? pack.feedback.rationale[lang].by_cause?.[`${cp.id}.elements_unlinked`] ?? null
           : null,
       // Fix round 4, items 4-5: what "every half" means, which halves the

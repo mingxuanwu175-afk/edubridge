@@ -203,7 +203,8 @@ export function selectAnswerRevise(input: {
    * checkpoint (or, from an older client, could have). The row above then says
    * its material is a different matter from the detected problem, so the card
    * may not say both parts were confirmed — the same exemption the scan row
-   * makes for its all-lit line (lib/viewmodel.ts).
+   * makes for its all-lit line (lib/viewmodel.ts). Since fix round R55-R61 also
+   * set when the scan refused this checkpoint's quote (span_verification_failed).
    */
   boardCoherence: boolean;
   /** the checkpoint's sub-elements, labels already in `lang` */
