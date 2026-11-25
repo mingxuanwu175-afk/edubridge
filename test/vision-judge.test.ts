@@ -155,7 +155,7 @@ describe("the picture schema", () => {
     const ii = img.properties.verdicts.items;
     expect(Object.keys(ii.properties)).toEqual(Object.keys(ti.properties).flatMap((k) => (k === "evidence_span" ? [k, "evidence_image_id"] : [k])));
     expect(ii.required).toEqual(ti.required.flatMap((k) => (k === "evidence_span" ? [k, "evidence_image_id"] : [k])));
-    expect(ii.properties.evidence_image_id).toEqual({ type: ["string", "null"], enum: ["img1", "img2", "img3", "img4", "img5", "img6", null] });
+    expect(ii.properties.evidence_image_id).toEqual({ anyOf: [{ type: "string", enum: ["img1", "img2", "img3", "img4", "img5", "img6"] }, { type: "null" }] });
     const { verdicts: _a, ...restText } = text.properties;
     const { verdicts: _b, ...restImg } = img.properties;
     void _a;

@@ -277,7 +277,7 @@ export function buildImageVerdictJsonSchema(criterion: Criterion): Record<string
   const properties: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(items.properties)) {
     properties[k] = v;
-    if (k === "evidence_span") properties.evidence_image_id = { type: ["string", "null"], enum: [...IMAGE_IDS, null] };
+    if (k === "evidence_span") properties.evidence_image_id = { anyOf: [{ type: "string", enum: [...IMAGE_IDS] }, { type: "null" }] };
   }
   const required = items.required.flatMap((k) => (k === "evidence_span" ? [k, "evidence_image_id"] : [k]));
   return {
