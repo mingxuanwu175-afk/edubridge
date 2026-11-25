@@ -32,3 +32,10 @@ Live check, production, each board: page 200, one scan of a fixed test paragraph
 **R60 (the judge's dots and status contradict each other, always toward giving less):** B2 FA42, B3 FA29, FA34, D2 FA41.
 **R61 (intermittent false greens, the definition already rules them out):** B3 FA07, FA35; C1 FA35, FA45, FA60; D4 FA15.
 Recorded, not blocking: hint floors and refused positive controls listed in the fire 2 and fire 3 entries; C4's record-only positive controls; D1 FA33 and D2 FA41 span-verification causes.
+
+## Correction, 2026-11-26 (fix round R55-R61, section 7; the entries above stand as written)
+
+- Fire 3 and the R61 line: B3 FA07 (3 of 3), C1 FA35 (2 of 2), C1 FA60 (2 of 2) and D4 FA15 (2 of 2) were wrong every time, not intermittent. B3 FA35 is 1 of 2 on the current point ids. C1 FA45 counted the actual column's lessons into the plan (status 1 of 2, dot floor 2 of 2); it is not "lesson numbers with no resource".
+- "Recorded, not blocking" above: the span-verification cause belongs to D1 FA33 only. D2 FA41 never carried it (cause null in both records); its fire-3 tripwire break came from the dot the host clears on a miss.
+- R57 (still-missing hint lists a part an earlier answer under another question already gave) has a wider record than registered: A3 FA91 5 of 9, B1 FA42 3 of 3, B2 FA47 2 of 2. A4 FA27 is a different shape (one answer, no change of question) and is marked apart.
+- Registered: A4 findings and D1 target may be the R60 shape (a definition that asks for a half that can sit only in the draft); A4's section list lacks "problem statement"; R56 stays record only (its standby fix, like R58's, would rename the id and leave the label alone).
