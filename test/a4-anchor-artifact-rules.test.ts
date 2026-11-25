@@ -49,18 +49,8 @@ const answer = (pack: typeof A4, f: Fx, ai: AnswerVerdict, extra: { knownStatuse
     ...extra,
   });
 
-/** the records predate the R58 rename (2026-11-26): their findings dot carries the old id */
-const remap = (ai: AiVerdict): AiVerdict => {
-  const out = structuredClone(ai);
-  for (const v of out.verdicts) {
-    const se = (v.sub_elements ?? {}) as Record<string, "present" | "absent" | "unclear">;
-    if ("sub:findings.what_found" in se) {
-      se["sub:findings.two_found"] = se["sub:findings.what_found"];
-      delete se["sub:findings.what_found"];
-    }
-  }
-  return out;
-};
+/** the recorded replies, copied so a test may edit them (the R58 rename was withdrawn, 2026-11-26: ids are as recorded) */
+const remap = (ai: AiVerdict): AiVerdict => structuredClone(ai);
 const F11 = A4_FIXTURES.find((x) => x.id === "A4-F11_whole_A_brief_only_in_A4")!;
 const F11_RECORD = "test/results/a4/a4-scan-2026-11-12T19-02-41-312Z.json";
 const f11Reply = () => remap((JSON.parse(readFileSync(F11_RECORD, "utf8")) as { rawVerdicts: Array<Record<string, AiVerdict>> }).rawVerdicts[0][F11.id]);
@@ -174,7 +164,7 @@ describe("anchor_veto on the answer path", () => {
       expect(answer(A4, FA26, r.rawVerdict, { knownStatuses: { findings: "missing" }, boardSubElements: {} }).status, `run ${r.run}`).toBe("missing");
       expect(answer(A4, FA26, r.rawVerdict, { knownStatuses: { findings: "missing" }, boardSubElements: {} }).cause, `run ${r.run}`).toBeNull();
       expect(answer(A4, FA26, r.rawVerdict, { knownStatuses: { findings: "satisfied" } }).status, `run ${r.run}`).toBe("satisfied");
-      expect(answer(A4, FA26, r.rawVerdict, { knownStatuses: { findings: "missing" }, boardSubElements: { findings: { "sub:findings.two_found": "present" } } }).status, `run ${r.run}`).toBe("satisfied");
+      expect(answer(A4, FA26, r.rawVerdict, { knownStatuses: { findings: "missing" }, boardSubElements: { findings: { "sub:findings.what_found": "present" } } }).status, `run ${r.run}`).toBe("satisfied");
       expect(answer(without("anchor_veto"), FA26, r.rawVerdict, { knownStatuses: { findings: "missing" }, boardSubElements: {} }).status, `run ${r.run}`).toBe("satisfied");
     }
   });
@@ -224,18 +214,4 @@ it("A1, A2 and A3 declare neither rule", () => {
     expect(jr.anchor_veto, id).toBeUndefined();
     expect(jr.answer_artifact_words, id).toBeUndefined();
   }
-});
-
-describe("R58 · the renamed findings dot drives satisfied_needs_present_dots", () => {
-  it("bites: F9's real satisfied reply with the counting dot reported absent lowers findings; without the rule it stays satisfied", () => {
-    const f = A4_FIXTURES.find((x) => x.id === "A4-F9_A1_statement_only")!;
-    const raw = scanRecords.flatMap((r) => r.rawVerdicts.map((v) => v[f.id]!)).find((v) => v?.verdicts.find((x) => x.checkpoint_id === "findings")!.verdict === "satisfied")!;
-    const ai = remap(raw);
-    expect(statusOf(scan(A4, f.text, ai), "findings")).toBe("satisfied");
-    (ai.verdicts.find((x) => x.checkpoint_id === "findings")!.sub_elements as Record<string, string>)["sub:findings.two_found"] = "absent";
-    expect(statusOf(scan(A4, f.text, ai), "findings")).toBe("uncertain");
-    const noRule = structuredClone(A4);
-    noRule.criterion.judgment_rules.satisfied_needs_present_dots = noRule.criterion.judgment_rules.satisfied_needs_present_dots!.filter((x) => x !== "findings");
-    expect(statusOf(scan(noRule, f.text, ai), "findings")).toBe("satisfied");
-  });
 });

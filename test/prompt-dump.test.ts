@@ -367,9 +367,9 @@ describe("A3: what reaches the model", () => {
 });
 
 describe("A4: what reaches the model", () => {
-  const SCAN_SYSTEM = "a5ebbae3bbcd42f464d62c88b7748e4ae4eb141eaaffa0f5f685825f2872b806";
+  const SCAN_SYSTEM = "b6ade6c39ddb6ada6fd2546b6e2f33c03368e55c2a24dadc825e475728408050";
   const ANSWER_SYSTEM = "636392897e4ac6879d839d5a8a38ba85fe2efbe087a7c915c06132adbd76ea37";
-  const SCAN_SCHEMA = "37c8e96afb9a937c5e1a1272e29ce9e9cb1d271be506670685a493c008cf13cc";
+  const SCAN_SCHEMA = "b3979d101beff27f1d6d75c94bfa7d5e9ee96af9bd24f037c7ad0eb1d147ebdf";
   const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
   const a4 = getContentPack("A4")!;
   const scanA4 = buildSystemPrompt(a4.criterion);
@@ -545,7 +545,7 @@ describe("B2: what reaches the model", () => {
 
 describe("B3: what reaches the model", () => {
   const SCAN_SYSTEM = "67db967087d3b5642ea40bd3a9927294e5a57fe14683fea20d6483792fc49a36";
-  const ANSWER_SYSTEM = "bb4646bf79674bb1ef9815ad445a81dfc50b31837b43192bfdb9402d99bb6f84";
+  const ANSWER_SYSTEM = "35ac6bc3c1bb72ba08bba00d0f889659509b2c24b96dc79545b71d47c19f3d8b";
   const SCAN_SCHEMA = "9e1a24f78d8331192a57a730892c7131d9ea8ab828a20501d0295e74adee8ab1";
   const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
   const b3 = getContentPack("B3")!;

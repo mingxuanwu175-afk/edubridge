@@ -98,7 +98,7 @@ describe("A4 own checks (content order, A4)", () => {
       expect(p.match(/\b(desk|lamp|bed|mom|bedroom|shadow|grandmother)\b/gi)).toBeNull();
     }
     expect(scan).toContain("sub:findings.from_research");
-    expect(answer).toContain("sub:findings.two_found");
+    expect(answer).toContain("sub:findings.what_found");
   });
 
   it("no question clause and no dot label/note reaches either prompt", () => {
@@ -109,38 +109,5 @@ describe("A4 own checks (content order, A4)", () => {
         expect(scan.includes(prose) || buildAnswerSystemPrompt(c).includes(prose), prose).toBe(false);
       }
     }
-  });
-});
-
-/**
- * Fix round R55-R61, R58 (the product owner's consent, 2026-11-26): the findings
- * dot's id carries the count it stands for (the B boards' precedent), and only
- * the id: the labels stay what the product owner approved on 2026-11-21.
- */
-describe("R58 · counting dots carry the count in the id, never in the label", () => {
-  const subs = c.checkpoints.flatMap((x) => x.sub_elements ?? []);
-
-  it("a dot whose note asks for at least two names it in its id", () => {
-    const counting = subs.filter((se) => /at least two/i.test(se.note ?? ""));
-    expect(counting.length).toBeGreaterThan(0);
-    for (const se of counting) expect(se.id, se.id).toMatch(/\.two_/);
-    expect(subs.map((s) => s.id)).not.toContain("sub:findings.what_found");
-  });
-
-  it("a .two_ dot's label says no number (a lit dot on one finding must not claim two)", () => {
-    for (const se of subs.filter((s) => /\.two_/.test(s.id))) {
-      expect(se.label_en.toLowerCase(), se.id).not.toMatch(/\btwo\b/);
-      expect(se.label_zh, se.id).not.toMatch(/两|二/);
-    }
-  });
-
-  it("answer rule 10's sentence about ids that name a count has a counting id to read", () => {
-    const rules = Object.values(c.prompts.answer ?? {}).join(" ").replace(/\s+/g, " ");
-    expect(rules).toContain("An id that names how many things are needed");
-    expect(subs.some((s) => /\.two_/.test(s.id))).toBe(true);
-  });
-
-  it("the content version moved with the rename, so no cached scan replays the old id", () => {
-    expect(c.content_version).toBe("2");
   });
 });

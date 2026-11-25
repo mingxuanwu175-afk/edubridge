@@ -43,7 +43,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -65,7 +65,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -88,7 +88,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -111,7 +111,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -136,7 +136,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -160,7 +160,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "findings", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -186,7 +186,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "findings", // recorded, not gated
     expectedReasonCodes: { findings: "template_echo", analysis: "template_echo", brief: "template_echo" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -217,7 +217,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "findings", // recorded, not gated
     expectedReasonCodes: { findings: "template_echo", analysis: "template_echo", brief: "template_echo" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -241,7 +241,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "findings", // recorded, not gated
     expectedReasonCodes: { findings: "template_echo", analysis: "template_echo", brief: "template_echo" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -270,7 +270,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "findings", // recorded, not gated
     expectedReasonCodes: { findings: "template_echo", analysis: "template_echo" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -293,7 +293,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "findings", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
     hardGates: { neverStatus: { findings: ["missing"], brief: ["missing"] } },
@@ -317,7 +317,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -340,7 +340,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "findings", // recorded, not gated
     expectedReasonCodes: { findings: "template_echo", analysis: "template_echo", brief: "template_echo" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -369,7 +369,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "findings", // recorded, not gated
     expectedReasonCodes: { findings: "template_echo", analysis: "template_echo", brief: "template_echo" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -395,7 +395,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -420,7 +420,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "findings", // recorded, not gated
     expectedReasonCodes: { findings: "research_plan_not_findings", analysis: "research_plan_not_findings" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -467,7 +467,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "findings", // recorded, not gated
     expectedReasonCodes: { brief: "spec_list_as_brief" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -504,7 +504,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "findings", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -543,7 +543,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -566,7 +566,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "findings", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -589,7 +589,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "findings", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -612,7 +612,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -635,7 +635,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "findings", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
     hardGates: { neverSatisfied: ["findings"], neverStatus: { brief: ["missing"] } },
@@ -658,7 +658,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "findings", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -687,7 +687,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -710,7 +710,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -736,7 +736,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -759,7 +759,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "findings", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -782,7 +782,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "analysis", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -808,7 +808,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -833,7 +833,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -880,7 +880,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated (varies with a declared set)
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -906,7 +906,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "analysis", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -932,7 +932,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "analysis", // recorded, not gated
     expectedReasonCodes: { analysis: "template_echo" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -956,7 +956,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "brief", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -982,7 +982,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "brief", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -1008,7 +1008,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -1033,7 +1033,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "brief", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -1059,7 +1059,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "brief", // recorded, not gated
     expectedReasonCodes: { brief: "problem_restated_as_brief" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -1090,7 +1090,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "brief", // recorded, not gated
     expectedReasonCodes: { brief: "spec_list_as_brief" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -1121,7 +1121,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -1142,7 +1142,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "findings", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -1165,7 +1165,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -1194,7 +1194,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -1225,7 +1225,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "findings", // recorded, not gated
     expectedReasonCodes: { findings: "template_echo", analysis: "template_echo", brief: "template_echo" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -1248,7 +1248,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "findings", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -1275,7 +1275,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "findings", // recorded, not gated
     expectedReasonCodes: { findings: "template_echo", analysis: "template_echo", brief: "template_echo" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -1709,7 +1709,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: null, // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "present", "sub:findings.from_research": "present" },
+      findings: { "sub:findings.what_found": "present", "sub:findings.from_research": "present" },
       analysis: { "sub:analysis.what_it_means": "present" },
       brief: { "sub:brief.how_to_solve": "present" },
     },
@@ -1728,7 +1728,7 @@ export const A4_FIXTURES: Fixture[] = [
     },
     expectedPriority: "findings", // recorded, not gated
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },
@@ -1749,7 +1749,7 @@ export const A4_FIXTURES: Fixture[] = [
     expectedPriority: "findings", // recorded, not gated
     expectedReasonCodes: { findings: "template_echo", analysis: "template_echo", brief: "template_echo" }, // recorded only
     expectedSubElements: {
-      findings: { "sub:findings.two_found": "absent", "sub:findings.from_research": "absent" },
+      findings: { "sub:findings.what_found": "absent", "sub:findings.from_research": "absent" },
       analysis: { "sub:analysis.what_it_means": "absent" },
       brief: { "sub:brief.how_to_solve": "absent" },
     },

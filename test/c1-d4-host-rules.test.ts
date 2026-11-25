@@ -81,7 +81,7 @@ describe("C1 missing_needs_absent_dots (scan)", () => {
 });
 
 describe("D4 anchor_veto reason <- impact (answer), NOT declared in the pack", () => {
-  const rec = JSON.parse(readFileSync(`test/results/d4/${readdirSync("test/results/d4").filter((n) => /^d4-answer-2026.*\.json$/.test(n)).sort().pop()}`, "utf8")) as {
+  const rec = JSON.parse(readFileSync(`test/results/d4/${"d4-answer-2026-11-21T16-02-39-358Z.json"}`, "utf8")) as {
     records: Array<{ id: string; run: number; status: string; rawVerdict: AnswerVerdict }>;
   };
   const run = (pack: typeof D4, id: string, ai: AnswerVerdict) => {

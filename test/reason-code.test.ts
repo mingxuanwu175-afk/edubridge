@@ -78,7 +78,8 @@ describe("replay of every recorded answer reply", () => {
       }
     }
     expect(seen).toBeGreaterThan(100);
-    // D2 FA49, FA51 (fire 2 and again fire 3) and A3 FA18, FA107 (2026-11-12): all six are prefixed replies
-    expect(changed.length).toBe(6);
+    // D2 FA49, FA51 (fire 2, fire 3 and again the R55-R61 fire of 2026-11-26) and A3 FA18, FA107
+    // (2026-11-12): all eight are replies written with their own checkpoint prefix
+    expect(changed.length).toBe(8);
   });
 });

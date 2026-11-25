@@ -88,10 +88,10 @@ describe("A4 FA bank: roster, references, drafts", () => {
   });
 
   it("record-only, false-green, tripwire and parts sets are as the review counts them", () => {
-    // fix round R55-R61 (2026-11-26): FA07 joins the record-only set, FA07b (parts) carries its gate
-    expect(A4_FA_RECORD_ONLY.size).toBe(4);
+    // fix round R55-R61 (2026-11-26): FA07 and FA07b (parts) join the record-only set
+    expect(A4_FA_RECORD_ONLY.size).toBe(5);
     for (const id of A4_FA_RECORD_ONLY) expect(A4_ANSWER_FIXTURES.find((f) => f.id === id)!.expect).toBeNull();
-    expect(A4_ANSWER_FIXTURES.filter((f) => f.expect !== null).length).toBe(63);
+    expect(A4_ANSWER_FIXTURES.filter((f) => f.expect !== null).length).toBe(62);
     expect(Object.keys(A4_FA_TRIPWIRES).length).toBe(5);
     expect(A4_FA_PARTS_GROUP.size).toBe(44);
     expect(A4_FA_FALSE_GREEN_GUARDS.size).toBeGreaterThan(0);

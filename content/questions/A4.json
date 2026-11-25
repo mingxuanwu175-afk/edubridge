@@ -11,9 +11,9 @@
         "zh": "design brief（设计说明）说的是：根据你做过的研究，概括研究里和你的产品有关的发现，再写出你打算怎么解决问题。先说发现：你做过的研究里，发现了哪些和你的产品有关的事？",
         "in_answer_en": "① one specific finding from your research that matters for your product ② another specific finding from your research that matters for your product. Research you haven't done yet doesn't count.",
         "in_answer_zh": "① 一条从研究里得到、和你的产品有关的具体发现 ② 另一条从研究里得到、和你的产品有关的具体发现。打算去做、还没做的研究不算。",
-        "primary_target": "sub:findings.two_found",
+        "primary_target": "sub:findings.what_found",
         "targets": [
-          "sub:findings.two_found"
+          "sub:findings.what_found"
         ],
         "in_answer_parts_en": [
           "one specific finding from your research that matters for your product",
@@ -40,9 +40,9 @@
         "zh": "想象你刚做完最后一项研究，正在翻看记下来的结果。里面有哪些发现和你的产品有关？",
         "in_answer_en": "① one specific finding from your research that matters for your product ② another specific finding from your research that matters for your product.",
         "in_answer_zh": "① 一条从研究里得到、和你的产品有关的具体发现 ② 另一条从研究里得到、和你的产品有关的具体发现。",
-        "primary_target": "sub:findings.two_found",
+        "primary_target": "sub:findings.what_found",
         "targets": [
-          "sub:findings.two_found"
+          "sub:findings.what_found"
         ],
         "in_answer_parts_en": [
           "one specific finding from your research that matters for your product",
@@ -69,9 +69,9 @@
         "zh": "用你自己的话补完这两句：「研究让我知道了……」「我还发现……」",
         "in_answer_en": "① one specific finding from your research that matters for your product ② another specific finding from your research that matters for your product.",
         "in_answer_zh": "① 一条从研究里得到、和你的产品有关的具体发现 ② 另一条从研究里得到、和你的产品有关的具体发现。",
-        "primary_target": "sub:findings.two_found",
+        "primary_target": "sub:findings.what_found",
         "targets": [
-          "sub:findings.two_found"
+          "sub:findings.what_found"
         ],
         "in_answer_parts_en": [
           "one specific finding from your research that matters for your product",

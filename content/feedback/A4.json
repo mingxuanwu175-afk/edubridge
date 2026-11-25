@@ -214,7 +214,7 @@
   },
   "rationale_denies": {
     "by_cause.findings.model_uncertain": [
-      "sub:findings.two_found",
+      "sub:findings.what_found",
       "sub:findings.from_research"
     ],
     "by_cause.analysis.model_uncertain": [
@@ -231,7 +231,7 @@
     "by_cause.answer.shared.artifact_reference": [],
     "low_information_row": [],
     "cold_start.findings": [
-      "sub:findings.two_found",
+      "sub:findings.what_found",
       "sub:findings.from_research"
     ],
     "cold_start.analysis": [
@@ -241,7 +241,7 @@
       "sub:brief.how_to_solve"
     ],
     "findings.missing.anchor_na": [
-      "sub:findings.two_found",
+      "sub:findings.what_found",
       "sub:findings.from_research"
     ],
     "findings.uncertain.anchor_na": [],
@@ -270,7 +270,7 @@
     "brief.reason_codes.problem_restated_as_brief": [],
     "brief.reason_codes.spec_list_as_brief": [],
     "revise.findings": [
-      "sub:findings.two_found",
+      "sub:findings.what_found",
       "sub:findings.from_research"
     ],
     "revise.analysis": [
