@@ -237,6 +237,23 @@
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
+    "zh": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
+    }
+  },
   "confirmation": {
     "en": {
       "questions": "✅  Research Questions complete\nYou've written more than one thing related to your product that you need to find out through research.\nThe criterion wants a research plan to start from what needs finding out, so the research has a direction.",

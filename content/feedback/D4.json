@@ -119,6 +119,17 @@
       "reason": "影响是产品的什么带来的、或者有什么依据，写影响的那一段要写出来。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "impact": "A teacher reading this may not see what your solution means for the people who use it, if the change it brings and who it's for aren't clear.",
+      "reason": "A teacher reading this may read the impact as stated but not explained, if what causes it isn't clear."
+    },
+    "zh": {
+      "impact": "老师读的时候，要是看不出给谁带来了什么变化，可能会不清楚这个方案对使用它的人意味着什么。",
+      "reason": "老师读的时候，要是找不到影响从哪来，可能会把这一段读成说出了影响，却没有解释。"
+    }
+  },
   "confirmation": {
     "en": {
       "impact": "✅  The Impact complete\nYou've written a specific change your product brings, and who it affects.\nThe criterion asks for the impact of the solution on the client or target audience.",

@@ -267,6 +267,23 @@
       "evidence": "别人能核实的证据，草稿里还没确认。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "persona": "A teacher reading this may not be sure who the problem and the need are about, if it isn't clear who your user is.",
+      "problem": "A teacher reading this may not see what your product is meant to solve, if what's going wrong right now isn't clear.",
+      "context": "A teacher reading this may find it hard to picture where and when the problem happens to your user, if that isn't clear.",
+      "justification": "A teacher reading this may see that there is a problem but not why it's worth solving, if what it costs your user isn't clear.",
+      "evidence": "A teacher reading this may only be able to take the need as your own opinion, if there's no source they can check."
+    },
+    "zh": {
+      "persona": "老师读的时候，要是看不出使用者是谁，可能会不清楚后面的问题和需求说的是谁。",
+      "problem": "老师读的时候，要是找不到现在出了什么问题，可能会看不出你的产品是要解决什么。",
+      "context": "老师读的时候，要是看不出问题在哪儿、什么时候发生，可能会想象不出使用者是在什么场景下碰到这个问题的。",
+      "justification": "老师读的时候，要是找不到不解决的代价，可能看得出你写了一个问题，却不容易看出它为什么值得解决。",
+      "evidence": "老师读的时候，要是找不到能核实的来源，可能只能把这个需求当成你自己的判断来读。"
+    }
+  },
   "confirmation": {
     "en": {
       "persona": "✅  User Persona complete\nYou've written who your user is and what they're like.\nThe criterion wants a specific user because every later design decision has to be made for that person.",

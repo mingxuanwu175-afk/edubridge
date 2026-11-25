@@ -191,6 +191,21 @@
       "inspiration": "你的产品要用上、改一改或避开现有产品的哪一点，现有产品分析里要写出来。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "products": "A teacher reading this may not be able to tell which products you compared, if more than one isn't named.",
+      "features": "A teacher reading this may not see which parts of the products your analysis is about, if their main parts or functions aren't written down.",
+      "analysis": "A teacher reading this may read it as a description rather than an analysis, if how the parts work and what you conclude aren't clear.",
+      "inspiration": "A teacher reading this may not see how the analysis connects to your own design, if it isn't clear what your product takes from these products."
+    },
+    "zh": {
+      "products": "老师读的时候，要是看不出比较的是哪几个产品，可能会不清楚你看过别人用的哪几种做法。",
+      "features": "老师读的时候，要是找不到产品的主要部分或功能，可能会看不出你的分析是在分析产品的哪些地方。",
+      "analysis": "老师读的时候，要是找不到部分怎么起作用、你从中看出了什么，可能会把这一段读成描述，而不是分析。",
+      "inspiration": "老师读的时候，要是看不出你的产品从这些产品里拿走了什么，可能会看不出这些分析和你自己的设计有什么关系。"
+    }
+  },
   "confirmation": {
     "en": {
       "products": "✅  Existing Products complete\nYou've written about more than one existing product, and they do the same kind of job.\nThe criterion wants a range of existing products analysed, not just one.",

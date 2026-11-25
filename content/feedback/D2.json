@@ -157,6 +157,19 @@
       "verdict": "每条规格达到、部分达到还是没达到，评价里要写出来。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "spec": "A teacher reading this may not know what you're judging your product against, if the specification items aren't written out.",
+      "evidence": "A teacher reading this may read your conclusions as opinions with nothing behind them, if the test results aren't clear.",
+      "verdict": "A teacher reading this may not know whether you think your solution succeeded, if each item has no clear conclusion."
+    },
+    "zh": {
+      "spec": "老师读的时候，要是看不出对照的是哪几条规格，可能会不清楚你拿什么当标准来评价。",
+      "evidence": "老师读的时候，要是找不到测试结果，可能会把你的结论读成没有依据的看法。",
+      "verdict": "老师读的时候，要是找不到每条规格的结论，可能会不清楚你认为方案到底成功了没有。"
+    }
+  },
   "confirmation": {
     "en": {
       "spec": "✅  Which Specifications complete\nYou've written out more than one item of your specification in your evaluation.\nThe criterion asks you to evaluate success against the design specification, so the evaluation needs to say which items.",

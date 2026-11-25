@@ -411,6 +411,9 @@ export function SubmitReadiness({
                     {r.perception}
                   </p>
                 )}
+                {r.readerLine && (
+                  <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{r.readerLine}</p>
+                )}
                 {r.skippedNote && (
                   <p className="mt-1 text-xs text-amber-600">{r.skippedNote}</p>
                 )}

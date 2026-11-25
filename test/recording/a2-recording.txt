@@ -9063,7 +9063,7 @@ sha256: 9b2c51e05dbf17ad15f826e9d73d127eb6105d15a40991c1a040038be4f5e616
 }
 
 == scan.viewmodels (buildScanViewModel, and the sentence each row shows) ==
-sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
+sha256: 7ffa8355d017b7f9df004f5e48d5d47be27ace589090b73f5e3938dd786876e5
 {
   "input": "S-span",
   "lang": "en",
@@ -9269,6 +9269,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "The research plan needs to say what kind of source you'll look things up in, and what you'll look for.",
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
+    },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
     },
     "weightOrder": [
       "secondary",
@@ -9491,6 +9498,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "去哪类资料里查、要查什么，研究计划里都要写出来。",
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
+    },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
     },
     "weightOrder": [
       "secondary",
@@ -9744,6 +9758,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -9996,6 +10017,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
     },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -10213,6 +10241,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -10429,6 +10464,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "去哪类资料里查、要查什么，研究计划里都要写出来。",
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
+    },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
     },
     "weightOrder": [
       "secondary",
@@ -10653,6 +10695,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -10875,6 +10924,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "去哪类资料里查、要查什么，研究计划里都要写出来。",
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
+    },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
     },
     "weightOrder": [
       "secondary",
@@ -11105,6 +11161,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -11334,6 +11397,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
     },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -11551,6 +11621,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -11767,6 +11844,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "去哪类资料里查、要查什么，研究计划里都要写出来。",
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
+    },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
     },
     "weightOrder": [
       "secondary",
@@ -12016,6 +12100,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -12263,6 +12354,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "去哪类资料里查、要查什么，研究计划里都要写出来。",
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
+    },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
     },
     "weightOrder": [
       "secondary",
@@ -12514,6 +12612,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -12764,6 +12869,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
     },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -12996,6 +13108,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -13228,6 +13347,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
     },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -13444,6 +13570,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "The research plan needs to say what kind of source you'll look things up in, and what you'll look for.",
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
+    },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
     },
     "weightOrder": [
       "secondary",
@@ -13662,6 +13795,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
     },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -13879,6 +14019,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -14096,6 +14243,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
     },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -14312,6 +14466,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "The research plan needs to say what kind of source you'll look things up in, and what you'll look for.",
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
+    },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
     },
     "weightOrder": [
       "secondary",
@@ -14530,6 +14691,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
     },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -14747,6 +14915,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -14963,6 +15138,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "去哪类资料里查、要查什么，研究计划里都要写出来。",
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
+    },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
     },
     "weightOrder": [
       "secondary",
@@ -15196,6 +15378,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -15427,6 +15616,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "去哪类资料里查、要查什么，研究计划里都要写出来。",
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
+    },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
     },
     "weightOrder": [
       "secondary",
@@ -15660,6 +15856,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -15892,6 +16095,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
     },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -16109,6 +16319,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -16325,6 +16542,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "去哪类资料里查、要查什么，研究计划里都要写出来。",
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
+    },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
     },
     "weightOrder": [
       "secondary",
@@ -16558,6 +16782,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -16790,6 +17021,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
     },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -17022,6 +17260,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -17253,6 +17498,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "去哪类资料里查、要查什么，研究计划里都要写出来。",
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
+    },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
     },
     "weightOrder": [
       "secondary",
@@ -17486,6 +17738,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -17717,6 +17976,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "去哪类资料里查、要查什么，研究计划里都要写出来。",
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
+    },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
     },
     "weightOrder": [
       "secondary",
@@ -17950,6 +18216,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "purpose": "The research plan needs to say what the research answers will be used for in your design.",
       "priority": "The research plan needs to show which research comes first, or which matters more."
     },
+    "submitReader": {
+      "questions": "A teacher reading this may not see what the research is meant to find out, if that isn't clear in the plan.",
+      "primary": "A teacher reading this may not see what new information you plan to get yourself, if no research of your own is clear in the plan.",
+      "secondary": "A teacher reading this may not be able to tell what you'll look up, or where, if the plan doesn't make that clear.",
+      "purpose": "A teacher reading this may not see how the research links to your product, if the plan doesn't say what the answers are for.",
+      "priority": "A teacher reading this may read the plan as a list with no order, if it doesn't show which research comes first or matters more."
+    },
     "weightOrder": [
       "secondary",
       "priority",
@@ -18181,6 +18454,13 @@ sha256: 2092acdf253ddabcd657a39dc3c3b892220c0f953500d90fb44305bda07beae6
       "secondary": "去哪类资料里查、要查什么，研究计划里都要写出来。",
       "purpose": "研究的答案拿来在设计里做什么，研究计划里要写出来。",
       "priority": "哪项研究先做、哪项更要紧，研究计划里要分出来。"
+    },
+    "submitReader": {
+      "questions": "老师读的时候，要是找不到要弄清的事，可能会看不出这些研究是为了弄清什么。",
+      "primary": "老师读的时候，要是找不到你自己要做的研究，可能会看不出你打算自己去拿到哪些新信息。",
+      "secondary": "老师读的时候，要是看不出去哪类资料里查、查什么，可能会看不出查资料这部分有什么方向。",
+      "purpose": "老师读的时候，要是看不出答案拿来做什么，可能会不清楚这些研究和你的产品有什么关系。",
+      "priority": "老师读的时候，要是看不出先后或轻重，可能会把这份计划读成一张没有排序的清单。"
     },
     "weightOrder": [
       "secondary",

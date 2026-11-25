@@ -85,6 +85,15 @@
       "requirements": "制作要求里要写出选定设计要用的材料或零件，以及要用的工具、设备或软件。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "requirements": "A teacher reading this may not be sure what you'll make it from or what you'll make it with, if the materials and tools aren't written down."
+    },
+    "zh": {
+      "requirements": "老师读的时候，要是找不到材料和工具，可能会不清楚你打算用什么、拿什么把它做出来。"
+    }
+  },
   "confirmation": {
     "en": {
       "requirements": "✅  What You Need to Make It complete\nYou've written the materials and the tools for making your chosen design.\nThe criterion wants the requirements for creating the chosen solution outlined; the planning drawings, the other half, weren't checked."

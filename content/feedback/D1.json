@@ -153,6 +153,19 @@
       "data": "每个测试会记下什么，测试方法里要写出来。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "target": "A teacher reading this may not see how the tests measure success, if it isn't clear which specification each one checks.",
+      "method": "A teacher reading this may find it hard to picture how each test would actually be carried out, if the method isn't written down.",
+      "data": "A teacher reading this may not know what success will be judged on, if what each test records isn't clear."
+    },
+    "zh": {
+      "target": "老师读的时候，要是看不出每个测试检验哪一条规格，可能会不清楚这些测试和成功有什么关系。",
+      "method": "老师读的时候，要是找不到测试具体怎么做，可能会想不出这些测试要怎样真正做起来。",
+      "data": "老师读的时候，要是看不出每个测试记下什么，可能会不清楚最后靠什么判断方案成不成功。"
+    }
+  },
   "confirmation": {
     "en": {
       "target": "✅  What Each Test Checks complete\nYou've written more than one test, and which specification each one checks.\nThe criterion wants relevant testing methods: each one measures success against your specification.",

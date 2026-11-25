@@ -121,6 +121,17 @@
       "plan_change": "做的时候计划哪里变了、为什么变，写修改的那一段要写出来。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "design_change": "A teacher reading this may not know how the finished product differs from your chosen design, or why, if the changes and reasons aren't clear.",
+      "plan_change": "A teacher reading this may not see how you dealt with what happened while making, if the changes to your plan and the reasons aren't clear."
+    },
+    "zh": {
+      "design_change": "老师读的时候，要是找不到对设计的改动和理由，可能会不清楚成品和原来选定的设计有什么不同、为什么不同。",
+      "plan_change": "老师读的时候，要是找不到计划的改动和理由，可能会看不出你在制作中是怎么应对实际情况的。"
+    }
+  },
   "confirmation": {
     "en": {
       "design_change": "✅  Changes to Your Design complete\nYou've written a change you made to your chosen design while making it, and why.\nThe criterion asks you to explain the changes made to the chosen design when making the solution.",

@@ -4,6 +4,13 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### The summary page's teacher view (2026-11-26)
+
+Screenshots: docs/submit_reader_walkthrough/
+
+- **One line per part not complete yet (PRD 4.6):** under each open row of the summary page, what a teacher reading the work may make of that part, always as a condition ("A teacher reading this may …, if …" / 「老师读的时候，要是……，可能会……」). Never on a complete row, never on a degraded scan. 40 checkpoints, both languages, in each board's feedback pack (`submit_reader`).
+- The explain pages' resource titles drop the UK stage labels ("KS4, Y11"); links unchanged.
+
 ### Explain pages, misconceptions, templates and resources (2026-11-26)
 
 Walkthrough screenshots: docs/explain_walkthrough/

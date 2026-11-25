@@ -119,6 +119,17 @@
       "rationale": "一条成功标准依据的是哪项研究的什么结果，设计规格里要写出来。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "criteria": "A teacher reading this may not see what your product will be checked against later, if the success criteria aren't clear or can't be checked.",
+      "rationale": "A teacher reading this may take the success criteria as guesses, if it isn't clear which research they come from."
+    },
+    "zh": {
+      "criteria": "老师读的时候，要是找不到能检验的成功标准，可能会看不出以后拿什么来判断你的产品成不成功。",
+      "rationale": "老师读的时候，要是看不出成功标准从哪项研究来，可能会把这些标准当成凭空定的。"
+    }
+  },
   "confirmation": {
     "en": {
       "criteria": "✅  Success Criteria complete\nYou've written more than one success criterion that can be checked.\nThe criterion asks for a design specification that clearly states the success criteria, and a criterion that can be checked is a clear one.",

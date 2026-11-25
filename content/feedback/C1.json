@@ -155,6 +155,19 @@
       "efficiency": "哪个安排能省时间或省材料，计划里要写出来。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "steps": "A teacher reading this may not see how a classmate would follow the plan, if the steps and their order aren't clear.",
+      "time_resources": "A teacher reading this may not be sure the plan fits the time and materials you have, if those aren't written down.",
+      "efficiency": "A teacher reading this may read the plan as a plain timetable, if it doesn't show which arrangement saves time or materials."
+    },
+    "zh": {
+      "steps": "老师读的时候，要是找不到按先后排好的步骤，可能会想不出同学要怎样照着这份计划做。",
+      "time_resources": "老师读的时候，要是看不出时间和要用的东西，可能会不清楚这份计划能不能按时做完。",
+      "efficiency": "老师读的时候，要是看不出哪个安排省了时间或材料，可能会把这份计划读成一张普通的时间表。"
+    }
+  },
   "confirmation": {
     "en": {
       "steps": "✅  Making Steps complete\nYou've written the steps to make your product in an order that works, and what you do in most of them.\nThe criterion wants a plan a classmate could follow to make the solution, and that starts with clear steps in order.",

@@ -157,6 +157,19 @@
       "brief": "你打算设计什么、它大致怎么解决问题，design brief 里要写出来。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "findings": "A teacher reading this may not see that the design brief is based on research, if the findings and where they came from aren't clear.",
+      "analysis": "A teacher reading this may read the findings as a list of results, if what they mean for your design isn't clear.",
+      "brief": "A teacher reading this may not be able to tell how you plan to solve the problem, if what you'll design and how it works aren't clear."
+    },
+    "zh": {
+      "findings": "老师读的时候，要是找不到研究发现和它们的来处，可能会看不出这份 design brief 是以研究为依据的。",
+      "analysis": "老师读的时候，要是看不出发现对你的设计意味着什么，可能会把这一段读成一串研究结果。",
+      "brief": "老师读的时候，要是看不出你打算做什么、怎么解决问题，可能会觉得这份 design brief 还没说到你的方案。"
+    }
+  },
   "confirmation": {
     "en": {
       "findings": "✅  Research Findings complete\nYou've written more than one specific finding from your research, and which research each one came from.\nThe criterion wants the design brief to state the findings of relevant research; saying where each came from shows it was found, not guessed.",

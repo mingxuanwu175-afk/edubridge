@@ -291,6 +291,7 @@ export function buildScanViewModel(
       : null,
     question,
     submitPerception: pack.feedback.submit_perception[lang],
+    ...(pack.feedback.submit_reader ? { submitReader: pack.feedback.submit_reader[lang] } : {}),
     weightOrder: criterion.checkpoints
       .slice()
       .sort((a, b) => b.weight - a.weight || a.order - b.order)

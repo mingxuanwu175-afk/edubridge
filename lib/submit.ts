@@ -18,6 +18,12 @@ export interface SubmitRow {
   evidenceQuote: string | null;
   /** teacher-perspective line for open checkpoints */
   perception: string | null;
+  /**
+   * PRD 4.6: what a teacher reading the work may make of this open part. Null on a
+   * satisfied row, and on every row of a degraded scan: that scan did not check, so a
+   * line about what is missing would not be true.
+   */
+  readerLine: string | null;
   /** extra note when the student chose to skip */
   skippedNote: string | null;
 }
@@ -155,6 +161,7 @@ export function buildSubmitReport(
         status === "satisfied"
           ? null
           : view.submitPerception?.[row.pointId] ?? null,
+      readerLine: status === "satisfied" || view.degraded ? null : view.submitReader?.[row.pointId] ?? null,
       skippedNote: status === "skipped" ? ui.submit.skipped_note : null,
     };
   };

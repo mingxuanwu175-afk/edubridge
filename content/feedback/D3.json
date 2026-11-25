@@ -117,6 +117,17 @@
       "reason": "改进针对产品的什么问题、从哪看出来，写改进的那一段要写出来。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "change": "A teacher reading this may find the improvement hard to act on, if which part changes and how isn't clear.",
+      "reason": "A teacher reading this may not see why the improvement is needed, if the problem it fixes and where you found it aren't clear."
+    },
+    "zh": {
+      "change": "老师读的时候，要是看不出改哪里、怎么改，可能会觉得这些改进还停在想法上。",
+      "reason": "老师读的时候，要是找不到改进针对的问题，可能会看不出为什么要做这个改进。"
+    }
+  },
   "confirmation": {
     "en": {
       "change": "✅  What to Improve complete\nYou've written which part of your product could change, and how.\nThe criterion asks how the solution could be improved.",

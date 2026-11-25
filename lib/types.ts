@@ -971,6 +971,14 @@ export const FeedbackPackSchema = z.object({
     en: z.record(z.string(), z.string()),
     zh: z.record(z.string(), z.string()),
   }),
+  /** the summary page's teacher view (PRD 4.6; the architect's order, 2026-11-26): one conditional line per checkpoint */
+  submit_reader: z
+    .object({
+      _shape: z.string().optional(),
+      en: z.record(z.string(), z.string()),
+      zh: z.record(z.string(), z.string()),
+    })
+    .optional(),
   confirmation: z.object({
     en: z.record(z.string(), z.string()),
     zh: z.record(z.string(), z.string()),
@@ -1617,6 +1625,8 @@ export const ScanViewModelSchema = z.object({
   // Teacher-perspective lines for the client-side submit read (zero AI, zero
   // fetch): keyed by pointId, shown for any non-satisfied status.
   submitPerception: z.record(z.string(), z.string()),
+  // The summary page's teacher view (PRD 4.6): keyed by pointId, shown on open rows of a scan that ran.
+  submitReader: z.record(z.string(), z.string()).optional(),
   // Static weight-descending order of checkpoints, so purely-local status
   // changes (skip) can move the spotlight sensibly without the client ever
   // seeing criterion data. The server's computed priority stays authoritative

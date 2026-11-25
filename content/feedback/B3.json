@@ -123,6 +123,17 @@
       "selection": "选这个设计的理由（两条以上，其中一条点出设计规格里的要求、说清怎样满足），选定设计那一段里要写出来。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "chosen": "A teacher reading this may not be sure what you're actually going to make, if the chosen design and its key features aren't clear.",
+      "selection": "A teacher reading this may read the choice as a personal preference, if the reasons don't link it to your design specification."
+    },
+    "zh": {
+      "chosen": "老师读的时候，要是看不出选的是哪一个、有哪些关键特征，可能会不清楚你最后到底要做什么。",
+      "selection": "老师读的时候，要是找不到对照设计规格的理由，可能会把这个选择读成个人喜好。"
+    }
+  },
   "confirmation": {
     "en": {
       "chosen": "✅  Your Chosen Design complete\nYou've written which design you chose and what its key features are.\nThe criterion wants the chosen design presented, so it's clear what you'll make.",

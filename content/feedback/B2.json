@@ -155,6 +155,19 @@
       "feasibility": "构想靠什么做得出来（时间、工具、材料或技能），设计构想里要写出来。"
     }
   },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "ideas": "A teacher reading this may not see what choices you had before making anything, if more than one different idea isn't clear.",
+      "features": "A teacher reading this may not be sure what each idea is made of or how it's used, if the key features aren't written down.",
+      "feasibility": "A teacher reading this may not be sure the ideas can really be made, if the time, tools, materials or skills behind them aren't clear."
+    },
+    "zh": {
+      "ideas": "老师读的时候，要是看不出有几个不同的构想，可能会看不出你动手之前有哪些可选的方案。",
+      "features": "老师读的时候，要是找不到构想的关键特征，可能会不清楚每个构想由什么组成、怎么用。",
+      "feasibility": "老师读的时候，要是看不出构想靠什么做得出来，可能会不确定它们是不是真能做成。"
+    }
+  },
   "confirmation": {
     "en": {
       "ideas": "✅  Different Design Ideas complete\nYou've written more than one design idea of your own, and they solve the problem in different ways.\nThe criterion wants a range of design ideas, not just one.",
