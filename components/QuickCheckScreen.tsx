@@ -35,6 +35,9 @@ import { DraftInput } from "./DraftInput";
 import { ScanningStages } from "./ScanningStages";
 import { ProgressChecklist } from "./ProgressChecklist";
 import { FixNextCard } from "./FixNextCard";
+import { lowInfoCard } from "@/lib/low-info";
+import { boardImageModel } from "@/lib/progress-image";
+import { SaveProgressImage } from "./SaveProgressImage";
 import { GapPicker } from "./GapPicker";
 import { ConfirmationPanel } from "./ConfirmationPanel";
 import { DegradedBanner } from "./DegradedBanner";
@@ -115,7 +118,7 @@ interface Props {
 }
 
 export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, charLimit: boardLimit }: Props) {
-  const { state, sessionChecked, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(
+  const { state, sessionChecked, view, active, confirmation, revisePrompt, dispatch, scan, sendStarterAnswer, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(
     criterionId,
     // A2 fix round 2, L1: the board's cap, for the text a scan reads (the same in both languages)
     { lang, charLimit: boardLimit },
@@ -310,6 +313,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
   // round 2, item 9) — a DERIVED state, never a PointStatus. A fresh scan
   // opens a new generation.
   const parkedIds = parkedPointIds(state);
+  // F8: a short result's one question (lib/low-info.ts); null on an ordinary result
+  const starter = view ? lowInfoCard(view, state.lowInfoAsked) : null;
   const activeParked =
     active.priority !== null && parkedIds.has(active.priority.pointId);
   // what the stopping attempt found, said before the stop itself
@@ -448,7 +453,11 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                   {ui.low_information.title}
                 </p>
                 <p className="mt-0.5 leading-relaxed text-neutral-600 dark:text-neutral-400">
-                  {ui.low_information.body}
+                  {starter?.variant === "ask"
+                    ? ui.low_information.body_one_question
+                    : starter?.variant === "after"
+                      ? ui.low_information.body_after_answer
+                      : ui.low_information.body}
                 </p>
               </div>
             )}
@@ -596,6 +605,53 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                   </button>
                 </div>
               </section>
+            ) : starter?.variant === "ask" ? (
+              // F8 (PRD 4.3): the short draft's one question. Its answer goes into the draft and the
+              // whole draft is scanned again; no other checkpoint, no setting aside.
+              <FixNextCard
+                priority={starter.priority}
+                question={starter.question}
+                recommendLabel={ui.fixnext.recommend_label}
+                whyLabel={ui.fixnext.why_label}
+                whyLineTemplate={ui.fixnext.why_line_template}
+                questionLabel={ui.fixnext.question_label}
+                inAnswerLabel={ui.fixnext.in_answer_label}
+                inAnswerLineTemplate={ui.fixnext.in_answer_line_template}
+                answerPlaceholder={ui.fixnext.answer_placeholder}
+                fixButtonText={ui.low_information.answer_button}
+                chooseDifferentLabel={ui.fixnext.choose_different}
+                skipLabel={ui.fixnext.skip_link}
+                reviseAction={ui.revise.action}
+                studentMoved={studentMoved}
+                answerDraft={state.answerDraft}
+                busy={state.phase === "scanning"}
+                onAnswerChange={(text) => dispatch({ type: "SET_ANSWER_DRAFT", text })}
+                onSubmit={sendStarterAnswer}
+                onEditDraft={() => dispatch({ type: "EDIT_DRAFT" })}
+              />
+            ) : starter?.variant === "after" ? (
+              // F8: already asked once and still short: no second question, only "edit the draft"
+              <FixNextCard
+                priority={view.priority ?? { pointId: "", name: "", why: "", estimatedMinutes: 0 }}
+                question={null}
+                recommendLabel={ui.fixnext.recommend_label}
+                whyLabel={ui.fixnext.why_label}
+                whyLineTemplate={ui.fixnext.why_line_template}
+                questionLabel={ui.fixnext.question_label}
+                inAnswerLabel={ui.fixnext.in_answer_label}
+                inAnswerLineTemplate={ui.fixnext.in_answer_line_template}
+                answerPlaceholder={ui.fixnext.answer_placeholder}
+                fixButtonText=""
+                chooseDifferentLabel={ui.fixnext.choose_different}
+                skipLabel={ui.fixnext.skip_link}
+                reviseAction={ui.revise.action}
+                studentMoved={studentMoved}
+                answerDraft=""
+                busy={false}
+                onAnswerChange={() => {}}
+                onSubmit={() => {}}
+                onEditDraft={() => dispatch({ type: "EDIT_DRAFT" })}
+              />
             ) : active.priority ? (
               <FixNextCard
                 priority={active.priority}
@@ -783,6 +839,16 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                 <p className="mt-0.5 text-xs leading-relaxed text-neutral-400">
                   {ui.checklist.start_over_note}
                 </p>
+                {/* F10 (PRD 4.4): the checklist as a picture, drawn in this browser */}
+                <div className="mt-3">
+                  <SaveProgressImage
+                    model={boardImageModel(view, { progressTemplate: ui.checklist.progress_template, footer: ui.progress_image.footer })}
+                    label={ui.progress_image.button}
+                    note={ui.progress_image.note}
+                    failed={ui.progress_image.failed}
+                    fileName={`edubridge-${criterionId}.png`}
+                  />
+                </div>
               </div>
             )}
 

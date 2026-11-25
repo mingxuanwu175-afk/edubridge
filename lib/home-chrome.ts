@@ -36,7 +36,7 @@ export function buildHomeBoards(): HomeBoardVM[] {
 
 function langChrome(lang: "en" | "zh"): HomeLangChrome {
   const ui = getUiCopy(lang);
-  return { copy: ui.home, progressTemplate: ui.checklist.progress_template, explain: { row_link: ui.explain.row_link, misconceptions_link: ui.explain.misconceptions_link }, portfolio: { title: ui.portfolio.title, subtitle: ui.portfolio.subtitle, fileNote: ui.portfolio.file_note } };
+  return { copy: ui.home, progressTemplate: ui.checklist.progress_template, explain: { row_link: ui.explain.row_link, misconceptions_link: ui.explain.misconceptions_link }, progressImage: { home_button: ui.progress_image.home_button, note: ui.progress_image.note, footer: ui.progress_image.footer, failed: ui.progress_image.failed }, portfolio: { title: ui.portfolio.title, subtitle: ui.portfolio.subtitle, fileNote: ui.portfolio.file_note } };
 }
 
 export function buildHomeChrome(): HomeChrome {

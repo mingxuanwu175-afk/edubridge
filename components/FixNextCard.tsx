@@ -27,8 +27,10 @@ interface Props {
   busy: boolean;
   onAnswerChange: (text: string) => void;
   onSubmit: () => void;
-  onToggleGapPicker: () => void;
-  onSkip: () => void;
+  /** F8: absent on the short draft's one question, where there is no other checkpoint to pick */
+  onToggleGapPicker?: () => void;
+  /** F8: absent on the short draft's one question */
+  onSkip?: () => void;
   onEditDraft: () => void;
 }
 
@@ -126,20 +128,24 @@ export function FixNextCard({
             >
               {busy ? "…" : fixButtonText}
             </button>
-            <button
-              type="button"
-              onClick={onToggleGapPicker}
-              className="text-sm text-neutral-500 underline-offset-2 hover:underline"
-            >
-              {chooseDifferentLabel}
-            </button>
-            <button
-              type="button"
-              onClick={onSkip}
-              className="text-sm text-neutral-400 underline-offset-2 hover:underline"
-            >
-              {skipLabel}
-            </button>
+            {onToggleGapPicker && (
+              <button
+                type="button"
+                onClick={onToggleGapPicker}
+                className="text-sm text-neutral-500 underline-offset-2 hover:underline"
+              >
+                {chooseDifferentLabel}
+              </button>
+            )}
+            {onSkip && (
+              <button
+                type="button"
+                onClick={onSkip}
+                className="text-sm text-neutral-400 underline-offset-2 hover:underline"
+              >
+                {skipLabel}
+              </button>
+            )}
           </div>
         </>
       ) : (

@@ -1031,6 +1031,8 @@ export const UiCopySchema = z.object({
         choose_button: z.string(),
         choose_another_button: z.string(),
         choose_note: z.string(),
+        /** the architect's ManageBac finding (2026-11-26): a handed-in file can be downloaded and chosen here */
+        managebac_note: z.string(),
         reading: z.string(),
         list_heading: z.string(),
         list_note: z.string(),
@@ -1187,7 +1189,16 @@ export const UiCopySchema = z.object({
     try_again: z.string(),
     next_question_note: z.string(),
   }),
-  low_information: z.object({ title: z.string(), body: z.string() }),
+  low_information: z.object({
+    title: z.string(),
+    body: z.string(),
+    /** F8 (PRD 4.3): the one question of a short draft, and the line once it has been answered */
+    body_one_question: z.string(),
+    answer_button: z.string(),
+    body_after_answer: z.string(),
+  }),
+  /** F10 (PRD 4.4): saving the checklist as a picture, drawn in the browser */
+  progress_image: z.object({ button: z.string(), home_button: z.string(), note: z.string(), footer: z.string(), failed: z.string() }),
   degraded: z.object({ banner_title: z.string(), banner_body: z.string() }),
   submit: z.object({
     entry_button: z.string(),

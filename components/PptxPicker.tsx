@@ -72,6 +72,7 @@ export function PptxPicker({ copy, current, onInsert }: Props) {
         </div>
       )}
       {view.kind === "idle" && <p className="mt-1.5 text-xs leading-relaxed text-neutral-500">{copy.choose_note}</p>}
+      {view.kind === "idle" && <p className="mt-0.5 text-xs leading-relaxed text-neutral-500">{copy.managebac_note}</p>}
       {view.kind === "inserted" && <p className="mt-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{copy.inserted_note}</p>}
       {view.kind === "error" && (
         <p role="alert" className="mt-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">

@@ -15,6 +15,8 @@ import {
 } from "@/lib/home";
 import { fillTemplate } from "@/lib/viewmodel";
 import { useUsage } from "@/hooks/useUsage";
+import { homeImageModel } from "@/lib/progress-image";
+import { SaveProgressImage } from "./SaveProgressImage";
 import { PAGE } from "@/lib/track";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
@@ -142,6 +144,20 @@ export function HomeScreen({ chrome, initialLang }: { chrome: HomeChrome; initia
             </li>
           ))}
         </ul>
+
+        {/* F10 (PRD 4.4): only parts scanned in this browser, each with its own count; never a total */}
+        <SaveProgressImage
+          model={homeImageModel(chrome.boards, states, lang, {
+            title: c.title,
+            progressTemplate: ui.progressTemplate,
+            footer: ui.progressImage.footer,
+            legend: { satisfied: c.legend_satisfied, uncertain: c.legend_uncertain, missing: c.legend_missing },
+          })}
+          label={ui.progressImage.home_button}
+          note={ui.progressImage.note}
+          failed={ui.progressImage.failed}
+          fileName="edubridge-progress.png"
+        />
 
         {LETTERS.map((letter) => (
           <section key={letter} className="flex flex-col gap-2.5">

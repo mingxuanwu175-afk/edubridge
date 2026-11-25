@@ -99,6 +99,7 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
               </button>
             </div>
             <p className="text-xs leading-relaxed text-neutral-500">{c.file_note}</p>
+            <p className="text-xs leading-relaxed text-neutral-500">{ui.pptx.managebac_note}</p>
             <p className="text-xs leading-relaxed text-neutral-500">{c.ai_sort_note}</p>
           </div>
         )}

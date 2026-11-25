@@ -142,6 +142,11 @@ describe("batch 9 · the short-draft banner states no number", () => {
   it("so the banner carries no number, in either language", () => {
     for (const lang of ["en", "zh"] as const) {
       expect(getUiCopy(lang).low_information.body, lang).not.toMatch(/\d/);
+      // F8 (2026-11-26): the short draft's two new lines are shown on the same trigger
+      for (const k of ["body_one_question", "body_after_answer"] as const) {
+        expect(getUiCopy(lang).low_information[k], `${lang} ${k}`).toBeTypeOf("string");
+        expect(getUiCopy(lang).low_information[k], `${lang} ${k}`).not.toMatch(/\d/);
+      }
     }
   });
 });

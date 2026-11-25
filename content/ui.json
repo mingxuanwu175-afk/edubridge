@@ -19,6 +19,7 @@
       "choose_button": "Choose a .pptx file",
       "choose_another_button": "Choose a different file",
       "choose_note": "This browser reads the text and tables on your slides; the file itself isn't uploaded. The text you put in the box is checked the same way as pasted text.",
+      "managebac_note": "A file you handed in on ManageBac can be chosen here once you've downloaded it.",
       "reading": "Reading your slides…",
       "list_heading": "Tick the slides to check",
       "list_note": "Tick only the slides with this part of your work, or text from other slides gets mixed into the check.",
@@ -129,7 +130,10 @@
   },
   "low_information": {
     "title": "Not much to read yet",
-    "body": "The scan can't say anything useful yet. If any questions are left, answer them first, then write more in your draft and scan again."
+    "body": "The scan can't say anything useful yet. If any questions are left, answer them first, then write more in your draft and scan again.",
+    "body_one_question": "Your draft is still too short to check each checkpoint. Answer the one question below: your answer goes at the end of your draft, word for word, and then the whole draft is scanned again.",
+    "answer_button": "Add to my draft and scan again",
+    "body_after_answer": "With your answer added, your draft is still too short to check each checkpoint. Keep writing in your draft, then scan it again."
   },
   "degraded": {
     "banner_title": "AI checking is unavailable right now",
@@ -328,5 +332,12 @@
     "doesnt_count": "Doesn't count",
     "template": "Template",
     "resources": "Resources"
+  },
+  "progress_image": {
+    "button": "Save progress as an image",
+    "home_button": "Save every part's progress as an image",
+    "note": "The image shows only the checkpoint names and the checklist ticks and boxes. Nothing you wrote is in it.",
+    "footer": "Green is this tool's judgment, not your teacher's.",
+    "failed": "The image could not be made. Your checklist is untouched — press the button again."
   }
 }

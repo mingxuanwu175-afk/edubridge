@@ -23,6 +23,8 @@ import { DEFAULT_BOARD } from "@/lib/boards";
 import { LAST_BOARD_KEY } from "@/lib/home";
 import { track } from "@/lib/track";
 import { normalizeForSpan } from "@/lib/rules/normalize";
+import { lowInfoCard, starterDraft } from "@/lib/low-info";
+import { overInputLimit } from "@/lib/limits";
 
 /**
  * Front-end state machine (TECH_SPEC §6).
@@ -231,6 +233,11 @@ export interface QuickCheckState {
    * official request (see lib/answer-request.ts).
    */
   teacher: TeacherSlice;
+  /**
+   * F8 (PRD 4.3): the one question of a short draft has been answered and its answer put
+   * into the draft. Cleared by a full scan, so a later short draft gets one question again.
+   */
+  lowInfoAsked: boolean;
 }
 
 export const initialState: QuickCheckState = {
@@ -268,6 +275,7 @@ export const initialState: QuickCheckState = {
   firstScanCount: null,
   delta: null,
   teacher: initialTeacher,
+  lowInfoAsked: false,
 };
 
 /** The two failures the screen reports in its own words (content/ui*.json › errors). */
@@ -275,6 +283,8 @@ export type RequestFailure = "scan_failed" | "answer_failed";
 
 export type Action =
   | { type: "SET_DRAFT"; draft: string; truncated: boolean }
+  /** F8: the short draft's one answer, already put at the end of the draft (lib/low-info.ts) */
+  | { type: "LOW_INFO_SEND"; draft: string; truncated: boolean; questionId: string }
   | { type: "SCAN_START"; seq: number; /** the text this scan sends (the teacher judges it once the scan lands) */ text?: string }
   | { type: "SCAN_OK"; seq: number; response: AnalyzeResponse; scannedText?: string }
   | { type: "SCAN_FAIL"; seq: number }
@@ -353,6 +363,23 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
   switch (action.type) {
     case "SET_DRAFT":
       return { ...state, draft: action.draft, truncated: action.truncated };
+
+    case "LOW_INFO_SEND":
+      // Not an answer attempt: the words are in the draft now, and the scan that follows
+      // judges them there. answers, attempts and statuses are left alone.
+      return {
+        ...state,
+        draft: action.draft,
+        truncated: action.truncated,
+        answerDraft: "",
+        lowInfoAsked: true,
+        questionHistory: {
+          ...state.questionHistory,
+          askedIds: state.questionHistory.askedIds.includes(action.questionId)
+            ? state.questionHistory.askedIds
+            : [...state.questionHistory.askedIds, action.questionId],
+        },
+      };
 
     case "SCAN_START":
       return {
@@ -434,6 +461,8 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
         ...(action.scannedText !== undefined ? { scannedText: action.scannedText } : {}),
         phase: state.scanOrigin === "summary" ? "submitReport" : "reviewing",
         views,
+        // F8: a full scan ends the short-draft turn; a short one keeps "already asked"
+        lowInfoAsked: result.mode === "full" ? false : state.lowInfoAsked,
         statuses: nextStatuses,
         carryAnchors,
         targetLabels,
@@ -1303,6 +1332,20 @@ export function clearSession({ keepSelection = false, board }: { keepSelection?:
 }
 
 /**
+ * F8: the scan body for a short draft's one answer: the ordinary scan body of the draft
+ * with the answer at its end (lib/low-info.ts starterDraft). There is no answer request:
+ * the words are judged as part of the draft.
+ */
+export function starterScanBody(
+  state: Pick<QuickCheckState, "draft" | "answerDraft" | "statuses" | "carryAnchors" | "questionHistory">,
+  criterionId: string,
+  lang: Lang,
+  mock: boolean
+): AnalyzeRequest {
+  return scanRequestBody({ ...state, draft: starterDraft(state.draft, state.answerDraft) }, criterionId, lang, mock);
+}
+
+/**
  * The /api/analyze body the scan sends for a state. One function for the single-board
  * hook and for the portfolio page (lib/portfolio-run.ts), so a scan started from the
  * portfolio is byte for byte the scan the student would have started by pasting the
@@ -1417,20 +1460,37 @@ export function useQuickCheck(
     if (restored.current) saveSession(state, criterionId);
   }, [state, criterionId]);
 
-  const scan = useCallback(async () => {
-    const seq = ++seqRef.current;
-    dispatch({ type: "SCAN_START", seq, text: state.draft });
-    const mock = new URLSearchParams(window.location.search).has("mock");
-    const body = scanRequestBody(
-      { draft: state.draft, statuses: state.statuses, carryAnchors: state.carryAnchors, questionHistory: state.questionHistory },
-      criterionId,
-      initial.lang ?? "en",
-      mock
-    );
-    const result = await requestScan({ body, contentVersion, charLimit: initial.charLimit });
-    if (result.ok) dispatch({ type: "SCAN_OK", seq, response: result.response, scannedText: result.scannedText });
-    else dispatch({ type: "SCAN_FAIL", seq });
-  }, [criterionId, contentVersion, state.draft, state.statuses, state.carryAnchors, state.questionHistory, initial.lang, initial.charLimit]);
+  // F8: the scan takes its text and question history explicitly, so the short draft's
+  // answer can be scanned in the same turn it is put into the draft (no stale closure).
+  const runScan = useCallback(
+    async (draft: string, questionHistory: QuickCheckState["questionHistory"]) => {
+      const seq = ++seqRef.current;
+      dispatch({ type: "SCAN_START", seq, text: draft });
+      const mock = new URLSearchParams(window.location.search).has("mock");
+      const body = scanRequestBody(
+        { draft, statuses: state.statuses, carryAnchors: state.carryAnchors, questionHistory },
+        criterionId,
+        initial.lang ?? "en",
+        mock
+      );
+      const result = await requestScan({ body, contentVersion, charLimit: initial.charLimit });
+      if (result.ok) dispatch({ type: "SCAN_OK", seq, response: result.response, scannedText: result.scannedText });
+      else dispatch({ type: "SCAN_FAIL", seq });
+    },
+    [criterionId, contentVersion, state.statuses, state.carryAnchors, initial.lang, initial.charLimit]
+  );
+  const scan = useCallback(() => runScan(state.draft, state.questionHistory), [runScan, state.draft, state.questionHistory]);
+
+  /** F8: put the short draft's one answer at the end of the draft and scan the whole draft again. Never /api/answer. */
+  const sendStarterAnswer = useCallback(async () => {
+    const card = lowInfoCard(state.views?.[state.lang] ?? { mode: "full", priority: null, question: null }, state.lowInfoAsked);
+    if (!card || card.variant !== "ask" || state.answerDraft.trim().length === 0) return;
+    const combined = starterDraft(state.draft, state.answerDraft);
+    const questionId = card.question.id;
+    dispatch({ type: "LOW_INFO_SEND", draft: combined, truncated: overInputLimit(combined, initial.charLimit), questionId });
+    const askedIds = state.questionHistory.askedIds.includes(questionId) ? state.questionHistory.askedIds : [...state.questionHistory.askedIds, questionId];
+    await runScan(combined, { ...state.questionHistory, askedIds });
+  }, [state.views, state.lang, state.lowInfoAsked, state.answerDraft, state.draft, state.questionHistory, initial.charLimit, runScan]);
 
   const submitAnswer = useCallback(async () => {
     const active = activeFrom(state.views?.[state.lang] ?? null, state.activePointId);
@@ -1559,5 +1619,5 @@ export function useQuickCheck(
   const confirmation = state.confirmation?.[state.lang] ?? null;
   const revisePrompt = state.revisePrompt?.[state.lang] ?? null;
 
-  return { state, sessionChecked, view, active, confirmation, revisePrompt, dispatch, scan, submitAnswer, submitTeacherAnswer, reset };
+  return { state, sessionChecked, view, active, confirmation, revisePrompt, dispatch, scan, sendStarterAnswer, submitAnswer, submitTeacherAnswer, reset };
 }

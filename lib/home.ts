@@ -28,6 +28,8 @@ export interface HomeLangChrome {
   progressTemplate: string;
   /** the explain-pages order: the rows' small link and the misconceptions link under the title */
   explain: { row_link: string; misconceptions_link: string };
+  /** F10: saving every scanned part's progress as a picture */
+  progressImage: { home_button: string; note: string; footer: string; failed: string };
   /** the whole-portfolio card's words: ui.portfolio title, subtitle and file note, reused as they are */
   portfolio: { title: string; subtitle: string; fileNote: string };
 }
@@ -53,6 +55,8 @@ export interface BoardState {
   cells: CellState[];
   satisfied: number;
   total: number;
+  /** F10: the last scan was a short draft's (mode low_information): nothing in it was checked */
+  short?: boolean;
 }
 
 /** "A1 · Identify a Need" → "Identify a Need" (and "C ii · Technical Skills"): the id has its own column on a row. */
@@ -75,7 +79,9 @@ export function boardState(board: Pick<HomeBoardVM, "checkpoints">, session: Ses
     const s = statuses[id];
     return s === "satisfied" ? "satisfied" : s === "uncertain" ? "uncertain" : "missing";
   });
-  return { scanned: true, cells, satisfied: cells.filter((c) => c === "satisfied").length, total };
+  const views = session.views as { en?: { mode?: string } };
+  const short = views?.en?.mode === "low_information";
+  return { scanned: true, cells, satisfied: cells.filter((c) => c === "satisfied").length, total, ...(short ? { short: true } : {}) };
 }
 
 export type RowAction = "start" | "continue" | "results";

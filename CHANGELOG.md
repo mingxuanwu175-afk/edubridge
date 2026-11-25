@@ -4,6 +4,15 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### A short draft gets one question; progress as a picture (2026-11-26)
+
+Screenshots: docs/f8_f10_walkthrough/
+
+- **A draft too short to check (PRD 4.3):** instead of the usual question card, one question: the first question of the board's root checkpoint, the one the view model already picks. The answer goes at the end of the draft, word for word, and the whole draft is scanned again; it never goes to the answer judge. If the draft is still short, no second question, only "revise your draft". The threshold is each board's existing one (25).
+- **Save progress as a picture (PRD 4.4):** a board page saves its checklist (checkpoint names, ticks and boxes, its own count line, "green is this tool's judgment, not your teacher's"); the home page saves every part scanned in this browser, each with its own count and never a total. Drawn in the browser, nothing sent. No picture for a short or degraded result.
+- A line by the .pptx picker and on the portfolio page: a file handed in on ManageBac can be chosen once downloaded.
+- Judgment unchanged: no prompt, schema of judgment, merge or cache key moved; recordings, replays and prompt pins byte for byte the same. The short draft's first answer used to go to the answer judge and now goes through the scan: a flow change, not a judgment change.
+
 ### The summary page's teacher view (2026-11-26)
 
 Screenshots: docs/submit_reader_walkthrough/
