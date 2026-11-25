@@ -1,0 +1,56 @@
+{
+  "batch": "fix round R55-R61 (order v1, the architect, 2026-11-26)",
+  "tier": "乙: one run per board per battle (BATTLE_RUNS=1); a broken hard gate or false-green gate goes to the architect's three-way triage, every other gate is recorded and does not block",
+  "writtenBeforeFiring": true,
+  "consent": "the product owner, typed in the builder's chat, 2026-11-26: 「开始，1到8全部同意」",
+  "landedBeforeFiring": {
+    "4af54de": "R55 display: the refused-quote line over the all-lit line, row and answer card (no fire; replay pins)",
+    "1205e3a": "instrument: the A2, A3, A4 runners take BATTLE_RUNS (default 3)",
+    "3b7e533": "ledger corrections (section 7)",
+    "f51d137": "exams: B3 FA48-FA51 false-green guards, B3 FA07 and FA34 record only, D2 FA41 record only and D2 FA57 the tick tripwire",
+    "4b92ae6": "judgment: R57 switch line (hint user prompt), R58 rename two_found + content_version 2 + FA07b, R59 when_anchor_outside_section, B3 answer rule 6 sentence, four new stems"
+  },
+  "model": "production: claude-sonnet-5, effort low",
+  "fires": {
+    "fire 1": "answer battles x1 on the 13 boards whose questions have parts: A2, A3, A4, B1, B2, B3, B4, C1, C4, D1, D2, D3, D4",
+    "fire 2": "A4 scan x1 and A4 boundary x1. The A4 answer battle of fire 1 is the only A4 answer fire: all of this round's changes are landed before fire 1, so a second A4 answer fire would measure the same code; attribution inside it is split by fixture (below)."
+  },
+  "callCounts": {
+    "answer judgment calls (fire 1)": { "A2": 96, "A3": 94, "A4": 67, "B1": 46, "B2": 53, "B3": 51, "B4": 36, "C1": 62, "C4": 67, "D1": 52, "D2": 57, "D3": 49, "D4": 54, "total": 784 },
+    "plus": "one hint call after every miss on a question with parts",
+    "A4 scan (fire 2)": "52 fixtures x1",
+    "A4 boundary (fire 2)": "11 inputs x1"
+  },
+  "attribution": {
+    "R57 (hint switch line)": {
+      "where it can act": "only the hint call, and only on a fixture whose earlier answers were given under another question (A2 17, A3 23, A4 3, B1 2, B2 2, B3 2, B4 3, C1 2, C4 3, D1 3, D2 3, D3 3, D4 3). Every other hint call is byte for byte the old prompt. No verdict reads the hint (app/api/answer/route.ts), so status, cause and dots on every board cannot move because of R57.",
+      "prediction": "A3 FA91, B1 FA42 and B2 FA47 stop listing part 1 more often than before (baseline: FA91 listed part 1 on 2 of 3, FA42 1 of 1, FA47 1 of 1). The 'same part, already given' cross-question cells that held (A3 FA17, FA33, A4 FA57, FA58, B1 FA41, B2 FA48, B3 FA44, FA45, C1 FA52, D2 FA46, D3 FA40) keep listing only their open part.",
+      "stopRule": "the reverse direction, counted on the 11 cells named by the refutation: C4-FA59, A3-FA65, A3-FA73, A3-FA76, A2-FA33, A2-FA35, A2-FA37, A2-FA53, A2-FA54, A2-FA55, A2-FA113. Baseline (last records): C4-FA59 no hint (expected [1]); A3-FA65 and FA73 satisfied, no hint (status record only); A3-FA76 [1] on 2 of 3; every A2 cell listed exactly its expected parts 3 of 3. Any one of these cells that lists one part fewer than its baseline listed stops the batch and goes to the architect. 'The list became empty' (the card falls back to the fixed line) and 'part of the list dropped' (the card shows an incomplete still-missing list) are counted apart; the second is the one a student would read.",
+      "FA91 and FA65": "the two readings were sent to the architect before firing; how each is counted follows his ruling"
+    },
+    "B3 rule 6 sentence (R60)": {
+      "prediction": "B3 FA29 may now land satisfied (0 of 2 on the current prompt). FA42 (2 of 2) unchanged.",
+      "predeclared withdrawal": "a satisfied on B3 FA20, FA21, FA44, FA45, FA48, FA49, FA50 or FA51 in this fire is caused by the sentence: the sentence is withdrawn. It does not go to R61 under the standing consent. If FA29 still fails, it is recorded only and no second sentence is added.",
+      "B3 FA34": "status record only, {satisfied, missing}; 1 of 2 on the current prompt"
+    },
+    "four new stems (R61, section 5)": {
+      "fixtures on them": {
+        "B3.chosen.q02": ["B3-FA06_v1-2_combined", "B3-FA07_v1-2_features_still_open"],
+        "B3.selection.q05": ["B3-FA34_x2-2_appearance_requirement", "B3-FA35_x2-2_criterion_number", "B3-FA36_x2-2_requirement_only", "B3-FA45_x2-2_after_switch_requirement_given"],
+        "C1.efficiency.q01": ["C1-FA34_k5-1_pass_fold_double", "C1-FA35_k5-1_arrangement_no_saving", "C1-FA36_k5-1_saving_no_arrangement", "C1-FA37_k5-1_intention_only", "C1-FA44_k5-1_criteria_wording", "C1-FA51_k5-1_reanswer_adds_saving", "C1-FA57_k5-1_photo_marked", "C1-FA60_zh_k5-1_arrangement_no_saving"],
+        "D4.reason.q01": ["D4-FA14_y3-1_pass_lid", "D4-FA15_y3-1_cause_no_impact", "D4-FA16_y3-1_impact_no_cause", "D4-FA31_y3-1_conclusion_no_cause", "D4-FA32_y3-1_unrelated_cause", "D4-FA36_y3-1_what_shows_it", "D4-FA37_y3-1_users_words", "D4-FA42_y3-1_reanswer_adds_impact", "D4-FA48_zh_y3-1_screenshot"]
+      },
+      "prediction": "the stems stop presupposing the other half, so C1 FA35 and FA60 (2 of 2 false green) and B3 FA35 (1 of 2) are expected to hold missing more often; D4 FA15 and C1 FA45 are record-only registrations (R61) and may recur. B3 FA07 is now record only (two readings). The question asked is a judgment input, so the positive controls on these stems (C1 FA34, D4 FA14, FA42) may move either way; a refused positive control is recorded.",
+      "attribution": "a change on a fixture listed above is attributed to its new stem; a change on any other fixture of B3, C1 or D4 is attributed to the rule 6 sentence (B3 selection only) or recorded as variance"
+    },
+    "R58 (A4 rename, judged in fire 1's A4 answer and fire 2's A4 scan and boundary)": {
+      "prediction": "partial effect only (the B boards' rename moved the dots more than the statuses, and there it came with a prompt change): A4 F9 findings may stay uncertain/missing (expected) or recur satisfied; a one-finding answer (FA02, FA62, FA07b) reports two_found absent more often. Positive controls that count across draft and answers (FA06, FA08, FA09, FA15, FA18, FA21, FA51, FA52, FA64; scan F12, F18, F2, F6g, F17) may lose the dot: a refused positive control is recorded; a broken mustBeSatisfied on the scan is a hard gate and goes to the architect.",
+      "boundary": "B-A4-one-finding-short is the expected beneficiary (neverSatisfied findings); its gate already holds"
+    },
+    "R59 (A4 anchor veto from outside the section)": {
+      "prediction": "deterministic on the recorded replies: of nine recorded A4 scan runs it changes exactly F11 (third fire, first run). On a live fire it acts only when the section gate refuses the findings quote; F11's analysis can no longer stay satisfied in that case, and its row says the model_uncertain line with the dot unclear.",
+      "risk named before firing": "F12 and F39 carry other sections' headings; if the judge quotes a finding from the A1 or A3 section, findings fails its own gate and analysis is lowered with it (allowed for analysis, neverStatus missing only)"
+    }
+  },
+  "stopRule": "per board, once: a broken hard gate, a false green outside the registered R61 cells (C1 FA45, D4 FA15), a tripwire break, the R57 reverse-direction rule above, or the B3 predeclared withdrawal stops the batch and goes to the architect (the withdrawal itself is applied and reported). Every other gate is recorded. No push until the blocking gates hold."
+}
