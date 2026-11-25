@@ -61,7 +61,7 @@ function decode(s: string): string {
 }
 
 /** Start, end and self-closing tags with their attributes, and text, in document order. */
-function* tokens(xml: string): Generator<Token> {
+export function* tokens(xml: string): Generator<Token> {
   let i = 0;
   while (i < xml.length) {
     const lt = xml.indexOf("<", i);
@@ -94,7 +94,7 @@ function* tokens(xml: string): Generator<Token> {
 }
 
 /** Maps a document's own prefixes to p:, a:, r: by namespace URI, so a file written with other prefixes still reads. */
-function prefixMap(xml: string): (name: string) => string {
+export function prefixMap(xml: string): (name: string) => string {
   const map = new Map<string, string>();
   const root = /<([^\s?!/>]+)([^>]*)>/.exec(xml.replace(/<\?[^>]*\?>/, ""));
   for (const a of (root?.[2] ?? "").matchAll(/xmlns:([^\s=]+)\s*=\s*"([^"]*)"/g)) {
@@ -109,7 +109,7 @@ function prefixMap(xml: string): (name: string) => string {
   };
 }
 
-function relationships(xml: string | undefined): Array<{ id: string; type: string; target: string }> {
+export function relationships(xml: string | undefined): Array<{ id: string; type: string; target: string }> {
   if (!xml) return [];
   const out: Array<{ id: string; type: string; target: string }> = [];
   for (const t of tokens(xml)) {

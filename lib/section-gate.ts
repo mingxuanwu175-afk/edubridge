@@ -79,3 +79,14 @@ export function quoteOutsideOwnSection(text: string, span: string, gate: Section
   }
   return found;
 }
+
+/**
+ * F11 reading pictures (design §1.3): a picture sent with a scan is outside the board's
+ * own part only when the slide it came from has a title that names another part. A pasted
+ * picture, or a slide whose title names no part, is never outside: unsure means false,
+ * as for a quote. The browser sends the title as it read it and never judges this itself
+ * (invariant 1).
+ */
+export function imageOutsideOwnSection(origin: { kind: "slide"; heading: string | null } | { kind: "pasted" }, gate: SectionGate): boolean {
+  return origin.kind === "slide" && origin.heading !== null && headingPart(origin.heading, gate) === "other";
+}

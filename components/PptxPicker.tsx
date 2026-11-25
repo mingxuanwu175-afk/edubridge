@@ -5,8 +5,16 @@ import { fillTemplate } from "@/lib/viewmodel";
 import { PPTX_MAX_BYTES, readPptx, tickedText, type PptxError, type PptxSlide } from "@/lib/pptx";
 import type { UiCopy } from "@/lib/types";
 
+/** F11: the ticked slides were just put in the box; their pictures go to the tray. */
+export type SlidesInserted = (bytes: Uint8Array, ticked: ReadonlySet<number>, slides: readonly PptxSlide[]) => void;
+
 interface Props {
   copy: UiCopy["input"]["pptx"];
+  /**
+   * F11: only on a board that takes pictures. The slides' pictures are then listed for
+   * the student to pick, so the "they weren't read" note would be false and is not shown.
+   */
+  images?: { chooseNote: string; onSlides: SlidesInserted };
   /** the draft box's text now: putting the slides in replaces it */
   current: string;
   onInsert: (text: string) => void;
@@ -24,8 +32,10 @@ type View =
  * read in this browser and kept only in memory; nothing of it is stored or sent.
  * Nothing is ticked at first: which slides hold this part is the student's call.
  */
-export function PptxPicker({ copy, current, onInsert }: Props) {
+export function PptxPicker({ copy, images, current, onInsert }: Props) {
   const input = useRef<HTMLInputElement>(null);
+  // F11: the chosen file's bytes, in memory only, for the pictures of the ticked slides
+  const fileBytes = useRef<Uint8Array | null>(null);
   const [view, setView] = useState<View>({ kind: "idle" });
   const [ticked, setTicked] = useState<Set<number>>(new Set());
 
@@ -38,6 +48,7 @@ export function PptxPicker({ copy, current, onInsert }: Props) {
     setView({ kind: "reading" });
     setTicked(new Set());
     const bytes = new Uint8Array(await file.arrayBuffer());
+    fileBytes.current = images ? bytes : null;
     const { unzip } = await import("fflate");
     const result = await readPptx(bytes, (data, opts) =>
       new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files))))
@@ -71,7 +82,7 @@ export function PptxPicker({ copy, current, onInsert }: Props) {
           {view.kind === "reading" && <span className="text-sm text-neutral-500">{copy.reading}</span>}
         </div>
       )}
-      {view.kind === "idle" && <p className="mt-1.5 text-xs leading-relaxed text-neutral-500">{copy.choose_note}</p>}
+      {view.kind === "idle" && <p className="mt-1.5 text-xs leading-relaxed text-neutral-500">{images ? images.chooseNote : copy.choose_note}</p>}
       {view.kind === "idle" && <p className="mt-0.5 text-xs leading-relaxed text-neutral-500">{copy.managebac_note}</p>}
       {view.kind === "inserted" && <p className="mt-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{copy.inserted_note}</p>}
       {view.kind === "error" && (
@@ -88,7 +99,7 @@ export function PptxPicker({ copy, current, onInsert }: Props) {
             </button>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-neutral-500">{copy.list_note}</p>
-          {view.images > 0 && (
+          {!images && view.images > 0 && (
             <p className="mt-1 text-xs leading-relaxed text-neutral-500">
               {view.images === 1 ? copy.images_note_one : fillTemplate(copy.images_note_many, { images: String(view.images) })}
             </p>
@@ -132,6 +143,7 @@ export function PptxPicker({ copy, current, onInsert }: Props) {
               disabled={ticked.size === 0}
               onClick={() => {
                 onInsert(tickedText(view.slides, ticked));
+                if (images && fileBytes.current) images.onSlides(fileBytes.current, ticked, view.slides);
                 setView({ kind: "inserted" });
               }}
             >

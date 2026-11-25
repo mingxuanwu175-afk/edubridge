@@ -13,6 +13,7 @@ import { selectTarget, type GenerationAttempt } from "./orchestration";
 import { solidWhenSatisfied } from "./subdisplay";
 import { labelOnlyCell } from "./label-only";
 import type { QuestionHistory } from "./types";
+import { originFill } from "./images";
 
 /**
  * Server-side assembly of rendering-ready strings. Components receive this and
@@ -230,6 +231,20 @@ export function buildScanViewModel(
       // Scan-derived quotes come from the draft; the client overrides this to
       // "answer" when it carries an answer-earned quote across a re-scan.
       evidenceSource: "draft" as const,
+      // F11: the evidence line of a picture-confirmed row, written by the host from what it
+      // knows of the picture (where it came from), never by the model
+      ...(a?.evidenceImage && status === "satisfied"
+        ? {
+            evidenceImage: {
+              id: a.evidenceImage.id,
+              sha256: a.evidenceImage.sha256,
+              label: fillTemplate(
+                a.evidenceImage.origin.kind === "slide" ? ui.input.images.evidence_slide_image : ui.input.images.evidence_added_image,
+                originFill(a.evidenceImage.origin)
+              ),
+            },
+          }
+        : {}),
       why: lang === "zh" ? cp.why_it_matters_zh : cp.why_it_matters_en,
       estimatedMinutes: cp.estimated_minutes,
       question,

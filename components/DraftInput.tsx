@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { UiCopy } from "@/lib/types";
-import { PptxPicker } from "./PptxPicker";
+import { PptxPicker, type SlidesInserted } from "./PptxPicker";
 
 interface Props {
   label: string;
@@ -15,6 +15,18 @@ interface Props {
   noUploadNote: string;
   /** A3: the .pptx picker's words, only where the board accepts a .pptx */
   pptx?: UiCopy["input"]["pptx"];
+  /**
+   * F11: only on a board that takes pictures. Absent, and this renders exactly what it
+   * rendered before pictures existed.
+   */
+  images?: {
+    copy: UiCopy["input"]["images"];
+    tray: ReactNode;
+    /** how many are ticked: the scan button opens for pictures with no text */
+    ticked: number;
+    onPaste: (files: File[]) => void;
+    onSlides: SlidesInserted;
+  };
   /** P2: shown only when the input was entered via "Final scan" */
   scanLabel: string;
   value: string;
@@ -33,6 +45,7 @@ export function DraftInput({
   genreNote,
   noUploadNote,
   pptx,
+  images,
   scanLabel,
   value,
   truncated,
@@ -53,11 +66,12 @@ export function DraftInput({
   return (
     <div>
       <p className="mb-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-        {pptx ? pptx.no_upload_note : noUploadNote}
+        {images ? images.copy.no_upload_note : pptx ? pptx.no_upload_note : noUploadNote}
       </p>
       {pptx && (
         <PptxPicker
           copy={pptx}
+          {...(images ? { images: { chooseNote: images.copy.choose_note, onSlides: images.onSlides } } : {})}
           current={value}
           onInsert={(text) => {
             onChange(text);
@@ -65,6 +79,7 @@ export function DraftInput({
           }}
         />
       )}
+      {images?.tray}
       <div className="flex items-baseline justify-between">
         <label htmlFor="draft" className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
           {label}
@@ -76,6 +91,18 @@ export function DraftInput({
         ref={ref}
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        {...(images
+          ? {
+              // F11: a paste of pictures only goes to the tray; anything with text is pasted
+              // as text, so a copy from PowerPoint (text plus a picture of it) stays text
+              onPaste: (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+                const files = Array.from(e.clipboardData.files).filter((f) => f.type.startsWith("image/"));
+                if (files.length === 0 || e.clipboardData.getData("text/plain").length > 0) return;
+                e.preventDefault();
+                images.onPaste(files);
+              },
+            }
+          : {})}
         placeholder={placeholder}
         rows={10}
         className="mt-2 w-full resize-y rounded-lg border border-neutral-300 bg-white px-4 py-3 text-[15px] leading-relaxed text-neutral-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus:ring-blue-950"
@@ -94,7 +121,7 @@ export function DraftInput({
       <button
         type="button"
         onClick={onScan}
-        disabled={busy || value.trim().length === 0}
+        disabled={busy || (value.trim().length === 0 && !(images && images.ticked > 0))}
         className="mt-4 inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
       >
         {scanLabel}

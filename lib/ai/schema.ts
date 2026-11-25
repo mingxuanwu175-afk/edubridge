@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Criterion } from "@/lib/types";
+import { IMAGE_IDS } from "@/lib/image-limits";
 
 /**
  * Structured-output schema for Layer 2 (A1_judgment_design §7 OUTPUT SCHEMA).
@@ -48,6 +49,13 @@ import type { Criterion } from "@/lib/types";
 // "6" = raw JSON Schema on the wire, so the enums are actually enforced;
 // "7" = S2-J1 sub_elements (presentation + question targeting only).
 export const SCHEMA_VERSION = "7";
+
+/**
+ * F11 reading pictures: the shape of the picture variant (one more field per verdict). A
+ * separate version, so a verdict judged with pictures can never replay into a request
+ * without them, nor the reverse; SCHEMA_VERSION above stays what it was.
+ */
+export const IMAGE_SCHEMA_VERSION = "1";
 
 export function buildVerdictSchema(criterion: Criterion) {
   const ids = criterion.checkpoints
@@ -126,6 +134,26 @@ export function buildVerdictSchema(criterion: Criterion) {
 }
 
 export type AiVerdict = z.infer<ReturnType<typeof buildVerdictSchema>>;
+
+/** F11: the picture number a verdict from the picture variant gave; null on any other verdict. */
+export function evidenceImageIdOf(v: AiVerdict["verdicts"][number] | undefined): string | null {
+  const id = (v as { evidence_image_id?: unknown } | undefined)?.evidence_image_id;
+  return typeof id === "string" ? id : null;
+}
+
+/**
+ * F11: the validator for a scan with pictures. `evidence_image_id` is EVIDENCE, so it is
+ * never defaulted (no `.catch`): a corrupt value fails the response, and the retry and
+ * honest degradation follow, as for the verdict itself. Whether the number names a
+ * picture actually sent is the host's check (lib/merge.ts), not the schema's.
+ */
+export function buildImageVerdictSchema(criterion: Criterion) {
+  const base = buildVerdictSchema(criterion);
+  const item = base.shape.verdicts.element;
+  return base.extend({
+    verdicts: z.array(item.extend({ evidence_image_id: z.string().nullable() })),
+  });
+}
 
 /**
  * The schema we actually put on the wire — hand-written so the `enum` arrays
@@ -231,5 +259,29 @@ export function buildVerdictJsonSchema(criterion: Criterion): Record<string, unk
       priority_checkpoint_id: nullableString,
       next_question_id: nullableString,
     },
+  };
+}
+
+/**
+ * F11: the wire schema for a scan with pictures: the text schema with one property,
+ * `evidence_image_id`, placed right after `evidence_span` and required. Its enum is the
+ * six possible ids whatever this scan sent, so each board has one picture schema; an id
+ * beyond the pictures actually sent is refused by the host. Built FROM the text schema,
+ * never beside it, so the two cannot drift apart.
+ */
+export function buildImageVerdictJsonSchema(criterion: Criterion): Record<string, unknown> {
+  const base = buildVerdictJsonSchema(criterion) as {
+    properties: { verdicts: { items: { required: string[]; properties: Record<string, unknown> } } };
+  };
+  const items = base.properties.verdicts.items;
+  const properties: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(items.properties)) {
+    properties[k] = v;
+    if (k === "evidence_span") properties.evidence_image_id = { type: ["string", "null"], enum: [...IMAGE_IDS, null] };
+  }
+  const required = items.required.flatMap((k) => (k === "evidence_span" ? [k, "evidence_image_id"] : [k]));
+  return {
+    ...base,
+    properties: { ...base.properties, verdicts: { ...base.properties.verdicts, items: { ...items, required, properties } } },
   };
 }

@@ -90,8 +90,10 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
   // A2 fix round 2, V2: absent on A1
   const pointerTemplate = zh ? d.pointer_notice_zh : d.pointer_notice_en;
   // A3: the picker's words travel once, as chrome.pptx, and only to a board that accepts a .pptx
-  const { pptx: _pptx, ...inputWithoutPptx } = ui.input;
+  // F11: the picture tray's words likewise, as chrome.images, only to a board that takes pictures
+  const { pptx: _pptx, images: _images, ...inputWithoutPptx } = ui.input;
   void _pptx;
+  void _images;
   return {
     ...(tabTitle ? { tabTitle } : {}),
     // A2 fix round 1, U16: the board's switch, absent where it is not set (A1)
@@ -104,6 +106,8 @@ export function buildChrome(pack: ContentPack, lang: "en" | "zh"): ChromeCopy {
     ...(pointerTemplate ? { pointerTemplate } : {}),
     // A3: the .pptx picker, only where the board accepts one (A1, A2 get nothing more)
     ...(pack.criterion.input_pptx ? { pptx: ui.input.pptx } : {}),
+    // F11: only where the board takes pictures (none does before B2 is switched on)
+    ...(pack.criterion.input_images?.enabled ? { images: { copy: ui.input.images, max: pack.criterion.input_images.max_images } } : {}),
     oneProductNote: (zh ? d.one_product_note_zh : d.one_product_note_en) ?? null,
     title: zh ? d.label_zh : d.label_en,
     subtitle: zh ? d.subtitle_zh : d.subtitle_en,

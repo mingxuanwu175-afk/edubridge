@@ -36,6 +36,8 @@ interface Props {
   oneProductNote?: string | null;
   /** A2 fix round 1, U16: write each dot's name after it (A2) */
   dotNames?: boolean;
+  /** F11: sha256 → this page's thumbnail of a picture sent with the scan */
+  thumbs?: Readonly<Record<string, string>>;
 }
 
 export function ProgressChecklist({
@@ -59,6 +61,7 @@ export function ProgressChecklist({
   limitsNote = null,
   oneProductNote = null,
   dotNames = false,
+  thumbs,
 }: Props) {
   const pct = totalCount > 0 ? (satisfiedCount / totalCount) * 100 : 0;
   const teacherPct =
@@ -128,6 +131,7 @@ export function ProgressChecklist({
             onPick={onPick}
             teacher={teacherFor?.(row.pointId)}
             dotNames={dotNames}
+            {...(row.evidenceImage && thumbs?.[row.evidenceImage.sha256] ? { evidenceThumb: thumbs[row.evidenceImage.sha256] } : {})}
           />
         ))}
         {teacherTrailing}

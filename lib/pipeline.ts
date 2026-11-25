@@ -1,4 +1,5 @@
 import type { ContentPack } from "@/content/registry";
+import type { RulesReport } from "./rules/engine";
 import { isMockForced } from "./env";
 import { runRules } from "./rules/engine";
 import { callAnalysis } from "./ai/analyze";
@@ -10,7 +11,7 @@ import {
 } from "./ai/cache";
 import { mergeVerdicts } from "./merge";
 import { runMockScan } from "./mock";
-import { carriedPointIds } from "./carry";
+import { carriedEvidenceImage, carriedPointIds } from "./carry";
 import {
   anchorStatusFor,
   hasQuantifiedClaim,
@@ -20,6 +21,7 @@ import {
 import { selectPriority } from "./priority";
 import type {
   AnalysisResult,
+  AnalyzeImage,
   PointAssessment,
   PointStatus,
   PreviousAssessment,
@@ -53,21 +55,46 @@ export interface ScanInput {
    * absent, the model call counts from its own start (lib/ai/analyze.ts).
    */
   deadline?: number;
+  /**
+   * F11: the pictures sent with this scan, already checked by the route (lib/image-check.ts)
+   * against a board that takes them. None (or empty) and every step below is the one it
+   * was before pictures existed.
+   */
+  images?: AnalyzeImage[];
+}
+
+/**
+ * F11 (design §2.4): the rules read only the text and cannot see a picture, so on a scan
+ * with pictures they may no longer prove absent a checkpoint a picture may confirm. The
+ * proof becomes the hint "likely_absent", the model judges, and a degraded scan leaves
+ * the row "uncertain", never "missing" (invariant 8: the rules did not read the picture).
+ */
+export function relaxForImages(criterion: ContentPack["criterion"], rules: RulesReport): RulesReport {
+  const open = new Set(criterion.input_images?.image_evidence_checkpoints ?? []);
+  return {
+    ...rules,
+    points: rules.points.map((p) => (p.absent && open.has(p.pointId) ? { ...p, absent: false, prior: "likely_absent" as const } : p)),
+  };
 }
 
 export async function runQuickScan(input: ScanInput): Promise<AnalysisResult> {
   const { pack, text } = input;
   const knownStatuses = input.knownStatuses ?? {};
   const lang = input.lang ?? "en";
+  const images = input.images !== undefined && input.images.length > 0 ? input.images : undefined;
 
   try {
     if (isMockForced() || input.mockRequested) {
       return runMockScan(pack, text, knownStatuses, lang, input.previousAssessments);
     }
 
-    const rules = runRules(pack.criterion, text);
+    const textRules = runRules(pack.criterion, text);
+    const rules = images ? relaxForImages(pack.criterion, textRules) : textRules;
 
+    // F11: a draft of a dozen words and six sketches is not short; only a scan with no
+    // pictures takes the short-draft path.
     if (
+      !images &&
       rules.text.wordCount <
       pack.criterion.detection_policy.short_input_bypass.token_threshold
     ) {
@@ -82,10 +109,14 @@ export async function runQuickScan(input: ScanInput): Promise<AnalysisResult> {
     // J3① same-text short-circuit: the RAW verdict is cached (L2 is a pure
     // function of the key); the merge below always runs fresh against current
     // session state, so identity of judgment never fights carryover or lang.
-    const cacheKey = verdictCacheKey(pack.criterion, text);
+    const cacheKey = images
+      ? verdictCacheKey(pack.criterion, text, images.map((i) => i.sha256))
+      : verdictCacheKey(pack.criterion, text);
     let ai = getCachedVerdict(cacheKey);
     if (!ai) {
-      ai = await callAnalysis(pack.criterion, text, priors, input.deadline);
+      ai = images
+        ? await callAnalysis(pack.criterion, text, priors, input.deadline, images)
+        : await callAnalysis(pack.criterion, text, priors, input.deadline);
       setCachedVerdict(cacheKey, ai);
     }
     return mergeVerdicts({
@@ -96,6 +127,7 @@ export async function runQuickScan(input: ScanInput): Promise<AnalysisResult> {
       knownStatuses,
       previousAssessments: input.previousAssessments,
       lang,
+      ...(images ? { images: images.map(({ id, sha256, origin }) => ({ id, sha256, origin })) } : {}),
     });
   } catch (err) {
     // Degrade, never throw. Server-side log only — the user sees the banner,
@@ -107,7 +139,8 @@ export async function runQuickScan(input: ScanInput): Promise<AnalysisResult> {
     // Recompute rules defensively in case the failure happened before/inside
     // runRules.
     try {
-      const rules = runRules(pack.criterion, text);
+      const textRules = runRules(pack.criterion, text);
+      const rules = images ? relaxForImages(pack.criterion, textRules) : textRules;
       return rulesOnlyResult(input, rules, "full", true, lang);
     } catch {
       return lastResortResult(input, lang);
@@ -137,11 +170,10 @@ function rulesOnlyResult(
   // J3② carry is pure code — it works even with the AI down. A sentence that
   // survived carries its earlier confirmed judgment; nothing else can be
   // satisfied in rules-only mode.
-  const carried = carriedPointIds(
-    pack.criterion,
-    input.previousAssessments,
-    input.text
-  );
+  const imageShas = input.images?.map((i) => i.sha256);
+  const carried = imageShas?.length
+    ? carriedPointIds(pack.criterion, input.previousAssessments, input.text, imageShas)
+    : carriedPointIds(pack.criterion, input.previousAssessments, input.text);
   const prevById = new Map(
     (input.previousAssessments ?? []).map((p) => [p.pointId, p])
   );
@@ -185,6 +217,7 @@ function rulesOnlyResult(
       lowInformation: mode === "low_information",
     });
     const prev = carried.has(cp.id) ? prevById.get(cp.id) : undefined;
+    const carriedImage = carriedEvidenceImage(prev, input.images);
     return {
       pointId: cp.id,
       status,
@@ -198,6 +231,7 @@ function rulesOnlyResult(
       rationaleKey: resolved.key,
       // No L2 verdict here, so no sub-element description.
       subElements: {},
+      ...(carriedImage ? { evidenceImage: carriedImage } : {}),
     };
   });
 

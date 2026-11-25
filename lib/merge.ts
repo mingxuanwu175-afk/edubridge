@@ -3,7 +3,7 @@ import { normalizeReasonCode } from "./reason-code";
 import type { RulesReport } from "./rules/engine";
 import { normalizeForSpan, normalizeText } from "./rules/normalize";
 import { matchAny } from "./rules/signals";
-import type { AiVerdict } from "./ai/schema";
+import { evidenceImageIdOf, type AiVerdict } from "./ai/schema";
 import {
   anchorStatusFor,
   hasQuantifiedClaim,
@@ -11,15 +11,16 @@ import {
   type Lang,
 } from "./copy";
 import { selectPriority } from "./priority";
-import { carriedPointIds, sentenceContaining } from "./carry";
+import { carriedEvidenceImage, carriedPointIds, sentenceContaining } from "./carry";
 import { draftHash } from "./frame";
 import { allSubElementsPresent } from "./subelements";
 import { mayOverwrite } from "./cause-priority";
-import { quoteOutsideOwnSection } from "./section-gate";
+import { imageOutsideOwnSection, quoteOutsideOwnSection } from "./section-gate";
 import { isBareQuestion } from "./question-span";
 import {
   type AnalysisResult,
   type DowngradeCause,
+  type EvidenceImage,
   type PointAssessment,
   type PointStatus,
   type PreviousAssessment,
@@ -69,6 +70,11 @@ export interface MergeInput {
   /** J3②: earlier satisfied judgments with sentence anchors */
   previousAssessments?: PreviousAssessment[];
   lang?: Lang;
+  /**
+   * F11: the pictures sent with this scan (id, sha256, where each came from). Absent on a
+   * scan with no pictures, and then no line below that reads it can run.
+   */
+  images?: readonly EvidenceImage[];
 }
 
 export function mergeVerdicts(input: MergeInput): AnalysisResult {
@@ -81,7 +87,10 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
 
   // J3②: which earlier satisfied judgments carry into THIS text. Conditional
   // on sentence survival + uniqueness + version match — never unconditional.
-  const carried = carriedPointIds(criterion, input.previousAssessments, studentText);
+  const imageShas = input.images?.map((i) => i.sha256);
+  const carried = imageShas
+    ? carriedPointIds(criterion, input.previousAssessments, studentText, imageShas)
+    : carriedPointIds(criterion, input.previousAssessments, studentText);
   const prevById = new Map<string, PreviousAssessment>(
     (input.previousAssessments ?? []).map((p) => [p.pointId, p])
   );
@@ -114,6 +123,8 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
      * outside_own_section (cause-priority) while the refusal still happened.
      */
     quoteOutsideSection?: boolean;
+    /** F11: the picture that holds this satisfied row; read only while the row stays satisfied */
+    image?: EvidenceImage;
   }
   const working: Record<string, Working> = {};
 
@@ -141,9 +152,33 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     let source: PointAssessment["source"] = "ai";
     let span = modelVerdict?.evidence_span ?? null;
     let cause: DowngradeCause | null = null;
+    let image: EvidenceImage | undefined;
+    let imageOutsideSection = false;
 
-    // Span-grounding gate: satisfied requires a verbatim substring.
-    if (status === "satisfied") {
+    // F11 (design §2.4): a satisfied with no quote and a picture number. Reachable only on
+    // a scan that sent pictures: without them `imageId` is null and the quote gate below
+    // runs exactly as before. A quote that is given but wrong never reaches here: a made-up
+    // quote fails as one, and no picture is allowed to rescue it.
+    const imageId = input.images ? evidenceImageIdOf(modelVerdict) : null;
+    const quoted = span !== null && span.trim().length > 0;
+    if (status === "satisfied" && !quoted && imageId !== null && input.images) {
+      const sent = input.images.find((i) => i.id === imageId);
+      const mayConfirm = criterion.input_images?.image_evidence_checkpoints.includes(cp.id) === true;
+      span = null;
+      if (!sent || !mayConfirm) {
+        status = "uncertain";
+        source = "ai_downgraded";
+        if (mayOverwrite(cause, "image_ref_invalid")) cause = "image_ref_invalid";
+      } else if (jr.section_gate !== undefined && imageOutsideOwnSection(sent.origin, jr.section_gate)) {
+        status = "uncertain";
+        source = "ai_downgraded";
+        imageOutsideSection = true;
+        if (mayOverwrite(cause, "outside_own_section")) cause = "outside_own_section";
+      } else {
+        image = { id: sent.id, sha256: sent.sha256, origin: sent.origin };
+      }
+    } else if (status === "satisfied") {
+      // Span-grounding gate: satisfied requires a verbatim substring.
       const ok =
         span !== null &&
         span.trim().length > 0 &&
@@ -191,7 +226,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     const subElements: Record<string, "present" | "absent" | "unclear"> = {};
     for (const [k, v] of Object.entries(modelVerdict?.sub_elements ?? {})) {
       // a dot the model lit from a quote the host just refused isn't confirmed either
-      if (ownSubIds.has(k)) subElements[k] = (outsideSection || questionOnly) && v === "present" ? "unclear" : v;
+      if (ownSubIds.has(k)) subElements[k] = (outsideSection || questionOnly || imageOutsideSection) && v === "present" ? "unclear" : v;
     }
 
     // reason_code determinization (★2 ruling): when an L1 anti-signal fired,
@@ -325,7 +360,16 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       cause = "model_uncertain";
     }
 
-    working[cp.id] = { status, source, reasonCode, span, subElements, cause, ...(outsideSection ? { quoteOutsideSection: true } : {}) };
+    working[cp.id] = {
+      status,
+      source,
+      reasonCode,
+      span,
+      subElements,
+      cause,
+      ...(outsideSection || imageOutsideSection ? { quoteOutsideSection: true } : {}),
+      ...(image ? { image } : {}),
+    };
   }
 
   // A4 (the product owner's consent, 2026-11-21): a checkpoint cannot be
@@ -540,11 +584,18 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       coldStartReasonCode: coldStartReason,
       textHasQuantifiedClaim: numerals,
       templateEchoAfterBase: jr.template_echo_after_base,
+      ...(input.images ? { imagesSent: true } : {}),
     });
     // Carried points RETAIN their earned quote and sentence anchor (J3②) —
     // the judgment transports, not just the checkmark.
     const prev = carriedHere ? prevById.get(cp.id) : undefined;
     const span = carriedHere ? prev?.evidenceQuote ?? null : w.span;
+    // F11: a picture holds the row only while the row is still satisfied from it
+    const evidenceImage = carriedHere
+      ? carriedEvidenceImage(prev, input.images)
+      : status === "satisfied" && w.status === "satisfied"
+        ? w.image
+        : undefined;
     return {
       pointId: cp.id,
       status,
@@ -567,6 +618,7 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       cause: isCarryOrSkip ? null : w.cause,
       rationaleKey: resolved.key,
       subElements: w.subElements,
+      ...(evidenceImage ? { evidenceImage } : {}),
     };
   });
 

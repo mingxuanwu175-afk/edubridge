@@ -38,6 +38,25 @@
       "error_unreadable": "This file couldn't be read. Open it, copy the text and paste it into the box.",
       "error_too_big": "This file is over 50 MB, which is too big to read here. Copy the text into the box instead.",
       "error_no_text": "No text was found on these slides. If your work is in pictures, type it into the box."
+    },
+    "images": {
+      "send_note": "Ticked pictures are sent to an AI along with your text to be checked; this tool doesn't save them in a database. Don't tick pictures that show anyone's face or name.",
+      "no_upload_note": "Paste the text from your slides or document, or choose a .pptx file. The file itself isn't uploaded; only the pictures you tick are sent.",
+      "choose_note": "This browser reads the text and tables on your slides; the file itself isn't uploaded. Pictures on the slides you tick are listed below for you to choose from.",
+      "heading": "Tick the pictures to check with your text (up to {max})",
+      "add_button": "Add a screenshot or photo",
+      "paste_note": "Screenshots pasted into the box are added here too.",
+      "limit_reached": "{max} pictures are ticked already. Untick one before ticking another.",
+      "total_reached": "Ticking this picture would make the pictures too big to send together. Untick one first.",
+      "unreadable_one": "1 picture is in a format that can't be read here, so it wasn't sent. If part of your work is only in that picture, type it into the box.",
+      "unreadable_many": "{n} pictures are in a format that can't be read here, so they weren't sent. If part of your work is only in those pictures, type it into the box.",
+      "error_format": "This picture's format can't be read here. Take a screenshot of it, or save it as JPG or PNG and add it again.",
+      "error_too_big": "This picture is still too big after shrinking, so it can't be sent. Add a smaller screenshot of it.",
+      "memory_note": "Pictures stay on this page only: after a refresh or a switch to another part, choose them again.",
+      "slide_image_label": "Picture {n} on slide {slide}",
+      "added_image_label": "Picture {n} you added",
+      "evidence_slide_image": "Evidence: picture {n} on slide {slide}",
+      "evidence_added_image": "Evidence: picture {n} you added"
     }
   },
   "board": {

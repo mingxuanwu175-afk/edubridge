@@ -2,7 +2,8 @@ import { createHash } from "crypto";
 import type { Criterion } from "@/lib/types";
 import type { AiVerdict } from "./schema";
 import { buildSystemPrompt } from "./prompt";
-import { SCHEMA_VERSION } from "./schema";
+import { buildImageSystemPrompt } from "./image-prompt";
+import { IMAGE_SCHEMA_VERSION, SCHEMA_VERSION } from "./schema";
 import { analysisModel } from "./client";
 import { analysisEffort } from "./effort";
 
@@ -28,6 +29,7 @@ const MAX_ENTRIES = 200;
 const store = new Map<string, AiVerdict>();
 
 const promptRevByCriterion = new Map<string, string>();
+const imagePromptRevByCriterion = new Map<string, string>();
 
 function sha256(s: string): string {
   return createHash("sha256").update(s, "utf8").digest("hex");
@@ -41,12 +43,26 @@ function promptRev(criterion: Criterion): string {
   return rev;
 }
 
+function imagePromptRev(criterion: Criterion): string {
+  const cached = imagePromptRevByCriterion.get(criterion.criterion_id);
+  if (cached) return cached;
+  const rev = sha256(buildImageSystemPrompt(criterion));
+  imagePromptRevByCriterion.set(criterion.criterion_id, rev);
+  return rev;
+}
+
 /** Light key normalization: newline style + outer whitespace only. */
 function keyNormalize(text: string): string {
   return text.replace(/\r\n?/g, "\n").trim();
 }
 
-export function verdictCacheKey(criterion: Criterion, studentText: string): string {
+/**
+ * F11: `imageShas` are the sha256 of each picture sent, in order (the route has checked
+ * each against its bytes). None, or an empty list, and the key is exactly the key it was
+ * before pictures existed; with pictures, the picture schema's version and the picture
+ * prompt's hash join it, so a verdict judged with pictures never replays without them.
+ */
+export function verdictCacheKey(criterion: Criterion, studentText: string, imageShas?: readonly string[]): string {
   const evidenceStrictness =
     criterion.checkpoints.find(
       (c) => c.id === criterion.judgment_rules.evidence_strictness_key?.checkpoint
@@ -66,7 +82,10 @@ export function verdictCacheKey(criterion: Criterion, studentText: string): stri
       analysisEffort(),
       evidenceStrictness,
       rolePolicy,
-    ].join("\0")
+    ].join("\0") +
+      (imageShas && imageShas.length > 0
+        ? ["", "images", ...imageShas, IMAGE_SCHEMA_VERSION, imagePromptRev(criterion)].join("\0")
+        : "")
   );
 }
 
@@ -93,4 +112,5 @@ export function setCachedVerdict(key: string, verdict: AiVerdict): void {
 export function clearVerdictCache(): void {
   store.clear();
   promptRevByCriterion.clear();
+  imagePromptRevByCriterion.clear();
 }

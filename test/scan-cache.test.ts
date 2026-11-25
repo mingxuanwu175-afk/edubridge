@@ -68,7 +68,9 @@ describe("the version reaches the key through the real chain", () => {
 
   it("the hook keys the scan cache with it, and never with the body alone", () => {
     const hook = src("hooks/useQuickCheck.ts");
-    expect(hook).toMatch(/const cacheKey = scanCacheKey\(contentVersion, body, charLimit\);/);
+    // F11: the body reaches the key through cacheKeyBody, which returns a body with no
+    // pictures untouched (test/images.test.ts), so the key of every such scan is unchanged
+    expect(hook).toMatch(/const cacheKey = scanCacheKey\(contentVersion, cacheKeyBody\(body\), charLimit\);/);
     expect(hook).not.toMatch(/cacheKey = JSON\.stringify\(body\)/);
   });
 });

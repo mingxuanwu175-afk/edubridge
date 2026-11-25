@@ -1,5 +1,5 @@
 import { normalizeForSpan } from "./rules/normalize";
-import type { Criterion, PreviousAssessment } from "./types";
+import type { Criterion, EvidenceImage, PreviousAssessment } from "./types";
 
 /**
  * J3② — sentence-anchored span carry.
@@ -42,19 +42,42 @@ export function sentenceSurvives(sentence: string, newText: string): boolean {
   return haystack.indexOf(norm, first + 1) === -1;
 }
 
-/** The pointIds whose previous satisfied judgment carries into `newText`. */
+/**
+ * The pointIds whose previous satisfied judgment carries into `newText`.
+ *
+ * F11 (design §3.4): a tick a picture earned has no sentence; its anchor is the picture's
+ * sha256, and it carries only when that same picture is among `imageShas`, the pictures
+ * sent with this scan. A scan with no pictures carries no picture-earned tick (the
+ * picture is not there to stand on); the row is judged fresh, a visible downgrade after
+ * an explicit re-scan (invariant 3).
+ */
 export function carriedPointIds(
   criterion: Criterion,
   previous: PreviousAssessment[] | undefined,
-  newText: string
+  newText: string,
+  imageShas?: readonly string[]
 ): Set<string> {
   const carried = new Set<string>();
   for (const prev of previous ?? []) {
     if (prev.status !== "satisfied") continue;
     if (prev.contentVersion !== criterion.content_version) continue;
+    if (prev.evidenceImageSha !== undefined) {
+      if (imageShas?.includes(prev.evidenceImageSha)) carried.add(prev.pointId);
+      continue;
+    }
     if (!prev.evidenceSentence) continue;
     if (!sentenceSurvives(prev.evidenceSentence, newText)) continue;
     carried.add(prev.pointId);
   }
   return carried;
+}
+
+/** F11: the picture a carried picture-earned tick stands on in THIS scan (its id may differ). */
+export function carriedEvidenceImage(
+  prev: PreviousAssessment | undefined,
+  images: readonly { id: string; sha256: string; origin: EvidenceImage["origin"] }[] | undefined
+): EvidenceImage | undefined {
+  if (!prev?.evidenceImageSha) return undefined;
+  const img = images?.find((i) => i.sha256 === prev.evidenceImageSha);
+  return img ? { id: img.id, sha256: img.sha256, origin: img.origin } : undefined;
 }

@@ -5,6 +5,7 @@ import { runQuickScan } from "@/lib/pipeline";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { inputCharLimit, truncateInput } from "@/lib/limits";
 import { SERVER_DEADLINE_MS } from "@/lib/request-timing";
+import { checkImages } from "@/lib/image-check";
 
 export const maxDuration = 60;
 export const runtime = "nodejs";
@@ -37,6 +38,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "unknown criterion" }, { status: 400 });
   }
 
+  // F11: pictures only to a board that takes them, and only as the browser prepares them
+  // (lib/image-check.ts). A request with no pictures passes untouched.
+  if (!checkImages(pack.criterion, parsed.data.images).ok) {
+    return NextResponse.json({ error: "bad request" }, { status: 400 });
+  }
+
   // A2 fix round 2, L1: the board's own cap (A2: 20,000; A1: the site-wide 4,000)
   const { text } = truncateInput(parsed.data.text, inputCharLimit(pack.criterion));
   // The judgment itself is language-blind; only the rendered strings differ.
@@ -50,6 +57,7 @@ export async function POST(req: Request) {
     mockRequested: parsed.data.mock === true,
     lang: parsed.data.lang ?? "en",
     deadline: started + SERVER_DEADLINE_MS,
+    ...(parsed.data.images ? { images: parsed.data.images } : {}),
   });
   const views = {
     en: buildScanViewModel(pack, getUiCopy("en"), result, "en", parsed.data.questionHistory, text),

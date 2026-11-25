@@ -22,6 +22,8 @@ interface Props {
   teacher?: ReactNode;
   /** A2 fix round 1, U16: write each dot's name after it */
   dotNames?: boolean;
+  /** F11: this page's own thumbnail of the picture that confirmed the row, if it is still in memory */
+  evidenceThumb?: string;
 }
 
 function StatusGlyph({ status }: { status: ChecklistRowVM["status"] }) {
@@ -110,6 +112,7 @@ export function ChecklistRow({
   onPick,
   teacher,
   dotNames = false,
+  evidenceThumb,
 }: Props) {
   const satisfied = row.status === "satisfied";
   const skipped = row.status === "skipped";
@@ -173,6 +176,16 @@ export function ChecklistRow({
                 quote={row.evidenceQuote}
                 markClassName="rounded bg-green-100 px-1 py-0.5 text-green-900 dark:bg-green-900/60 dark:text-green-100"
               />
+            </p>
+          )}
+          {satisfied && !row.evidenceQuote && row.evidenceImage && (
+            // F11: the host's own line about the picture; the thumbnail only while the page still holds it
+            <p className="mt-1 flex items-center gap-2 text-sm leading-relaxed text-neutral-500">
+              {evidenceThumb && (
+                // eslint-disable-next-line @next/next/no-img-element -- a blob: URL of this page's own memory, never fetched
+                <img src={evidenceThumb} alt="" className="h-10 w-14 shrink-0 rounded border border-neutral-200 object-cover dark:border-neutral-800" />
+              )}
+              <span>{row.evidenceImage.label}</span>
             </p>
           )}
           {skipped && onPick && (

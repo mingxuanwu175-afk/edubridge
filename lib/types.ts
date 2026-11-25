@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { IMAGE_IDS, MAX_IMAGES } from "./image-limits";
 
 /**
  * Single source of truth for every shape in the system (TECH_SPEC §2).
@@ -61,6 +62,10 @@ export const DowngradeCauseSchema = z.enum([
   // A2 fix round 3, R49: the quote is only a question, with no use written in it.
   // A fact the host checked (lib/question-span.ts), not the model's doubt.
   "question_without_use",
+  // F11 reading pictures (design §2.4): the model offered a picture as the evidence, and
+  // the picture number is not one sent with this scan, or the checkpoint is not one the
+  // board lets a picture confirm. A fact the host checked, ranked with a failed quote.
+  "image_ref_invalid",
 ]);
 export type DowngradeCause = z.infer<typeof DowngradeCauseSchema>;
 
@@ -76,6 +81,7 @@ export type DowngradeCause = z.infer<typeof DowngradeCauseSchema>;
 // item 7: the execution-order inversions).
 export const DOWNGRADE_CAUSE_PRIORITY: DowngradeCause[] = [
   "span_verification_failed",
+  "image_ref_invalid",
   "artifact_reference",
   "label_domain",
   "outside_own_section",
@@ -441,6 +447,19 @@ const MockPolicySchema = z.object({
 const PromptsSchema = z.object({
   _note: z.string().optional(),
   header: z.string(),
+  /**
+   * F11 reading pictures (design §2.2): the three places the picture variant of the scan
+   * prompt differs, used ONLY on a scan that carries pictures (lib/ai/image-prompt.ts).
+   * A board that declares input_images must declare these; a scan with no pictures never
+   * reads them, so its prompt is the one above, byte for byte.
+   */
+  scan_images: z
+    .object({
+      inputs_line: z.string(),
+      rule_2_images: z.string(),
+      rule_7_images: z.string(),
+    })
+    .optional(),
   scan: z.object({
     intro_scope: z.string(),
     definitions_heading: z.string(),
@@ -474,6 +493,19 @@ export const CriterionSchema = z.object({
   input_char_limit: z.number().int().positive().optional(),
   /** A3: this board also accepts a chosen .pptx, read in the browser (lib/pptx.ts). Absent = paste only (A1, A2). */
   input_pptx: z.boolean().optional(),
+  /**
+   * F11 reading pictures (the architect's order, 2026-11-26): this board also takes
+   * pictures with the text. Absent = text only, and every request is what it was before
+   * pictures existed. `image_evidence_checkpoints` are the checkpoints a picture may
+   * confirm on its own; on the rest a picture is background only.
+   */
+  input_images: z
+    .object({
+      enabled: z.boolean(),
+      max_images: z.number().int().min(1).max(6),
+      image_evidence_checkpoints: z.array(z.string()),
+    })
+    .optional(),
   applied_addenda: z.array(z.string()).optional(),
   display: z.object({
     label_en: z.string(),
@@ -932,6 +964,10 @@ const RationaleLangSchema = z
     // draft shows — no row there was checked, so none may say "not detected".
     // Named here because the catchall would read it as a checkpoint block.
     low_information_row: z.string(),
+    // F11: a board that takes pictures may give a checkpoint another cold-start line for a
+    // scan that sent pictures, where its own line ("type the words of your sketches in")
+    // would be false. Absent = the cold_start line on every scan.
+    cold_start_images_sent: z.record(z.string(), z.string()).optional(),
   })
   .catchall(RationalePerPointSchema);
 
@@ -1051,6 +1087,32 @@ export const UiCopySchema = z.object({
         error_unreadable: z.string(),
         error_too_big: z.string(),
         error_no_text: z.string(),
+      })
+      .strict(),
+    /**
+     * F11 reading pictures (design §4.2): the picture tray's words, sent only to a board
+     * that takes pictures (lib/chrome.ts); a board that does not keeps every word it had.
+     * Authorised to land, reviewed after go-live (DESIGN_LAWS §九, 2026-11-26).
+     */
+    images: z
+      .object({
+        send_note: z.string(),
+        no_upload_note: z.string(),
+        choose_note: z.string(),
+        heading: z.string(),
+        add_button: z.string(),
+        paste_note: z.string(),
+        limit_reached: z.string(),
+        total_reached: z.string(),
+        unreadable_one: z.string(),
+        unreadable_many: z.string(),
+        error_format: z.string(),
+        error_too_big: z.string(),
+        memory_note: z.string(),
+        slide_image_label: z.string(),
+        added_image_label: z.string(),
+        evidence_slide_image: z.string(),
+        evidence_added_image: z.string(),
       })
       .strict(),
   }),
@@ -1420,7 +1482,7 @@ export const UiCopySchema = z.object({
 });
 export type UiCopy = z.infer<typeof UiCopySchema>;
 /** The site's words as a page receives them: the .pptx picker's block goes separately, and only to a board that accepts a .pptx (lib/chrome.ts). */
-export type PageUiCopy = Omit<UiCopy, "input"> & { input: Omit<UiCopy["input"], "pptx"> };
+export type PageUiCopy = Omit<UiCopy, "input"> & { input: Omit<UiCopy["input"], "pptx" | "images"> };
 
 // ---------------------------------------------------------------------------
 // runtime: analysis results (server-assembled)
@@ -1433,6 +1495,28 @@ export const AssessmentSourceSchema = z.enum([
   "carryover", // knownStatuses from an earlier confirmed answer
   "fallback", // degraded path default
 ]);
+
+/** F11: where a picture sent with a scan came from, as the browser read it. */
+export const ImageOriginSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("slide"),
+    slide: z.number().int().min(1),
+    /** the slide's title placeholder text (or its first line), at most 80 characters; null when it has none */
+    heading: z.string().max(80).nullable(),
+    /** which picture on that slide, counting from 1 */
+    index: z.number().int().min(1),
+  }),
+  z.object({ kind: z.literal("pasted"), index: z.number().int().min(1) }),
+]);
+export type ImageOrigin = z.infer<typeof ImageOriginSchema>;
+
+/** F11: a picture that confirmed a checkpoint. The host writes every word shown about it. */
+export const EvidenceImageSchema = z.object({
+  id: z.string(),
+  sha256: z.string(),
+  origin: ImageOriginSchema,
+});
+export type EvidenceImage = z.infer<typeof EvidenceImageSchema>;
 
 export const PointAssessmentSchema = z.object({
   pointId: z.string(),
@@ -1461,6 +1545,12 @@ export const PointAssessmentSchema = z.object({
   subElements: z
     .record(z.string(), z.enum(["present", "absent", "unclear"]))
     .default({}),
+  /**
+   * F11: a satisfied row confirmed by a picture sent with this scan rather than by a
+   * quote (evidenceQuote is then null). Absent on every other row, and on every row of a
+   * scan with no pictures, so those results are what they were.
+   */
+  evidenceImage: EvidenceImageSchema.optional(),
 });
 export type PointAssessment = z.infer<typeof PointAssessmentSchema>;
 
@@ -1594,6 +1684,12 @@ export const ChecklistRowVMSchema = z.object({
   // under a "From your text:" prefix — the sentence is not in the draft yet
   // (Batch 0 item 4). Optional: absent means "draft" (older snapshots).
   evidenceSource: z.enum(["draft", "answer"]).optional(),
+  /**
+   * F11: the row is confirmed by a picture sent with the scan (evidenceQuote is null).
+   * `label` is the host's own words ("Evidence: picture 2 on slide 3"); `sha256` lets the
+   * page show its own thumbnail, which never leaves the page. Absent on every other row.
+   */
+  evidenceImage: z.object({ id: z.string(), sha256: z.string(), label: z.string() }).optional(),
   why: z.string(),
   estimatedMinutes: z.number(),
   // Pre-resolved question so "Choose a different gap" needs no round-trip —
@@ -1694,8 +1790,20 @@ export const PreviousAssessmentSchema = z.object({
   evidenceQuote: z.string().nullable(),
   evidenceSentence: z.string().nullable(),
   contentVersion: z.string(),
+  /** F11: a picture confirmed it; carry needs that same picture in the new scan (lib/carry.ts) */
+  evidenceImageSha: z.string().optional(),
 });
 export type PreviousAssessment = z.infer<typeof PreviousAssessmentSchema>;
+
+export const AnalyzeImageSchema = z.object({
+  id: z.enum(IMAGE_IDS),
+  media_type: z.enum(["image/jpeg", "image/png"]),
+  /** base64, no data: prefix */
+  data: z.string().min(1),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/),
+  origin: ImageOriginSchema,
+});
+export type AnalyzeImage = z.infer<typeof AnalyzeImageSchema>;
 
 export const AnalyzeRequestSchema = z.object({
   criterionId: z.string(),
@@ -1710,6 +1818,12 @@ export const AnalyzeRequestSchema = z.object({
   // the J3① raw-verdict cache is shared across languages by design).
   lang: z.enum(["en", "zh"]).optional(),
   mock: z.boolean().optional(),
+  /**
+   * F11: the pictures the student ticked, shrunk and re-encoded in the browser. Absent,
+   * never an empty list, when there are none (lib/images.ts withImages): an absent key is
+   * the request as it was before pictures existed. The route checks every field again.
+   */
+  images: z.array(AnalyzeImageSchema).min(1).max(MAX_IMAGES).optional(),
 });
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
 

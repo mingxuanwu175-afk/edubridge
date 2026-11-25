@@ -32,6 +32,11 @@ import { entryNoteKey, summaryHolds } from "@/lib/summary-entry";
 import { celebrationBody, pageAllGreenFor } from "@/lib/celebrate";
 import { IntegrityNotice } from "./IntegrityNotice";
 import { DraftInput } from "./DraftInput";
+import { ImageTray } from "./ImageTray";
+import { useImageTray } from "@/hooks/useImageTray";
+import { requestImages, thumbsBySha } from "@/lib/image-tray";
+import { readSlideImages } from "@/lib/pptx-images";
+import type { PptxSlide } from "@/lib/pptx";
 import { ScanningStages } from "./ScanningStages";
 import { ProgressChecklist } from "./ProgressChecklist";
 import { FixNextCard } from "./FixNextCard";
@@ -96,6 +101,8 @@ export interface ChromeCopy {
   charLimit?: number;
   /** A3: the .pptx picker's words, only on a board that accepts a .pptx */
   pptx?: UiCopy["input"]["pptx"];
+  /** F11: the picture tray's words and the board's maximum, only on a board that takes pictures */
+  images?: { copy: UiCopy["input"]["images"]; max: number };
   /** A3: "analyse more than one product", shown all the time; null elsewhere */
   oneProductNote: string | null;
   boards: { id: string; label: string }[];
@@ -151,9 +158,13 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
     pointerTemplate,
     charLimit,
     pptx,
+    images,
     oneProductNote,
     ui,
   } = chrome[state.lang];
+  // F11: pictures in page memory only; a board that takes none never lists one
+  const imageTray = useImageTray(images?.max ?? 0);
+  const scanWithImages = () => scan(images ? requestImages(imageTray.tray) : undefined);
   // A2 fix round 2, L1: the board's own cap where it declares one (A2: 20,000), else 4,000
   const limit = charLimit ?? INPUT_CHAR_LIMIT;
   // the reducer records which request failed; it is worded here, in the
@@ -245,6 +256,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
   // and teacher stay chosen (the hook keeps their storage key).
   const startOver = () => {
     reset();
+    imageTray.clear();
   };
   const selector = (variant: "input" | "chip") => (
     <TeacherSelector
@@ -398,6 +410,33 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
               genreNote={ui.input.genre_note}
               noUploadNote={ui.input.no_upload_note}
               pptx={pptx}
+              {...(images
+                ? {
+                    images: {
+                      copy: images.copy,
+                      tray: (
+                        <ImageTray
+                          copy={images.copy}
+                          max={images.max}
+                          tray={imageTray.tray}
+                          notice={imageTray.notice}
+                          onAdd={imageTray.addFiles}
+                          onToggle={imageTray.toggleKey}
+                        />
+                      ),
+                      ticked: requestImages(imageTray.tray).length,
+                      onPaste: imageTray.addFiles,
+                      onSlides: (bytes: Uint8Array, ticked: ReadonlySet<number>, slides: readonly PptxSlide[]) => {
+                        void (async () => {
+                          const { unzip } = await import("fflate");
+                          const found = await readSlideImages(bytes, (data, opts) =>
+                            new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files)))), ticked);
+                          imageTray.setSlideImages(found, new Map(slides.map((sl) => [sl.position, sl.title ?? sl.preview])));
+                        })();
+                      },
+                    },
+                  }
+                : {})}
               scanLabel={ui.input.scan_button}
               value={state.draft}
               // A2 fix round 2, L1: worked out from the draft against this board's cap, not
@@ -414,7 +453,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
               }
               onScan={() => {
                 scanPressed.current = true;
-                scan();
+                scanWithImages();
               }}
             />
             {state.phase === "scanning" && (
@@ -505,7 +544,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                 insertedKeys={state.insertedAnswers}
                 onInserted={(key) => dispatch({ type: "MARK_INSERTED", key })}
                 finalScanLabel={ui.submit.final_scan_button}
-                onFinalScan={scan}
+                onFinalScan={scanWithImages}
                 scanning={state.phase === "scanning"}
                 scanningStages={[
                   ui.scanning.stage_reading,
@@ -769,6 +808,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                 evidencePrefix={ui.checklist.evidence_prefix}
                 evidencePrefixAnswer={ui.checklist.evidence_prefix_answer}
                 evidenceLineTemplate={ui.checklist.evidence_line_template}
+                {...(images ? { thumbs: thumbsBySha(imageTray.tray) } : {})}
                 skippedAction={ui.checklist.skipped_action}
                 activePointId={active.priority?.pointId ?? null}
                 animateReveal={state.phase === "reviewing"}
@@ -896,6 +936,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
           {evidenceNote && <p className="mt-1">{evidenceNote}</p>}
         </details>
         <p className="text-xs leading-relaxed text-neutral-400">{ui.footer.session_note}</p>
+        {/* F11: the pictures' line beside the footer's, only where pictures can be sent */}
+        {images && <p className="text-xs leading-relaxed text-neutral-400">{images.copy.send_note}</p>}
       </footer>
     </div>
     </ErrorBoundary>

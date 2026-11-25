@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type {
+  AnalyzeImage,
   AnalyzeRequest,
   AnalyzeResponse,
   AnswerResponse,
@@ -25,6 +26,7 @@ import { track } from "@/lib/track";
 import { normalizeForSpan } from "@/lib/rules/normalize";
 import { lowInfoCard, starterDraft } from "@/lib/low-info";
 import { overInputLimit } from "@/lib/limits";
+import { cacheKeyBody, withImages } from "@/lib/images";
 
 /**
  * Front-end state machine (TECH_SPEC §6).
@@ -96,6 +98,8 @@ export interface QuickCheckState {
       evidenceQuote: string | null;
       evidenceSentence: string | null;
       contentVersion: string;
+      /** F11: the tick stands on this picture, not on a sentence */
+      evidenceImageSha?: string;
     }
   >;
   /**
@@ -446,6 +450,7 @@ export function reducer(state: QuickCheckState, action: Action): QuickCheckState
             evidenceQuote: a.evidenceQuote,
             evidenceSentence: a.evidenceSentence,
             contentVersion: result.contentVersion,
+            ...(a.evidenceImage ? { evidenceImageSha: a.evidenceImage.sha256 } : {}),
           };
         } else {
           const label = a.reasonCode ?? a.cause;
@@ -1109,6 +1114,7 @@ export function previousAssessmentsOf(state: Pick<QuickCheckState, "carryAnchors
       evidenceQuote: a.evidenceQuote,
       evidenceSentence: a.evidenceSentence,
       contentVersion: a.contentVersion,
+      ...(a.evidenceImageSha ? { evidenceImageSha: a.evidenceImageSha } : {}),
     }));
 }
 
@@ -1390,7 +1396,9 @@ export async function requestScan(args: {
     // response — same text, same judgment, zero latency, zero tokens —
     // under the same content version only (fix round 2, item 4), and the same
     // cap where the board declares one (A2 fix round 2, L).
-    const cacheKey = scanCacheKey(contentVersion, body, charLimit);
+    // F11: the pictures' bytes never become part of the key (their sha256 stands in);
+    // a body with no pictures is its own key body, as before
+    const cacheKey = scanCacheKey(contentVersion, cacheKeyBody(body), charLimit);
     const hit = cachedScan(cacheKey);
     // A2 fix round 2, V2: the text this scan reads, cut where the route cuts it:
     // the board's own cap, which the page passes (A2: 20,000), or the site-wide
@@ -1463,15 +1471,18 @@ export function useQuickCheck(
   // F8: the scan takes its text and question history explicitly, so the short draft's
   // answer can be scanned in the same turn it is put into the draft (no stale closure).
   const runScan = useCallback(
-    async (draft: string, questionHistory: QuickCheckState["questionHistory"]) => {
+    async (draft: string, questionHistory: QuickCheckState["questionHistory"], images: readonly AnalyzeImage[] = []) => {
       const seq = ++seqRef.current;
       dispatch({ type: "SCAN_START", seq, text: draft });
       const mock = new URLSearchParams(window.location.search).has("mock");
-      const body = scanRequestBody(
-        { draft, statuses: state.statuses, carryAnchors: state.carryAnchors, questionHistory },
-        criterionId,
-        initial.lang ?? "en",
-        mock
+      const body = withImages(
+        scanRequestBody(
+          { draft, statuses: state.statuses, carryAnchors: state.carryAnchors, questionHistory },
+          criterionId,
+          initial.lang ?? "en",
+          mock
+        ),
+        images
       );
       const result = await requestScan({ body, contentVersion, charLimit: initial.charLimit });
       if (result.ok) dispatch({ type: "SCAN_OK", seq, response: result.response, scannedText: result.scannedText });
@@ -1479,7 +1490,11 @@ export function useQuickCheck(
     },
     [criterionId, contentVersion, state.statuses, state.carryAnchors, initial.lang, initial.charLimit]
   );
-  const scan = useCallback(() => runScan(state.draft, state.questionHistory), [runScan, state.draft, state.questionHistory]);
+  /** F11: `images` are the ticked pictures, on a board that takes them; none on every other board */
+  const scan = useCallback(
+    (images?: readonly AnalyzeImage[]) => runScan(state.draft, state.questionHistory, images ?? []),
+    [runScan, state.draft, state.questionHistory]
+  );
 
   /** F8: put the short draft's one answer at the end of the draft and scan the whole draft again. Never /api/answer. */
   const sendStarterAnswer = useCallback(async () => {

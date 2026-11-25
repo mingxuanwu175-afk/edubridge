@@ -2,7 +2,15 @@ import type { Criterion } from "@/lib/types";
 import { getAnthropicClient, analysisModel } from "./client";
 import { analysisEffort } from "./effort";
 import { buildSystemPrompt, buildUserPrompt, type PriorInput } from "./prompt";
-import { buildVerdictSchema, buildVerdictJsonSchema, type AiVerdict } from "./schema";
+import {
+  buildImageVerdictJsonSchema,
+  buildImageVerdictSchema,
+  buildVerdictSchema,
+  buildVerdictJsonSchema,
+  type AiVerdict,
+} from "./schema";
+import { buildImageSystemPrompt, buildImageUserContent } from "./image-prompt";
+import type { AnalyzeImage } from "@/lib/types";
 import { sendBeforeDeadline } from "./attempts";
 import { MIN_SCAN_ATTEMPT_MS, SERVER_DEADLINE_MS } from "@/lib/request-timing";
 
@@ -50,16 +58,25 @@ export async function callAnalysis(
   studentText: string,
   priors: PriorInput[],
   /** epoch ms; the route passes its own (request start + SERVER_DEADLINE_MS) */
-  deadline: number = Date.now() + SERVER_DEADLINE_MS
+  deadline: number = Date.now() + SERVER_DEADLINE_MS,
+  /**
+   * F11: the pictures sent with this scan, checked by the route. None (or empty) and
+   * every value below is the one it was before pictures existed, built by the same calls
+   * (test/vision-switch-off.test.ts pins the request byte for byte).
+   */
+  images?: readonly AnalyzeImage[]
 ): Promise<AiVerdict> {
   const client = getAnthropicClient();
-  const schema = buildVerdictSchema(criterion);
+  const withImages = images !== undefined && images.length > 0;
+  const schema = withImages ? buildImageVerdictSchema(criterion) : buildVerdictSchema(criterion);
   // Raw JSON Schema on the wire (real enums, actually enforced); the zod
   // schema validates what comes back. See schema.ts for why both exist.
   const format = {
     type: "json_schema" as const,
-    schema: buildVerdictJsonSchema(criterion),
+    schema: withImages ? buildImageVerdictJsonSchema(criterion) : buildVerdictJsonSchema(criterion),
   };
+  const systemText = withImages ? buildImageSystemPrompt(criterion) : buildSystemPrompt(criterion);
+  const content = withImages ? buildImageUserContent(images, studentText, priors) : buildUserPrompt(studentText, priors);
 
   // The request itself is unchanged, byte for byte; only when to give up is new.
   const request = () =>
@@ -69,7 +86,7 @@ export async function callAnalysis(
       system: [
         {
           type: "text" as const,
-          text: buildSystemPrompt(criterion), // byte-stable → cacheable
+          text: systemText, // byte-stable → cacheable
           cache_control: { type: "ephemeral" as const },
         },
       ],
@@ -77,7 +94,7 @@ export async function callAnalysis(
       messages: [
         {
           role: "user" as const,
-          content: buildUserPrompt(studentText, priors),
+          content,
         },
       ],
     }, options), deadline, MIN_SCAN_ATTEMPT_MS);

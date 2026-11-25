@@ -112,6 +112,8 @@ interface Scenario {
   text?: string;
   pack?: ContentPack;
   role?: AiVerdict["evidence_role"];
+  /** F11: the pictures sent with the scan, for the picture-evidence gate */
+  images?: Parameters<typeof mergeVerdicts>[0]["images"];
   /** the verdict overrides that put this cause on the target */
   verdicts: Partial<Record<string, Partial<V>>>;
 }
@@ -141,7 +143,7 @@ function build(target: string, s: Scenario, link: "same" | "different"): AiVerdi
 function run(target: string, s: Scenario, link: "same" | "different") {
   const text = s.text ?? TEXT;
   const p = s.pack ?? pack;
-  const r = mergeVerdicts({ pack: p, rules: runRules(p.criterion, text), ai: build(target, s, link), studentText: text, knownStatuses: {} });
+  const r = mergeVerdicts({ pack: p, rules: runRules(p.criterion, text), ai: build(target, s, link), studentText: text, knownStatuses: {}, ...(s.images ? { images: s.images } : {}) });
   return r.assessments.find((a) => a.pointId === target)!;
 }
 
@@ -171,6 +173,13 @@ const QUESTION_ON_CONTEXT: ContentPack = {
     judgment_rules: { ...pack.criterion.judgment_rules, question_span_gate: { checkpoints: ["context"], use_markers: ["so i can"] } },
   },
 };
+// F11: A1 takes no pictures; the same real merge is driven with pictures declared, and a
+// verdict that names a picture this scan did not send.
+const IMAGES_ON_A1: ContentPack = {
+  ...pack,
+  criterion: { ...pack.criterion, input_images: { enabled: true, max_images: 6, image_evidence_checkpoints: ["context"] } },
+};
+const ONE_IMAGE = [{ id: "img1", sha256: "0".repeat(64), origin: { kind: "pasted" as const, index: 1 } }];
 const QUESTION_TEXT = `${TEXT}\nWhere does my user do their homework?`;
 const OUTSIDE_SECTION_TEXT = `Research plan
 What I have to find out.
@@ -197,6 +206,9 @@ const SCENARIOS: Record<DowngradeCause, Array<{ target: string; s: Scenario }>> 
   // the same rule declared on context — the only way to reach this row.
   label_domain: [{ target: "context", s: { text: LABEL_TEXT, pack: labelOnContext, verdicts: {} } }],
   outside_own_section: [{ target: "context", s: { text: OUTSIDE_SECTION_TEXT, pack: sectionGateOnA1, verdicts: {} } }],
+  image_ref_invalid: [
+    { target: "context", s: { pack: IMAGES_ON_A1, images: ONE_IMAGE, verdicts: { context: { evidence_span: null, evidence_image_id: "img2" } as Partial<V> } } },
+  ],
   question_without_use: [{ target: "context", s: { text: QUESTION_TEXT, pack: QUESTION_ON_CONTEXT, verdicts: { context: { evidence_span: "Where does my user do their homework?" } } } }],
   duplicate_span: [
     { target: "context", s: { verdicts: { context: { evidence_span: SPANS.persona } } } },

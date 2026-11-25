@@ -40,6 +40,13 @@ export interface RationaleContext {
   lowInformation?: boolean;
   /** A2 fix round 1, J1: the board declares judgment_rules.template_echo_after_base */
   templateEchoAfterBase?: boolean;
+  /**
+   * F11: this scan sent pictures. Lines that say pictures are not read become false, so
+   * where the pack gives a picture version (`cold_start_images_sent`, a by_cause row
+   * `<point|*>.artifact_reference_images_sent`) that version is chosen. Absent on every
+   * scan with no pictures, which therefore resolves exactly as before.
+   */
+  imagesSent?: boolean;
 }
 
 export interface ResolvedRationale {
@@ -91,6 +98,11 @@ export function resolveRationale(
     return { key: "low_information_row", text: pack.low_information_row };
   }
 
+  if (ctx.coldStart && ctx.imagesSent) {
+    const line = pack.cold_start_images_sent?.[ctx.pointId];
+    if (typeof line === "string") return { key: `cold_start_images_sent.${ctx.pointId}`, text: line };
+  }
+
   if (ctx.coldStart) {
     const entry = pack.cold_start[ctx.pointId] as
       | string
@@ -113,6 +125,12 @@ export function resolveRationale(
 
   // Cause hit outranks everything below cold start: what the pipeline actually
   // detected beats any inference about what the student wrote.
+  if (ctx.cause === "artifact_reference" && ctx.imagesSent && pack.by_cause) {
+    for (const k of [`${ctx.pointId}.artifact_reference_images_sent`, "*.artifact_reference_images_sent"]) {
+      if (typeof pack.by_cause[k] === "string") return { key: `by_cause.${k}`, text: pack.by_cause[k] };
+    }
+  }
+
   if (ctx.cause && pack.by_cause) {
     const exact = `${ctx.pointId}.${ctx.cause}`;
     if (typeof pack.by_cause[exact] === "string") {
