@@ -39,3 +39,15 @@ Recorded, not blocking: hint floors and refused positive controls listed in the 
 - "Recorded, not blocking" above: the span-verification cause belongs to D1 FA33 only. D2 FA41 never carried it (cause null in both records); its fire-3 tripwire break came from the dot the host clears on a miss.
 - R57 (still-missing hint lists a part an earlier answer under another question already gave) has a wider record than registered: A3 FA91 5 of 9, B1 FA42 3 of 3, B2 FA47 2 of 2. A4 FA27 is a different shape (one answer, no change of question) and is marked apart.
 - Registered: A4 findings and D1 target may be the R60 shape (a definition that asks for a half that can sit only in the draft); A4's section list lacks "problem statement"; R56 stays record only (its standby fix, like R58's, would rename the id and leave the label alone).
+
+## Fix round R55-R61, 2026-11-26 (order v1 and the architect's rulings 1-4; tier 乙, one run per battle)
+
+Predictions 280f125 and c79ce10, written before firing. Fire 1: thirteen answer battles (A2 rerun after a hint-call timeout), A4 scan and boundary. Refire after ruling 2: A4 scan, boundary and answer, B3 and D4 answer; D4 answer once more on ruling 3's stem.
+
+- Landed and kept: R55 display (the refused-quote line over the all-lit line, row and card); R57 (one line in the hint prompt after a change of question; A3 FA91 listed only its open part; B1 FA42, B2 FA47 not improved, registered; the reverse-direction stop rule on eleven cells did not trigger, A2's seven cells listed exactly their baseline parts); R59 (A4 `when_anchor_outside_section`; A4 scan 155 of 156 twice, no gate broken); three new stems (B3 chosen q02, selection q05, C1 efficiency q01: B3 FA07, B3 FA35, C1 FA35 now missing) and D4 reason q01 at its second stem (FA15 missing).
+- Withdrawn (ruling 2): the R58 rename (A4 FA07b went green, FA52 was refused; R58 stays registered, FA07b is a record-only known false green); B3 rule 6's sentence (FA29 not fixed, FA31 green, refused quotes on FA12, FA16, FA39; after withdrawal FA31 and those three returned to their earlier shape).
+- D4 reason q01 (rulings 3 and 4): across the old stem and three new ones FA15 and FA36 always moved together (one right, the other wrong); the second stem is kept because a false green weighs more than an under-credit.
+
+**R60 (under-credit) adds:** D4 FA36 (tied to FA15 through the stem), A3 FA29, B1 FA20, B2 FA06 (sampling, judgment unchanged on those boards), B1 FA42 and B2 FA47 (R57 not improved). B3 FA29 stays registered.
+**R61 (known false greens) adds:** C1 FA60 (every time; the product owner's own consent in the builder's chat, 2026-11-26), D2 FA24 (once, judgment unchanged), A4 FA07b (R58).
+Recorded once, not blocking: B3 FA14 refused quote, A4 FA48 hint lists [1, 2], D4 FA50 cause null.

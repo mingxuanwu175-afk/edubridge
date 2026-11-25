@@ -4,6 +4,18 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Fix round R55-R61 (2026-11-26)
+
+Ledger: docs/CD_battles.md (fix round entry)
+
+**What changed:**
+- **A refused quote now says so (R55, display):** when the host refuses a quote whose dots the judge lit, the row and the answer card show the true reason instead of "both parts were confirmed".
+- **The still-missing hint after a change of question (R57):** one line tells the hint call that earlier answers under another question count; calls with no change of question are byte for byte as before.
+- **A4 analysis (R59):** a findings quote the section gate refused now vetoes a satisfied analysis, and the vetoed row's lit dot goes to unclear.
+- **New question stems:** B3 chosen q02 and selection q05, C1 efficiency q01, D4 reason q01 (no longer presuppose half the answer or invite a reply the system must refuse).
+- **Tried and withdrawn:** the A4 findings dot rename (R58) and a sentence in B3's answer rule 6.
+- Exams: B3 FA48-FA51, A4 FA07b, D2 FA57 added; a few fixtures with a second reading made record only. Runners for A2-A4 take BATTLE_RUNS.
+
 ### Anonymous usage statistics (2026-11-26)
 
 Walkthrough: docs/STATS_walkthrough.md
