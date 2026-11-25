@@ -13,7 +13,10 @@
         "_status_answer_path": "The two rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
         "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
         "answer.shared.artifact_reference": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
-        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the design ideas section of the draft you scanned, so this checkpoint isn't confirmed yet."
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the design ideas section of the draft you scanned, so this checkpoint isn't confirmed yet.",
+        "*.artifact_reference_images_sent": "The text refers to a screenshot, image, attachment or link that isn't among the pictures sent with this scan, so what's inside it wasn't read.",
+        "*.image_ref_invalid": "The evidence given for this checkpoint doesn't match any picture sent with this scan, so the checkpoint isn't confirmed yet.",
+        "_reuse_outside_own_section_images": "*.outside_own_section is reused, as declared here (DESIGN_LAWS 8), for a picture from a slide whose title names another part: that picture is also outside the design ideas section of what was scanned."
       },
       "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
       "cold_start": {
@@ -21,6 +24,9 @@
         "ideas": "No design ideas were detected. If what you pasted isn't the text of your design ideas, or your ideas are only in sketches, type their words in and scan again.",
         "features": "No key features of your ideas were detected.",
         "feasibility": "Nothing was detected about why your ideas can be made."
+      },
+      "cold_start_images_sent": {
+        "ideas": "No design ideas were detected in the text or in the pictures sent. If they aren't your design ideas, tick the pictures or paste the text that holds them and scan again."
       },
       "ideas": {
         "missing": {
@@ -76,7 +82,10 @@
         "_status_answer_path": "下面两行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
         "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
         "answer.shared.artifact_reference": "回答里提到了截图、图片、附件或链接，这里只能读文字，没法核实。",
-        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在设计构想那一段外面，所以这一格还没确认。"
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在设计构想那一段外面，所以这一格还没确认。",
+        "*.artifact_reference_images_sent": "文字里提到了截图、图片、附件或链接，但它不在这次发送的图里，里面的内容没有读到。",
+        "*.image_ref_invalid": "给这一格的依据对不上这次发送的任何一张图，所以这一格还不算确认。",
+        "_reuse_outside_own_section_images": "*.outside_own_section 按 DESIGN_LAWS 第八条在此显式复用于：图所在页的标题点名了别的部分，这张图同样在扫描内容的设计构想部分之外。"
       },
       "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
       "cold_start": {
@@ -84,6 +93,9 @@
         "ideas": "没检测到设计构想。如果贴进来的不是设计构想的文字，或者构想只画在草图里，把构想的文字打出来贴进来再扫描一次。",
         "features": "没检测到构想的关键特征。",
         "feasibility": "没检测到构想靠什么做得出来。"
+      },
+      "cold_start_images_sent": {
+        "ideas": "文字和发送的图里都没有检测到设计构想。发的要不是你的设计构想，就勾上放着构想的图，或者粘贴写着构想的文字，再扫一次。"
       },
       "ideas": {
         "missing": {
@@ -236,10 +248,15 @@
     "by_cause.*.span_verification_failed": [],
     "by_cause.*.artifact_reference": [],
     "by_cause.*.outside_own_section": [],
+    "by_cause.*.image_ref_invalid": [],
+    "by_cause.*.artifact_reference_images_sent": [],
     "by_cause.answer.shared.span_verification_failed": [],
     "by_cause.answer.shared.artifact_reference": [],
     "low_information_row": [],
     "cold_start.ideas": [
+      "sub:ideas.two_distinct"
+    ],
+    "cold_start_images_sent.ideas": [
       "sub:ideas.two_distinct"
     ],
     "cold_start.features": [

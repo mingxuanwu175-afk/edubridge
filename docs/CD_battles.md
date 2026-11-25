@@ -51,3 +51,9 @@ Predictions 280f125 and c79ce10, written before firing. Fire 1: thirteen answer 
 **R60 (under-credit) adds:** D4 FA36 (tied to FA15 through the stem), A3 FA29, B1 FA20, B2 FA06 (sampling, judgment unchanged on those boards), B1 FA42 and B2 FA47 (R57 not improved). B3 FA29 stays registered.
 **R61 (known false greens) adds:** C1 FA60 (every time; the product owner's own consent in the builder's chat, 2026-11-26), D2 FA24 (once, judgment unchanged), A4 FA07b (R58).
 Recorded once, not blocking: B3 FA14 refused quote, A4 FA48 hint lists [1, 2], D4 FA50 cause null.
+
+## F11 reading pictures, B2 (the architect's vision order, 2026-11-26)
+
+Text baseline on the switch-off code (423dbfe, ×1; the claim of no effect: a scan with no pictures sends the model what it sent before, byte for byte, pinned by test/vision-switch-off.test.ts): scan 115/116 (`b2-scan-2026-11-25T21-10-26-723Z.json`), boundary clean (`b2-boundary-2026-11-25T21-13-48-877Z.json`).
+**R60 (under-credit) adds:** B2 scan F24_zh_one_idea, ideas `missing` (hard gate: missing is banned there), once in three records; the request was identical to before the picture code, so sampling (the architect's ruling ①, 2026-11-26: registered, not blocking the picture order; whether `missing_needs_absent_dots` can take it is for the next fix round).
+Known limit (the architect, 2026-11-26): a .pptx with no text on any slide gives the no-text error and lists no slides, so its pictures can only be added as screenshots.

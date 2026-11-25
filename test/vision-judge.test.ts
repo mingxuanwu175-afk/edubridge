@@ -137,7 +137,7 @@ describe("the picture prompt: the text prompt with exactly three places changed"
     });
   }
   it("bites: a board without the picture fragments cannot build one", () => {
-    expect(() => buildImageSystemPrompt(getContentPack("B2")!.criterion)).toThrow(/scan_images/);
+    expect(() => buildImageSystemPrompt(getContentPack("B4")!.criterion)).toThrow(/scan_images/);
   });
   it("bites: an anchor that is not there throws instead of sending an unreviewed prompt", () => {
     const pack = withPictures("B2", []);
@@ -349,8 +349,8 @@ describe("words that would be false on a scan with pictures", () => {
     expect(resolveRationale(fb, "en", cold).key).toBe("cold_start.ideas");
   });
   it("a pack with no picture lines falls back to its own lines (nothing invented)", () => {
-    const plain = getContentPack("B2")!.feedback;
-    expect(resolveRationale(plain, "en", { ...ctx, imagesSent: true }).key).toBe("by_cause.*.artifact_reference");
+    const plain = getContentPack("B4")!.feedback;
+    expect(resolveRationale(plain, "en", { ...ctx, pointId: "materials", imagesSent: true }).key).not.toMatch(/images_sent/);
   });
 });
 
@@ -376,7 +376,7 @@ describe("what the student sees", () => {
 describe("the route", () => {
   const post = (body: unknown) => analyzePOST(new Request("http://x/api/analyze", { method: "POST", body: JSON.stringify(body) }));
   it("pictures to a board that takes none: 400, and no model call", async () => {
-    for (const id of BOARDS) {
+    for (const id of BOARDS.filter((b) => b !== "B2")) {
       const res = await post({ criterionId: id, text: DRAFT, images: [image(1)] });
       expect(res.status, id).toBe(400);
     }
@@ -384,5 +384,57 @@ describe("the route", () => {
   });
   it("an empty list of pictures is a malformed request, not a scan with none", async () => {
     expect((await post({ criterionId: "B2", text: DRAFT, images: [] })).status).toBe(400);
+  });
+});
+
+describe("phase 1: B2 takes pictures (the architect's order, item 1)", () => {
+  const pack = getContentPack("B2")!;
+  it("only B2 is switched on, for ideas and features, at most six", () => {
+    for (const id of BOARDS) expect(Boolean(getContentPack(id)!.criterion.input_images?.enabled), id).toBe(id === "B2");
+    expect(pack.criterion.input_images).toEqual({ enabled: true, max_images: 6, image_evidence_checkpoints: ["ideas", "features"] });
+  });
+  it("its picture prompt builds, names both checkpoints a picture may confirm, and keeps feasibility out", () => {
+    const p = buildImageSystemPrompt(pack.criterion);
+    const r2 = pack.criterion.prompts.scan_images!.rule_2_images;
+    expect(r2).toMatch(/ideas and features checkpoints only/);
+    expect(r2).toMatch(/On feasibility a picture is\s+background only/);
+    // the definitions' text-only sentence is still in the prompt, and rule 2b says where it stops applying
+    expect(p).toContain("Annotations drawn on a sketch cannot be read here");
+    expect(r2).toMatch(/applies only\s+to sketches that were not sent/);
+    expect(p).not.toContain("this is a TEXT-ONLY scan");
+    expect(buildSystemPrompt(pack.criterion)).toContain("this is a TEXT-ONLY scan");
+  });
+  it("its picture lines exist in both languages, so no false line renders on a scan with pictures", () => {
+    for (const lang of ["en", "zh"] as const) {
+      const r = pack.feedback.rationale[lang];
+      expect(r.by_cause?.["*.image_ref_invalid"]?.length, lang).toBeGreaterThan(0);
+      expect(r.by_cause?.["*.artifact_reference_images_sent"]?.length, lang).toBeGreaterThan(0);
+      expect(r.cold_start_images_sent?.ideas?.length, lang).toBeGreaterThan(0);
+    }
+  });
+  it("the route takes B2's pictures and judges them with the picture prompt", async () => {
+    reply = () => verdict(pack, { ideas: { v: "satisfied", img: "img1" } });
+    const res = await analyzePOST(new Request("http://x/api/analyze", { method: "POST", body: JSON.stringify({ criterionId: "B2", text: DRAFT, images: [image(1)] }) }));
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { result: { assessments: Array<{ pointId: string; status: string; evidenceImage?: unknown }> } };
+    expect(body.result.assessments.find((a) => a.pointId === "ideas")!.evidenceImage).toBeTruthy();
+    expect((captured.at(-1) as { system: Array<{ text: string }> }).system[0].text).toBe(buildImageSystemPrompt(pack.criterion));
+  });
+});
+
+describe("what reaches the model on a B2 scan with pictures (dumped from the real builders)", () => {
+  it("writes the picture prompt, the picture schema and a user turn with the pictures as placeholders", async () => {
+    const { mkdirSync, writeFileSync } = await import("node:fs");
+    const pack = getContentPack("B2")!;
+    const content = buildImageUserContent([image(1), image(2)], "<student_text>", [{ pointId: "ideas", prior: "unknown" }]).map((b) =>
+      b.type === "image" ? { ...b, source: { ...b.source, data: `<${b.source.media_type} bytes=${Buffer.from(b.source.data, "base64").length}>` } } : b
+    );
+    mkdirSync("test/results", { recursive: true });
+    writeFileSync(
+      "test/results/b2-image-model-inputs.txt",
+      ["===== B2 PICTURE SCAN SYSTEM PROMPT =====", buildImageSystemPrompt(pack.criterion), "", "===== B2 PICTURE SCAN JSON SCHEMA =====", JSON.stringify(buildImageVerdictJsonSchema(pack.criterion), null, 2), "", "===== USER TURN (pictures as placeholders) =====", JSON.stringify(content, null, 2), ""].join("\n"),
+      "utf8"
+    );
+    expect(content).toHaveLength(6);
   });
 });
