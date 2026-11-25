@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { answerInsertKey, type SubmitReport } from "@/lib/submit";
 import { planInsert } from "@/lib/insert";
 import { copyText } from "@/lib/clipboard";
 import { answerNeedsEnglishReminder } from "@/lib/langmix";
 import { StructureMap } from "./StructureMap";
+import { ExpressionPanel } from "./ExpressionPanel";
 import { ScanningStages } from "./ScanningStages";
 import { HighlightedAnswer } from "./HighlightedAnswer";
 import type { TeacherSummaryData } from "@/lib/teacher-view";
@@ -55,6 +56,8 @@ interface Props {
   error: string | null;
   /** round 4: the teacher block (10.4); null while no teacher pack covers this board */
   teacher?: TeacherSummaryData | null;
+  /** F14 the expression block (zone ②b), given the box and the scan state here */
+  expression?: Omit<ComponentProps<typeof ExpressionPanel>, "draftValue" | "draftRef" | "scanning">;
 }
 
 /**
@@ -99,6 +102,7 @@ export function SubmitReadiness({
   scanningStages,
   error,
   teacher = null,
+  expression,
   coverageNote = null,
   limitsNote = null,
   oneProductNote = null,
@@ -281,6 +285,9 @@ export function SubmitReadiness({
           </div>
         )}
       </div>
+
+      {/* zone ②b — F14: where the draft may be hard to read, and why; only when pressed */}
+      {expression && <ExpressionPanel {...expression} draftValue={draftValue} draftRef={draftRef} scanning={scanning} />}
 
       {/* zone ③ — the structure map */}
       <div className="mt-8 border-t border-neutral-200 pt-6 dark:border-neutral-800">

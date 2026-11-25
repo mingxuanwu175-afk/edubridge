@@ -517,6 +517,17 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                 }
                 copyFailedNote={ui.submit.copy_failed}
                 teacher={teacherSummary}
+                expression={{
+                  copy: ui.expression,
+                  criterionId,
+                  lang: state.lang,
+                  // F14: read from the rows already on the page; the quick-check reducer is not touched
+                  confirmed: (view?.rows ?? [])
+                    .filter((r) => r.status === "satisfied" && r.evidenceSource !== "answer" && r.evidenceQuote)
+                    .map((r) => ({ pointId: r.pointId, quote: r.evidenceQuote! })),
+                  names: Object.fromEntries((view?.rows ?? []).map((r) => [r.pointId, r.name])),
+                  mock: typeof window !== "undefined" && new URLSearchParams(window.location.search).has("mock"),
+                }}
                 mapHeading={ui.submit.map_heading}
                 mapLegend={ui.checklist.sub_element_legend}
                 openHeading={ui.submit.open_heading}

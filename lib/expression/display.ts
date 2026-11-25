@@ -1,6 +1,6 @@
 import { fillTemplate } from "../viewmodel";
 import type { ExpressionFlag, UiCopy } from "../types";
-import { mainlyChinese } from "./gates";
+import { mainlyChinese } from "./segment";
 
 /**
  * F14 (design §5.1): what the expression block shows, assembled from three sources only:

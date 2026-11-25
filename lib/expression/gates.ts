@@ -117,12 +117,6 @@ export function wallOfText(text: string, paras: readonly Paragraph[]): Expressio
   return out;
 }
 
-/** True when the paragraph a flag sits in is mainly Chinese (picks the 300-character sentence). */
-export function mainlyChinese(text: string, flag: { start: number; end: number }): boolean {
-  const w = words(text.slice(flag.start, flag.end));
-  return w.cjk > w.latin;
-}
-
 /**
  * The confirming sentence last in its paragraph (design §3): only quotes the last scan
  * confirmed from the draft, found once in this text, in a paragraph of at least four

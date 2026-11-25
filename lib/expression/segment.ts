@@ -106,3 +106,9 @@ export function sentenceAround(paras: readonly Paragraph[], start: number, end: 
   }
   return null;
 }
+
+/** True when the paragraph a flag sits in is mainly Chinese (picks the 300-character sentence). */
+export function mainlyChinese(text: string, flag: { start: number; end: number }): boolean {
+  const w = words(text.slice(flag.start, flag.end));
+  return w.cjk > w.latin;
+}
