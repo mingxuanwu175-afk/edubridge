@@ -164,6 +164,11 @@ describe("GET /api/stats", () => {
     expect(res.status).toBe(200);
     expect((await res.json()).browsers).toBe(0);
   });
+  it("a byte-order mark or whitespace around the stored key does not lock the owner out", async () => {
+    vi.stubEnv("STATS_KEY", "﻿test-key\r\n");
+    expect((await get("Bearer test-key")).status).toBe(200);
+    expect((await get("Bearer test-key2")).status).toBe(404);
+  });
   it("the right key and no store: 503", async () => {
     vi.stubEnv("STATS_KEY", "test-key");
     store = null;

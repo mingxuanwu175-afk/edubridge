@@ -9,9 +9,13 @@ export const dynamic = "force-dynamic";
 
 const digest = (s: string) => createHash("sha256").update(s).digest();
 
+/** A byte-order mark or stray whitespace around a pasted value is not part of the key. */
+const clean = (s: string) => s.replace(/^﻿/, "").trim();
+
 /** Both sides are hashed first, so the comparison is constant-length whatever was sent. */
 function keyMatches(header: string | null, key: string): boolean {
-  return timingSafeEqual(digest(header ?? ""), digest(`Bearer ${key}`));
+  const sent = clean(header ?? "").replace(/^Bearer\s+/i, "");
+  return timingSafeEqual(digest(clean(sent)), digest(clean(key)));
 }
 
 /**
@@ -21,7 +25,8 @@ function keyMatches(header: string | null, key: string): boolean {
  */
 export async function GET(req: Request) {
   const key = process.env.STATS_KEY;
-  if (!key || !keyMatches(req.headers.get("authorization"), key)) return new Response(null, { status: 404 });
+  const header = req.headers.get("authorization");
+  if (!key || !clean(key) || !header || !/^\s*Bearer\s/i.test(header) || !keyMatches(header, key)) return new Response(null, { status: 404 });
   const redis = usageRedis();
   if (!redis) return NextResponse.json({ error: "no store" }, { status: 503 });
   try {
