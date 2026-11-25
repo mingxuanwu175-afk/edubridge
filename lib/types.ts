@@ -1304,6 +1304,25 @@ export const UiCopySchema = z.object({
     about_standards_label: z.string(),
     session_note: z.string(),
   }),
+  /** The explain pages' fixed words (app/explain); every key required, so a missing one fails the build. */
+  explain: z.object({
+    what_asks: z.string(),
+    terms: z.string(),
+    items: z.string(),
+    items_unchecked: z.string(),
+    pitfalls: z.string(),
+    not_checked_tag: z.string(),
+    check_link: z.string(),
+    home_link: z.string(),
+    row_link: z.string(),
+    picker_link: z.string(),
+    misconceptions_link: z.string(),
+    misconceptions_intro: z.string(),
+    counts: z.string(),
+    doesnt_count: z.string(),
+    template: z.string(),
+    resources: z.string(),
+  }),
   /** The home page's words (lib/home.ts, lib/chrome.ts buildHomeChrome); every key required, so a missing one fails the build. */
   home: z.object({
     title: z.string(),
@@ -1926,3 +1945,119 @@ export type UsageEvent = z.infer<typeof UsageEventSchema>;
 export type UsageEventName = UsageEvent["event"];
 export const StoredUsageEventSchema = UsageEventSchema.extend({ ts: z.number().int().positive() });
 export type StoredUsageEvent = z.infer<typeof StoredUsageEventSchema>;
+
+/**
+ * The explain pages (the explain-pages order, 2026-11-26): one page per part, the
+ * criterion in a student's words. Content only, never a judgment input; nothing here
+ * reaches a prompt. content/explain/<id>.json, loaded by content/explain/loader.ts.
+ */
+const ExplainLangSchema = z
+  .object({
+    intro: z.array(z.string().min(1)).min(1),
+    terms: z.array(z.object({ term: z.string().min(1), def: z.string().min(1) }).strict()),
+    items: z.array(z.object({ title: z.string().min(1), body: z.string().min(1) }).strict()).min(1),
+    pitfalls: z.array(z.object({ title: z.string().min(1), body: z.string().min(1) }).strict()),
+    closing: z.string().min(1),
+  })
+  .strict();
+export const ExplainPageSchema = z
+  .object({
+    id: z.string().regex(/^[A-D][1-5]$/),
+    checked: z.boolean(),
+    top_en: z.string().min(1),
+    zh: ExplainLangSchema,
+    en: ExplainLangSchema,
+  })
+  .strict();
+export type ExplainPage = z.infer<typeof ExplainPageSchema>;
+
+const ZhEn = z.object({ zh: z.string().min(1), en: z.string().min(1) }).strict();
+export const MisconceptionsSchema = z
+  .object({
+    items: z
+      .array(
+        z
+          .object({
+            id: z.string().regex(/^[a-z0-9_]+$/),
+            title: ZhEn,
+            why_wrong: ZhEn,
+            how_it_works: ZhEn,
+            contrast: z.object({ board: z.string().regex(/^[A-D][1-5]$/), checkpoint: z.string().min(1), counts: ZhEn, does_not_count: ZhEn }).strict(),
+            boards: z.array(z.string().regex(/^[A-D][1-5]$/)).min(1),
+          })
+          .strict()
+      )
+      .min(1),
+  })
+  .strict();
+export type Misconception = z.infer<typeof MisconceptionsSchema>["items"][number];
+
+const ResourceSchema = z
+  .object({
+    title: z.string().min(1),
+    url: z.string().url().startsWith("https://"),
+    publisher: z.string().min(1),
+    line_zh: z.string().min(1),
+    line_en: z.string().min(1),
+    checked_on: z.string().regex(/^\d{4}-\d\d-\d\d$/),
+  })
+  .strict();
+export const ResourcesSchema = z
+  .object({
+    checked_on: z.string().regex(/^\d{4}-\d\d-\d\d$/),
+    letters: z.record(
+      z.enum(["A", "B", "C", "D"]),
+      z.object({ understand: z.array(ResourceSchema).max(3), method: z.array(ResourceSchema).max(3), tool: z.array(ResourceSchema).max(3) }).strict()
+    ),
+  })
+  .strict();
+export type Resource = z.infer<typeof ResourceSchema>;
+
+/** The one-slide structure templates (scripts/build-templates.mjs reads this; the site serves the built files). */
+export const TemplatesSchema = z
+  .object({
+    parts: z
+      .array(
+        z
+          .object({
+            id: z.string().regex(/^[A-D][1-5]$/),
+            title_zh: z.string().min(1),
+            title_en: z.string().min(1),
+            layout: z.literal("one_slide"),
+            notice_zh: z.string().min(1),
+            notice_en: z.string().min(1),
+            fixed_notes_zh: z.array(z.string().min(1)),
+            fixed_notes_en: z.array(z.string().min(1)),
+            tables: z.array(
+              z
+                .object({
+                  id: z.string().min(1),
+                  rows: z.number().int().min(1).max(10),
+                  row_label_zh: z.string().min(1),
+                  row_label_en: z.string().min(1),
+                  heading_zh: z.string().nullable(),
+                  heading_en: z.string().nullable(),
+                })
+                .strict()
+            ),
+            sections: z.array(
+              z
+                .object({
+                  kind: z.enum(["box", "column"]),
+                  table: z.string().nullable(),
+                  heading_zh: z.string().min(1),
+                  heading_en: z.string().min(1),
+                  hint_zh: z.string().min(1),
+                  hint_en: z.string().min(1),
+                  maps_to: z.array(z.string().min(1)),
+                  outside_checkpoints: z.boolean().optional(),
+                })
+                .strict()
+            ),
+          })
+          .strict()
+      )
+      .length(17),
+  })
+  .strict();
+export type TemplatePart = z.infer<typeof TemplatesSchema>["parts"][number];

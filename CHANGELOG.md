@@ -4,6 +4,17 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Explain pages, misconceptions, templates and resources (2026-11-26)
+
+Walkthrough screenshots: docs/explain_walkthrough/
+
+**What changed:**
+- **/explain?board=<id>, one page per part (all 17, A1 to D4):** what the part asks, command terms, what to write (what to show, on the three parts this tool doesn't check), why it doesn't count, a closing line; then the misconceptions that name the part, the part's template, and its letter's resources. An unknown board goes home.
+- **/explain/misconceptions:** 14 common beliefs, each with why it doesn't hold, how the part really works, and a counts / doesn't-count pair; every card has an anchor.
+- **Templates:** 34 one-slide .pptx files (17 parts, Chinese and English) in public/templates, built by scripts/build-templates.mjs (pptxgenjs 4.0.1, a pinned devDependency; the site adds nothing at runtime). Headings and hints only, no example content.
+- **Ways in:** a "What it asks" link on every home row (the unchecked three included), "Common misconceptions" under the home title, "What this part asks" in every board page's picker line.
+- Content in content/explain (sources not landed), zod schemas, an explain copy block; all of it passes the red lines, round-4 rules and each board's own blocklist. Judgment unchanged.
+
 ### Fix round R55-R61 (2026-11-26)
 
 Ledger: docs/CD_battles.md (fix round entry)

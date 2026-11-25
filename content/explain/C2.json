@@ -1,0 +1,87 @@
+{
+  "id": "C2",
+  "checked": false,
+  "top_en": "Demonstrate excellent technical skills when making the solution.",
+  "zh": {
+    "intro": [
+      "这一部分看你动手制作时，用工具、材料、机器或软件的技能。",
+      "官方看两样：你用到的技能有多复杂；老师第一次教过以后，你还要别人帮多少。"
+    ],
+    "terms": [
+      {
+        "term": "demonstrate（展示）",
+        "def": "用道理或证据证明、讲清楚一件事，并且拿出实例或实际动手的结果来说明。在这一部分：你的技能要从你做出来的东西和制作过程里看得出来。"
+      }
+    ],
+    "items": [
+      {
+        "title": "技能种类多，而且有复杂的",
+        "body": "制作时用到的技能种类多，而且有复杂的技能，不只是简单的几样。"
+      },
+      {
+        "title": "教过以后很少再要人帮",
+        "body": "老师第一次教过怎么用工具以后，你基本上自己完成，很少再要人帮。按官方说明，老师看这两样（技能有多复杂、要别人帮多少），按你的年纪来定你的技能到了哪一步。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "只用到几样简单的技能",
+        "body": "看起来像这样：“我用剪刀把纸板剪好，再用胶带粘起来。”为什么不够：官方描述里，技能用得少一些的作品只展示了简单的技能；要求全做到的作品，展示的是种类多、又复杂的技能。"
+      },
+      {
+        "title": "教过以后，大部分还是别人帮着做",
+        "body": "看起来像这样：“激光切割机是老师帮我操作的，焊接也是老师帮我焊的。”为什么不够：官方把“第一次教过以后还要别人帮多少”当成判断技能的两样之一。要很多帮忙的，落在官方描述里技能最少的那一头。"
+      },
+      {
+        "title": "从头到尾只用了一种做法",
+        "body": "看起来像这样：“整个产品是同一种做法一路做下来的，没有用到别的工具。”为什么不够：官方描述里，要求全做到的作品展示的是种类多的复杂技能。只有一种做法，种类就不够多。"
+      },
+      {
+        "title": "只写一句“我的技能很好”",
+        "body": "看起来像这样：“我在制作中展示了出色的技术技能。”为什么不够：这一部分要从你做出来的东西和制作过程里看出来，老师看的是这些。一句话说自己技能好，代替不了成品和制作过程。"
+      }
+    ],
+    "closing": "这一部分本工具不查，以老师看实物或照片的判断为准。"
+  },
+  "en": {
+    "intro": [
+      "This part is about the skills you use while making, with tools, materials, machines or software.",
+      "The official criteria look at two things: how complex your skills are, and how much help you still need after your teacher first shows you how."
+    ],
+    "terms": [
+      {
+        "term": "demonstrate",
+        "def": "Prove something or make it clear with reasons or evidence, and show it with examples or real, hands-on use. In this part: your skills need to show in what you made and how you made it."
+      }
+    ],
+    "items": [
+      {
+        "title": "A wide range of skills, including complex ones",
+        "body": "While making, you use a wide range of skills, including complex ones, not just a few simple ones."
+      },
+      {
+        "title": "Little help after you're shown how",
+        "body": "After your teacher first shows you how to use the tools, you mostly work on your own and need very little help. The official notes say your teacher looks at these two things (how complex the skills are, and how much help you need) and decides where your skills are for your age."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "Only a few simple skills",
+        "body": "It looks like: “I cut the cardboard with scissors and stuck it together with tape.” Why it falls short: in the official descriptions, work with fewer skills shows only simple skills. Work that meets the whole requirement shows a wide range of complex skills."
+      },
+      {
+        "title": "Someone else did most of it, even after you were shown how",
+        "body": "It looks like: “My teacher ran the laser cutter for me and did the soldering for me too.” Why it falls short: the official notes judge skills by two things, and how much help you need after you're first shown how is one of them. Needing a lot of help puts the work at the end with the fewest skills."
+      },
+      {
+        "title": "One way of making, from start to finish",
+        "body": "It looks like: “I made the whole product the same way from start to finish, with no other tools.” Why it falls short: work that meets the whole requirement shows a wide range of complex skills. With only one way of making, the range isn't wide."
+      },
+      {
+        "title": "Only a sentence saying your skills were good",
+        "body": "It looks like: “I showed excellent technical skills while making.” Why it falls short: this part is judged from what you made and how you made it, and that's what your teacher looks at. A sentence saying your skills were good doesn't take the place of the product and the making process."
+      }
+    ],
+    "closing": "This tool doesn't check this part. Your teacher judges it from the product or photos."
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "B3",
+  "checked": true,
+  "top_en": "Present the final chosen design and justify its selection.",
+  "zh": {
+    "intro": [
+      "选定的设计（chosen design）是你从几个设计构想里最后定下来要做的那一个，可以是其中一个构想，也可以是几个构想合起来的样子。",
+      "这一部分要你把它呈现出来，并且论证为什么选它。",
+      "选它的理由里，至少一条要对照设计规格里的具体要求来说。",
+      "写成几段话还是决策表都行。"
+    ],
+    "terms": [
+      {
+        "term": "present（呈现）",
+        "def": "拿出来给人看、观察、检查或者考虑。在这一部分：用文字写出你选定的是哪个设计、它有哪些关键特征。"
+      },
+      {
+        "term": "justify（论证）",
+        "def": "给出站得住的理由或证据，来支持一个回答或结论。在这一部分：给出至少两条具体的理由，其中一条对照设计规格。"
+      },
+      {
+        "term": "describe（描述）",
+        "def": "把一个情况、事件、规律或过程讲出来或画出来，讲到够细，别人能看明白。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。"
+      },
+      {
+        "term": "state（说出）",
+        "def": "给出一个具体的名称、数值或简短的回答，不用解释，也不用计算。"
+      }
+    ],
+    "items": [
+      {
+        "title": "选定的设计",
+        "body": "「选了哪一个」：写清你最后选定的是哪个构想（写出它的名字，或者描述它），或者把哪几个构想合成了什么。几个构想都还摆着、没定下来，不算选定。「选定设计的关键特征」：用文字写出选定设计的主要部分、用什么材料，或者怎么用、怎么起作用。一句话把这两样都说到也行。只有“最终设计”这样的标题加一张图、没有字，不算。"
+      },
+      {
+        "title": "为什么选它",
+        "body": "「选它的理由」：至少两条具体的理由（这个设计能做好什么、能避免什么，或者它和别的构想比怎么样）。「对照设计规格的理由」：其中至少一条理由，点出设计规格里具体的一条要求，写出这条要求说的是什么，再说清选定的设计怎样满足它。设计规格本身不用贴进来。和别的构想比，算一条理由，但不算对照设计规格。做好以后的测试结果，不算选它的理由。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "只说了选哪个",
+        "body": "看起来像这样：“我选构想 2。”为什么不算：选了哪一个写到了，它的关键特征还没写。只有“最终设计”这样的标题加一张图、没有字，连选了哪一个都算不上。"
+      },
+      {
+        "title": "拿喜好当理由",
+        "body": "看起来像这样：“我选它，因为我最喜欢它。”为什么不算：喜欢一个设计，不算选它的理由。说它好看，要对着设计规格里关于外观的那条要求来说，才算。"
+      },
+      {
+        "title": "只说“符合规格”",
+        "body": "看起来像这样：“它符合我所有的规格。”或者“它符合第 3 条。”为什么不算：没写出那条要求说的是什么，就不算对照了设计规格。要写出要求的内容，再说这个设计怎样满足它。"
+      },
+      {
+        "title": "决策表里只有数字",
+        "body": "看起来像这样：“构想 1 总计 24，构想 2 总计 31。”为什么不算：数字和总数说不出为什么选它。表里要加上话，说清选定的设计在规格的哪几条要求上做得最好，才算理由。"
+      },
+      {
+        "title": "只和别的构想比",
+        "body": "看起来像这样：“它比构想 1 好，因为构想 1 没有盖子。”为什么不算：和别的构想比，算一条理由，但不算对照设计规格。还要至少一条理由点出规格里的一条要求；理由也要至少两条。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "The chosen design is the one design you finally decide to make out of your ideas. It can be one of your ideas, or several ideas put together.",
+      "This part asks you to present it and justify why you chose it.",
+      "At least one of your reasons has to be tied to a specific requirement in your design specification.",
+      "A few paragraphs or a decision table both work."
+    ],
+    "terms": [
+      {
+        "term": "present",
+        "def": "Put something forward for others to look at, observe, examine or think about. In this part: say in words which design you chose and what its key features are."
+      },
+      {
+        "term": "justify",
+        "def": "Give sound reasons or evidence to support an answer or conclusion. In this part: give at least two specific reasons, one of them tied to your design specification."
+      },
+      {
+        "term": "describe",
+        "def": "Give an account or picture of a situation, event, pattern or process, with enough detail to follow."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account."
+      },
+      {
+        "term": "state",
+        "def": "Give a specific name, value or other short answer, with no explanation or calculation."
+      }
+    ],
+    "items": [
+      {
+        "title": "Your Chosen Design",
+        "body": "Which design you chose: which of your ideas you chose in the end (named or described), or what you combined several ideas into. Several ideas still left open, with none chosen, isn't a choice. The chosen design's key features: in words, the chosen design's main parts, what it's made of, or how it's used or works. One sentence that covers both is fine. A heading like “Final design” with a picture and no words doesn't count."
+      },
+      {
+        "title": "Why You Chose It",
+        "body": "Reasons you chose it: at least two specific reasons (something the design does well, something it avoids, or how it compares with your other ideas). A reason tied to your specification: at least one of those reasons names a specific requirement from your design specification, says what that requirement is, and says how the chosen design meets it. The specification itself doesn't need to be pasted in. A comparison with your other ideas counts as a reason, but not as one tied to your specification. Results from testing the finished product aren't reasons for choosing it."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "Only which one you chose",
+        "body": "It looks like: “I chose Idea 2.” Why it doesn't count: which design you chose is there, but its key features aren't. A heading like “Final design” with a picture and no words doesn't even say which one."
+      },
+      {
+        "title": "Liking it as the reason",
+        "body": "It looks like: “I chose it because I like it best.” Why it doesn't count: liking a design isn't a reason for choosing it. Saying it looks good counts when it's tied to a requirement about appearance in your design specification."
+      },
+      {
+        "title": "Only “it meets the specification”",
+        "body": "It looks like: “It meets all my specifications.” Or: “It meets criterion 3.” Why it doesn't count: without saying what the requirement is, it isn't tied to your specification. Write what the requirement says, then how the design meets it."
+      },
+      {
+        "title": "Only numbers in a decision table",
+        "body": "It looks like: “Idea 1 total: 24. Idea 2 total: 31.” Why it doesn't count: numbers and totals don't say why you chose it. Words in the table saying which requirements from your specification the chosen design did best on are what count as reasons."
+      },
+      {
+        "title": "Only a comparison with another idea",
+        "body": "It looks like: “It's better than Idea 1 because Idea 1 has no lid.” Why it doesn't count: a comparison with another idea counts as a reason, but not as one tied to your specification. At least one reason also has to name a requirement from it, and there have to be at least two reasons."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

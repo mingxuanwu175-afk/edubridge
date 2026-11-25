@@ -1,0 +1,117 @@
+{
+  "id": "B4",
+  "checked": true,
+  "top_en": "Develop accurate planning drawings/diagrams and outline requirements for the creation of the chosen solution.",
+  "zh": {
+    "intro": [
+      "这一部分有两半。",
+      "前一半是动手做之前，画出准确的规划图（planning drawings）：照着就能把你选定的设计做出来的图。",
+      "后一半是概述制作要求（requirements）：做出选定的设计，要用什么材料、拿什么工具。",
+      "规划图本工具一张都不读，画没画、准不准都判不了；规划图就算写成了文字（一份食谱的做法、写出来的网站导航），也不判。",
+      "本工具只查后一半。写成表格、清单还是步骤都行。"
+    ],
+    "terms": [
+      {
+        "term": "develop（发展）",
+        "def": "一步一步改进、补充、展开，讲到够细，让它更完善、更有效。在这一部分，develop 说的是规划图，本工具不读。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。在这一部分：简要写出要用的材料和工具。"
+      },
+      {
+        "term": "create（创作）",
+        "def": "从自己的想法或想象出发，做出一件作品或一项发明。"
+      },
+      {
+        "term": "list（列出）",
+        "def": "一条一条写出简短的回答，不用解释。"
+      }
+    ],
+    "items": [
+      {
+        "title": "制作要求",
+        "body": "「要用的材料或零件」：做出选定的设计要用的材料、零件、部件或配料。做网站、视频这类数字作品，就是它要用的内容（图片、文字、声音、视频或字体）。「要用的工具、设备或软件」：做它要用的工具、设备、机器、软件或加工方法；写在步骤里点出的工具也算。材料和工具各写出至少一样就够；尺寸和数量写没写，本工具不查。这份清单要是做你这一个选定设计用的。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "只写“见图”",
+        "body": "看起来像这样：“材料和尺寸见三视图。”为什么不算：本工具不读图，“见图”这类字不算写出了材料或工具。"
+      },
+      {
+        "title": "只写了一半",
+        "body": "看起来像这样：“材料：木板、螺丝、胶水。”为什么不算：这里只写了用什么做，没写拿什么做。材料和工具各要写到至少一样；只列工具、不写材料，也一样不够。"
+      },
+      {
+        "title": "一份通用清单",
+        "body": "看起来像这样：“车间里的工具：锯、锤子、电钻、砂纸。安全守则：戴好护目镜。”为什么不算：这份清单不是为做你这一个选定设计列的。整个车间的工具、安全守则，都不算制作要求。"
+      },
+      {
+        "title": "只有时间安排",
+        "body": "看起来像这样：“第 1 周：开始做；第 2 周：继续做；第 3 周：做完。”为什么不算：这份时间安排没点出任何材料或工具。步骤里点出了材料和工具，那些材料和工具照样算。"
+      },
+      {
+        "title": "写成了对材料的要求",
+        "body": "看起来像这样：“材料要环保，能回收。”为什么不算：这是设计规格里对材料提的要求，没写出实际要用哪种材料。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "This part has two halves.",
+      "The first is accurate planning drawings: drawings you make before you build, showing how your chosen design will be made.",
+      "The second is an outline of the requirements for making it: the materials your chosen design will be made from and the tools you'll use to make it.",
+      "This tool doesn't read planning drawings at all, so it can't tell whether they're drawn or accurate. Planning drawings written out as text (a recipe's method, a website map written out) aren't checked either.",
+      "This tool checks only the second half. A table, a list or steps all work."
+    ],
+    "terms": [
+      {
+        "term": "develop",
+        "def": "Improve something step by step, add to it and expand it with enough detail to follow, until it's more advanced or works better. In this part, develop is about the planning drawings, which this tool doesn't read."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account. In this part: briefly name the materials and tools you'll use."
+      },
+      {
+        "term": "create",
+        "def": "Make a work or an invention that starts from your own thinking or imagination."
+      },
+      {
+        "term": "list",
+        "def": "Give a sequence of short answers with no explanation."
+      }
+    ],
+    "items": [
+      {
+        "title": "What You Need to Make It",
+        "body": "The materials or parts you'll use: the materials, parts, components or ingredients your chosen design will be made from. For a digital product, the content it needs (images, text, sound, video or fonts). The tools, equipment or software you'll use: the tools, equipment, machines, software or processes you'll use to make it. Tools named inside your steps count too. At least one of each is enough, and this tool doesn't check sizes or quantities. The list has to be for making this one chosen design."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "Only “see drawing”",
+        "body": "It looks like: “Materials and sizes: see the front, side and top views.” Why it doesn't count: this tool doesn't read drawings, so words that only send the reader to a drawing don't name any material or tool."
+      },
+      {
+        "title": "Only one half",
+        "body": "It looks like: “Materials: wood, screws, glue.” Why it doesn't count: this says what you'll make it from, but not what you'll make it with. Name at least one material and at least one tool. Tools with no material isn't enough either."
+      },
+      {
+        "title": "A general list",
+        "body": "It looks like: “Workshop tools: saw, hammer, drill, sandpaper. Safety rules: wear goggles.” Why it doesn't count: this list isn't for making your chosen design. Every tool in a workshop, or a set of safety rules, doesn't count as requirements for making it."
+      },
+      {
+        "title": "Only a timetable",
+        "body": "It looks like: “Week 1: start making. Week 2: keep going. Week 3: finish.” Why it doesn't count: this timetable names no material or tool. When your steps do name materials and tools, those still count."
+      },
+      {
+        "title": "A rule about materials instead of the materials",
+        "body": "It looks like: “The materials must be eco-friendly and recyclable.” Why it doesn't count: this is a requirement about materials, the kind that belongs in a design specification. It doesn't say which material you'll actually use."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

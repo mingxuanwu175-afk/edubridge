@@ -1,0 +1,95 @@
+{
+  "id": "C5",
+  "checked": false,
+  "top_en": "Present the solution as a whole, either: a. in electronic form, or b. through photographs of the solution from different angles, showing details.",
+  "zh": {
+    "intro": [
+      "这一部分看你怎样把做好的产品完整地拿出来给人看。",
+      "官方给了两种做法：交电子文件，或者交从不同角度拍、看得清细节的照片。"
+    ],
+    "terms": [
+      {
+        "term": "present（呈现）",
+        "def": "拿出来给人看、观察、检查或者考虑。在这一部分：让看的人不用摸到实物，也能看清你的整个产品。"
+      }
+    ],
+    "items": [
+      {
+        "title": "整个产品",
+        "body": "拿出来的是整个产品，不是其中一部分，也不是做到一半的样子。"
+      },
+      {
+        "title": "电子文件或照片",
+        "body": "两种做法选一种：交电子文件，或者交从不同角度拍的照片。"
+      },
+      {
+        "title": "看得清细节",
+        "body": "照片要看得清细节。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "只有一张照片，只拍了一面",
+        "body": "看起来像这样：“照片 1：正面。”为什么不够：官方原句要的是从不同角度拍的照片。只拍一面，别的几面什么样，看的人不知道。"
+      },
+      {
+        "title": "照片太远或太糊，看不清细节",
+        "body": "看起来像这样：“成品照片：站在教室门口拍的全景。”为什么不够：官方原句要照片看得清细节。接口、开关、表面这些地方看不清，照片就没把细节呈现出来。"
+      },
+      {
+        "title": "交的是做到一半的样子",
+        "body": "看起来像这样：“这是上漆之前拍的，最后的样子没拍。”为什么不够：官方原句要的是整个产品；官方描述里，呈现得不完整的，和呈现得当的不是一回事。"
+      },
+      {
+        "title": "电子文件打不开，或者只有一段文字介绍",
+        "body": "看起来像这样：“我的网站放在这里，链接现在打不开。”为什么不够：选电子文件这种做法，看的人要能真的打开、看到整个产品。打不开的文件，或者只用文字讲产品是什么样，看的人还是看不到产品本身。"
+      }
+    ],
+    "closing": "这一部分本工具不查，以老师看你交的成品（实物、照片或电子文件）的判断为准。"
+  },
+  "en": {
+    "intro": [
+      "This part is about how you show your finished product as a whole.",
+      "The official criteria give two ways: an electronic file, or photos taken from different angles that show the details."
+    ],
+    "terms": [
+      {
+        "term": "present",
+        "def": "Put something forward for others to look at, observe, examine or think about. In this part: people who can't hold your product can still see all of it clearly."
+      }
+    ],
+    "items": [
+      {
+        "title": "The whole product",
+        "body": "What you show is the whole product, not one part of it, and not a half-finished version."
+      },
+      {
+        "title": "An electronic file or photos",
+        "body": "Pick one: an electronic file, or photos taken from different angles."
+      },
+      {
+        "title": "Details shown clearly",
+        "body": "The photos show the details clearly."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "One photo, from one side only",
+        "body": "It looks like: “Photo 1: front.” Why it falls short: the strand asks for photos from different angles. With one side only, people can't tell what the other sides look like."
+      },
+      {
+        "title": "Photos too far away or too blurry to show details",
+        "body": "It looks like: “Photo of the product: taken from the classroom door.” Why it falls short: the strand asks for photos that show the details. If the joins, switches or surfaces can't be seen clearly, the details aren't presented."
+      },
+      {
+        "title": "A half-finished version",
+        "body": "It looks like: “This was taken before painting. I didn't take one of how it ended up.” Why it falls short: the strand asks for the whole product, and the official descriptions treat “presented in an incomplete form” and “presented appropriately” as different things."
+      },
+      {
+        "title": "An electronic file that won't open, or only a written description",
+        "body": "It looks like: “My website is at this link, but the link doesn't work right now.” Why it falls short: with an electronic file, people need to be able to open it and see the whole product. A file that won't open, or only words about what the product is like, still doesn't show the product itself."
+      }
+    ],
+    "closing": "This tool doesn't check this part. Your teacher judges it from what you hand in: the product, photos or a digital file."
+  }
+}

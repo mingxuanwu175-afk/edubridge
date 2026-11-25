@@ -310,5 +310,23 @@
     "off_tag": "Not checked here",
     "footer": "Your progress is kept in this browser only. Green is this tool's judgment, not your teacher's. We only record whether this browser used the tool and how far it got (a random ID), never what you write.",
     "back_link": "All parts"
+  },
+  "explain": {
+    "what_asks": "What this part asks you to do",
+    "terms": "Command terms",
+    "items": "What to write",
+    "items_unchecked": "What to show",
+    "pitfalls": "Common reasons it doesn't count",
+    "not_checked_tag": "This tool doesn't check this part",
+    "check_link": "Check this part",
+    "home_link": "All parts",
+    "row_link": "What it asks",
+    "picker_link": "What this part asks",
+    "misconceptions_link": "Common misconceptions",
+    "misconceptions_intro": "These are common beliefs about Design work. Each one says why it doesn't hold.",
+    "counts": "Counts",
+    "doesnt_count": "Doesn't count",
+    "template": "Template",
+    "resources": "Resources"
   }
 }

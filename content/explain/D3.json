@@ -1,0 +1,133 @@
+{
+  "id": "D3",
+  "checked": true,
+  "top_en": "Explain how the solution could be improved.",
+  "zh": {
+    "intro": [
+      "这一部分写的是：根据测试和评价，你的产品哪里还能改、具体怎么改。",
+      "改进要说清改产品的哪个部分、改成什么样。",
+      "还要说出为什么改：这个改进针对产品的什么问题，问题是从哪里看出来的。",
+      "页顶那句里，solution（方案）就是你做出来的产品。",
+      "写成表格还是几段话都行。图表、截图和草图上的标注读不到，要用文字写出来。"
+    ],
+    "terms": [
+      {
+        "term": "explain（解释）",
+        "def": "讲到够细，并且说出理由或原因。在这一部分：光说改哪里、怎么改还不够，还要说出理由，也就是这个改进针对产品的什么问题。"
+      },
+      {
+        "term": "describe（描述）",
+        "def": "把一个情况、事件、规律或过程讲出来或画出来，讲到够细，别人能看明白。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。"
+      },
+      {
+        "term": "list（列出）",
+        "def": "一条一条写出简短的回答，不用解释。"
+      },
+      {
+        "term": "state（说出）",
+        "def": "给出一个具体的名称、数值或简短的回答，不用解释，也不用计算。"
+      }
+    ],
+    "items": [
+      {
+        "title": "改什么",
+        "body": "「改哪里、怎么改」：至少一个改进，写出产品的哪个部分要改，以及改成什么样（变成什么，或者加上、去掉、换掉什么）。写全一个就够。测试以后已经动手改了的，也算。这些不算：只说哪里不好、没说怎么改；只说“让它更好”；换成一个完全不同的产品；制作时因为材料、时间或工具不够做的改动；只写优点。"
+      },
+      {
+        "title": "为什么要改",
+        "body": "「改进针对的问题」：至少一个改进写出理由：它针对你的产品的什么具体问题，以及这个问题是从哪里看出来的（测试结果、没达到的规格、使用者的反馈，或者你自己发现的毛病）。照抄评价里的结论（哪一条规格没达到、怎么没达到），也算。只说了问题、还没说怎么改，这一项照样算。这些不算：泛泛的理由（“更好看”“更现代”“更方便”）；只写“见 D2”；制作时材料、时间或工具不够。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "只说哪里不好，没说怎么改",
+        "body": "看起来像这样：“我的产品底座不够稳。”为什么不算：说出了问题，没说要改成什么样。「改什么」不算写到。"
+      },
+      {
+        "title": "只说“让它更好”",
+        "body": "看起来像这样：“下次我会让产品变得更好。”为什么不算：没说改哪个部分，也没说改成什么样。"
+      },
+      {
+        "title": "理由太泛",
+        "body": "看起来像这样：“这样改，看起来更现代。”为什么不算：这个理由没指向你的产品身上的具体问题，也没说问题是从哪里看出来的。"
+      },
+      {
+        "title": "把做的过程中的改动当成改进",
+        "body": "看起来像这样：“木板用完了，所以我改用了纸板。”为什么不算：这是做产品的时候，因为材料、时间或工具不够做的改动，属于 C4。这一部分的改进，要针对测试、评价或使用者反馈里发现的问题。"
+      },
+      {
+        "title": "只写“见 D2”",
+        "body": "看起来像这样：“改的理由见 D2。”为什么不算：这里没写出是什么问题。问题要在改进这一部分里写出来；照抄评价里的结论也算。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "This part is about what you'd change in your product after testing and evaluation, and exactly how.",
+      "An improvement says which part of your product changes and what it changes to.",
+      "It also says why: which problem with your product it fixes, and where you found that problem.",
+      "In the sentence at the top of the page, solution means your finished product.",
+      "A table or a few paragraphs both work. Text in charts, screenshots and labels on sketches can't be read, so type it in."
+    ],
+    "terms": [
+      {
+        "term": "explain",
+        "def": "Give an account with enough detail to follow, including the reasons or causes. In this part: which part to change and how isn't enough on its own. Give the reason too: which problem with your product the change fixes."
+      },
+      {
+        "term": "describe",
+        "def": "Give an account or picture of a situation, event, pattern or process, with enough detail to follow."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account."
+      },
+      {
+        "term": "list",
+        "def": "Give a sequence of short answers with no explanation."
+      },
+      {
+        "term": "state",
+        "def": "Give a specific name, value or other short answer, with no explanation or calculation."
+      }
+    ],
+    "items": [
+      {
+        "title": "What to Improve",
+        "body": "Which part and how to change it: at least one improvement, saying which part of your product changes and how (what it becomes, or what is added, removed or replaced). One written out in full is enough. An improvement you've already made after testing counts too. These don't count: only what's wrong, with nothing about how to change it; only “make it better”; swapping it for a completely different product; a change made while making because of materials, time or tools; strengths only."
+      },
+      {
+        "title": "Why It Needs Improving",
+        "body": "The problem it fixes: for at least one improvement, the reason: which specific problem with your product it fixes, and where that problem showed up (a test result, a specification that wasn't met, users' feedback, or a fault you noticed yourself). Quoting the conclusion from your evaluation (which item wasn't met, and how) counts too. A problem written without a way to change it still counts here. These don't count: general reasons (“to look nicer”, “more modern”, “more convenient”); only “see D2”; a shortage of materials, time or tools while making."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "What's wrong, but not how to change it",
+        "body": "It looks like: “The base of my product isn't stable enough.” Why it doesn't count: it names a problem, but not what the part would change to. What to Improve isn't written."
+      },
+      {
+        "title": "Only “make it better”",
+        "body": "It looks like: “Next time I would make my product better.” Why it doesn't count: it doesn't say which part changes, or what it changes to."
+      },
+      {
+        "title": "A reason that's too general",
+        "body": "It looks like: “This change makes it look more modern.” Why it doesn't count: the reason doesn't name a specific problem with your product, or say where a problem showed up."
+      },
+      {
+        "title": "A change made while you were making it",
+        "body": "It looks like: “The wood ran out, so I used card instead.” Why it doesn't count: that's a change made during making because of materials, time or tools, and it belongs in C4. An improvement here fixes a problem found in testing, the evaluation or users' feedback."
+      },
+      {
+        "title": "Only “see D2”",
+        "body": "It looks like: “For the reason, see D2.” Why it doesn't count: no problem is written here. Write the problem in this part. Quoting the conclusion from your evaluation counts."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "D4",
+  "checked": true,
+  "top_en": "Explain the impact of the solution on the client/target audience.",
+  "zh": {
+    "intro": [
+      "这一部分写的是：你的产品做出来以后，给用它的人带来了什么变化。",
+      "这些人是客户（client，请你来解决问题的个人、公司或机构），或者目标用户（target audience，有共同问题或需要的一群人）。",
+      "还要说出这个变化是产品的哪个特点带来的，或者是从哪里看出来的。",
+      "页顶那句里，impact（影响）就是产品带来的变化，solution（方案）就是你做出来的产品。",
+      "写成表格还是几段话都行。图表和截图里的字读不到，使用者反馈的截图也一样，要用文字写出来。"
+    ],
+    "terms": [
+      {
+        "term": "explain（解释）",
+        "def": "讲到够细，并且说出理由或原因。在这一部分：说清给谁带来了什么变化，还要说出原因，也就是产品的哪个特点带来的，或者有什么依据。"
+      },
+      {
+        "term": "describe（描述）",
+        "def": "把一个情况、事件、规律或过程讲出来或画出来，讲到够细，别人能看明白。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。"
+      },
+      {
+        "term": "state（说出）",
+        "def": "给出一个具体的名称、数值或简短的回答，不用解释，也不用计算。"
+      }
+    ],
+    "items": [
+      {
+        "title": "带来的影响",
+        "body": "「带来什么变化」：产品给他们带来的一个具体变化（能做到以前做不到的事、省了时间或麻烦、少了一个困难，或者带来了新的问题）。「受影响的是谁」：你的客户，或者是哪一群目标用户，要比“人们”“大家”具体。写全一个影响就够。预期会有的影响算，不好的影响也算。这些不算：只说“有积极影响”“很有用”；把需求再写一遍；只说达到了规格；只写对你自己的影响；只写对环境或社会的影响、没落到客户或目标用户身上。"
+      },
+      {
+        "title": "影响从哪来",
+        "body": "「影响从哪来」：至少一个影响写出原因：是产品的哪个特点、哪种用法带来的，或者从哪里看出来（测试结果、使用者的原话）。原因和影响可以写在同一句里（“因为它……，他们不用再……”）。和产品无关的原因（“因为大家都喜欢新东西”）不算。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "只说“有积极影响”",
+        "body": "看起来像这样：“我的产品有很积极的影响，非常有用。”为什么不算：没说带来了什么具体变化。“达到了全部规格，所以影响很好”也一样：达到规格是成不成功，不是给人带来的变化。"
+      },
+      {
+        "title": "把需求再写一遍",
+        "body": "看起来像这样：“使用者现在没有一个顺手的工具。”为什么不算：这是做产品之前的问题和需求，属于 A1。影响要写的是产品带来了什么变化。"
+      },
+      {
+        "title": "只写对自己的影响",
+        "body": "看起来像这样：“做这个产品，我学会了焊接。”为什么不算：影响要落在客户或目标用户身上，不是落在做产品的你身上。"
+      },
+      {
+        "title": "只写“人们”“大家”",
+        "body": "看起来像这样：“这个产品让大家的生活更方便了。”为什么不算：没点名受影响的是谁，“更方便”也不是一个具体变化。只写对环境、对社会的影响，没落到客户或目标用户身上，也一样不算。"
+      },
+      {
+        "title": "原因和产品无关",
+        "body": "看起来像这样：“他们很喜欢它，因为大家都喜欢新东西。”为什么不算：原因要来自你的产品（它的哪个特点、哪种用法），或者来自测试结果、使用者的原话。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "This part is about the change your product brings to the people who use it, once it's made.",
+      "Those people are your client (the person, company or organisation that asked you to solve the problem) or your target audience (a group of people who share a problem or need).",
+      "It also says where that change comes from: which feature of your product brings it, or what shows it.",
+      "In the sentence at the top of the page, impact means the change your product brings, and solution means your finished product.",
+      "A table or a few paragraphs both work. Text in charts and screenshots, including screenshots of users' feedback, can't be read, so type it in."
+    ],
+    "terms": [
+      {
+        "term": "explain",
+        "def": "Give an account with enough detail to follow, including the reasons or causes. In this part: say what changes and for whom, and give the cause: which feature of your product brings it, or what shows it."
+      },
+      {
+        "term": "describe",
+        "def": "Give an account or picture of a situation, event, pattern or process, with enough detail to follow."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account."
+      },
+      {
+        "term": "state",
+        "def": "Give a specific name, value or other short answer, with no explanation or calculation."
+      }
+    ],
+    "items": [
+      {
+        "title": "The Impact",
+        "body": "What changes for them: one specific change your product brings (something they can now do, time or trouble saved, a difficulty removed, or a new problem it causes them). Who is affected: your client, or which group of target users, more specific than “people” or “everyone”. One impact written out in full is enough. Expected impacts count, and so do bad ones. These don't count: only “it has a positive impact” or “it's very useful”; the need written again; only meeting the specification; an impact only on you; an impact only on the environment or society, with no client or target users named."
+      },
+      {
+        "title": "Where the Impact Comes From",
+        "body": "What brings the impact about: for at least one impact, the cause (which feature of your product, or which way of using it, brings it about, or what shows it, like test results or users' own words). The cause and the impact can share one sentence (“because it …, they no longer …”). A cause that has nothing to do with the product (“because everyone likes new things”) doesn't count."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "Only “a positive impact”",
+        "body": "It looks like: “My product has a very positive impact and is very useful.” Why it doesn't count: it doesn't say what specific change it brings. “It met all the specifications, so the impact is good” is the same: meeting the specification is about success, not a change for the people who use it."
+      },
+      {
+        "title": "The need written again",
+        "body": "It looks like: “Users don't have an easy tool right now.” Why it doesn't count: that's the problem and need from before the product was made, which belongs in A1. Impact is about what the product changes."
+      },
+      {
+        "title": "An impact only on you",
+        "body": "It looks like: “Making this product, I learned to solder.” Why it doesn't count: the impact has to fall on your client or target audience, not on you as the person who made it."
+      },
+      {
+        "title": "Only “people” or “everyone”",
+        "body": "It looks like: “This product makes everyone's life easier.” Why it doesn't count: it doesn't name who is affected, and “easier” isn't a specific change. An impact only on the environment or society, with no client or target users named, doesn't count either."
+      },
+      {
+        "title": "A cause that has nothing to do with the product",
+        "body": "It looks like: “They love it, because everyone likes new things.” Why it doesn't count: the cause has to come from your product (one of its features or a way of using it), or from test results or users' own words."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

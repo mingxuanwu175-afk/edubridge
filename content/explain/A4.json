@@ -1,0 +1,155 @@
+{
+  "id": "A4",
+  "checked": true,
+  "top_en": "Develop a design brief, which presents the analysis of relevant research.",
+  "zh": {
+    "intro": [
+      "这一部分要你写 design brief（设计说明）。",
+      "design brief 要以研究为依据：写出研究发现了什么、每条来自哪项研究、这些发现对你的设计意味着什么，再写清你打算设计什么、怎么解决问题。",
+      "官方标准要你自己写 design brief：只贴老师给的现成 brief，不算你写的。",
+      "写成表格还是几段话都行。"
+    ],
+    "terms": [
+      {
+        "term": "develop（发展）",
+        "def": "一步一步改进、补充、展开，讲到够细，让它更完善、更有效。design brief 写得够不够细，本工具判不了。"
+      },
+      {
+        "term": "present（呈现）",
+        "def": "拿出来给人看、观察、检查或者考虑。在这一部分：把你对研究的分析写出来，让人看到。"
+      },
+      {
+        "term": "analyse（分析）",
+        "def": "把东西拆开，找出它最主要的部分或结构：认出各个部分和它们之间的关系，再读懂这些信息，得出结论。页顶那句里的 analysis 就是它的名词。"
+      },
+      {
+        "term": "summarize（总结）",
+        "def": "提炼出总的主题或主要的意思。"
+      },
+      {
+        "term": "explain（解释）",
+        "def": "讲到够细，并且说出理由或原因。"
+      },
+      {
+        "term": "state（说出）",
+        "def": "给出一个具体的名称、数值或简短的回答，不用解释，也不用计算。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。"
+      }
+    ],
+    "items": [
+      {
+        "title": "研究发现",
+        "body": "「具体的研究发现」：至少两条你从已经做过的研究里得到的具体发现，都和你的产品有关（一个结果、一个数字、别人说了或做了什么、测试或现有产品显示了什么、查到的一个事实）。两条可以来自同一项研究。「每条来自哪项研究」：说出你做过的哪一项研究（问卷、采访、测试、观察、看过或拆过的现有产品），或者查过的哪一类资料。只写“研究表明”“according to research”，不算说出了哪项研究。这些不算研究发现：还没做的研究；设计决定或者产品要求；把问题再描述一遍；老师写的 design brief，拆成几段、在标题下面加了注释也一样。只写出一条，还不够。"
+      },
+      {
+        "title": "对你的设计意味着什么",
+        "body": "「发现对设计意味着什么」：至少一条发现，写清它对你要做的产品意味着什么：产品要做到什么、要有什么、要避开什么，这条发现指向或排除了哪种做法，帮你解决问题的哪一部分，或者它为什么对这个设计要紧。写一条就够。这些不算：把发现换个说法再写一遍；照搬一段资料，没说它和这个设计有什么关系；只说发现很重要、很有意思、很有用；从还没做的研究推出来的意思；没有任何发现撑着的设计决定。"
+      },
+      {
+        "title": "打算怎么解决问题",
+        "body": "「打算做什么、怎么解决问题」：写出你打算设计什么，以及它大致怎么解决问题，写出它的主要特点或工作方式就够。写一句就够，不用重写问题或使用者，也不用写能测量的规格。这些不算：只把问题、使用者或需求再描述一遍；只有一张规格清单；只说产品的种类，没说它怎么解决问题；模板上没填的句子。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "写的是还要去做的研究",
+        "body": "看起来像这样：“我会调查同学，弄清支架要做多大。”为什么不算：这是研究计划，研究还没做，也就还没有发现。打算做的研究放在 A2；design brief 写的是研究已经发现了什么。"
+      },
+      {
+        "title": "贴进来的是模板，或者老师给的 brief",
+        "body": "看起来像这样：只有“Design Brief: What / Who / Where / Why / How”几个标题；或者只有一句没填的“I will design… for… because…”；或者整段贴的是老师发的设计情境。为什么不算：这些字原本就在模板或任务单上，或者是老师写的，不是你写的 design brief。拆成几段、在标题下面加注释，也还是老师的字。"
+      },
+      {
+        "title": "只写“研究表明”，没说是哪项研究",
+        "body": "看起来像这样：“研究表明，大多数人更喜欢轻一点的书包。”为什么不算：这句没说是哪一项研究，是哪份问卷、哪次测试，还是哪一类资料。说不出来自哪项研究，这条发现就缺了一半。"
+      },
+      {
+        "title": "分析只是把发现重复一遍，或者贴一段资料",
+        "body": "看起来像这样：“这条发现很重要。它说明大多数使用者想要轻一点的书包。”或者从网站上整段复制过来的一段说明，后面什么也没加。为什么不算：第一种只是说发现重要，再把发现重说一遍，没写它对你的产品意味着什么。第二种是照搬资料，没说它和你的设计有什么关系。官方指南也说，不要不加分析、不说相关性就复制粘贴资料。"
+      },
+      {
+        "title": "“怎么解决问题”那里只写了问题，或者只列了规格",
+        "body": "看起来像这样：在 Design Brief 标题下面重新贴了一遍问题陈述；或者只有“长度：20 cm。重量：300 g 以下。成本：10 元以下。”为什么不算：问题陈述是 A1 的内容，这一项要的是你打算设计什么、它怎么解决问题。规格清单是之后 B1 的内容；只有规格、没写打算做什么，这一项还不够。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "This part asks you to write a design brief.",
+      "A design brief is based on your research: it says what your research found, which research each finding came from, what the findings mean for your design, and what you plan to design to solve the problem.",
+      "The official criteria ask you to write it yourself, so pasting only a brief your teacher gave you doesn't count as yours.",
+      "A table or a few paragraphs both work."
+    ],
+    "terms": [
+      {
+        "term": "develop",
+        "def": "Improve something step by step, add to it and expand it with enough detail to follow, until it's more advanced or works better. This tool can't tell whether your design brief says enough."
+      },
+      {
+        "term": "present",
+        "def": "Put something forward for others to look at, observe, examine or think about. In this part: put your analysis of the research where others can see it."
+      },
+      {
+        "term": "analyse",
+        "def": "Break something down to bring out its main parts or structure: find the parts and how they connect, then work out what the information tells you, to reach a conclusion. “Analysis” in the sentence at the top of the page is its noun."
+      },
+      {
+        "term": "summarize",
+        "def": "Pull out the general theme or the main ideas."
+      },
+      {
+        "term": "explain",
+        "def": "Give an account with enough detail to follow, including the reasons or causes."
+      },
+      {
+        "term": "state",
+        "def": "Give a specific name, value or other short answer, with no explanation or calculation."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account."
+      }
+    ],
+    "items": [
+      {
+        "title": "Research Findings",
+        "body": "A specific finding from research: at least two specific things you learned from research you've already done, each mattering for your product (a result, a number, what people said or did, what a test or an existing product showed, or a fact you looked up). Two findings can come from the same piece of research. Which research each one came from: the piece of research you did (a survey, an interview, a test, an observation, an existing product you looked at or took apart), or the kind of source you looked it up in. “Research shows” or “according to research” doesn't say which research. These aren't findings: research you still plan to do; a design decision or requirement; the problem described again; a design brief written by your teacher, even when it's split into parts or has notes under its headings. Only one finding isn't enough."
+      },
+      {
+        "title": "What It Means for Your Design",
+        "body": "What a finding means for your design: for at least one finding, what it means for the product you're designing. That can be something the product must do, have or avoid, an option it leads you to or rules out, a part of the problem it helps with, or why it matters for this design. One is enough. These don't count: a finding repeated in other words; a passage copied from a source, with nothing about what it means for this design; saying only that a finding is important, interesting or useful; a meaning drawn from research you haven't done yet; a design decision with no finding behind it."
+      },
+      {
+        "title": "How You'll Solve the Problem",
+        "body": "What you'll design and how it solves the problem: what you plan to design, and roughly how it will solve the problem. Its main feature or the way it works is enough. One statement is enough. You don't need to write the problem or the user again, and you don't need measurable specifications. These don't count: the problem, the user or the need described again; a list of specifications on its own; a kind of product named with nothing about how it solves the problem; a template sentence left unfilled."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "Research you still plan to do",
+        "body": "It looks like: “I will survey my classmates to find out what size the holder should be.” Why it doesn't count: that's a research plan. The research hasn't been done, so there's no finding yet. Planned research belongs in A2, and a design brief says what your research has already found."
+      },
+      {
+        "title": "A template, or the brief your teacher gave you",
+        "body": "It looks like: only the headings “Design Brief: What / Who / Where / Why / How”. Or one unfilled line, “I will design… for… because…”. Or the design situation your teacher handed out, pasted in whole. Why it doesn't count: these words were already on the template or task sheet, or your teacher wrote them. They aren't your design brief. Splitting them into parts or adding notes under the headings doesn't change that, because they're still your teacher's words."
+      },
+      {
+        "title": "“Research shows…”, with no research named",
+        "body": "It looks like: “According to research, most people prefer a lighter bag.” Why it doesn't count: it doesn't say which research: which survey, which test, or which kind of source. Without the research it came from, that finding is only half there."
+      },
+      {
+        "title": "Analysis that only repeats a finding, or a pasted passage",
+        "body": "It looks like: “This finding is important. It shows that most users want a lighter bag.” Or a passage copied from a website with nothing added after it. Why it doesn't count: the first only calls the finding important and says it again. It doesn't say what it means for your product. The second is copied from a source, with nothing about how it links to your design. The official guide says the same: don't copy and paste from sources without analysing them or showing why they're relevant."
+      },
+      {
+        "title": "Only the problem, or only specifications, where your plan should be",
+        "body": "It looks like: the problem statement pasted again under the Design Brief heading. Or only “Length: 20 cm. Weight: under 300 g. Cost: under $10.” Why it doesn't count: the problem statement belongs to A1. This checkpoint asks what you plan to design and how it solves the problem. Specifications come later, in B1. Specifications alone, with nothing about what you'll design, aren't enough."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

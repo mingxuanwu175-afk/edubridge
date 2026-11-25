@@ -1,0 +1,434 @@
+{
+  "items": [
+    {
+      "id": "longer_is_better",
+      "title": {
+        "zh": "写得越多越好，字少了就像没好好写。",
+        "en": "The more I write, the better it is."
+      },
+      "why_wrong": {
+        "zh": "每一格要的是几样具体的东西。一大段话可能一样都没说到，一句短话也可能刚好全说到了。多出来的字如果不是这几样，这一格并不会因此更完整。",
+        "en": "Each part asks for a few specific things. A long paragraph can miss all of them, and one short sentence can cover them all. Extra words that aren't those things don't make the part more complete."
+      },
+      "how_it_works": {
+        "zh": "D4 的「带来的影响」只要两样：你的产品给客户或目标用户带来的一个具体变化，以及受影响的是谁。一句话写出这两样就够了；一大段只说影响很积极、很有用，没有具体变化，这一格还是没完成。",
+        "en": "D4 \"The Impact\" asks for two things: one specific change your product brings to the client or target users, and who is affected. One sentence with both is enough. A long paragraph that only says the impact is very positive or very useful, with no specific change, still leaves this part unfinished."
+      },
+      "contrast": {
+        "board": "D4",
+        "checkpoint": "impact",
+        "counts": {
+          "zh": "有了这个挂钩，班上骑车上学的同学下雨天不用再把湿伞塞进书包。",
+          "en": "With the hook, classmates who cycle to school no longer have to push a wet umbrella into their bag on rainy days."
+        },
+        "does_not_count": {
+          "zh": "我的产品对使用者有非常积极的影响。它非常实用，满足了所有规格，让大家的生活变得更方便、更美好。我相信每个用过的人都会喜欢它，它对环境和社会也有好处。",
+          "en": "My product has a very positive impact on its users. It is very practical, it meets all the specifications, and it makes everyone's life easier and better. I believe everyone who uses it will love it, and it is good for the environment and society too."
+        }
+      },
+      "boards": [
+        "D4"
+      ]
+    },
+    {
+      "id": "template_filled_is_done",
+      "title": {
+        "zh": "模板上写什么我就写什么，每个标题下面都填上了，就算写完了。",
+        "en": "I filled in every heading on the template, so I'm done."
+      },
+      "why_wrong": {
+        "zh": "模板上的标题、栏目名和提示语是老师印好的字，不是你写的内容。标题只告诉你这里放什么；那样东西真的写出来了，这一格才有内容。",
+        "en": "Headings, column names and prompts on a template were printed by your teacher. They are not your writing. A heading only tells you what goes there, and the part has content once that thing is actually written."
+      },
+      "how_it_works": {
+        "zh": "A3 的「现有产品」「主要特征」「分析」「对方案的启发」四格都不把模板原字算进去：贴进一张没填的 ACCESS FM 表或 SWOT 表，四格一格都不算完成。B1 的「成功标准」也一样，Aesthetics、Cost、Size 这些栏目名下面没写要求，就还没有成功标准。",
+        "en": "None of the four parts of A3 (\"Existing Products\", \"Main Features\", \"Analysis\", \"Inspiration for Your Design\") counts template wording. An empty ACCESS FM or SWOT table pasted in completes none of them. B1 \"Success Criteria\" works the same way: column names like Aesthetics, Cost and Size, with no requirement written under them, are not success criteria yet."
+      },
+      "contrast": {
+        "board": "A3",
+        "checkpoint": "features",
+        "counts": {
+          "zh": "「山禾」T3 折叠凳 Function：撑开能坐，合起来能放进书包侧袋。",
+          "en": "Shanhe T3 folding stool, Function: opens out to sit on, and folds small enough for a bag's side pocket."
+        },
+        "does_not_count": {
+          "zh": "Function／Materials／Size／Aesthetics",
+          "en": "Function / Materials / Size / Aesthetics"
+        }
+      },
+      "boards": [
+        "A3",
+        "B1"
+      ]
+    },
+    {
+      "id": "words_under_heading_means_right",
+      "title": {
+        "zh": "对一遍，看有没有什么东西没写，没漏就说明写对了。",
+        "en": "I checked that nothing is missing, so it must be right."
+      },
+      "why_wrong": {
+        "zh": "对清单只能看出每个标题下面有没有字，看不出写的是不是这一格要的那样东西。一格写满了字，也可能写的是另一样东西。",
+        "en": "Checking a list only tells you that each heading has some words under it. It doesn't tell you whether those words are what the part asks for. A part can be full of words and still hold the wrong thing."
+      },
+      "how_it_works": {
+        "zh": "A1 的「必要性论证」要的是「不解决的代价」，而且「代价确实是这个问题造成的」。只把「问题陈述」换个说法再写一遍，或者只解释问题为什么会发生，这一格都还没完成，哪怕标题下面已经有字。",
+        "en": "A1 \"Justification\" asks what it costs your user if the problem stays unsolved, and how that cost comes from this problem. Writing the \"Problem Statement\" again in other words, or only explaining why the problem happens, leaves this part unfinished, even with words under the heading."
+      },
+      "contrast": {
+        "board": "A1",
+        "checkpoint": "justification",
+        "counts": {
+          "zh": "伞没地方放，他/她只好把湿伞塞进书包。课本被泡湿以后，有两次作业交不上。",
+          "en": "With nowhere to put the umbrella, they push it wet into their bag. Their textbooks got soaked, and twice they couldn't hand in their homework."
+        },
+        "does_not_count": {
+          "zh": "这个问题之所以会发生，是因为教室门口没有放伞的地方。",
+          "en": "This problem happens because there is nowhere by the classroom door to put umbrellas."
+        }
+      },
+      "boards": [
+        "A1"
+      ]
+    },
+    {
+      "id": "green_tick_is_teacher_verdict",
+      "title": {
+        "zh": "这一格变绿了，老师那边就一定没问题。",
+        "en": "A green tick means my teacher will accept it."
+      },
+      "why_wrong": {
+        "zh": "绿勾是本工具对照官方标准的判断，不是老师的。它只说明这一格要的那几样东西，从你写的字里找到了。写得够不够深入、有没有照老师要的样子写，本工具看不出来，它也会判错。",
+        "en": "A green tick is this tool's judgment against the official criteria, not your teacher's. It only means the things the part asks for were found in your writing. This tool doesn't see how deep the writing goes or whether it is set out the way your teacher wants, and it can be wrong."
+      },
+      "how_it_works": {
+        "zh": "A4 的「研究发现」看的是有没有两条具体的发现、每条写没写出来自哪项研究，查不了研究是不是真做过、数字是不是真的。A3 的「现有产品」也只看有没有写出两个产品的名字，不查它们是不是真的存在。",
+        "en": "A4 \"Research Findings\" looks for two specific findings, each with the research it came from. It has no way to check that the research really happened or that the numbers are real. A3 \"Existing Products\" likewise looks for two product names and doesn't check that the products really exist."
+      },
+      "contrast": {
+        "board": "A4",
+        "checkpoint": "findings",
+        "counts": {
+          "zh": "我问了 14 位骑车上学的同学，9 位说下雨天会把湿伞塞进书包。",
+          "en": "I asked 14 classmates who cycle to school, and 9 said they push wet umbrellas into their bags on rainy days."
+        },
+        "does_not_count": {
+          "zh": "根据研究，很多同学下雨天都没地方放伞。",
+          "en": "According to research, lots of students have nowhere to put umbrellas on rainy days."
+        }
+      },
+      "boards": [
+        "A3",
+        "A4"
+      ]
+    },
+    {
+      "id": "effort_equals_result",
+      "title": {
+        "zh": "我三天什么都不干，只做这一份作业，结果应该对得起花的时间。",
+        "en": "I spent three whole days on nothing but this, so it should pay off."
+      },
+      "why_wrong": {
+        "zh": "花的时间写不进作业里，读作业的人只看得到你写出来的东西。时间花在哪儿，比花了多久更要紧：同样三天，用来写清楚选这个设计的理由，和用来反复改颜色，留在纸面上的完全不一样。",
+        "en": "Time doesn't show on the page. Anyone reading your work only sees what is written there. Where the time goes matters more than how long it is: three days spent writing down why you chose a design leave something very different on the page from three days spent changing its colour."
+      },
+      "how_it_works": {
+        "zh": "B3 的「为什么选它」要两条以上选这个设计的理由，其中至少一条点出设计规格里的一条要求，说清这个设计怎么满足它。“我花了很多时间”“这是我最喜欢的”都不是这样的理由。",
+        "en": "B3 \"Why You Chose It\" asks for at least two reasons for choosing the design, and at least one has to name a requirement from your design specification and say how the design meets it. \"I spent a lot of time on it\" and \"it's my favourite\" are not reasons of that kind."
+      },
+      "contrast": {
+        "board": "B3",
+        "checkpoint": "selection",
+        "counts": {
+          "zh": "选构想二，因为规格要求整个盒子不超过 200 克，它只用一张 2 毫米的椴木板。",
+          "en": "I chose idea 2 because my specification says the whole box must weigh under 200 g, and it uses only one 2 mm sheet of basswood."
+        },
+        "does_not_count": {
+          "zh": "这个设计我花了整整三天，改了很多遍，是我最用心的一个，所以我选它。",
+          "en": "I spent three full days on this design and changed it many times. It's the one I put the most effort into, so I chose it."
+        }
+      },
+      "boards": [
+        "B3"
+      ]
+    },
+    {
+      "id": "done_is_shown",
+      "title": {
+        "zh": "东西我真的做了，看的人自然知道。",
+        "en": "I really made it, so it's obvious."
+      },
+      "why_wrong": {
+        "zh": "做出来和写出来是两回事。作品做得再用心，页面上没有文字说明用了什么、怎么做的、为什么这样做，读的人只能看到一张图。",
+        "en": "Making something and showing it are two different things. However much care went into it, if the page has no words saying what you used, how you made it and why, a reader only sees a picture."
+      },
+      "how_it_works": {
+        "zh": "本工具只读你打出来的字，草图、照片和画在图上的标注都读不到。B2 的「关键特征」要用文字写出构想的主要部分、材料或者怎么用，只写“见草图”不算；B4 的「制作要求」要写出材料或零件、工具或设备的名字，只写“见三视图”也不算。",
+        "en": "This tool reads only typed words. Sketches, photos and notes drawn on a picture are not read. B2 \"Key Features\" needs each idea's main parts, materials or use written in words, and \"see sketch\" alone doesn't count. B4 \"What You Need to Make It\" needs the materials or parts and the tools or equipment named, and \"see the drawing\" alone doesn't count either."
+      },
+      "contrast": {
+        "board": "B2",
+        "checkpoint": "features",
+        "counts": {
+          "zh": "构想一：盒身用 3 毫米椴木板，四个角开榫口拼起来，不用胶水。",
+          "en": "Idea 1: the box is 3 mm basswood, with slotted joints at the four corners, so no glue is needed."
+        },
+        "does_not_count": {
+          "zh": "构想一：见草图（材料和尺寸都标在图上了）。",
+          "en": "Idea 1: see sketch (materials and sizes are labelled on the drawing)."
+        }
+      },
+      "boards": [
+        "B2",
+        "B4"
+      ]
+    },
+    {
+      "id": "rating_is_analysis",
+      "title": {
+        "zh": "表格里每个产品都打了勾、给了星，就算分析过了。",
+        "en": "My table gives every product ticks and stars, so I've analysed them."
+      },
+      "why_wrong": {
+        "zh": "勾、叉、星和数字只表示你觉得它好不好，没说它哪个部分怎么起作用、为什么这样做。读的人看不出你的判断是从哪儿来的。",
+        "en": "Ticks, crosses, stars and numbers only show what you think of a product. They don't say how any part works or why it is built that way, so a reader can't see where your judgment comes from."
+      },
+      "how_it_works": {
+        "zh": "A3 的「主要特征」和「分析」、B2 的「关键特征」、B3 的「为什么选它」，都不把只有勾、叉、星或数字的格子算进去。勾旁边写了一句话，说一个部分怎么起作用，或者给出一条理由，看的就是那句话，勾本身不加也不减。",
+        "en": "A3 \"Main Features\" and \"Analysis\", B2 \"Key Features\" and B3 \"Why You Chose It\" don't count a cell that holds only ticks, crosses, stars or numbers. When a tick has a sentence next to it about how a part works, or a reason, that sentence is what counts, and the tick adds or takes away nothing."
+      },
+      "contrast": {
+        "board": "A3",
+        "checkpoint": "analysis",
+        "counts": {
+          "zh": "「山禾」T3 折叠凳的两条腿是交叉的铝管，所以收起来只有手掌那么厚，放得进书包侧袋。",
+          "en": "The Shanhe T3 folding stool has two crossed aluminium legs, so it folds down to the thickness of a hand and fits in a bag's side pocket."
+        },
+        "does_not_count": {
+          "zh": "「山禾」T3 折叠凳：外观四颗星，便携 ✓，结实 ✓。",
+          "en": "Shanhe T3 folding stool: looks, four stars; easy to carry ✓; strong ✓."
+        }
+      },
+      "boards": [
+        "A3",
+        "B2",
+        "B3"
+      ]
+    },
+    {
+      "id": "own_idea_as_existing_product",
+      "title": {
+        "zh": "我自己想出来的设计，也能算一个现有产品。",
+        "en": "My own design idea counts as one of the existing products."
+      },
+      "why_wrong": {
+        "zh": "现有产品是别人已经做出来的东西。你自己的想法还没做出来，拿它当现有产品，能拿来对照和借鉴的产品就少了一个。",
+        "en": "An existing product is something someone else has already made. Your own idea hasn't been made yet, so counting it as an existing product leaves you one product short to compare and learn from."
+      },
+      "how_it_works": {
+        "zh": "A3 的「现有产品」要两个或更多别人做的产品，每个写出名字（品牌、型号或者产品自己的名字）；把你自己的构想写进来，这一格还是没完成。反过来也一样：B2 的「几个不同的构想」要你自己想出的构想，别人已经做出来的产品不能算其中一个。",
+        "en": "A3 \"Existing Products\" needs two or more products made by others, each with its name (a brand, a model or the product's own name). With your own idea in the list, this part is still unfinished. It works the other way round too: B2 \"Different Design Ideas\" needs ideas of your own, and a product someone else has already made isn't one of them."
+      },
+      "contrast": {
+        "board": "A3",
+        "checkpoint": "products",
+        "counts": {
+          "zh": "现有产品二：「北岸」K7 铝合金折叠凳。",
+          "en": "Existing product 2: the Beian K7 aluminium folding stool."
+        },
+        "does_not_count": {
+          "zh": "现有产品二：我打算做的折叠凳，会比市面上的都轻。",
+          "en": "Existing product 2: the folding stool I'm going to make, lighter than any on the market."
+        }
+      },
+      "boards": [
+        "A3",
+        "B2"
+      ]
+    },
+    {
+      "id": "plan_equals_findings",
+      "title": {
+        "zh": "研究计划和研究发现是一回事，把调查结果放进计划里就行。",
+        "en": "A research plan and research findings are the same thing."
+      },
+      "why_wrong": {
+        "zh": "研究计划写的是你还要弄清什么、打算怎么去查；研究发现写的是已经查到了什么。一个在研究之前写，一个在研究之后写，放错了地方，两边都会缺东西。",
+        "en": "A research plan says what you still need to find out and how you'll find it out. Findings say what you have already found. One is written before the research and one after, so putting one in the other's place leaves both short."
+      },
+      "how_it_works": {
+        "zh": "A2 的「自己动手的研究」要你打算自己去做的研究，以及它会得到什么或问谁；已经做完的调查连同结果写进来，不算计划。A4 的「研究发现」正好相反：要两条已经查到的具体发现，每条写出来自哪项研究，只写打算去调查什么，还不算发现。",
+        "en": "A2 \"Primary Research\" needs research you will do yourself and what it will find out or who it will ask. A survey already done, written up with its results, is not a plan. A4 \"Research Findings\" is the reverse: it needs two specific things your research has already found, each with the research it came from, and saying what you will survey is not a finding yet."
+      },
+      "contrast": {
+        "board": "A2",
+        "checkpoint": "primary",
+        "counts": {
+          "zh": "我会在午饭时间问 12 位住校的同学，他们晚上把湿毛巾挂在哪儿。",
+          "en": "At lunchtime I'll ask 12 boarding students where they hang their wet towels at night."
+        },
+        "does_not_count": {
+          "zh": "调查结果：我问的 12 位住校同学，大多数把毛巾挂在床尾。",
+          "en": "Survey result: most of the 12 boarding students I asked hang their towels at the end of the bed."
+        }
+      },
+      "boards": [
+        "A2",
+        "A4"
+      ]
+    },
+    {
+      "id": "copied_facts_are_analysis",
+      "title": {
+        "zh": "从网上把资料抄下来放进去，就算分析了研究。",
+        "en": "Copying facts from a website into my work counts as analysis."
+      },
+      "why_wrong": {
+        "zh": "抄来的资料只说明你找到了它，没说明它和你的产品有什么关系。分析要回答的是：这条资料对你要做的东西意味着什么。",
+        "en": "A copied passage only shows that you found it. It doesn't say what it has to do with your product. Analysis answers one question: what does this mean for the thing you are making?"
+      },
+      "how_it_works": {
+        "zh": "A4 的「对你的设计意味着什么」要至少一条研究发现连到你的设计上：产品因此要做到什么、要有什么、要避开什么，或者选哪种做法。一段照抄来的资料后面什么都没接，这一格还是没完成；只说这条资料很重要、很有用，也不算。",
+        "en": "A4 \"What It Means for Your Design\" needs at least one finding linked to your design: what your product must do, have or avoid because of it, or which option it leads you to choose. A copied passage with nothing after it leaves this part unfinished, and so does only calling the finding important or useful."
+      },
+      "contrast": {
+        "board": "A4",
+        "checkpoint": "analysis",
+        "counts": {
+          "zh": "调查里多数同学说书包侧袋只有 6 厘米宽，所以伞套的直径要控制在 6 厘米以内。",
+          "en": "Most classmates in my survey said their bag's side pocket is only 6 cm wide, so the umbrella sleeve has to stay under 6 cm across."
+        },
+        "does_not_count": {
+          "zh": "PVC 是一种常见的合成塑料，防水、耐腐蚀、价格低，被大量用在管道、雨衣和包装上。",
+          "en": "PVC is a common synthetic plastic. It is waterproof, resists corrosion and is cheap, so it is widely used in pipes, raincoats and packaging."
+        }
+      },
+      "boards": [
+        "A4"
+      ]
+    },
+    {
+      "id": "a1_same_as_a4",
+      "title": {
+        "zh": "A1 和 A4 写的几乎是同一件事，不懂为什么要分成两部分。",
+        "en": "A1 and A4 are almost the same, so I don't see why they're two parts."
+      },
+      "why_wrong": {
+        "zh": "A1 讲的是问题：谁遇到了什么困难，为什么值得解决。A4 讲的是解决：做完研究以后，你打算设计什么、它怎么解决这个问题。把 A1 的问题再写一遍放进 A4，A4 要的那一半就空着。",
+        "en": "A1 is about the problem: who has what difficulty, and why it is worth solving. A4 is about the solution: after your research, what you plan to design and how it solves that problem. Writing the A1 problem again in A4 leaves A4's half empty."
+      },
+      "how_it_works": {
+        "zh": "A1 的「问题陈述」写的是使用者现在的处境里哪件事出了问题。A4 的「打算怎么解决问题」写的是你打算设计什么，以及它大致怎么解决问题；只把问题、使用者或需求重新描述一遍，这一格还是没完成。",
+        "en": "A1 \"Problem Statement\" says what is going wrong in your user's situation today. A4 \"How You'll Solve the Problem\" says what you plan to design and roughly how it solves the problem. Describing the problem, the user or the need again leaves this part unfinished."
+      },
+      "contrast": {
+        "board": "A4",
+        "checkpoint": "brief",
+        "counts": {
+          "zh": "我要做一个挂在书包侧面的伞套，伞收起来直接插进去，水从底部的小孔流走，不会弄湿课本。",
+          "en": "I'll make an umbrella sleeve that hangs on the side of a school bag. The closed umbrella goes straight in, and water drains out of small holes at the bottom, so the books stay dry."
+        },
+        "does_not_count": {
+          "zh": "下雨天同学们只能把湿伞塞进书包，课本经常被弄湿。",
+          "en": "On rainy days classmates have to push wet umbrellas into their bags, and their textbooks often get wet."
+        }
+      },
+      "boards": [
+        "A1",
+        "A4"
+      ]
+    },
+    {
+      "id": "spec_table_is_testing",
+      "title": {
+        "zh": "把设计规格表贴上去，测试方法和评价就都有了。",
+        "en": "Pasting my specification table in covers testing and evaluation."
+      },
+      "why_wrong": {
+        "zh": "规格表只写了产品要达到什么，没写你怎么去测、测出来是什么样、达到没有。这些要等你真的去测、去对照，才写得出来。",
+        "en": "A specification table only says what the product has to achieve. It doesn't say how you'll test it, what the tests found, or whether each requirement was met. Those come from actually testing and checking."
+      },
+      "how_it_works": {
+        "zh": "D1 的「测什么」「怎么测」「记下什么数据」和 D2 的「对照哪条规格」「测试结果」「达到没有」，都不把一张单独的规格表算进去：只贴规格表，这几格一格都没完成。D2 的「测试结果」还要每条规格测出来的结果，只写“我觉得够结实”不算。",
+        "en": "D1 \"What Each Test Checks\", \"How You'll Test\" and \"What You'll Record\", and D2 \"Which Specifications\", \"Test Results\" and \"Met or Not\", don't count a specification table on its own: with only the table pasted in, none of them is complete. D2 \"Test Results\" also needs what a test found for each item, and \"I think it is strong enough\" doesn't count."
+      },
+      "contrast": {
+        "board": "D2",
+        "checkpoint": "evidence",
+        "counts": {
+          "zh": "规格 3（挂钩要能挂住 1 公斤）：挂上 1 公斤的书包放了十分钟，挂钩没有变形。",
+          "en": "Specification 3 (the hook must hold 1 kg): a 1 kg bag hung on it for ten minutes, and the hook did not bend."
+        },
+        "does_not_count": {
+          "zh": "规格 3（挂钩要能挂住 1 公斤）：我觉得它够结实。",
+          "en": "Specification 3 (the hook must hold 1 kg): I think it is strong enough."
+        }
+      },
+      "boards": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "id": "next_time_is_a_change",
+      "title": {
+        "zh": "写上“下次我会怎么改”，就等于写了制作中的修改。",
+        "en": "Writing what I'd change next time is the same as writing the changes I made."
+      },
+      "why_wrong": {
+        "zh": "制作中的修改是你做的时候已经改了的地方，下次怎么改是还没发生的事。两样放在不同的部分，理由也来自不同的地方。",
+        "en": "Changes made while making are things you already changed as you built it. What you'd change next time hasn't happened yet. They belong in different parts, and their reasons come from different places."
+      },
+      "how_it_works": {
+        "zh": "C4 的「对设计的改动」要你做的时候对选定设计改了哪个部分、改成什么样，以及做的时候遇到了什么让你改；“下次我会……”不算，“为了更好”也不是理由。以后的改进放在 D3 的「改什么」和「为什么要改」，理由来自测试结果、没达到的规格、使用者的反馈，或者你看到的毛病。做的时候材料、时间或工具不够才换的，归 C4。",
+        "en": "C4 \"Changes to Your Design\" needs a part of your chosen design you changed while making it, what it became, and what happened during making that led to the change. \"Next time I would…\" doesn't count, and \"to make it better\" is not a reason. Later improvements go in D3 \"What to Improve\" and \"Why It Needs Improving\", with a reason from a test result, a specification not met, users' feedback or a fault you saw, while a change forced by running out of materials, time or tools during making belongs in C4."
+      },
+      "contrast": {
+        "board": "C4",
+        "checkpoint": "design_change",
+        "counts": {
+          "zh": "原设计用 3 毫米木板，试装时榫口太松，我改成了 4 毫米的板。",
+          "en": "The design used 3 mm board, but the joints were too loose when I test-fitted them, so I switched to 4 mm board."
+        },
+        "does_not_count": {
+          "zh": "下次我会把榫口做得更紧一点，让它更结实。",
+          "en": "Next time I would make the joints a bit tighter so it is stronger."
+        }
+      },
+      "boards": [
+        "C4",
+        "D3"
+      ]
+    },
+    {
+      "id": "adjectives_are_criteria",
+      "title": {
+        "zh": "写上“要好看、便宜、耐用”，成功标准就有了。",
+        "en": "Saying it must look good, be cheap and last long gives me my success criteria."
+      },
+      "why_wrong": {
+        "zh": "好看、便宜、耐用是愿望，产品做出来以后，没法查到底达到了没有。成功标准要写到能检验的程度：有数值、范围，或者写明怎么查。",
+        "en": "Looking good, being cheap and lasting long are wishes. Once the product is made, nobody has a way to check whether they were met. A success criterion has to be checkable: it gives a number or a range, or says how it will be checked."
+      },
+      "how_it_works": {
+        "zh": "B1 的「成功标准」要两条或更多成品要做到的要求，其中至少两条「能检验有没有做到」：写出数值、范围、上限，或者写明怎么查。只有形容词的要求不算进这两条，但也不会拖累别的要求。",
+        "en": "B1 \"Success Criteria\" needs two or more requirements for the finished product, and at least two of them must be checkable (\"how to check they're met\"): a number, a range or a limit, or how it will be checked. A requirement that is only an adjective doesn't count towards those two, and it doesn't count against the others either."
+      },
+      "contrast": {
+        "board": "B1",
+        "checkpoint": "criteria",
+        "counts": {
+          "zh": "价格：材料费不超过 40 元，按购物小票算。",
+          "en": "Cost: materials under 40 yuan, worked out from the receipts."
+        },
+        "does_not_count": {
+          "zh": "这个产品要好看、便宜、耐用，质量要好。",
+          "en": "The product must look good, be cheap, last long and be well made."
+        }
+      },
+      "boards": [
+        "B1"
+      ]
+    }
+  ]
+}

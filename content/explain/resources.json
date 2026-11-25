@@ -1,0 +1,277 @@
+{
+  "checked_on": "2026-11-26",
+  "letters": {
+    "A": {
+      "understand": [
+        {
+          "title": "Design in the MYP",
+          "url": "https://www.ibo.org/programmes/middle-years-programme/curriculum/design/",
+          "publisher": "International Baccalaureate (official)",
+          "line_zh": "IB 官方的 MYP Design 介绍页：设计循环（design cycle）怎样从探究和分析问题开始。",
+          "line_en": "The IB's own MYP Design page: how the design cycle starts with inquiring into and analysing a problem.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "MYP design (subject brief, PDF)",
+          "url": "https://www.ibo.org/globalassets/new-structure/brochures-and-infographics/pdfs/myp-brief_design_2015.pdf",
+          "publisher": "International Baccalaureate (official)",
+          "line_zh": "IB 官方的 MYP Design 课程简介（PDF，英文），几页纸讲这门课的整体安排。",
+          "line_en": "The IB's own short outline of the MYP Design course (PDF).",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "The Double Diamond",
+          "url": "https://www.designcouncil.org.uk/our-work/skills-learning/the-double-diamond/",
+          "publisher": "Design Council (UK)",
+          "line_zh": "英国设计委员会的双钻石模型：动手做之前，先弄清问题（Discover、Define 两步）。",
+          "line_en": "The UK Design Council's Double Diamond: getting the problem clear (Discover, Define) before making anything.",
+          "checked_on": "2026-11-26"
+        }
+      ],
+      "method": [
+        {
+          "title": "Personas Make Users Memorable",
+          "url": "https://www.nngroup.com/articles/persona/",
+          "publisher": "Nielsen Norman Group",
+          "line_zh": "Nielsen Norman Group 的文章：使用者画像（persona）是什么，为什么要以研究为依据。",
+          "line_en": "A Nielsen Norman Group article on what a persona is and why it should rest on research.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Research techniques (KS4, Y11)",
+          "url": "https://www.thenational.academy/teachers/programmes/design-technology-secondary-ks4/units/iterative-design-principles/lessons/research-techniques",
+          "publisher": "Oak National Academy (UK, free; Open Government Licence v3.0)",
+          "line_zh": "Oak 的一节课：设计过程里不同阶段适合用哪种研究方法（访谈使用者、研究现有产品等）。",
+          "line_en": "An Oak lesson on choosing a research technique for each stage of designing (interviewing users, looking at existing products and others).",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Why and how designers analyse products (KS4, Y10)",
+          "url": "https://www.thenational.academy/teachers/programmes/design-technology-secondary-ks4/units/product-analysis-encouraging-healthy-lifestyles/lessons/why-and-how-designers-analyse-products",
+          "publisher": "Oak National Academy (UK, free; Open Government Licence v3.0)",
+          "line_zh": "Oak 的一节课：设计师怎样分析现有产品，找出它的长处和能改进的地方。",
+          "line_en": "An Oak lesson on how designers analyse an existing product to find its strengths and what could be improved.",
+          "checked_on": "2026-11-26"
+        }
+      ],
+      "tool": [
+        {
+          "title": "How to use Google Forms",
+          "url": "https://support.google.com/docs/answer/6281888",
+          "publisher": "Google (official help)",
+          "line_zh": "Google 官方帮助：用 Google Forms 做问卷、发出去、看回收的回答。",
+          "line_en": "Google's own help page: making a survey in Google Forms, sending it and reading the responses.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Create a new form or quiz",
+          "url": "https://support.microsoft.com/en-us/forms/create-a-new-form-or-quiz",
+          "publisher": "Microsoft (official support)",
+          "line_zh": "Microsoft 官方帮助：一步一步在 Microsoft Forms 里建一份问卷。",
+          "line_en": "Microsoft's own help page: building a form in Microsoft Forms, step by step.",
+          "checked_on": "2026-11-26"
+        }
+      ]
+    },
+    "B": {
+      "understand": [
+        {
+          "title": "Design in the MYP",
+          "url": "https://www.ibo.org/programmes/middle-years-programme/curriculum/design/",
+          "publisher": "International Baccalaureate (official)",
+          "line_zh": "IB 官方的 MYP Design 介绍页：设计循环里怎样提出可行的方案。",
+          "line_en": "The IB's own MYP Design page: where developing feasible solutions sits in the design cycle.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "MYP design (subject brief, PDF)",
+          "url": "https://www.ibo.org/globalassets/new-structure/brochures-and-infographics/pdfs/myp-brief_design_2015.pdf",
+          "publisher": "International Baccalaureate (official)",
+          "line_zh": "IB 官方的 MYP Design 课程简介（PDF，英文），几页纸讲这门课的整体安排。",
+          "line_en": "The IB's own short outline of the MYP Design course (PDF).",
+          "checked_on": "2026-11-26"
+        }
+      ],
+      "method": [
+        {
+          "title": "Design specification (KS4, Y11)",
+          "url": "https://www.thenational.academy/teachers/programmes/design-technology-secondary-ks4/units/designing-and-making-principles/lessons/design-specification",
+          "publisher": "Oak National Academy (UK, free; Open Government Licence v3.0)",
+          "line_zh": "Oak 的一节课：设计规格（design specification）是什么、写哪几方面、为什么要写。",
+          "line_en": "An Oak lesson on what a design specification is, what it covers and why designers write one.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Communicate ideas (KS4, Y11)",
+          "url": "https://www.thenational.academy/teachers/programmes/design-technology-secondary-ks4/units/iterative-design-principles/lessons/communicate-ideas",
+          "publisher": "Oak National Academy (UK, free; Open Government Licence v3.0)",
+          "line_zh": "Oak 的一节课：怎样选合适的方式把设计构想表达出来，让别人看得懂。",
+          "line_en": "An Oak lesson on choosing a way to communicate design ideas so other people understand them.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Draw orthographic projections (KS3, Y7)",
+          "url": "https://www.thenational.academy/teachers/programmes/design-technology-secondary-ks3/units/communication/lessons/draw-orthographic-projections",
+          "publisher": "Oak National Academy (UK, free; Open Government Licence v3.0)",
+          "line_zh": "Oak 的一节课：画正投影图（三视图），规划图常用的一种画法。",
+          "line_en": "An Oak lesson on drawing orthographic projections, a common kind of planning drawing.",
+          "checked_on": "2026-11-26"
+        }
+      ],
+      "tool": [
+        {
+          "title": "Learn how to use Tinkercad",
+          "url": "https://www.tinkercad.com/learn",
+          "publisher": "Autodesk Tinkercad (official)",
+          "line_zh": "Tinkercad 官方学习中心：从放置、移动、对齐这些基本操作学起，在浏览器里做三维模型。",
+          "line_en": "Tinkercad's own learning centre: 3D modelling in the browser, starting from placing, moving and aligning shapes.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Fusion Quick Start Guide",
+          "url": "https://www.autodesk.com/learn/ondemand/curated/fusion-quick-start-guide",
+          "publisher": "Autodesk (official)",
+          "line_zh": "Autodesk 官方的 Fusion 入门教程：界面、草图、拉伸这些第一步，可以拿来画构想和规划图。",
+          "line_en": "Autodesk's own Fusion quick start: the interface, sketches and extrusions, the first steps for modelling ideas and planning drawings.",
+          "checked_on": "2026-11-26"
+        }
+      ]
+    },
+    "C": {
+      "understand": [
+        {
+          "title": "Design in the MYP",
+          "url": "https://www.ibo.org/programmes/middle-years-programme/curriculum/design/",
+          "publisher": "International Baccalaureate (official)",
+          "line_zh": "IB 官方的 MYP Design 介绍页：设计循环里怎样做出方案。",
+          "line_en": "The IB's own MYP Design page: where creating the solution sits in the design cycle.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "MYP design (subject brief, PDF)",
+          "url": "https://www.ibo.org/globalassets/new-structure/brochures-and-infographics/pdfs/myp-brief_design_2015.pdf",
+          "publisher": "International Baccalaureate (official)",
+          "line_zh": "IB 官方的 MYP Design 课程简介（PDF，英文），几页纸讲这门课的整体安排。",
+          "line_en": "The IB's own short outline of the MYP Design course (PDF).",
+          "checked_on": "2026-11-26"
+        }
+      ],
+      "method": [
+        {
+          "title": "Planning manufacture (KS4, Y11)",
+          "url": "https://www.thenational.academy/teachers/programmes/design-technology-secondary-ks4/units/iterative-design-principles/lessons/planning-manufacture",
+          "publisher": "Oak National Academy (UK, free; Open Government Licence v3.0)",
+          "line_zh": "Oak 的一节课：把制作拆成一步一步的计划，写成表格、流程图或甘特图。",
+          "line_en": "An Oak lesson on turning the making into a step-by-step plan, as a table, a flow chart or a Gantt chart.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Time planning: polymers and timbers (KS4, Y10)",
+          "url": "https://www.thenational.academy/teachers/programmes/design-technology-secondary-ks4/units/iterative-design-nature-4775/lessons/time-planning-polymers-and-timbers",
+          "publisher": "Oak National Academy (UK, free; Open Government Licence v3.0)",
+          "line_zh": "Oak 的一节课：用时间线和甘特图排制作的各个阶段。",
+          "line_en": "An Oak lesson on using a timeline and a Gantt chart to schedule the stages of making.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Testing and modifications: textiles (KS4, Y10)",
+          "url": "https://www.thenational.academy/teachers/programmes/design-technology-secondary-ks4/units/iterative-design-nature-4777/lessons/testing-and-modifications-textiles",
+          "publisher": "Oak National Academy (UK, free; Open Government Licence v3.0)",
+          "line_zh": "Oak 的一节课：测试做出来的样品，并说明每一处修改的理由。",
+          "line_en": "An Oak lesson on testing a made prototype and giving a reason for each change.",
+          "checked_on": "2026-11-26"
+        }
+      ],
+      "tool": [
+        {
+          "title": "Fusion Quick Start Guide",
+          "url": "https://www.autodesk.com/learn/ondemand/curated/fusion-quick-start-guide",
+          "publisher": "Autodesk (official)",
+          "line_zh": "Autodesk 官方的 Fusion 入门教程：界面、显示设置、草图、拉伸，一节一节学。",
+          "line_en": "Autodesk's own Fusion quick start: the interface, display settings, sketches and extrusions, one short tutorial at a time.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Learn Fusion for CAD in 90 minutes",
+          "url": "https://www.autodesk.com/learn/ondemand/course/learn-fusion-for-cad-in-90-minutes",
+          "publisher": "Autodesk (official)",
+          "line_zh": "Autodesk 官方的 Fusion 入门课（约 90 分钟）：做零件、装配、出一张工程图和一张渲染图，渲染图可以用来展示成品。",
+          "line_en": "Autodesk's own 90-minute Fusion course: parts, an assembly, a basic drawing and a rendered image, which can show your finished product.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Present your data in a Gantt chart in Excel",
+          "url": "https://support.microsoft.com/en-us/office/present-your-data-in-a-gantt-chart-in-excel-f8910ab4-ceda-4521-8207-f0fb34d9e2b6",
+          "publisher": "Microsoft (official support)",
+          "line_zh": "Microsoft 官方帮助：在 Excel 里做甘特图，把制作计划的每一步排上时间。",
+          "line_en": "Microsoft's own help page: making a Gantt chart in Excel to put each step of a plan on a timeline.",
+          "checked_on": "2026-11-26"
+        }
+      ]
+    },
+    "D": {
+      "understand": [
+        {
+          "title": "Design in the MYP",
+          "url": "https://www.ibo.org/programmes/middle-years-programme/curriculum/design/",
+          "publisher": "International Baccalaureate (official)",
+          "line_zh": "IB 官方的 MYP Design 介绍页：设计循环里怎样测试和评价做出来的产品。",
+          "line_en": "The IB's own MYP Design page: where testing and evaluating what you made sits in the design cycle.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "MYP design (subject brief, PDF)",
+          "url": "https://www.ibo.org/globalassets/new-structure/brochures-and-infographics/pdfs/myp-brief_design_2015.pdf",
+          "publisher": "International Baccalaureate (official)",
+          "line_zh": "IB 官方的 MYP Design 课程简介（PDF，英文），几页纸讲这门课的整体安排。",
+          "line_en": "The IB's own short outline of the MYP Design course (PDF).",
+          "checked_on": "2026-11-26"
+        }
+      ],
+      "method": [
+        {
+          "title": "Usability (User) Testing 101",
+          "url": "https://www.nngroup.com/articles/usability-testing-101/",
+          "publisher": "Nielsen Norman Group",
+          "line_zh": "Nielsen Norman Group 的文章：让使用者照真实任务用一遍产品，边看边记，从中找出问题。",
+          "line_en": "A Nielsen Norman Group article on watching users carry out realistic tasks with a product and noting what goes wrong.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Testing (KS4, Y11)",
+          "url": "https://www.thenational.academy/teachers/programmes/design-technology-secondary-ks4/units/iterative-design-principles/lessons/testing",
+          "publisher": "Oak National Academy (UK, free; Open Government Licence v3.0)",
+          "line_zh": "Oak 的一节课：对照设计要求，用不同方法测试样品。",
+          "line_en": "An Oak lesson on testing a prototype against its design requirements in different ways.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Evaluation and modifications (KS4, Y11)",
+          "url": "https://www.thenational.academy/teachers/programmes/design-technology-secondary-ks4/units/iterative-design-principles/lessons/evaluation-and-modifications",
+          "publisher": "Oak National Academy (UK, free; Open Government Licence v3.0)",
+          "line_zh": "Oak 的一节课：根据测试结果评价产品，再定下有理由的改进。",
+          "line_en": "An Oak lesson on evaluating a product from its test results and deciding on improvements with reasons.",
+          "checked_on": "2026-11-26"
+        }
+      ],
+      "tool": [
+        {
+          "title": "How to use Google Forms",
+          "url": "https://support.google.com/docs/answer/6281888",
+          "publisher": "Google (official help)",
+          "line_zh": "Google 官方帮助：用 Google Forms 做问卷、发出去、看回收的回答。",
+          "line_en": "Google's own help page: making a survey in Google Forms, sending it and reading the responses.",
+          "checked_on": "2026-11-26"
+        },
+        {
+          "title": "Create a new form or quiz",
+          "url": "https://support.microsoft.com/en-us/forms/create-a-new-form-or-quiz",
+          "publisher": "Microsoft (official support)",
+          "line_zh": "Microsoft 官方帮助：一步一步在 Microsoft Forms 里建一份问卷。",
+          "line_en": "Microsoft's own help page: building a form in Microsoft Forms, step by step.",
+          "checked_on": "2026-11-26"
+        }
+      ]
+    }
+  }
+}

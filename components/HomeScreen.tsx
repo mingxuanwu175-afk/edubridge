@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { loadSession, sessionKeyFor, type Lang } from "@/hooks/useQuickCheck";
-import { boardHref, languageHref, portfolioHref } from "@/lib/boards";
+import { boardHref, explainHref, languageHref, misconceptionsHref, portfolioHref } from "@/lib/boards";
 import {
   LAST_BOARD_KEY,
   boardState,
@@ -97,6 +97,9 @@ export function HomeScreen({ chrome, initialLang }: { chrome: HomeChrome; initia
         <header>
           <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 text-balance sm:text-[28px] dark:text-neutral-50">{c.title}</h1>
           <p className="mt-1.5 text-[15px] leading-relaxed text-neutral-500">{c.subtitle}</p>
+          <a href={misconceptionsHref(lang)} className="mt-2 inline-block text-sm text-blue-700 underline-offset-2 hover:underline dark:text-blue-400">
+            {ui.explain.misconceptions_link}
+          </a>
         </header>
 
         {resume && (
@@ -150,7 +153,7 @@ export function HomeScreen({ chrome, initialLang }: { chrome: HomeChrome; initia
               {chrome.boards
                 .filter((b) => b.letter === letter)
                 .map((b) => (
-                  <Row key={b.id} board={b} state={states[b.id]} lang={lang} copy={c} progressTemplate={ui.progressTemplate} />
+                  <Row key={b.id} board={b} state={states[b.id]} lang={lang} copy={c} progressTemplate={ui.progressTemplate} explainLabel={ui.explain.row_link} />
                 ))}
             </div>
           </section>
@@ -171,14 +174,26 @@ function Row({
   lang,
   copy,
   progressTemplate,
+  explainLabel,
 }: {
   board: HomeBoardVM;
   state: BoardState;
   lang: Lang;
   copy: HomeChrome["en"]["copy"];
   progressTemplate: string;
+  explainLabel: string;
 }) {
   const name = board.name[lang];
+  // the explain-pages order: every row, the three unchecked ones included, carries a small
+  // link to its explain page. It sits above the row's own stretched link, so links never nest.
+  const explain = (
+    <a
+      href={explainHref(board.id, lang)}
+      className="relative z-10 col-start-2 justify-self-start text-xs text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+    >
+      {explainLabel}
+    </a>
+  );
   if (!board.checked) {
     return (
       <div className={`${rowBase} bg-neutral-50 dark:bg-neutral-900`}>
@@ -186,6 +201,7 @@ function Row({
         <span className="min-w-0 text-[15px] leading-snug text-neutral-400">{name}</span>
         <span className="col-start-2 text-xs text-neutral-500">{copy.off_note}</span>
         <span className="col-start-2 text-xs text-neutral-400 sm:col-start-3 sm:row-span-2 sm:row-start-1">{copy.off_tag}</span>
+        {explain}
       </div>
     );
   }
@@ -193,11 +209,8 @@ function Row({
   const count = state.scanned ? fillTemplate(progressTemplate, { satisfied: String(state.satisfied), total: String(state.total) }) : "";
   const label = `${board.id} ${name}${count ? `, ${count}` : ""}`;
   return (
-    <a
-      href={boardHref(board.id, lang)}
-      aria-label={label}
-      className={`${rowBase} hover:bg-neutral-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600 dark:hover:bg-neutral-900`}
-    >
+    <div className={`${rowBase} relative hover:bg-neutral-50 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-blue-600 dark:hover:bg-neutral-900`}>
+      <a href={boardHref(board.id, lang)} aria-label={label} className="absolute inset-0 focus:outline-none" />
       <span aria-hidden="true" className="text-[15px] font-semibold text-neutral-500">
         {board.id}
       </span>
@@ -218,6 +231,7 @@ function Row({
       >
         {copy[`action_${rowAction(state)}` as const]}
       </span>
-    </a>
+      {explain}
+    </div>
   );
 }

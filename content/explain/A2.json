@@ -1,0 +1,155 @@
+{
+  "id": "A2",
+  "checked": true,
+  "top_en": "Identify and prioritize the primary and secondary research needed to develop a solution to the problem.",
+  "zh": {
+    "intro": [
+      "这一部分要你写一份研究计划。",
+      "计划里写清：为了设计你的产品，还要弄清哪些事；打算自己动手去做，还是去查资料；每个答案拿来做什么；哪项研究先做、哪项更要紧。",
+      "这里写的是打算做的研究，不是已经得到的结果。",
+      "研究计划写成表格还是几段话都行。"
+    ],
+    "terms": [
+      {
+        "term": "identify（指出）",
+        "def": "从几种可能里给出答案；认出一件能把它和别的区分开的事实或特点，简短说出来。在这一部分：说出为了设计你的产品，还要弄清哪些事。"
+      },
+      {
+        "term": "prioritize（排出轻重）",
+        "def": "说出哪个相对更重要，或者排出先后顺序。在这一部分：分出哪项研究先做、哪项更要紧。"
+      },
+      {
+        "term": "construct（构建）",
+        "def": "把信息用图表或有条理的形式摆出来。计划摆成什么样子，本工具不查。"
+      },
+      {
+        "term": "state（说出）",
+        "def": "给出一个具体的名称、数值或简短的回答，不用解释，也不用计算。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。"
+      }
+    ],
+    "items": [
+      {
+        "title": "要弄清什么问题",
+        "body": "「两件要弄清的事」：至少两件你现在还不知道、要靠研究去弄清的事，都和设计你的产品有关。写成问句或者要研究的话题都行。问题旁边写了答案，问题照样算。这些不算要弄清的事：你自己就能拍板的选择（写成问句的设计决定）；产品要满足的要求；已经查到的答案；跟你的产品、使用者、使用情况都没关系的通用问题；只有表头、页面标题或模板上印好的栏目名。只写出一件，还不够。"
+      },
+      {
+        "title": "自己动手的研究",
+        "body": "一手研究（primary research）是你自己去做、亲自拿到新信息的研究。「自己去做的研究」：一项你打算亲自做的研究活动。「会得到什么或问谁」：要测什么、要问谁，或者要数什么，写出一样就行；同一行或同一句里的研究问题也算。只写一个“Primary”标签，不算你自己去做的研究。本工具看的是你要做什么，不看标签：写在“Secondary”下面、其实是你自己去做的，也算在这一项里。已经做完、连结果一起写出来的，不算计划。只列问卷的题目，没写要做什么研究、要拿它弄清什么，也不算。"
+      },
+      {
+        "title": "查资料",
+        "body": "二手研究（secondary research）是去查别人已经整理好的资料。「去哪类资料里查」：写出资料的种类。只写“Secondary”标签，或者“research into”这种泛泛的说法，不算写出了资料的种类。「要查的内容」：要从资料里查到什么；同一项里的研究问题也算。已经查到的事实、数字、结论是结果，不算要查的内容。照抄来的“要用几个来源”这类要求，也不算。"
+      },
+      {
+        "title": "为什么需要这个答案",
+        "body": "「答案的用处」：计划要找的某个答案，在设计你的产品时拿来做什么。它可以帮你定下产品的哪一样（一个功能、一个尺寸或一个数量），帮你在几种做法里选出或排除哪一种，或者帮你解决问题的哪一部分。这些不算答案的用处：只说答案很重要、很有用；用在生意上或者别的项目上；“研究显示了这样，所以产品要做成那样”这种拿已有结果来说的话；为什么选这种研究方法。"
+      },
+      {
+        "title": "哪个先做",
+        "body": "「先后或轻重」：至少两项研究分得出先后或轻重（排了名次、写明了顺序，或者标了不一样的重要程度）。不用写理由。这些还不够：每一项都标了同一个重要程度，又没写顺序；只有一项研究，没有能比的；只有行号，没说那是先后；只给模板上印好的栏目名排了先后，却没有你自己的研究项。表格里留着一栏“优先级”却什么都没填，不算。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "贴进来的是没填的模板",
+        "body": "看起来像这样：只有表头“Research question | Primary or secondary | Priority”，下面空着；或者把官方标准的句子当成标题；或者把老师的说明“Use at least three sources”抄进了表格。为什么不算：这些字原本就印在模板、任务单或官方标准上，不是你写的研究计划。模板、任务单或官方标准里原有的字，不算任何一个检查点的内容。"
+      },
+      {
+        "title": "写的是已经得到的结果，不是打算做的研究",
+        "body": "看起来像这样：“问卷结果：大部分同学说水壶放在书包里会漏水。”为什么不算：这是做完研究以后的结果。研究计划写的是还要去弄清的事和打算怎么弄清；结果放在 A4。研究问题旁边顺手写了答案的，问题照样算，这一条说的是只剩结果的写法。"
+      },
+      {
+        "title": "把自己能定的选择或者产品要求写成研究问题",
+        "body": "看起来像这样：“我的水壶该用什么颜色？”或者“水壶必须放得进书包侧袋。”为什么不算：第一句是你自己就能拍板的设计决定，第二句是产品要满足的要求。两种都不需要靠研究去弄清，所以不算要弄清的事。"
+      },
+      {
+        "title": "抄来一串跟你的产品无关的通用问题",
+        "body": "看起来像这样：“使用者是谁？他们需要什么？预算是多少？”为什么不算：这些问题对哪个项目都一样，没有提到你的产品、你的使用者或使用情况，所以不算你要弄清的事。"
+      },
+      {
+        "title": "每一项都一样重要，或者只给栏目名排了先后",
+        "body": "看起来像这样：每一行的优先级都写“Important”；或者只写了“Materials: first, Function: second”，下面没有你自己的研究项。为什么不算：每一项都一样，就分不出先后或轻重；栏目名是模板印好的，不是你的研究。这两种都还不够。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "This part asks for a research plan.",
+      "It says what you still need to find out to design your product, whether you'll find it out yourself or look it up, what each answer is for, and which research comes first or matters more.",
+      "It's about research you plan to do, not results you already have.",
+      "A table or a few paragraphs both work."
+    ],
+    "terms": [
+      {
+        "term": "identify",
+        "def": "Give an answer from a number of possibilities, or recognize a fact or feature that sets something apart and state it briefly. In this part: say what you still need to find out to design your product."
+      },
+      {
+        "term": "prioritize",
+        "def": "Say which matters more, or put things in order of preference. In this part: show which research comes first or matters more."
+      },
+      {
+        "term": "construct",
+        "def": "Show information as a diagram or in a logical form. This tool doesn't check how your plan is laid out."
+      },
+      {
+        "term": "state",
+        "def": "Give a specific name, value or other short answer, with no explanation or calculation."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account."
+      }
+    ],
+    "items": [
+      {
+        "title": "Research Questions",
+        "body": "Two things to find out: at least two things you don't know yet and still need to find out through research, each needed for designing your product. Questions or topics to research both work. A question with its answer written next to it still counts. These don't count as things to find out: a choice that's yours to make (a design decision written as a question); a requirement your product has to meet; an answer already found; general questions that say nothing about your product, your user or where it's used; a table heading, a page title or a category name printed on the template. Only one thing to find out isn't enough."
+      },
+      {
+        "title": "Primary Research",
+        "body": "Primary research is research you do yourself to get new information first-hand. What you will do yourself: one research activity you plan to carry out yourself. What it will find out or who it will ask: what you'll measure or test, who you'll ask, or what you'll count. Any one is enough, and a research question in the same row or sentence counts too. A “Primary” label by itself doesn't count as research you'll do yourself. This tool goes by what you'll do, not by the label: an activity you'll carry out yourself counts here even if it sits under “Secondary”. An activity already done and written up with its results isn't a plan. Survey questions listed on their own, with no activity and nothing about what you'll use them to find out, don't count either."
+      },
+      {
+        "title": "Secondary Research",
+        "body": "Secondary research is looking things up in what other people have already put together. Where you will look it up: the kind of source you'll use. A “Secondary” label, or a general phrase like “research into”, doesn't name a kind of source. What you will look for: what you want to find in that source, and a research question in the same item counts too. A fact, a number or a conclusion you've already found is a result, not something to look for. A copied instruction about how many sources to use doesn't count either."
+      },
+      {
+        "title": "Why You Need the Answer",
+        "body": "What the answer is for: what an answer your plan is looking for will be used for in designing your product. It can help you decide something about the product (a feature, a size or an amount), choose or rule out an option, or solve a part of the problem. These don't count as a use: saying only that the answer is important or useful; a use for a business aim or another project; “the research showed this, so the product will be that”, which rests on a result you already have; a reason for choosing your research method."
+      },
+      {
+        "title": "What Comes First",
+        "body": "Which comes first or matters more: at least two pieces of research that differ in order or importance (a ranking, a stated order, or importance labels that differ). No reason is needed. These aren't enough: every item has the same importance label and no order is stated; there's only one piece of research, with nothing to compare it to; there are only row numbers, with nothing saying they're an order; only the category names printed on the template are put in order, with no research item of your own. A “Priority” column with nothing filled in doesn't count."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "An unfilled template pasted in",
+        "body": "It looks like: only the headings “Research question | Primary or secondary | Priority”, with nothing under them. Or a sentence from the official criteria used as a heading. Or the teacher's instruction “Use at least three sources” copied into a table cell. Why it doesn't count: these words were already on the template, the task sheet or the official criteria. They aren't your research plan, and wording from those places doesn't count for any checkpoint."
+      },
+      {
+        "title": "Results you already have, not research you plan to do",
+        "body": "It looks like: “Survey result: most classmates said their bottle leaks in their bag.” Why it doesn't count: that's what research found after it was done. A research plan says what you still need to find out and how you'll find it out; results belong in A4. A research question with its answer written next to it still counts. This one is about writing where only the result is left."
+      },
+      {
+        "title": "A choice that's yours to make, or a product requirement, written as research",
+        "body": "It looks like: “What colour should my bottle be?” Or: “The bottle must fit in a bag's side pocket.” Why it doesn't count: the first is a design decision that's yours to make, and the second is a requirement your product has to meet. Neither needs research to find out, so neither counts as something to find out."
+      },
+      {
+        "title": "A copied list of general questions",
+        "body": "It looks like: “Who is the user? What do they need? What is the budget?” Why it doesn't count: these questions are the same for any project. They don't mention your product, your user or where it's used, so they don't count as things you need to find out."
+      },
+      {
+        "title": "Every item equally important, or only the category names put in order",
+        "body": "It looks like: every row's priority says “Important”. Or only “Materials: first, Function: second”, with no research item of your own under them. Why it doesn't count: when every item is the same, nothing comes first or matters more. Category names are printed on the template, and they aren't your research. Neither is enough."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

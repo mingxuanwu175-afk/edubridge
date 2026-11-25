@@ -55,3 +55,13 @@ export function languageHref(currentSearch: string, next: "en" | "zh"): string {
 export function portfolioHref(lang: "en" | "zh"): string {
   return lang === "zh" ? "/portfolio?lang=zh" : "/portfolio";
 }
+
+/** A part's explain page (the explain-pages order): "/explain?board=A1", with "&lang=zh" in Chinese. */
+export function explainHref(board: string, lang: "en" | "zh"): string {
+  return lang === "zh" ? `/explain?board=${board}&lang=zh` : `/explain?board=${board}`;
+}
+
+/** The misconceptions page, optionally at one card ("#m-<id>"). */
+export function misconceptionsHref(lang: "en" | "zh", anchor?: string): string {
+  return `/explain/misconceptions${lang === "zh" ? "?lang=zh" : ""}${anchor ? `#m-${anchor}` : ""}`;
+}

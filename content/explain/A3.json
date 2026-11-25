@@ -1,0 +1,137 @@
+{
+  "id": "A3",
+  "checked": true,
+  "top_en": "Analyse a range of existing products that inspire a solution to the problem.",
+  "zh": {
+    "intro": [
+      "这一部分要你分析别人已经做出来的产品（现有产品），而且不止一个。",
+      "写清它们由哪些部分组成、这些部分怎么起作用、你从中看出了什么，以及你自己的产品要从中用上、改一改还是避开哪一点。",
+      "现有产品分析写成表格还是几段话都行。"
+    ],
+    "terms": [
+      {
+        "term": "analyse（分析）",
+        "def": "把东西拆开，找出它最主要的部分或结构：认出各个部分和它们之间的关系，再读懂这些信息，得出结论。在这一部分：拆开每个现有产品，说清它的部分怎么起作用，再得出结论。"
+      },
+      {
+        "term": "describe（描述）",
+        "def": "把一个情况、事件、规律或过程讲出来或画出来，讲到够细，别人能看明白。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。"
+      },
+      {
+        "term": "state（说出）",
+        "def": "给出一个具体的名称、数值或简短的回答，不用解释，也不用计算。"
+      }
+    ],
+    "items": [
+      {
+        "title": "现有产品",
+        "body": "「两个现有产品」：至少两个别人已经做出来的产品，每个都写出名字（品牌、型号或者产品自己的名字）。它们是同一类产品，或者做同一类事。产品是不是真的存在，本工具不核对。这些不算现有产品：只写产品的种类、没有名字（“市面上的台灯”）；你自己的设计想法，或者你正在做的产品；模板上空着的产品栏（“Product 1:”）。只写“我打算比较两个……”，那是研究计划，不是分析。"
+      },
+      {
+        "title": "主要特征",
+        "body": "「主要部分或功能」：至少两个现有产品，各自写出主要的组成部分，或者主要的功能（它能做什么）。部分可以连着材料、大小或形状一起写。每一条都要看得出是哪个产品的。这些不算：只打勾、打叉、打星，或者只写一个数字；价格，或者在哪儿卖；只有栏目名（“Function”“Materials”）。只写材料、大小、颜色或形状，没有部分或功能，还不够。"
+      },
+      {
+        "title": "分析",
+        "body": "「怎么起作用或为什么这样做」：至少两个现有产品，各把一个部分或特征，和它怎么起作用、给产品或使用者带来什么、或者为什么这样做连起来。只列出部件、没说它们怎么起作用，不算。「看出来的结论」：至少一次，对某个现有产品下一个判断（哪里好用、哪里不好用、适合什么情况，或者别的判断），并说出这个判断是从哪个部分、特征或表现看出来的。优点和缺点是一种写法，不是必须的。"
+      },
+      {
+        "title": "对方案的启发",
+        "body": "「给自己方案的用处」：至少一次写出，你自己的产品要从哪个现有产品的哪个部分或特征那里，用上、改一改，还是避开。写一条就够，不用每个产品都写，也不用把问题再写一遍。这些不算：只说喜欢某个产品、觉得它有启发、觉得它好；只写自己产品的设计决定，却跟分析过的产品连不上；只写现有产品的某个特征有用，没说你自己的产品拿它做什么。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "贴进来的是没填的模板",
+        "body": "看起来像这样：一张 ACCESS FM 或 SWOT 表，只有“Aesthetics / Cost / Customer / Environment / Size / Safety / Function / Materials”这些栏目名，格子里空着。为什么不算：栏目名看起来像在写特征和分析，其实是模板上原本就印好的字，不是你写的。模板、任务单或官方标准里原有的字，不算任何一个检查点的内容。"
+      },
+      {
+        "title": "只打了勾或打了星，没写部分和功能",
+        "body": "看起来像这样：“Comfort ✓  Price ✓  Looks ✓”，或者每个产品下面只有一排星星。为什么不算：打勾、打星是你对产品的评价，没说产品有哪些部分、能做什么，也没说为什么。评价旁边写了部分、功能或理由的，按写的那些字看；评价本身不算，也不扣。"
+      },
+      {
+        "title": "把自己的设计想法当成现有产品",
+        "body": "看起来像这样：“Product 2：我自己的想法，一盏灯颈能弯的台灯。”为什么不算：现有产品是别人已经做出来的东西。你自己的想法，或者你正在做的产品，写得再清楚也不算现有产品，它的部分和分析也不算现有产品的部分和分析。"
+      },
+      {
+        "title": "只分析了一个产品",
+        "body": "看起来像这样：整页只写了一个水壶，写得很完整。为什么不算：官方标准要分析不止一个产品，所以「现有产品」「主要特征」和「分析」里的「怎么起作用或为什么这样做」，都要两个或更多产品。只写一个，这几项还不够。你的任务如果只要求一个，这几行没绿不代表没做到任务要求。"
+      },
+      {
+        "title": "只说好、只说喜欢，没有依据",
+        "body": "看起来像这样：“它很好，也很好看。”或者“我喜欢这个水壶，它给了我启发。”为什么不算：第一句是判断，但没说是从哪个部分或表现看出来的，所以不算结论。第二句只说喜欢、有启发，没说你自己的产品要用上、改一改还是避开它的哪一点，所以不算启发。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "This part asks you to analyse products other people have already made (existing products), and more than one of them.",
+      "Write what they're made of, how those parts work, what you conclude from that, and what your own product will use, change or avoid from them.",
+      "A table or a few paragraphs both work."
+    ],
+    "terms": [
+      {
+        "term": "analyse",
+        "def": "Break something down to bring out its main parts or structure: find the parts and how they connect, then work out what the information tells you, to reach a conclusion. In this part: break each existing product down, say how its parts work, and reach a conclusion."
+      },
+      {
+        "term": "describe",
+        "def": "Give an account or picture of a situation, event, pattern or process, with enough detail to follow."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account."
+      },
+      {
+        "term": "state",
+        "def": "Give a specific name, value or other short answer, with no explanation or calculation."
+      }
+    ],
+    "items": [
+      {
+        "title": "Existing Products",
+        "body": "Two existing products: at least two products other people have already made, each with its name (a brand, a model or the product's own name). They're the same kind of product, or they do the same kind of job. This tool doesn't check whether a product really exists. These don't count as existing products: a kind of product with no name (“desk lamps on the market”); your own design idea, or the product you're making; an empty product slot on a template (“Product 1:”). “I will compare two…” is a research plan, not an analysis."
+      },
+      {
+        "title": "Main Features",
+        "body": "Each product's main parts or functions: for at least two existing products, the main parts each one has, or the main things it does. A part can come with its material, size or shape. Each one has to show which product it belongs to. These don't count: only ticks, crosses, stars or a number; a price, or where it's sold; a category name on its own (“Function”, “Materials”). Only a material, size, colour or shape, with no part or function, isn't enough."
+      },
+      {
+        "title": "Analysis",
+        "body": "How a part works or why it's built that way: for at least two existing products, a part or feature linked to how it works, what it does for the product or its user, or why it's made that way. A list of parts with nothing about how they work doesn't count. The conclusion you reach: at least once, a judgment about an existing product (what works well, what doesn't, what it suits, or another judgment), together with the part, feature or behaviour it comes from. Strengths and weaknesses are one way to write it, and they aren't required."
+      },
+      {
+        "title": "Inspiration for Your Design",
+        "body": "What your product takes from it: at least once, which part or feature of which existing product your own product will use, change or avoid. One is enough. It isn't needed for every product, and you don't need to write the problem out again. These don't count: saying only that you like a product, find it inspiring or think it's good; a design decision for your own product that isn't linked to a product you analysed; a feature of an existing product called useful, with nothing about what your own product will do with it."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "An unfilled template pasted in",
+        "body": "It looks like: an ACCESS FM or SWOT table with only the category names “Aesthetics / Cost / Customer / Environment / Size / Safety / Function / Materials” and empty boxes. Why it doesn't count: the category names look like features and analysis, but they were already printed on the template. You didn't write them, and wording from a template, a task sheet or the official criteria doesn't count for any checkpoint."
+      },
+      {
+        "title": "Only ticks or stars, with no parts or functions",
+        "body": "It looks like: “Comfort ✓  Price ✓  Looks ✓”, or a row of stars under each product. Why it doesn't count: ticks and stars are your rating of the product. They don't say what parts it has, what it does, or why. When a part, a function or a reason is written next to a rating, those words are what's checked. The rating itself neither counts nor counts against you."
+      },
+      {
+        "title": "Your own design idea written as an existing product",
+        "body": "It looks like: “Product 2: my own idea, a lamp with a bendable neck.” Why it doesn't count: an existing product is one someone else has already made. Your own idea, or the product you're making, isn't one, however clearly it's written. Its parts and analysis don't count as an existing product's either."
+      },
+      {
+        "title": "Only one product analysed",
+        "body": "It looks like: a whole page about one water bottle, written in full. Why it doesn't count: the official criteria ask you to analyse more than one product, so Existing Products, Main Features and the “how a part works or why it's built that way” part of Analysis all need two or more products. With only one, these aren't enough. If your task asks for only one, rows that don't turn green here don't mean you've missed what your task asks for."
+      },
+      {
+        "title": "“Good” or “I like it”, with nothing behind it",
+        "body": "It looks like: “It is good and it looks nice.” Or: “I like the bottle. It inspires me.” Why it doesn't count: the first is a judgment, but it doesn't say which part or behaviour it comes from, so it isn't a conclusion. The second only says you like it and it inspires you. It doesn't say what your own product will use, change or avoid from it, so it isn't inspiration."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

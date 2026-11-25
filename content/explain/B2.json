@@ -1,0 +1,133 @@
+{
+  "id": "B2",
+  "checked": true,
+  "top_en": "Develop a range of feasible design ideas which can be correctly interpreted by others.",
+  "zh": {
+    "intro": [
+      "设计构想（design ideas）是你动手做之前，为解决问题想出的几种不同的设计，后面要从中选一个来做。",
+      "这一部分要你想出一系列构想，而且要让别人看了能看懂。",
+      "每个构想都要可行（feasible）：在规定的时间里，用手边的工具和设施做得出来。",
+      "这一部分官方主要看草图和效果图，本工具不看图，只读你打出来的字。",
+      "画在草图上的标注读不到；想让标注也算进来，把标注的文字另外打出来贴进来。"
+    ],
+    "terms": [
+      {
+        "term": "develop（发展）",
+        "def": "一步一步改进、补充、展开，讲到够细，让它更完善、更有效。在这一部分：想出几个不同的构想，用文字说清每一个。"
+      },
+      {
+        "term": "present（呈现）",
+        "def": "拿出来给人看、观察、检查或者考虑。"
+      },
+      {
+        "term": "explain（解释）",
+        "def": "讲到够细，并且说出理由或原因。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。"
+      }
+    ],
+    "items": [
+      {
+        "title": "几个不同的构想",
+        "body": "「不同的设计构想」：至少两个你自己想出的构想，每个用文字说清它是什么，说到看得出它怎么解决问题（它的样子、怎么做成、怎么起作用）。几个构想解决问题的办法要不一样：形式、结构或工作方式不同。只差颜色、图案、装饰或大小的几个构想，算一个。别人已经做出来的产品，不算你的构想。只有编号、图题或“见草图”，不算说清了构想。"
+      },
+      {
+        "title": "关键特征",
+        "body": "「构想的关键特征」：至少两个构想，各写出关键特征（由哪些主要部分组成、用什么材料，或者怎么用、怎么起作用）。每个构想写到一样就够。只写高低、打勾、星级，或者只夸构想，不算关键特征。"
+      },
+      {
+        "title": "为什么做得出来",
+        "body": "「做得出来的依据」：写出你的构想靠什么做得出来（有多少时间，有哪些工具、机器、材料或设施，或者你会哪些技能）。写到其中一样就够。这条依据要管到至少两个构想：一句话说全部构想也行，分开给两个构想各说一句也行。只说“可行”、没给依据，还不够。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "只有编号、图题或“见草图”",
+        "body": "看起来像这样：“构想 1：见草图。”为什么不算：本工具只读打出来的字，画在图上的东西读不到。光有编号或图题，不算说清了构想是什么。"
+      },
+      {
+        "title": "只换了颜色或大小",
+        "body": "看起来像这样：“构想 2 和构想 1 一样，只是换成蓝色，再做大一点。”为什么不算：只差颜色、图案或大小的几个构想，只算一个构想。"
+      },
+      {
+        "title": "只写了最后选定的那一个",
+        "body": "看起来像这样：“我的最终设计：一个用木板做成、能折起来的架子。”（整段只写了这一个）为什么不算：这一部分要的是一系列构想。只写一个，哪怕是最后选定的那个，也不够两个。"
+      },
+      {
+        "title": "只写高低，或者只夸",
+        "body": "看起来像这样：“构想 1：成本 ✓，结实 ✗，外观 ★★★。”或者“构想 2 很好看、很实用。”为什么不算：打勾、打叉、星级和夸奖，都说不出构想由哪些部分组成、用什么材料、怎么用，不算关键特征。"
+      },
+      {
+        "title": "只说“可行”",
+        "body": "看起来像这样：“这三个构想都是可行的。”为什么不算：要写出靠什么做得出来：时间、工具、材料或你会的技能。只给一个构想写了依据，也管不到一系列构想。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "Design ideas are the different designs you come up with to solve the problem, before you make anything. Later you choose one of them to make.",
+      "This part asks for a range of ideas that others can understand.",
+      "Each one has to be feasible: possible to make in the time given, with the tools and facilities you have.",
+      "This part is mostly judged on sketches and drawings, and this tool doesn't look at them. It reads only the words you type.",
+      "Notes drawn on your sketches can't be read. To have them checked, type their words in as well."
+    ],
+    "terms": [
+      {
+        "term": "develop",
+        "def": "Improve something step by step, add to it and expand it with enough detail to follow, until it's more advanced or works better. In this part: come up with several different ideas, and say each one in words."
+      },
+      {
+        "term": "present",
+        "def": "Put something forward for others to look at, observe, examine or think about."
+      },
+      {
+        "term": "explain",
+        "def": "Give an account with enough detail to follow, including the reasons or causes."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account."
+      }
+    ],
+    "items": [
+      {
+        "title": "Different Design Ideas",
+        "body": "Different design ideas: at least two ideas of your own, each said in words, enough to tell how it would solve the problem (its form, how it's built or how it works). The ideas need to solve the problem in different ways: a different form, structure or way of working. Ideas that differ only in colour, pattern, decoration or size count as one idea. A product someone else has already made isn't one of your ideas. A number, a caption or “see sketch” alone doesn't say what an idea is."
+      },
+      {
+        "title": "Key Features",
+        "body": "The ideas' key features: for at least two of your ideas, their key features (the main parts, what it's made of, or how it's used or works). One feature for each of the two ideas is enough. Only ratings, ticks or stars, or only praise, don't count as key features."
+      },
+      {
+        "title": "Why It Can Be Made",
+        "body": "Why they can be made: why your ideas can be made (the time you have, the tools, machines, materials or facilities you have, or skills you have). One of these is enough. The reason has to cover at least two ideas: one sentence about all of them works, and so do separate reasons for two of them. Saying only that they're feasible, with no reason, isn't enough."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "Only numbers, captions or “see sketch”",
+        "body": "It looks like: “Idea 1: see sketch.” Why it doesn't count: this tool reads only typed words, and anything drawn on a picture can't be read. A number or a caption alone doesn't say what an idea is."
+      },
+      {
+        "title": "Only a new colour or size",
+        "body": "It looks like: “Idea 2 is the same as Idea 1, just blue and a bit bigger.” Why it doesn't count: ideas that differ only in colour, pattern or size count as one idea."
+      },
+      {
+        "title": "Only the final chosen design",
+        "body": "It looks like: “My final design: a wooden shelf that folds up.” (and nothing else in this part) Why it doesn't count: this part asks for a range of ideas. One idea, even the one you chose in the end, isn't two."
+      },
+      {
+        "title": "Only ratings, or only praise",
+        "body": "It looks like: “Idea 1: cost ✓, strength ✗, looks ★★★.” Or: “Idea 2 looks nice and is very practical.” Why it doesn't count: ratings, ticks, stars and praise don't say what an idea's main parts are, what it's made of or how it's used, so they don't count as key features."
+      },
+      {
+        "title": "Only “feasible”",
+        "body": "It looks like: “All three ideas are feasible.” Why it doesn't count: it doesn't say what makes them possible to make (time, tools, materials or skills you have). A reason given for only one idea doesn't cover the range either."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

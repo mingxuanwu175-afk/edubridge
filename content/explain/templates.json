@@ -1,0 +1,1169 @@
+{
+  "parts": [
+    {
+      "id": "A1",
+      "title_zh": "A1 · 识别需求",
+      "title_en": "A1 · Identify a Need",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [],
+      "sections": [
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "用户画像（persona）",
+          "heading_en": "User Persona",
+          "hint_zh": "使用者是谁（一个人或一群人），以及他/她身上和你的产品有关的特征",
+          "hint_en": "Who your user is (one person or a group), and what they're like where it matters for your product",
+          "maps_to": [
+            "persona",
+            "sub:persona.named_user",
+            "sub:persona.distinguishing_attribute"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "问题陈述（Problem Statement）",
+          "heading_en": "Problem Statement",
+          "hint_zh": "哪件事出了问题，以及这件事落在使用者身上（写现在什么不行，不写打算做什么）",
+          "hint_en": "What's going wrong, and that it happens to your user (what fails now, not what you plan to make)",
+          "maps_to": [
+            "problem",
+            "sub:problem.stated_deficiency",
+            "sub:problem.attached_to_user"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "使用情境（Context）",
+          "heading_en": "Context",
+          "hint_zh": "这个问题在哪儿发生、什么时候发生",
+          "hint_en": "Where the problem happens, and when",
+          "maps_to": [
+            "context",
+            "sub:context.place",
+            "sub:context.occasion"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "必要性论证（Justification）",
+          "heading_en": "Justification",
+          "hint_zh": "不解决的代价，以及这个代价确实是这个问题造成的",
+          "hint_en": "What the problem costs your user if it stays, and how that cost comes from this problem",
+          "maps_to": [
+            "justification",
+            "sub:justification.consequence",
+            "sub:justification.linked_to_problem"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "支持性证据（Evidence）",
+          "heading_en": "Evidence",
+          "hint_zh": "能核实的来源（写清是谁、从哪儿来），以及这个来源显示问题正在发生",
+          "hint_en": "A source other people can check (who or where it comes from), and how it shows the problem happening",
+          "maps_to": [
+            "evidence",
+            "sub:evidence.checkable_source",
+            "sub:evidence.supports_problem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "title_zh": "A2 · 研究计划",
+      "title_en": "A2 · Research Plan",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 3,
+          "row_label_zh": "研究 {n}",
+          "row_label_en": "Research {n}",
+          "heading_zh": null,
+          "heading_en": null
+        }
+      ],
+      "sections": [
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "要弄清的事",
+          "heading_en": "What to find out",
+          "hint_zh": "和你的产品有关、要通过研究弄清的事（两件或更多，写成问句或话题都行）",
+          "hint_en": "Something about your product your research sets out to find out (two or more; questions or topics both work)",
+          "maps_to": [
+            "questions",
+            "sub:questions.two_unknowns"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "自己动手的研究（一手研究）",
+          "heading_en": "Primary research",
+          "hint_zh": "你自己去做的研究：做什么，以及它会得到什么或问谁",
+          "hint_en": "Research you'll do yourself: what you'll do, and what it will find out or who you'll ask",
+          "maps_to": [
+            "primary",
+            "sub:primary.method",
+            "sub:primary.what_or_who"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "查资料（二手研究）",
+          "heading_en": "Secondary research",
+          "hint_zh": "去哪一类资料里查，以及要从里面查到什么",
+          "hint_en": "Which kind of source you'll look in, and what you'll look for there",
+          "maps_to": [
+            "secondary",
+            "sub:secondary.source_type",
+            "sub:secondary.what_to_look_up"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "答案拿来做什么",
+          "heading_en": "What the answer is for",
+          "hint_zh": "这个答案帮你定下产品的哪一样、在几种做法里选出或排除哪一种，或者解决问题的哪一部分",
+          "hint_en": "What the answer helps you decide about your product, which option it helps you choose or drop, or which part of the problem it helps you solve",
+          "maps_to": [
+            "purpose",
+            "sub:purpose.use_for_solution"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "先后或轻重",
+          "heading_en": "Order or importance",
+          "hint_zh": "哪项先做、哪项后做，或者哪项更要紧",
+          "hint_en": "Which piece comes first or later, or which matters more",
+          "maps_to": [
+            "priority",
+            "sub:priority.order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "title_zh": "A3 · 分析现有产品",
+      "title_en": "A3 · Existing Products",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 3,
+          "row_label_zh": "产品 {n}",
+          "row_label_en": "Product {n}",
+          "heading_zh": null,
+          "heading_en": null
+        }
+      ],
+      "sections": [
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "现有产品",
+          "heading_en": "Existing product",
+          "hint_zh": "别人已经做出来、做同一类事的产品，写出名字（品牌、型号或产品自己的名字）",
+          "hint_en": "A product someone else has already made that does the same kind of job, by its name (a brand, a model or the product's own name)",
+          "maps_to": [
+            "products",
+            "sub:products.two_named"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "主要特征",
+          "heading_en": "Main features",
+          "hint_zh": "这个产品的主要部分或主要功能",
+          "hint_en": "This product's main parts or main functions",
+          "maps_to": [
+            "features",
+            "sub:features.main_features"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "怎么起作用或为什么这样做",
+          "heading_en": "How it works or why it's made that way",
+          "hint_zh": "这个产品的某个部分怎么起作用，或者为什么这样做",
+          "hint_en": "How a part of this product works, or why it's made that way",
+          "maps_to": [
+            "analysis",
+            "sub:analysis.how_or_why"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "看出来的结论",
+          "heading_en": "The conclusion you reach",
+          "hint_zh": "从上面的分析里得出的结论，以及它是从哪看出来的",
+          "hint_en": "A conclusion you reach from the analysis above, and what it comes from",
+          "maps_to": [
+            "analysis",
+            "sub:analysis.conclusion"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "对方案的启发",
+          "heading_en": "Inspiration for your design",
+          "hint_zh": "你的产品要用上、改一改还是避开哪个现有产品的哪一点（写出一条就够）",
+          "hint_en": "Which part or feature of which existing product your product will use, change or avoid (one is enough)",
+          "maps_to": [
+            "inspiration",
+            "sub:inspiration.use_for_solution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "title_zh": "A4 · Design Brief（设计说明）",
+      "title_en": "A4 · Design Brief",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 3,
+          "row_label_zh": "发现 {n}",
+          "row_label_en": "Finding {n}",
+          "heading_zh": null,
+          "heading_en": null
+        }
+      ],
+      "sections": [
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "研究发现",
+          "heading_en": "Research finding",
+          "hint_zh": "研究里得到的、和你的产品有关的一条具体发现（两条或更多）",
+          "hint_en": "One specific thing your research found that matters for your product (two or more)",
+          "maps_to": [
+            "findings",
+            "sub:findings.what_found"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "来自哪项研究",
+          "heading_en": "Which research it came from",
+          "hint_zh": "这条发现来自哪一项研究",
+          "hint_en": "Which piece of research this finding came from",
+          "maps_to": [
+            "findings",
+            "sub:findings.from_research"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "对你的设计意味着什么",
+          "heading_en": "What it means for your design",
+          "hint_zh": "这条发现让你的产品要做到什么、要有什么、要避开什么，或者让你选哪种做法",
+          "hint_en": "What this finding means your product needs to do, have or avoid, or which way of making it the finding leads you to",
+          "maps_to": [
+            "analysis",
+            "sub:analysis.what_it_means"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "打算怎么解决问题",
+          "heading_en": "How you'll solve the problem",
+          "hint_zh": "你打算设计什么，以及它大致怎么解决问题",
+          "hint_en": "What you're planning to design, and roughly how it will solve the problem",
+          "maps_to": [
+            "brief",
+            "sub:brief.how_to_solve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "title_zh": "B1 · Design Specification（设计规格）",
+      "title_en": "B1 · Design Specification",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 4,
+          "row_label_zh": "标准 {n}",
+          "row_label_en": "Criterion {n}",
+          "heading_zh": null,
+          "heading_en": null
+        }
+      ],
+      "sections": [
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "成功标准",
+          "heading_en": "Success criterion",
+          "hint_zh": "成品要做到或要达到的一条要求（两条或更多）",
+          "hint_en": "One thing your finished product must do or be (two or more)",
+          "maps_to": [
+            "criteria",
+            "sub:criteria.two_listed"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "怎么检验有没有做到",
+          "heading_en": "How to check it's met",
+          "hint_zh": "数值、范围，或者写明怎么查",
+          "hint_en": "A number, a range, or how you'll check",
+          "maps_to": [
+            "criteria",
+            "sub:criteria.two_measurable"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "依据的研究结果",
+          "heading_en": "The research it's based on",
+          "hint_zh": "这条标准根据哪项研究的什么结果定的（至少一条写出来）",
+          "hint_en": "Which piece of research this criterion is based on, and what it found (write this for at least one)",
+          "maps_to": [
+            "rationale",
+            "sub:rationale.from_research"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "title_zh": "B2 · Design Ideas（设计构想）",
+      "title_en": "B2 · Design Ideas",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 3,
+          "row_label_zh": "构想 {n}",
+          "row_label_en": "Idea {n}",
+          "heading_zh": null,
+          "heading_en": null
+        }
+      ],
+      "sections": [
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "构想是什么",
+          "heading_en": "What the idea is",
+          "hint_zh": "你自己想出的一个设计构想，用文字说清是什么（两个或更多，解决问题的办法各不相同）",
+          "hint_en": "A design idea of your own, said in words (two or more, each solving the problem in a different way)",
+          "maps_to": [
+            "ideas",
+            "sub:ideas.two_distinct"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "关键特征",
+          "heading_en": "Key features",
+          "hint_zh": "这个构想的主要部分、材料，或者怎么用、怎么起作用",
+          "hint_en": "This idea's main parts, materials, or how it's used or works",
+          "maps_to": [
+            "features",
+            "sub:features.two_ideas_featured"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "草图",
+          "heading_en": "Sketch",
+          "hint_zh": "放这个构想的草图。草图本工具读不到，不在检查点里",
+          "hint_en": "Space for a sketch of this idea. This tool can't read sketches, so they aren't part of the checkpoints",
+          "maps_to": [],
+          "outside_checkpoints": true
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "为什么做得出来",
+          "heading_en": "Why they can be made",
+          "hint_zh": "靠什么做得出来：时间、工具、材料或你会的技能（一句话说全部构想也行）",
+          "hint_en": "What makes your ideas possible to make: the time, tools, materials or skills you have (one sentence covering all your ideas is enough)",
+          "maps_to": [
+            "feasibility",
+            "sub:feasibility.two_ideas_covered"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "title_zh": "B3 · Chosen Design（选定的设计）",
+      "title_en": "B3 · Chosen Design",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 3,
+          "row_label_zh": "理由 {n}",
+          "row_label_en": "Reason {n}",
+          "heading_zh": null,
+          "heading_en": null
+        }
+      ],
+      "sections": [
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "选了哪一个",
+          "heading_en": "Which design you chose",
+          "hint_zh": "最后选定的是哪个构想，或者把哪几个合成了什么",
+          "hint_en": "Which of your ideas you chose in the end, or what you combined them into",
+          "maps_to": [
+            "chosen",
+            "sub:chosen.which_one"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "选定设计的关键特征",
+          "heading_en": "The chosen design's key features",
+          "hint_zh": "主要部分、材料，或者怎么用",
+          "hint_en": "Its main parts, materials, or how it's used",
+          "maps_to": [
+            "chosen",
+            "sub:chosen.key_features"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "选它的理由",
+          "heading_en": "Reason you chose it",
+          "hint_zh": "选这个设计的一条理由（两条或更多）",
+          "hint_en": "One reason for choosing this design (two or more)",
+          "maps_to": [
+            "selection",
+            "sub:selection.two_reasons"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "对照设计规格的哪一条",
+          "heading_en": "Which specification item it meets",
+          "hint_zh": "写出设计规格里的这一条要求，以及这个设计怎样满足它（至少一条理由写这一栏）",
+          "hint_en": "The requirement from your design specification, written out, and how the design meets it (fill this in for at least one reason)",
+          "maps_to": [
+            "selection",
+            "sub:selection.against_spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "title_zh": "B4 · Planning and Requirements（规划图和制作要求）",
+      "title_en": "B4 · Planning and Requirements",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [],
+      "sections": [
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "要用的材料或零件",
+          "heading_en": "Materials or parts",
+          "hint_zh": "做出选定的设计要用的材料或零件",
+          "hint_en": "The materials or parts your chosen design will be made from",
+          "maps_to": [
+            "requirements",
+            "sub:requirements.materials"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "要用的工具、设备或软件",
+          "heading_en": "Tools, equipment or software",
+          "hint_zh": "做出选定的设计要用的工具、设备或软件",
+          "hint_en": "The tools, equipment or software you'll use to make it",
+          "maps_to": [
+            "requirements",
+            "sub:requirements.tools"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "规划图",
+          "heading_en": "Planning drawings",
+          "hint_zh": "放规划图的位置。规划图本工具读不到，不在检查点里",
+          "hint_en": "Space for your planning drawings. This tool can't read drawings, so they aren't part of the checkpoints",
+          "maps_to": [],
+          "outside_checkpoints": true
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "title_zh": "C1 · 制作计划",
+      "title_en": "C1 · Plan",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 8,
+          "row_label_zh": "第 {n} 步",
+          "row_label_en": "Step {n}",
+          "heading_zh": null,
+          "heading_en": null
+        }
+      ],
+      "sections": [
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "这一步具体做什么",
+          "heading_en": "What you do in this step",
+          "hint_zh": "做出你的产品要经过的一步，按先后排",
+          "hint_en": "One step in making your product, in order",
+          "maps_to": [
+            "steps",
+            "sub:steps.two_steps_in_order",
+            "sub:steps.most_steps_say_how"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "用时或日期",
+          "heading_en": "Time or date",
+          "hint_zh": "这一步大概要多久，或者打算哪天做（写在格子里，不只靠涂色）",
+          "hint_en": "About how long this step takes, or when you'll do it (written in the box, not shown only by colour)",
+          "maps_to": [
+            "time_resources",
+            "sub:time_resources.most_steps_timed"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "材料、工具或设备",
+          "heading_en": "Materials, tools or equipment",
+          "hint_zh": "这一步要用到的材料、工具或设备",
+          "hint_en": "The materials, tools or equipment this step uses",
+          "maps_to": [
+            "time_resources",
+            "sub:time_resources.two_resources"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "高效安排",
+          "heading_en": "Efficient planning",
+          "hint_zh": "计划里的一个安排，以及它省下了什么（时间，或者材料等资源）",
+          "hint_en": "One arrangement in your plan, and what it saves (time, or materials and other resources)",
+          "maps_to": [
+            "efficiency",
+            "sub:efficiency.how_saved"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "title_zh": "C2 · 技术技能",
+      "title_en": "C2 · Technical Skills",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "本工具目前不检查这一部分；这一页的栏目照官方标准这一条排。"
+      ],
+      "fixed_notes_en": [
+        "This tool doesn't check this part yet. The headings on this page follow this official strand."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 4,
+          "row_label_zh": "技能 {n}",
+          "row_label_en": "Skill {n}",
+          "heading_zh": null,
+          "heading_en": null
+        }
+      ],
+      "sections": [
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "用到的制作技能",
+          "heading_en": "Making skill used",
+          "hint_zh": "做成品时用到的一项技能",
+          "hint_en": "A skill you used while making your product",
+          "maps_to": [
+            "official:C.ii"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "用到的工具、设备或软件",
+          "heading_en": "Tool, equipment or software",
+          "hint_zh": "用这项技能时用到的工具、设备或软件",
+          "hint_en": "The tool, equipment or software you used for this skill",
+          "maps_to": [
+            "official:C.ii"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "用在哪一步、哪个部分",
+          "heading_en": "Which step or part",
+          "hint_zh": "这项技能用在制作的哪一步，或者成品的哪个部分",
+          "hint_en": "Which step of making, or which part of your product, this skill was used for",
+          "maps_to": [
+            "official:C.ii"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "过程记录",
+          "heading_en": "Process record",
+          "hint_zh": "放制作过程的照片或截图，标出拍的是哪一步",
+          "hint_en": "Space for photos or screenshots of the making, each labelled with its step",
+          "maps_to": [
+            "official:C.ii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "title_zh": "C3 · 按计划制作",
+      "title_en": "C3 · Following the Plan",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "本工具目前不检查这一部分；这一页的栏目照官方标准这一条排。"
+      ],
+      "fixed_notes_en": [
+        "This tool doesn't check this part yet. The headings on this page follow this official strand."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 6,
+          "row_label_zh": "第 {n} 步",
+          "row_label_en": "Step {n}",
+          "heading_zh": null,
+          "heading_en": null
+        }
+      ],
+      "sections": [
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "计划里的这一步",
+          "heading_en": "This step in your plan",
+          "hint_zh": "你的制作计划里的一步（照计划的先后）",
+          "hint_en": "A step from your making plan (in the plan's order)",
+          "maps_to": [
+            "official:C.iii"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "实际做了什么",
+          "heading_en": "What you actually did",
+          "hint_zh": "做的时候这一步实际是怎么做的",
+          "hint_en": "How this step was actually done when you made it",
+          "maps_to": [
+            "official:C.iii"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "成品原本要做到的功能",
+          "heading_en": "What the product is meant to do",
+          "hint_zh": "成品原本要做到的事（来自你的设计规格或选定的设计）",
+          "hint_en": "What your product is meant to do (from your design specification or your chosen design)",
+          "maps_to": [
+            "official:C.iii"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "成品实际怎么起作用",
+          "heading_en": "How the finished product works",
+          "hint_zh": "做出来以后，成品实际是怎么起作用的",
+          "hint_en": "How your product actually works now that it's made",
+          "maps_to": [
+            "official:C.iii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "title_zh": "C4 · 制作中的修改",
+      "title_en": "C4 · Changes",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 3,
+          "row_label_zh": "设计改动 {n}",
+          "row_label_en": "Design change {n}",
+          "heading_zh": "对设计的改动",
+          "heading_en": "Changes to your design"
+        },
+        {
+          "id": "t2",
+          "rows": 3,
+          "row_label_zh": "计划改动 {n}",
+          "row_label_en": "Plan change {n}",
+          "heading_zh": "对计划的改动",
+          "heading_en": "Changes to your plan"
+        }
+      ],
+      "sections": [
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "对设计改了什么",
+          "heading_en": "What you changed in the design",
+          "hint_zh": "做的时候改了选定设计的哪个部分，改成什么样",
+          "hint_en": "Which part of your chosen design you changed while making it, and what it became",
+          "maps_to": [
+            "design_change",
+            "sub:design_change.what"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "为什么改设计",
+          "heading_en": "Why you changed the design",
+          "hint_zh": "改这个部分的原因",
+          "hint_en": "The reason you changed that part",
+          "maps_to": [
+            "design_change",
+            "sub:design_change.why"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t2",
+          "heading_zh": "计划哪里变了",
+          "heading_en": "What changed in your plan",
+          "hint_zh": "原计划里的哪一步、哪段时间或哪样资源，实际做的时候怎么变了",
+          "hint_en": "Which step, time or resource in your original plan changed while you were making, and how",
+          "maps_to": [
+            "plan_change",
+            "sub:plan_change.what"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t2",
+          "heading_zh": "计划为什么变",
+          "heading_en": "Why your plan changed",
+          "hint_zh": "这一处计划变了的原因",
+          "hint_en": "The reason that part of the plan changed",
+          "maps_to": [
+            "plan_change",
+            "sub:plan_change.why"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "title_zh": "C5 · 展示成品",
+      "title_en": "C5 · Presenting the Solution",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "本工具目前不检查这一部分；这一页的栏目照官方标准这一条排。",
+        "官方标准给了两种呈现方式：电子版，或者从不同角度拍、看得到细节的照片。"
+      ],
+      "fixed_notes_en": [
+        "This tool doesn't check this part yet. The headings on this page follow this official strand.",
+        "The official strand gives two ways to present it: in electronic form, or in photos from different angles that show details."
+      ],
+      "tables": [],
+      "sections": [
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "成品全貌",
+          "heading_en": "The whole product",
+          "hint_zh": "一张看得到整个成品的照片，或者电子版成品的截图或链接",
+          "hint_en": "One photo that shows your whole product, or a screenshot of or link to it if it's digital",
+          "maps_to": [
+            "official:C.v"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "不同角度的照片",
+          "heading_en": "Photos from different angles",
+          "hint_zh": "从不同角度拍的成品照片，每张标出是哪个角度（电子版成品不用填这一栏）",
+          "hint_en": "Photos of your product from different angles, each labelled with its angle (leave this out if your product is digital)",
+          "maps_to": [
+            "official:C.v"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "细节照片",
+          "heading_en": "Detail photos",
+          "hint_zh": "看得到细节的照片，每张标出拍的是成品的哪个部分（电子版成品不用填这一栏）",
+          "hint_en": "Photos that show details, each labelled with the part of the product it shows (leave this out if your product is digital)",
+          "maps_to": [
+            "official:C.v"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "title_zh": "D1 · 测试方法",
+      "title_en": "D1 · Testing Methods",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 3,
+          "row_label_zh": "测试 {n}",
+          "row_label_en": "Test {n}",
+          "heading_zh": null,
+          "heading_en": null
+        }
+      ],
+      "sections": [
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "测什么",
+          "heading_en": "What the test checks",
+          "hint_zh": "这个测试检验设计规格里的哪一条，写出这一条的内容（两个或更多测试）",
+          "hint_en": "Which specification item this test checks, written out (two or more tests)",
+          "maps_to": [
+            "target",
+            "sub:target.two_spec_items"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "怎么测",
+          "heading_en": "How you'll test",
+          "hint_zh": "谁来测或用什么工具、在什么条件下、做哪几步",
+          "hint_en": "Who tests or what tool is used, under what conditions, and in what steps",
+          "maps_to": [
+            "method",
+            "sub:method.two_procedures"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "记下什么数据",
+          "heading_en": "What you'll record",
+          "hint_zh": "带单位的数值、问卷里各选项有几个人选、几个人或几次、使用者的原话，或者观察记录",
+          "hint_en": "Numbers with units, how many people chose each answer, how many people or times, users' own words, or observation notes",
+          "maps_to": [
+            "data",
+            "sub:data.two_records"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "title_zh": "D2 · 对照规格评价成功",
+      "title_en": "D2 · Evaluating Success",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 4,
+          "row_label_zh": "规格 {n}",
+          "row_label_en": "Item {n}",
+          "heading_zh": null,
+          "heading_en": null
+        }
+      ],
+      "sections": [
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "对照哪条规格",
+          "heading_en": "Which specification item",
+          "hint_zh": "评价里对照的一条规格，写出它的内容（两条或更多）",
+          "hint_en": "A specification item you evaluate against, written out (two or more)",
+          "maps_to": [
+            "spec",
+            "sub:spec.two_items_named"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "测试结果",
+          "heading_en": "Test result",
+          "hint_zh": "这一条测出来的结果",
+          "hint_en": "The result your testing gave for this item",
+          "maps_to": [
+            "evidence",
+            "sub:evidence.two_test_results"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "达到没有",
+          "heading_en": "Met or not",
+          "hint_zh": "对这一条的结论：达到、部分达到还是没达到",
+          "hint_en": "Your conclusion for this item: met, partly met or not met",
+          "maps_to": [
+            "verdict",
+            "sub:verdict.two_met_or_not"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "title_zh": "D3 · 怎么改进",
+      "title_en": "D3 · Improvements",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "rows": 3,
+          "row_label_zh": "改进 {n}",
+          "row_label_en": "Improvement {n}",
+          "heading_zh": null,
+          "heading_en": null
+        }
+      ],
+      "sections": [
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "改什么",
+          "heading_en": "What to improve",
+          "hint_zh": "作品的哪个部分要改，改成什么样",
+          "hint_en": "Which part of your product to change, and what to change it to",
+          "maps_to": [
+            "change",
+            "sub:change.where_how"
+          ]
+        },
+        {
+          "kind": "column",
+          "table": "t1",
+          "heading_zh": "为什么要改",
+          "heading_en": "Why it needs improving",
+          "hint_zh": "这个改进针对产品的什么问题，以及问题是从测试、评价还是使用者的反馈里看出来的",
+          "hint_en": "The problem with your product that this improvement fixes, and whether you found it in testing, the evaluation or users' feedback",
+          "maps_to": [
+            "reason",
+            "sub:reason.problem_found"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "title_zh": "D4 · 对客户或目标用户的影响",
+      "title_en": "D4 · Impact",
+      "layout": "one_slide",
+      "notice_zh": "只把这些栏目名贴进草稿不算数，每一栏下面要写你自己的内容。",
+      "notice_en": "Pasting these headings on their own doesn't count. Under each one, write your own content.",
+      "fixed_notes_zh": [
+        "要被本工具读到的内容，打成文字写进格子里；图片和截图里的字读不到。"
+      ],
+      "fixed_notes_en": [
+        "Type anything you want this tool to read as text in the boxes. Words inside pictures and screenshots can't be read."
+      ],
+      "tables": [],
+      "sections": [
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "受影响的是谁",
+          "heading_en": "Who is affected",
+          "hint_zh": "你的产品影响到的客户或目标用户是谁",
+          "hint_en": "The client or target audience your product affects",
+          "maps_to": [
+            "impact",
+            "sub:impact.audience"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "带来什么变化",
+          "heading_en": "What changes for them",
+          "hint_zh": "你的产品给他们带来的一个具体变化",
+          "hint_en": "One specific change your product brings them",
+          "maps_to": [
+            "impact",
+            "sub:impact.effect"
+          ]
+        },
+        {
+          "kind": "box",
+          "table": null,
+          "heading_zh": "影响从哪来",
+          "heading_en": "Where the impact comes from",
+          "hint_zh": "这个影响是产品的哪个特点带来的，或者从哪里看出来（测试结果、使用者的原话）",
+          "hint_en": "Which feature of your product brings it about, or what shows it (test results, users' own words)",
+          "maps_to": [
+            "reason",
+            "sub:reason.cause"
+          ]
+        }
+      ]
+    }
+  ]
+}

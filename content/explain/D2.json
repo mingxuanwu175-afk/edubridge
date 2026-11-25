@@ -1,0 +1,141 @@
+{
+  "id": "D2",
+  "checked": true,
+  "top_en": "Explain the success of the solution against the design specification.",
+  "zh": {
+    "intro": [
+      "这一部分写的是：测试做完以后，你的产品到底成不成功。",
+      "判断的标准就是设计规格（design specification），也就是你给产品定下的一条条要求。",
+      "拿其中的几条，每条写出测试测出来的结果，再说这一条达到了没有。",
+      "页顶那句里，solution（方案）就是你做出来的产品，against the design specification 就是对照设计规格。",
+      "写成表格还是几段话都行。规格要在评价里写出内容，只写编号看不出对照的是哪一条。结果画在图表或截图里的，要用文字写出来。"
+    ],
+    "terms": [
+      {
+        "term": "explain（解释）",
+        "def": "讲到够细，并且说出理由或原因。在这一部分：说一条规格达到没有，要拿测试结果当理由。"
+      },
+      {
+        "term": "evaluate（评价）",
+        "def": "看清它带来的影响和它的不足；对照选好的标准，对想法、作品、方案或方法下判断。在这一部分：选好的标准就是你的设计规格。对每一条下一个判断：达到、部分达到，还是没达到。"
+      },
+      {
+        "term": "describe（描述）",
+        "def": "把一个情况、事件、规律或过程讲出来或画出来，讲到够细，别人能看明白。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。"
+      },
+      {
+        "term": "state（说出）",
+        "def": "给出一个具体的名称、数值或简短的回答，不用解释，也不用计算。"
+      }
+    ],
+    "items": [
+      {
+        "title": "对照哪条规格",
+        "body": "「每条规格写的是什么」：评价里对照的规格，两条或更多，每条写出它的内容，不只写编号。写成表格的，你自己填的每一行算一条；表头不算。只说“我的规格”、只贴一张规格表却没有评价，或者模板上印好的“Met / Partially met / Not met”，不算。"
+      },
+      {
+        "title": "测试结果",
+        "body": "「测出来的结果」：至少两条要评价的规格，每条写出测试测出来的结果（测到的数值、人数或次数、使用者做了什么或说了什么、看到的情况）。结果要和它对着的那一条规格说的是同一件事。结果显示没达到，照样算。自己的看法、还没做的测试，不算结果。"
+      },
+      {
+        "title": "达到没有",
+        "body": "「达到没有」：至少两条要评价的规格，每条写出结论：达到、部分达到还是没达到。在“达到没有”那一栏里你自己打的勾或叉，也算结论。“没达到”和别的结论一样算。只有一句总体结论、没落到哪一条上，不算。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "只写规格的编号",
+        "body": "看起来像这样：“第 2 条：达到。”为什么不算：只有编号，看不出你拿哪一条要求当标准。第 2 条写的内容也要写出来。"
+      },
+      {
+        "title": "拿自己的看法当结果",
+        "body": "看起来像这样：“我觉得它很结实。”为什么不算：这是你的看法，不是测试测出来的结果。"
+      },
+      {
+        "title": "拿还没做的测试当结果",
+        "body": "看起来像这样：“我会请 5 个同学用一周。”为什么不算：测试还没做，就还没有结果。打算怎么测，属于 D1。"
+      },
+      {
+        "title": "结果和那一条规格对不上",
+        "body": "看起来像这样：“规格第 1 条：产品不超过 500 克。结果：大部分同学喜欢它的颜色。”为什么不算：那一条说的是重量，结果说的是颜色。这个结果说明不了这一条达到没有。"
+      },
+      {
+        "title": "只有一句总体结论",
+        "body": "看起来像这样：“总的来说，我的产品很成功。”为什么不算：这句没落到任何一条规格上。结论要一条一条下：每条达到、部分达到还是没达到。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "This part is about whether your product was a success, once the tests are done.",
+      "You judge it against your design specification: the list of requirements you set for your product.",
+      "Take some of its items, give the result your testing found for each one, and say whether that item was met.",
+      "In the sentence at the top of the page, solution means your finished product, and against the design specification means measured against your design specification.",
+      "A table or a few paragraphs both work. Write out what each specification says in your evaluation: a number alone doesn't show which one you're judging against. Results shown only in a chart or screenshot can't be read, so type them in."
+    ],
+    "terms": [
+      {
+        "term": "explain",
+        "def": "Give an account with enough detail to follow, including the reasons or causes. In this part: when you say whether an item was met, your test result is the reason."
+      },
+      {
+        "term": "evaluate",
+        "def": "Look at what it leads to and where it falls short, and make judgments about ideas, works, solutions or methods against standards you've picked. In this part: the standards you picked are your design specification. For each item, make one judgment: met, partly met or not met."
+      },
+      {
+        "term": "describe",
+        "def": "Give an account or picture of a situation, event, pattern or process, with enough detail to follow."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account."
+      },
+      {
+        "term": "state",
+        "def": "Give a specific name, value or other short answer, with no explanation or calculation."
+      }
+    ],
+    "items": [
+      {
+        "title": "Which Specifications",
+        "body": "What each specification says: two or more specification items you evaluate against, each one written out, not only its number. In a table, each row you filled in counts as one item, and column headings don't count. Only “my specification”, a specification list with nothing evaluated against it, or the printed options “Met / Partially met / Not met”, don't count."
+      },
+      {
+        "title": "Test Results",
+        "body": "The test result: for at least two of the items you evaluate, the result your testing found (a measurement, a count, what users did or said, or something you observed). The result has to be about the same thing the item talks about. A result that shows the item wasn't met still counts. Your own opinion, or a test that hasn't been done yet, isn't a result."
+      },
+      {
+        "title": "Met or Not",
+        "body": "Whether it was met: for at least two of the items you evaluate, your conclusion: met, partly met or not met. A tick or cross you put in a met / not-met column counts as a conclusion. “Not met” counts like any other conclusion. One overall conclusion, tied to no item, doesn't count."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "Only the item's number",
+        "body": "It looks like: “Item 2: met.” Why it doesn't count: a number alone doesn't show which requirement you're judging against. What item 2 says has to be written out too."
+      },
+      {
+        "title": "Your opinion given as the result",
+        "body": "It looks like: “I think it is strong.” Why it doesn't count: that's your opinion, not something a test found."
+      },
+      {
+        "title": "A test that hasn't been done yet",
+        "body": "It looks like: “I will ask 5 classmates to use it for a week.” Why it doesn't count: a test that hasn't happened has no result yet. How you plan to test belongs in D1."
+      },
+      {
+        "title": "A result that doesn't match its item",
+        "body": "It looks like: “Item 1: the product weighs under 500 g. Result: most classmates liked its colour.” Why it doesn't count: the item is about weight, and the result is about colour. It can't show whether the item was met."
+      },
+      {
+        "title": "Only one overall conclusion",
+        "body": "It looks like: “Overall, my product was a success.” Why it doesn't count: it isn't tied to any item of your specification. The conclusion goes item by item: met, partly met or not met for each one."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

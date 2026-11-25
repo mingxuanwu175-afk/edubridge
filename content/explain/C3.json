@@ -1,0 +1,105 @@
+{
+  "id": "C3",
+  "checked": false,
+  "top_en": "Follow the plan to create the solution, which functions as intended.",
+  "zh": {
+    "intro": [
+      "这一部分看你有没有照着自己的计划，把产品真的做出来，以及做出来的产品能不能按你预想的那样工作。",
+      "计划写在 C1 里；制作中改了什么、为什么改，写在 C4 里。",
+      "页顶那句里的 follow（照着做）不是命令词，说的就是照你在 C1 写的计划来做。"
+    ],
+    "terms": [
+      {
+        "term": "create（创作）",
+        "def": "从自己的想法或想象出发，做出一件作品或一项发明。在这一部分：把你自己的设计做成实物或成品。"
+      },
+      {
+        "term": "present（呈现）",
+        "def": "拿出来给人看、观察、检查或者考虑。在这一部分：官方也看做出来的产品呈现得当不当，怎样呈现见 C5。"
+      }
+    ],
+    "items": [
+      {
+        "title": "能按预想的那样工作",
+        "body": "一个做完了的产品，能按你设计时预想的那样工作，不是只有一部分能用。"
+      },
+      {
+        "title": "照计划做出来",
+        "body": "产品是照着你在 C1 写的计划做出来的。"
+      },
+      {
+        "title": "呈现得当",
+        "body": "拿出来给人看的样子是完整的，怎样呈现见 C5。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "产品还没做完就交了",
+        "body": "看起来像这样：“外壳还没装上，先交了里面的电路。”为什么不够：官方描述里，完成得少一些的作品工作得很差，而且呈现得不完整。"
+      },
+      {
+        "title": "只有一部分能用",
+        "body": "看起来像这样：“盖子能打开，但是合不上。”为什么不够：官方描述里，“有一部分能工作”和“按预想的那样工作”是两回事。设计时想要它做到的，有一样没做到，就只是一部分能用。"
+      },
+      {
+        "title": "能用，但不是你设计时想要的样子",
+        "body": "看起来像这样：“原本设计是能折起来的，做出来折不了，不过放在桌上也能用。”为什么不够：“按预想的那样工作”指的是按你自己设计时定下的要求工作，不是“能用就行”。这样改了，要在 C4 写出改了什么、为什么改。"
+      },
+      {
+        "title": "产品能用，但没有照计划做",
+        "body": "看起来像这样：“计划表最后没用上，我是边做边想的。”为什么不够：官方描述里，产品能按预想工作、呈现得当，还不够；要求全做到的作品，是照着计划做出来的。制作中真改了计划，就在 C4 写出哪里变了、为什么变。"
+      }
+    ],
+    "closing": "这一部分本工具不查，以老师看实物或照片的判断为准。"
+  },
+  "en": {
+    "intro": [
+      "This part is about whether you followed your own plan to actually make your product, and whether the product works the way you intended.",
+      "Your plan goes in C1. What you changed while making, and why, goes in C4.",
+      "“Follow” in the sentence at the top of the page isn't a command term. It means making the product the way your plan in C1 says."
+    ],
+    "terms": [
+      {
+        "term": "create",
+        "def": "Make a work or an invention that starts from your own thinking or imagination. In this part: turn your own design into a real, finished product."
+      },
+      {
+        "term": "present",
+        "def": "Put something forward for others to look at, observe, examine or think about. In this part: the official criteria also look at whether the product is presented well. C5 is about how to present it."
+      }
+    ],
+    "items": [
+      {
+        "title": "Works as intended",
+        "body": "A finished product that works the way you intended when you designed it, not one where only part of it works."
+      },
+      {
+        "title": "Made by following your plan",
+        "body": "The product is made by following the plan you wrote in C1."
+      },
+      {
+        "title": "Presented well",
+        "body": "What you show people is complete. C5 is about how to present it."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "Handed in before it was finished",
+        "body": "It looks like: “The case isn't on yet, so I handed in the circuit inside.” Why it falls short: in the official descriptions, less complete work works badly and is presented in an incomplete form."
+      },
+      {
+        "title": "Only part of it works",
+        "body": "It looks like: “The lid opens, but it won't close.” Why it falls short: the official descriptions treat “works in part” and “works as intended” as different things. If one thing you designed it to do doesn't happen, only part of it works."
+      },
+      {
+        "title": "It works, but not the way you designed it",
+        "body": "It looks like: “It was designed to fold up. The finished one doesn't fold, but it still works on a desk.” Why it falls short: “works as intended” means it does what your own design said it should, not just that it works somehow. If you changed it, C4 is where you write what you changed and why."
+      },
+      {
+        "title": "It works, but you didn't follow the plan",
+        "body": "It looks like: “I didn't end up using my plan. I worked it out as I went.” Why it falls short: in the official descriptions, a product that works as intended and is presented well isn't the whole requirement. Work that meets the whole requirement was made by following the plan. If you really changed your plan while making, write in C4 what changed and why."
+      }
+    ],
+    "closing": "This tool doesn't check this part. Your teacher judges it from the product or photos."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "D1",
+  "checked": true,
+  "top_en": "Design relevant testing methods, which generate data, to measure the success of the solution.",
+  "zh": {
+    "intro": [
+      "这一部分写的是：产品做出来以后，你打算怎么测它。",
+      "每个测试都对着设计规格（design specification，你给产品定下的一条条要求）里的某一条，看产品达到了没有。",
+      "每个测试还要能产生数据（data），也就是测完记下来的数值、人数、使用者的原话或观察记录。",
+      "页顶那句里，relevant（相关）说的是测的东西要对得上规格里的那一条；solution（方案）就是你做出来的产品。",
+      "写成表格还是几段话都行。图表和截图里的字读不到，要用文字写出来。"
+    ],
+    "terms": [
+      {
+        "term": "design（设计）",
+        "def": "拿出一个计划、模拟或模型。在这一部分：写出一份测试计划，别人照着就能把测试做完。还没开始测也能写，写“我会……”和“我……了”都算。"
+      },
+      {
+        "term": "describe（描述）",
+        "def": "把一个情况、事件、规律或过程讲出来或画出来，讲到够细，别人能看明白。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。"
+      },
+      {
+        "term": "define（定义）",
+        "def": "说出一个词、一个说法、一个概念或一个物理量的准确意思。"
+      }
+    ],
+    "items": [
+      {
+        "title": "测什么",
+        "body": "「每个测试检验的规格」：两个或更多测试，每个写出它检验设计规格里的哪一条，并且写出那一条的内容，不只写编号。测的东西要和那一条说的是同一件事。同一份问卷问到两条规格，两条各自写清楚，算两个测试。只有一张规格表、没有测试，或者只写“测一下能不能用”，不算。"
+      },
+      {
+        "title": "怎么测",
+        "body": "「每个测试怎么做」：两个或更多测试，每个都写出做法（谁来测，或者用什么工具来测；在什么条件下、做哪几步）。只写测试类型的名字（用户试用、问卷），或者只写“我会测一下”，不算。"
+      },
+      {
+        "title": "记下什么数据",
+        "body": "「每个测试记下什么」：两个或更多测试，每个都写出会记下什么（带单位的数值、使用者给的评价、几个人或几次、使用者的原话，或者观察记录）。做法里已经带出单位的（“称一下，记下克数”），也算；已经写出的测试结果，也说明了记下的是什么。只写“看看能不能用”“收集数据”，没说是什么数据，不算。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "只写规格的编号",
+        "body": "看起来像这样：“测试 1 检验规格第 2 条。”为什么不算：只有编号，看不出这个测试测的是什么。第 2 条写的内容也要写出来。"
+      },
+      {
+        "title": "测的东西和那一条规格对不上",
+        "body": "看起来像这样：“测试 2 检验规格第 3 条：产品放在桌上不会倒。我会问 5 个同学喜欢什么颜色。”为什么不算：那一条说的是放不放得稳，测试问的是颜色。测出来的结果说明不了这一条达到没有。"
+      },
+      {
+        "title": "只写测试类型的名字",
+        "body": "看起来像这样：“我会做用户试用和问卷调查。”为什么不算：用户试用、问卷只是测试的种类。谁来测、用什么工具、在什么条件下做哪几步，一样都没写，别人照着做不起来。"
+      },
+      {
+        "title": "只说“测一下能不能用”",
+        "body": "看起来像这样：“我会测试一下我的产品能不能用。”为什么不算：没点出规格里的哪一条，没有做法，也没说要记下什么。三个检查点都不算写到。"
+      },
+      {
+        "title": "只写“收集数据”",
+        "body": "看起来像这样：“测完以后我会收集数据。”为什么不算：没说记下的是什么数据，是数值、人数、原话还是观察记录。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "This part is about how you'll test your product once it's made.",
+      "Each test checks one item of your design specification (the list of requirements you set for your product) to see whether your product meets it.",
+      "Each test also needs to give you data: what you write down after testing, like numbers with units, how many people, users' own words, or observation notes.",
+      "In the sentence at the top of the page, relevant means each test matches the item it checks, and solution means your finished product.",
+      "A table or a few paragraphs both work. Text in charts and screenshots can't be read, so type it in."
+    ],
+    "terms": [
+      {
+        "term": "design",
+        "def": "Produce a plan, a simulation or a model. In this part: write a testing plan someone else could follow to do the tests. It's fine to write it before you test: “I will…” and “I did…” both count."
+      },
+      {
+        "term": "describe",
+        "def": "Give an account or picture of a situation, event, pattern or process, with enough detail to follow."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account."
+      },
+      {
+        "term": "define",
+        "def": "Give the exact meaning of a word, phrase, idea or physical quantity."
+      }
+    ],
+    "items": [
+      {
+        "title": "What Each Test Checks",
+        "body": "The specification each test checks: two or more tests, each saying which item of your design specification it checks, with what that item says, not only its number. The test has to check the same thing the item talks about. One questionnaire that asks about two items counts as two tests, when each one is written out. A specification list with no tests, or only “test if it works”, doesn't count."
+      },
+      {
+        "title": "How You'll Test",
+        "body": "How each test is done: two or more tests, each with how it's done (who does the test, or what tool is used, and under what conditions, in what steps). Only the name of a type of test (“user trial”, “questionnaire”), or only “I will test it”, doesn't count."
+      },
+      {
+        "title": "What You'll Record",
+        "body": "What each test records: two or more tests, each saying what will be recorded (a measurement with its unit, a rating from users, how many people or how many times, users' own words, or observation notes). A unit written into how the test is done (“weigh it and write down the grams”) counts too, and so does a test result you already report. Only “see if it works” or “collect data”, with nothing about what data, doesn't count."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "Only the item's number",
+        "body": "It looks like: “Test 1 checks specification 2.” Why it doesn't count: a number alone doesn't show what the test is testing. What item 2 says has to be written out too."
+      },
+      {
+        "title": "The test doesn't match its item",
+        "body": "It looks like: “Test 2 checks specification 3: the product stays standing on a desk. I will ask 5 classmates which colour they like.” Why it doesn't count: the item is about staying standing, and the test asks about colour. Its result can't show whether the item was met."
+      },
+      {
+        "title": "Only the type of test",
+        "body": "It looks like: “I will do a user trial and a questionnaire.” Why it doesn't count: “user trial” and “questionnaire” only name kinds of test. Who does it, with what tool, under what conditions and in what steps are all missing, so nobody else could carry it out."
+      },
+      {
+        "title": "Only “test if it works”",
+        "body": "It looks like: “I will test if my product works.” Why it doesn't count: it names no item of your specification, gives no steps, and says nothing about what will be recorded. None of the three checkpoints counts as written."
+      },
+      {
+        "title": "Only “collect data”",
+        "body": "It looks like: “After testing, I will collect data.” Why it doesn't count: it doesn't say what data: numbers, how many people, users' words or observation notes."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "A1",
+  "checked": true,
+  "top_en": "Explain and justify the need for a solution to a problem for a specified client/target audience.",
+  "zh": {
+    "intro": [
+      "这一部分要你说清三件事：你的产品是给谁用的，这个人或这群人现在遇到了什么问题，以及为什么这个问题值得解决。",
+      "光说有这个问题还不够，还要给出理由，以及别人能核实的证据。"
+    ],
+    "terms": [
+      {
+        "term": "explain（解释）",
+        "def": "讲到够细，并且说出理由或原因。在这一部分：说清使用者遇到了什么问题，以及它为什么值得解决。"
+      },
+      {
+        "term": "justify（论证）",
+        "def": "给出站得住的理由或证据，来支持一个回答或结论。在这一部分：拿出别人能核实的证据，撑住你说的问题。"
+      },
+      {
+        "term": "state（说出）",
+        "def": "给出一个具体的名称、数值或简短的回答，不用解释，也不用计算。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。"
+      }
+    ],
+    "items": [
+      {
+        "title": "用户画像",
+        "body": "「使用者是谁」：一个具体的人，或者一个有范围的人群。「使用者的特征」：至少一个会影响设计的特点（年龄、身份或工作、平时的习惯、所处的环境，或者生活上的不便）。只写“大家”“所有人”不算；只写“学生”“人们”这种统称、后面什么特征都没有，还不够。只写“我调查的 50 个同学”这类调查对象，不算写出了使用者。你自己也不算使用者，除非你写明了。"
+      },
+      {
+        "title": "问题陈述",
+        "body": "「哪件事出了问题」：使用者现在的处境里，有什么不够用、做不到或者没被满足。「这事落在使用者身上」：写明这是使用者遇到的困难，不是一句没有人的空话。打算做什么产品、想要产品有什么特点，都不是问题。只写在人物卡某一栏里的困难（“Common problems:”这一类栏目），还不够。"
+      },
+      {
+        "title": "使用情境",
+        "body": "「在哪儿发生」：问题出现的具体地方。「什么时候发生」：出现的时间、使用者当时在做的事，或者多久出现一次。年龄、身份这类关于人的事实不算情境。产品名字里带的地点词（“desk lamp”里的 desk）也不算。只说“整个房子晚上很暗”、没有具体的位置或时刻，还不够。"
+      },
+      {
+        "title": "必要性论证",
+        "body": "「不解决的代价」：问题一直不解决，会带来什么后果、损失或风险。「代价确实是这个问题造成的」：这份代价是从这个问题来的，不是一句泛泛的“这很重要”。只讲问题发生那一次的经过（花了多久、最后放弃了），还不够；要写出问题一直不解决，往后会损失什么、什么会变糟。讲问题为什么会发生的话是原因，不算这一项。"
+      },
+      {
+        "title": "支持性证据",
+        "body": "「能核实的来源」：别人能去查的东西（一个统计数字、问卷结果、一位说得出是谁的人说的话、文章或链接，或者对现场的测量）。「来源显示问题正在发生」：这个来源说明问题真的存在、真的在发生。只说明“解决它有多好”的资料，在这一项还不够。只写一个数字、没说是从哪来的，不算来源。自己的观察要有具体的人，再加上具体的次数或事情；只有你自己的经历、没提到别人，还不够。文字里只写“见下图”，本工具看不到图本身。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "写成了要做的东西，不是出了什么问题",
+        "body": "看起来像这样：“我想设计一个能无线充电的手机支架。”或者“我的产品要便宜、环保。”为什么不算：第一句是打算做的东西，第二句是想要的产品特点。问题陈述要写的是使用者现在的处境里哪件事出了问题，也就是你的产品做出来之前就存在的那件事。"
+      },
+      {
+        "title": "使用者写成了“所有人”，或者一个光秃秃的统称",
+        "body": "看起来像这样：“这个产品是给所有人用的。”或者“我的使用者是学生。”为什么不算：“所有人”等于没有使用者；“学生”后面没有任何特征，说不清是哪一群人，还不够。使用者要说得出是谁，再加至少一个会影响设计的特点。"
+      },
+      {
+        "title": "用“因为……”解释问题为什么会发生",
+        "body": "看起来像这样：“学生很难给手机充电，因为教室里只有一个插座。”为什么不算：“因为”后面讲的是问题的原因，不是必要性论证。必要性论证要写的是问题不解决会带来什么后果；光写原因，这一项还没写到。"
+      },
+      {
+        "title": "拿使用者给出的百分比当证据",
+        "body": "看起来像这样：人物卡里写着“Importance of comfort: 85%”。为什么不算：这个数字记的是使用者想要什么，不说明问题真的在发生。证据要显示问题本身存在，使用者给偏好打的百分比不算。"
+      },
+      {
+        "title": "只说“很多人都有这个问题”，没有来源",
+        "body": "看起来像这样：“很多同学都有这个问题，我的朋友也觉得这很常见。”为什么不算：没有数字、没有说得出是谁的人、没有具体的事情，别人没法核实。这样写还不够。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "This part asks three things: who your product is for, what problem they have right now, and why that problem is worth solving.",
+      "Saying the problem exists isn't enough. You also need reasons, and evidence other people can check."
+    ],
+    "terms": [
+      {
+        "term": "explain",
+        "def": "Give an account with enough detail to follow, including the reasons or causes. In this part: say clearly what problem your user has, and why it's worth solving."
+      },
+      {
+        "term": "justify",
+        "def": "Give sound reasons or evidence to support an answer or conclusion. In this part: back up the problem with evidence other people can check."
+      },
+      {
+        "term": "state",
+        "def": "Give a specific name, value or other short answer, with no explanation or calculation."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account."
+      }
+    ],
+    "items": [
+      {
+        "title": "User Persona",
+        "body": "Who the user is: one particular person, or a group with clear limits. What the user is like: at least one trait that affects the design (their age, role or job, routine, where they are, or a difficulty they live with). “Everyone” or “all people” doesn't count. A general word like “students” or “people” with nothing after it isn't enough. A group described only as the people you surveyed (“the 50 students I asked”) isn't a user by itself. You aren't the user either, unless you say so."
+      },
+      {
+        "title": "Problem Statement",
+        "body": "What is going wrong: something in your user's situation today that doesn't work, can't be done, or isn't met. Who it happens to: it's written as your user's difficulty, not as a problem with nobody in it. A product you plan to make, or a feature you want it to have, isn't a problem. A difficulty written only in one row of a persona card (a row headed “Common problems:”) isn't enough."
+      },
+      {
+        "title": "Context",
+        "body": "Where it happens: the particular place where the problem comes up. When it happens: the time, what your user is doing at that moment, or how often it happens. Facts about the person, like their age or role, aren't a context. A place word inside a product name (“desk” in “desk lamp”) doesn't count. “The house is dark in the evening”, with no particular spot or moment, isn't enough."
+      },
+      {
+        "title": "Justification",
+        "body": "What it costs the user: what happens, what is lost, or what is at risk if the problem stays unsolved. How the cost comes from this problem: the cost follows from this problem, not from a general “this is important”. Telling only what happened one time (how long it took, giving up in the end) isn't enough. Say what your user loses over time, or what gets worse, if nothing changes. Saying why the problem happens gives a cause, and it doesn't count here."
+      },
+      {
+        "title": "Evidence",
+        "body": "A source others can check: something another person could look up (a number or statistic, a survey result, the words of a named person, an article or link, or a measurement of the situation). One that shows the problem happening: the source shows the problem is real and happening. A source that only says why solving it would be good isn't enough here. A bare number with nothing about where it came from isn't a source. Your own observation needs a named person, plus a count or a particular incident. Your own experience alone, with nobody else in it, isn't enough. If your text only says “see the picture below”, this tool can't see the picture."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "What you'll make, instead of what's going wrong",
+        "body": "It looks like: “I want to design a phone stand that charges wirelessly.” Or: “My product needs to be cheap and eco-friendly.” Why it doesn't count: the first is a plan to make something, and the second is a feature you want. A problem statement says what's going wrong in your user's situation now, the thing that's already there before your product exists."
+      },
+      {
+        "title": "A user who is “everyone”, or just a general word",
+        "body": "It looks like: “This product is for everyone.” Or: “My users are students.” Why it doesn't count: “everyone” means there's no user at all. “Students” with no trait doesn't say which group, so it isn't enough. Say who the user is, and add at least one trait that affects the design."
+      },
+      {
+        "title": "Using “because…” to explain why the problem happens",
+        "body": "It looks like: “Students struggle to charge their phones because the classroom has only one socket.” Why it doesn't count: what follows “because” is the cause of the problem, not a justification. Justification says what happens if the problem isn't solved. A cause on its own doesn't fill that checkpoint."
+      },
+      {
+        "title": "Your user's percentages used as evidence",
+        "body": "It looks like: a persona card that says “Importance of comfort: 85%”. Why it doesn't count: that number records what your user wants. It doesn't show the problem is happening. Evidence has to show the problem itself is real, and a preference rating doesn't."
+      },
+      {
+        "title": "“Lots of people have this problem”, with no source",
+        "body": "It looks like: “Many students have this problem, and my friends agree it is common.” Why it doesn't count: there's no number, no named person and no particular incident, so nobody can check it. Writing it this way isn't enough."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

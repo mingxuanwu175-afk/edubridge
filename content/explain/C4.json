@@ -1,0 +1,139 @@
+{
+  "id": "C4",
+  "checked": true,
+  "top_en": "Explain changes made to the chosen design and the plan when making the solution.",
+  "zh": {
+    "intro": [
+      "动手制作的时候，你对选定的设计（你在 B3 最后决定要做的那个设计）改了什么、对原来的计划改了什么，两样都要写出来。",
+      "每一处改动都写出为什么改，理由来自制作时遇到的情况。",
+      "按官方说明，真的没有改动，就不用写；这时这两行没变绿，不代表你做错了，如实写就好。",
+      "写成表格还是几段话都行。"
+    ],
+    "terms": [
+      {
+        "term": "explain（解释）",
+        "def": "讲到够细，并且说出理由或原因。在这一部分：写出改了什么，再写出为什么改。"
+      },
+      {
+        "term": "justify（论证）",
+        "def": "给出站得住的理由或证据，来支持一个回答或结论。在这一部分：理由要能指到制作时真的发生过的事。"
+      },
+      {
+        "term": "describe（描述）",
+        "def": "把一个情况、事件、规律或过程讲出来或画出来，讲到够细，别人能看明白。"
+      },
+      {
+        "term": "list（列出）",
+        "def": "一条一条写出简短的回答，不用解释。只写改了什么、不写理由，就只是列出。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。"
+      },
+      {
+        "term": "state（说出）",
+        "def": "给出一个具体的名称、数值或简短的回答，不用解释，也不用计算。"
+      }
+    ],
+    "items": [
+      {
+        "title": "对设计的改动",
+        "body": "「对设计改了什么」：至少一处，做的时候对选定设计的哪个部分或功能改了、改成了什么样。已经做进产品里的改动算，测试之后改的也算；某个部分用了和设计不一样的材料，也算对设计的改动。「为什么改设计」：同一处改动的理由，来自制作时遇到的情况或证据（冒出来的问题、试装、测试、量出来的尺寸，或者材料、工具、时间上的限制）。不算对设计的改动：以后打算怎么改（“下次我会……”“可以改进成……”）；选定设计之前，几个构想或草图之间的不同；只说“我改了一些地方”；空着没填的模板和填空句（“I changed … because …”）。不算理由：“为了更好”“因为我想改”，或者只写了它现在的样子。"
+      },
+      {
+        "title": "对计划的改动",
+        "body": "「计划哪里变了」：原计划里至少一处变化（加了、删了或挪了一步，某段时间或日期变了，或者换了一样资源），并写出和原计划有什么不同。计划表里“实际进度”或“改动”那一栏写的，也算。「计划为什么变」：同一处计划变化的理由，来自制作时发生的事；对设计的那处改动本身，也可以是计划变化的理由。不算对计划的改动：只记了做了什么、看不出和原计划哪里不同的流水账；只说“计划变了”；以后打算怎么改。换了材料，要写出它和计划的关系（计划里写的是一样，实际用了另一样）才算在这一项；只说某个部分换了材料、没提计划的，只算对设计的改动。只写给设计改动的理由、没提计划的，不算这一项的理由。“为了更好”“因为出了一些问题”不算理由。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "写的是以后打算怎么改",
+        "body": "看起来像这样：“下次我会把把手做得粗一点，握起来更舒服。”为什么不算：这一部分只算制作时已经做了的改动。以后可以怎样改进，属于 D3。"
+      },
+      {
+        "title": "写的是选定设计之前的变化",
+        "body": "看起来像这样：“构想 2 用的是方管，最后我选了用圆管的构想 3。”为什么不算：这是挑选设计时的事，归 B3。这一部分要的是设计选定以后、动手制作时的改动。"
+      },
+      {
+        "title": "理由是空的",
+        "body": "看起来像这样：“我把盖子改成了圆的，因为这样更好。”为什么不算：理由要能指到制作时发生的事，“更好”没说发生了什么。改了什么可能算进「对设计改了什么」，但「为什么改设计」不算写到。"
+      },
+      {
+        "title": "只写了设计的改动，计划一个字没提",
+        "body": "看起来像这样：“外壳原来设计用木板，做的时候换成了亚克力，因为……”，后面写了理由，整段没提计划。为什么不算：这一段只写了对设计的改动，可是官方要的是设计和计划两样。计划没提，「对计划的改动」就不算写到。计划真的没变，就如实写。"
+      },
+      {
+        "title": "只有一份流水账",
+        "body": "看起来像这样：“周一切木板，周三打磨，周五上漆。”为什么不算：只写了做了什么，看不出和原来的计划哪里不同，也没有理由。要写出原计划是怎样的、实际变成了怎样。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "Write what you changed while making: changes to your chosen design (the design you finally decided to make in B3), and changes to your original plan. Both are needed.",
+      "For each change, say why you made it, from what happened while you were making.",
+      "If you really changed nothing, the official notes say you don't need to describe any changes. These rows not turning green then doesn't mean you did something wrong, so write it as it was.",
+      "A table or a few paragraphs both work."
+    ],
+    "terms": [
+      {
+        "term": "explain",
+        "def": "Give an account with enough detail to follow, including the reasons or causes. In this part: what you changed, and then why."
+      },
+      {
+        "term": "justify",
+        "def": "Give sound reasons or evidence to support an answer or conclusion. In this part: a reason needs to name something that really happened while you were making."
+      },
+      {
+        "term": "describe",
+        "def": "Give an account or picture of a situation, event, pattern or process, with enough detail to follow."
+      },
+      {
+        "term": "list",
+        "def": "Give a sequence of short answers with no explanation. If you write what changed but give no reason, that's only a list."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account."
+      },
+      {
+        "term": "state",
+        "def": "Give a specific name, value or other short answer, with no explanation or calculation."
+      }
+    ],
+    "items": [
+      {
+        "title": "Changes to Your Design",
+        "body": "What you changed in the design: at least one change you made to your chosen design while making (which part or feature changed, and what it became). A change already built into your product counts, and so does one made after testing. A part made from a different material than you designed is a change to the design. Why you changed the design: the reason for that same change, from something you met while making (a problem that came up, a trial fit, a test, a measurement, or a limit on materials, tools or time). These aren't changes to your design: changes you'd make next time (“next time I would…”, “it could be improved by…”); differences between ideas or sketches before you chose the design; only “I changed some things”; a template or fill-in sentence left unfilled (“I changed … because …”). These aren't reasons: “to make it better”, “because I wanted to”, or only what it looks like now."
+      },
+      {
+        "title": "Changes to Your Plan",
+        "body": "What changed in your plan: at least one change to your original plan (a step added, dropped or moved, a time or date that changed, or a resource you swapped), saying how it differs from what you planned. A note in the actual-progress or changes column of your plan table counts. Why your plan changed: the reason for that same change to the plan, from what happened while making. The change to your design can itself be the reason. These aren't changes to your plan: a log of what you did with nothing showing how it differs from the plan; only “the plan changed”; changes for next time. A swapped material counts here only when you tie it to the plan (the plan listed one material and you used another). A part made from a different material, with nothing about the plan, is a change to the design only. A reason written only for a design change, with nothing about the plan, isn't a reason here. “To make it better” and “because of some problems” aren't reasons."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "Changes for next time",
+        "body": "It looks like: “Next time I would make the handle thicker so it's easier to hold.” Why it doesn't count: this part only counts changes you actually made while making. How the product could be improved belongs in D3."
+      },
+      {
+        "title": "Changes from before the design was chosen",
+        "body": "It looks like: “Idea 2 used a square tube, but in the end I chose idea 3 with a round one.” Why it doesn't count: that happened while you were choosing a design, so it belongs to B3. This part asks for changes after the design was chosen, while you were making it."
+      },
+      {
+        "title": "An empty reason",
+        "body": "It looks like: “I changed the lid to a round one because it's better.” Why it doesn't count: a reason needs to name something that happened while making, and “better” doesn't. What you changed may count towards “what you changed in the design”, but “why you changed the design” isn't written."
+      },
+      {
+        "title": "A design change, with nothing about the plan",
+        "body": "It looks like: “The case was designed in wood, but I switched to acrylic while making it because…”, with a reason after it and nothing about the plan anywhere. Why it doesn't count: this is only about the design, but the official criteria ask for the design and the plan. With nothing about the plan, Changes to Your Plan isn't written. If your plan really didn't change, write it as it was."
+      },
+      {
+        "title": "Only a log of what you did",
+        "body": "It looks like: “Monday: cut the wood. Wednesday: sanded it. Friday: painted it.” Why it doesn't count: it says what you did, but not how that differs from your original plan, and it gives no reason. A change to the plan needs what the plan said and what actually happened."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

@@ -23,6 +23,7 @@ import {
   twoPartHits,
   type Entry,
 } from "./helpers/pack-guards";
+import { explainEntries } from "./helpers/explain-entries";
 
 /**
  * The red-line linter (CLAUDE.md red line 1+2, A1_judgment_design §4).
@@ -111,6 +112,11 @@ for (const school of getTaskRegistry().schools) {
 // off shape (name, one space, line break) passes on it, on purpose.
 const OTHER_BOARDS = listCriterionIds().filter((id) => id !== "A1");
 for (const id of OTHER_BOARDS) entries.push(...packEntries(getContentPack(id)!, `${id}:`));
+
+// The explain-pages order (2026-11-26): every student-visible string of the explain
+// pages, the misconceptions, the template structures and the resource lines. All new
+// keys, so every round-4 rule applies to them too (explainEntries, test/helpers/explain-entries.ts).
+entries.push(...explainEntries());
 
 // ---- round-4 scope: keys added or changed since the round started ---------
 //

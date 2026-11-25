@@ -1,0 +1,131 @@
+{
+  "id": "C1",
+  "checked": true,
+  "top_en": "Construct a logical plan, which describes the efficient use of time and resources, sufficient for peers to be able to follow to create the solution.",
+  "zh": {
+    "intro": [
+      "动手之前，写一份制作计划：按什么顺序做、每一步具体做什么、每一步要多久、要用到哪些材料和工具。",
+      "计划里还要写出一个安排，说清它帮你省了时间还是省了材料。",
+      "写到同学拿着这份计划，就能照着把你的产品做出来。",
+      "写成表格还是几段话都行。计划表里“实际情况”“实际做了什么”那一栏写的，不算进计划，那一栏归 C4。"
+    ],
+    "terms": [
+      {
+        "term": "construct（构建）",
+        "def": "把信息用图表或有条理的形式摆出来。所以计划写成表格还是几段话都行。"
+      },
+      {
+        "term": "describe（描述）",
+        "def": "把一个情况、事件、规律或过程讲出来或画出来，讲到够细，别人能看明白。在这一部分，要讲的是你怎样高效使用时间和资源。"
+      },
+      {
+        "term": "outline（概述）",
+        "def": "简要地讲一遍。"
+      },
+      {
+        "term": "list（列出）",
+        "def": "一条一条写出简短的回答，不用解释。"
+      }
+    ],
+    "items": [
+      {
+        "title": "制作步骤",
+        "body": "「按先后排的步骤」：至少两步做出你的产品的步骤，先后说得通（编号、“先……再……”、按日期或课次排都行）。写成表格的话，你自己填的每一行算一步。「每一步具体做什么」：超过一半的步骤，写成一个能动手去做的操作（对哪个部分或哪样材料做什么，用到工具或机器的话还有用什么来做）。不算步骤的：只有设计循环的几个阶段（调研、设计、制作、测试、评价）；只有一张零件或材料清单；只写部件名，或者只写“做好”“完成”这种空的动词；先后明显做不通的顺序（还没切割就先上漆）；还没想好顺序，或者写“顺序随便”。"
+      },
+      {
+        "title": "时间和资源",
+        "body": "「每一步的时间」：超过一半的步骤写了要多久，或者打算在哪天、第几节课、第几周做。表格里，你在日期或周次那一栏下面自己打的 X、✓、●，也算这一步的时间。「用到的材料、工具或设备」：至少两样叫得出名字的资源（材料、工具、机器、设备或软件）。单独列一张清单也行，不用一一对到每一步上。不算的：只有一个总期限（“两周内做完”）；只有周次或日期的表头，下面什么都没填；只写“材料”“工具”“学校有的东西”，或者只有一样。甘特图（按周或按天画成格子、标出每一步什么时候做的时间表）里只靠涂色表示的时间读不到，要在格子里写上日期、用时，或者打个 X。"
+      },
+      {
+        "title": "高效安排",
+        "body": "「哪个安排省了时间或材料」：计划里至少一个安排（先后怎么排、什么时候做、哪几步放在一起做，或者材料、机器、设备怎么用），并写出它省下了什么：时间，或者材料等资源。写到一个就够。不算的：只有一句表态（“我会合理安排时间”“我会高效利用材料”）；只有时间表或步骤本身，没说哪里省了。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "一张空模板，或者老师预填的行",
+        "body": "看起来像这样：“Task | Week 1 | Week 2 | Week 3”，下面的格子全空；或者只有“Step 1: ……”这样的占位行。为什么不算：表头、占位行、填写说明和老师预填的内容都不是你写的。只贴一张空模板，哪一个检查点都不算写到。"
+      },
+      {
+        "title": "只写设计循环的阶段",
+        "body": "看起来像这样：“第 1 周：调研；第 2 周：设计；第 3 周：制作；第 4 周：测试”。为什么不算：这一部分要的是做出你的产品的计划，不是整个设计循环的日程。“制作”两个字底下没有一步写了要做什么，「制作步骤」就没有着落。"
+      },
+      {
+        "title": "拿零件或材料清单当计划",
+        "body": "看起来像这样：“材料：木板、螺丝、胶水、电池、开关”。为什么不算：清单上没有步骤，也看不出先做什么、后做什么。清单上的材料可能算进「用到的材料、工具或设备」，但「制作步骤」不算写到。"
+      },
+      {
+        "title": "步骤只有部件名或空的动词",
+        "body": "看起来像这样：“1. 底座　2. 外壳　3. 做好　4. 完成”。为什么不算：同学读到“底座”，还是不知道要对它做什么、用什么来做。超过一半的步骤要写成能动手的操作，才算写到「每一步具体做什么」。"
+      },
+      {
+        "title": "只表态要高效，没有具体安排",
+        "body": "看起来像这样：“我会合理安排时间，也会高效利用材料。”为什么不算：这句话只说了打算，没说计划里的哪个安排、省下了什么。「高效安排」这样写还不够。"
+      }
+    ],
+    "closing": "绿勾只说明该写的部分都在，不是老师的评判。"
+  },
+  "en": {
+    "intro": [
+      "Before you start making, write a plan: the order you'll work in, what you do in each step, how long each step takes, and the materials and tools you'll use.",
+      "The plan also needs one arrangement that saves time or materials, and what it saves.",
+      "Write it so a classmate could follow it and make your product.",
+      "A table or a few paragraphs both work. Anything in an “Actual” or “What actually happened” column of your plan table isn't read as part of the plan, because that column belongs to C4."
+    ],
+    "terms": [
+      {
+        "term": "construct",
+        "def": "Show information as a diagram or in a logical form. So a table or a few paragraphs both work for your plan."
+      },
+      {
+        "term": "describe",
+        "def": "Give an account or picture of a situation, event, pattern or process, with enough detail to follow. In this part, it's how you'll use time and resources efficiently."
+      },
+      {
+        "term": "outline",
+        "def": "Give a brief account."
+      },
+      {
+        "term": "list",
+        "def": "Give a sequence of short answers with no explanation."
+      }
+    ],
+    "items": [
+      {
+        "title": "Making Steps",
+        "body": "Steps in order: at least two steps for making your product, in an order that makes sense (numbered, “first… then…”, or by date or lesson). In a table, each row you filled in counts as one step. What you do in each step: more than half of the steps written as something a person could actually do (what you do to which part or material, and which tool or machine, if you use one). These aren't steps: design-cycle stages on their own (research, design, make, test, evaluate); a list of parts or materials; a part name alone, or empty words (“make it”, “finish”); an order that plainly won't work (painting before cutting); an order that isn't decided yet, or “in any order”."
+      },
+      {
+        "title": "Time and Resources",
+        "body": "The time for each step: more than half of the steps have a time (how long the step takes, or which day, lesson or week you'll do it). In a table, an X, ✓ or ● you put under a date or week column counts as that step's time. The materials and tools you'll use: at least two resources named (specific materials, tools, machines, equipment or software). A separate list is fine, and they don't need to match each step. These don't count: one overall deadline (“finished in two weeks”); week or date headings with nothing filled in under them; only general words (“materials”, “tools”, “what the school has”), or only one resource. In a Gantt chart (a timetable drawn as a grid of weeks or days, showing when each step happens), time shown only by colour can't be read. Write a date or how long it takes in the cell, or put an X in it."
+      },
+      {
+        "title": "Efficient Planning",
+        "body": "Which arrangement saves time or materials: at least one arrangement in your plan (the order, the timing, doing some steps together, or how you use materials, machines or equipment), and what it saves: time, or materials and other resources. One is enough. These don't count: only a promise (“I will manage my time well”, “I will use materials efficiently”); the timetable or step list itself, with nothing about what it saves."
+      }
+    ],
+    "pitfalls": [
+      {
+        "title": "A blank template, or rows your teacher filled in",
+        "body": "It looks like: “Task | Week 1 | Week 2 | Week 3” with every cell empty, or only a placeholder row (“Step 1: …”). Why it doesn't count: headings, placeholder rows, instructions and rows your teacher filled in aren't your writing. A blank template on its own doesn't count for any checkpoint."
+      },
+      {
+        "title": "Only the stages of the design cycle",
+        "body": "It looks like: “Week 1: Research. Week 2: Design. Week 3: Make. Week 4: Test.” Why it doesn't count: this part asks for a plan for making your product, not a timetable for the whole design cycle. Under “Make” there's no step that says what to do, so Making Steps has nothing to go on."
+      },
+      {
+        "title": "A parts or materials list used as the plan",
+        "body": "It looks like: “Materials: wood board, screws, glue, battery, switch”. Why it doesn't count: a list has no steps and no order. The materials may count towards “the materials and tools you'll use”, but Making Steps isn't written."
+      },
+      {
+        "title": "Steps that are only part names or empty words",
+        "body": "It looks like: “1. Base 2. Cover 3. Make it 4. Finish”. Why it doesn't count: a classmate who reads “Base” still doesn't know what to do to it, or with what. More than half of the steps need to be things a person could actually do before “what you do in each step” counts."
+      },
+      {
+        "title": "A promise to be efficient, with no arrangement",
+        "body": "It looks like: “I will manage my time well and use materials efficiently.” Why it doesn't count: it says what you intend, not which arrangement in the plan saves something, or what it saves. For Efficient Planning, this isn't enough."
+      }
+    ],
+    "closing": "A green tick only means the parts are there. It is not your teacher's judgment."
+  }
+}

@@ -26,6 +26,8 @@ export interface HomeLangChrome {
   copy: UiCopy["home"];
   /** a scanned row's count: the board page's own checklist.progress_template, the same sentence */
   progressTemplate: string;
+  /** the explain-pages order: the rows' small link and the misconceptions link under the title */
+  explain: { row_link: string; misconceptions_link: string };
   /** the whole-portfolio card's words: ui.portfolio title, subtitle and file note, reused as they are */
   portfolio: { title: string; subtitle: string; fileNote: string };
 }
