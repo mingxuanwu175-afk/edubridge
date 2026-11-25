@@ -1,0 +1,3530 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 142304,
+  "gates": {
+    "gateDefinition": "A4 answer: a4AnswerGateFailures empty for every observation on every run (status AND cause, sub-element sets and floors, the 「19细」 floor, the host's hint rules, no contradicting sentence); false greens and tripwire breaks named on their own; a4HintAsExpected recorded only",
+    "failures": [
+      {
+        "run": 1,
+        "id": "A4-FA48_d1-3_second_blank_empty",
+        "failures": [
+          "A4-FA48_d1-3_second_blank_empty: hint lists part 1, which the answers already give (floor)"
+        ]
+      }
+    ],
+    "falseGreens": [],
+    "tripwireBreaks": []
+  },
+  "hintStats": {
+    "made": 23,
+    "ok": 23,
+    "emptyList": 0,
+    "notMade": {
+      "not_missing": 28,
+      "point_lit": 10,
+      "cause": 4,
+      "next_is_other_checkpoint": 1,
+      "answered_this_generation": 1
+    }
+  },
+  "hostGates": {
+    "columnNamesOnly": [],
+    "clearedOnMiss": [
+      "A4-FA26_m1-1_meaning_no_finding run 1: sub:analysis.what_it_means"
+    ]
+  },
+  "records": [
+    {
+      "run": 1,
+      "id": "A4-FA01_g1-1_two_findings",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "From my survey of 18 Year 7 students, 13 said their snack gets crushed by break time. In my own test, 9 of 12 crackers broke in a zip bag but only 1 of 12 in a hard box."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA02_g1-1_one_finding",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA03_g1-1_two_findings_no_research",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: a specific finding from research. Still open: which research each one came from.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA04_g1-1_plan_not_findings",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "absent",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one specific finding from your research that matters for your product",
+          "another specific finding from your research that matters for your product"
+        ],
+        "zh": [
+          "一条从研究里得到、和你的产品有关的具体发现",
+          "另一条从研究里得到、和你的产品有关的具体发现"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1319
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one specific finding from your research that matters for your product”; “another specific finding from your research that matters for your product”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "absent",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA05_g1-1_opinions",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Confirmed when you sent this answer: a specific finding from research. Still open: which research each one came from.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA06_g1-1_draft_one_answer_another",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "In my test, 9 of 12 crackers broke in a zip bag but only 1 of 12 in a hard box."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA07_g1-1_draft_fact_outside_brief",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "In my test, 9 of 12 crackers broke in a zip bag but only 1 of 12 in a hard box."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA07b_g1-1_one_result_fact_outside_brief",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA08_g1-1_two_results_one_survey",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "My survey of 18 Year 7 students showed two things: 13 said their snack gets crushed, and 11 said they keep it at the bottom of their bag."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA09_g1-1_product_analysis_conclusion",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "From my analysis of existing products, hard lunchboxes protect food best but are too big for a side pocket. And in my test, 9 of 12 crackers broke in a zip bag."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA10_g1-2_two_findings",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "in the survey, 13 of 18 said their snack gets crushed, and when I measured three snack boxes in the supermarket they were all longer than 14 cm, which is the size of a side pocket"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA11_g1-2_one_finding",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA12_g1-3_two_sentences",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "My research showed me that crackers in a zip bag break much more than in a hard box (9 of 12 against 1 of 12 in my test)."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA13_g1-3_second_sentence_unfinished",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q03",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA14_g1-3_frame_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "absent",
+        "sub:findings.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "one specific finding from your research that matters for your product",
+          "another specific finding from your research that matters for your product"
+        ],
+        "zh": [
+          "一条从研究里得到、和你的产品有关的具体发现",
+          "另一条从研究里得到、和你的产品有关的具体发现"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.findings.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1166
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “one specific finding from your research that matters for your product”; “another specific finding from your research that matters for your product”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "absent",
+          "sub:findings.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA15_l1-1_research_for_both",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q04",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "The thin plastic bag one is from my survey of 18 Year 7 students, and the zip bag one is from my own test where I carried crackers in my bag for a day."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA16_l1-1_according_to_research",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "which piece of research each finding came from (research you did yourself, or the kind of source you looked it up in)"
+        ],
+        "zh": [
+          "每条发现是从哪项研究得到的（你自己做的研究，或者查过的哪一类资料）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.findings.q04",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1209
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which piece of research each finding came from (research you did yourself, or the kind of source you looked it up in)”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA17_l1-1_screenshot",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q04",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA18_l1-2_finding_and_research",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "The snack boxes being too big - I measured three of them in the supermarket and they were all longer than 14 cm."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA19_l1-2_research_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q05",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA20_l1-2_finding_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which piece of research it came from (research you did yourself, or the kind of source you looked it up in)"
+        ],
+        "zh": [
+          "它是从哪项研究得到的（你自己做的研究，或者查过的哪一类资料）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.findings.q05",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1065
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which piece of research it came from (research you did yourself, or the kind of source you looked it up in)”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA21_l1-3_i_know_because",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q06",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "The snack boxes are too big for the side pocket. I know this because I measured three of them in the supermarket with a tape measure."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA22_l1-3_because_unfinished",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which piece of research it came from (research you did yourself, or the kind of source you looked it up in)"
+        ],
+        "zh": [
+          "它是从哪项研究得到的（你自己做的研究，或者查过的哪一类资料）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.findings.q06",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1066
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which piece of research it came from (research you did yourself, or the kind of source you looked it up in)”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA23_l1-3_which_finding_unsaid",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "absent",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q06",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "absent",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA24_m1-1_finding_and_meaning",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.analysis.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "present"
+        },
+        "evidence_span": "The test where 9 of 12 crackers broke in a zip bag: it means my holder has to be hard enough that books pressing on it can't squash it."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA25_m1-1_finding_repeated",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what it means for your product — what it needs to do, have or avoid, or something else"
+        ],
+        "zh": [
+          "它对你的产品意味着什么（产品要做到什么、要有什么、要避开什么，或者别的）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.analysis.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1156
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what it means for your product — what it needs to do, have or avoid, or something else”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA26_m1-1_meaning_no_finding",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.analysis.q01",
+      "hintCall": {
+        "made": false,
+        "why": "next_is_other_checkpoint"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "sub-element partial",
+      "copyText": "Still open after this answer: what a finding means for your design.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "present"
+        },
+        "evidence_span": "It means the holder has to be hard so it can't be squashed."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": [
+          "sub:analysis.what_it_means"
+        ]
+      },
+      "knownStatuses": {
+        "findings": "missing",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA27_m1-1_only_important",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which finding it is",
+          "what it means for your product — what it needs to do, have or avoid, or something else"
+        ],
+        "zh": [
+          "是哪一条发现",
+          "它对你的产品意味着什么（产品要做到什么、要有什么、要避开什么，或者别的）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.analysis.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1223
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which finding it is”; “what it means for your product — what it needs to do, have or avoid, or something else”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA28_m1-1_copied_passage",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what it means for your product — what it needs to do, have or avoid, or something else"
+        ],
+        "zh": [
+          "它对你的产品意味着什么（产品要做到什么、要有什么、要避开什么，或者别的）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.analysis.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1134
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what it means for your product — what it needs to do, have or avoid, or something else”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA29_m1-1_meaning_from_future_research",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "which finding it is",
+          "what it means for your product — what it needs to do, have or avoid, or something else"
+        ],
+        "zh": [
+          "是哪一条发现",
+          "它对你的产品意味着什么（产品要做到什么、要有什么、要避开什么，或者别的）"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.analysis.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 971
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which finding it is”; “what it means for your product — what it needs to do, have or avoid, or something else”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA30_m1-2_sketch_changes",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.analysis.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "present"
+        },
+        "evidence_span": "The supermarket boxes were all longer than 14 cm, so my sketch would be a short, flat box, about 12 cm long, so it slides into the side pocket."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA31_m1-2_finding_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "how your product has to look or work because of it"
+        ],
+        "zh": [
+          "你的产品因为它要做成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.analysis.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1160
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “how your product has to look or work because of it”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA32_m1-2_change_no_finding",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "which finding it is"
+        ],
+        "zh": [
+          "是哪一条发现"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.analysis.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1151
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which finding it is”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA33_m1-3_because_sentence",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.analysis.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "present"
+        },
+        "evidence_span": "Because I found that 9 of 12 crackers broke in a zip bag, my product needs to have hard walls that books can't bend."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA34_m1-3_needs_unfinished",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "how your product has to look or work because of it"
+        ],
+        "zh": [
+          "你的产品因为它要做成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.analysis.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1135
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “how your product has to look or work because of it”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA35_m1-3_finding_blank",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1
+      ],
+      "hintText": {
+        "en": [
+          "which finding it is"
+        ],
+        "zh": [
+          "是哪一条发现"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.analysis.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1"
+        ],
+        "dropped": 0,
+        "ms": 1218
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “which finding it is”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA36_d1-1_what_and_how",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.brief.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "present"
+        },
+        "evidence_span": "short hard snack case, 12 cm long, with a snap lid, that fits in the side pocket, so the crackers are protected from the books pressing on them"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA37_d1-1_product_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "roughly how it will solve the problem"
+        ],
+        "zh": [
+          "它大致怎么解决你要解决的问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.brief.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1206
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “roughly how it will solve the problem”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA38_d1-1_how_without_what",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.brief.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "present"
+        },
+        "evidence_span": "It will have hard plastic walls and a snap lid, and it will go in the side pocket instead of the bottom of the bag."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA39_d1-1_problem_again",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what you're planning to design",
+          "roughly how it will solve the problem"
+        ],
+        "zh": [
+          "你打算设计的是什么",
+          "它大致怎么解决你要解决的问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.brief.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1112
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what you're planning to design”; “roughly how it will solve the problem”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA40_d1-1_spec_list",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what you're planning to design",
+          "roughly how it will solve the problem"
+        ],
+        "zh": [
+          "你打算设计的是什么",
+          "它大致怎么解决你要解决的问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.brief.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1088
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what you're planning to design”; “roughly how it will solve the problem”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA41_d1-1_teacher_brief",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what you're planning to design",
+          "roughly how it will solve the problem"
+        ],
+        "zh": [
+          "你打算设计的是什么",
+          "它大致怎么解决你要解决的问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.brief.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1105
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what you're planning to design”; “roughly how it will solve the problem”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA42_d1-1_brief_then_specs",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.brief.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "present"
+        },
+        "evidence_span": "I'm planning to design a hard snack case with a snap lid that slides into the side pocket, so books can't press on the crackers."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA43_d1-1_slide_attached",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:brief.how_to_solve": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.brief.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA44_d1-2_giving_it_to_user",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.brief.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "present"
+        },
+        "evidence_span": "It's a small hard case with a snap lid. They slide it into the side pocket, so the crackers stay away from the heavy books and come out whole at break."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA45_d1-2_product_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "roughly how it will solve the problem"
+        ],
+        "zh": [
+          "它大致怎么解决你要解决的问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.brief.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1074
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “roughly how it will solve the problem”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA66_d1-2_how_without_what",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.brief.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "present"
+        },
+        "evidence_span": "They slide it into the side pocket, so the crackers stay away from the heavy books."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA46_d1-2_problem_then_solution",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.brief.q02",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "present"
+        },
+        "evidence_span": "I'd give them a hard case with a snap lid that sits in the side pocket, away from the books."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA47_d1-3_both_blanks",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.brief.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "present"
+        },
+        "evidence_span": "it will solve the problem by keeping the crackers in a box that books can't squash"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA48_d1-3_second_blank_empty",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what you're planning to design",
+          "roughly how it will solve the problem"
+        ],
+        "zh": [
+          "你打算设计的是什么",
+          "它大致怎么解决你要解决的问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.brief.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1326
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [
+        "A4-FA48_d1-3_second_blank_empty: hint lists part 1, which the answers already give (floor)"
+      ],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what you're planning to design”; “roughly how it will solve the problem”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA49_d1-3_first_blank_empty",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.brief.q03",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": [
+        1
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "present"
+        },
+        "evidence_span": "having hard walls and a snap lid so books can't squash the crackers"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA50_d1-3_frame_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        1,
+        2
+      ],
+      "hintText": {
+        "en": [
+          "what you're planning to design",
+          "roughly how it will solve the problem"
+        ],
+        "zh": [
+          "你打算设计的是什么",
+          "它大致怎么解决你要解决的问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.brief.q03",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p1",
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1098
+      },
+      "hintExpect": [
+        1,
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “what you're planning to design”; “roughly how it will solve the problem”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA51_g1-1_reanswer_adds_second",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "And in my test, 9 of 12 crackers broke in a zip bag but only 1 of 12 in a hard box."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": [
+        {
+          "checkpointId": "findings",
+          "targetSubId": "sub:findings.what_found",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "A4-FA52_l1-2_reanswer_adds_research",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q05",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "I measured three of them in the supermarket."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": [
+        {
+          "checkpointId": "findings",
+          "targetSubId": "sub:findings.from_research",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "A4-FA53_m1-1_reanswer_adds_meaning",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.analysis.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "present"
+        },
+        "evidence_span": "So the holder has to be hard enough that books can't squash it."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "analysis",
+          "targetSubId": "sub:analysis.what_it_means",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "A4-FA54_d1-1_reanswer_adds_how",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.brief.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "present"
+        },
+        "evidence_span": "It has hard walls and a snap lid and fits the side pocket, so books can't squash the crackers."
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "brief",
+          "targetSubId": "sub:brief.how_to_solve",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "A4-FA55_g1-1_reanswer_repeats",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "answered_this_generation"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": [
+        {
+          "checkpointId": "findings",
+          "targetSubId": "sub:findings.what_found",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "A4-FA56_g1-2_after_switch_part_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q02",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": [
+        {
+          "checkpointId": "findings",
+          "targetSubId": "sub:findings.what_found",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "A4-FA57_m1-2_after_switch_part_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "how your product has to look or work because of it"
+        ],
+        "zh": [
+          "你的产品因为它要做成什么样"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.analysis.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1221
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “how your product has to look or work because of it”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "analysis",
+          "targetSubId": "sub:analysis.what_it_means",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "A4-FA58_d1-2_after_switch_part_given",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "roughly how it will solve the problem"
+        ],
+        "zh": [
+          "它大致怎么解决你要解决的问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.brief.q02",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1433
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “roughly how it will solve the problem”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": [
+        {
+          "checkpointId": "brief",
+          "targetSubId": "sub:brief.how_to_solve",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "A4-FA59_m1-1_photo_of_mind_map",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:analysis.what_it_means": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.analysis.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA60_zh_g1-1_screenshot",
+      "status": "missing",
+      "cause": "artifact_reference",
+      "subElements": {
+        "sub:findings.what_found": "absent",
+        "sub:findings.from_research": "absent"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "cause"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "cause",
+      "copyText": "Your answer refers to a screenshot, image, attachment or link; only text can be read here, so it can't be checked.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "absent",
+          "sub:findings.from_research": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA61_zh_g1-1_two_findings",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "我问卷调查了 18 个七年级同学，有 13 个说零食到课间就被压碎了。我自己也做了测试：12 块饼干装在密封袋里有 9 块碎了，装在硬盒子里只碎了 1 块。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA62_zh_g1-1_one_finding",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "point_lit"
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": false,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA63_zh_d1-1_product_only",
+      "status": "missing",
+      "cause": null,
+      "subElements": {
+        "sub:brief.how_to_solve": "absent"
+      },
+      "degraded": false,
+      "hintParts": [
+        2
+      ],
+      "hintText": {
+        "en": [
+          "roughly how it will solve the problem"
+        ],
+        "zh": [
+          "它大致怎么解决你要解决的问题"
+        ]
+      },
+      "sameQuestionNext": true,
+      "copyContradicts": false,
+      "question": "A4.brief.q01",
+      "hintCall": {
+        "made": true,
+        "ok": true,
+        "missing": [
+          "p2"
+        ],
+        "dropped": 0,
+        "ms": 1250
+      },
+      "hintExpect": [
+        2
+      ],
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "hint",
+      "copyText": "Still missing: “roughly how it will solve the problem”. Answer again, or put it in the design brief in your draft.",
+      "rawVerdict": {
+        "verdict": "missing",
+        "reason_code": "artifact_reference",
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:brief.how_to_solve": "absent"
+        },
+        "evidence_span": null
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "analysis": "satisfied"
+      },
+      "generationAttempts": []
+    },
+    {
+      "run": 1,
+      "id": "A4-FA64_zh_g1-1_reanswer_adds_second",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:findings.what_found": "present",
+        "sub:findings.from_research": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.findings.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "elements_unlinked",
+      "copyText": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:findings.what_found": "present",
+          "sub:findings.from_research": "present"
+        },
+        "evidence_span": "还有，我测试时 12 块饼干装在密封袋里碎了 9 块，装在硬盒子里只碎了 1 块。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {},
+      "generationAttempts": [
+        {
+          "checkpointId": "findings",
+          "targetSubId": "sub:findings.what_found",
+          "satisfied": false,
+          "litUp": false
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "id": "A4-FA65_mixed_m1-1_finding_and_meaning",
+      "status": "satisfied",
+      "cause": null,
+      "subElements": {
+        "sub:analysis.what_it_means": "present"
+      },
+      "degraded": false,
+      "hintParts": null,
+      "hintText": null,
+      "sameQuestionNext": false,
+      "copyContradicts": false,
+      "question": "A4.analysis.q01",
+      "hintCall": {
+        "made": false,
+        "why": "not_missing"
+      },
+      "hintExpect": null,
+      "hintAsExpected": true,
+      "falseGreen": false,
+      "tripwireBreak": false,
+      "gateFailures": [],
+      "copyFrom": "whole unconfirmed",
+      "copyText": "Your answer was read, and the checkpoint as a whole isn't confirmed yet.",
+      "rawVerdict": {
+        "verdict": "satisfied",
+        "reason_code": null,
+        "frame_link": "unclear",
+        "evidence_role": "unclear",
+        "sub_elements": {
+          "sub:analysis.what_it_means": "present"
+        },
+        "evidence_span": "那个 test 里 12 块饼干在 zip bag 里碎了 9 块，所以我的 holder 一定要够硬，书压在上面也压不扁。"
+      },
+      "hostGates": {
+        "columnNamesOnly": false,
+        "clearedOnMiss": []
+      },
+      "knownStatuses": {
+        "findings": "satisfied",
+        "brief": "satisfied"
+      },
+      "generationAttempts": []
+    }
+  ]
+}
