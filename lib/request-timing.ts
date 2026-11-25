@@ -110,3 +110,21 @@ export function answerHintBudgetMs(leftMs: number): number | null {
   if (!(leftMs >= ANSWER_HINT_MIN_LEFT_MS)) return null;
   return Math.min(ANSWER_HINT_TIMEOUT_MS, leftMs);
 }
+
+/**
+ * F14 the expression layer (the architect's order, 2026-11-26; design §4.5): one model
+ * call, no retry, made only when the student presses the button on the summary page.
+ * It is not a judgment and never shares a budget with one.
+ *
+ *   EXPRESSION_TIMEOUT_MS + CLIENT_MARGIN_MS ≤ EXPRESSION_CLIENT_TIMEOUT_MS
+ *   EXPRESSION_TIMEOUT_MS + SERVER_MARGIN_MS ≤ the route's maxDuration (30 s)
+ *
+ * The three counts below are also written in the words the student reads (8,000
+ * characters, 60 words, 6 places); test/expression-copy.test.ts holds them equal.
+ */
+export const EXPRESSION_TIMEOUT_MS = 20_000;
+export const EXPRESSION_CLIENT_TIMEOUT_MS = 25_000;
+export const EXPRESSION_ROUTE_MAX_DURATION_S = 30;
+export const EXPRESSION_CHAR_LIMIT = 8_000;
+export const EXPRESSION_MIN_WORDS = 60;
+export const EXPRESSION_MAX_FLAGS = 6;

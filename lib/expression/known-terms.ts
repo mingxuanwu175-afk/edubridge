@@ -1,0 +1,40 @@
+/**
+ * F14 (design §3, note 1): course words a design teacher knows. Never flagged as "not
+ * explained" (flagging them would be noise). Not copy: nothing here is shown. Compared
+ * after the scan's normalisation (lower case, one space).
+ */
+export const KNOWN_TERMS: readonly string[] = [
+  "persona",
+  "personas",
+  "design brief",
+  "problem statement",
+  "context",
+  "justification",
+  "evidence",
+  "primary research",
+  "secondary research",
+  "research plan",
+  "design specification",
+  "specification",
+  "success criteria",
+  "prototype",
+  "user",
+  "users",
+  "survey",
+  "interview",
+  "questionnaire",
+  "criterion",
+  "criteria",
+  "使用者画像",
+  "问题陈述",
+  "情境",
+  "论证",
+  "证据",
+  "一手研究",
+  "二手研究",
+  "设计规格",
+  "成功标准",
+  "原型",
+  "问卷",
+  "采访",
+];

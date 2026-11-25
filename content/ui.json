@@ -358,5 +358,48 @@
     "note": "The image shows only the checkpoint names and the checklist ticks and boxes. Nothing you wrote is in it.",
     "footer": "Green is this tool's judgment, not your teacher's.",
     "failed": "The image could not be made. Your checklist is untouched — press the button again."
+  },
+  "expression": {
+    "heading": "What may be hard to read",
+    "hint": "It reads only the words in the box, and only when you press the button.",
+    "button": "Show what may be hard to read",
+    "running": "Reading the draft in the box…",
+    "intro": "The tool only shows where and why, and it changes none of your words. None of this affects your checkpoints, and it isn't your teacher's view.",
+    "snapshot_heading": "The draft as it was when you pressed the button",
+    "select_in_box": "Select it in the box",
+    "none": "Nothing was flagged this time. That doesn't mean your teacher will find it easy to read.",
+    "unavailable": "This check didn't come back. Your draft is untouched — press the button again.",
+    "rate_limited": "That was too many checks in a row. Wait a few minutes, then press again.",
+    "stale": "The draft in the box has changed. Press the button again to check the new version.",
+    "truncated": "The draft in the box is over 8,000 characters. Only the first 8,000 were checked.",
+    "more": "The tool lists at most 2 places of each kind and 6 in all, and it found more than it lists this time.",
+    "too_short": "The draft in the box is under 60 words (each Chinese character counts as one), so this check doesn't run.",
+    "categories": {
+      "several_ideas": {
+        "label": "Several things in one sentence",
+        "why": "The tool read several things in this one sentence, so a reader has to separate them before seeing what the sentence is mainly about."
+      },
+      "undefined_term": {
+        "label": "A word not explained where it first appears",
+        "why": "In the sentence where this word first appears, the tool found nothing that says what it means, so a reader who doesn't know it will stop here."
+      },
+      "unsourced_claim": {
+        "label": "A fact or number with no source given",
+        "why": "The tool read this sentence as stating a fact or a number, and nothing in the sentence says where it came from (who said it, or where it was found)."
+      },
+      "unclear_reference": {
+        "label": "An unclear \"it\", \"this\" or \"they\"",
+        "why": "This sentence has a word that refers back, and the tool couldn't tell which earlier thing it means, so a reader has to go back and look."
+      },
+      "wall_of_text": {
+        "label": "A long paragraph with no breaks",
+        "why": "This paragraph runs past 150 words with no line break, so it's hard for a reader to find what they're looking for quickly.",
+        "why_cjk": "This paragraph runs past 300 characters with no line break, so it's hard for a reader to find what they're looking for quickly."
+      },
+      "point_at_end": {
+        "label": "The sentence for {name} is last in its paragraph",
+        "why": "The sentence the last scan used to confirm {name} is the last one in its paragraph, so a reader only reaches it after the whole paragraph."
+      }
+    }
   }
 }

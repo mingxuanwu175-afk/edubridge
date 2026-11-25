@@ -1261,6 +1261,39 @@ export const UiCopySchema = z.object({
   }),
   /** F10 (PRD 4.4): saving the checklist as a picture, drawn in the browser */
   progress_image: z.object({ button: z.string(), home_button: z.string(), note: z.string(), footer: z.string(), failed: z.string() }),
+  /**
+   * F14 the expression layer (design §5.2): the summary page's block that shows where the
+   * draft may be hard to read, and why. Fixed words only; the model writes none of them.
+   * Authorised to land, reviewed after go-live (DESIGN_LAWS §九, 2026-11-26).
+   */
+  expression: z
+    .object({
+      heading: z.string(),
+      hint: z.string(),
+      button: z.string(),
+      running: z.string(),
+      intro: z.string(),
+      snapshot_heading: z.string(),
+      select_in_box: z.string(),
+      none: z.string(),
+      unavailable: z.string(),
+      rate_limited: z.string(),
+      stale: z.string(),
+      truncated: z.string(),
+      more: z.string(),
+      too_short: z.string(),
+      categories: z
+        .object({
+          several_ideas: z.object({ label: z.string(), why: z.string() }).strict(),
+          undefined_term: z.object({ label: z.string(), why: z.string() }).strict(),
+          unsourced_claim: z.object({ label: z.string(), why: z.string() }).strict(),
+          unclear_reference: z.object({ label: z.string(), why: z.string() }).strict(),
+          wall_of_text: z.object({ label: z.string(), why: z.string(), why_cjk: z.string() }).strict(),
+          point_at_end: z.object({ label: z.string(), why: z.string() }).strict(),
+        })
+        .strict(),
+    })
+    .strict(),
   degraded: z.object({ banner_title: z.string(), banner_body: z.string() }),
   submit: z.object({
     entry_button: z.string(),
@@ -2196,3 +2229,45 @@ export const TemplatesSchema = z
   })
   .strict();
 export type TemplatePart = z.infer<typeof TemplatesSchema>["parts"][number];
+
+// ---------------------------------------------------------------------------
+// F14 the expression layer (the architect's order, 2026-11-26; design §4.6). Not a
+// judgment: one model call made only when the student presses the button on the summary
+// page. The reply carries no string that renders: two enums, offsets, booleans and a
+// checkpoint id the browser only looks a name up with.
+// ---------------------------------------------------------------------------
+
+export const EXPRESSION_CATEGORIES = ["several_ideas", "undefined_term", "unsourced_claim", "unclear_reference", "wall_of_text", "point_at_end"] as const;
+/** the four the model may report; the other two the host works out itself */
+export const EXPRESSION_MODEL_CATEGORIES = ["several_ideas", "undefined_term", "unsourced_claim", "unclear_reference"] as const;
+export type ExpressionCategory = (typeof EXPRESSION_CATEGORIES)[number];
+
+export const ExpressionRequestSchema = z.object({
+  criterionId: z.string(),
+  text: z.string().min(1),
+  lang: z.enum(["en", "zh"]),
+  confirmed: z.array(z.object({ pointId: z.string(), quote: z.string() })).max(40),
+  mock: z.boolean().optional(),
+});
+export type ExpressionRequest = z.infer<typeof ExpressionRequestSchema>;
+
+export const ExpressionFlagSchema = z
+  .object({
+    category: z.enum(EXPRESSION_CATEGORIES),
+    start: z.number().int().nonnegative(),
+    end: z.number().int().positive(),
+    /** only on point_at_end: a checkpoint of this board the host checked */
+    pointId: z.string().nullable(),
+  })
+  .strict();
+export type ExpressionFlag = z.infer<typeof ExpressionFlagSchema>;
+
+export const ExpressionResponseSchema = z
+  .object({
+    state: z.enum(["marked", "none", "too_short", "unavailable", "rate_limited"]),
+    truncated: z.boolean(),
+    more: z.boolean(),
+    flags: z.array(ExpressionFlagSchema).max(6),
+  })
+  .strict();
+export type ExpressionResponse = z.infer<typeof ExpressionResponseSchema>;
