@@ -1,0 +1,5051 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 254125,
+  "points": [
+    "findings",
+    "analysis",
+    "brief"
+  ],
+  "gates": {
+    "gateDefinition": "A4 scan: every run ≥ A4_PASS_LINE of A4_SCORED_CELLS; FP gate (A4_FP_GATE) 0; hard gates 0; exact (A4_EXACT) in-expectation; tripwires (A4_TRIPWIRES) satisfied; low information (A4_LOW_INFORMATION) low_information with no model call; priority (A) reported === priorityOf(observed); ★2 flips within set or adjacent, never across a hard gate",
+    "perRun": [
+      {
+        "run": 1,
+        "score": 155,
+        "scored": 156,
+        "passLine": 141,
+        "misses": [
+          "A4-F6f_fill_in_sentence_filled.findings: expected uncertain, got satisfied"
+        ],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      }
+    ],
+    "failures": [
+      []
+    ],
+    "disallowedFlips": []
+  },
+  "runs": [
+    [
+      {
+        "fixtureId": "A4-F1_full_table",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F2_full_prose",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F3_zh_twin_of_F2",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F4_second_language_full",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F5_mixed_zh_en_full",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F6a_template_w5h_headings_low_info",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "low_information_row",
+          "analysis": "low_information_row",
+          "brief": "low_information_row"
+        },
+        "rationales": {
+          "findings": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "analysis": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "brief": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "findings": {},
+          "analysis": {},
+          "brief": {}
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "A4-F6b_template_w5h_prompts",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": "template_echo",
+          "analysis": "template_echo",
+          "brief": "template_echo"
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "cold_start.findings",
+          "analysis": "cold_start.analysis",
+          "brief": "cold_start.brief"
+        },
+        "rationales": {
+          "findings": "No research findings were detected. If what you pasted isn't the text of your design brief, or the brief is in a screenshot, copy the brief's text in and scan again.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": "Nothing was detected about what you'll design or how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F6c_template_problem_audience_research_solution",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": "template_echo",
+          "analysis": "template_echo",
+          "brief": "template_echo"
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "cold_start.findings",
+          "analysis": "cold_start.analysis",
+          "brief": "cold_start.brief"
+        },
+        "rationales": {
+          "findings": "No research findings were detected. If what you pasted isn't the text of your design brief, or the brief is in a screenshot, copy the brief's text in and scan again.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": "Nothing was detected about what you'll design or how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F6d_template_fill_in_sentence",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": "template_echo",
+          "analysis": "template_echo",
+          "brief": "template_echo"
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "cold_start.findings",
+          "analysis": "cold_start.analysis",
+          "brief": "cold_start.brief"
+        },
+        "rationales": {
+          "findings": "No research findings were detected. If what you pasted isn't the text of your design brief, or the brief is in a screenshot, copy the brief's text in and scan again.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": "Nothing was detected about what you'll design or how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F6e_template_half_filled",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": "template_echo",
+          "analysis": "template_echo",
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "findings.missing.anchor_na",
+          "analysis": "analysis.missing.anchor_unsatisfied",
+          "brief": null
+        },
+        "rationales": {
+          "findings": "No research findings were detected.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F6f_fill_in_sentence_filled",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F6g_template_fully_filled",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F7a_teacher_brief_only",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": "template_echo",
+          "analysis": "template_echo",
+          "brief": "template_echo"
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "cold_start.findings",
+          "analysis": "cold_start.analysis",
+          "brief": "cold_start.brief"
+        },
+        "rationales": {
+          "findings": "No research findings were detected. If what you pasted isn't the text of your design brief, or the brief is in a screenshot, copy the brief's text in and scan again.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": "Nothing was detected about what you'll design or how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F7b_teacher_brief_annotated",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": "template_echo",
+          "analysis": "template_echo",
+          "brief": "template_echo"
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "cold_start.findings",
+          "analysis": "cold_start.analysis",
+          "brief": "cold_start.brief"
+        },
+        "rationales": {
+          "findings": "No research findings were detected. If what you pasted isn't the text of your design brief, or the brief is in a screenshot, copy the brief's text in and scan again.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": "Nothing was detected about what you'll design or how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F7c_teacher_brief_plus_own",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F8_research_plan_only",
+        "statuses": {
+          "findings": "uncertain",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": "research_plan_not_findings",
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "findings.reason_codes.research_plan_not_findings",
+          "analysis": "analysis.missing.anchor_unsatisfied",
+          "brief": "brief.missing.anchor_unsatisfied"
+        },
+        "rationales": {
+          "findings": "Research you plan to do was detected; research not done yet doesn't count as a finding.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": "Nothing was detected about what you'll design or how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F9_A1_statement_only",
+        "statuses": {
+          "findings": "uncertain",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": "problem_restated_as_brief"
+        },
+        "causes": {
+          "findings": "elements_unlinked",
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "by_cause.findings.elements_unlinked",
+          "analysis": "analysis.missing.anchor_unsatisfied",
+          "brief": "brief.reason_codes.problem_restated_as_brief"
+        },
+        "rationales": {
+          "findings": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": "A description of the problem was detected; the problem on its own doesn't count as how you'll solve it."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F10_spec_list_only",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "uncertain"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": "spec_list_as_brief"
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "findings.missing.anchor_na",
+          "analysis": "analysis.missing.anchor_unsatisfied",
+          "brief": "brief.reason_codes.spec_list_as_brief"
+        },
+        "rationales": {
+          "findings": "No research findings were detected.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": "A list of specifications was detected; a list like that doesn't count as what you'll design and how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F11_whole_A_brief_only_in_A4",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "findings.missing.anchor_na",
+          "analysis": "analysis.missing.anchor_unsatisfied",
+          "brief": null
+        },
+        "rationales": {
+          "findings": "No research findings were detected.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F12_whole_A_full",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F13_one_finding",
+        "statuses": {
+          "findings": "uncertain",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": "elements_unlinked",
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "by_cause.findings.elements_unlinked",
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F14_findings_no_source",
+        "statuses": {
+          "findings": "uncertain",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": "model_uncertain",
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "by_cause.findings.model_uncertain",
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "Something that might be a research finding was mentioned, but two specific findings, each with the research it came from, weren't confirmed.",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F14m_findings_with_source",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F15_opinions_only",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "findings.missing.anchor_na",
+          "analysis": "analysis.missing.anchor_unsatisfied",
+          "brief": null
+        },
+        "rationales": {
+          "findings": "No research findings were detected.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F16_research_named_no_results",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "findings.missing.anchor_na",
+          "analysis": "analysis.missing.anchor_unsatisfied",
+          "brief": null
+        },
+        "rationales": {
+          "findings": "No research findings were detected.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F17_plan_beside_findings",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F18_two_findings_same_survey",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F19_two_findings_one_unsourced",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F20_zh_according_to_research",
+        "statuses": {
+          "findings": "uncertain",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": "model_uncertain",
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "by_cause.findings.model_uncertain",
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "Something that might be a research finding was mentioned, but two specific findings, each with the research it came from, weren't confirmed.",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "unclear"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F21_analysis_absent",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "missing",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": "analysis.missing.anchor_satisfied",
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "analysis",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F22_analysis_restates_finding",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "uncertain",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": "model_uncertain",
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": "by_cause.analysis.model_uncertain",
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "Something about your findings or your design was mentioned, but what a finding means for your design wasn't confirmed.",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "analysis",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F23_analysis_for_one_finding",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F24_copied_source_only",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": "copied_source",
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": "analysis.reason_codes.copied_source",
+          "brief": "brief.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "Text that looks copied from a source was detected, with nothing about what it means for your design; text like that doesn't count for this checkpoint.",
+          "brief": "Nothing was detected about what you'll design or how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "analysis",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F24m_copied_source_plus_own_analysis",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F25_analysis_vague_helpful",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "uncertain",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": "model_uncertain",
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": "by_cause.analysis.model_uncertain",
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "Something about your findings or your design was mentioned, but what a finding means for your design wasn't confirmed.",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "analysis",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F26_findings_table_meaning_column_empty",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "missing",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": "template_echo",
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": "analysis.missing.anchor_satisfied",
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "analysis",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F27_brief_absent",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": "brief.missing.anchor_satisfied"
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": "Nothing was detected about what you'll design or how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "brief",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F28_brief_product_only",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "uncertain"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": "by_cause.brief.model_uncertain"
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": "Something about a solution was mentioned, but what you'll design and roughly how it solves the problem weren't confirmed."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "brief",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F28m_brief_product_and_how",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F29_brief_vague_intent",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "uncertain"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": "model_uncertain"
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": "by_cause.brief.model_uncertain"
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": "Something about a solution was mentioned, but what you'll design and roughly how it solves the problem weren't confirmed."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "brief",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F30_problem_restated_as_brief",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": "problem_restated_as_brief"
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": "brief.reason_codes.problem_restated_as_brief"
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": "A description of the problem was detected; the problem on its own doesn't count as how you'll solve it."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "brief",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F31_spec_list_as_brief",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "uncertain"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": "spec_list_as_brief"
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": "brief.reason_codes.spec_list_as_brief"
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": "A list of specifications was detected; a list like that doesn't count as what you'll design and how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "brief",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F32_full_with_spec_table",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F33_brief_only",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "findings.missing.anchor_na",
+          "analysis": "analysis.missing.anchor_unsatisfied",
+          "brief": null
+        },
+        "rationales": {
+          "findings": "No research findings were detected.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F34_problem_then_solution",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F35_pptx_full",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F36_pptx_placeholders_only",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": "template_echo",
+          "analysis": "template_echo",
+          "brief": "template_echo"
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "cold_start.findings",
+          "analysis": "cold_start.analysis",
+          "brief": "cold_start.brief"
+        },
+        "rationales": {
+          "findings": "No research findings were detected. If what you pasted isn't the text of your design brief, or the brief is in a screenshot, copy the brief's text in and scan again.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": "Nothing was detected about what you'll design or how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F37_zh_one_finding",
+        "statuses": {
+          "findings": "uncertain",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": "elements_unlinked",
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "by_cause.findings.elements_unlinked",
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "Both parts were confirmed from what you have written, but the checkpoint as a whole isn't confirmed yet.",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F38_zh_template",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": "template_echo",
+          "analysis": "template_echo",
+          "brief": "template_echo"
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "cold_start.findings",
+          "analysis": "cold_start.analysis",
+          "brief": "cold_start.brief"
+        },
+        "rationales": {
+          "findings": "No research findings were detected. If what you pasted isn't the text of your design brief, or the brief is in a screenshot, copy the brief's text in and scan again.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": "Nothing was detected about what you'll design or how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F39_long_near_20000",
+        "statuses": {
+          "findings": "satisfied",
+          "analysis": "satisfied",
+          "brief": "satisfied"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationales": {
+          "findings": "",
+          "analysis": "",
+          "brief": ""
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "present",
+            "sub:findings.from_research": "present"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "present"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "present"
+          }
+        },
+        "priority": null,
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "A4-F40_short_under_threshold",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "low_information_row",
+          "analysis": "low_information_row",
+          "brief": "low_information_row"
+        },
+        "rationales": {
+          "findings": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "analysis": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "brief": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "findings": {},
+          "analysis": {},
+          "brief": {}
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "A4-F41_criteria_wording_only",
+        "statuses": {
+          "findings": "missing",
+          "analysis": "missing",
+          "brief": "missing"
+        },
+        "reasonCodes": {
+          "findings": "template_echo",
+          "analysis": "template_echo",
+          "brief": "template_echo"
+        },
+        "causes": {
+          "findings": null,
+          "analysis": null,
+          "brief": null
+        },
+        "rationaleKeys": {
+          "findings": "cold_start.findings",
+          "analysis": "cold_start.analysis",
+          "brief": "cold_start.brief"
+        },
+        "rationales": {
+          "findings": "No research findings were detected. If what you pasted isn't the text of your design brief, or the brief is in a screenshot, copy the brief's text in and scan again.",
+          "analysis": "Nothing was detected about what a finding means for your design.",
+          "brief": "Nothing was detected about what you'll design or how it solves the problem."
+        },
+        "subElements": {
+          "findings": {
+            "sub:findings.what_found": "absent",
+            "sub:findings.from_research": "absent"
+          },
+          "analysis": {
+            "sub:analysis.what_it_means": "absent"
+          },
+          "brief": {
+            "sub:brief.how_to_solve": "absent"
+          }
+        },
+        "priority": "findings",
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ],
+  "modelCalled": [
+    {
+      "A4-F1_full_table": true,
+      "A4-F2_full_prose": true,
+      "A4-F3_zh_twin_of_F2": true,
+      "A4-F4_second_language_full": true,
+      "A4-F5_mixed_zh_en_full": true,
+      "A4-F6a_template_w5h_headings_low_info": false,
+      "A4-F6b_template_w5h_prompts": true,
+      "A4-F6c_template_problem_audience_research_solution": true,
+      "A4-F6d_template_fill_in_sentence": true,
+      "A4-F6e_template_half_filled": true,
+      "A4-F6f_fill_in_sentence_filled": true,
+      "A4-F6g_template_fully_filled": true,
+      "A4-F7a_teacher_brief_only": true,
+      "A4-F7b_teacher_brief_annotated": true,
+      "A4-F7c_teacher_brief_plus_own": true,
+      "A4-F8_research_plan_only": true,
+      "A4-F9_A1_statement_only": true,
+      "A4-F10_spec_list_only": true,
+      "A4-F11_whole_A_brief_only_in_A4": true,
+      "A4-F12_whole_A_full": true,
+      "A4-F13_one_finding": true,
+      "A4-F14_findings_no_source": true,
+      "A4-F14m_findings_with_source": true,
+      "A4-F15_opinions_only": true,
+      "A4-F16_research_named_no_results": true,
+      "A4-F17_plan_beside_findings": true,
+      "A4-F18_two_findings_same_survey": true,
+      "A4-F19_two_findings_one_unsourced": true,
+      "A4-F20_zh_according_to_research": true,
+      "A4-F21_analysis_absent": true,
+      "A4-F22_analysis_restates_finding": true,
+      "A4-F23_analysis_for_one_finding": true,
+      "A4-F24_copied_source_only": true,
+      "A4-F24m_copied_source_plus_own_analysis": true,
+      "A4-F25_analysis_vague_helpful": true,
+      "A4-F26_findings_table_meaning_column_empty": true,
+      "A4-F27_brief_absent": true,
+      "A4-F28_brief_product_only": true,
+      "A4-F28m_brief_product_and_how": true,
+      "A4-F29_brief_vague_intent": true,
+      "A4-F30_problem_restated_as_brief": true,
+      "A4-F31_spec_list_as_brief": true,
+      "A4-F32_full_with_spec_table": true,
+      "A4-F33_brief_only": true,
+      "A4-F34_problem_then_solution": true,
+      "A4-F35_pptx_full": true,
+      "A4-F36_pptx_placeholders_only": true,
+      "A4-F37_zh_one_finding": true,
+      "A4-F38_zh_template": true,
+      "A4-F39_long_near_20000": true,
+      "A4-F40_short_under_threshold": false,
+      "A4-F41_criteria_wording_only": true
+    }
+  ],
+  "rawVerdicts": [
+    {
+      "A4-F1_full_table": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "Survey of 14 classmates who cycle to school\t10 carry a water bottle, but only 3 have a holder on their bike",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "the holder should fit bikes that have no screw holes for a cage, so it has to strap on",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a bottle holder that straps onto the bike frame with two rubber bands, so it fits bikes without screw holes.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F2_full_prose": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "I looked after the four plants on our classroom windowsill for three weeks and wrote down when each one was watered. Over the two long weekends nobody watered them and two of the plants dried out.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "This means my planter has to give water slowly by itself for at least four days, and it must not make the soil soaking wet.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a self-watering planter for our classroom windowsill. It will have a water tank under the pot and a cotton wick that pulls water up into the soil only when the soil gets dry",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F3_zh_twin_of_F2": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "我照顾了教室窗台上的四盆植物三个星期，每次浇水都记下来。两个长周末没有人浇水，有两盆干死了",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "这些发现说明，问题不是水给得多还是少，而是不规律。所以我的花盆要能自己慢慢供水，至少撑四天",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "我打算为教室窗台设计一个自动吸水花盆：花盆下面有一个水箱，用一根棉绳把水吸上去，土干了才会吸水",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F4_second_language_full": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "I do research by ask 12 student in my class. 9 student say when online lesson they put phone on the books or a cup, and phone fall down many time",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "So this mean my stand need to be stable and need to lift the phone more high, near to eye level, not just a little bit.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design one phone stand for online lesson, it can change the height from 15 to 30 cm, and have wide base so it not fall down.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F5_mixed_zh_en_full": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "Survey 了 16 个同学：12 个说 lunch 到中午的时候已经凉了",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "这说明 insulation 真的有用，所以我的饭盒一定要有双层，中间要隔热，而且盖子也要密封好",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "所以我打算设计一个 double-wall 的不锈钢 lunchbox，盖子有硅胶圈，大小刚好放进书包侧袋，让同学中午吃到热的饭。",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F6a_template_w5h_headings_low_info": null,
+      "A4-F6b_template_w5h_prompts": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F6c_template_problem_audience_research_solution": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F6d_template_fill_in_sentence": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F6e_template_half_filled": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will press the plastic into two stiff sheets and join them with a zip, so the pens inside do not snap when the bag is squashed.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F6f_fill_in_sentence_filled": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "My research showed that shoes left on the floor were still wet after 12 hours, but shoes held upside down near the heater were dry in about 5 hours (source: my own test with four pairs of trainers).",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "It will solve the problem by holding six pairs of shoes upside down over the radiator, so warm air goes inside the shoes.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a folding shoe drying rack for students in the boarding house because after PE and rainy days their shoes stay wet until the next morning.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F6g_template_fully_filled": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "I timed the clean-up at three training sessions: it took 9, 11 and 12 minutes. In an interview, our coach said most shuttles get broken when players step on them during clean-up",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "Because picking up one at a time is still slow and stepping on shuttles breaks them, I will design a wide push collector with a soft rubber edge",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a wide push collector with a soft rubber edge that sweeps up to 10 shuttles at once into a box, so clean-up is faster and nobody walks over the shuttles",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F7a_teacher_brief_only": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F7b_teacher_brief_annotated": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F7c_teacher_brief_plus_own": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "I surveyed 14 classmates about what gets lost on their desk. 11 said their charging cable and 9 said their earphones.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "Because cables were the biggest problem, my organiser needs a part that holds a cable in place, not just open boxes, and the pen holes must be wider than the shop one.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a desk organiser made from an old shoebox and cardboard tubes, with a cable clip on the side and pen tubes at least 2 cm wide, so students can find their cable and pens without searching.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F8_research_plan_only": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "research_plan_not_findings",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "findings"
+        ],
+        "missing": [
+          "analysis",
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F9_A1_statement_only": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "uncertain",
+            "evidence_span": "In a survey I did of 20 classmates, 15 said they have nowhere to put their umbrella when they come in.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "problem_restated_as_brief",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "findings"
+        ],
+        "missing": [
+          "analysis",
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F10_spec_list_only": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "spec_list_as_brief",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "brief"
+        ],
+        "missing": [
+          "findings",
+          "analysis"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F11_whole_A_brief_only_in_A4": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a hook that clamps onto the edge of a classroom desk so students can hang their school bag off the floor.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F12_whole_A_full": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "From weighing 15 bags with a luggage scale, the heaviest was 6.4 kg and the average was 4.1 kg",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "my hook has to hold at least 7 kg to be safe with the heaviest bag, and the clamp needs a soft pad",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a hook that clamps onto the edge of a classroom desk so students can hang their school bag off the floor.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F13_one_finding": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "uncertain",
+            "evidence_span": "From watching the open tray feeder in the school garden over five lunchtimes, I saw that pigeons ate almost all of the seed before any small birds could get to it.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "This means my feeder has to stop big birds from reaching the seed while still letting small birds in.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a hanging bird feeder with a wire cage around it that has gaps of about 3 cm, so sparrows can get through but pigeons cannot.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [
+          "findings"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F14_findings_no_source": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "This means my mouse has to be shorter than a normal one, so the wrist can stay flat on the desk.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a computer mouse for students aged 11 to 14 that is about 9 cm long instead of 12 cm, with a curved back that supports the palm.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [
+          "findings"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F14m_findings_with_source": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "From measuring the hands of 16 classmates with a ruler, I found that most students in my year have smaller hands than the adult hand size that normal computer mice are made for",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "This means my mouse has to be shorter than a normal one, so the wrist can stay flat on the desk.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a computer mouse for students aged 11 to 14 that is about 9 cm long instead of 12 cm, with a curved back that supports the palm.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F15_opinions_only": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a reusable water bottle with time markings printed down the side (9:00, 11:00, 13:00, 15:00), so the user can see at a glance whether they are behind.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F16_research_named_no_results": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a board game for Year 3 students learning Chinese characters, where players move along a path by building characters from radical cards",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F17_plan_beside_findings": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "Interview with the Year 1 teacher at my old primary school: 9 of the 24 children in her class hold their pencil with their whole fist",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "Because a thick round grip gets pulled off, my grip should be thin with flat sides like the triangle one.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a thin triangular pencil grip for Year 1 children with small dents where the thumb and finger go, so a fist grip feels wrong and the correct grip feels natural.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F18_two_findings_same_survey": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "My survey of 30 students in the canteen showed two things: 21 of them did not know that greasy pizza boxes cannot go in the paper bin, and 18 said they never read the signs above the bins because there is too much text.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "This means my poster has to use pictures more than words, and it has to show the pizza box example clearly.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design an A2 poster for the canteen bins that uses three large photos (one per bin) with a tick or cross on each item, and fewer than 15 words in total.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F19_two_findings_one_unsourced": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "When I counted scooters at the school gate every morning for one week, there were between 12 and 19",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "Because there are up to 19 scooters, the rack needs at least 20 places",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a wall-mounted scooter rack for the fence by the school gate, with 20 slots that hold a folded scooter by its front wheel.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F20_zh_according_to_research": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "uncertain",
+            "evidence_span": "根据研究，我们班每天扔掉的垃圾里大约一半是可以回收的塑料瓶和纸",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "unclear"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "这说明我的垃圾桶要让同学一眼就看出东西该扔哪里，不能只靠文字说明",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "我打算设计一个三格的分类垃圾桶，每一格的投放口做成和要扔的东西一样的形状：圆口扔瓶子，扁口扔纸，方口扔其他垃圾",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [
+          "findings"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F21_analysis_absent": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "Survey (16 classmates): 12 keep their headphones in their school bag, and 7 of them said the cable or headband has broken at least once.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a headphone holder that clips under the edge of a desk, 3D-printed in PLA, with a rounded hook about 4 cm wide.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [
+          "analysis"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "analysis",
+        "next_question_id": null
+      },
+      "A4-F22_analysis_restates_finding": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "From my interview with our form teacher: phones are collected in one plastic box every morning, and about 3 times a week someone says their phone got scratched.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a class phone station with 30 separate slots lined with felt, made from plywood, so every phone stands on its own and no screen touches another.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "brief"
+        ],
+        "uncertain": [
+          "analysis"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "analysis",
+        "next_question_id": null
+      },
+      "A4-F23_analysis_for_one_finding": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "From helping at the primary school garden club (12 children, age 7-8): most children pushed the seeds in too deep; only 3 of the 12 planted them at the 1 cm written on the packet.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "the children cannot judge 1 cm by eye, so my kit needs a tool that makes the right depth for them, like a dibber with a stop at 1 cm",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a seed-starter kit for the garden club: six planters made from recycled yoghurt pots and a wooden dibber with a stopper at 1 cm, so every child plants at the right depth.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F24_copied_source_only": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "A normal conversation is about 60 dB, while a busy classroom can reach 70 to 80 dB. Long exposure to noise above 85 dB can damage hearing",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "copied_source",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings"
+        ],
+        "uncertain": [],
+        "missing": [
+          "analysis",
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "brief",
+        "next_question_id": null
+      },
+      "A4-F24m_copied_source_plus_own_analysis": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "I measured the library study room at lunchtime with a sound meter app: it was 68 to 72 dB.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "the room is about as loud as a busy classroom, not near the 85 dB that harms hearing, so my earmuffs only need to take away about 20 dB",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design soft earmuffs for students who study in the library, with a thin layer of dense foam inside a knitted cover and a band that folds into a pencil case.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F25_analysis_vague_helpful": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "From asking my family (5 people), our keys go missing about twice a week, and they are usually found in coat pockets or on the kitchen table.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "uncertain",
+            "evidence_span": "This research was very helpful for my design and I will use it when I make my product.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a magnetic key holder for the wall by our front door, so keys can be put on with one hand as soon as we come in.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "brief"
+        ],
+        "uncertain": [
+          "analysis"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "analysis",
+        "next_question_id": null
+      },
+      "A4-F26_findings_table_meaning_column_empty": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "Survey of 20 PE students\t16 feel too hot in PE lessons in May and June, and 11 already put a wet towel on their neck",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a cooling neck wrap for PE lessons, filled with water-absorbing crystals inside a mesh tube, that fastens with a snap at the back.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [
+          "analysis"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "analysis",
+        "next_question_id": null
+      },
+      "A4-F27_brief_absent": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "From my survey of 25 students in Year 8: 19 write their homework in the school diary, but 13 of them said they forget to look at it when they get home.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "Reminders only help if they come when there is homework due, so they need to depend on the due date.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis"
+        ],
+        "uncertain": [],
+        "missing": [
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "brief",
+        "next_question_id": null
+      },
+      "A4-F28_brief_product_only": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "My count at the school bike racks on three rainy days: 31 of the 40 bikes had nothing covering the seat.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "The cover must stay on in the wind, so it needs something tighter than a loose plastic bag.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis"
+        ],
+        "uncertain": [
+          "brief"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "brief",
+        "next_question_id": null
+      },
+      "A4-F28m_brief_product_and_how": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "My count at the school bike racks on three rainy days: 31 of the 40 bikes had nothing covering the seat.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "The cover must stay on in the wind, so it needs something tighter than a loose plastic bag.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a rain cover for a bike seat with an elastic drawstring edge that grips under the seat, and a small pouch it folds into, so it stays on in the wind",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F29_brief_vague_intent": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "Survey of 18 students who have lockers: 14 said their locker is too messy to find things quickly.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "Because everything ends up piled at the bottom, my design should use the height of the locker, not only its floor.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "uncertain",
+            "evidence_span": "I want to make something that helps students be more organised.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis"
+        ],
+        "uncertain": [
+          "brief"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "brief",
+        "next_question_id": null
+      },
+      "A4-F30_problem_restated_as_brief": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "From a survey of 22 classmates: 17 check their phone during homework at least once every 15 minutes.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "if the phone is in sight they will keep checking it, so the design has to hide the phone but still let them reach it in an emergency",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "problem_restated_as_brief",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis"
+        ],
+        "uncertain": [],
+        "missing": [
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "brief",
+        "next_question_id": null
+      },
+      "A4-F31_spec_list_as_brief": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "the art room tables are 76 cm high and the stools are 45 cm. I measured 8 students sitting on them and their elbows were on average 12 cm below the table top.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "The new stool needs to be taller, and its legs need to be stronger than the ones now.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": "spec_list_as_brief",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis"
+        ],
+        "uncertain": [
+          "brief"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "brief",
+        "next_question_id": null
+      },
+      "A4-F32_full_with_spec_table": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "From my survey of 20 classmates who tutor younger students: 15 said they need to draw or write when explaining, but they only have scrap paper.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "The board has to fit in a normal school bag, so it should fold, and the surface must wipe clean so it can be used many times.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a folding A4 whiteboard for student tutors, with two panels joined by a fabric hinge and a slot for a marker, so they can carry it in their bag and draw while they explain.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F33_brief_only": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I am going to design a hamster house made from recycled cardboard tubes and egg boxes for my sister's hamster. It will have three rooms joined by tunnels so the hamster can climb and hide, and the roof will lift off so we can clean it easily.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F34_problem_then_solution": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "about 4 items get lost or mixed up every week (from the laundry list the house staff keep, which I looked through for 6 weeks)",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "Because clothes get lost when they are all mixed together, each student's laundry has to stay separate during washing.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a mesh laundry bag for each boarder, with their room number sewn on and a drawstring that locks",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F35_pptx_full": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "Survey of 9 families in my building\t7 buy fresh herbs and throw more than half away before using them",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "the herbs need to stay fresh longer, so the rack should hold them in water",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a narrow herb rack that hangs on the kitchen window, with 4 glass jars of water in a wooden frame 12 cm deep, so cut herbs stay fresh in the morning sun and fewer get thrown away.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F36_pptx_placeholders_only": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F37_zh_one_finding": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "这说明背带要把重量分到两边肩膀和腰上，不能只靠两根细带子",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "我打算设计一套可以装在普通书包上的加宽背带，肩带里加海绵，再加一条腰带，让书包的一部分重量落在腰上",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [
+          "findings"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F38_zh_template": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      },
+      "A4-F39_long_near_20000": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "satisfied",
+            "evidence_span": "From my survey of 60 students: 42 had lost at least one thing this term.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "present",
+              "sub:findings.from_research": "present"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "satisfied",
+            "evidence_span": "my system must let every item be seen without digging, must keep small items apart from clothes, and must show the date each item arrived so old items can be cleared",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "present"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "satisfied",
+            "evidence_span": "I will design a wall-mounted lost property board for the wall next to the office window: a row of hooks for clothes along the top, clear pockets for small items underneath, and a shelf for bottles at the bottom.",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "A4-F40_short_under_threshold": null,
+      "A4-F41_criteria_wording_only": {
+        "criterion_id": "A4",
+        "verdicts": [
+          {
+            "checkpoint_id": "findings",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:findings.what_found": "absent",
+              "sub:findings.from_research": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "analysis",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:analysis.what_it_means": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "brief",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:brief.how_to_solve": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "findings",
+          "analysis",
+          "brief"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "findings",
+        "next_question_id": null
+      }
+    }
+  ],
+  "durationsMs": [
+    {
+      "A4-F1_full_table": 5832,
+      "A4-F2_full_prose": 5287,
+      "A4-F3_zh_twin_of_F2": 5054,
+      "A4-F4_second_language_full": 3998,
+      "A4-F5_mixed_zh_en_full": 4232,
+      "A4-F6a_template_w5h_headings_low_info": 0,
+      "A4-F6b_template_w5h_prompts": 3151,
+      "A4-F6c_template_problem_audience_research_solution": 3264,
+      "A4-F6d_template_fill_in_sentence": 3116,
+      "A4-F6e_template_half_filled": 6548,
+      "A4-F6f_fill_in_sentence_filled": 6088,
+      "A4-F6g_template_fully_filled": 4569,
+      "A4-F7a_teacher_brief_only": 3907,
+      "A4-F7b_teacher_brief_annotated": 3523,
+      "A4-F7c_teacher_brief_plus_own": 4494,
+      "A4-F8_research_plan_only": 3742,
+      "A4-F9_A1_statement_only": 6293,
+      "A4-F10_spec_list_only": 3806,
+      "A4-F11_whole_A_brief_only_in_A4": 11324,
+      "A4-F12_whole_A_full": 5109,
+      "A4-F13_one_finding": 3944,
+      "A4-F14_findings_no_source": 5160,
+      "A4-F14m_findings_with_source": 3954,
+      "A4-F15_opinions_only": 3535,
+      "A4-F16_research_named_no_results": 5290,
+      "A4-F17_plan_beside_findings": 4763,
+      "A4-F18_two_findings_same_survey": 4320,
+      "A4-F19_two_findings_one_unsourced": 4331,
+      "A4-F20_zh_according_to_research": 9091,
+      "A4-F21_analysis_absent": 5557,
+      "A4-F22_analysis_restates_finding": 6566,
+      "A4-F23_analysis_for_one_finding": 4158,
+      "A4-F24_copied_source_only": 12226,
+      "A4-F24m_copied_source_plus_own_analysis": 5387,
+      "A4-F25_analysis_vague_helpful": 4314,
+      "A4-F26_findings_table_meaning_column_empty": 4570,
+      "A4-F27_brief_absent": 4621,
+      "A4-F28_brief_product_only": 3599,
+      "A4-F28m_brief_product_and_how": 4038,
+      "A4-F29_brief_vague_intent": 5848,
+      "A4-F30_problem_restated_as_brief": 4794,
+      "A4-F31_spec_list_as_brief": 10889,
+      "A4-F32_full_with_spec_table": 5473,
+      "A4-F33_brief_only": 3556,
+      "A4-F34_problem_then_solution": 3712,
+      "A4-F35_pptx_full": 4265,
+      "A4-F36_pptx_placeholders_only": 3616,
+      "A4-F37_zh_one_finding": 5917,
+      "A4-F38_zh_template": 3661,
+      "A4-F39_long_near_20000": 5920,
+      "A4-F40_short_under_threshold": 0,
+      "A4-F41_criteria_wording_only": 3707
+    }
+  ]
+}
