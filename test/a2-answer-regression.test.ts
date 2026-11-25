@@ -58,7 +58,8 @@ import {
 loadEnvLocal();
 const enabled = process.env.RUN_A2_ANSWER_BATTLE === "1";
 const smokeId = process.env.A2_ANSWER_SMOKE ?? "";
-const RUNS = 3;
+// BATTLE_RUNS sets the runs (default 3; tier 乙 is 1), as in test/helpers/bcd-battle.ts
+const RUNS = ((n) => (Number.isInteger(n) && n >= 1 ? n : 3))(Number(process.env.BATTLE_RUNS ?? "3"));
 const DIR = join(process.cwd(), "test", "results", "a2");
 
 afterAll(() => {

@@ -35,7 +35,8 @@ import { loadEnvLocal } from "./helpers/env";
 
 loadEnvLocal();
 const enabled = process.env.RUN_A4_BOUNDARY === "1";
-const RUNS = 3;
+// BATTLE_RUNS sets the runs (default 3; tier 乙 is 1), as in test/helpers/bcd-battle.ts
+const RUNS = ((n) => (Number.isInteger(n) && n >= 1 ? n : 3))(Number(process.env.BATTLE_RUNS ?? "3"));
 const DIR = join(process.cwd(), "test", "results", "a4");
 const VIA_ROUTE = new Set(["B-A4-20001-chars"]);
 
