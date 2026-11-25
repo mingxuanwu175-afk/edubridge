@@ -4,6 +4,8 @@ import { useRef } from "react";
 import { usePortfolio } from "@/hooks/usePortfolio";
 import type { Lang } from "@/hooks/useQuickCheck";
 import { homeHref } from "@/lib/boards";
+import { useUsage } from "@/hooks/useUsage";
+import { PAGE } from "@/lib/track";
 import { fillTemplate } from "@/lib/viewmodel";
 import type { PortfolioChrome } from "@/lib/portfolio-view";
 import { IntegrityNotice } from "./IntegrityNotice";
@@ -22,6 +24,7 @@ const secondary =
  */
 export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChrome; initialLang: Lang }) {
   const p = usePortfolio(chrome, initialLang);
+  useUsage(PAGE.portfolio);
   const file = useRef<HTMLInputElement>(null);
   const ui = chrome[p.lang];
   const c = ui.copy;

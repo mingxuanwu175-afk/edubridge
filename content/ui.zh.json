@@ -194,7 +194,7 @@
   },
   "footer": {
     "about_standards_label": "关于标准",
-    "session_note": "你粘贴的内容会发给 AI 判断，本工具不把它存进数据库。会话只存在于这个浏览器里。"
+    "session_note": "你粘贴的内容会发给 AI 判断，本工具不把它存进数据库。会话只存在于这个浏览器里。我们只记这个浏览器用没用、用到哪一步（一个随机编号），不记你写的内容。"
   },
   "selector": {
     "collapsed": "按官方 MYP Design 标准检查",

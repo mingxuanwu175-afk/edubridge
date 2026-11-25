@@ -8,6 +8,7 @@ import { partsToRun, rowStatus, runPart, runPool, type RowStatus } from "@/lib/p
 import { PORTFOLIO_CONCURRENCY, PORTFOLIO_SORT_CLIENT_TIMEOUT_MS } from "@/lib/request-timing";
 import type { PortfolioChrome, PortfolioStrandVM } from "@/lib/portfolio-view";
 import type { PortfolioSortResponse } from "@/lib/types";
+import { track } from "@/lib/track";
 
 /**
  * The whole-portfolio page's state (spec: portfolio_spec.md). Four screens: the entry, the
@@ -210,6 +211,7 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
   const run = useCallback(async () => {
     const parts = partsToRun(vocab, texts);
     if (!parts.length) return;
+    track("portfolio_run", null, parts.length);
     dispatch({ type: "SCREEN", screen: "results" });
     setRuns(Object.fromEntries(parts.map((p) => [p.id, "queued" as const])));
     await runPool(parts.map((p) => () => runOne(p)), PORTFOLIO_CONCURRENCY);

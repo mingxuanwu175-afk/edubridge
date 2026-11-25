@@ -14,6 +14,8 @@ import {
   type HomeChrome,
 } from "@/lib/home";
 import { fillTemplate } from "@/lib/viewmodel";
+import { useUsage } from "@/hooks/useUsage";
+import { PAGE } from "@/lib/track";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 const GROUP_KEY = { A: "group_a", B: "group_b", C: "group_c", D: "group_d" } as const;
@@ -50,6 +52,7 @@ const noSubscribe = () => () => {};
  */
 export function HomeScreen({ chrome, initialLang }: { chrome: HomeChrome; initialLang: Lang }) {
   const [lang, setLang] = useState<Lang>(initialLang);
+  useUsage(PAGE.home);
   const ui = chrome[lang];
   const c = ui.copy;
   const ids = useMemo(() => chrome.boards.filter((b) => b.checked).map((b) => b.id), [chrome.boards]);

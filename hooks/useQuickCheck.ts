@@ -21,6 +21,7 @@ import { mayCacheScan, scanCacheKey } from "@/lib/scan-cache";
 import { celebrationStep } from "@/lib/celebrate";
 import { DEFAULT_BOARD } from "@/lib/boards";
 import { LAST_BOARD_KEY } from "@/lib/home";
+import { track } from "@/lib/track";
 import { normalizeForSpan } from "@/lib/rules/normalize";
 
 /**
@@ -1352,7 +1353,10 @@ export async function requestScan(args: {
     // the board's own cap, which the page passes (A2: 20,000), or the site-wide
     // 4,000 for a board that declares none, as app/api/analyze/route.ts does
     const scannedText = truncateInput(body.text, charLimit).text;
-    if (hit) return { ok: true, response: hit, scannedText };
+    if (hit) {
+      track("scan_done", body.criterionId, hit.result.degraded ? 1 : 0);
+      return { ok: true, response: hit, scannedText };
+    }
 
     const controller = new AbortController();
     // never shorter than the route may run (lib/request-timing.ts)
@@ -1367,6 +1371,7 @@ export async function requestScan(args: {
     if (!res.ok) throw new Error(`scan failed (${res.status})`);
     const response = (await res.json()) as AnalyzeResponse;
     if (mayCacheScan(response)) storeScan(cacheKey, response);
+    track("scan_done", body.criterionId, response.result.degraded ? 1 : 0);
     return { ok: true, response, scannedText };
   } catch {
     return { ok: false };
@@ -1432,6 +1437,7 @@ export function useQuickCheck(
     if (!active.question || !active.priority) return;
     const seq = ++seqRef.current;
     dispatch({ type: "ANSWER_START", seq });
+    track("answer_sent", criterionId);
     try {
       const controller = new AbortController();
       // never shorter than the route may run (lib/request-timing.ts)
@@ -1508,6 +1514,7 @@ export function useQuickCheck(
       // an empty answer is never sent (addendum 三.1); one answer at a time
       if (!teacher.taskId || teacher.scannedText === null || answer.trim().length === 0 || teacher.answerPending !== null) return;
       const seq = teacher.answerSeq + 1;
+      track("answer_sent", criterionId);
       dispatch({ type: "TEACHER_ANSWER_START", seq, itemId });
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), TEACHER_ANSWER_CLIENT_TIMEOUT_MS); // T1 addendum 3: the server replies inside this (lib/teacher-timing.ts)

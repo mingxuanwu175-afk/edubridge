@@ -48,6 +48,8 @@ import { CelebrationDialog } from "./CelebrationDialog";
 import { BoardPicker } from "./BoardPicker";
 import { languageHref } from "@/lib/boards";
 import { tabTitleFor } from "@/lib/tab-title";
+import { useUsage } from "@/hooks/useUsage";
+import { PAGE, track } from "@/lib/track";
 
 export interface ChromeCopy {
   title: string;
@@ -119,6 +121,11 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
     { lang, charLimit: boardLimit },
     contentVersion
   );
+  useUsage(PAGE.board, criterionId);
+  const openSummary = () => {
+    track("summary_open", criterionId);
+    dispatch({ type: "OPEN_SUBMIT" });
+  };
   const {
     title,
     subtitle,
@@ -537,7 +544,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                   </button>
                   <button
                     type="button"
-                    onClick={() => dispatch({ type: "OPEN_SUBMIT" })}
+                    onClick={openSummary}
                     className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
                   >
                     {ui.parked.summary_button}
@@ -640,7 +647,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                     done={done}
                     teacherOpen={teacherOpen}
                     summaryLabel={ui.parked.summary_button}
-                    onOpenSummary={() => dispatch({ type: "OPEN_SUBMIT" })}
+                    onOpenSummary={openSummary}
                   />
                 );
               })()
@@ -750,7 +757,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                 <div className="flex flex-wrap items-center gap-4">
                   <button
                     type="button"
-                    onClick={() => dispatch({ type: "OPEN_SUBMIT" })}
+                    onClick={openSummary}
                     className={
                       totalAttempts >= 5
                         ? "inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"

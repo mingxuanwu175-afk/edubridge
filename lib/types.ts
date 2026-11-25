@@ -1898,3 +1898,24 @@ export const PortfolioSortResponseSchema = z.object({
   results: z.record(z.string(), z.string()),
 });
 export type PortfolioSortResponse = z.infer<typeof PortfolioSortResponseSchema>;
+
+/**
+ * Usage events (the anonymous statistics order). Behaviour only: a random browser id, a
+ * session id, one of six actions, a board and one small whole number. A strict object, so an
+ * event with any other field is dropped whole: no draft, answer, file name, address or
+ * browser string has a place to go. `ts` is added by the server (app/api/event).
+ */
+export const USAGE_EVENTS = ["visit", "scan_done", "answer_sent", "summary_open", "portfolio_run", "active"] as const;
+const UsageIdSchema = z.string().regex(/^[A-Za-z0-9-]{8,64}$/);
+export const UsageEventSchema = z.strictObject({
+  anon: UsageIdSchema,
+  session: UsageIdSchema,
+  event: z.enum(USAGE_EVENTS),
+  board: z.string().regex(/^[A-D][1-5]$/).nullable(),
+  /** visit: the page (lib/track.ts PAGE); scan_done: 1 when degraded, else 0; portfolio_run: parts run */
+  n: z.number().int().min(0).max(100).nullable(),
+});
+export type UsageEvent = z.infer<typeof UsageEventSchema>;
+export type UsageEventName = UsageEvent["event"];
+export const StoredUsageEventSchema = UsageEventSchema.extend({ ts: z.number().int().positive() });
+export type StoredUsageEvent = z.infer<typeof StoredUsageEventSchema>;

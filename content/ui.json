@@ -194,7 +194,7 @@
   },
   "footer": {
     "about_standards_label": "About the standards",
-    "session_note": "What you paste is sent to an AI to be checked; this tool doesn't save it in a database. Your session is kept in this browser only."
+    "session_note": "What you paste is sent to an AI to be checked; this tool doesn't save it in a database. Your session is kept in this browser only. We only record whether this browser used the tool and how far it got (a random ID), never what you write."
   },
   "selector": {
     "collapsed": "Checking against the official MYP Design criteria",
