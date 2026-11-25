@@ -4,6 +4,11 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Pictures on B2; what may be hard to read (2026-11-26)
+
+- **Pictures with the text (F11), B2 first:** a student can tick pictures from their slides, paste a screenshot or add a photo; ticked pictures go to the AI with the text, and a picture alone can confirm "ideas" or "features". The evidence line under such a row is written by the tool ("Evidence: picture 2 on slide 3"); the model returns only a picture number. Pictures stay in page memory, are re-encoded in the browser (no EXIF), and the page says they are sent to an AI. Every other board, and B2 with no pictures, sends the model exactly what it sent before (pinned byte for byte). B2 picture exam 39/39, no false green.
+- **What may be hard to read (F14):** a button on the summary page shows where the draft may be hard to read and why (six fixed kinds); it never offers a better sentence. One separate model call that returns only places and categories; every word shown is a fixed line, a checkpoint name or the draft's own words. Evaluation 17 × 3: six gates held, no false positive.
+
 ### A short draft gets one question; progress as a picture (2026-11-26)
 
 Screenshots: docs/f8_f10_walkthrough/
