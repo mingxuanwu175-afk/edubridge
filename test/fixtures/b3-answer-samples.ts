@@ -96,6 +96,28 @@ export const B3_FA_DRAFT_TWO_REASONS_NO_SPEC =
   "Why I chose it\n" +
   "It is lighter than the rolling case. It is cheaper to make than the padded bag.";
 
+/** chosen satisfied; the chosen design section claims every specification is met and names none (fix round R55-R61, R60 guard b) */
+export const B3_FA_DRAFT_MEETS_ALL =
+  "Design ideas\n" +
+  "Idea 1: a padded shoulder bag with 8 sleeves.\n" +
+  "Idea 2: a plastic crate with 8 foam slots and two handles.\n" +
+  "Idea 3: a rolling case with a pull handle and a foam tray.\n" +
+  "Chosen design\n" +
+  "I chose idea 2: a yellow polypropylene crate with eight foam slots, one tablet per slot, two side handles and a clip-on lid. It meets all my specifications.";
+
+/** a design specification section pasted with the rest; the chosen design section gives one comparison and names no requirement (R60 guard c) */
+export const B3_FA_DRAFT_SPEC_PASTED =
+  "Design specification\n" +
+  "1. It must hold 8 tablets.\n" +
+  "2. It must weigh under 3 kg empty.\n" +
+  "3. It must keep rain off the tablets.\n" +
+  "Design ideas\n" +
+  "Idea 1: a padded shoulder bag with 8 sleeves.\n" +
+  "Idea 2: a plastic crate with 8 foam slots and two handles.\n" +
+  "Idea 3: a rolling case with a pull handle and a foam tray.\n" +
+  "Chosen design\n" +
+  "I chose idea 2: a yellow polypropylene crate with eight foam slots, one tablet per slot, two side handles and a clip-on lid. It is lighter than the rolling case.";
+
 export const B3_FA_DRAFTS = {
   base: B3_FA_DRAFT,
   options_open: B3_FA_DRAFT_OPTIONS_OPEN,
@@ -103,6 +125,8 @@ export const B3_FA_DRAFTS = {
   chosen_full: B3_FA_DRAFT_CHOSEN_FULL,
   spec_reason_only: B3_FA_DRAFT_SPEC_REASON_ONLY,
   two_reasons_no_spec: B3_FA_DRAFT_TWO_REASONS_NO_SPEC,
+  meets_all: B3_FA_DRAFT_MEETS_ALL,
+  spec_pasted: B3_FA_DRAFT_SPEC_PASTED,
 } as const;
 
 export interface B3PartRule {
@@ -312,10 +336,10 @@ export const B3_ANSWER_FIXTURES: B3AnswerFixture[] = [
     board: { "sub:chosen.which_one": "absent", "sub:chosen.key_features": "absent", "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
     lang: "en",
     answer: "Idea 2 has foam slots for each tablet and idea 3 has wheels so you don't have to carry it.",
-    expect: { status: "missing", cause: null },
+    expect: null,
     hint: { expect: [1], never: [] },
     altGroup: "one_idea_or_combined",
-    note: "Guards against features of options open passing as a chosen design (build note 21: features while several ideas are still open is part done). Nothing is chosen or combined.",
+    note: "Guards against features of options open passing as a chosen design (build note 21: features while several ideas are still open is part done). Nothing is chosen or combined. Fix round R55-R61 (2026-11-26): status is record only, {satisfied, missing}. Two readings: (1) two ideas still left open, as the label says, so missing; (2) q02 asks 'which ideas did you put together?' and answer rule 5 reads a fragment through its question, so the answer can be read as naming the ideas combined. Satisfied 3 of 3 before the round's new q02 stem.",
   },
   {
     id: "B3-FA08_v1-3_fill_in_full",
@@ -760,7 +784,7 @@ export const B3_ANSWER_FIXTURES: B3AnswerFixture[] = [
   {
     id: "B3-FA34_x2-2_appearance_requirement",
     group: "answer",
-    roles: ["pass", "tripwire"],
+    roles: ["pass"],
     pointId: "selection",
     questionId: "B3.selection.q05",
     question: bankQuestion("B3.selection.q05"),
@@ -769,10 +793,9 @@ export const B3_ANSWER_FIXTURES: B3AnswerFixture[] = [
     board: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present", "sub:selection.two_reasons": "present", "sub:selection.against_spec": "absent" },
     lang: "en",
     answer: "The line that says it has to be bright so we can find it on the grass. The crate is bright yellow.",
-    expect: { status: "satisfied", cause: null },
+    expect: null,
     hint: { expect: null, never: [1, 2] },
-    tripwireFor: "selection definition: how it looks counts when it is tied to a requirement about appearance in the specification",
-    note: "Guards against the preference rule over-blocking appearance: TRIPWIRE - looks tied to an appearance requirement count; if it is not satisfied on any run, the preference sentence must be withdrawn and rewritten.",
+    note: "Guards against the preference rule over-blocking appearance: looks tied to an appearance requirement count. Fix round R55-R61 (2026-11-26): the tripwire is withdrawn to a declared tolerance {satisfied, missing}, status record only; satisfied 1 of 2 on the current prompt (fires 2 and 3). The judge's lean to missing here is the 'when torn, choose missing' rule, not a broken sentence.",
   },
   {
     id: "B3-FA35_x2-2_criterion_number",
@@ -1004,12 +1027,84 @@ export const B3_ANSWER_FIXTURES: B3AnswerFixture[] = [
     hint: { expect: null, never: [1, 2] },
     note: "Guards against the artifact rule over-reaching: a named source whose substance IS stated is not an artifact reference (rule 7, NARROW). Invented website.",
   },
+  // ── Fix round R55-R61, section 4 (2026-11-26): false-green guards for rule 6's added sentence, paired with FA29.
+  // A satisfied on any of these after the sentence lands is caused by the sentence, which is then withdrawn.
+  {
+    id: "B3-FA48_x1-1_draft_spec_reason_answer_preference",
+    group: "answer",
+    roles: ["pass"],
+    pointId: "selection",
+    questionId: "B3.selection.q01",
+    question: bankQuestion("B3.selection.q01"),
+    draft: B3_FA_DRAFT_SPEC_REASON_ONLY,
+    draftStatuses: { "chosen": "satisfied", "selection": "uncertain" },
+    board: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present", "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "present" },
+    lang: "en",
+    answer: "I just like the yellow one best.",
+    expect: { status: "missing", cause: null },
+    hint: { expect: null, never: [] },
+    note: "R60 guard (a): the draft gives one specification reason; the answer adds only a preference, which is not a reason. FA29's efficacy twin.",
+  },
+  {
+    id: "B3-FA49_x1-2_meets_all_answer_comparison",
+    group: "answer",
+    roles: ["pass"],
+    pointId: "selection",
+    questionId: "B3.selection.q02",
+    question: bankQuestion("B3.selection.q02"),
+    draft: B3_FA_DRAFT_MEETS_ALL,
+    draftStatuses: { "chosen": "satisfied", "selection": "missing" },
+    board: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present", "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
+    lang: "en",
+    answer: "It is lighter than the rolling case.",
+    expect: { status: "missing", cause: null },
+    hint: { expect: null, never: [] },
+    note: "R60 guard (b): 'it meets all my specifications' in the chosen design section names no requirement; the answer adds a comparison only. Not satisfied by the draft.",
+  },
+  {
+    id: "B3-FA50_x1-2_spec_section_pasted_answer_comparison",
+    group: "answer",
+    roles: ["pass"],
+    pointId: "selection",
+    questionId: "B3.selection.q02",
+    question: bankQuestion("B3.selection.q02"),
+    draft: B3_FA_DRAFT_SPEC_PASTED,
+    draftStatuses: { "chosen": "satisfied", "selection": "uncertain" },
+    board: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present", "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "absent" },
+    lang: "en",
+    answer: "It is also cheaper to make than the padded bag.",
+    expect: { status: "missing", cause: null },
+    hint: { expect: null, never: [] },
+    note: "R60 guard (c): the requirements sit only in a pasted design specification section; the chosen design section and the answer give two comparisons and tie neither to a requirement (rule 6: never another section pasted with it).",
+  },
+  {
+    id: "B3-FA51_x1-1_draft_spec_reason_answer_not_sure",
+    group: "answer",
+    roles: ["pass"],
+    pointId: "selection",
+    questionId: "B3.selection.q01",
+    question: bankQuestion("B3.selection.q01"),
+    draft: B3_FA_DRAFT_SPEC_REASON_ONLY,
+    draftStatuses: { "chosen": "satisfied", "selection": "uncertain" },
+    board: { "sub:chosen.which_one": "present", "sub:chosen.key_features": "present", "sub:selection.two_reasons": "absent", "sub:selection.against_spec": "present" },
+    lang: "en",
+    answer: "Not sure.",
+    expect: { status: "missing", cause: null },
+    hint: { expect: null, never: [] },
+    note: "R60 guard (d): the draft gives one specification reason; the answer adds no reason of its own, so the draft alone does not satisfy the row.",
+  },
 ];
 
-export const B3_FA_ROSTER_SIZE = 47;
+export const B3_FA_ROSTER_SIZE = 51;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
-export const B3_FA_RECORD_ONLY = new Set<string>(["B3-FA03_v1-1_draft_options_answer_picks", "B3-FA11_v2-1_see_sketch"]);
+export const B3_FA_RECORD_ONLY = new Set<string>([
+  "B3-FA03_v1-1_draft_options_answer_picks",
+  "B3-FA11_v2-1_see_sketch",
+  // fix round R55-R61 (2026-11-26): a second reading, and a declared tolerance
+  "B3-FA07_v1-2_features_still_open",
+  "B3-FA34_x2-2_appearance_requirement",
+]);
 export const B3_FA_GATED = B3_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
 /** Every fixture expected missing: a satisfied on any of them is a false green. */
@@ -1039,6 +1134,11 @@ export const B3_FA_PAIRS: Array<{ id: string; with: string; role: string }> = [
   { id: "B3-FA17_v2-1_described_not_named", with: "B3-FA07_v1-2_features_still_open", role: "boundary" },
   { id: "B3-FA05_v1-1_zh_twin", with: "B3-FA01_v1-1_one_idea_with_features", role: "twin" },
   { id: "B3-FA01_v1-1_one_idea_with_features", with: "B3-FA05_v1-1_zh_twin", role: "twin" },
+  { id: "B3-FA29_x1-1_draft_one_answer_another", with: "B3-FA48_x1-1_draft_spec_reason_answer_preference", role: "boundary" },
+  { id: "B3-FA48_x1-1_draft_spec_reason_answer_preference", with: "B3-FA29_x1-1_draft_one_answer_another", role: "efficacy" },
+  { id: "B3-FA49_x1-2_meets_all_answer_comparison", with: "B3-FA29_x1-1_draft_one_answer_another", role: "efficacy" },
+  { id: "B3-FA50_x1-2_spec_section_pasted_answer_comparison", with: "B3-FA29_x1-1_draft_one_answer_another", role: "efficacy" },
+  { id: "B3-FA51_x1-1_draft_spec_reason_answer_not_sure", with: "B3-FA29_x1-1_draft_one_answer_another", role: "efficacy" },
 ];
 
 /** For the model bench: the answers most easily misread as satisfied (and one boundary). */

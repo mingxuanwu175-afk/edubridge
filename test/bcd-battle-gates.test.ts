@@ -223,7 +223,8 @@ describe.each(KITS.filter((k) => k.answer).map((k) => [k.id, k.answer!] as const
       expect(isTripwireBreak(kit.answer, f, dark), f.id).toBe(true);
       expect(isTripwireBreak(kit.answer, f, honest(f)), f.id).toBe(false);
     }
-    if (["C4", "D2"].includes(id)) expect(cut.length).toBeGreaterThan(0);
+    // D2 left the list on 2026-11-26: FA41 is record only (fix round R55-R61), and its tripwire moved to FA57
+    if (["C4"].includes(id)) expect(cut.length).toBeGreaterThan(0);
   });
 
   it("a false green is caught and named; a wrong cause fails even when the status agrees", () => {
