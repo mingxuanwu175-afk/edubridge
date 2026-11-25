@@ -386,9 +386,16 @@ export const JudgmentRulesSchema = z
      * missing in the same scan, so the checkpoint is lowered to uncertain. Answer
      * path: the request says the anchor is missing and none of the anchor's dots
      * is lit on the board, so the satisfied is vetoed. Absent = no such rule.
+     * `when_anchor_outside_section` (fix round R55-R61, R59; the product owner's
+     * consent, 2026-11-26): scan path only, the veto also fires when the section gate
+     * refused the anchor's quote. A board that does not declare it is unchanged.
      */
     anchor_veto: z
-      .array(z.object({ checkpoint: z.string().min(1), anchor: z.string().min(1) }).strict())
+      .array(
+        z
+          .object({ checkpoint: z.string().min(1), anchor: z.string().min(1), when_anchor_outside_section: z.literal(true).optional() })
+          .strict()
+      )
       .min(1)
       .optional(),
     /**

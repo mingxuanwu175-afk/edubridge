@@ -19662,7 +19662,7 @@ sha256: b041cfb02bef9d474883dc0d78286962b7b52a9ae228319c0145dd4b67ff01d3
 }
 
 == hint.requests (the pick: verbatim messages.create params) ==
-sha256: ea3493817b8b8b27bdb7994348d4c3b9bd68cd7069a626069ba51ff8484fc4cb
+sha256: 377336c5f76ced34532f0dbcaee01d6c848a23768e4280c05a95a4cceb2d293d
 {
   "n": 1,
   "request": {
@@ -19747,7 +19747,7 @@ sha256: ea3493817b8b8b27bdb7994348d4c3b9bd68cd7069a626069ba51ff8484fc4cb
     "messages": [
       {
         "role": "user",
-        "content": "the question:\n\"\"\"\nIf you do some research yourself for your product, what will you measure or test, who will you ask, or what will you count?\n\"\"\"\n\nwhat the answer should include:\n\"\"\"\nwhat you'll measure or test, who you'll ask, or what you'll count.\n\"\"\"\n\nthe parts:\np1: what you'll measure or test\np2: who you'll ask\np3: what you'll count\n\nthe student's answers, oldest first:\nanswer 1 of 2\nquestion asked:\n\"\"\"\nPrimary research simply means: research you do yourself to get new information first-hand. To design your product, what research are you going to do yourself?\n\"\"\"\nstudent_answer:\n\"\"\"\na short questionnaire\n\"\"\"\n\nanswer 2 of 2\nquestion asked:\n\"\"\"\nIf you do some research yourself for your product, what will you measure or test, who will you ask, or what will you count?\n\"\"\"\nstudent_answer:\n\"\"\"\nI'll hand it out next week.\n\"\"\"\n\nthe student's draft (background):\n\"\"\"\nResearch Plan\nMy product is a desk lamp for my younger brother. He is nine and does his homework at a small desk in the corner of our bedroom every evening. The ceiling light is behind his chair, so his own shadow falls across the page and he has to lean to one side to see it.\nI have not filled in my research rows yet.\n\"\"\""
+        "content": "the question:\n\"\"\"\nIf you do some research yourself for your product, what will you measure or test, who will you ask, or what will you count?\n\"\"\"\n\nwhat the answer should include:\n\"\"\"\nwhat you'll measure or test, who you'll ask, or what you'll count.\n\"\"\"\n\nthe parts:\np1: what you'll measure or test\np2: who you'll ask\np3: what you'll count\n\nthe student's answers, oldest first:\nanswer 1 of 2\nquestion asked:\n\"\"\"\nPrimary research simply means: research you do yourself to get new information first-hand. To design your product, what research are you going to do yourself?\n\"\"\"\nstudent_answer:\n\"\"\"\na short questionnaire\n\"\"\"\n\nanswer 2 of 2\nquestion asked:\n\"\"\"\nIf you do some research yourself for your product, what will you measure or test, who will you ask, or what will you count?\n\"\"\"\nstudent_answer:\n\"\"\"\nI'll hand it out next week.\n\"\"\"\n\nSome of these answers were given under a different question about the same thing; what they say counts toward the parts above just as the latest answer does.\n\nthe student's draft (background):\n\"\"\"\nResearch Plan\nMy product is a desk lamp for my younger brother. He is nine and does his homework at a small desk in the corner of our bedroom every evening. The ceiling light is behind his chair, so his own shadow falls across the page and he has to lean to one side to see it.\nI have not filled in my research rows yet.\n\"\"\""
       }
     ]
   }

@@ -30,8 +30,8 @@
       },
       {
         "id": "B3.chosen.q02",
-        "en": "Imagine you're about to tell your user which design you've decided to make. Which of your ideas is it, or which ideas did you put together?",
-        "zh": "想象你正要把最后决定做的设计讲给你的使用者听。它是你的哪一个构想，或者是哪几个构想合起来的？",
+        "en": "Which design are you going to make? If it combines ideas, describe the one design they became.",
+        "zh": "你最后要做的是哪一个设计？如果是把几个构想合在一起，写出合起来以后的那一个设计是什么样的。",
         "in_answer_en": "which idea you chose, or which ideas you combined and into what.",
         "in_answer_zh": "选定的是哪一个构想，或者把哪几个构想合成了什么。",
         "primary_target": "sub:chosen.which_one",
@@ -263,8 +263,8 @@
       },
       {
         "id": "B3.selection.q05",
-        "en": "Imagine you're going down your design specification line by line, holding it up against your chosen design. Pick one line: what about the design makes you think it meets that one?",
-        "zh": "想象你拿着设计规格，一条一条地对照你选定的设计。挑其中一条：这个设计哪一点让你觉得它满足这一条？",
+        "en": "Choose one requirement from your design specification. Write out what it says, then say what about your chosen design meets it.",
+        "zh": "从你的设计规格里挑一条要求，写出这一条说的是什么，再说你选定的设计哪一点满足它。",
         "in_answer_en": "① which requirement from your design specification (what it says) ② how your chosen design meets it.",
         "in_answer_zh": "① 设计规格里的哪一条要求（写出这一条说的是什么） ② 选定的设计怎样满足这一条。",
         "primary_target": "sub:selection.against_spec",

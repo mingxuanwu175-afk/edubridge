@@ -66,9 +66,9 @@
 ### 点 1 · 影响从哪来（必填）
 
 **Y3-1【直问】**
-- ZH：这个影响是你的产品的什么带来的？
+- ZH：说出你的产品带来的一个影响，再说是产品的什么带来了它。
   - 回答里说清：① 是哪个影响 ② 带来它的产品特点，或者能看出这个影响的依据（测试结果、使用者的原话）。
-- EN：What about your product brings this impact?
+- EN：Name one impact your product has, then say what about your product brings it.
   - Your answer should include: ① which impact it is ② the feature of your product that brings it, or what shows it (test results, users' own words).
 
 **Y3-2【情景】**

@@ -335,8 +335,8 @@
     "efficiency": [
       {
         "id": "C1.efficiency.q01",
-        "en": "Efficient here simply means: the way your plan is arranged saves you time or saves materials. Which arrangement in your plan saves time or materials?",
-        "zh": "高效（efficient）在这里说的是：计划里的安排能帮你省时间，或者省材料。你的计划里，哪个安排能帮你省时间或省材料？",
+        "en": "Efficient here simply means: the way your plan is arranged saves you time or saves materials. Pick one arrangement in your plan: what does it save, and how?",
+        "zh": "高效（efficient）在这里说的是：计划里的安排能帮你省时间，或者省材料。挑你计划里的一个安排：它省下了什么，是怎么省下来的？",
         "in_answer_en": "① which arrangement it is ② whether it saves time or materials, and how. Just saying \"I'll manage my time well\" doesn't count.",
         "in_answer_zh": "① 是哪个安排 ② 它省了时间还是省了材料，怎么省的。光说“我会合理安排时间”不算。",
         "primary_target": "sub:efficiency.how_saved",

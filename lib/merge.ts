@@ -108,6 +108,12 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
     // them: every write asks mayOverwrite() (lib/cause-priority.ts), which
     // lets a cause replace only what DOWNGRADE_CAUSE_PRIORITY ranks below it.
     cause: DowngradeCause | null;
+    /**
+     * Fix round R55-R61, R59: the section gate refused this checkpoint's quote. A flag,
+     * not read off the cause, because a stronger cause written later can replace
+     * outside_own_section (cause-priority) while the refusal still happened.
+     */
+    quoteOutsideSection?: boolean;
   }
   const working: Record<string, Working> = {};
 
@@ -319,20 +325,31 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       cause = "model_uncertain";
     }
 
-    working[cp.id] = { status, source, reasonCode, span, subElements, cause };
+    working[cp.id] = { status, source, reasonCode, span, subElements, cause, ...(outsideSection ? { quoteOutsideSection: true } : {}) };
   }
 
   // A4 (the product owner's consent, 2026-11-21): a checkpoint cannot be
   // complete while the anchor it rests on came back missing in this scan (an
   // analysis of findings the draft does not state). Only takes satisfied away,
   // capped at uncertain; boards that declare no anchor_veto are untouched.
+  // Fix round R55-R61, R59 (the product owner's consent, 2026-11-26): a rule that
+  // declares when_anchor_outside_section also vetoes when the anchor's only quote
+  // was refused by the section gate (the anchor confirmed nothing in this board's
+  // own section). Either way the vetoed checkpoint's lit dots go to unclear, so its
+  // row cannot say "confirmed from what you have written" of a half the veto just
+  // took away (invariant 8; the precedent is the section gate's own dots above).
   for (const rule of jr.anchor_veto ?? []) {
     const w = working[rule.checkpoint];
-    if (w && w.status === "satisfied" && working[rule.anchor]?.status === "missing") {
+    const anchor = working[rule.anchor];
+    const anchorEmpty =
+      anchor?.status === "missing" ||
+      (rule.when_anchor_outside_section === true && anchor !== undefined && anchor.status !== "satisfied" && anchor.quoteOutsideSection === true);
+    if (w && w.status === "satisfied" && anchorEmpty) {
       w.status = "uncertain";
       w.source = "ai_downgraded";
       w.span = null;
       if (mayOverwrite(w.cause, "model_uncertain")) w.cause = "model_uncertain";
+      for (const [k, v] of Object.entries(w.subElements)) if (v === "present") w.subElements[k] = "unclear";
     }
   }
 

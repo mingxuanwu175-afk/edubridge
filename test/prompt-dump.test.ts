@@ -207,7 +207,7 @@ describe("T1 pin: the teacher answer judgment, byte for byte", () => {
  */
 describe("item 11 pin: the official hint call, byte for byte", () => {
   const SYSTEM = "08f71643ef30b89e89f1bed1a6bd098f0d1a10bff761fc989180a7277e8cbce5";
-  const USER = "aa425305e725c9c3c4c3b87252da2c7c32a1a914987cadddb1088422668fbc60";
+  const USER = "ab7c70573812566ee2be60511cae5d90d925534680d41e41f428be1d39aad856";
   const SCHEMA = "5822417670e1d9621b0b5403a9d8da1d5aa45971c0c6234b937e7c605f03af6d";
   const sha = (s: string) => createHash("sha256").update(s, "utf8").digest("hex");
   const user = (stem = "PIN STEM") =>
@@ -218,6 +218,27 @@ describe("item 11 pin: the official hint call, byte for byte", () => {
     expect(sha(buildAnswerHintSystemPrompt())).toBe(SYSTEM);
     expect(sha(user())).toBe(USER);
     expect(sha(JSON.stringify(buildAnswerHintJsonSchema(2)))).toBe(SCHEMA);
+  });
+
+  // Fix round R55-R61, R57 (2026-11-26): the switch line is added only after a change of
+  // question. Without one the user prompt is byte for byte the pre-round prompt (hashes
+  // taken on the old code before the line landed).
+  it("R57: no change of question, no new line: the old bytes", () => {
+    const base = (exchanges: { question: string; text: string }[]) =>
+      buildAnswerHintUserPrompt("PIN STEM", "PIN CLAUSE: PIN PART ONE, PIN PART TWO.", ["PIN PART ONE", "PIN PART TWO"], exchanges, "PIN DRAFT");
+    expect(sha(base([{ question: "PIN STEM", text: "PIN EARLIER ANSWER" }, { question: "PIN STEM", text: "PIN ANSWER" }]))).toBe(
+      "11c919afa9fbf2d96347978bedb89e15d6b69244b1ffaf6f8d63011510481699"
+    );
+    expect(sha(base([{ question: "PIN STEM", text: "PIN ANSWER" }]))).toBe("cf373fff6c2a661f0c5f5231e625ae22846f353321f602aff98fe4b150141e47");
+  });
+
+  it("R57: after a change of question the line is there, once, after the answers and before the draft", () => {
+    const p = user();
+    const line = "Some of these answers were given under a different question about the same thing; what they say counts toward the parts above just as the latest answer does.";
+    expect(p.split(line).length - 1).toBe(1);
+    expect(p.indexOf(line)).toBeGreaterThan(p.indexOf("PIN ANSWER"));
+    expect(p.indexOf(line)).toBeLessThan(p.indexOf("the student's draft (background):"));
+    expect(buildAnswerHintSystemPrompt()).not.toContain(line);
   });
 
   it("the user prompt pin bites: another stem moves it", () => {
@@ -346,9 +367,9 @@ describe("A3: what reaches the model", () => {
 });
 
 describe("A4: what reaches the model", () => {
-  const SCAN_SYSTEM = "b6ade6c39ddb6ada6fd2546b6e2f33c03368e55c2a24dadc825e475728408050";
+  const SCAN_SYSTEM = "a5ebbae3bbcd42f464d62c88b7748e4ae4eb141eaaffa0f5f685825f2872b806";
   const ANSWER_SYSTEM = "636392897e4ac6879d839d5a8a38ba85fe2efbe087a7c915c06132adbd76ea37";
-  const SCAN_SCHEMA = "b3979d101beff27f1d6d75c94bfa7d5e9ee96af9bd24f037c7ad0eb1d147ebdf";
+  const SCAN_SCHEMA = "37c8e96afb9a937c5e1a1272e29ce9e9cb1d271be506670685a493c008cf13cc";
   const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
   const a4 = getContentPack("A4")!;
   const scanA4 = buildSystemPrompt(a4.criterion);
@@ -524,7 +545,7 @@ describe("B2: what reaches the model", () => {
 
 describe("B3: what reaches the model", () => {
   const SCAN_SYSTEM = "67db967087d3b5642ea40bd3a9927294e5a57fe14683fea20d6483792fc49a36";
-  const ANSWER_SYSTEM = "35ac6bc3c1bb72ba08bba00d0f889659509b2c24b96dc79545b71d47c19f3d8b";
+  const ANSWER_SYSTEM = "bb4646bf79674bb1ef9815ad445a81dfc50b31837b43192bfdb9402d99bb6f84";
   const SCAN_SCHEMA = "9e1a24f78d8331192a57a730892c7131d9ea8ab828a20501d0295e74adee8ab1";
   const sha = (x: string) => createHash("sha256").update(x, "utf8").digest("hex");
   const b3 = getContentPack("B3")!;

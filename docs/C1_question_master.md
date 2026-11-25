@@ -113,9 +113,9 @@
 ### 点 1 · 哪个安排省了时间或材料（必填）
 
 **K5-1【直问】**
-- ZH：高效（efficient）在这里说的是：计划里的安排能帮你省时间，或者省材料。你的计划里，哪个安排能帮你省时间或省材料？
+- ZH：高效（efficient）在这里说的是：计划里的安排能帮你省时间，或者省材料。挑你计划里的一个安排：它省下了什么，是怎么省下来的？
   - 回答里说清：① 是哪个安排 ② 它省了时间还是省了材料，怎么省的。光说“我会合理安排时间”不算。
-- EN：Efficient here simply means: the way your plan is arranged saves you time or saves materials. Which arrangement in your plan saves time or materials?
+- EN：Efficient here simply means: the way your plan is arranged saves you time or saves materials. Pick one arrangement in your plan: what does it save, and how?
   - Your answer should include: ① which arrangement it is ② whether it saves time or materials, and how. Just saying "I'll manage my time well" doesn't count.
 
 **K5-2【情景】**

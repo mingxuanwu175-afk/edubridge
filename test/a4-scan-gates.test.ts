@@ -175,8 +175,8 @@ describe("A4 boundary gates", () => {
   });
 
   it("never present bites on the dot", () => {
-    const o = obs("B-A4-plan-only-short", { subElements: { findings: { "sub:findings.what_found": "present" } } });
-    expect(a4BoundaryGateFailures(o)).toEqual(["B-A4-plan-only-short: sub:findings.what_found must never be present"]);
+    const o = obs("B-A4-plan-only-short", { subElements: { findings: { "sub:findings.two_found": "present" } } });
+    expect(a4BoundaryGateFailures(o)).toEqual(["B-A4-plan-only-short: sub:findings.two_found must never be present"]);
   });
 
   it("a boundary input with no row fails", () => {

@@ -73,6 +73,14 @@ ${e.text}
 """`
     )
     .join("\n\n");
+  // Fix round R55-R61, R57 (the product owner's consent, 2026-11-26): after a change of
+  // question the model kept listing a part an earlier answer, under the other question,
+  // already gave (A3 FA91 5 of 9, B1 FA42, B2 FA47). This one line is added only then,
+  // so a call with no change of question is byte for byte what it was (test/prompt-dump).
+  const switched = exchanges.some((e) => e.question !== stem);
+  const switchNote = switched
+    ? "\n\nSome of these answers were given under a different question about the same thing; what they say counts toward the parts above just as the latest answer does."
+    : "";
   return `the question:
 """
 ${stem}
@@ -87,7 +95,7 @@ the parts:
 ${parts.map((p, i) => `${ids[i]}: ${p}`).join("\n")}
 
 the student's answers, oldest first:
-${answers}
+${answers}${switchNote}
 
 the student's draft (background):
 """

@@ -25,9 +25,9 @@
   - Your answer should include: which idea you chose, or which ideas you combined and into what.
 
 **V1-2【情景】**
-- ZH：想象你正要把最后决定做的设计讲给你的使用者听。它是你的哪一个构想，或者是哪几个构想合起来的？
+- ZH：你最后要做的是哪一个设计？如果是把几个构想合在一起，写出合起来以后的那一个设计是什么样的。
   - 回答里说清：选定的是哪一个构想，或者把哪几个构想合成了什么。
-- EN：Imagine you're about to tell your user which design you've decided to make. Which of your ideas is it, or which ideas did you put together?
+- EN：Which design are you going to make? If it combines ideas, describe the one design they became.
   - Your answer should include: which idea you chose, or which ideas you combined and into what.
 
 **V1-3【更具体】**
@@ -92,9 +92,9 @@
   - Your answer should include: ① which requirement from your design specification (what it says) ② how your chosen design meets it. Just writing "it meets all my specifications" doesn't count.
 
 **X2-2【情景】**
-- ZH：想象你拿着设计规格，一条一条地对照你选定的设计。挑其中一条：这个设计哪一点让你觉得它满足这一条？
+- ZH：从你的设计规格里挑一条要求，写出这一条说的是什么，再说你选定的设计哪一点满足它。
   - 回答里说清：① 设计规格里的哪一条要求（写出这一条说的是什么） ② 选定的设计怎样满足这一条。
-- EN：Imagine you're going down your design specification line by line, holding it up against your chosen design. Pick one line: what about the design makes you think it meets that one?
+- EN：Choose one requirement from your design specification. Write out what it says, then say what about your chosen design meets it.
   - Your answer should include: ① which requirement from your design specification (what it says) ② how your chosen design meets it.
 
 **X2-3【更具体】**
