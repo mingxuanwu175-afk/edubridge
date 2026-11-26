@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { getContentPack, getUiCopy, listCriterionIds } from "@/content/registry";
+import { getUiCopy } from "@/content/registry";
 import { buildScanViewModel } from "@/lib/viewmodel";
 import { buildSubmitReport } from "@/lib/submit";
 import { runMockScan } from "@/lib/mock";
+import { guardedPack, guardedPackIds } from "./helpers/all-packs";
 
 /**
  * The summary page's teacher view (PRD 4.6; the architect's order, 2026-11-26): one
@@ -13,8 +14,8 @@ import { runMockScan } from "@/lib/mock";
 describe("the teacher line on the summary page", () => {
   it("every checkpoint of every registered board has the line in both languages, starting the agreed way", () => {
     let n = 0;
-    for (const id of listCriterionIds()) {
-      const pack = getContentPack(id)!;
+    for (const id of guardedPackIds()) {
+      const pack = guardedPack(id);
       for (const cp of pack.criterion.checkpoints) {
         const en = pack.feedback.submit_reader?.en[cp.id];
         const zh = pack.feedback.submit_reader?.zh[cp.id];
@@ -26,11 +27,11 @@ describe("the teacher line on the summary page", () => {
       }
       expect(Object.keys(pack.feedback.submit_reader!.en).sort(), id).toEqual(pack.criterion.checkpoints.map((c) => c.id).sort());
     }
-    expect(n).toBe(40);
+    expect(n).toBe(46);
   });
 
   const reportFor = (id: string, degraded: boolean) => {
-    const pack = getContentPack(id)!;
+    const pack = guardedPack(id);
     const result = structuredClone(runMockScan(pack, "a draft", {}, "en"));
     result.degraded = degraded;
     const first = pack.criterion.checkpoints[0].id;

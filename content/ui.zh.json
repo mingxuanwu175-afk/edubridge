@@ -125,7 +125,7 @@
       "list_separator": "、",
       "answer_attach_button": "附图",
       "answer_attach_note": "回答里最多附 {max} 张图。勾着的截图和照片也会一起发出去。",
-      "answer_limit_reached": "已经附了 {max} 张。再附一张之前，先取消一张。",
+      "answer_limit_reached": "已经附了 {max} 张。再附一张之前，先去掉一张。",
       "answer_remove": "去掉",
       "answer_attached_label": "你附在回答里的第 {n} 张图",
       "evidence_answer_images": "依据：你附在回答里的第 {list} 张图"

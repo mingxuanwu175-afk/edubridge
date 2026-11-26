@@ -1,0 +1,360 @@
+{
+  "criterion_id": "C2",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2-A4: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every C2 question is tagged with its own point only. Stems and clauses are the architect-reviewed draft (C_photo/copy_draft/question_bank_draft.md), word for word; each clause's parts, which the hint after a missed answer may name as still missing, are its ① ② items word for word. q07-q09 ask for photos and need the answer box to take pictures (answer_images).",
+  "sets": {
+    "skills_used": [
+      {
+        "id": "C2.skills_used.q01",
+        "en": "Technical skills simply means: the making techniques and tools you actually used to build your product. Which making techniques did you use, and what tool, machine or software did you use for each?",
+        "zh": "Technical skills（技术技能）说的是：把你的产品做出来的过程中，真正用上的制作技术和工具。做你的产品时，你用了哪些制作技术？每项用的是什么工具、机器或软件？",
+        "in_answer_en": "① one making technique, and the tool, machine or software you used ② another, different making technique, and the tool, machine or software you used. Teamwork or time management doesn't count as a making technique.",
+        "in_answer_zh": "① 一项制作技术，以及用的工具、机器或软件 ② 另一项不同的制作技术，以及用的工具、机器或软件。团队合作、时间管理这类不算制作技术。",
+        "primary_target": "sub:skills_used.technique",
+        "targets": [
+          "sub:skills_used.technique"
+        ],
+        "in_answer_parts_en": [
+          "one making technique, and the tool, machine or software you used",
+          "another, different making technique, and the tool, machine or software you used"
+        ],
+        "in_answer_parts_zh": [
+          "一项制作技术，以及用的工具、机器或软件",
+          "另一项不同的制作技术，以及用的工具、机器或软件"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C2.skills_used.q02",
+        "en": "Imagine you're back in the workshop, from getting your materials to finishing your product. Which tools or machines did you use along the way, and what did you do with them?",
+        "zh": "想象你回到工坊，从拿到材料一直做到产品做好。中间你先后操作过哪些工具或机器，用它们做了什么加工？",
+        "in_answer_en": "① one making technique, and the tool, machine or software you used ② another, different making technique, and the tool, machine or software you used. Techniques you only plan to use don't count.",
+        "in_answer_zh": "① 一项制作技术，以及用的工具、机器或软件 ② 另一项不同的制作技术，以及用的工具、机器或软件。打算以后才用的技术不算。",
+        "primary_target": "sub:skills_used.technique",
+        "targets": [
+          "sub:skills_used.technique"
+        ],
+        "in_answer_parts_en": [
+          "one making technique, and the tool, machine or software you used",
+          "another, different making technique, and the tool, machine or software you used"
+        ],
+        "in_answer_parts_zh": [
+          "一项制作技术，以及用的工具、机器或软件",
+          "另一项不同的制作技术，以及用的工具、机器或软件"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C2.skills_used.q03",
+        "en": "Finish these two sentences in your own words: \"I used … (tool, machine or software) to … (what kind of process).\" \"I also used … to ….\"",
+        "zh": "用你自己的话补完这两句：「我用……（工具、机器或软件）做了……（哪种加工）。」「我还用……做了……。」",
+        "in_answer_en": "① one making technique, and the tool, machine or software you used ② another, different making technique, and the tool, machine or software you used.",
+        "in_answer_zh": "① 一项制作技术，以及用的工具、机器或软件 ② 另一项不同的制作技术，以及用的工具、机器或软件。",
+        "primary_target": "sub:skills_used.technique",
+        "targets": [
+          "sub:skills_used.technique"
+        ],
+        "in_answer_parts_en": [
+          "one making technique, and the tool, machine or software you used",
+          "another, different making technique, and the tool, machine or software you used"
+        ],
+        "in_answer_parts_zh": [
+          "一项制作技术，以及用的工具、机器或软件",
+          "另一项不同的制作技术，以及用的工具、机器或软件"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C2.skills_used.q04",
+        "en": "What parts is your product made of, and which making technique was each part made with?",
+        "zh": "你的产品由哪几个部分组成？每个部分是用什么制作技术做出来的？",
+        "in_answer_en": "① one part of your product, and the technique used to make it ② another part, and the technique used to make it.",
+        "in_answer_zh": "① 产品的一个部分，以及做它用的技术 ② 另一个部分，以及做它用的技术。",
+        "primary_target": "sub:skills_used.on_which_part",
+        "targets": [
+          "sub:skills_used.on_which_part"
+        ],
+        "in_answer_parts_en": [
+          "one part of your product, and the technique used to make it",
+          "another part, and the technique used to make it"
+        ],
+        "in_answer_parts_zh": [
+          "产品的一个部分，以及做它用的技术",
+          "另一个部分，以及做它用的技术"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C2.skills_used.q05",
+        "en": "Imagine taking your finished product apart and laying the parts out on a table. How was each part made?",
+        "zh": "想象你把做好的产品拆开，一个部分一个部分摆在桌上。每个部分当初是怎么加工出来的？",
+        "in_answer_en": "① one part of your product, and the technique used to make it ② another part, and the technique used to make it.",
+        "in_answer_zh": "① 产品的一个部分，以及做它用的技术 ② 另一个部分，以及做它用的技术。",
+        "primary_target": "sub:skills_used.on_which_part",
+        "targets": [
+          "sub:skills_used.on_which_part"
+        ],
+        "in_answer_parts_en": [
+          "one part of your product, and the technique used to make it",
+          "another part, and the technique used to make it"
+        ],
+        "in_answer_parts_zh": [
+          "产品的一个部分，以及做它用的技术",
+          "另一个部分，以及做它用的技术"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C2.skills_used.q06",
+        "en": "Finish this sentence: \"The … (part) of my product was made by … (technique).\" Then write one more about another part.",
+        "zh": "补完这句：「产品的……（哪个部分）是用……（哪项技术）做出来的。」再写一句，说另一个部分。",
+        "in_answer_en": "① one part of your product, and the technique used to make it ② another part, and the technique used to make it.",
+        "in_answer_zh": "① 产品的一个部分，以及做它用的技术 ② 另一个部分，以及做它用的技术。",
+        "primary_target": "sub:skills_used.on_which_part",
+        "targets": [
+          "sub:skills_used.on_which_part"
+        ],
+        "in_answer_parts_en": [
+          "one part of your product, and the technique used to make it",
+          "another part, and the technique used to make it"
+        ],
+        "in_answer_parts_zh": [
+          "产品的一个部分，以及做它用的技术",
+          "另一个部分，以及做它用的技术"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "making_evidence": [
+      {
+        "id": "C2.making_evidence.q07",
+        "en": "Photos of the making simply means: photos taken while you were making, to show you really used these techniques. Did you take any photos while making? If you did, add two and say which step each was taken at.",
+        "zh": "制作过程的照片说的是：在做的过程中拍下的照片，用来证明你真的用上了这些技术。你做的时候有没有拍过照片？如果有，放两张上来，各是做哪一步的时候拍的。",
+        "in_answer_en": "① a photo taken while you were making ② another photo taken while making, showing a different technique. Photos of the finished product alone don't count.",
+        "in_answer_zh": "① 一张做的过程中拍的照片 ② 另一张做的过程中拍的照片，拍的是另一项技术。只有成品照片不算。",
+        "primary_target": "sub:making_evidence.process_image",
+        "targets": [
+          "sub:making_evidence.process_image"
+        ],
+        "in_answer_parts_en": [
+          "a photo taken while you were making",
+          "another photo taken while making, showing a different technique"
+        ],
+        "in_answer_parts_zh": [
+          "一张做的过程中拍的照片",
+          "另一张做的过程中拍的照片，拍的是另一项技术"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C2.making_evidence.q08",
+        "en": "Think back to the two steps that took you the most work. Did you take a photo then, or a screenshot of the file before it went to the machine? If you did, add them.",
+        "zh": "回想你做产品时最费工夫的两步。那时候有没有拍下照片，或者截下送进机器之前的文件？如果有，放上来。",
+        "in_answer_en": "① a photo or screenshot from while you were making ② another one, showing a different technique. Sketches or renders from before you chose your design don't count.",
+        "in_answer_zh": "① 一张做的过程中拍的照片或截图 ② 另一张，拍的是另一项技术。选定设计之前画的草图、渲染图不算。",
+        "primary_target": "sub:making_evidence.process_image",
+        "targets": [
+          "sub:making_evidence.process_image"
+        ],
+        "in_answer_parts_en": [
+          "a photo or screenshot from while you were making",
+          "another one, showing a different technique"
+        ],
+        "in_answer_parts_zh": [
+          "一张做的过程中拍的照片或截图",
+          "另一张，拍的是另一项技术"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C2.making_evidence.q09",
+        "en": "Is there a photo of a part while you were working on it, or just after, before it was put together? If there is, add it, and one more showing a different technique.",
+        "zh": "有没有一张你正在加工某个零件时拍的照片，或者刚加工完、还没组装的零件的照片？如果有，放上来；再放一张拍另一项技术的。",
+        "in_answer_en": "① a photo of a part being made or just made ② another photo, showing a different technique.",
+        "in_answer_zh": "① 一张加工中或刚加工完的零件的照片 ② 另一张，拍的是另一项技术。",
+        "primary_target": "sub:making_evidence.process_image",
+        "targets": [
+          "sub:making_evidence.process_image"
+        ],
+        "in_answer_parts_en": [
+          "a photo of a part being made or just made",
+          "another photo, showing a different technique"
+        ],
+        "in_answer_parts_zh": [
+          "一张加工中或刚加工完的零件的照片",
+          "另一张，拍的是另一项技术"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C2.making_evidence.q10",
+        "en": "For each photo of the making you added, which step does it show, and which technique?",
+        "zh": "你放上来的制作过程照片，每张拍的是哪一步、用的是哪项技术？",
+        "in_answer_en": "① which step one photo shows, and which technique ② which step another photo shows, and which technique.",
+        "in_answer_zh": "① 一张照片拍的是哪一步，用的是哪项技术 ② 另一张照片拍的是哪一步，用的是哪项技术。",
+        "primary_target": "sub:making_evidence.tied_to_skill",
+        "targets": [
+          "sub:making_evidence.tied_to_skill"
+        ],
+        "in_answer_parts_en": [
+          "which step one photo shows, and which technique",
+          "which step another photo shows, and which technique"
+        ],
+        "in_answer_parts_zh": [
+          "一张照片拍的是哪一步，用的是哪项技术",
+          "另一张照片拍的是哪一步，用的是哪项技术"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C2.making_evidence.q11",
+        "en": "Imagine your teacher looking through your photos of the making, one by one. What line would you put under each so they know which step it is?",
+        "zh": "想象老师翻到你的制作过程照片，一张一张往下看。你会给每张配一句什么说明，让老师知道那是哪一步？",
+        "in_answer_en": "① a line for one photo: which step, and what tool ② a line for another photo: which step, and what tool.",
+        "in_answer_zh": "① 一张照片的说明：哪一步、用了什么工具 ② 另一张照片的说明：哪一步、用了什么工具。",
+        "primary_target": "sub:making_evidence.tied_to_skill",
+        "targets": [
+          "sub:making_evidence.tied_to_skill"
+        ],
+        "in_answer_parts_en": [
+          "a line for one photo: which step, and what tool",
+          "a line for another photo: which step, and what tool"
+        ],
+        "in_answer_parts_zh": [
+          "一张照片的说明：哪一步、用了什么工具",
+          "另一张照片的说明：哪一步、用了什么工具"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C2.making_evidence.q12",
+        "en": "Add a line to each photo of the making: \"This is … (which step), using … (tool or machine).\"",
+        "zh": "给每张制作过程的照片补一句：「这张是……（哪一步），用的是……（工具或机器）。」",
+        "in_answer_en": "① one photo: which step, and the tool or machine ② another photo: which step, and the tool or machine.",
+        "in_answer_zh": "① 一张照片：哪一步，用的工具或机器 ② 另一张照片：哪一步，用的工具或机器。",
+        "primary_target": "sub:making_evidence.tied_to_skill",
+        "targets": [
+          "sub:making_evidence.tied_to_skill"
+        ],
+        "in_answer_parts_en": [
+          "one photo: which step, and the tool or machine",
+          "another photo: which step, and the tool or machine"
+        ],
+        "in_answer_parts_zh": [
+          "一张照片：哪一步，用的工具或机器",
+          "另一张照片：哪一步，用的工具或机器"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}

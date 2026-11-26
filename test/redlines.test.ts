@@ -9,7 +9,6 @@ import uiCopyZh from "@/content/ui.zh.json";
 import portfolioFile from "@/content/portfolio.json";
 import roundStart from "./redlines-baseline.json";
 import { getTaskRegistry, listTeacherPacks } from "@/content/tasks/loader";
-import { getContentPack, listCriterionIds } from "@/content/registry";
 import {
   bannedLanguageHits,
   clauseDemandsContent,
@@ -24,6 +23,7 @@ import {
   type Entry,
 } from "./helpers/pack-guards";
 import { explainEntries } from "./helpers/explain-entries";
+import { guardedPack, guardedPackIds } from "./helpers/all-packs";
 
 /**
  * The red-line linter (CLAUDE.md red line 1+2, A1_judgment_design §4).
@@ -110,8 +110,8 @@ for (const school of getTaskRegistry().schools) {
 // them new keys, so every round-4 rule applies; the confirmation.zh. exemption
 // still holds by key — a board whose Chinese confirmations follow A1's signed-
 // off shape (name, one space, line break) passes on it, on purpose.
-const OTHER_BOARDS = listCriterionIds().filter((id) => id !== "A1");
-for (const id of OTHER_BOARDS) entries.push(...packEntries(getContentPack(id)!, `${id}:`));
+const OTHER_BOARDS = guardedPackIds().filter((id) => id !== "A1");
+for (const id of OTHER_BOARDS) entries.push(...packEntries(guardedPack(id), `${id}:`));
 
 // The explain-pages order (2026-11-26): every student-visible string of the explain
 // pages, the misconceptions, the template structures and the resource lines. All new
@@ -213,7 +213,7 @@ describe("red lines over all content JSON", () => {
   it("rationale copy never asks a question (every board)", () => {
     expect(rationaleQuestionHits(feedbackA1.rationale), "A1").toEqual([]);
     for (const id of OTHER_BOARDS) {
-      expect(rationaleQuestionHits(getContentPack(id)!.feedback.rationale), id).toEqual([]);
+      expect(rationaleQuestionHits(guardedPack(id).feedback.rationale), id).toEqual([]);
     }
   });
 
@@ -241,7 +241,7 @@ describe("red lines over all content JSON", () => {
     // is legal, "the whole card can be closed with one word" is not) — run in
     // test/helpers/pack-guards.ts twoPartHits, on every board.
     expect(twoPartHits(questionsA1.sets), "A1").toEqual([]);
-    for (const id of OTHER_BOARDS) expect(twoPartHits(getContentPack(id)!.questions.sets), id).toEqual([]);
+    for (const id of OTHER_BOARDS) expect(twoPartHits(guardedPack(id).questions.sets), id).toEqual([]);
   });
 
   it("the bare yes/no check matches exactly A1.persona.q10, and bites on a synthetic one", () => {
@@ -309,7 +309,7 @@ describe("red lines over all content JSON", () => {
     }
     // every other board's state labels, by the same check
     for (const id of OTHER_BOARDS) {
-      expect(stateNameHits(getContentPack(id)!.criterion.internal_states.display_label_en), id).toEqual([]);
+      expect(stateNameHits(guardedPack(id).criterion.internal_states.display_label_en), id).toEqual([]);
     }
   });
 
@@ -318,7 +318,7 @@ describe("red lines over all content JSON", () => {
     // "design brief" twice (task_layer.input_guidance_*), an old A1 matter
     // registered for the next A1 copy review, not this order's.
     for (const id of OTHER_BOARDS) {
-      const pack = getContentPack(id)!;
+      const pack = guardedPack(id);
       expect(forbiddenDisplayHits(pack, packEntries(pack, `${id}:`)), `${id} forbidden_display_strings`).toEqual([]);
       expect(teacherScaleHits(pack), `${id} teacher scale words`).toEqual([]);
     }
@@ -327,8 +327,8 @@ describe("red lines over all content JSON", () => {
 
 describe("A4 build: Design Brief", () => {
   it("is banned on every board except A4", () => {
-    for (const id of listCriterionIds()) {
-      const list = getContentPack(id)!.criterion.naming_policy.forbidden_display_strings;
+    for (const id of guardedPackIds()) {
+      const list = guardedPack(id).criterion.naming_policy.forbidden_display_strings;
       expect(list.includes("Design Brief"), id).toBe(id !== "A4");
     }
   });

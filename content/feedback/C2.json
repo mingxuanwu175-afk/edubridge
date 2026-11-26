@@ -1,0 +1,279 @@
+{
+  "criterion_id": "C2",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "C2 scan-path rows. Each line states only what its trigger guarantees. making_evidence is anchored on skills_used for question order only; both of its branches say the same thing, since skills_used may have been skipped or confirmed by an answer. The uncertain branches are reached only when no judgment ran (AI unavailable, or the demo channel), so they say exactly that. No artifact_reference lines: this board does not declare it.",
+      "by_cause": {
+        "skills_used.model_uncertain": "Something that might be a making technique was mentioned, but two different techniques, each with the part it made, weren't confirmed.",
+        "making_evidence.model_uncertain": "The pictures may include some taken while making, but two making photos tied to two different techniques weren't confirmed.",
+        "skills_used.elements_unlinked": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+        "making_evidence.elements_unlinked": "Both parts were confirmed from your text or the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+        "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the technical skills section of the draft you scanned, so this checkpoint isn't confirmed yet.",
+        "*.outside_own_section_image": "This picture sits outside the technical skills section, so it doesn't count here.",
+        "*.image_ref_invalid": "The evidence for this checkpoint includes a picture that wasn't sent with this scan, or counts one picture twice, so the checkpoint isn't confirmed yet.",
+        "making_evidence.image_count_short": "This checkpoint needs at least two photos taken while making, and fewer than two could be counted this time, so it isn't confirmed yet.",
+        "skills_used.image_count_short": "When pictures confirm this checkpoint, none could be counted this time, so it isn't confirmed yet.",
+        "_status_answer_path": "The rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.shared.image_ref_invalid": "The evidence for this checkpoint includes a picture not sent with this answer, or counts one picture twice, so it counts as not confirmed.",
+        "answer.making_evidence.image_count_short": "This checkpoint needs at least two photos taken while making, and fewer than two could be counted, so it counts as not confirmed.",
+        "answer.skills_used.image_count_short": "When pictures confirm this checkpoint, none could be counted this time, so it counts as not confirmed."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "both checkpoints missing on a draft that is not short; overrides every other row line. The skills_used row adds one conditional next step.",
+        "skills_used": "No making techniques were detected. If what you pasted isn't the making part of your work, paste the part that says which techniques you used and scan again.",
+        "making_evidence": "No photos taken while making were detected."
+      },
+      "cold_start_images_sent": {
+        "skills_used": "No making techniques were detected in the text or in the pictures sent. If those aren't pictures of the making, send photos taken while making, or paste the text that says which techniques you used, and scan again.",
+        "making_evidence": "No photos taken while making were detected in the pictures sent."
+      },
+      "skills_used": {
+        "missing": {
+          "anchor_na": "No making techniques were detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the \"Partly complete\" on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording or pictures from the template, the task sheet or the official criteria don't count for this checkpoint.",
+          "plan_not_making": "A technique you planned to use was detected; a planned technique doesn't count as one used while making.",
+          "non_technical_skill": "A skill other than a making technique was detected; skills like that don't count as making techniques here."
+        }
+      },
+      "making_evidence": {
+        "missing": {
+          "anchor_satisfied": "No photos taken while making were detected.",
+          "anchor_unsatisfied": "No photos taken while making were detected."
+        },
+        "uncertain": {
+          "anchor_satisfied": "This checkpoint couldn't be checked this time, so the \"Partly complete\" on this row isn't a result.",
+          "anchor_unsatisfied": "This checkpoint couldn't be checked this time, so the \"Partly complete\" on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording or pictures from the template, the task sheet or the official criteria don't count for this checkpoint.",
+          "finished_only": "Photos of the finished solution were detected; on their own they don't count as evidence of the making.",
+          "design_stage_image": "Sketches, renders or models from before the design was chosen were detected; they don't count as photos taken while making.",
+          "not_own_making": "Web, catalogue, watermarked or example pictures from the slides were detected; they don't count as photos of your making."
+        }
+      }
+    },
+    "zh": {
+      "_when": "C2 扫描路径的行句。每句只说触发条件保证的事。making_evidence 的 anchor 是 skills_used，只排提问顺序；它的两支同一句，因为 skills_used 可能被跳过或靠回答确认。uncertain 那几支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。本板不声明 artifact_reference，不写那几句。",
+      "by_cause": {
+        "skills_used.model_uncertain": "提到了可能算制作技术的内容，但没能确认写出了至少两项不同的技术、各用在哪个部分。",
+        "making_evidence.model_uncertain": "发的图里可能有制作中的照片，但没能确认有两张对得上两项不同技术的制作中照片。",
+        "skills_used.elements_unlinked": "两部分都已从你的文字或发送的图中确认，但这一格整体还没能确认。",
+        "making_evidence.elements_unlinked": "两部分都已从你的文字或发送的图中确认，但这一格整体还没能确认。",
+        "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在制作技能那一段外面，所以这一格还没确认。",
+        "*.outside_own_section_image": "这张图放在制作技能那一段外面，不算进这一格。",
+        "*.image_ref_invalid": "给这一格的依据里，有一张图不是这次发送的，或者同一张图算了两次，所以这一格还不算确认。",
+        "making_evidence.image_count_short": "这一格要至少两张制作中的照片，这次能算进去的不到两张，所以还不算确认。",
+        "skills_used.image_count_short": "这一格用图确认时，这次没有一张能算进去，所以还不算确认。",
+        "_status_answer_path": "下面几行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
+        "answer.shared.image_ref_invalid": "给这一格的依据里，有一张图不是这次和回答一起发送的，或者同一张图算了两次，按没确认算。",
+        "answer.making_evidence.image_count_short": "这一格要至少两张制作中的照片，这次能算进去的不到两张，按没确认算。",
+        "answer.skills_used.image_count_short": "这一格用图确认时，这次没有一张能算进去，按没确认算。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "两格全是还没完成、草稿又不算短时出这一套，盖过别的行句；第 1 格那句多一句「如果贴进来的不是制作部分的文字」的下一步。",
+        "skills_used": "没检测到制作时用的技术。如果贴进来的不是制作部分的文字，把写着用了哪些技术的那段贴进来再扫描一次。",
+        "making_evidence": "没检测到制作中的照片。"
+      },
+      "cold_start_images_sent": {
+        "skills_used": "文字和发送的图里都没有检测到制作时用的技术。发的要不是制作过程的图，就换成制作中拍的照片，或者贴上写着用了哪些技术的文字，再扫一次。",
+        "making_evidence": "发送的图里没有检测到制作中的照片。"
+      },
+      "skills_used": {
+        "missing": {
+          "anchor_na": "没检测到制作时用的技术。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字和图，不算这一格的内容。",
+          "plan_not_making": "检测到的是打算用的技术，计划里的技术不算制作时用了的技术。",
+          "non_technical_skill": "检测到的是制作技术以外的技能，这类技能不算这一格的技术。"
+        }
+      },
+      "making_evidence": {
+        "missing": {
+          "anchor_satisfied": "没检测到制作中的照片。",
+          "anchor_unsatisfied": "没检测到制作中的照片。"
+        },
+        "uncertain": {
+          "anchor_satisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。",
+          "anchor_unsatisfied": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字和图，不算这一格的内容。",
+          "finished_only": "检测到了成品的照片，只有成品照片不算制作中的证据。",
+          "design_stage_image": "检测到了选定设计之前的草图、渲染图或模型，这些不算制作中的照片。",
+          "not_own_making": "检测到了网图、产品图、带水印的图或课件里的示范图，这些不算你制作的照片。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "C2 answer-path line per checkpoint. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "skills_used": "Your answer was read, but two different making techniques, each with the part it made, aren't confirmed yet. The checkpoint stays open.",
+      "making_evidence": "Your answer was read, but two making photos tied to two different techniques aren't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "skills_used": "已读取你的回答，其中还没能确认至少两项不同的制作技术、各用在哪个部分。这一格还开着。",
+      "making_evidence": "已读取你的回答，其中还没能确认两张对得上两项不同技术的制作中照片。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "C2 Summary line under each open row: what the technical skills part needs to show for this checkpoint. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "skills_used": "The technical skills part first needs at least two different making techniques, each with the tool, machine or software used and the part it made.",
+      "making_evidence": "The technical skills part needs at least two photos taken while making, each tied to a different technique."
+    },
+    "zh": {
+      "skills_used": "制作技能这一部分先要写出至少两项不同的制作技术，各带用的工具、机器或软件，以及各用来做了哪个部分。",
+      "making_evidence": "制作技能这一部分要有至少两张制作中拍的照片，每张对得上一项不同的技术。"
+    }
+  },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "skills_used": "A teacher reading this may not be sure how the solution was made, if which techniques made which parts isn't clear.",
+      "making_evidence": "A teacher reading this may not see evidence of you using these techniques, if there are no photos from the making."
+    },
+    "zh": {
+      "skills_used": "老师读的时候，要是看不出用了哪些技术、各做了哪个部分，可能会不清楚这件成品是怎么做出来的。",
+      "making_evidence": "老师读的时候，要是没有制作中的照片，可能会看不到你用这些技术的证据。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "skills_used": "✅  Skills You Used complete\nYou've written at least two different making techniques and the part of the solution each one made.\nThe criterion wants the technical skills you used when making the solution, not the plan from before.",
+      "making_evidence": "✅  Photos of the Making complete\nYou've included at least two photos taken while making, each tied to a different technique.\nThe criterion asks you to demonstrate the skills, and the photos are the evidence that shows them."
+    },
+    "zh": {
+      "skills_used": "✅  用到的制作技能 已完成\n你写出了至少两项不同的制作技术，以及它们各用在成品的哪个部分。\n标准要的是做成品时用到的技术技能（technical skills），不是做之前的计划。",
+      "making_evidence": "✅  制作过程的照片 已完成\n你放了至少两张制作中的照片，每张对得上一项不同的技术。\n标准要你展示（demonstrate）技能，照片就是拿得出来的证据。"
+    }
+  },
+  "answer_copy_table": {
+    "skills_used": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "image_ref_invalid": {
+        "key": "answer.shared.image_ref_invalid",
+        "note": "Shared by both checkpoints: on C2 a picture may confirm either, so the third trigger (a checkpoint no picture may confirm) cannot occur, and the sentence's two triggers (a picture not sent, one picture counted twice) are true of both."
+      },
+      "image_count_short": {
+        "key": "answer.skills_used.image_count_short",
+        "note": "Names the number skills_used's min_images sets (1); change it with the pack's min_images."
+      }
+    },
+    "making_evidence": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "image_ref_invalid": {
+        "key": "answer.shared.image_ref_invalid",
+        "note": "Shared by both checkpoints: on C2 a picture may confirm either, so the third trigger (a checkpoint no picture may confirm) cannot occur, and the sentence's two triggers (a picture not sent, one picture counted twice) are true of both."
+      },
+      "image_count_short": {
+        "key": "answer.making_evidence.image_count_short",
+        "note": "Names the number making_evidence's min_images sets (2); change it with the pack's min_images."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "Both checkpoints for your technical skills are confirmed, each backed by your own words or the photos you sent.",
+      "sep": " ",
+      "close": "Look through it once more and check the photos are of your own making. This tool can't tell how skilled or precise the work is, so check that yourself.",
+      "close_after_answers": "Look through it once more: put any answers or pictures you added where they belong in the technical skills part, and check the photos are of your own making. Then copy your draft back into your own document."
+    },
+    "zh": {
+      "lead": "制作技能的两个检查点都确认了，每一项都有你写下的话或发送的照片作依据。",
+      "sep": "",
+      "close": "自己再从头看一遍，确认照片都是你自己在做的时候拍的。本工具看不出技能水平和做得精不精细，这些要自己再看。",
+      "close_after_answers": "自己再从头看一遍：要是加进过回答或附过图，把它们放回制作技能里该放的地方，再确认照片都是你自己做的时候拍的。看完把草稿复制回你自己的文档。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.skills_used.model_uncertain": [
+      "sub:skills_used.technique",
+      "sub:skills_used.on_which_part"
+    ],
+    "by_cause.making_evidence.model_uncertain": [
+      "sub:making_evidence.process_image",
+      "sub:making_evidence.tied_to_skill"
+    ],
+    "by_cause.skills_used.elements_unlinked": [],
+    "by_cause.making_evidence.elements_unlinked": [],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.outside_own_section": [],
+    "by_cause.*.outside_own_section_image": [],
+    "by_cause.*.image_ref_invalid": [],
+    "by_cause.making_evidence.image_count_short": [],
+    "by_cause.skills_used.image_count_short": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.shared.image_ref_invalid": [],
+    "by_cause.answer.making_evidence.image_count_short": [],
+    "by_cause.answer.skills_used.image_count_short": [],
+    "low_information_row": [],
+    "cold_start.skills_used": [
+      "sub:skills_used.technique",
+      "sub:skills_used.on_which_part"
+    ],
+    "cold_start_images_sent.skills_used": [
+      "sub:skills_used.technique",
+      "sub:skills_used.on_which_part"
+    ],
+    "cold_start.making_evidence": [
+      "sub:making_evidence.process_image",
+      "sub:making_evidence.tied_to_skill"
+    ],
+    "cold_start_images_sent.making_evidence": [
+      "sub:making_evidence.process_image",
+      "sub:making_evidence.tied_to_skill"
+    ],
+    "skills_used.missing.anchor_na": [
+      "sub:skills_used.technique",
+      "sub:skills_used.on_which_part"
+    ],
+    "skills_used.uncertain.anchor_na": [],
+    "skills_used.reason_codes.template_echo": [],
+    "skills_used.reason_codes.plan_not_making": [],
+    "skills_used.reason_codes.non_technical_skill": [],
+    "making_evidence.missing.anchor_satisfied": [
+      "sub:making_evidence.process_image",
+      "sub:making_evidence.tied_to_skill"
+    ],
+    "making_evidence.missing.anchor_unsatisfied": [
+      "sub:making_evidence.process_image",
+      "sub:making_evidence.tied_to_skill"
+    ],
+    "making_evidence.uncertain.anchor_satisfied": [],
+    "making_evidence.uncertain.anchor_unsatisfied": [],
+    "making_evidence.reason_codes.template_echo": [],
+    "making_evidence.reason_codes.finished_only": [],
+    "making_evidence.reason_codes.design_stage_image": [],
+    "making_evidence.reason_codes.not_own_making": [],
+    "revise.skills_used": [
+      "sub:skills_used.technique",
+      "sub:skills_used.on_which_part"
+    ],
+    "revise.making_evidence": [
+      "sub:making_evidence.process_image",
+      "sub:making_evidence.tied_to_skill"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

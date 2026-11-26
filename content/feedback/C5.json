@@ -1,0 +1,268 @@
+{
+  "criterion_id": "C5",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "C5 scan-path rows. Each line states only what its trigger guarantees. Both checkpoints are roots (anchor null) and both are judged from pictures. The uncertain anchor_na branches are reached only when no judgment ran (AI unavailable, or the demo channel), so they say exactly that. whole_solution.elements_unlinked is authored at landing (not in the copy draft): the merge reaches it on whole_solution's two dots.",
+      "by_cause": {
+        "whole_solution.model_uncertain": "The pictures may include the finished solution, but a photo of the whole solution and at least two different angles (the whole-solution photo counts as one) weren't confirmed.",
+        "details.model_uncertain": "The pictures may include details, but two close-ups of different parts weren't confirmed.",
+        "whole_solution.elements_unlinked": "Both parts were detected in the pictures sent, but the checkpoint as a whole isn't confirmed yet.",
+        "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the finished solution photos section of the draft you scanned, so this checkpoint isn't confirmed yet.",
+        "*.outside_own_section_image": "This picture sits outside the finished solution photos section, so it doesn't count here.",
+        "*.image_ref_invalid": "The evidence for this checkpoint includes a picture that wasn't sent with this scan, or counts one picture twice, so the checkpoint isn't confirmed yet.",
+        "whole_solution.image_count_short": "This checkpoint needs at least two photos of the solution (the whole of it and another angle), and fewer than two could be counted this time, so it isn't confirmed yet.",
+        "details.image_count_short": "This checkpoint needs at least two close-ups, and fewer than two could be counted this time, so it isn't confirmed yet.",
+        "_status_answer_path": "The rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.shared.image_ref_invalid": "The evidence for this checkpoint includes a picture not sent with this answer, or counts one picture twice, so it counts as not confirmed.",
+        "answer.whole_solution.image_count_short": "This checkpoint needs at least two photos of the solution (the whole of it and another angle), and fewer than two could be counted, so it counts as not confirmed.",
+        "answer.details.image_count_short": "This checkpoint needs at least two close-ups, and fewer than two could be counted, so it counts as not confirmed."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "both checkpoints missing on a draft that is not short, with no pictures sent; overrides every other row line. The whole_solution row adds one next step: this board is checked mostly from photos.",
+        "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+        "details": "No close-ups of details were detected."
+      },
+      "cold_start_images_sent": {
+        "whole_solution": "No made solution was detected in the pictures sent. If they aren't photos of your solution, send photos of it and scan again.",
+        "details": "No close-ups of the solution were detected in the pictures sent."
+      },
+      "whole_solution": {
+        "missing": {
+          "anchor_na": "No photos of your solution were detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording or pictures from the template, the task sheet or the official criteria don't count for this checkpoint.",
+          "render_not_photo": "A render, 3D model screenshot or sketch was detected; a physical solution needs photos.",
+          "original_product_image": "An original product, another existing product or a web picture was detected; these don't count as the solution you made.",
+          "unclear_image": "A picture too blurred, dark, small or cropped to examine was detected.",
+          "same_angle_repeat": "Pictures from the same angle, shifted or zoomed a little, were detected; they count as one angle."
+        }
+      },
+      "details": {
+        "missing": {
+          "anchor_na": "No close-ups of details were detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the “Partly complete” on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording or pictures from the template, the task sheet or the official criteria don't count for this checkpoint.",
+          "render_not_photo": "A render, 3D model screenshot or sketch was detected; a physical solution needs photos.",
+          "original_product_image": "An original product, another existing product or a web picture was detected; these don't count as the solution you made.",
+          "unclear_image": "A picture too blurred, dark, small or cropped to examine was detected."
+        }
+      }
+    },
+    "zh": {
+      "_when": "C5 扫描路径的行句。每句只说触发条件保证的事。两格都是根（anchor 为 null），都靠图判。uncertain 的 anchor_na 那两支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。whole_solution.elements_unlinked 是落包时补写的（文案稿里没有）：whole_solution 有两颗点，merge 够得着这一句。",
+      "by_cause": {
+        "whole_solution.model_uncertain": "发的图里可能有成品照片，但没能确认有一张拍到整件成品的照片，再加至少两个不同角度（整件那张也算一个）。",
+        "details.model_uncertain": "发的图里可能有细节照片，但没能确认有两张拍不同部分的特写。",
+        "whole_solution.elements_unlinked": "两部分都已从发送的图里检测到，但这一格整体还没能确认。",
+        "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在成品照片那一段外面，所以这一格还没确认。",
+        "*.outside_own_section_image": "这张图放在成品照片那一段外面，不算进这一格。",
+        "*.image_ref_invalid": "给这一格的依据里，有一张图不是这次发送的，或者同一张图算了两次，所以这一格还不算确认。",
+        "whole_solution.image_count_short": "这一格要至少两张成品照片（整件和另一个角度），这次能算进去的不到两张，所以还不算确认。",
+        "details.image_count_short": "这一格要至少两张细节特写，这次能算进去的不到两张，所以还不算确认。",
+        "_status_answer_path": "下面几行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
+        "answer.shared.image_ref_invalid": "给这一格的依据里，有一张图不是这次和回答一起发送的，或者同一张图算了两次，按没确认算。",
+        "answer.whole_solution.image_count_short": "这一格要至少两张成品照片（整件和另一个角度），这次能算进去的不到两张，按没确认算。",
+        "answer.details.image_count_short": "这一格要至少两张细节特写，这次能算进去的不到两张，按没确认算。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "两格全是还没完成、草稿又不算短、也没发图时出这一套，盖过别的行句；第 1 格那句多一句下一步：这一板几乎全靠照片。",
+        "whole_solution": "没检测到成品的照片。这一部分主要看照片：把成品照片加进来再扫描一次。",
+        "details": "没检测到细节特写。"
+      },
+      "cold_start_images_sent": {
+        "whole_solution": "发送的图里没有检测到做出来的成品。发的要不是你的成品照片，就换成成品的照片再扫一次。",
+        "details": "发送的图里没有检测到成品的细节特写。"
+      },
+      "whole_solution": {
+        "missing": {
+          "anchor_na": "没检测到成品的照片。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字和图，不算这一格的内容。",
+          "render_not_photo": "检测到了渲染图、3D 模型截图或草图，实物成品要用照片。",
+          "original_product_image": "检测到了原产品、别的现成产品或网图，这些不算你做出来的成品。",
+          "unclear_image": "检测到了太糊、太暗、太小或被裁掉一半的图，这样的图检查不了。",
+          "same_angle_repeat": "检测到了同一个角度挪一点或放大一点又拍的图，这样的几张只算一个角度。"
+        }
+      },
+      "details": {
+        "missing": {
+          "anchor_na": "没检测到细节特写。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字和图，不算这一格的内容。",
+          "render_not_photo": "检测到了渲染图、3D 模型截图或草图，实物成品要用照片。",
+          "original_product_image": "检测到了原产品、别的现成产品或网图，这些不算你做出来的成品。",
+          "unclear_image": "检测到了太糊、太暗、太小或被裁掉一半的图，这样的图检查不了。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "C5 answer-path line per checkpoint. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "whole_solution": "Your answer was read, but a photo of the whole solution and at least two different angles (the whole-solution photo counts as one) aren't confirmed yet. The checkpoint stays open.",
+      "details": "Your answer was read, but two close-ups of different parts aren't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "whole_solution": "已读取你的回答，其中还没能确认一张拍到整件成品的照片，再加至少两个不同角度（整件那张也算一个）。这一格还开着。",
+      "details": "已读取你的回答，其中还没能确认两张拍不同部分的特写。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "C5 Summary line under each open row: what the solution photos need to show for this checkpoint. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "whole_solution": "The solution photos part first needs a photo of the whole solution and at least two clearly different angles (the whole-solution photo counts as one).",
+      "details": "The solution photos part needs at least two close-ups, each of a different part, clear enough to see how it's made."
+    },
+    "zh": {
+      "whole_solution": "成品照片这一部分先要有一张拍到整件成品的照片，再加至少两个明显不同的角度（整件那张也算一个）。",
+      "details": "成品照片这一部分要有至少两张特写，各拍成品上一个不同的部分，清楚到看得出是怎么做的。"
+    }
+  },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher looking at the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "whole_solution": "A teacher reading this may not see your whole solution, if there are no photos of it whole and from different angles.",
+      "details": "A teacher reading this may not see the joints and making up close, if there are no close-ups."
+    },
+    "zh": {
+      "whole_solution": "老师读的时候，要是没有整件和不同角度的照片，可能会看不全你做出来的成品。",
+      "details": "老师读的时候，要是没有细节特写，可能会看不清成品的接头和做工。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "whole_solution": "✅  The Whole Solution complete\nYou've included a photo of the whole solution and at least two different angles (the whole-solution photo counts as one).\nThe criterion wants photographs of the solution as a whole, from different angles.",
+      "details": "✅  Details complete\nYou've included at least two close-ups of different parts.\nThe criterion wants photographs that show details too."
+    },
+    "zh": {
+      "whole_solution": "✅  完整的成品 已完成\n你放了一张拍到整件成品的照片，再加至少两个不同角度（整件那张也算一个）。\n标准要用照片从不同角度展示整个成品（as a whole, from different angles）。",
+      "details": "✅  细节 已完成\n你放了至少两张拍不同部分的特写。\n标准要照片也展示细节（showing details）。"
+    }
+  },
+  "answer_copy_table": {
+    "whole_solution": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "image_ref_invalid": {
+        "key": "answer.shared.image_ref_invalid",
+        "note": "Shared by both checkpoints: a picture not sent with this answer, or one cited twice, is the same fact on either."
+      },
+      "image_count_short": {
+        "key": "answer.whole_solution.image_count_short",
+        "note": "Per checkpoint: the sentence names the number this checkpoint's min_images sets (2)."
+      }
+    },
+    "details": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "image_ref_invalid": {
+        "key": "answer.shared.image_ref_invalid",
+        "note": "Shared by both checkpoints: a picture not sent with this answer, or one cited twice, is the same fact on either."
+      },
+      "image_count_short": {
+        "key": "answer.details.image_count_short",
+        "note": "Per checkpoint: the sentence names the number this checkpoint's min_images sets (2)."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "Both checkpoints for your solution photos are confirmed, each backed by the photos you sent.",
+      "sep": " ",
+      "close": "Look through it once more. This tool can't tell how well it's made or how well the page is laid out, so check those yourself.",
+      "close_after_answers": "Look through it once more: put any pictures you attached to answers where they belong in the solution photos part. Then copy your draft back into your own document."
+    },
+    "zh": {
+      "lead": "成品照片的两个检查点都确认了，每一项都有你发送的照片作依据。",
+      "sep": "",
+      "close": "自己再从头看一遍。本工具看不出做工好不好、版面排得好不好，这些要自己再看。",
+      "close_after_answers": "自己再从头看一遍：要是在回答里附过图，把它们放回成品照片里该放的地方。看完把草稿复制回你自己的文档。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.whole_solution.model_uncertain": [
+      "sub:whole_solution.complete",
+      "sub:whole_solution.angles"
+    ],
+    "by_cause.details.model_uncertain": [
+      "sub:details.close_up"
+    ],
+    "by_cause.whole_solution.elements_unlinked": [],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.outside_own_section": [],
+    "by_cause.*.outside_own_section_image": [],
+    "by_cause.*.image_ref_invalid": [],
+    "by_cause.whole_solution.image_count_short": [],
+    "by_cause.details.image_count_short": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.shared.image_ref_invalid": [],
+    "by_cause.answer.whole_solution.image_count_short": [],
+    "by_cause.answer.details.image_count_short": [],
+    "low_information_row": [],
+    "cold_start.whole_solution": [
+      "sub:whole_solution.complete",
+      "sub:whole_solution.angles"
+    ],
+    "cold_start.details": [
+      "sub:details.close_up"
+    ],
+    "cold_start_images_sent.whole_solution": [
+      "sub:whole_solution.complete",
+      "sub:whole_solution.angles"
+    ],
+    "cold_start_images_sent.details": [
+      "sub:details.close_up"
+    ],
+    "whole_solution.missing.anchor_na": [
+      "sub:whole_solution.complete",
+      "sub:whole_solution.angles"
+    ],
+    "whole_solution.uncertain.anchor_na": [],
+    "whole_solution.reason_codes.template_echo": [],
+    "whole_solution.reason_codes.render_not_photo": [],
+    "whole_solution.reason_codes.original_product_image": [],
+    "whole_solution.reason_codes.unclear_image": [],
+    "whole_solution.reason_codes.same_angle_repeat": [],
+    "details.missing.anchor_na": [
+      "sub:details.close_up"
+    ],
+    "details.uncertain.anchor_na": [],
+    "details.reason_codes.template_echo": [],
+    "details.reason_codes.render_not_photo": [],
+    "details.reason_codes.original_product_image": [],
+    "details.reason_codes.unclear_image": [],
+    "revise.whole_solution": [
+      "sub:whole_solution.complete",
+      "sub:whole_solution.angles"
+    ],
+    "revise.details": [
+      "sub:details.close_up"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

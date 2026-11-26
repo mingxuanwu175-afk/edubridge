@@ -1,0 +1,258 @@
+{
+  "criterion_id": "C3",
+  "version": "1.0.0",
+  "rationale": {
+    "en": {
+      "_when": "C3 scan-path rows. Each line states only what its trigger guarantees. Both checkpoints are roots (anchor null): working as intended and following the plan are parallel, so neither row says anything about the other. The uncertain branches are reached only when no judgment ran (AI unavailable, or the demo channel), so they say exactly that. followed_plan is text only, so the two picture-refusal lines (image_ref_not_allowed, span_not_in_text_images_sent) can reach it.",
+      "by_cause": {
+        "works_as_intended.model_uncertain": "Something about what the solution does was mentioned, but what it's meant to do, with evidence for each function, wasn't confirmed.",
+        "followed_plan.model_uncertain": "Something that might be a making record was mentioned, but a record that matches your plan's steps and runs to the end wasn't confirmed.",
+        "works_as_intended.elements_unlinked": "Both parts were confirmed from your own words or the photos you sent, but the checkpoint as a whole isn't confirmed yet.",
+        "*.span_verification_failed": "No sentence quoted for this checkpoint could be found in the draft you scanned, so the checkpoint as a whole isn't confirmed yet.",
+        "*.outside_own_section": "Something that might count for this checkpoint was detected, but it's outside the finished solution and making record sections of the draft you scanned, so this checkpoint isn't confirmed yet.",
+        "*.outside_own_section_image": "This picture sits outside the finished solution section, so it doesn't count here.",
+        "*.image_ref_invalid": "The evidence for this checkpoint includes a picture that wasn't sent with this scan, or counts one picture twice, so the checkpoint isn't confirmed yet.",
+        "*.image_ref_not_allowed": "The evidence for this checkpoint is a picture, but this checkpoint can only be confirmed from the text in the box, so it isn't confirmed yet.",
+        "*.span_not_in_text_images_sent": "This checkpoint can only be confirmed from the text in the box. The line it quoted isn't in that text, so it isn't confirmed yet.",
+        "works_as_intended.image_count_short": "When pictures are the evidence for this checkpoint, none could be counted this time, so it isn't confirmed yet.",
+        "_status_answer_path": "The four rows below are ANSWER-PATH lines, referenced only from answer_copy_table; nothing inherits them and they never render on a scanned row.",
+        "answer.shared.span_verification_failed": "No sentence quoted for this checkpoint could be found in your answers, so this checkpoint counts as not confirmed.",
+        "answer.works_as_intended.image_ref_invalid": "The evidence for this checkpoint includes a picture not sent with this answer, or counts one picture twice, so it counts as not confirmed.",
+        "answer.followed_plan.image_ref_invalid": "This checkpoint can only be confirmed from text, and the evidence your answer gave is a picture, so it counts as not confirmed.",
+        "answer.works_as_intended.image_count_short": "When pictures are the evidence for this checkpoint, none could be counted this time, so it counts as not confirmed."
+      },
+      "low_information_row": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+      "cold_start": {
+        "_when": "both checkpoints missing on a draft that is not short; overrides every other row line. The works_as_intended row adds one conditional next step.",
+        "works_as_intended": "Nothing was detected about what your solution is meant to do. If what you pasted isn't the part about your finished solution, paste the part that says what it should do and scan again.",
+        "followed_plan": "No making record against your plan was detected."
+      },
+      "cold_start_images_sent": {
+        "works_as_intended": "Nothing was detected in the text or the pictures sent about what your solution should do or evidence that it does it. If those aren't photos of the solution working, send photos of it working, or paste the text that says what it should do, and scan again."
+      },
+      "works_as_intended": {
+        "missing": {
+          "anchor_na": "Nothing was detected about what your solution is meant to do."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the \"Partly complete\" on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording or pictures from the template, the task sheet or the official criteria don't count for this checkpoint.",
+          "claim_only": "A statement like \"it works\" or \"it works well\" was detected; a statement alone doesn't count as evidence that it works.",
+          "not_made_solution": "A render, sketch, early model, original product or web picture was detected; these don't count as your made solution working.",
+          "planned_test": "A test you plan to do was detected (\"I will test…\"); a test not yet done doesn't count as evidence.",
+          "appearance_as_function": "Appearance, colour or material was detected; these don't count as what the solution is meant to do."
+        }
+      },
+      "followed_plan": {
+        "missing": {
+          "anchor_na": "No making record against your plan was detected."
+        },
+        "uncertain": {
+          "anchor_na": "This checkpoint couldn't be checked this time, so the \"Partly complete\" on this row isn't a result."
+        },
+        "reason_codes": {
+          "template_echo": "Wording or pictures from the template, the task sheet or the official criteria don't count for this checkpoint.",
+          "plan_as_record": "Your plan as written was detected, with no sign which steps were done; the plan itself doesn't count as a making record."
+        }
+      }
+    },
+    "zh": {
+      "_when": "C3 扫描路径的行句。每句只说触发条件保证的事。两格都是根（anchor 为 null）：按预期工作和照计划做是并列的，行句不对另一格下断言。uncertain 那几支只在没有判断跑过时出现（AI 不可用，或演示通道），所以只说这件事。followed_plan 只认文字，所以图被拒的两句（image_ref_not_allowed、span_not_in_text_images_sent）够得着它。",
+      "by_cause": {
+        "works_as_intended.model_uncertain": "提到了可能和成品功能有关的内容，但没能确认写出了它该做到什么、每一项都有做到了的证据。",
+        "followed_plan.model_uncertain": "提到了可能和制作记录有关的内容，但没能确认有一份对得上计划步骤、记到做完的记录。",
+        "works_as_intended.elements_unlinked": "两部分都已从你写下的话或发送的照片中确认，但这一格整体还没能确认。",
+        "*.span_verification_failed": "这一格没有一句在扫描的那份草稿里找得到的引文，所以整体还没能确认。",
+        "*.outside_own_section": "扫描的那份草稿里检测到了可能算这一格的内容，但它写在成品和制作记录那一段外面，所以这一格还没确认。",
+        "*.outside_own_section_image": "这张图放在成品那一段外面，不算进这一格。",
+        "*.image_ref_invalid": "给这一格的依据里，有一张图不是这次发送的，或者同一张图算了两次，所以这一格还不算确认。",
+        "*.image_ref_not_allowed": "给这一格的依据是一张图，但这一格只能用输入框里的文字来确认，所以这一格还没确认。",
+        "*.span_not_in_text_images_sent": "这一格只能用输入框里的文字来确认，引的那句在输入框的文字里找不到，所以这一格还没确认。",
+        "works_as_intended.image_count_short": "这一格用图作证据时，这次没有一张能算进去，所以还不算确认。",
+        "_status_answer_path": "下面四行只给答题路径用，只由 answer_copy_table 显式引用；扫描后的行上不会出现。",
+        "answer.shared.span_verification_failed": "这一格没有一句在你的回答里找得到的引文，按没确认算。",
+        "answer.works_as_intended.image_ref_invalid": "给这一格的依据里，有一张图不是这次和回答一起发送的，或者同一张图算了两次，按没确认算。",
+        "answer.followed_plan.image_ref_invalid": "这一格只能用文字来确认，回答给的依据是图，按没确认算。",
+        "answer.works_as_intended.image_count_short": "这一格用图作证据时，这次没有一张能算进去，按没确认算。"
+      },
+      "low_information_row": "扫描的那份草稿还太短，这一格还没检查。",
+      "cold_start": {
+        "_when": "两格全是还没完成、草稿又不算短时出这一套，盖过别的行句；第 1 格那句多一句「如果贴进来的不是写成品的那部分」的下一步。",
+        "works_as_intended": "没检测到成品该做到什么。如果贴进来的不是写成品的那部分，把写着它该做到什么的那段贴进来再扫描一次。",
+        "followed_plan": "没检测到对照计划的制作记录。"
+      },
+      "cold_start_images_sent": {
+        "works_as_intended": "文字和发送的图里都没有检测到成品该做到什么、做到了的证据。发的要不是成品在用的照片，就换成成品正在工作的照片，或者贴上写着它该做到什么的文字，再扫一次。"
+      },
+      "works_as_intended": {
+        "missing": {
+          "anchor_na": "没检测到成品该做到什么。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字和图，不算这一格的内容。",
+          "claim_only": "检测到了“它能用”“效果很好”这类结论，光有结论不算做到了的证据。",
+          "not_made_solution": "检测到了渲染图、草图、选定设计之前的模型、原产品或网图，这些不算做出来的成品在工作。",
+          "planned_test": "检测到了打算做的测试（“我会测……”这类），还没做的测试不算做到了的证据。",
+          "appearance_as_function": "检测到了外观、颜色或材料，这些不算成品该做到的功能。"
+        }
+      },
+      "followed_plan": {
+        "missing": {
+          "anchor_na": "没检测到对照计划的制作记录。"
+        },
+        "uncertain": {
+          "anchor_na": "这次没能检查这一格；这一行显示的「完成了一部分」不是判断结果。"
+        },
+        "reason_codes": {
+          "template_echo": "模板、任务单或官方标准里原有的字和图，不算这一格的内容。",
+          "plan_as_record": "检测到了原样的计划，看不出哪几步做了，计划本身不算制作记录。"
+        }
+      }
+    }
+  },
+  "revise": {
+    "_shape": "C3 answer-path line per checkpoint. Verb rule: this path ran no detector over the draft, so it only says not confirmed yet (zh 还没能确认), never not detected. It shows only when no cause line, no Still-missing line and no partial line applies; when a dot it names is lit on the board, the host switches to the open-only line or the whole-checkpoint line (rationale_denies).",
+    "en": {
+      "works_as_intended": "Your answer was read, but what your solution is meant to do, with evidence for each function, isn't confirmed yet. The checkpoint stays open.",
+      "followed_plan": "Your answer was read, but a making record that matches your plan's steps and runs to the end isn't confirmed yet. The checkpoint stays open."
+    },
+    "zh": {
+      "works_as_intended": "已读取你的回答，其中还没能确认成品该做到什么、每一项都有做到了的证据。这一格还开着。",
+      "followed_plan": "已读取你的回答，其中还没能确认一份对得上计划步骤、记到做完的制作记录。这一格还开着。"
+    }
+  },
+  "submit_perception": {
+    "_shape": "C3 Summary line under each open row: what the part needs to show for this checkpoint. Written as a requirement, never as a claim about the draft, so it cannot contradict a lit dot on the structure map beside it; never predicts outcomes.",
+    "en": {
+      "works_as_intended": "The finished solution part first needs what the solution is meant to do, with evidence for each function: a photo of it doing that, or a check you wrote down with its result.",
+      "followed_plan": "The making record needs to match your plan's steps: which steps were done, in what order or on which day, through to the end."
+    },
+    "zh": {
+      "works_as_intended": "成品这一部分先要写出它该做到的功能，每一项都要有证据：成品正在这样工作的照片，或者写下的检查和结果。",
+      "followed_plan": "制作记录要对得上计划里的步骤：写出哪几步做了、按什么顺序或在哪天，一直记到做完。"
+    }
+  },
+  "submit_reader": {
+    "_shape": "per checkpoint: what a teacher reading the work may make of a part that is not complete yet; summary page only, open rows only, never on a degraded scan",
+    "en": {
+      "works_as_intended": "A teacher reading this may not be sure the solution really does what it should, if there's no evidence of it working.",
+      "followed_plan": "A teacher reading this may not be sure you followed your plan, if the making record doesn't match it."
+    },
+    "zh": {
+      "works_as_intended": "老师读的时候，要是看不到成品在工作的证据，可能会不确定它是不是真的做到了该做的事。",
+      "followed_plan": "老师读的时候，要是看不出制作记录对得上计划，可能会不清楚你是不是照计划做的。"
+    }
+  },
+  "confirmation": {
+    "en": {
+      "works_as_intended": "✅  Works as Intended complete\nYou've written what your solution is meant to do, with evidence for each function.\nThe criterion wants a solution that functions as intended, with evidence that it does.",
+      "followed_plan": "✅  Made by Following Your Plan complete\nYou have a making record that matches your plan's steps and runs to the end.\nThe criterion wants the solution made by following the plan."
+    },
+    "zh": {
+      "works_as_intended": "✅  按预期工作 已完成\n你写出了成品该做到什么，每一项都有做到了的证据。\n标准要的是成品按预期工作（functions as intended），而且拿得出证据。",
+      "followed_plan": "✅  照计划做出来 已完成\n你有一份对得上计划步骤、一直记到做完的制作记录。\n标准要你照着计划（follow the plan）把成品做出来。"
+    }
+  },
+  "answer_copy_table": {
+    "works_as_intended": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "image_ref_invalid": {
+        "key": "answer.works_as_intended.image_ref_invalid",
+        "note": "Pictures may confirm this checkpoint, so the cause here means a picture not sent with this answer, or one cited twice; the sentence names exactly those two."
+      },
+      "image_count_short": {
+        "key": "answer.works_as_intended.image_count_short",
+        "note": "min_images is 1 here, so short means none could be counted (every cited picture lacked its line on what it shows)."
+      }
+    },
+    "followed_plan": {
+      "span_verification_failed": {
+        "key": "answer.shared.span_verification_failed"
+      },
+      "image_ref_invalid": {
+        "key": "answer.followed_plan.image_ref_invalid",
+        "note": "followed_plan is text only, so on this checkpoint gate 1b records image_ref_invalid for any picture it cites (mayConfirm false); the sentence says exactly that."
+      },
+      "image_count_short": {
+        "key": "answer.followed_plan.image_ref_invalid",
+        "note": "Never produced in fact: followed_plan is not in image_evidence_checkpoints, so gate 1b (lib/answer-merge.ts) records image_ref_invalid for any picture cited there before the count is checked. reachableAnswerCauses still lists the pair for every checkpoint of an answer_images board, so the guard refuses an 'unreachable' declaration; the key names this checkpoint's own picture line instead, which is true of every picture cited on it."
+      }
+    }
+  },
+  "all_clear": {
+    "en": {
+      "lead": "Both checkpoints for working as intended are confirmed, each backed by your own words or the photos you sent.",
+      "sep": " ",
+      "close": "Look through it once more. This tool can't tell how strong the solution is, how long it lasts or whether it works every time, so test those yourself.",
+      "close_after_answers": "Look through it once more: put any answers or pictures you added where they belong in the finished solution and making record parts. Then copy your draft back into your own document."
+    },
+    "zh": {
+      "lead": "按预期工作的两个检查点都确认了，每一项都有你写下的话或发送的照片作依据。",
+      "sep": "",
+      "close": "自己再从头看一遍。本工具看不出成品结不结实、能用多久、是不是每次都行，这些要自己再试。",
+      "close_after_answers": "自己再从头看一遍：要是加进过回答或附过图，把它们放回成品和制作记录里该放的地方。看完把草稿复制回你自己的文档。"
+    }
+  },
+  "rationale_denies": {
+    "by_cause.works_as_intended.model_uncertain": [
+      "sub:works_as_intended.intended",
+      "sub:works_as_intended.shown_working"
+    ],
+    "by_cause.followed_plan.model_uncertain": [
+      "sub:followed_plan.record"
+    ],
+    "by_cause.works_as_intended.elements_unlinked": [],
+    "by_cause.*.span_verification_failed": [],
+    "by_cause.*.outside_own_section": [],
+    "by_cause.*.outside_own_section_image": [],
+    "by_cause.*.image_ref_invalid": [],
+    "by_cause.*.image_ref_not_allowed": [],
+    "by_cause.*.span_not_in_text_images_sent": [],
+    "by_cause.works_as_intended.image_count_short": [],
+    "by_cause.answer.shared.span_verification_failed": [],
+    "by_cause.answer.works_as_intended.image_ref_invalid": [],
+    "by_cause.answer.followed_plan.image_ref_invalid": [],
+    "by_cause.answer.works_as_intended.image_count_short": [],
+    "low_information_row": [],
+    "cold_start.works_as_intended": [
+      "sub:works_as_intended.intended"
+    ],
+    "cold_start.followed_plan": [
+      "sub:followed_plan.record"
+    ],
+    "cold_start_images_sent.works_as_intended": [
+      "sub:works_as_intended.intended",
+      "sub:works_as_intended.shown_working"
+    ],
+    "works_as_intended.missing.anchor_na": [
+      "sub:works_as_intended.intended"
+    ],
+    "works_as_intended.uncertain.anchor_na": [],
+    "works_as_intended.reason_codes.template_echo": [],
+    "works_as_intended.reason_codes.claim_only": [],
+    "works_as_intended.reason_codes.not_made_solution": [],
+    "works_as_intended.reason_codes.planned_test": [],
+    "works_as_intended.reason_codes.appearance_as_function": [],
+    "followed_plan.missing.anchor_na": [
+      "sub:followed_plan.record"
+    ],
+    "followed_plan.uncertain.anchor_na": [],
+    "followed_plan.reason_codes.template_echo": [],
+    "followed_plan.reason_codes.plan_as_record": [],
+    "revise.works_as_intended": [
+      "sub:works_as_intended.intended",
+      "sub:works_as_intended.shown_working"
+    ],
+    "revise.followed_plan": [
+      "sub:followed_plan.record"
+    ],
+    "ui.revise.whole_unconfirmed": []
+  }
+}

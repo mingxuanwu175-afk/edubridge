@@ -1,0 +1,273 @@
+{
+  "criterion_id": "C3",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2-A4: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every C3 question is tagged with its own point only. Text word for word from the C_photo question bank draft (C3 section, architect-approved 2026-11-26; q08 as the architect edited it). Each clause's parts, which the hint after a missed answer may name as still missing, are verbatim pieces of the clause. q04's two parts are either-or (a photo, or a written check), so they are one any_of group; every other part is a must. q04-q06 answer with a photo or a written check; q05 and q06 ask only for the written check.",
+  "sets": {
+    "works_as_intended": [
+      {
+        "id": "C3.works_as_intended.q01",
+        "en": "Functions as intended simply means: the product you made does what you meant it to do. What is your product meant to do?",
+        "zh": "Functions as intended（按预期工作）说的是：你做出来的产品，能做到你本来想让它做到的事。你的产品本来该做到什么？",
+        "in_answer_en": "one thing your product is meant to do: what it does for its user, or what it does when it's used. Only its looks, colour or material doesn't count.",
+        "in_answer_zh": "产品该做到的一项功能：它要为使用者做什么，或者用的时候要做到什么。只写外观、颜色或材料不算。",
+        "primary_target": "sub:works_as_intended.intended",
+        "targets": [
+          "sub:works_as_intended.intended"
+        ],
+        "in_answer_parts_en": [
+          "one thing your product is meant to do"
+        ],
+        "in_answer_parts_zh": [
+          "产品该做到的一项功能"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C3.works_as_intended.q02",
+        "en": "Imagine your user picking up your product for the first time. What will they use it for, and what does the product need to do at that moment?",
+        "zh": "想象你的使用者第一次拿起你的产品。他/她会用它做什么？产品在那一刻要做到什么？",
+        "in_answer_en": "one thing your product is meant to do: what it does for its user, or what it does when it's used.",
+        "in_answer_zh": "产品该做到的一项功能：它要为使用者做什么，或者用的时候要做到什么。",
+        "primary_target": "sub:works_as_intended.intended",
+        "targets": [
+          "sub:works_as_intended.intended"
+        ],
+        "in_answer_parts_en": [
+          "one thing your product is meant to do"
+        ],
+        "in_answer_parts_zh": [
+          "产品该做到的一项功能"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C3.works_as_intended.q03",
+        "en": "Finish this sentence: \"My product needs to be able to ….\"",
+        "zh": "补完这句：「我的产品要能……。」",
+        "in_answer_en": "one thing your product is meant to do.",
+        "in_answer_zh": "产品该做到的一项功能。",
+        "primary_target": "sub:works_as_intended.intended",
+        "targets": [
+          "sub:works_as_intended.intended"
+        ],
+        "in_answer_parts_en": [
+          "one thing your product is meant to do"
+        ],
+        "in_answer_parts_zh": [
+          "产品该做到的一项功能"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C3.works_as_intended.q04",
+        "en": "For each thing you wrote your product should do, how can someone tell it really does it? Add a photo of it doing that, or write how you checked it and what happened.",
+        "zh": "你写的每一项功能，怎么看得出产品真的做到了？放一张它正在这样工作的照片，或者写下你怎么检查的、结果怎样。",
+        "in_answer_en": "for each thing you wrote it should do: a photo of the product doing it, or a check you did and what happened. Just saying \"it works\" or \"it works well\" doesn't count.",
+        "in_answer_zh": "对你写出的每一项功能：一张产品正在这样工作的照片，或者你做过的检查和结果。光说\"能用\"\"效果很好\"不算。",
+        "primary_target": "sub:works_as_intended.shown_working",
+        "targets": [
+          "sub:works_as_intended.shown_working"
+        ],
+        "in_answer_parts_en": [
+          "a photo of the product doing it",
+          "a check you did and what happened"
+        ],
+        "in_answer_parts_zh": [
+          "一张产品正在这样工作的照片",
+          "你做过的检查和结果"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "any_of",
+            "group": "evidence"
+          },
+          {
+            "rule": "any_of",
+            "group": "evidence"
+          }
+        ]
+      },
+      {
+        "id": "C3.works_as_intended.q05",
+        "en": "Imagine using your product once in front of your user. What did you do, and what did the product do?",
+        "zh": "想象你当着使用者的面，把产品拿出来用一次。你做了什么，产品怎么回应的？",
+        "in_answer_en": "① how you used it ② what the product did at that moment. Tests you haven't done yet don't count.",
+        "in_answer_zh": "① 你怎么用的 ② 产品当时做到了什么。还没做的测试不算。",
+        "primary_target": "sub:works_as_intended.shown_working",
+        "targets": [
+          "sub:works_as_intended.shown_working"
+        ],
+        "in_answer_parts_en": [
+          "how you used it",
+          "what the product did at that moment"
+        ],
+        "in_answer_parts_zh": [
+          "你怎么用的",
+          "产品当时做到了什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C3.works_as_intended.q06",
+        "en": "Pick one thing your product should do and finish this sentence: \"I … (how you checked it), and the product ….\"",
+        "zh": "选一项功能，补完这句：「我……（怎么检查的），结果产品……。」",
+        "in_answer_en": "① how you checked it ② what the product did.",
+        "in_answer_zh": "① 你怎么检查这项功能的 ② 结果产品做到了什么。",
+        "primary_target": "sub:works_as_intended.shown_working",
+        "targets": [
+          "sub:works_as_intended.shown_working"
+        ],
+        "in_answer_parts_en": [
+          "how you checked it",
+          "what the product did"
+        ],
+        "in_answer_parts_zh": [
+          "你怎么检查这项功能的",
+          "结果产品做到了什么"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ],
+    "followed_plan": [
+      {
+        "id": "C3.followed_plan.q07",
+        "en": "Follow the plan simply means: you made your product step by step, following your own plan. Which steps of your plan did you carry out to make it, and when did you do each one?",
+        "zh": "Follow the plan（照计划做）说的是：你是按自己的计划一步一步把产品做出来的。你是照计划里的哪几步把产品做出来的？每一步是什么时候做的？",
+        "in_answer_en": "① one step from your plan, and when you did it ② another step from your plan, and when you did it ③ when your product was finished. Pasting your plan again as it is doesn't count.",
+        "in_answer_zh": "① 计划里的一步，以及什么时候做的 ② 计划里的另一步，以及什么时候做的 ③ 产品是什么时候做完的。把计划原样再贴一遍不算。",
+        "primary_target": "sub:followed_plan.record",
+        "targets": [
+          "sub:followed_plan.record"
+        ],
+        "in_answer_parts_en": [
+          "one step from your plan, and when you did it",
+          "another step from your plan, and when you did it",
+          "when your product was finished"
+        ],
+        "in_answer_parts_zh": [
+          "计划里的一步，以及什么时候做的",
+          "计划里的另一步，以及什么时候做的",
+          "产品是什么时候做完的"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C3.followed_plan.q08",
+        "en": "Go through what you did, from the first step to the last. When did you actually do each step, and when was your product finished?",
+        "zh": "从你做的第一步说到最后一步。每一步实际是哪天做的？产品是哪天做完的？",
+        "in_answer_en": "① one step from your plan, and when you did it ② another step, and when you did it ③ when your product was finished.",
+        "in_answer_zh": "① 计划里的一步，以及哪天做的 ② 计划里的另一步，以及哪天做的 ③ 产品是哪天做完的。",
+        "primary_target": "sub:followed_plan.record",
+        "targets": [
+          "sub:followed_plan.record"
+        ],
+        "in_answer_parts_en": [
+          "one step from your plan, and when you did it",
+          "another step, and when you did it",
+          "when your product was finished"
+        ],
+        "in_answer_parts_zh": [
+          "计划里的一步，以及哪天做的",
+          "计划里的另一步，以及哪天做的",
+          "产品是哪天做完的"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C3.followed_plan.q09",
+        "en": "Finish this sentence: \"First I did … from my plan, then …, and I finished on ….\"",
+        "zh": "补完这句：「我先做了计划里的……，接着做了……，最后在……做完。」",
+        "in_answer_en": "① the step you did first ② the step you did next ③ when you finished.",
+        "in_answer_zh": "① 先做的那一步 ② 接着做的那一步 ③ 什么时候做完的。",
+        "primary_target": "sub:followed_plan.record",
+        "targets": [
+          "sub:followed_plan.record"
+        ],
+        "in_answer_parts_en": [
+          "the step you did first",
+          "the step you did next",
+          "when you finished"
+        ],
+        "in_answer_parts_zh": [
+          "先做的那一步",
+          "接着做的那一步",
+          "什么时候做完的"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}

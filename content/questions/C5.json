@@ -1,0 +1,267 @@
+{
+  "criterion_id": "C5",
+  "version": "1.0.0",
+  "selection": "Parallel angles, not an escalation ladder (S2-P1 ruling 3): within a checkpoint, take the next UNASKED question in pool order, preferring one tagged for the current target label. Order is array position; ids are labels and are never renumbered. No dynamic generation in V1. As on A2-A4: after a hint naming what is still missing, the same question is asked once more, then the next unasked angle.",
+  "_targets_note": "One question, one point (ruling 2): `primary_target` is the single point a question tests. Every C5 question is tagged with its own point only. Every question asks for a picture, so it needs the answer-picture entry (input_images.answer_images). Each clause's parts, which the hint after a missed answer may name as still missing, are in in_answer_parts_*, word for word from the clause.",
+  "sets": {
+    "whole_solution": [
+      {
+        "id": "C5.whole_solution.q01",
+        "en": "Present the solution as a whole simply means: let people see the whole product you made. Add a photo of the whole product: every part put together and all of it in the picture.",
+        "zh": "Present the solution as a whole（完整地呈现成品）说的是：让看的人看到你做出来的整件产品。放一张拍到整件产品的照片：所有部分都装好，整个都在画面里。",
+        "in_answer_en": "a photo with the whole product in it. Renders and 3D models don't count.",
+        "in_answer_zh": "一张整件产品都在画面里的照片。渲染图和 3D 模型不算。",
+        "primary_target": "sub:whole_solution.complete",
+        "targets": [
+          "sub:whole_solution.complete"
+        ],
+        "in_answer_parts_en": [
+          "a photo with the whole product in it"
+        ],
+        "in_answer_parts_zh": [
+          "一张整件产品都在画面里的照片"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C5.whole_solution.q02",
+        "en": "Imagine putting your product on a table and stepping back until all of it fits in the picture. Take that photo and add it.",
+        "zh": "想象你把产品放在桌上，往后退几步，让它整个进到画面里。拍下来放上来。",
+        "in_answer_en": "a photo with the whole product in it.",
+        "in_answer_zh": "一张整件产品都在画面里的照片。",
+        "primary_target": "sub:whole_solution.complete",
+        "targets": [
+          "sub:whole_solution.complete"
+        ],
+        "in_answer_parts_en": [
+          "a photo with the whole product in it"
+        ],
+        "in_answer_parts_zh": [
+          "一张整件产品都在画面里的照片"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C5.whole_solution.q03",
+        "en": "For a physical product, add a photo of the whole thing. For a digital product, add a screenshot of the whole main screen or page.",
+        "zh": "实物产品，放一张整件的照片；数字产品，放一张完整的主界面或整页截图。",
+        "in_answer_en": "a photo of the whole product, or a screenshot of the whole main screen.",
+        "in_answer_zh": "一张整件产品的照片，或者一张完整的主界面截图。",
+        "primary_target": "sub:whole_solution.complete",
+        "targets": [
+          "sub:whole_solution.complete"
+        ],
+        "in_answer_parts_en": [
+          "a photo of the whole product",
+          "a screenshot of the whole main screen"
+        ],
+        "in_answer_parts_zh": [
+          "一张整件产品的照片",
+          "一张完整的主界面截图"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "any_of",
+            "group": "whole_view"
+          },
+          {
+            "rule": "any_of",
+            "group": "whole_view"
+          }
+        ]
+      },
+      {
+        "id": "C5.whole_solution.q04",
+        "en": "Photos from different angles let people see another side of your product. Take one more photo of your product from a clearly different angle.",
+        "zh": "从不同角度拍，是让看的人看到产品的另一面。从另一个明显不同的角度，再拍一张你的产品。",
+        "in_answer_en": "① one photo of your product ② another photo of the same product from a clearly different angle, front and side or front and above. The whole-solution photo counts as one angle. The same view moved a little doesn't count.",
+        "in_answer_zh": "① 一张产品的照片 ② 另一张从明显不同的角度拍的同一件产品，正面和侧面、正面和上方这一类。整件那张照片也算一个角度。同一个角度挪一点再拍不算。",
+        "primary_target": "sub:whole_solution.angles",
+        "targets": [
+          "sub:whole_solution.angles"
+        ],
+        "in_answer_parts_en": [
+          "one photo of your product",
+          "another photo of the same product from a clearly different angle"
+        ],
+        "in_answer_parts_zh": [
+          "一张产品的照片",
+          "另一张从明显不同的角度拍的同一件产品"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C5.whole_solution.q05",
+        "en": "Imagine someone picking up your product and turning it around. Which side looks most different from the front? Take a photo of that side too.",
+        "zh": "想象有人拿起你的产品，转一圈看。转到哪一面时，看到的样子跟正面最不一样？把那一面也拍下来。",
+        "in_answer_en": "① one photo of your product ② another photo of the same product from a clearly different angle. The whole-solution photo counts as one angle.",
+        "in_answer_zh": "① 一张产品的照片 ② 另一张从明显不同的角度拍的同一件产品。整件那张照片也算一个角度。",
+        "primary_target": "sub:whole_solution.angles",
+        "targets": [
+          "sub:whole_solution.angles"
+        ],
+        "in_answer_parts_en": [
+          "one photo of your product",
+          "another photo of the same product from a clearly different angle"
+        ],
+        "in_answer_parts_zh": [
+          "一张产品的照片",
+          "另一张从明显不同的角度拍的同一件产品"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C5.whole_solution.q06",
+        "en": "Besides the front, add a photo of the whole product from the side, back or above. For a digital product, add a screenshot of another screen.",
+        "zh": "除了正面，再补一张从侧面、背面或上方拍的整件产品照片。数字产品就截另一个界面。",
+        "in_answer_en": "① one photo of your product ② another photo of the whole product from a different angle, or a screenshot of another screen. The whole-solution photo counts as one angle.",
+        "in_answer_zh": "① 一张产品的照片 ② 另一张换了角度的整件产品照片，或者另一个界面的截图。整件那张照片也算一个角度。",
+        "primary_target": "sub:whole_solution.angles",
+        "targets": [
+          "sub:whole_solution.angles"
+        ],
+        "in_answer_parts_en": [
+          "one photo of your product",
+          "another photo of the whole product from a different angle",
+          "a screenshot of another screen"
+        ],
+        "in_answer_parts_zh": [
+          "一张产品的照片",
+          "另一张换了角度的整件产品照片",
+          "另一个界面的截图"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "any_of",
+            "group": "second_view"
+          },
+          {
+            "rule": "any_of",
+            "group": "second_view"
+          }
+        ]
+      }
+    ],
+    "details": [
+      {
+        "id": "C5.details.q07",
+        "en": "Close-ups of details simply means: photos taken up close to one part of your product, so people can see how it's made. Add two close-ups, each of a different part of your product.",
+        "zh": "细节特写说的是：靠近拍产品上的某个部分，让人看清它是怎么做的。放两张特写，各拍产品上一个不同的部分。",
+        "in_answer_en": "① one close-up: one part of your product filling most of the picture ② another close-up, of a different part.",
+        "in_answer_zh": "① 一张特写：产品上的一个部分占满大半画面 ② 另一张特写，拍另一个部分。",
+        "primary_target": "sub:details.close_up",
+        "targets": [
+          "sub:details.close_up"
+        ],
+        "in_answer_parts_en": [
+          "one close-up: one part of your product filling most of the picture",
+          "another close-up, of a different part"
+        ],
+        "in_answer_parts_zh": [
+          "一张特写：产品上的一个部分占满大半画面",
+          "另一张特写，拍另一个部分"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C5.details.q08",
+        "en": "Imagine your teacher picking up your product and looking closely at how it's put together and how it moves. Which two places would they look at closely? Take a close-up of each.",
+        "zh": "想象老师拿起你的产品，凑近去看它是怎么连起来、怎么动的。他/她会凑近看哪两个地方？把这两个地方各拍一张特写。",
+        "in_answer_en": "① one close-up: one part of your product filling most of the picture ② another close-up, of a different part.",
+        "in_answer_zh": "① 一张特写：产品上的一个部分占满大半画面 ② 另一张特写，拍另一个部分。",
+        "primary_target": "sub:details.close_up",
+        "targets": [
+          "sub:details.close_up"
+        ],
+        "in_answer_parts_en": [
+          "one close-up: one part of your product filling most of the picture",
+          "another close-up, of a different part"
+        ],
+        "in_answer_parts_zh": [
+          "一张特写：产品上的一个部分占满大半画面",
+          "另一张特写，拍另一个部分"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      },
+      {
+        "id": "C5.details.q09",
+        "en": "Pick two places like joints, moving parts or switches, and take a close-up of each. For a digital product, add an enlarged screenshot of one element.",
+        "zh": "连接处、会动的地方、开关这一类部位，选两个，各拍一张特写。数字产品就截某个元素的放大图。",
+        "in_answer_en": "① a close-up of one place ② a close-up of another place. Two close-ups of the same place don't count.",
+        "in_answer_zh": "① 一张特写，拍一个部位 ② 另一张特写，拍另一个部位。两张拍同一个地方不算。",
+        "primary_target": "sub:details.close_up",
+        "targets": [
+          "sub:details.close_up"
+        ],
+        "in_answer_parts_en": [
+          "a close-up of one place",
+          "a close-up of another place"
+        ],
+        "in_answer_parts_zh": [
+          "一张特写，拍一个部位",
+          "另一张特写，拍另一个部位"
+        ],
+        "in_answer_parts_rules": [
+          {
+            "rule": "must",
+            "group": null
+          },
+          {
+            "rule": "must",
+            "group": null
+          }
+        ]
+      }
+    ]
+  }
+}

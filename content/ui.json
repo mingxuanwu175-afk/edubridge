@@ -125,7 +125,7 @@
       "list_separator": ", ",
       "answer_attach_button": "Attach a picture",
       "answer_attach_note": "Up to {max} pictures can go with one answer. The ticked screenshots and photos are sent with it too.",
-      "answer_limit_reached": "You have attached {max}. Untick one before attaching another.",
+      "answer_limit_reached": "You have attached {max}. Remove one before attaching another.",
       "answer_remove": "Remove",
       "answer_attached_label": "picture {n} attached to your answer",
       "evidence_answer_images": "Evidence: pictures {list} attached to your answer"

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { getContentPack, getUiCopy, listCriterionIds } from "@/content/registry";
+import { getContentPack, getUiCopy } from "@/content/registry";
 import { denialCrossHits, denialTableHits } from "./helpers/pack-guards";
 import { runRules } from "@/lib/rules/engine";
 import { mergeVerdicts } from "@/lib/merge";
@@ -11,6 +11,7 @@ import { selectAnswerRevise } from "@/lib/answer-copy";
 import type { AiVerdict } from "@/lib/ai/schema";
 import type { Lang } from "@/lib/copy";
 import { FIXTURES } from "./fixtures/student-samples";
+import { guardedPack, guardedPackIds } from "./helpers/all-packs";
 
 /**
  * Fix round 4, items 4 and 5 (architect's order, 2026-09-29): the sentence under
@@ -211,8 +212,8 @@ describe("item 5 · the answer card: the same rule", () => {
 });
 
 // A2 code order, item 1: on every registered board, through test/helpers/pack-guards.ts.
-describe.each(listCriterionIds())("the denial table is complete and well-formed: %s", (id) => {
-  const board = getContentPack(id)!;
+describe.each(guardedPackIds())("the denial table is complete and well-formed: %s", (id) => {
+  const board = guardedPack(id);
 
   it("every sentence that can sit beside marks has an entry, even an empty one", () => {
     const { missing, extra } = denialTableHits(board);

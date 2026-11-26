@@ -38,6 +38,16 @@ import feedbackC1 from "./feedback/C1.json";
 import criterionC4 from "./criteria/C4.json";
 import questionsC4 from "./questions/C4.json";
 import feedbackC4 from "./feedback/C4.json";
+// F12: staged, never served (stagedRegistry below)
+import criterionC2 from "./criteria/C2.json";
+import questionsC2 from "./questions/C2.json";
+import feedbackC2 from "./feedback/C2.json";
+import criterionC3 from "./criteria/C3.json";
+import questionsC3 from "./questions/C3.json";
+import feedbackC3 from "./feedback/C3.json";
+import criterionC5 from "./criteria/C5.json";
+import questionsC5 from "./questions/C5.json";
+import feedbackC5 from "./feedback/C5.json";
 import criterionD1 from "./criteria/D1.json";
 import questionsD1 from "./questions/D1.json";
 import feedbackD1 from "./feedback/D1.json";
@@ -147,6 +157,38 @@ const registry: Record<string, ContentPack> = {
 
 export function getContentPack(criterionId: string): ContentPack | null {
   return registry[criterionId] ?? null;
+}
+
+/**
+ * F12 (C photo boards): packs that are written, zod-parsed and held to every content guard,
+ * but NOT served. Nothing on the page, in a route or on the portfolio reads this table:
+ * getContentPack and listCriterionIds never see a staged board, so it cannot reach a student
+ * until it is moved into the registry above (the architect's release, after its battles).
+ */
+const stagedRegistry: Record<string, ContentPack> = {
+  C2: {
+    criterion: CriterionSchema.parse(criterionC2),
+    questions: QuestionBankSchema.parse(questionsC2),
+    feedback: FeedbackPackSchema.parse(feedbackC2),
+  },
+  C3: {
+    criterion: CriterionSchema.parse(criterionC3),
+    questions: QuestionBankSchema.parse(questionsC3),
+    feedback: FeedbackPackSchema.parse(feedbackC3),
+  },
+  C5: {
+    criterion: CriterionSchema.parse(criterionC5),
+    questions: QuestionBankSchema.parse(questionsC5),
+    feedback: FeedbackPackSchema.parse(feedbackC5),
+  },
+};
+
+export function getStagedContentPack(criterionId: string): ContentPack | null {
+  return stagedRegistry[criterionId] ?? null;
+}
+
+export function listStagedCriterionIds(): string[] {
+  return Object.keys(stagedRegistry);
 }
 
 // P7: EN is the default; ZH is a complete parallel chrome file sharing the

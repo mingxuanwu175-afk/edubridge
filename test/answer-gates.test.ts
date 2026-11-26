@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getContentPack, getUiCopy, listCriterionIds } from "@/content/registry";
+import { getContentPack, getUiCopy } from "@/content/registry";
 import { answerCopyCoverageHits, answerCopyResolveHits, answerCopyStale, answerCopyUnreachableLies } from "./helpers/pack-guards";
 import {
   applyAnswerGates,
@@ -12,6 +12,7 @@ import {
 import { draftHash, frameIsUsable } from "@/lib/frame";
 import type { AnswerVerdict } from "@/lib/ai/answer-schema";
 import { FA_DRAFT, FA_FRAME } from "./fixtures/answer-samples";
+import { guardedPack, guardedPackIds } from "./helpers/all-packs";
 
 /**
  * The answer path's deterministic layer, tested without the model — every veto
@@ -222,8 +223,8 @@ describe("applyAnswerGates", () => {
 // A2 code order, item 1: the four table checks run on every registered board,
 // through test/helpers/pack-guards.ts (one implementation; the same assertions
 // A1 always had). The last check names A1's own rows and stays A1's.
-describe.each(listCriterionIds())("answer copy table completeness (build gate): %s", (id) => {
-  const board = getContentPack(id)!;
+describe.each(guardedPackIds())("answer copy table completeness (build gate): %s", (id) => {
+  const board = guardedPack(id);
 
   it("covers every reachable (checkpoint, cause) pair with an explicit key", () => {
     expect(

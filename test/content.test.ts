@@ -3,9 +3,10 @@ import { getContentPack, listCriterionIds } from "@/content/registry";
 import { RULE_FAMILIES } from "@/lib/rules/engine";
 import { CriterionSchema, JudgmentRulesSchema } from "@/lib/types";
 import { allClearHits, anchorBranchHits, anchorHits, angleHits, thresholdHits } from "./helpers/pack-guards";
+import { guardedPack, guardedPackIds } from "./helpers/all-packs";
 
 /** Each registered board's question total. A board missing here fails the build (A2 code order, item 1). */
-const QUESTION_TOTALS: Record<string, number> = { A1: 34, A2: 21, A3: 15, A4: 12, B1: 9, B2: 9, B3: 12, B4: 6, C1: 15, C4: 12, D1: 9, D2: 9, D3: 6, D4: 9 };
+const QUESTION_TOTALS: Record<string, number> = { A1: 34, A2: 21, A3: 15, A4: 12, B1: 9, B2: 9, B3: 12, B4: 6, C1: 15, C2: 12, C3: 9, C4: 12, C5: 9, D1: 9, D2: 9, D3: 6, D4: 9 };
 
 /**
  * Content integrity: the registry zod-parses every JSON at import, so simply
@@ -34,8 +35,8 @@ describe("content registry", () => {
   // Round 4: layer-1 families are declared, not switched on the id. What
   // the compiler used to guarantee is now a content test, no looser.
   it("every declared layer-1 family exists, and every lexicon it reads is in the pack", () => {
-    for (const id of listCriterionIds()) {
-      const crit = getContentPack(id)!.criterion;
+    for (const id of guardedPackIds()) {
+      const crit = guardedPack(id).criterion;
       for (const c of crit.checkpoints) {
         const name = c.layer1.family;
         if (name === undefined) continue;
@@ -57,8 +58,8 @@ describe("content registry", () => {
   });
 
   it("every checkpoint a judgment rule names exists in its pack", () => {
-    for (const id of listCriterionIds()) {
-      const crit = getContentPack(id)!.criterion;
+    for (const id of guardedPackIds()) {
+      const crit = guardedPack(id).criterion;
       const ids = new Set(crit.checkpoints.map((c) => c.id));
       const jr = crit.judgment_rules;
       const named = [
@@ -82,9 +83,9 @@ describe("content registry", () => {
   // Fix round 5, item 3: the halves demoted on an off-frame answer exist, and
   // belong to a checkpoint the answer-path coherence gate can fire on.
   it("every half answer_coherence_demotes names exists, under a checkpoint the answer coherence gate covers", () => {
-    for (const id of listCriterionIds()) {
-      const jr = getContentPack(id)!.criterion.judgment_rules;
-      const owner = new Map(getContentPack(id)!.criterion.checkpoints.flatMap((c) => (c.sub_elements ?? []).map((s) => [s.id, c.id] as const)));
+    for (const id of guardedPackIds()) {
+      const jr = guardedPack(id).criterion.judgment_rules;
+      const owner = new Map(guardedPack(id).criterion.checkpoints.flatMap((c) => (c.sub_elements ?? []).map((s) => [s.id, c.id] as const)));
       for (const half of jr.answer_coherence_demotes ?? []) {
         expect(owner.has(half), `${id}: unknown half ${half}`).toBe(true);
         expect(jr.coherence_scope_answer ?? [], `${id}: ${half}`).toContain(owner.get(half));
@@ -96,8 +97,8 @@ describe("content registry", () => {
   // because each is its checkpoint's only one (lit = met). A dot of a
   // checkpoint with two would be a different claim, so it may not be listed.
   it("every dot answer_miss_clears names exists and is the only dot of its checkpoint", () => {
-    for (const id of listCriterionIds()) {
-      const crit = getContentPack(id)!.criterion;
+    for (const id of guardedPackIds()) {
+      const crit = guardedPack(id).criterion;
       for (const dot of crit.judgment_rules.answer_miss_clears ?? []) {
         const owner = crit.checkpoints.find((c) => (c.sub_elements ?? []).some((s) => s.id === dot));
         expect(owner, `${id}: unknown dot ${dot}`).toBeDefined();
@@ -109,8 +110,8 @@ describe("content registry", () => {
   it("the J1.8 veto reads the same lexicon its checkpoint proves absence with", () => {
     // Otherwise "layer 1 locked it" and "the lexicon matched" stop being
     // mutually exclusive, and J1.8-b could lift a proven absence.
-    for (const id of listCriterionIds()) {
-      const crit = getContentPack(id)!.criterion;
+    for (const id of guardedPackIds()) {
+      const crit = guardedPack(id).criterion;
       const veto = crit.judgment_rules.consequence_veto;
       if (!veto) continue;
       const family = crit.checkpoints.find((c) => c.id === veto.checkpoint)?.layer1.family;
@@ -123,8 +124,8 @@ describe("content registry", () => {
   // Round 4: the feedback schema no longer names A1's checkpoints, so what
   // the type used to guarantee is asserted here, per pack.
   it("every pack covers each of its checkpoints in every copy block, both languages", () => {
-    for (const id of listCriterionIds()) {
-      const { criterion, feedback } = getContentPack(id)!;
+    for (const id of guardedPackIds()) {
+      const { criterion, feedback } = guardedPack(id);
       const ids = criterion.checkpoints.map((c) => c.id);
       const variant = criterion.judgment_rules.cold_start_variant;
       for (const lang of ["en", "zh"] as const) {
@@ -149,8 +150,8 @@ describe("content registry", () => {
   });
 
   it("every by_cause key names a real checkpoint (notes, wildcards and answer.shared exempt)", () => {
-    for (const id of listCriterionIds()) {
-      const { criterion, feedback } = getContentPack(id)!;
+    for (const id of guardedPackIds()) {
+      const { criterion, feedback } = guardedPack(id);
       const ids = new Set(criterion.checkpoints.map((c) => c.id));
       for (const lang of ["en", "zh"] as const) {
         for (const key of Object.keys(feedback.rationale[lang].by_cause ?? {})) {
@@ -166,8 +167,8 @@ describe("content registry", () => {
 
   it("relations agree with the checkpoints: same ids, same anchors", () => {
     // Two sources of one truth that nobody compared until round 4.
-    for (const id of listCriterionIds()) {
-      const crit = getContentPack(id)!.criterion;
+    for (const id of guardedPackIds()) {
+      const crit = guardedPack(id).criterion;
       if (!crit.relations) continue;
       expect(Object.keys(crit.relations).sort()).toEqual(crit.checkpoints.map((c) => c.id).sort());
       for (const c of crit.checkpoints) {
@@ -190,7 +191,7 @@ describe("content registry", () => {
   });
 
   it("anchors reference existing checkpoints (or null), on every board", () => {
-    for (const id of listCriterionIds()) expect(anchorHits(getContentPack(id)!), id).toEqual([]);
+    for (const id of guardedPackIds()) expect(anchorHits(guardedPack(id)), id).toEqual([]);
   });
 
   it("every checkpoint has a question set, and every point has parallel angles, on every board", () => {
@@ -199,8 +200,8 @@ describe("content registry", () => {
     // different ways in, because three failed attempts is what the fuse allows
     // and, except for the one same-question retry straight after a "still
     // missing" hint, a student never sees the same angle twice inside that budget.
-    for (const id of listCriterionIds()) {
-      const { hits, total } = angleHits(getContentPack(id)!);
+    for (const id of guardedPackIds()) {
+      const { hits, total } = angleHits(guardedPack(id));
       expect(hits, id).toEqual([]);
       expect(QUESTION_TOTALS[id], `${id} has no question total in QUESTION_TOTALS`).toBeDefined();
       expect(total, `${id} question total`).toBe(QUESTION_TOTALS[id]);
@@ -208,7 +209,7 @@ describe("content registry", () => {
   });
 
   it("every board writes its all-clear line, lead and close, in both languages", () => {
-    for (const id of listCriterionIds()) expect(allClearHits(getContentPack(id)!), id).toEqual([]);
+    for (const id of guardedPackIds()) expect(allClearHits(guardedPack(id)), id).toEqual([]);
   });
 
   it("every checkpoint has rationale + confirmation copy in both languages", () => {
@@ -235,10 +236,10 @@ describe("content registry", () => {
   });
 
   it("kickoff rulings are applied: 25-word threshold, on every board", () => {
-    for (const id of listCriterionIds()) expect(thresholdHits(getContentPack(id)!), id).toEqual([]);
+    for (const id of guardedPackIds()) expect(thresholdHits(guardedPack(id)), id).toEqual([]);
   });
 
   it("anchored rationale carries both anchor branches; root carries anchor_na, on every board", () => {
-    for (const id of listCriterionIds()) expect(anchorBranchHits(getContentPack(id)!), id).toEqual([]);
+    for (const id of guardedPackIds()) expect(anchorBranchHits(guardedPack(id)), id).toEqual([]);
   });
 });
