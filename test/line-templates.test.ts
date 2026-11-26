@@ -82,14 +82,14 @@ describe("the since-last-scan strips (A2 fix round 2, V8)", () => {
   it("Chinese: no space after either label", () => {
     const ui = getUiCopy("zh");
     const html = strip("zh");
-    expect(html).toContain(`${ui.checklist.delta_newly_complete_prefix}<span class="font-medium">A · B</span>`);
-    expect(html).toContain(`${ui.checklist.delta_downgraded_prefix}<span class="font-medium">C</span>`);
+    expect(html).toContain(`${ui.checklist.delta_newly_complete_prefix}<span class="font-bold">A · B</span>`);
+    expect(html).toContain(`${ui.checklist.delta_downgraded_prefix}<span class="font-bold">C</span>`);
   });
   it("English: the space stays", () => {
     const ui = getUiCopy("en");
     const html = strip("en");
-    expect(html).toContain(`${ui.checklist.delta_newly_complete_prefix} <span class="font-medium">A · B</span>`);
-    expect(html).toContain(`${ui.checklist.delta_downgraded_prefix} <span class="font-medium">C</span>`);
+    expect(html).toContain(`${ui.checklist.delta_newly_complete_prefix} <span class="font-bold">A · B</span>`);
+    expect(html).toContain(`${ui.checklist.delta_downgraded_prefix} <span class="font-bold">C</span>`);
   });
   it("a strip with nothing in it draws no line", () => {
     const ui = getUiCopy("en");

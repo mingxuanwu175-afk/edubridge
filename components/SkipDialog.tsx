@@ -31,17 +31,17 @@ export function SkipDialog({
       aria-modal="true"
       aria-label={title}
     >
-      <div className="confirm-pop w-full max-w-md rounded-xl border border-neutral-200 bg-white p-5 shadow-xl dark:border-neutral-700 dark:bg-neutral-900">
-        <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-50">
+      <div className="confirm-pop w-full max-w-md card p-5 shadow-xl">
+        <h2 className="text-lg font-extrabold text-ink">
           {title}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+        <p className="mt-2 text-sm leading-relaxed text-muted">
           {why}
         </p>
-        <p className="mt-3 text-sm font-medium text-neutral-800 dark:text-neutral-200">
+        <p className="mt-3 text-sm font-bold text-ink">
           {consequenceIntro}
         </p>
-        <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-neutral-600 dark:text-neutral-400">
+        <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-muted">
           {consequences.map((c) => (
             <li key={c}>{c}</li>
           ))}
@@ -50,14 +50,14 @@ export function SkipDialog({
           <button
             type="button"
             onClick={onKeep}
-            className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+            className="btn btn-primary"
           >
             {keepLabel}
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="text-sm text-neutral-500 underline-offset-2 hover:underline"
+            className="text-sm text-muted underline-offset-2 hover:underline"
           >
             {confirmLabel}
           </button>

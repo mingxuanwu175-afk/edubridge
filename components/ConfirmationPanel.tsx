@@ -7,17 +7,17 @@ interface Props {
 export function ConfirmationPanel({ text, continueLabel, onContinue }: Props) {
   const [headline, ...rest] = text.split("\n");
   return (
-    <section className="confirm-pop rounded-xl border-2 border-green-200 bg-green-50/60 p-5 dark:border-green-900 dark:bg-green-950/40">
-      <p className="font-semibold text-green-900 dark:text-green-200">{headline}</p>
+    <section className="confirm-pop card p-5">
+      <p className="text-lg font-black text-ink">{headline}</p>
       {rest.filter(Boolean).map((line, i) => (
-        <p key={i} className="mt-2 text-sm leading-relaxed text-green-950/80 dark:text-green-100/80">
+        <p key={i} className="mt-2 text-base leading-relaxed text-ink">
           {line}
         </p>
       ))}
       <button
         type="button"
         onClick={onContinue}
-        className="mt-4 inline-flex items-center rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-green-800"
+        className="btn btn-primary mt-4"
       >
         {continueLabel}
       </button>

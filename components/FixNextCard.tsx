@@ -82,32 +82,32 @@ export function FixNextCard({
   }, [priority.pointId, question?.id, studentMoved]);
 
   return (
-    <section className="rounded-xl border-2 border-blue-200 bg-white p-5 shadow-sm dark:border-blue-900 dark:bg-neutral-900">
-      <p className="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-400">
+    <section className="card p-5">
+      <p className="text-sm font-extrabold uppercase tracking-wide text-link">
         {recommendLabel}
       </p>
-      <h2 className="mt-1 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+      <h2 className="mt-1 text-lg font-extrabold text-ink">
         {priority.name}
       </h2>
-      <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-        <span className="font-medium text-neutral-500 dark:text-neutral-500">{why.head}</span>
+      <p className="mt-1 text-sm text-muted">
+        <span className="font-bold text-muted">{why.head}</span>
         {priority.why}
         {why.tail}
       </p>
 
       {question ? (
         <>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-neutral-400">
+          <p className="mt-4 text-sm font-extrabold uppercase tracking-wide text-muted">
             {questionLabel}
           </p>
-          <p className="mt-1 text-[17px] font-medium leading-snug text-neutral-900 dark:text-neutral-50">
+          <p className="mt-1 text-[17px] font-bold leading-snug text-ink">
             {question.text}
           </p>
           {/* Part two. Not decoration: the stem may be an imperative or open
               with a yes/no clause, and this is what tells the student what a
               complete answer actually contains. */}
-          <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-            <span className="font-medium text-neutral-500">{inAnswer.head}</span>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            <span className="font-bold text-muted">{inAnswer.head}</span>
             {question.inAnswer}
             {inAnswer.tail}
           </p>
@@ -117,14 +117,14 @@ export function FixNextCard({
             onChange={(e) => onAnswerChange(e.target.value)}
             placeholder={answerPlaceholder}
             rows={3}
-            className="mt-3 w-full resize-y rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-[15px] leading-relaxed outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100 dark:focus:ring-blue-950"
+            className="field mt-3 w-full resize-y px-3 py-2.5 text-base leading-relaxed focus:border-focus"
           />
           <div className="mt-3 flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={onSubmit}
               disabled={busy || answerDraft.trim().length === 0}
-              className="inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn btn-primary"
             >
               {busy ? "…" : fixButtonText}
             </button>
@@ -132,7 +132,7 @@ export function FixNextCard({
               <button
                 type="button"
                 onClick={onToggleGapPicker}
-                className="text-sm text-neutral-500 underline-offset-2 hover:underline"
+                className="text-sm text-muted underline-offset-2 hover:underline"
               >
                 {chooseDifferentLabel}
               </button>
@@ -141,7 +141,7 @@ export function FixNextCard({
               <button
                 type="button"
                 onClick={onSkip}
-                className="text-sm text-neutral-400 underline-offset-2 hover:underline"
+                className="text-sm text-muted underline-offset-2 hover:underline"
               >
                 {skipLabel}
               </button>
@@ -152,7 +152,7 @@ export function FixNextCard({
         <button
           type="button"
           onClick={onEditDraft}
-          className="mt-4 inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
+          className="mt-4 btn btn-primary"
         >
           {reviseAction}
         </button>

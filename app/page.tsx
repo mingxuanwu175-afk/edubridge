@@ -52,6 +52,7 @@ export default async function Home({
       lang={lang}
       chrome={{ en: buildChrome(pack, "en"), zh: buildChrome(pack, "zh") }}
       charLimit={pack.criterion.input_char_limit}
+      checkpointCount={pack.criterion.checkpoints.length}
     />
   );
 }

@@ -21,16 +21,12 @@ export function AllDoneCard({ done, teacherOpen, summaryLabel, onOpenSummary }: 
   return (
     <section
       className={
-        teacherOpen
-          ? "rounded-xl border-2 border-neutral-200 bg-neutral-50 p-5 dark:border-neutral-800 dark:bg-neutral-900"
-          : "rounded-xl border-2 border-green-200 bg-green-50/60 p-5 dark:border-green-900 dark:bg-green-950/40"
+        "card p-5"
       }
     >
       <p
         className={
-          teacherOpen
-            ? "font-semibold text-neutral-900 dark:text-neutral-100"
-            : "font-semibold text-green-900 dark:text-green-200"
+          "text-lg font-black text-ink"
         }
       >
         {done.title}
@@ -39,9 +35,7 @@ export function AllDoneCard({ done, teacherOpen, summaryLabel, onOpenSummary }: 
         <p
           key={line}
           className={
-            teacherOpen
-              ? "mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400"
-              : "mt-1 text-sm leading-relaxed text-green-950/80 dark:text-green-100/80"
+            teacherOpen ? "mt-1 text-sm leading-relaxed text-muted" : "mt-1 text-base leading-relaxed text-ink"
           }
         >
           {line}
@@ -52,7 +46,7 @@ export function AllDoneCard({ done, teacherOpen, summaryLabel, onOpenSummary }: 
           <button
             type="button"
             onClick={onOpenSummary}
-            className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+            className="btn btn-primary"
           >
             {summaryLabel}
           </button>

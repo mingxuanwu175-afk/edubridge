@@ -67,12 +67,12 @@ export function TeacherItems({
   };
 
   return (
-    <div className="mt-3 border-t border-blue-100 pt-2 dark:border-blue-900/60">
-      <p className="text-xs font-semibold uppercase tracking-wide text-blue-800 dark:text-blue-300">
+    <div className="mt-3 border-t border-line pt-2">
+      <p className="text-sm font-extrabold uppercase tracking-wide text-link">
         {copy.heading}
       </p>
       {view.kind === "line" ? (
-        <p className="mt-1 text-sm leading-relaxed text-neutral-500">{view.text}</p>
+        <p className="mt-1 text-sm leading-relaxed text-muted">{view.text}</p>
       ) : (
         <ul className="mt-1.5 space-y-1.5">
           {items.map((item) => {
@@ -88,18 +88,18 @@ export function TeacherItems({
               // item's answer form has left the page (celebrationFocusTarget)
               <li key={item.id} data-teacher-item={item.id} tabIndex={-1} className="flex items-start gap-2">
                 <TeacherGlyph mark={mark} label={markLabel[mark]} />
-                <div className="min-w-0 flex-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <div className="min-w-0 flex-1 text-sm leading-relaxed text-muted">
                   <span>{item.label}</span>
                   {mark === "dashed" && (
-                    <span className="ml-2 text-xs text-neutral-500">{copy.check_yourself}</span>
+                    <span className="ml-2 text-sm text-muted">{copy.check_yourself}</span>
                   )}
                   {mark === "tick_answer" && (
-                    <p className="text-xs text-neutral-500">
+                    <p className="text-sm text-muted">
                       <EvidenceLine
                         template={evidenceLineTemplate}
                         label={answerCaption}
                         quote={teacher.litByAnswer[item.id]}
-                        markClassName="rounded bg-blue-100 px-1 py-0.5 text-blue-900 dark:bg-blue-900/60 dark:text-blue-100"
+                        markClassName="rounded bg-info-tint px-1 py-0.5 text-info-ink"
                       />
                     </p>
                   )}
@@ -109,7 +109,7 @@ export function TeacherItems({
                         type="button"
                         onClick={() => setOpen(open === item.id ? null : item.id)}
                         disabled={answering}
-                        className="text-xs font-medium text-blue-700 underline-offset-2 hover:underline disabled:opacity-50 dark:text-blue-400"
+                        className="text-sm font-bold text-link underline-offset-2 hover:underline disabled:opacity-50"
                       >
                         {copy.answer_button}
                       </button>
@@ -128,7 +128,7 @@ export function TeacherItems({
                       )}
                     </div>
                   )}
-                  {exhausted && <p className="text-xs text-neutral-500">{copy.answer_exhausted}</p>}
+                  {exhausted && <p className="text-sm text-muted">{copy.answer_exhausted}</p>}
                 </div>
               </li>
             );

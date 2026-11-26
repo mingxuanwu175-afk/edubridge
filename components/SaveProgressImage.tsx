@@ -49,7 +49,7 @@ function paint(ctx: CanvasRenderingContext2D, op: DrawOp) {
   }
 }
 
-export function SaveProgressImage({ model, label, note, failed, fileName }: { model: ProgressImageModel | null; label: string; note: string; failed: string; fileName: string }) {
+export function SaveProgressImage({ model, label, note, failed, fileName, asButton = false }: { model: ProgressImageModel | null; label: string; note: string; failed: string; fileName: string; /** restyle addendum 2: the home page shows it as a secondary button */ asButton?: boolean }) {
   const [error, setError] = useState(false);
   if (!model) return null;
   const save = async () => {
@@ -86,12 +86,12 @@ export function SaveProgressImage({ model, label, note, failed, fileName }: { mo
   };
   return (
     <div className="flex flex-col gap-1">
-      <button type="button" onClick={() => void save()} className="self-start text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400">
+      <button type="button" onClick={() => void save()} className={asButton ? "btn btn-secondary w-full" : "self-start text-sm font-bold text-link underline-offset-2 hover:underline"}>
         {label}
       </button>
-      <p className="text-xs leading-relaxed text-neutral-500">{note}</p>
+      <p className="text-sm leading-relaxed text-muted">{note}</p>
       {error && (
-        <p role="alert" className="text-xs text-red-700 dark:text-red-400">
+        <p role="alert" className="text-sm text-danger-ink">
           {failed}
         </p>
       )}

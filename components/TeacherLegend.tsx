@@ -17,11 +17,11 @@ export function TeacherLegend({
   dashed: string;
 }) {
   return (
-    <ul className="space-y-1 rounded-lg border border-neutral-200 bg-white px-4 py-3 text-xs leading-relaxed text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+    <ul className="space-y-1 rounded-2xl border-2 border-b-4 border-line bg-card px-4 py-3 text-sm leading-relaxed text-muted">
       <li className="flex items-start gap-2">
         <span
           aria-hidden
-          className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-md bg-green-600 text-[10px] font-bold leading-none text-white"
+          className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-md bg-ok text-[10px] font-bold leading-none text-on-primary"
         >
           ✓
         </span>

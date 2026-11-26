@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { buildHomeBoards, buildHomeChrome } from "@/lib/home-chrome";
-import { boardState, resumeTarget, rowAction, stripBoardPrefix, type HomeBoardVM } from "@/lib/home";
+import { boardState, pathStop, resumeTarget, rowAction, stripBoardPrefix, type HomeBoardVM } from "@/lib/home";
 import { getPortfolioStrands, getUiCopy } from "@/content/registry";
 import { HomeScreen } from "@/components/HomeScreen";
 import { BoardPicker } from "@/components/BoardPicker";
@@ -138,5 +138,21 @@ describe("what renders", () => {
     );
     expect(html).toContain('href="/?lang=zh"');
     expect(html).toContain(en.home.back_link);
+  });
+});
+
+describe("pathStop (restyle addendum 2): the home path's pick-up stop", () => {
+  const vm = (id: string, checked = true) => ({ id, letter: id[0], name: { en: id, zh: id }, checkpoints: ["x"], checkpointNames: [], checked });
+  const boards = [vm("A1"), vm("A2"), vm("C ii", false), vm("C1")];
+  const st = (satisfied: number, total: number, scanned = true) => ({ scanned, cells: [], satisfied, total });
+  it("the board to resume when there is one", () => {
+    expect(pathStop({ board: boards[1] }, boards, { A1: st(1, 5) })).toBe("A2");
+  });
+  it("otherwise the first checked board not all confirmed; an unchecked board is skipped", () => {
+    expect(pathStop(null, boards, { A1: st(5, 5), A2: st(4, 4) })).toBe("C1");
+    expect(pathStop(null, boards, {})).toBe("A1");
+  });
+  it("none when every checked board is all confirmed", () => {
+    expect(pathStop(null, boards, { A1: st(5, 5), A2: st(4, 4), C1: st(3, 3) })).toBeNull();
   });
 });

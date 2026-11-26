@@ -26,7 +26,7 @@ export function ImageTray({ copy, max, tray, notice, onAdd, onToggle }: Props) {
   const unreadable = tray.filter((t) => t.origin.kind === "slide" && t.error).length;
   const label = (t: TrayImage) => fillTemplate(t.origin.kind === "slide" ? copy.slide_image_label : copy.added_image_label, originFill(t.origin));
   const secondary =
-    "rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200";
+    "btn btn-secondary";
   const noticeText =
     notice === "limit"
       ? fillTemplate(copy.limit_reached, { max: String(max) })
@@ -39,9 +39,9 @@ export function ImageTray({ copy, max, tray, notice, onAdd, onToggle }: Props) {
             : null;
 
   return (
-    <div className="mb-3 rounded-lg border border-neutral-200 px-4 py-3 dark:border-neutral-800">
-      <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">{fillTemplate(copy.heading, { max: String(max) })}</p>
-      <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{copy.send_note}</p>
+    <div className="mb-3 rounded-2xl border-2 border-b-4 border-line px-4 py-3">
+      <p className="text-sm font-bold text-ink">{fillTemplate(copy.heading, { max: String(max) })}</p>
+      <p className="mt-1 text-sm leading-relaxed text-muted">{copy.send_note}</p>
       <input
         ref={input}
         type="file"
@@ -57,15 +57,15 @@ export function ImageTray({ copy, max, tray, notice, onAdd, onToggle }: Props) {
         <button type="button" className={secondary} onClick={() => input.current?.click()}>
           {copy.add_button}
         </button>
-        <span className="text-xs text-neutral-500">{copy.paste_note}</span>
+        <span className="text-sm text-muted">{copy.paste_note}</span>
       </div>
       {noticeText && (
-        <p role="status" className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+        <p role="status" className="mt-2 rounded-xl bg-info-tint px-3 py-2 text-sm text-info-ink">
           {noticeText}
         </p>
       )}
       {unreadable > 0 && (
-        <p className="mt-2 text-xs leading-relaxed text-neutral-500">
+        <p className="mt-2 text-sm leading-relaxed text-muted">
           {unreadable === 1 ? copy.unreadable_one : fillTemplate(copy.unreadable_many, { n: String(unreadable) })}
         </p>
       )}
@@ -75,8 +75,8 @@ export function ImageTray({ copy, max, tray, notice, onAdd, onToggle }: Props) {
             .filter((t) => !t.error)
             .map((t) => (
               <li key={t.key}>
-                <label className="flex cursor-pointer flex-col gap-1.5 text-xs text-neutral-600 dark:text-neutral-400">
-                  <span className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900">
+                <label className="flex cursor-pointer flex-col gap-1.5 text-sm text-muted">
+                  <span className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md border border-line bg-field">
                     {t.thumbUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element -- a blob: URL of this page's own memory, never fetched
                       <img src={t.thumbUrl} alt={label(t)} className="h-full w-full object-contain" />
@@ -91,7 +91,7 @@ export function ImageTray({ copy, max, tray, notice, onAdd, onToggle }: Props) {
             ))}
         </ul>
       )}
-      <p className="mt-2 text-xs leading-relaxed text-neutral-400">{copy.memory_note}</p>
+      <p className="mt-2 text-sm leading-relaxed text-muted">{copy.memory_note}</p>
     </div>
   );
 }

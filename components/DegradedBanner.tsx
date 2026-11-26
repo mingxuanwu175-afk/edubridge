@@ -9,10 +9,10 @@ export function DegradedBanner({ title, body }: Props) {
   return (
     <div
       role="status"
-      className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm dark:border-amber-800 dark:bg-amber-950"
+      className="rounded-2xl border-2 border-b-4 border-unc bg-unc-tint px-4 py-3 text-sm"
     >
-      <p className="font-medium text-amber-900 dark:text-amber-200">{title}</p>
-      <p className="mt-0.5 leading-relaxed text-amber-800 dark:text-amber-300">{body}</p>
+      <p className="font-bold text-unc-ink">{title}</p>
+      <p className="mt-0.5 leading-relaxed text-unc-ink">{body}</p>
     </div>
   );
 }

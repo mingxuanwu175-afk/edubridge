@@ -14,9 +14,9 @@ import { PptxLayoutPanel } from "./PptxLayoutPanel";
 import { PortfolioRunList } from "./PortfolioRunList";
 
 const primary =
-  "rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-40 dark:bg-blue-500 dark:hover:bg-blue-600";
+  "btn btn-primary";
 const secondary =
-  "rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-50 disabled:opacity-40 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200";
+  "btn btn-secondary";
 
 /**
  * The whole-portfolio page: choose a .pptx or paste the whole text, see where each page
@@ -32,12 +32,12 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
   const skipped = chrome.strands.filter((s) => !s.scanned && (p.texts[s.id] ?? "").trim().length > 0);
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+    <div lang={p.lang} className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
       <header className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">{c.title}</h1>
-          <p className="mt-1 text-sm leading-relaxed text-neutral-500">{c.subtitle}</p>
-          <a href={homeHref(p.lang)} className="mt-2 inline-block text-sm text-blue-700 underline-offset-2 hover:underline dark:text-blue-400">
+          <h1 className="text-[28px] font-black leading-tight text-ink sm:text-3xl">{c.title}</h1>
+          <p className="mt-1 text-sm leading-relaxed text-muted">{c.subtitle}</p>
+          <a href={homeHref(p.lang)} className="btn btn-secondary mt-3">
             {ui.homeBackLink}
           </a>
         </div>
@@ -48,7 +48,7 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
             p.setLang(next);
             window.history.replaceState(null, "", next === "zh" ? "/portfolio?lang=zh" : "/portfolio");
           }}
-          className="shrink-0 text-sm text-neutral-500 underline-offset-2 hover:underline"
+          className="btn btn-secondary shrink-0"
         >
           {p.lang === "zh" ? "English" : "中文"}
         </button>
@@ -74,16 +74,16 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
                 <button type="button" className={secondary} disabled={p.reading} onClick={() => file.current?.click()}>
                   {ui.pptx.choose_button}
                 </button>
-                {p.reading && <span className="text-sm text-neutral-500">{ui.pptx.reading}</span>}
+                {p.reading && <span className="text-sm text-muted">{ui.pptx.reading}</span>}
               </div>
               {p.error && (
-                <p role="alert" className="mt-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+                <p role="alert" className="mt-2 rounded-xl bg-danger-tint px-3 py-2 text-sm text-danger-ink">
                   {ui.pptx[`error_${p.error}`]}
                 </p>
               )}
             </div>
             <div>
-              <label htmlFor="portfolio-paste" className="block text-sm font-medium text-neutral-800 dark:text-neutral-200">
+              <label htmlFor="portfolio-paste" className="block text-sm font-bold text-ink">
                 {c.paste_label}
               </label>
               <textarea
@@ -91,7 +91,7 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
                 value={p.paste}
                 onChange={(e) => p.setPaste(e.target.value)}
                 rows={10}
-                className="mt-1.5 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm leading-relaxed text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+                className="field mt-1.5 w-full px-3 py-2 text-base leading-relaxed focus:border-focus"
               />
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -99,14 +99,14 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
                 {c.sort_button}
               </button>
             </div>
-            <p className="text-xs leading-relaxed text-neutral-500">{c.file_note}</p>
-            <p className="text-xs leading-relaxed text-neutral-500">{ui.pptx.managebac_note}</p>
-            <p className="text-xs leading-relaxed text-neutral-500">{c.ai_sort_note}</p>
+            <p className="text-sm leading-relaxed text-muted">{c.file_note}</p>
+            <p className="text-sm leading-relaxed text-muted">{ui.pptx.managebac_note}</p>
+            <p className="text-sm leading-relaxed text-muted">{c.ai_sort_note}</p>
           </div>
         )}
 
         {p.screen === "sorting" && (
-          <p role="status" className="text-sm text-neutral-600 dark:text-neutral-400">
+          <p role="status" className="text-sm text-muted">
             {c.sorting}
           </p>
         )}
@@ -133,12 +133,12 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
                 <button type="button" className={primary} disabled={p.toRun.length === 0} onClick={() => void p.run()}>
                   {p.toRun.length === 1 ? c.run_button_one : fillTemplate(c.run_button_template, { n: String(p.toRun.length) })}
                 </button>
-                <button type="button" className="text-sm text-neutral-600 underline-offset-2 hover:underline dark:text-neutral-400" onClick={p.startOver}>
+                <button type="button" className="text-sm text-muted underline-offset-2 hover:underline" onClick={p.startOver}>
                   {c.start_over_button}
                 </button>
               </div>
               {p.replacing.length > 0 && (
-                <p className="text-xs leading-relaxed text-neutral-500">
+                <p className="text-sm leading-relaxed text-muted">
                   {fillTemplate(c.replace_note_template, {
                     parts: p.replacing.map((id) => chrome.strands.find((s) => s.id === id)?.label[p.lang] ?? id).join(p.lang === "zh" ? "、" : ", "),
                   })}
@@ -153,7 +153,7 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
         )}
       </main>
 
-      <footer className="mt-12 border-t border-neutral-200 pt-4 text-xs leading-relaxed text-neutral-500 dark:border-neutral-800">{ui.sessionNote}</footer>
+      <footer className="mt-12 border-t border-line pt-4 text-sm leading-relaxed text-muted">{ui.sessionNote}</footer>
     </div>
   );
 }

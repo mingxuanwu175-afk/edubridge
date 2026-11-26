@@ -72,13 +72,13 @@ export function ProgressChecklist({
     <>
       <div className="flex items-baseline justify-between">
         {/* the all-green dialog's fallback focus target (celebrationFocusTarget) */}
-        <p data-progress-line tabIndex={-1} className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+        <p data-progress-line tabIndex={-1} className="text-sm font-bold text-ink">
           {progressLabel}
         </p>
       </div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+      <div className="mt-2 h-3.5 overflow-hidden rounded-full bg-unchecked">
         <div
-          className="h-full rounded-full bg-green-600 transition-all duration-500"
+          className="h-full rounded-full bg-ok transition-all duration-500"
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -94,11 +94,11 @@ export function ProgressChecklist({
           <div className="min-w-0">{official}</div>
           <div className="min-w-0">
             <div className="flex items-baseline justify-between">
-              <p className="text-sm font-medium text-blue-900 dark:text-blue-200">{teacherProgressLabel}</p>
+              <p className="text-sm font-bold text-info-ink">{teacherProgressLabel}</p>
             </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+            <div className="mt-2 h-3.5 overflow-hidden rounded-full bg-unchecked">
               <div
-                className="h-full rounded-full bg-blue-600 transition-all duration-500 dark:bg-blue-500"
+                className="h-full rounded-full bg-teacher transition-all duration-500"
                 style={{ width: `${teacherPct}%` }}
               />
             </div>
@@ -111,9 +111,9 @@ export function ProgressChecklist({
           never between the label and its bar or inside one column */}
       <BoardNotes coverageNote={coverageNote} limitsNote={limitsNote} oneProductNote={oneProductNote} />
       {subElementLegend && (
-        <p className="mt-2 flex items-center gap-1.5 text-xs leading-relaxed text-neutral-500">
-          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-green-600 dark:bg-green-500" />
-          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full border border-neutral-300 dark:border-neutral-600" />
+        <p className="mt-2 flex items-center gap-1.5 text-sm leading-relaxed text-muted">
+          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok" />
+          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full border border-line" />
           <span>{subElementLegend}</span>
         </p>
       )}

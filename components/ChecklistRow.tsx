@@ -29,14 +29,14 @@ interface Props {
 function StatusGlyph({ status }: { status: ChecklistRowVM["status"] }) {
   if (status === "satisfied") {
     return (
-      <span className="row-check mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-green-600 text-[11px] font-bold text-white">
+      <span className="row-check mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] bg-ok text-[12px] font-black text-on-primary">
         ✓
       </span>
     );
   }
   if (status === "skipped") {
     return (
-      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-amber-500 text-[10px] font-bold text-amber-600">
+      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] border-2 border-unc bg-unc-tint text-[10px] font-black text-unc-ink">
         ⏭
       </span>
     );
@@ -44,7 +44,7 @@ function StatusGlyph({ status }: { status: ChecklistRowVM["status"] }) {
   // uncertain and missing share the empty-square glyph (UI is three-state);
   // the status label and rationale carry the difference.
   return (
-    <span className="mt-0.5 h-5 w-5 shrink-0 rounded-md border-2 border-neutral-300 dark:border-neutral-600" />
+    <span className="mt-0.5 h-5 w-5 shrink-0 rounded-[3px] border-2 border-miss" />
   );
 }
 
@@ -73,11 +73,11 @@ function SubElementDots({ subElements, named = false }: { subElements: Checklist
               aria-label={se.label}
               className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                 se.present
-                  ? "bg-green-600 dark:bg-green-500"
-                  : "border border-neutral-300 dark:border-neutral-600"
+                  ? "bg-ok"
+                  : "border border-line"
               }`}
             />
-            <span className="text-xs text-neutral-500 dark:text-neutral-400">{se.label}</span>
+            <span className="text-sm text-muted">{se.label}</span>
           </span>
         ))}
       </span>
@@ -92,8 +92,8 @@ function SubElementDots({ subElements, named = false }: { subElements: Checklist
           aria-label={se.label}
           className={`h-1.5 w-1.5 rounded-full ${
             se.present
-              ? "bg-green-600 dark:bg-green-500"
-              : "border border-neutral-300 dark:border-neutral-600"
+              ? "bg-ok"
+              : "border border-line"
           }`}
         />
       ))}
@@ -127,10 +127,10 @@ export function ChecklistRow({
 
   return (
     <li
-      className={`row-reveal rounded-lg border px-4 py-3 transition-colors ${
+      className={`row-reveal rounded-2xl border-2 border-b-4 px-4 py-3 transition-colors ${
         active
-          ? "border-blue-300 bg-blue-50/50 dark:border-blue-800 dark:bg-blue-950/30"
-          : "border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900"
+          ? "border-line bg-info-tint"
+          : "border-line bg-card"
       }`}
       style={{ animationDelay: `${revealDelayMs}ms` }}
     >
@@ -138,14 +138,14 @@ export function ChecklistRow({
         <StatusGlyph status={row.status} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="font-medium text-neutral-900 dark:text-neutral-100">{row.name}</span>
+            <span className="font-bold text-ink">{row.name}</span>
             <span
-              className={`text-xs ${
+              className={`text-sm ${
                 satisfied
-                  ? "text-green-700 dark:text-green-400"
+                  ? "text-ok-ink"
                   : skipped
-                    ? "text-amber-600"
-                    : "text-neutral-400"
+                    ? "text-unc-ink"
+                    : "text-muted"
               }`}
             >
               {row.statusLabel}
@@ -153,37 +153,37 @@ export function ChecklistRow({
             <SubElementDots subElements={row.subElements} named={dotNames} />
           </div>
           {!satisfied && !skipped && rowRationale && (
-            <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            <p className="mt-1 text-sm leading-relaxed text-muted">
               {rowRationale}
             </p>
           )}
           {/* A2 fix round 1, J1: the template line, after the row's own sentence */}
           {!satisfied && !skipped && rowRationale && row.rationaleAfter && (
-            <p className="mt-0.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            <p className="mt-0.5 text-sm leading-relaxed text-muted">
               {row.rationaleAfter.text}
             </p>
           )}
           {labelLines.map((line) => (
-            <p key={line} className="mt-0.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            <p key={line} className="mt-0.5 text-sm leading-relaxed text-muted">
               {line}
             </p>
           ))}
           {satisfied && row.evidenceQuote && (
-            <p className="mt-1 text-sm leading-relaxed text-neutral-500">
+            <p className="mt-1 text-sm leading-relaxed text-muted">
               <EvidenceLine
                 template={evidenceLineTemplate}
                 label={row.evidenceSource === "answer" ? evidencePrefixAnswer : evidencePrefix}
                 quote={row.evidenceQuote}
-                markClassName="rounded bg-green-100 px-1 py-0.5 text-green-900 dark:bg-green-900/60 dark:text-green-100"
+                markClassName="rounded bg-ok-tint px-1 py-0.5 text-ok-ink"
               />
             </p>
           )}
           {satisfied && !row.evidenceQuote && row.evidenceImage && (
             // F11: the host's own line about the picture; the thumbnail only while the page still holds it
-            <p className="mt-1 flex items-center gap-2 text-sm leading-relaxed text-neutral-500">
+            <p className="mt-1 flex items-center gap-2 text-sm leading-relaxed text-muted">
               {evidenceThumb && (
                 // eslint-disable-next-line @next/next/no-img-element -- a blob: URL of this page's own memory, never fetched
-                <img src={evidenceThumb} alt="" className="h-10 w-14 shrink-0 rounded border border-neutral-200 object-cover dark:border-neutral-800" />
+                <img src={evidenceThumb} alt="" className="h-10 w-14 shrink-0 rounded border border-line object-cover" />
               )}
               <span>{row.evidenceImage.label}</span>
             </p>
@@ -192,7 +192,7 @@ export function ChecklistRow({
             <button
               type="button"
               onClick={() => onPick(row.pointId)}
-              className="mt-1 text-sm text-amber-700 underline-offset-2 hover:underline dark:text-amber-400"
+              className="mt-1 text-sm font-bold text-link underline-offset-2 hover:underline"
             >
               {skippedAction}
             </button>

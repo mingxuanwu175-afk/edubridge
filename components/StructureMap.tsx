@@ -39,15 +39,15 @@ interface Props {
 export function StructureMap({ heading, root, nodes, legend, onPick, greenDots = false }: Props) {
   return (
     <section>
-      <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+      <p className="text-sm font-extrabold uppercase tracking-wide text-muted">
         {heading}
       </p>
 
-      <div className="mt-2 overflow-x-auto rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="mt-2 overflow-x-auto card p-4">
         <div className="flex min-w-[18rem] flex-col gap-3 sm:flex-row sm:items-center sm:gap-0">
           {/* root */}
           <div className="shrink-0 sm:w-44">
-            <div className="rounded-lg border-2 border-blue-200 bg-blue-50/60 px-3 py-2.5 text-center text-sm font-medium text-blue-950 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-100 sm:text-left">
+            <div className="rounded-2xl border-2 border-b-4 border-line bg-info-tint px-3 py-2.5 text-center text-sm font-bold text-info-ink sm:text-left">
               {root}
             </div>
           </div>
@@ -71,7 +71,7 @@ export function StructureMap({ heading, root, nodes, legend, onPick, greenDots =
                   key={n.pointId}
                   d={`M0 ${mid} C 20 ${mid}, 20 ${y}, 40 ${y}`}
                   fill="none"
-                  className="stroke-neutral-300 dark:stroke-neutral-700"
+                  className="stroke-line"
                   strokeWidth={1.5}
                 />
               );
@@ -85,15 +85,15 @@ export function StructureMap({ heading, root, nodes, legend, onPick, greenDots =
               const satisfied = n.status === "satisfied";
               const skipped = n.status === "skipped";
               const tone = satisfied
-                ? "border-green-200 bg-green-50/50 dark:border-green-900 dark:bg-green-950/30"
+                ? "border-line bg-ok-tint"
                 : skipped
-                  ? "border-amber-300 bg-amber-50/50 dark:border-amber-800 dark:bg-amber-950/30"
-                  : "border-neutral-200 bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-800/40";
+                  ? "border-line bg-unc-tint"
+                  : "border-line bg-field";
               const dot = satisfied
-                ? "bg-green-600"
+                ? "bg-ok"
                 : skipped
-                  ? "bg-amber-500"
-                  : "bg-neutral-400";
+                  ? "bg-unc"
+                  : "bg-miss";
               // F9: a completed checkpoint is not a target. It used to be a
               // button that jumped the student back to a question they had
               // already answered, which one persona tester read as "it undid
@@ -102,7 +102,7 @@ export function StructureMap({ heading, root, nodes, legend, onPick, greenDots =
                   <>
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />
-                      <span className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+                      <span className="text-sm font-bold text-ink">
                         {n.name}
                       </span>
 
@@ -117,9 +117,9 @@ export function StructureMap({ heading, root, nodes, legend, onPick, greenDots =
                               className={`h-1.5 w-1.5 rounded-full ${
                                 se.present
                                   ? greenDots
-                                    ? "bg-green-600 dark:bg-green-500"
-                                    : "bg-neutral-700 dark:bg-neutral-200"
-                                  : "border border-neutral-400 dark:border-neutral-500"
+                                    ? "bg-ok"
+                                    : "bg-ink"
+                                  : "border border-miss"
                               }`}
                             />
                           ))}
@@ -130,7 +130,7 @@ export function StructureMap({ heading, root, nodes, legend, onPick, greenDots =
                       {n.typeLabels.map((label) => (
                         <span
                           key={label}
-                          className="rounded border border-neutral-300 px-1.5 py-px text-[0.65rem] uppercase tracking-wide text-neutral-500 dark:border-neutral-600"
+                          className="rounded border border-line px-1.5 py-px text-[0.65rem] uppercase tracking-wide text-muted"
                         >
                           {label}
                         </span>
@@ -140,7 +140,7 @@ export function StructureMap({ heading, root, nodes, legend, onPick, greenDots =
                     {n.quote && (
                       <span
                         title={n.quote}
-                        className="mt-1 block text-xs leading-relaxed text-neutral-500 sm:truncate"
+                        className="mt-1 block text-sm leading-relaxed text-muted sm:truncate"
                       >
                         {ownQuoteMarks(n.quote) ? n.quote : `“${n.quote}”`}
                       </span>
@@ -150,12 +150,12 @@ export function StructureMap({ heading, root, nodes, legend, onPick, greenDots =
               return (
                 <li key={n.pointId} className="sm:flex sm:h-[3.8rem] sm:items-center">
                   {satisfied ? (
-                    <div className={`w-full rounded-lg border px-3 py-2 text-left ${tone}`}>{body}</div>
+                    <div className={`w-full rounded-xl border-2 px-3 py-2 text-left ${tone}`}>{body}</div>
                   ) : (
                     <button
                       type="button"
                       onClick={() => onPick(n.pointId)}
-                      className={`w-full rounded-lg border px-3 py-2 text-left transition hover:brightness-[0.98] ${tone}`}
+                      className={`w-full rounded-xl border-2 px-3 py-2 text-left transition hover:brightness-[0.98] ${tone}`}
                     >
                       {body}
                     </button>
@@ -167,7 +167,7 @@ export function StructureMap({ heading, root, nodes, legend, onPick, greenDots =
         </div>
       </div>
 
-      <p className="mt-1.5 text-xs leading-relaxed text-neutral-500">{legend}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-muted">{legend}</p>
     </section>
   );
 }

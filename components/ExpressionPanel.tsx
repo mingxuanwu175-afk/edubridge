@@ -81,23 +81,23 @@ export function ExpressionPanel({ copy, criterionId, lang, draftValue, draftRef,
       type="button"
       onClick={() => void press()}
       disabled={!canPress(state, draftValue, scanning)}
-      className="mt-2 inline-flex items-center rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+      className="mt-2 btn btn-secondary"
     >
       {copy.button}
     </button>
   );
-  const note = (text: string) => <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{text}</p>;
+  const note = (text: string) => <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>;
 
   const result = state.kind === "done" && phase === "result" ? state : null;
   const r = result?.response;
   const view = r && r.state === "marked" ? expressionDisplay(result.snapshot, r.flags, copy, names) : null;
 
   return (
-    <section className="mt-6 rounded-xl border border-neutral-200 px-5 py-4 dark:border-neutral-800" aria-busy={phase === "running"}>
-      <h3 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">{copy.heading}</h3>
+    <section className="mt-6 card px-5 py-4" aria-busy={phase === "running"}>
+      <h3 className="text-base font-extrabold text-ink">{copy.heading}</h3>
       {phase === "idle" && (
         <>
-          <p className="mt-1 text-sm leading-relaxed text-neutral-500">{copy.hint}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted">{copy.hint}</p>
           {button}
           {short && note(copy.too_short)}
         </>
@@ -120,34 +120,34 @@ export function ExpressionPanel({ copy, criterionId, lang, draftValue, draftRef,
               {note(copy.intro)}
               {r.truncated && note(copy.truncated)}
               {r.more && note(copy.more)}
-              <p className="mt-4 text-xs font-medium text-neutral-500">{copy.snapshot_heading}</p>
-              <div className="mt-1 max-h-80 overflow-y-auto rounded-lg bg-neutral-50 px-4 py-3 text-sm leading-relaxed text-neutral-800 dark:bg-neutral-900 dark:text-neutral-200">
+              <p className="mt-4 text-sm font-bold text-muted">{copy.snapshot_heading}</p>
+              <div className="mt-1 max-h-80 overflow-y-auto rounded-lg bg-field px-4 py-3 text-sm leading-relaxed text-ink">
                 {view.paragraphs.map((p, i) => (
-                  <p key={i} className={`min-h-[1em] whitespace-pre-wrap ${p.wall ? "border-l-2 border-violet-500 pl-2 dark:border-violet-400" : ""}`}>
+                  <p key={i} className={`min-h-[1em] whitespace-pre-wrap ${p.wall ? "border-l-2 border-mark-line pl-2" : ""}`}>
                     {p.segments.map((s, j) =>
                       s.n === null ? (
                         <span key={j}>{s.text}</span>
                       ) : (
-                        <span key={j} className="underline decoration-violet-500 decoration-dotted decoration-2 underline-offset-4 dark:decoration-violet-400">
+                        <span key={j} className="underline decoration-mark-line decoration-dotted decoration-2 underline-offset-4">
                           {s.text}
-                          <sup className="ml-0.5 text-[10px] text-violet-700 dark:text-violet-300">{NUMS[s.n - 1]}</sup>
+                          <sup className="ml-0.5 text-[10px] text-mark-ink">{NUMS[s.n - 1]}</sup>
                         </span>
                       )
                     )}
-                    {p.wall && <sup className="ml-0.5 text-[10px] text-violet-700 dark:text-violet-300">{NUMS[p.wall - 1]}</sup>}
+                    {p.wall && <sup className="ml-0.5 text-[10px] text-mark-ink">{NUMS[p.wall - 1]}</sup>}
                   </p>
                 ))}
               </div>
               <ol className="mt-4 space-y-3">
                 {view.items.map((it) => (
                   <li key={it.n} className="text-sm leading-relaxed">
-                    <p className="font-medium text-neutral-900 dark:text-neutral-100">
-                      <span className="mr-1.5 text-violet-700 dark:text-violet-300">{NUMS[it.n - 1]}</span>
+                    <p className="font-bold text-ink">
+                      <span className="mr-1.5 text-mark-ink">{NUMS[it.n - 1]}</span>
                       {it.label}
                     </p>
-                    <p className="mt-0.5 text-neutral-600 dark:text-neutral-400">“{it.excerpt}”</p>
-                    <p className="mt-0.5 text-neutral-600 dark:text-neutral-400">{it.why}</p>
-                    <button type="button" onClick={() => select(it.start, it.end)} className="mt-0.5 text-sm text-blue-700 underline-offset-2 hover:underline dark:text-blue-400">
+                    <p className="mt-0.5 text-muted">“{it.excerpt}”</p>
+                    <p className="mt-0.5 text-muted">{it.why}</p>
+                    <button type="button" onClick={() => select(it.start, it.end)} className="mt-0.5 text-sm text-link underline-offset-2 hover:underline">
                       {copy.select_in_box}
                     </button>
                   </li>

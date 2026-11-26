@@ -115,3 +115,20 @@ export function resumeTarget(
 
 /** The sessionStorage key that holds the id of the board saved last; the id only, never a draft. */
 export const LAST_BOARD_KEY = "edubridge.lastboard.v1";
+
+/**
+ * The home path's pick-up stop (restyle addendum 2): the board to resume when there is one;
+ * otherwise the first checked board not yet all confirmed; null when every checked board is.
+ */
+export function pathStop(
+  resume: { board: HomeBoardVM } | null,
+  boards: readonly HomeBoardVM[],
+  states: Readonly<Record<string, BoardState>>
+): string | null {
+  if (resume) return resume.board.id;
+  const open = boards.find((b) => {
+    const s = states[b.id];
+    return b.checked && !(s && s.scanned && !s.short && s.total > 0 && s.satisfied === s.total);
+  });
+  return open ? open.id : null;
+}

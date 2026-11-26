@@ -51,22 +51,22 @@ export function ScanningStages({ stages }: Props) {
             key={label}
             className={`flex items-center gap-2 py-1 text-sm transition-all duration-300 ${
               live
-                ? "text-neutral-900 dark:text-neutral-100"
+                ? "text-ink"
                 : done
-                  ? "text-neutral-500"
-                  : "text-neutral-300 dark:text-neutral-600"
+                  ? "text-muted"
+                  : "text-muted"
             }`}
           >
             {done ? (
-              <span className="inline-block h-3.5 w-3.5 text-center text-xs leading-none text-green-600">
+              <span className="inline-block h-3.5 w-3.5 text-center text-sm leading-none text-link">
                 ✓
               </span>
             ) : live ? (
-              <span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+              <span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
             ) : (
               // Not started: a placeholder that holds the line's position, so
               // the list does not jump when its turn comes.
-              <span className="inline-block h-3.5 w-3.5 rounded-full border-2 border-neutral-200 dark:border-neutral-700" />
+              <span className="inline-block h-3.5 w-3.5 rounded-full border-2 border-line" />
             )}
             {label}
           </p>

@@ -65,7 +65,7 @@ export function DraftInput({
 
   return (
     <div>
-      <p className="mb-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+      <p className="mb-2 text-sm leading-relaxed text-muted">
         {images ? images.copy.no_upload_note : pptx ? pptx.no_upload_note : noUploadNote}
       </p>
       {pptx && (
@@ -81,10 +81,10 @@ export function DraftInput({
       )}
       {images?.tray}
       <div className="flex items-baseline justify-between">
-        <label htmlFor="draft" className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+        <label htmlFor="draft" className="text-sm font-bold text-ink">
           {label}
         </label>
-        <span className="text-xs text-neutral-400">{charLimitNote}</span>
+        <span className="text-sm text-muted">{charLimitNote}</span>
       </div>
       <textarea
         id="draft"
@@ -105,16 +105,16 @@ export function DraftInput({
           : {})}
         placeholder={placeholder}
         rows={10}
-        className="mt-2 w-full resize-y rounded-lg border border-neutral-300 bg-white px-4 py-3 text-[15px] leading-relaxed text-neutral-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:focus:ring-blue-950"
+        className="field mt-2 w-full resize-y px-4 py-3 text-base leading-relaxed focus:border-focus"
       />
-      <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">{genreNote}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-muted">{genreNote}</p>
       {truncated && (
-        <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+        <p className="mt-2 rounded-xl bg-info-tint px-3 py-2 text-sm text-info-ink">
           {truncationNotice}
         </p>
       )}
       {error && (
-        <p className="mt-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+        <p className="mt-2 rounded-xl bg-danger-tint px-3 py-2 text-sm text-danger-ink">
           {error}
         </p>
       )}
@@ -122,7 +122,7 @@ export function DraftInput({
         type="button"
         onClick={onScan}
         disabled={busy || (value.trim().length === 0 && !(images && images.ticked > 0))}
-        className="mt-4 inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-4 btn btn-primary"
       >
         {scanLabel}
       </button>

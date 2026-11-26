@@ -102,12 +102,12 @@ describe("U16 · the checklist names each dot on A2", () => {
 describe("U16 · the map's solid dots in the checklist's green on A2", () => {
   it("with the switch: green", () => {
     const html = summary("A2", true);
-    expect(html).toContain("h-1.5 w-1.5 rounded-full bg-green-600");
-    expect(html).not.toContain("h-1.5 w-1.5 rounded-full bg-neutral-700");
+    expect(html).toContain("h-1.5 w-1.5 rounded-full bg-ok");
+    expect(html).not.toContain("h-1.5 w-1.5 rounded-full bg-ink");
   });
   it("without it: dark grey, as before", () => {
     const html = summary("A1");
-    expect(html).toContain("h-1.5 w-1.5 rounded-full bg-neutral-700");
-    expect(html).not.toContain("h-1.5 w-1.5 rounded-full bg-green-600");
+    expect(html).toContain("h-1.5 w-1.5 rounded-full bg-ink");
+    expect(html).not.toContain("h-1.5 w-1.5 rounded-full bg-ok");
   });
 });

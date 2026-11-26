@@ -36,9 +36,9 @@ export function BoardPicker({ copy, boards, current, lang, partsNote = null, por
   const currentLabel = boards.find((b) => b.id === current)?.label ?? current;
 
   return (
-    <div className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+    <div className="mt-2 text-sm text-muted">
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="font-medium text-neutral-800 dark:text-neutral-200">
+        <span className="font-bold text-ink">
           {fillTemplate(copy.current_template, { board: currentLabel })}
         </span>
         <button
@@ -46,22 +46,22 @@ export function BoardPicker({ copy, boards, current, lang, partsNote = null, por
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => setOpen((v) => !v)}
-          className="text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+          className="text-link underline-offset-2 hover:underline"
         >
           {copy.change}
         </button>
         {explainLabel && (
-          <a href={explainHref(current, lang)} className="text-blue-700 underline-offset-2 hover:underline dark:text-blue-400">
+          <a href={explainHref(current, lang)} className="text-link underline-offset-2 hover:underline">
             {explainLabel}
           </a>
         )}
         {homeLabel && (
-          <a href={homeHref(lang)} className="text-blue-700 underline-offset-2 hover:underline dark:text-blue-400">
+          <a href={homeHref(lang)} className="btn btn-secondary">
             {homeLabel}
           </a>
         )}
         {portfolioLabel && (
-          <a href={portfolioHref(lang)} className="text-blue-700 underline-offset-2 hover:underline dark:text-blue-400">
+          <a href={portfolioHref(lang)} className="text-link underline-offset-2 hover:underline">
             {portfolioLabel}
           </a>
         )}
@@ -69,9 +69,9 @@ export function BoardPicker({ copy, boards, current, lang, partsNote = null, por
       {open && (
         <div
           id={listId}
-          className="mt-2 rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-700 dark:bg-neutral-900"
+          className="card mt-2 p-3"
         >
-          <p className="font-medium text-neutral-900 dark:text-neutral-100">{copy.heading}</p>
+          <p className="font-bold text-ink">{copy.heading}</p>
           <ul className="mt-2 space-y-1">
             {boards.map((b) => (
               <li key={b.id}>
@@ -80,8 +80,8 @@ export function BoardPicker({ copy, boards, current, lang, partsNote = null, por
                   aria-current={b.id === current ? "page" : undefined}
                   className={
                     b.id === current
-                      ? "block rounded-md border-l-4 border-blue-600 bg-blue-50 px-3 py-1.5 font-semibold text-neutral-900 dark:bg-blue-950/40 dark:text-neutral-50"
-                      : "block rounded-md border-l-4 border-transparent px-3 py-1.5 text-neutral-700 hover:bg-neutral-50 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                      ? "block rounded-md border-l-4 border-primary bg-info-tint px-3 py-1.5 font-extrabold text-ink"
+                      : "block rounded-md border-l-4 border-transparent px-3 py-1.5 text-muted hover:bg-field"
                   }
                 >
                   {b.label}
@@ -89,12 +89,12 @@ export function BoardPicker({ copy, boards, current, lang, partsNote = null, por
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs leading-relaxed text-neutral-500">{copy.note}</p>
-          {partsNote && <p className="mt-1 text-xs leading-relaxed text-neutral-500">{partsNote}</p>}
+          <p className="mt-2 text-sm leading-relaxed text-muted">{copy.note}</p>
+          {partsNote && <p className="mt-1 text-sm leading-relaxed text-muted">{partsNote}</p>}
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="mt-2 text-sm text-neutral-600 underline-offset-2 hover:underline dark:text-neutral-400"
+            className="mt-2 text-sm text-muted underline-offset-2 hover:underline"
           >
             {copy.keep}
           </button>

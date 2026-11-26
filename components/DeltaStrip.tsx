@@ -29,22 +29,22 @@ export function DeltaStrip({
   const newly = labelLine(template, "items", newlyPrefix);
   const lost = labelLine(template, "items", downgradedPrefix);
   return (
-    <div className="space-y-1 rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-sm dark:border-neutral-800 dark:bg-neutral-900">
+    <div className="space-y-1 rounded-2xl border-2 border-b-4 border-line bg-card px-4 py-2.5 text-sm">
       {newlyComplete.length > 0 && (
-        <p className="text-green-700 dark:text-green-400">
+        <p className="text-ok-ink">
           {newly.head}
-          <span className="font-medium">{newlyComplete.join(" · ")}</span>
+          <span className="font-bold">{newlyComplete.join(" · ")}</span>
           {newly.tail}{" "}
-          <span className="text-neutral-400">
+          <span className="text-muted">
             ·{" "}
             {remaining}
           </span>
         </p>
       )}
       {downgraded.length > 0 && (
-        <p className="text-amber-700 dark:text-amber-400">
+        <p className="text-unc-ink">
           {lost.head}
-          <span className="font-medium">{downgraded.join(" · ")}</span>
+          <span className="font-bold">{downgraded.join(" · ")}</span>
           {lost.tail}
         </p>
       )}

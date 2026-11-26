@@ -53,8 +53,8 @@ export function TeacherSelector({
   const option = (active: boolean) =>
     `flex w-full items-center gap-2 rounded-md border px-3 py-1.5 text-left text-sm transition ${
       active
-        ? "border-blue-500 bg-blue-50 text-blue-900 dark:border-blue-400 dark:bg-blue-950/40 dark:text-blue-100"
-        : "border-neutral-200 text-neutral-700 hover:bg-neutral-50 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
+        ? "border-primary bg-info-tint text-info-ink"
+        : "border-line text-muted hover:bg-field"
     }`;
 
   /** The school column's radio dot — deliberately not the teacher layer's ring or tick. */
@@ -62,20 +62,20 @@ export function TeacherSelector({
     <span
       aria-hidden
       className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border ${
-        active ? "border-blue-600 dark:border-blue-400" : "border-neutral-400 dark:border-neutral-500"
+        active ? "border-primary" : "border-miss"
       }`}
     >
-      {active && <span className="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />}
+      {active && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
     </span>
   );
 
   return (
-    <div className="rounded-lg border border-blue-200 bg-blue-50/40 px-4 py-3 text-sm dark:border-blue-900 dark:bg-blue-950/20">
+    <div className="rounded-2xl border-2 border-b-4 border-line bg-info-tint px-4 py-3 text-sm">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {row.line !== null ? (
-          <span className="text-neutral-700 dark:text-neutral-300">{row.line}</span>
+          <span className="text-muted">{row.line}</span>
         ) : (
-          <span className="rounded-md border border-neutral-300 px-3 py-1 text-xs text-neutral-700 dark:border-neutral-700 dark:text-neutral-300">
+          <span className="rounded-md border border-line px-3 py-1 text-sm text-muted">
             {row.chip}
           </span>
         )}
@@ -85,25 +85,25 @@ export function TeacherSelector({
           onClick={() => (expanded ? close() : setExpanded(true))}
           aria-expanded={expanded}
           aria-controls={panelId}
-          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-blue-300 px-3 py-1.5 text-sm font-medium text-blue-800 transition hover:bg-blue-100/60 max-sm:w-full max-sm:justify-center dark:border-blue-800 dark:text-blue-200 dark:hover:bg-blue-900/40"
+          className="shrink-0 max-sm:w-full max-sm:justify-center btn btn-secondary"
         >
           {row.button}
-          <span aria-hidden className="text-xs">
+          <span aria-hidden className="text-sm">
             {expanded ? "▴" : "▾"}
           </span>
         </button>
       </div>
-      {noPack && <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{copy.no_pack}</p>}
+      {noPack && <p className="mt-1 text-sm leading-relaxed text-muted">{copy.no_pack}</p>}
 
       {expanded && (
-        <div id={panelId} className="mt-3 rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-800 dark:bg-neutral-900">
+        <div id={panelId} className="mt-3 rounded-2xl border-2 border-b-4 border-line bg-card p-3">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">{copy.official_heading}</p>
-              <p className="mt-2 flex items-start gap-2 text-sm text-neutral-800 dark:text-neutral-200">
+              <p className="text-sm font-extrabold uppercase tracking-wide text-muted">{copy.official_heading}</p>
+              <p className="mt-2 flex items-start gap-2 text-sm text-ink">
                 <span
                   aria-hidden
-                  className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-neutral-500 text-[10px] font-bold leading-none text-white"
+                  className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-muted text-[10px] font-bold leading-none text-on-primary"
                 >
                   ✓
                 </span>
@@ -111,7 +111,7 @@ export function TeacherSelector({
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">{copy.school_heading}</p>
+              <p className="text-sm font-extrabold uppercase tracking-wide text-muted">{copy.school_heading}</p>
               <div className="mt-2 space-y-1.5">
                 {catalog.schools.map((s) => (
                   <button
@@ -143,7 +143,7 @@ export function TeacherSelector({
               </div>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">{copy.teacher_heading}</p>
+              <p className="text-sm font-extrabold uppercase tracking-wide text-muted">{copy.teacher_heading}</p>
               {school ? (
                 <div className="mt-2 space-y-1.5">
                   <button
@@ -172,21 +172,21 @@ export function TeacherSelector({
                       >
                         <span className="min-w-0 break-words">
                           {t.name}
-                          {tag && <span className="block text-xs text-neutral-500 dark:text-neutral-400">{tag}</span>}
+                          {tag && <span className="block text-sm text-muted">{tag}</span>}
                         </span>
                       </button>
                     );
                   })}
                 </div>
               ) : (
-                <p className="mt-2 text-sm text-neutral-500">{copy.choose_school_first}</p>
+                <p className="mt-2 text-sm text-muted">{copy.choose_school_first}</p>
               )}
             </div>
           </div>
           <button
             type="button"
             onClick={close}
-            className="mt-3 text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+            className="mt-3 text-sm font-bold text-link underline-offset-2 hover:underline"
           >
             {copy.done}
           </button>

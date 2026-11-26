@@ -187,7 +187,7 @@ export function SubmitReadiness({
 
   return (
     <section className="confirm-pop">
-      <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-50">
+      <h2 className="text-xl font-extrabold text-ink">
         {report.title}
       </h2>
       <BoardNotes coverageNote={coverageNote} limitsNote={limitsNote} oneProductNote={oneProductNote} />
@@ -198,28 +198,28 @@ export function SubmitReadiness({
         <>
           {report.allClear ? (
             <>
-              <p className="mt-4 rounded-lg border border-green-200 bg-green-50/60 px-4 py-3 text-sm leading-relaxed text-green-950/90 dark:border-green-900 dark:bg-green-950/40 dark:text-green-100">
+              <p className="mt-4 rounded-2xl border-2 border-b-4 border-line bg-ok-tint px-4 py-3 text-sm leading-relaxed text-ok-ink">
                 {report.allClear}
               </p>
               {/* A2 fix round 1, U15: a Chinese answer still in an English draft */}
               {zhInDraftNote && (
-                <p className="mt-2 text-sm leading-relaxed text-amber-700 dark:text-amber-400">{zhInDraftNote}</p>
+                <p className="mt-2 text-sm leading-relaxed text-info-ink">{zhInDraftNote}</p>
               )}
             </>
           ) : (
             report.strongerLine && (
-              <p className="mt-4 text-sm font-medium leading-relaxed text-neutral-800 dark:text-neutral-200">
+              <p className="mt-4 text-sm font-bold leading-relaxed text-ink">
                 {report.strongerLine}
               </p>
             )
           )}
           {report.answersPending && (
-            <p className="mt-3 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm leading-relaxed text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+            <p className="mt-3 rounded-2xl border-2 border-b-4 border-line bg-field px-4 py-3 text-sm leading-relaxed text-muted">
               {report.answersPending}
             </p>
           )}
           {report.teacherNote && (
-            <p className="mt-3 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm leading-relaxed text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+            <p className="mt-3 rounded-2xl border-2 border-b-4 border-line bg-field px-4 py-3 text-sm leading-relaxed text-muted">
               {report.teacherNote}
             </p>
           )}
@@ -230,7 +230,7 @@ export function SubmitReadiness({
       <div className="mt-6">
         <label
           htmlFor="workbench-draft"
-          className="text-xs font-semibold uppercase tracking-wide text-neutral-500"
+          className="text-sm font-extrabold uppercase tracking-wide text-muted"
         >
           {draftLabel}
         </label>
@@ -246,27 +246,27 @@ export function SubmitReadiness({
           onKeyDown={markPlaced}
           disabled={scanning}
           rows={10}
-          className="mt-2 block w-full resize-y rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm leading-relaxed text-neutral-900 outline-none transition focus:border-blue-500 disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+          className="field mt-2 block w-full resize-y px-4 py-3 text-base leading-relaxed disabled:opacity-60 focus:border-focus"
         />
-        <p className="mt-1.5 text-sm leading-relaxed text-neutral-500">
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">
           {draftHint}
         </p>
         {tooLongNote && (
-          <p className="mt-1.5 text-sm leading-relaxed text-amber-700 dark:text-amber-400">{tooLongNote}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-info-ink">{tooLongNote}</p>
         )}
         <div className="mt-3 flex flex-wrap items-center gap-4">
           <button
             type="button"
             onClick={onFinalScan}
             disabled={scanning || draftValue.trim().length === 0}
-            className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn btn-primary"
           >
             {finalScanLabel}
           </button>
           <button
             type="button"
             onClick={onBack}
-            className="text-sm text-neutral-600 underline-offset-2 hover:underline dark:text-neutral-400"
+            className="text-sm text-muted underline-offset-2 hover:underline"
           >
             {backLabel}
           </button>
@@ -274,7 +274,7 @@ export function SubmitReadiness({
         {error && (
           <div
             role="alert"
-            className="mt-3 rounded-lg border border-red-200 bg-red-50/70 px-4 py-3 text-sm leading-relaxed text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
+            className="mt-3 rounded-2xl border-2 border-b-4 border-danger-line bg-danger-tint px-4 py-3 text-sm leading-relaxed text-danger-ink"
           >
             {error}
           </div>
@@ -290,7 +290,7 @@ export function SubmitReadiness({
       {expression && <ExpressionPanel {...expression} draftValue={draftValue} draftRef={draftRef} scanning={scanning} />}
 
       {/* zone ③ — the structure map */}
-      <div className="mt-8 border-t border-neutral-200 pt-6 dark:border-neutral-800">
+      <div className="mt-8 border-t border-line pt-6">
         <StructureMap
           heading={mapHeading}
           root={report.map.root}
@@ -321,20 +321,20 @@ export function SubmitReadiness({
 
       {/* zone ④ — the student's own answers, each one insertable */}
       {report.answers && (
-        <div className="mt-8 border-t border-neutral-200 pt-5 dark:border-neutral-800">
-          <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+        <div className="mt-8 border-t border-line pt-5">
+          <p className="text-sm font-extrabold uppercase tracking-wide text-muted">
             {report.answers.heading}
           </p>
-          <p className="mt-1 text-sm leading-relaxed text-neutral-500">
+          <p className="mt-1 text-sm leading-relaxed text-muted">
             {report.answers.note}
           </p>
           <ul className="mt-3 space-y-3">
             {report.answers.groups.map((g) => (
               <li
                 key={g.pointId}
-                className="rounded-lg border border-neutral-200 bg-white px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900"
+                className="rounded-2xl border-2 border-b-4 border-line bg-card px-4 py-3"
               >
-                <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+                <p className="text-sm font-bold text-ink">
                   {g.name}
                 </p>
                 {g.entries.map((e) => {
@@ -342,32 +342,32 @@ export function SubmitReadiness({
                   const key = answerInsertKey(g.pointId, e.text);
                   return (
                     <div key={key} className="mt-2">
-                      <p className="whitespace-pre-wrap text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                      <p className="whitespace-pre-wrap text-sm leading-relaxed text-muted">
                         <HighlightedAnswer text={e.text} span={e.span} />
                       </p>
                       {e.litLine && (
-                        <p className="mt-1 text-xs leading-relaxed text-neutral-500">{e.litLine}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">{e.litLine}</p>
                       )}
                       {answerNeedsEnglishReminder(e.text, draftValue, listedTexts) && (
-                        <p className="mt-1 text-xs leading-relaxed text-amber-700 dark:text-amber-400">{englishReminder}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-info-ink">{englishReminder}</p>
                       )}
                       <div className="mt-1.5 flex flex-wrap items-center gap-3">
                         <button
                           type="button"
                           onClick={() => insert(e.text, key)}
                           disabled={scanning}
-                          className="rounded-md border border-blue-200 px-2.5 py-1 text-xs font-medium text-blue-700 transition hover:bg-blue-50 disabled:opacity-50 dark:border-blue-900 dark:text-blue-400 dark:hover:bg-blue-950/40"
+                          className="btn btn-secondary"
                         >
                           {insertedKeys.includes(key) ? insertedNote : insertLabel}
                         </button>
                         <button
                           type="button"
                           onClick={() => copy(e.text, `c:${key}`)}
-                          className="text-xs text-neutral-500 underline-offset-2 hover:underline"
+                          className="text-sm text-muted underline-offset-2 hover:underline"
                         >
                           {copyEntryLabel}
                         </button>
-                        <span aria-live="polite" className="text-xs text-neutral-500">
+                        <span aria-live="polite" className="text-sm text-muted">
                           {copyNote(`c:${key}`)}
                         </span>
                       </div>
@@ -382,11 +382,11 @@ export function SubmitReadiness({
             <button
               type="button"
               onClick={() => copy(report.answers!.plainText, "c:all")}
-              className="text-xs text-neutral-500 underline-offset-2 hover:underline"
+              className="text-sm text-muted underline-offset-2 hover:underline"
             >
               {report.answers.copyLabel}
             </button>
-            <span aria-live="polite" className="text-xs text-neutral-500">
+            <span aria-live="polite" className="text-sm text-muted">
               {copyNote("c:all")}
             </span>
           </div>
@@ -396,33 +396,33 @@ export function SubmitReadiness({
       {/* zone ⑤ — open rows only, reader-perception lines */}
       {report.open.length > 0 && (
         <div className="mt-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
+          <p className="text-sm font-extrabold uppercase tracking-wide text-unc-ink">
             {openHeading}
           </p>
           <ul className="mt-2 space-y-2">
             {report.open.map((r) => (
               <li
                 key={r.pointId}
-                className="rounded-lg border border-amber-200 bg-amber-50/40 px-4 py-3 dark:border-amber-900 dark:bg-amber-950/20"
+                className="rounded-2xl border-2 border-b-4 border-line bg-unc-tint px-4 py-3"
               >
                 <div className="flex items-baseline gap-2">
-                  <span className="font-medium text-neutral-900 dark:text-neutral-100">
+                  <span className="font-bold text-ink">
                     {r.name}
                   </span>
-                  <span className="text-xs text-amber-700 dark:text-amber-400">
+                  <span className="text-sm text-unc-ink">
                     {r.statusLabel}
                   </span>
                 </div>
                 {r.perception && (
-                  <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
                     {r.perception}
                   </p>
                 )}
                 {r.readerLine && (
-                  <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{r.readerLine}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{r.readerLine}</p>
                 )}
                 {r.skippedNote && (
-                  <p className="mt-1 text-xs text-amber-600">{r.skippedNote}</p>
+                  <p className="mt-1 text-sm text-unc-ink">{r.skippedNote}</p>
                 )}
               </li>
             ))}

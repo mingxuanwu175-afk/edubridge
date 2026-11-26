@@ -40,16 +40,16 @@ export class ErrorBoundary extends Component<Props, State> {
     return (
       <main className="flex min-h-screen items-center justify-center p-6">
         <div className="max-w-md text-center">
-          <h1 className="text-xl font-semibold text-neutral-900 dark:text-neutral-50">
+          <h1 className="text-xl font-extrabold text-ink">
             {this.props.title}
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-neutral-500">
+          <p className="mt-2 text-sm leading-relaxed text-muted">
             {this.props.body}
           </p>
           <button
             type="button"
             onClick={this.handleRestart}
-            className="mt-5 inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+            className="mt-5 btn btn-primary"
           >
             {this.props.restartLabel}
           </button>

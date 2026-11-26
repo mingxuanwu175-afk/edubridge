@@ -22,8 +22,8 @@ interface Props {
 }
 
 const select =
-  "rounded-md border border-neutral-300 bg-white px-2 py-1 text-sm text-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200";
-const link = "text-sm text-blue-700 underline-offset-2 hover:underline dark:text-blue-400";
+  "field px-2 py-1 text-sm";
+const link = "text-sm text-link underline-offset-2 hover:underline";
 
 /**
  * The preview of where each page went, in the manner of a spreadsheet import: one line
@@ -43,40 +43,40 @@ export function PortfolioSortTable({ chrome, lang, strands, units, source, blank
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">{c.preview_heading}</h2>
-        <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{c.preview_note}</p>
+        <h2 className="text-base font-extrabold text-ink">{c.preview_heading}</h2>
+        <p className="mt-1 text-sm text-muted">{c.preview_note}</p>
       </div>
 
       {sortFailed && (
-        <p role="status" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <p role="status" className="rounded-xl bg-info-tint px-3 py-2 text-sm text-info-ink">
           {c.sort_failed}
         </p>
       )}
 
-      <ul className="space-y-1 rounded-lg border border-neutral-200 px-4 py-3 text-sm dark:border-neutral-800">
+      <ul className="space-y-1 rounded-2xl border-2 border-b-4 border-line px-4 py-3 text-sm">
         {summary.map(({ s, units: us }) => {
           const over = (texts[s.id] ?? "").length > s.charLimit;
           const note = !s.live ? c.not_live_note : !s.scanned ? c.not_checked_note : over ? fillTemplate(c.over_limit_template, { limit: s.charLimit.toLocaleString("en-US") }) : null;
           return (
             <li key={s.id}>
-              <span className="font-medium text-neutral-900 dark:text-neutral-100">
+              <span className="font-bold text-ink">
                 {fillTemplate(source === "pptx" ? c.summary_pages_template : c.summary_segments_template, { part: s.label[lang], pages: pageRanges(us.map((u) => u.page)) })}
               </span>
-              {note && <span className="ml-2 text-neutral-500">{note}</span>}
+              {note && <span className="ml-2 text-muted">{note}</span>}
             </li>
           );
         })}
         {unplaced > 0 && (
-          <li className="text-neutral-600 dark:text-neutral-400">{unplaced === 1 ? c.unassigned_one : fillTemplate(c.unassigned_template, { count: String(unplaced) })}</li>
+          <li className="text-muted">{unplaced === 1 ? c.unassigned_one : fillTemplate(c.unassigned_template, { count: String(unplaced) })}</li>
         )}
-        {blank > 0 && <li className="text-neutral-500">{fillTemplate(c.blank_skipped_template, { count: String(blank) })}</li>}
+        {blank > 0 && <li className="text-muted">{fillTemplate(c.blank_skipped_template, { count: String(blank) })}</li>}
         {images > 0 && (
-          <li className="text-neutral-500">{images === 1 ? chrome.pptx.images_note_one : fillTemplate(chrome.pptx.images_note_many, { images: String(images) })}</li>
+          <li className="text-muted">{images === 1 ? chrome.pptx.images_note_one : fillTemplate(chrome.pptx.images_note_many, { images: String(images) })}</li>
         )}
-        {source === "pptx" && <li className="text-neutral-500">{chrome.pptx.notes_not_read}</li>}
+        {source === "pptx" && <li className="text-muted">{chrome.pptx.notes_not_read}</li>}
       </ul>
 
-      <ul className="divide-y divide-neutral-200 rounded-lg border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+      <ul className="divide-y divide-line rounded-2xl border-2 border-b-4 border-line">
         {units.map((u) => {
           const picks = selectionOf(u);
           const fixed = u.kind !== "content";
@@ -85,13 +85,13 @@ export function PortfolioSortTable({ chrome, lang, strands, units, source, blank
           const rowNote =
             u.kind === "image_only" ? c.no_text_row : u.kind === "contents" ? c.contents_row : u.kind === "divider" ? c.divider_row : u.images > 0 ? fillTemplate(c.images_row_template, { images: String(u.images) }) : null;
           return (
-            <li key={u.id} className={`flex flex-wrap items-start gap-x-4 gap-y-2 px-3 py-2 ${yellow ? "bg-amber-50 dark:bg-amber-950/40" : ""} ${fixed ? "text-neutral-500" : ""}`}>
+            <li key={u.id} className={`flex flex-wrap items-start gap-x-4 gap-y-2 px-3 py-2 ${yellow ? "bg-info-tint" : ""} ${fixed ? "text-muted" : ""}`}>
               <div className="min-w-0 flex-1 min-w-[15rem]">
                 <p className="text-sm">
-                  <span className="font-medium text-neutral-800 dark:text-neutral-200">{fillTemplate(u.segment === null ? c.slide_label : c.segment_label, { n: pageNo(u) })}</span>{" "}
-                  <span className="break-words text-neutral-600 dark:text-neutral-400">{u.preview ?? chrome.pptx.slide_empty}</span>
+                  <span className="font-bold text-ink">{fillTemplate(u.segment === null ? c.slide_label : c.segment_label, { n: pageNo(u) })}</span>{" "}
+                  <span className="break-words text-muted">{u.preview ?? chrome.pptx.slide_empty}</span>
                 </p>
-                <p className="mt-0.5 text-xs text-neutral-500">{[how, rowNote].filter(Boolean).join(" · ")}</p>
+                <p className="mt-0.5 text-sm text-muted">{[how, rowNote].filter(Boolean).join(" · ")}</p>
               </div>
               {!fixed && (
                 <div className="flex flex-col items-start gap-1">

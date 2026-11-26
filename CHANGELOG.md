@@ -4,6 +4,17 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### A new look for the whole site (2026-11-26)
+
+Screenshots and checks: docs/restyle_walkthrough/
+
+- **One set of design tokens** in `app/globals.css`, light and dark, and components use only them. Thick rounded cards, buttons with a deeper bottom edge that sink 2px when pressed (not under reduced motion), a 3px focus ring on everything focusable.
+- **Colour has one job each:** green and yellow mark a checkpoint's status and nothing else; the four parts are blue, purple, rose and teal; the main button is blue. A test checks every text and background pair at 4.5:1 (3:1 for large text), light and dark.
+- **Nunito**, self-hosted through next/font: a student's browser sends nothing to Google. Chinese falls back to the system fonts.
+- **Home page as a path:** three columns on a wide screen (navigation, the path, the resume and portfolio cards), two and then one as the screen narrows. Each part has a banner that sticks to the top; each board is a round node stepping left and right; pressing a node opens a small pop-up with its progress and its link. The stop to pick up at carries a progress ring and a bubble with its action. Every word is an existing one.
+- **Board pages:** a segmented bar at the top, one segment per checkpoint, coloured as its row (hidden from screen readers; the checklist says it). Status marks are 20px.
+- Nothing about judging changed: no prompt, schema, merge, cache key, content file, route or storage key moved; recordings and prompt pins are byte for byte the same.
+
 ### Slide layout (2026-11-26)
 
 - **Measuring a deck's layout (F15, PRD 4.7):** where a board takes a .pptx, and on /portfolio, a button measures the chosen deck in the browser: text under 12 pt, low contrast (WCAG 2.2), text boxes running off the slide or on top of each other, picture-only slides with no title, many fonts, many text colours, crowded slides, long bullet lists, slides with many text boxes. It says what it measured, on which slide and why it can make reading harder; it never says how to change it. Values the file doesn't state, colours with transforms and text on pictures are not judged. Icons are not done: choosing an icon is choosing content.

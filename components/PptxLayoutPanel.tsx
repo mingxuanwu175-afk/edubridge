@@ -55,14 +55,14 @@ export function PptxLayoutPanel({ copy, file }: Props) {
   };
 
   const secondary =
-    "rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-50 disabled:opacity-40 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200";
-  const note = "mt-1 text-xs leading-relaxed text-neutral-500";
+    "btn btn-secondary";
+  const note = "mt-1 text-sm leading-relaxed text-muted";
   const showButton = state.kind === "idle" || state.kind === "running" || state.kind === "stale";
   const rows = state.kind === "done" ? layoutDisplay(state.findings, copy, lang) : [];
 
   return (
-    <section className="mt-3 rounded-lg border border-neutral-200 px-4 py-3 dark:border-neutral-800" aria-busy={state.kind === "running"}>
-      <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">{copy.heading}</p>
+    <section className="mt-3 rounded-2xl border-2 border-b-4 border-line px-4 py-3" aria-busy={state.kind === "running"}>
+      <p className="text-sm font-bold text-ink">{copy.heading}</p>
       {state.kind === "stale" && <p className={note}>{copy.stale}</p>}
       {showButton && (
         <>
@@ -72,7 +72,7 @@ export function PptxLayoutPanel({ copy, file }: Props) {
               {copy.button}
             </button>
             {state.kind === "running" && (
-              <span role="status" className="text-sm text-neutral-500">
+              <span role="status" className="text-sm text-muted">
                 {copy.running}
               </span>
             )}
@@ -80,7 +80,7 @@ export function PptxLayoutPanel({ copy, file }: Props) {
         </>
       )}
       {state.kind === "unreadable" && (
-        <p role="status" className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+        <p role="status" className="mt-1 text-sm leading-relaxed text-muted">
           {copy.unreadable}
         </p>
       )}
@@ -89,20 +89,20 @@ export function PptxLayoutPanel({ copy, file }: Props) {
           <p className={note}>{copy.intro}</p>
           <p className={note}>{copy.scope_note}</p>
           {rows.length === 0 ? (
-            <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{copy.none}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{copy.none}</p>
           ) : (
             <ul className="mt-2 space-y-3">
               {rows.map((r) => (
                 <li key={r.id}>
-                  <p className="text-sm font-medium text-neutral-800 dark:text-neutral-200">{r.label}</p>
-                  <p className="mt-0.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{r.why}</p>
+                  <p className="text-sm font-bold text-ink">{r.label}</p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-muted">{r.why}</p>
                   <ul className="mt-1 space-y-0.5">
                     {r.items.map((it, i) => (
-                      <li key={i} className="flex items-center gap-1.5 text-sm text-neutral-700 dark:text-neutral-300">
+                      <li key={i} className="flex items-center gap-1.5 text-sm text-muted">
                         <span aria-hidden="true">·</span>
                         <span>{it.text}</span>
                         {it.swatches?.map((h, k) => (
-                          <span key={k} aria-hidden="true" className="inline-block h-3 w-3 rounded-sm border border-neutral-300 dark:border-neutral-600" style={{ backgroundColor: h }} />
+                          <span key={k} aria-hidden="true" className="inline-block h-3 w-3 rounded-sm border border-line" style={{ backgroundColor: h }} />
                         ))}
                       </li>
                     ))}

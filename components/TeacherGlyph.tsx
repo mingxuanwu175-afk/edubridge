@@ -14,7 +14,7 @@ export function TeacherGlyph({ mark, label }: { mark: TeacherMark; label: string
         role="img"
         aria-label={label}
         title={label}
-        className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold leading-none text-white dark:bg-blue-500"
+        className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-teacher text-[10px] font-bold leading-none text-on-primary"
       >
         ✓
       </span>
@@ -26,7 +26,7 @@ export function TeacherGlyph({ mark, label }: { mark: TeacherMark; label: string
         role="img"
         aria-label={label}
         title={label}
-        className="mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 border-blue-600 dark:border-blue-400"
+        className="mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 border-teacher"
       />
     );
   }
@@ -35,7 +35,7 @@ export function TeacherGlyph({ mark, label }: { mark: TeacherMark; label: string
       role="img"
       aria-label={label}
       title={label}
-      className="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-2 border-dashed border-neutral-400 dark:border-neutral-500"
+      className="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-2 border-dashed border-miss"
     />
   );
 }

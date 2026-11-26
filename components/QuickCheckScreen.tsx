@@ -39,6 +39,7 @@ import { readSlideImages } from "@/lib/pptx-images";
 import type { PptxSlide } from "@/lib/pptx";
 import { ScanningStages } from "./ScanningStages";
 import { ProgressChecklist } from "./ProgressChecklist";
+import { SegmentBar } from "./SegmentBar";
 import { FixNextCard } from "./FixNextCard";
 import { lowInfoCard } from "@/lib/low-info";
 import { boardImageModel } from "@/lib/progress-image";
@@ -122,9 +123,11 @@ interface Props {
   /** A2 fix round 2, L1: the board's input cap (lib/limits.ts inputCharLimit), the same in both
    *  languages, for the text a scan reads; the site-wide one when not given */
   charLimit?: number;
+  /** the restyle order v1: how many segments the bar at the top draws before a scan */
+  checkpointCount?: number;
 }
 
-export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, charLimit: boardLimit }: Props) {
+export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, charLimit: boardLimit, checkpointCount = 0 }: Props) {
   const { state, sessionChecked, view, active, confirmation, revisePrompt, dispatch, scan, sendStarterAnswer, submitAnswer, submitTeacherAnswer, reset } = useQuickCheck(
     criterionId,
     // A2 fix round 2, L1: the board's cap, for the text a scan reads (the same in both languages)
@@ -347,13 +350,14 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
       body={ui.errors.body}
       restartLabel={ui.errors.restart_button}
     >
-    <div className="mx-auto w-full max-w-2xl px-6 py-10">
-      <header className="flex items-start justify-between gap-4">
+    <div lang={state.lang} className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-10">
+      <SegmentBar rows={view ? view.rows : null} count={checkpointCount} />
+      <header className="mt-6 flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
+          <h1 className="text-[28px] font-black leading-tight text-ink sm:text-3xl">
             {title}
           </h1>
-          <p className="mt-1 text-sm leading-relaxed text-neutral-500">{subtitle}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted">{subtitle}</p>
           <BoardPicker copy={ui.board} boards={boards} current={board} lang={state.lang} partsNote={partsNote ?? null} portfolioLabel={ui.portfolio.entry_link} homeLabel={ui.home.back_link} explainLabel={ui.explain.picker_link} />
         </div>
         {/* W1: a pure client re-render — both languages are already in state,
@@ -372,7 +376,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
             const title = tabTitleFor(chrome, next);
             if (title) document.title = title;
           }}
-          className="shrink-0 text-sm text-neutral-500 underline-offset-2 hover:underline"
+          className="btn btn-secondary shrink-0"
         >
           {state.lang === "zh" ? "English" : "中文"}
         </button>
@@ -475,7 +479,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
             {errorText && state.phase === "reviewing" && (
               <div
                 role="alert"
-                className="rounded-lg border border-red-200 bg-red-50/70 px-4 py-3 text-sm leading-relaxed text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
+                className="rounded-2xl border-2 border-b-4 border-danger-line bg-danger-tint px-4 py-3 text-sm leading-relaxed text-danger-ink"
               >
                 {errorText}
               </div>
@@ -487,11 +491,11 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
               />
             )}
             {view.mode === "low_information" && (
-              <div className="rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm dark:border-neutral-800 dark:bg-neutral-900">
-                <p className="font-medium text-neutral-900 dark:text-neutral-100">
+              <div className="rounded-2xl border-2 border-b-4 border-line bg-field px-4 py-3 text-sm">
+                <p className="font-bold text-ink">
                   {ui.low_information.title}
                 </p>
-                <p className="mt-0.5 leading-relaxed text-neutral-600 dark:text-neutral-400">
+                <p className="mt-0.5 leading-relaxed text-muted">
                   {starter?.variant === "ask"
                     ? ui.low_information.body_one_question
                     : starter?.variant === "after"
@@ -574,16 +578,16 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                 }}
               />
             ) : activeParked && active.priority ? (
-              <section className="rounded-xl border-2 border-neutral-300 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900">
-                <p className="font-semibold text-neutral-900 dark:text-neutral-100">
+              <section className="card p-5">
+                <p className="font-extrabold text-ink">
                   {active.priority.name}
                 </p>
                 {parkedReason && (
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
                     {parkedReason}
                   </p>
                 )}
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   {ui.parked.body}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -597,29 +601,29 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                         why: active.priority.why,
                       })
                     }
-                    className="inline-flex items-center rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-50 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                    className="btn btn-secondary"
                   >
                     {ui.parked.skip_button}
                   </button>
                   <button
                     type="button"
                     onClick={openSummary}
-                    className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+                    className="btn btn-primary"
                   >
                     {ui.parked.summary_button}
                   </button>
                 </div>
               </section>
             ) : state.phase === "revise" ? (
-              <section className="rounded-xl border-2 border-neutral-300 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900">
-                <p className="font-semibold text-neutral-900 dark:text-neutral-100">
+              <section className="card p-5">
+                <p className="font-extrabold text-ink">
                   {ui.revise.heading}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   {revisePrompt ?? ui.revise.generic_body}
                 </p>
                 {openNote && (
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{openNote}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{openNote}</p>
                 )}
                 {/* Batch 0 item 2: the question ladder is real (a miss queues a
                     sharper question) but was invisible — say so, and lead with
@@ -627,7 +631,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                     item 11: after a "still missing" hint the next card is this
                     same question, and the note and button say so. */}
                 {reviseCard.note && (
-                  <p className="mt-2 text-xs leading-relaxed text-neutral-400">
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
                     {reviseCard.note}
                   </p>
                 )}
@@ -638,7 +642,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                       setStudentMoved(true);
                       dispatch({ type: "ACK_REVISE" });
                     }}
-                    className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+                    className="btn btn-primary"
                   >
                     {reviseCard.button}
                   </button>
@@ -649,7 +653,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                       dispatch({ type: "ACK_REVISE" });
                       dispatch({ type: "EDIT_DRAFT" });
                     }}
-                    className="text-sm text-neutral-600 underline-offset-2 hover:underline dark:text-neutral-400"
+                    className="text-sm text-muted underline-offset-2 hover:underline"
                   >
                     {ui.revise.action}
                   </button>
@@ -802,7 +806,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
 
             {/* A2 fix round 2, V2: a line of the scanned draft stands for a picture */}
             {!inSummary && pointerNotice(pointerTemplate, state.scannedText) && (
-              <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm leading-relaxed text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+              <p className="rounded-xl bg-info-tint px-3 py-2 text-sm leading-relaxed text-info-ink">
                 {pointerNotice(pointerTemplate, state.scannedText)}
               </p>
             )}
@@ -849,8 +853,8 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                       grouped.byRow[pointId] ? teacherBlock(grouped.byRow[pointId]) : null,
                     teacherTrailing:
                       grouped.wholePiece.length > 0 ? (
-                        <li className="rounded-lg border border-neutral-200 bg-white px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900">
-                          <p className="font-medium text-neutral-900 dark:text-neutral-100">{ui.teacher.whole_piece}</p>
+                        <li className="rounded-2xl border-2 border-b-4 border-line bg-card px-4 py-3">
+                          <p className="font-bold text-ink">{ui.teacher.whole_piece}</p>
                           {teacherBlock(grouped.wholePiece)}
                         </li>
                       ) : null,
@@ -860,15 +864,15 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
             )}
 
             {!inSummary && (
-              <div className="border-t border-neutral-200 pt-4 dark:border-neutral-800">
+              <div className="border-t border-line pt-4">
                 <div className="flex flex-wrap items-center gap-4">
                   <button
                     type="button"
                     onClick={openSummary}
                     className={
                       totalAttempts >= 5
-                        ? "inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
-                        : "text-sm font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+                        ? "btn btn-primary"
+                        : "text-sm font-bold text-link underline-offset-2 hover:underline"
                     }
                   >
                     {ui.submit.entry_button}
@@ -876,7 +880,7 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                   <button
                     type="button"
                     onClick={startOver}
-                    className="text-sm text-neutral-400 underline-offset-2 hover:underline"
+                    className="text-sm text-muted underline-offset-2 hover:underline"
                   >
                     {ui.checklist.start_over}
                   </button>
@@ -884,10 +888,10 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
                 {/* S2-P1 §2: both buttons were unlabelled jumps. Summary did not
                     say what was behind it, and Start over destroys the draft and
                     every answer with no warning at all. */}
-                <p className="mt-1.5 text-xs leading-relaxed text-neutral-500">
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
                   {summaryHas ? ui.submit[entryNoteKey(summaryHas)] : ui.submit.entry_note}
                 </p>
-                <p className="mt-0.5 text-xs leading-relaxed text-neutral-400">
+                <p className="mt-0.5 text-sm leading-relaxed text-muted">
                   {ui.checklist.start_over_note}
                 </p>
                 {/* F10 (PRD 4.4): the checklist as a picture, drawn in this browser */}
@@ -935,10 +939,10 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
         />
       )}
 
-      <footer className="mt-12 space-y-1.5 border-t border-neutral-200 pt-4 dark:border-neutral-800">
-        <p className="text-xs leading-relaxed text-neutral-400">{teacherCopy && basedOnTeacher ? basedOnTeacher : basedOn}</p>
+      <footer className="mt-12 space-y-1.5 border-t border-line pt-4">
+        <p className="text-sm leading-relaxed text-muted">{teacherCopy && basedOnTeacher ? basedOnTeacher : basedOn}</p>
         {/* P6: strand-i / task-brief detail folds away instead of leading */}
-        <details className="text-xs leading-relaxed text-neutral-400">
+        <details className="text-sm leading-relaxed text-muted">
           <summary className="cursor-pointer select-none underline-offset-2 hover:underline">
             {ui.footer.about_standards_label}
           </summary>
@@ -946,9 +950,9 @@ export function QuickCheckScreen({ criterionId, contentVersion, lang, chrome, ch
           {teacherCopy && provenanceTeacher && <p className="mt-1">{provenanceTeacher}</p>}
           {evidenceNote && <p className="mt-1">{evidenceNote}</p>}
         </details>
-        <p className="text-xs leading-relaxed text-neutral-400">{ui.footer.session_note}</p>
+        <p className="text-sm leading-relaxed text-muted">{ui.footer.session_note}</p>
         {/* F11: the pictures' line beside the footer's, only where pictures can be sent */}
-        {images && <p className="text-xs leading-relaxed text-neutral-400">{images.copy.send_note}</p>}
+        {images && <p className="text-sm leading-relaxed text-muted">{images.copy.send_note}</p>}
       </footer>
     </div>
     </ErrorBoundary>

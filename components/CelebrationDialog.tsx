@@ -80,20 +80,20 @@ export function CelebrationDialog({ title, body, closeLabel, onClose, returnFocu
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={bodyId}
-        className="confirm-pop relative w-full max-w-sm rounded-2xl border border-neutral-200 bg-white px-6 pb-7 pt-9 text-center shadow-xl dark:border-neutral-700 dark:bg-neutral-900"
+        className="confirm-pop relative w-full max-w-sm card px-6 pb-7 pt-9 text-center shadow-xl"
       >
         <button
           ref={closeRef}
           type="button"
           aria-label={closeLabel}
           onClick={onClose}
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-xl leading-none text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-xl leading-none text-muted transition hover:bg-field hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           <span aria-hidden="true">×</span>
         </button>
 
         <div className="relative mx-auto flex h-24 w-24 items-center justify-center">
-          <span className="absolute inset-0 rounded-full bg-amber-100 dark:bg-amber-400/15" aria-hidden="true" />
+          <span className="absolute inset-0 rounded-full bg-unc-tint" aria-hidden="true" />
           <svg className="celebrate-trophy relative h-16 w-16" viewBox="0 0 64 64" aria-hidden="true">
             <defs>
               <linearGradient id={gold} x1="0" y1="0" x2="1" y2="1">
@@ -112,10 +112,10 @@ export function CelebrationDialog({ title, body, closeLabel, onClose, returnFocu
           </svg>
         </div>
 
-        <h2 id={titleId} className="mt-4 text-xl font-semibold text-neutral-900 dark:text-neutral-50">
+        <h2 id={titleId} className="mt-4 text-xl font-extrabold text-ink">
           {title}
         </h2>
-        <p id={bodyId} className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+        <p id={bodyId} className="mt-2 text-sm leading-relaxed text-muted">
           {body}
         </p>
       </div>

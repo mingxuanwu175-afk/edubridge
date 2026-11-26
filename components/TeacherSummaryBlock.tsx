@@ -38,27 +38,27 @@ export function TeacherSummaryBlock({
   onCopy: (text: string, key: string) => void;
 }) {
   return (
-    <div className="mt-8 border-t border-neutral-200 pt-5 dark:border-neutral-800">
-      <p className="text-xs font-semibold uppercase tracking-wide text-blue-800 dark:text-blue-300">{data.heading}</p>
+    <div className="mt-8 border-t border-line pt-5">
+      <p className="text-sm font-extrabold uppercase tracking-wide text-link">{data.heading}</p>
       {data.line !== null ? (
-        <p className="mt-1 text-sm leading-relaxed text-neutral-500">{data.line}</p>
+        <p className="mt-1 text-sm leading-relaxed text-muted">{data.line}</p>
       ) : (
         <ul className="mt-3 space-y-2">
           {data.items.map((item) => (
             <li key={item.id} className="flex items-start gap-2">
               <TeacherGlyph mark={item.mark} label={item.markLabel} />
-              <div className="min-w-0 flex-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <div className="min-w-0 flex-1 text-sm leading-relaxed text-muted">
                 <span>{item.label}</span>
-                {item.mark === "dashed" && <span className="ml-2 text-xs text-neutral-500">{data.checkYourself}</span>}
+                {item.mark === "dashed" && <span className="ml-2 text-sm text-muted">{data.checkYourself}</span>}
                 {item.answers.map((a) => {
                   const key = `teacher:${item.id}:${a.key}`;
                   return (
                     <div key={key} className="mt-1.5">
-                      <p className="whitespace-pre-wrap text-neutral-700 dark:text-neutral-300">
+                      <p className="whitespace-pre-wrap text-muted">
                         <HighlightedAnswer text={a.text} span={a.span} tone="blue" />
                       </p>
                       {answerNeedsEnglishReminder(a.text, draftValue) && (
-                        <p className="mt-1 text-xs leading-relaxed text-amber-700 dark:text-amber-400">
+                        <p className="mt-1 text-sm leading-relaxed text-info-ink">
                           {englishReminder}
                         </p>
                       )}
@@ -67,18 +67,18 @@ export function TeacherSummaryBlock({
                           type="button"
                           onClick={() => onInsert(a.text, key)}
                           disabled={disabled}
-                          className="rounded-md border border-blue-200 px-2.5 py-1 text-xs font-medium text-blue-700 transition hover:bg-blue-50 disabled:opacity-50 dark:border-blue-900 dark:text-blue-400 dark:hover:bg-blue-950/40"
+                          className="btn btn-secondary"
                         >
                           {insertedKeys.includes(key) ? insertedNote : insertLabel}
                         </button>
                         <button
                           type="button"
                           onClick={() => onCopy(a.text, `c:${key}`)}
-                          className="text-xs text-neutral-500 underline-offset-2 hover:underline"
+                          className="text-sm text-muted underline-offset-2 hover:underline"
                         >
                           {copyLabel}
                         </button>
-                        <span aria-live="polite" className="text-xs text-neutral-500">
+                        <span aria-live="polite" className="text-sm text-muted">
                           {copyNote(`c:${key}`)}
                         </span>
                       </div>

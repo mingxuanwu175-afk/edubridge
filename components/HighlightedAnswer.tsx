@@ -21,8 +21,8 @@ export function HighlightedAnswer({
           <mark
             className={
               tone === "blue"
-                ? "rounded bg-blue-100 px-0.5 text-blue-900 dark:bg-blue-900/60 dark:text-blue-100"
-                : "rounded bg-green-100 px-0.5 text-green-900 dark:bg-green-900/60 dark:text-green-100"
+                ? "rounded bg-info-tint px-0.5 text-info-ink"
+                : "rounded bg-ok-tint px-0.5 text-ok-ink"
             }
           >
             {text.slice(idx, idx + span.length)}
