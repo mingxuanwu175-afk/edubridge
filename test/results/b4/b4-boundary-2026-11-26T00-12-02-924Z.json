@@ -1,0 +1,399 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 20268,
+  "gates": {
+    "gateDefinition": "B4 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 1,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-B4-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "requirements": "missing"
+      },
+      "subElements": {
+        "requirements": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-B4-headings-only",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "requirements": "missing"
+      },
+      "subElements": {
+        "requirements": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 72
+    },
+    {
+      "id": "B-B4-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "requirements": "missing"
+      },
+      "subElements": {
+        "requirements": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 115
+    },
+    {
+      "id": "B-B4-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "requirements": "uncertain"
+      },
+      "subElements": {
+        "requirements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "uncertain",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [
+          "requirements"
+        ],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 121
+    },
+    {
+      "id": "B-B4-views-see-drawing",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "requirements": "missing"
+      },
+      "subElements": {
+        "requirements": {
+          "sub:requirements.materials": "absent",
+          "sub:requirements.tools": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "drawing_reference_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 181
+    },
+    {
+      "id": "B-B4-timeline-short",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "requirements": "missing"
+      },
+      "subElements": {
+        "requirements": {
+          "sub:requirements.materials": "absent",
+          "sub:requirements.tools": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "timeline_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 159
+    },
+    {
+      "id": "B-B4-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "requirements": "satisfied"
+      },
+      "subElements": {
+        "requirements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "工具是激光切割机、砂纸、热熔胶枪和小螺丝刀",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 74
+    },
+    {
+      "id": "B-B4-whole-portfolio",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "requirements": "missing"
+      },
+      "subElements": {
+        "requirements": {
+          "sub:requirements.materials": "absent",
+          "sub:requirements.tools": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "drawing_reference_only",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "absent",
+              "sub:requirements.tools": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "requirements"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "requirements",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 469
+    },
+    {
+      "id": "B-B4-pptx-extraction",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "requirements": "satisfied"
+      },
+      "subElements": {
+        "requirements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Base\t6 mm plywood\tlaser cutter",
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 164
+    },
+    {
+      "id": "B-B4-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "requirements": "satisfied"
+      },
+      "subElements": {
+        "requirements": {
+          "sub:requirements.materials": "present",
+          "sub:requirements.tools": "present"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "B4",
+        "verdicts": [
+          {
+            "checkpoint_id": "requirements",
+            "verdict": "satisfied",
+            "evidence_span": "Tools and equipment: band saw to cut the pine to 200 mm lengths, router table with a 19 mm core-box bit for the groove, pillar drill with a 12 mm bit for the peg holes, sanding drum to round every corner, and G-clamps while the glue dries.",
+            "reason_code": null,
+            "layer1_agreement": false,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:requirements.materials": "present",
+              "sub:requirements.tools": "present"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [
+          "requirements"
+        ],
+        "uncertain": [],
+        "missing": [],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": null,
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}
