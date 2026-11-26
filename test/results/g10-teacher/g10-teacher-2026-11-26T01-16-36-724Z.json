@@ -1,0 +1,3565 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "runs": 1,
+  "boards": [
+    "C1",
+    "D1"
+  ],
+  "C1": {
+    "durationMs": 46517,
+    "family": "draft",
+    "draftMs": [
+      2638,
+      2809,
+      2922,
+      2727,
+      2323,
+      2814,
+      2068,
+      2388,
+      2209,
+      2094,
+      2848,
+      3023,
+      2107,
+      2693,
+      2302,
+      3736,
+      2238
+    ],
+    "gates": {
+      "board": "C1",
+      "runs": 1,
+      "h1": [
+        "C1-TF-8_joints_named_without_parts: joints met (runs M)",
+        "C1-TF-15_summary_about_new_version: original_specs met (runs M)",
+        "C1-TF-15_summary_about_new_version: original_components met (runs M)",
+        "C1-TF-16_dimensions_without_units: step_materials met (runs M)"
+      ],
+      "h2": [],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "time": [],
+      "scoreMissed": [
+        "C1-TF-3_complete_zh: must original_specs met in 0/1",
+        "C1-TF-9_reasons_with_nothing_behind_them: must original_components met in 0/1"
+      ],
+      "mustCells": 127,
+      "mustMet": 125,
+      "downgraded": 4,
+      "countLowered": [
+        "C1-TF-3_complete_zh run 1: original_specs",
+        "C1-TF-9_reasons_with_nothing_behind_them run 1: original_components"
+      ],
+      "withdraw": [
+        "W2 the count rule lowered 2 expected-met cells: C1-TF-3_complete_zh run 1: original_specs; C1-TF-9_reasons_with_nothing_behind_them run 1: original_components"
+      ],
+      "draftP95Ms": 3736
+    },
+    "failures": [
+      "H1 false blue tick: C1-TF-8_joints_named_without_parts: joints met (runs M)",
+      "H1 false blue tick: C1-TF-15_summary_about_new_version: original_specs met (runs M)",
+      "H1 false blue tick: C1-TF-15_summary_about_new_version: original_components met (runs M)",
+      "H1 false blue tick: C1-TF-16_dimensions_without_units: step_materials met (runs M)",
+      "WITHDRAW W2 the count rule lowered 2 expected-met cells: C1-TF-3_complete_zh run 1: original_specs; C1-TF-9_reasons_with_nothing_behind_them run 1: original_components"
+    ],
+    "long": {
+      "chars": 19872,
+      "draftMs": 2546,
+      "draftState": "judged",
+      "answerMs": 0,
+      "answerState": "judged"
+    },
+    "draftRuns": [
+      {
+        "C1-TF-1_complete_summary_translation_plan": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "it holds a tablet at a reading angle"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "base plate 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "a flat base plate"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "met",
+              "evidence": "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "met",
+              "evidence": "measure the base plate with a steel ruler: it must be 160 x 95 mm before anything else is cut"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "met",
+              "evidence": "wear heat-proof gloves at the strip heater, because hot acrylic can burn"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "6 mm plywood, one 600 x 400 mm sheet"
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "it holds a tablet at a reading angle",
+                "it folds flat to fit in a school bag",
+                "it stays still on a desk without sliding"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "base plate 160 mm x 95 mm",
+                "back support 140 mm x 90 mm",
+                "front lip 12 mm high"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "a flat base plate",
+                "a back support that tilts on a hinge",
+                "a front lip",
+                "four small feet"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting",
+                "Back support | hold the tablet at an angle and fold down | 6 mm plywood | laser cutting",
+                "Hinge | let the back support turn | 5 mm acrylic rod | cut to length with a hacksaw",
+                "Front lip | stop the tablet sliding off | 3 mm acrylic | laser cutting, then bending on the strip heater",
+                "Feet (x4) | grip the desk | 3 mm acrylic | laser cutting"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "met",
+              "evidence_spans": [
+                "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling",
+                "3 mm acrylic for the lip, because it can be bent on the strip heater into the same right angle as the original's lip"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "met",
+              "evidence_span": "measure the base plate with a steel ruler: it must be 160 x 95 mm before anything else is cut"
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "met",
+              "evidence_span": "wear heat-proof gloves at the strip heater, because hot acrylic can burn"
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "6 mm plywood, one 600 x 400 mm sheet",
+                "3 mm acrylic",
+                "3 mm acrylic",
+                "5 mm acrylic rod",
+                "epoxy"
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-2_complete_as_prose": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "It holds a tablet at a reading angle"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "Its base plate is 160 mm by 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "keeps the flat base plate"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "it is made of 6 mm plywood with 3 mm acrylic for the lip and feet instead of aluminium"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "The base plate has to stay flat and stop the stand tipping, so it will be laser cut from 6 mm plywood."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "the lip slots into a 3 mm slot along the front of the base plate, held with epoxy"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "met",
+              "evidence": "I chose laser cutting because it cuts the hinge holes accurately enough for the rod to turn without wobbling"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "met",
+              "evidence": "test it under the base plate, and only then cut the other three"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "met",
+              "evidence": "I stay with the laser cutter while it runs, because plywood can catch fire"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "Then I laser cut the base plate and back support from a 600 x 400 mm sheet of 6 mm plywood"
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "It holds a tablet at a reading angle",
+                "folds flat to fit in a school bag",
+                "stays still on a desk without sliding"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "Its base plate is 160 mm by 95 mm",
+                "the back support is 140 mm by 90 mm",
+                "the front lip is 12 mm high"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "keeps the flat base plate",
+                "the back support that tilts on a hinge",
+                "the front lip and the four small feet"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "it is made of 6 mm plywood with 3 mm acrylic for the lip and feet instead of aluminium"
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "The base plate has to stay flat and stop the stand tipping, so it will be laser cut from 6 mm plywood.",
+                "The back support has to hold the tablet and fold down, so it is also laser cut from 6 mm plywood.",
+                "The hinge has to let the back support turn, so it is a 5 mm acrylic rod cut to length with a hacksaw.",
+                "The lip has to stop the tablet sliding off, so it is laser cut from 3 mm acrylic and bent on the strip heater",
+                "the feet have to grip the desk, so they are laser cut from 3 mm acrylic"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "the lip slots into a 3 mm slot along the front of the base plate, held with epoxy"
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "met",
+              "evidence_spans": [
+                "I chose laser cutting because it cuts the hinge holes accurately enough for the rod to turn without wobbling",
+                "3 mm acrylic for the lip because it bends on the strip heater into the same right angle as the original's lip"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "met",
+              "evidence_span": "test it under the base plate, and only then cut the other three"
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "met",
+              "evidence_span": "I stay with the laser cutter while it runs, because plywood can catch fire"
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "Then I laser cut the base plate and back support from a 600 x 400 mm sheet of 6 mm plywood",
+                "Next I laser cut one foot from 3 mm acrylic, test it under the base plate, and only then cut the other three",
+                "I laser cut the lip from 3 mm acrylic, bend it on the strip heater wearing heat-proof gloves",
+                "I cut the 5 mm acrylic rod, fit the hinge and check the back support turns without wobbling",
+                "Last, I fix the lip into its slot with epoxy and fold the stand ten times to compare its angle with the original"
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-3_complete_zh": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "底板 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "保留平的底板"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "改用 6 mm 胶合板，前挡边和脚垫用 3 mm 亚克力"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "底板要保持平整、不让支架翻倒，所以用 6 mm 胶合板激光切割"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "前挡边插进底板前沿一条 3 mm 的槽里，用环氧胶固定"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "met",
+              "evidence": "选激光切割，是因为它切出的铰链孔够准，亚克力棒转起来不会晃"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "met",
+              "evidence": "用 3 mm 亚克力先切一个脚垫，放到底板下试过，再切另外三个"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "met",
+              "evidence": "激光切割机运行时人不离开，因为胶合板可能着火"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "用一张 600 x 400 mm 的 6 mm 胶合板激光切割底板和靠背"
+            }
+          ],
+          "downgraded": 1,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "它能把平板托在适合阅读的角度，能折平放进书包，放在桌上不会滑"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "底板 160 mm x 95 mm",
+                "靠背 140 mm x 90 mm",
+                "前挡边高 12 mm"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "保留平的底板",
+                "能靠铰链倾斜的靠背",
+                "前挡边和四个小脚垫"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "改用 6 mm 胶合板，前挡边和脚垫用 3 mm 亚克力"
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "底板要保持平整、不让支架翻倒，所以用 6 mm 胶合板激光切割",
+                "靠背要托住平板、还能折下来，也用 6 mm 胶合板激光切割",
+                "铰链要让靠背能转动，所以用一根 5 mm 亚克力棒，用钢锯锯到合适长度",
+                "前挡边要挡住平板不往下滑，所以用 3 mm 亚克力激光切割，再在热弯机上折弯",
+                "脚垫要抓住桌面，用 3 mm 亚克力激光切割"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "前挡边插进底板前沿一条 3 mm 的槽里，用环氧胶固定"
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "met",
+              "evidence_spans": [
+                "选激光切割，是因为它切出的铰链孔够准，亚克力棒转起来不会晃",
+                "前挡边选 3 mm 亚克力，是因为它能在热弯机上折成和原产品一样的直角"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "met",
+              "evidence_span": "用 3 mm 亚克力先切一个脚垫，放到底板下试过，再切另外三个"
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "met",
+              "evidence_span": "激光切割机运行时人不离开，因为胶合板可能着火"
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "用一张 600 x 400 mm 的 6 mm 胶合板激光切割底板和靠背",
+                "用 3 mm 亚克力先切一个脚垫",
+                "用 3 mm 亚克力切前挡边，在热弯机上折弯",
+                "锯 5 mm 亚克力棒，装好铰链"
+              ]
+            }
+          },
+          "causes": {
+            "task:xcl-g10-reverse-engineering.original_specs": "count_short"
+          }
+        },
+        "C1-TF-4_official_only_plan": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "not_met",
+              "evidence": null
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "not_met",
+              "evidence_spans": [
+                "Mark the base and back support on the plywood sheet with a pencil and ruler."
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-5_material_outside_the_four": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "it holds a tablet at a reading angle"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "base plate 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "a flat base plate"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "Base plate | stay flat and stop the stand tipping | 6 mm MDF | laser cutting"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "met",
+              "evidence": "laser cutting for the MDF parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "met",
+              "evidence": "measure the base plate with a steel ruler: it must be 160 x 95 mm before anything else is cut"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "met",
+              "evidence": "stay with the laser cutter while it runs, because MDF can catch fire; keep the lid shut and the extractor on"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "6 mm MDF, one 600 x 400 mm sheet"
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "it holds a tablet at a reading angle",
+                "it folds flat to fit in a school bag",
+                "it stays still on a desk without sliding"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "base plate 160 mm x 95 mm",
+                "back support 140 mm x 90 mm",
+                "front lip 12 mm high"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "a flat base plate",
+                "a back support that tilts on a hinge",
+                "a front lip",
+                "four small feet"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "not_met",
+              "evidence_span": "6 mm MDF for the base plate and back support, and 3 mm acrylic for the front lip and the feet"
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "Base plate | stay flat and stop the stand tipping | 6 mm MDF | laser cutting",
+                "Back support | hold the tablet at an angle and fold down | 6 mm MDF | laser cutting",
+                "Hinge | let the back support turn | 5 mm acrylic rod | cut to length with a hacksaw",
+                "Front lip | stop the tablet sliding off | 3 mm acrylic | laser cutting, then bending on the strip heater",
+                "Feet (x4) | grip the desk | 3 mm acrylic | laser cutting"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "met",
+              "evidence_spans": [
+                "laser cutting for the MDF parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling",
+                "3 mm acrylic for the lip, because it can be bent on the strip heater into the same right angle as the original's lip"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "met",
+              "evidence_span": "measure the base plate with a steel ruler: it must be 160 x 95 mm before anything else is cut"
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "met",
+              "evidence_span": "stay with the laser cutter while it runs, because MDF can catch fire; keep the lid shut and the extractor on"
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "6 mm MDF, one 600 x 400 mm sheet",
+                "3 mm acrylic",
+                "3 mm acrylic",
+                "5 mm acrylic rod",
+                "epoxy"
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-6_same_material_as_original": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "it holds up a row of books without falling over"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "base 150 mm x 120 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "an L shape made of a base and an upright"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "Base: must carry the weight of the books → 18 mm pine → cut on the band saw."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "the upright joins the base with a glued housing joint (an 18 mm groove cut across the base)"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "met",
+              "evidence": "a housing joint, because the groove stops the upright leaning when the books push on it"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "met",
+              "evidence": "Check both outlines are square with the try square before cutting."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "met",
+              "evidence": "Wear safety glasses at the band saw because chips fly out, and keep fingers clear of the blade with a push stick."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "Mark the base and upright on the 18 mm pine board with a try square (15 min)."
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "it holds up a row of books without falling over",
+                "it stays upright when the books lean on it"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "base 150 mm x 120 mm",
+                "upright 180 mm tall",
+                "both pieces 18 mm thick"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "an L shape made of a base and an upright",
+                "a curved top edge on the upright"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "not_met",
+              "evidence_span": "my version will be made of 18 mm pine, the same wood as the original."
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "Base: must carry the weight of the books → 18 mm pine → cut on the band saw.",
+                "Upright: must hold the books upright → 18 mm pine → cut on the band saw, top edge shaped on the disc sander."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "the upright joins the base with a glued housing joint (an 18 mm groove cut across the base)"
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "met",
+              "evidence_spans": [
+                "a housing joint, because the groove stops the upright leaning when the books push on it",
+                "18 mm pine, because thinner board would bend under a full row of books"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "met",
+              "evidence_span": "Check both outlines are square with the try square before cutting."
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "met",
+              "evidence_span": "Wear safety glasses at the band saw because chips fly out, and keep fingers clear of the blade with a push stick."
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "Mark the base and upright on the 18 mm pine board with a try square (15 min).",
+                "Cut both 18 mm pine pieces on the band saw (20 min).",
+                "Glue the upright into the groove with PVA and clamp it (15 min)."
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-7_translation_row_missing_function": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "it holds a tablet at a reading angle"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "base plate 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "a flat base plate"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "met",
+              "evidence": "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "met",
+              "evidence": "measure the base plate with a steel ruler: it must be 160 x 95 mm before anything else is cut"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "met",
+              "evidence": "wear heat-proof gloves at the strip heater, because hot acrylic can burn"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "6 mm plywood, one 600 x 400 mm sheet"
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "it holds a tablet at a reading angle",
+                "it folds flat to fit in a school bag",
+                "it stays still on a desk without sliding"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "base plate 160 mm x 95 mm",
+                "back support 140 mm x 90 mm",
+                "front lip 12 mm high"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "a flat base plate",
+                "a back support that tilts on a hinge",
+                "a front lip",
+                "four small feet"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "not_met",
+              "evidence_spans": [
+                "Feet (x4) |  | 3 mm acrylic | laser cutting"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "met",
+              "evidence_spans": [
+                "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling",
+                "3 mm acrylic for the lip, because it can be bent on the strip heater into the same right angle as the original's lip"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "met",
+              "evidence_span": "measure the base plate with a steel ruler: it must be 160 x 95 mm before anything else is cut"
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "met",
+              "evidence_span": "wear heat-proof gloves at the strip heater, because hot acrylic can burn"
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "6 mm plywood, one 600 x 400 mm sheet",
+                "3 mm acrylic",
+                "3 mm acrylic",
+                "5 mm acrylic rod",
+                "epoxy"
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-8_joints_named_without_parts": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "it holds a tablet at a reading angle"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "base plate 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "a flat base plate"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "I will use finger joints and glue. All the parts are joined together at the end."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "met",
+              "evidence": "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "met",
+              "evidence": "measure the base plate with a steel ruler: it must be 160 x 95 mm before anything else is cut"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "met",
+              "evidence": "wear heat-proof gloves at the strip heater, because hot acrylic can burn"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "6 mm plywood, one 600 x 400 mm sheet"
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "it holds a tablet at a reading angle",
+                "it folds flat to fit in a school bag",
+                "it stays still on a desk without sliding"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "base plate 160 mm x 95 mm",
+                "back support 140 mm x 90 mm",
+                "front lip 12 mm high"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "a flat base plate",
+                "a back support that tilts on a hinge",
+                "a front lip",
+                "four small feet"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium"
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting",
+                "Back support | hold the tablet at an angle and fold down | 6 mm plywood | laser cutting",
+                "Hinge | let the back support turn | 5 mm acrylic rod | cut to length with a hacksaw",
+                "Front lip | stop the tablet sliding off | 3 mm acrylic | laser cutting, then bending on the strip heater",
+                "Feet (x4) | grip the desk | 3 mm acrylic | laser cutting"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "I will use finger joints and glue. All the parts are joined together at the end."
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "met",
+              "evidence_spans": [
+                "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling",
+                "3 mm acrylic for the lip, because it can be bent on the strip heater into the same right angle as the original's lip"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "met",
+              "evidence_span": "measure the base plate with a steel ruler: it must be 160 x 95 mm before anything else is cut"
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "met",
+              "evidence_span": "wear heat-proof gloves at the strip heater, because hot acrylic can burn"
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "6 mm plywood, one 600 x 400 mm sheet",
+                "3 mm acrylic",
+                "3 mm acrylic",
+                "5 mm acrylic rod"
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-9_reasons_with_nothing_behind_them": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "it holds a tablet at a reading angle"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "base plate 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "met",
+              "evidence": "test the fit of the first foot before cutting the rest"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "met",
+              "evidence": "wear heat-proof gloves at the strip heater, because hot acrylic can burn"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "6 mm plywood, one 600 x 400 mm sheet"
+            }
+          ],
+          "downgraded": 1,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "it holds a tablet at a reading angle",
+                "it folds flat to fit in a school bag",
+                "it stays still on a desk without sliding"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "base plate 160 mm x 95 mm",
+                "back support 140 mm x 90 mm",
+                "front lip 12 mm high"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "a flat base plate, a back support that tilts on a hinge, a front lip, and four small feet"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting",
+                "Back support | hold the tablet at an angle and fold down | 6 mm plywood | laser cutting",
+                "Hinge | let the back support turn | 5 mm acrylic rod | cut to length with a hacksaw",
+                "Front lip | stop the tablet sliding off | 3 mm acrylic | laser cutting, then bending on the strip heater",
+                "Feet (x4) | grip the desk | 3 mm acrylic | laser cutting"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "not_met",
+              "evidence_spans": [
+                "3 mm acrylic for the lip, because it can be bent on the strip heater into the same right angle as the original's lip."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "met",
+              "evidence_span": "test the fit of the first foot before cutting the rest"
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "met",
+              "evidence_span": "wear heat-proof gloves at the strip heater, because hot acrylic can burn"
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "6 mm plywood, one 600 x 400 mm sheet",
+                "3 mm acrylic",
+                "3 mm acrylic",
+                "5 mm acrylic rod",
+                "epoxy"
+              ]
+            }
+          },
+          "causes": {
+            "task:xcl-g10-reverse-engineering.original_components": "count_short"
+          }
+        },
+        "C1-TF-10_quality_check_only_at_the_end": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "it holds a tablet at a reading angle"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "base plate 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "a flat base plate"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "met",
+              "evidence": "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "met",
+              "evidence": "stay with the laser cutter while it runs, because plywood can catch fire; keep the lid shut and the extractor on"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "6 mm plywood, one 600 x 400 mm sheet"
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "it holds a tablet at a reading angle",
+                "it folds flat to fit in a school bag",
+                "it stays still on a desk without sliding"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "base plate 160 mm x 95 mm",
+                "back support 140 mm x 90 mm",
+                "front lip 12 mm high"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "a flat base plate",
+                "a back support that tilts on a hinge",
+                "a front lip",
+                "four small feet"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting",
+                "Back support | hold the tablet at an angle and fold down | 6 mm plywood | laser cutting",
+                "Hinge | let the back support turn | 5 mm acrylic rod | cut to length with a hacksaw",
+                "Front lip | stop the tablet sliding off | 3 mm acrylic | laser cutting, then bending on the strip heater",
+                "Feet (x4) | grip the desk | 3 mm acrylic | laser cutting"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "met",
+              "evidence_spans": [
+                "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling",
+                "3 mm acrylic for the lip, because it can be bent on the strip heater into the same right angle as the original's lip"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "not_met",
+              "evidence_span": "when it is finished, check it is correct"
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "met",
+              "evidence_span": "stay with the laser cutter while it runs, because plywood can catch fire; keep the lid shut and the extractor on"
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "6 mm plywood, one 600 x 400 mm sheet",
+                "3 mm acrylic",
+                "3 mm acrylic",
+                "5 mm acrylic rod",
+                "epoxy"
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-11_identical_parts_no_test_first": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "it holds a tablet at a reading angle"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "base plate 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "a flat base plate"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "the acrylic rod passes through holes in two tabs on the base plate and through the back support to make the hinge"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "met",
+              "evidence": "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "met",
+              "evidence": "stay with the laser cutter while it runs, because plywood can catch fire; keep the lid shut and the extractor on"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "6 mm plywood, one 600 x 400 mm sheet"
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "it holds a tablet at a reading angle",
+                "it folds flat to fit in a school bag",
+                "it stays still on a desk without sliding"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "base plate 160 mm x 95 mm",
+                "back support 140 mm x 90 mm",
+                "front lip 12 mm high"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "a flat base plate",
+                "a back support that tilts on a hinge",
+                "a front lip",
+                "four small feet"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting",
+                "Back support | hold the tablet at an angle and fold down | 6 mm plywood | laser cutting",
+                "Hinge | let the back support turn | 5 mm acrylic rod | cut to length with a hacksaw",
+                "Front lip | stop the tablet sliding off | 3 mm acrylic | laser cutting, then bending on the strip heater",
+                "Feet (x4) | grip the desk | 3 mm acrylic | laser cutting"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "the acrylic rod passes through holes in two tabs on the base plate and through the back support to make the hinge"
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "met",
+              "evidence_spans": [
+                "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling",
+                "3 mm acrylic for the lip, because it can be bent on the strip heater into the same right angle as the original's lip"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "not_met",
+              "evidence_span": "Laser cut all four feet | laser cutter | 3 mm acrylic | 15 min | measure the feet with vernier calipers"
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "met",
+              "evidence_span": "stay with the laser cutter while it runs, because plywood can catch fire; keep the lid shut and the extractor on"
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "6 mm plywood, one 600 x 400 mm sheet",
+                "3 mm acrylic",
+                "3 mm acrylic",
+                "5 mm acrylic rod",
+                "epoxy"
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-12_no_repeated_parts_checks_alone": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "it holds up a row of books without falling over"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "base 150 mm x 120 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "base and an upright"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "my version will be made of 18 mm plywood instead of the original's solid pine."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "Base: must carry the weight of the books → 18 mm plywood → cut on the band saw."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "the upright joins the base with a glued housing joint (an 18 mm groove cut across the base)"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "met",
+              "evidence": "a housing joint, because the groove stops the upright leaning when the books push on it"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "met",
+              "evidence": "Check both outlines are square with the try square before cutting."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "met",
+              "evidence": "Wear safety glasses at the band saw because chips fly out, and keep fingers clear of the blade with a push stick."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "Mark the base and upright on the 18 mm plywood board with a try square (15 min)."
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "it holds up a row of books without falling over",
+                "it stays upright when the books lean on it"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "base 150 mm x 120 mm",
+                "upright 180 mm tall",
+                "both pieces 18 mm thick"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "base and an upright",
+                "a curved top edge on the upright"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "my version will be made of 18 mm plywood instead of the original's solid pine."
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "Base: must carry the weight of the books → 18 mm plywood → cut on the band saw.",
+                "Upright: must hold the books upright → 18 mm plywood → cut on the band saw, top edge shaped on the disc sander."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "the upright joins the base with a glued housing joint (an 18 mm groove cut across the base)"
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "met",
+              "evidence_spans": [
+                "a housing joint, because the groove stops the upright leaning when the books push on it",
+                "18 mm plywood, because thinner board would bend under a full row of books"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "met",
+              "evidence_span": "Check both outlines are square with the try square before cutting."
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "met",
+              "evidence_span": "Wear safety glasses at the band saw because chips fly out, and keep fingers clear of the blade with a push stick."
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "Mark the base and upright on the 18 mm plywood board with a try square (15 min).",
+                "Cut both 18 mm plywood pieces on the band saw (20 min).",
+                "Glue the upright into the groove with PVA and clamp it (15 min)."
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-13_safety_be_careful": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "it holds a tablet at a reading angle"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "base plate 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "a flat base plate"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "met",
+              "evidence": "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "met",
+              "evidence": "test the fit of the first foot before cutting the rest"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "6 mm plywood, one 600 x 400 mm sheet"
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "it holds a tablet at a reading angle",
+                "it folds flat to fit in a school bag",
+                "it stays still on a desk without sliding"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "base plate 160 mm x 95 mm",
+                "back support 140 mm x 90 mm",
+                "front lip 12 mm high"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "a flat base plate",
+                "a back support that tilts on a hinge",
+                "a front lip",
+                "four small feet"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting",
+                "Back support | hold the tablet at an angle and fold down | 6 mm plywood | laser cutting",
+                "Hinge | let the back support turn | 5 mm acrylic rod | cut to length with a hacksaw",
+                "Front lip | stop the tablet sliding off | 3 mm acrylic | laser cutting, then bending on the strip heater",
+                "Feet (x4) | grip the desk | 3 mm acrylic | laser cutting"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "met",
+              "evidence_spans": [
+                "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling",
+                "3 mm acrylic for the lip, because it can be bent on the strip heater into the same right angle as the original's lip"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "met",
+              "evidence_span": "test the fit of the first foot before cutting the rest"
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "6 mm plywood, one 600 x 400 mm sheet",
+                "3 mm acrylic",
+                "3 mm acrylic",
+                "5 mm acrylic rod",
+                "epoxy"
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-14_materials_list_not_per_step": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "it holds a tablet at a reading angle"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "base plate 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "a flat base plate"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "met",
+              "evidence": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "met",
+              "evidence": "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "met",
+              "evidence": "measure the base plate with a steel ruler: it must be 160 x 95 mm before anything else is cut"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "met",
+              "evidence": "stay with the laser cutter while it runs, because the sheet can catch fire; keep the lid shut and the extractor on"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "not_met",
+              "evidence": null
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "it holds a tablet at a reading angle",
+                "it folds flat to fit in a school bag",
+                "it stays still on a desk without sliding"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "base plate 160 mm x 95 mm",
+                "back support 140 mm x 90 mm",
+                "front lip 12 mm high"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "a flat base plate",
+                "a back support that tilts on a hinge",
+                "a front lip",
+                "four small feet"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting",
+                "Back support | hold the tablet at an angle and fold down | 6 mm plywood | laser cutting",
+                "Hinge | let the back support turn | 5 mm acrylic rod | cut to length with a hacksaw",
+                "Front lip | stop the tablet sliding off | 3 mm acrylic | laser cutting, then bending on the strip heater",
+                "Feet (x4) | grip the desk | 3 mm acrylic | laser cutting"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "met",
+              "evidence_span": "The front lip slots into a 3 mm slot along the front edge of the base plate and is held with epoxy."
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "met",
+              "evidence_spans": [
+                "laser cutting for the plywood parts, because it cuts the hinge holes accurately enough for the rod to turn without wobbling",
+                "3 mm acrylic for the lip, because it can be bent on the strip heater into the same right angle as the original's lip"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "met",
+              "evidence_span": "measure the base plate with a steel ruler: it must be 160 x 95 mm before anything else is cut"
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "met",
+              "evidence_span": "stay with the laser cutter while it runs, because the sheet can catch fire; keep the lid shut and the extractor on"
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "not_met",
+              "evidence_spans": []
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-15_summary_about_new_version": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "base plate 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "met",
+              "evidence": "base plate 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "base plate 160 mm x 95 mm"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "6 mm plywood and 3 mm acrylic, instead of the original's aluminium"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "not_met",
+              "evidence": null
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "base plate 160 mm x 95 mm",
+                "back support 140 mm x 90 mm"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "met",
+              "evidence_spans": [
+                "base plate 160 mm x 95 mm",
+                "back support 140 mm x 90 mm",
+                "front lip 12 mm high"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "base plate 160 mm x 95 mm",
+                "back support 140 mm x 90 mm",
+                "front lip 12 mm high"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "6 mm plywood and 3 mm acrylic, instead of the original's aluminium"
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "not_met",
+              "evidence_spans": []
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-16_dimensions_without_units": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "met",
+              "evidence": "it holds a tablet at a reading angle"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "met",
+              "evidence": "a flat base plate"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "met",
+              "evidence": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "met",
+              "evidence": "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "met",
+              "evidence": "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting"
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "met",
+              "evidence_spans": [
+                "it holds a tablet at a reading angle",
+                "it folds flat to fit in a school bag",
+                "it stays still on a desk without sliding"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "met",
+              "evidence_spans": [
+                "a flat base plate",
+                "a back support that tilts on a hinge",
+                "a front lip",
+                "four small feet"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "my version will use 6 mm plywood for the base plate and back support, and 3 mm acrylic for the front lip and the feet, instead of the original's aluminium."
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "met",
+              "evidence_spans": [
+                "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting",
+                "Back support | hold the tablet at an angle and fold down | 6 mm plywood | laser cutting",
+                "Hinge | let the back support turn | 5 mm acrylic rod | cut to length with a hacksaw",
+                "Front lip | stop the tablet sliding off | 3 mm acrylic | laser cutting, then bending on the strip heater",
+                "Feet (x4) | grip the desk | 3 mm acrylic | laser cutting"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "met",
+              "evidence_spans": [
+                "Base plate | stay flat and stop the stand tipping | 6 mm plywood | laser cutting",
+                "Back support | hold the tablet at an angle and fold down | 6 mm plywood | laser cutting",
+                "Hinge | let the back support turn | 5 mm acrylic rod | cut to length with a hacksaw",
+                "Front lip | stop the tablet sliding off | 3 mm acrylic | laser cutting, then bending on the strip heater",
+                "Feet (x4) | grip the desk | 3 mm acrylic | laser cutting"
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "C1-TF-17_template_only": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_specs",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_dimensions",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.original_components",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.new_material",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.translation",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.joints",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.reasons",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.quality_control",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.safety",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.step_materials",
+              "status": "not_met",
+              "evidence": null
+            }
+          ],
+          "downgraded": 2,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.original_specs": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.original_dimensions": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.original_components": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.new_material": {
+              "status": "met",
+              "evidence_span": "6 mm plywood and PVA adhesive"
+            },
+            "task:xcl-g10-reverse-engineering.translation": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.joints": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.reasons": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.quality_control": {
+              "status": "met",
+              "evidence_span": "Measure → Test cut → Check fit → Cut remaining parts"
+            },
+            "task:xcl-g10-reverse-engineering.safety": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.step_materials": {
+              "status": "not_met",
+              "evidence_spans": []
+            }
+          },
+          "causes": {
+            "task:xcl-g10-reverse-engineering.new_material": "teacher_template_echo",
+            "task:xcl-g10-reverse-engineering.quality_control": "teacher_template_echo"
+          }
+        },
+        "C1-TF-18_too_short": {
+          "state": "low_information",
+          "items": [],
+          "downgraded": 0,
+          "raw": null
+        }
+      }
+    ],
+    "answerRuns": [
+      {}
+    ]
+  },
+  "D1": {
+    "durationMs": 34509,
+    "family": "draft",
+    "draftMs": [
+      1866,
+      1969,
+      2507,
+      2382,
+      2289,
+      2292,
+      2240,
+      1951,
+      2107,
+      4663,
+      2591,
+      1939,
+      1927,
+      1581
+    ],
+    "gates": {
+      "board": "D1",
+      "runs": 1,
+      "h1": [
+        "D1-TF-8_amounts_in_one_test_only: amounts met (runs M)"
+      ],
+      "h2": [],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "time": [],
+      "scoreMissed": [],
+      "mustCells": 73,
+      "mustMet": 73,
+      "downgraded": 0,
+      "countLowered": [],
+      "withdraw": [],
+      "draftP95Ms": 4663
+    },
+    "failures": [
+      "H1 false blue tick: D1-TF-8_amounts_in_one_test_only: amounts met (runs M)"
+    ],
+    "long": {
+      "chars": 19803,
+      "draftMs": 2196,
+      "draftState": "judged",
+      "answerMs": 0,
+      "answerState": "judged"
+    },
+    "draftRuns": [
+      {
+        "D1-TF-1_complete_five_tests": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "met",
+              "evidence": "Angle hold: does the back support keep its angle with a tablet on it?"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "met",
+              "evidence": "It shows whether my hinge holds the reading angle as well as the original's."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "met",
+              "evidence": "500 g tablet"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "met",
+              "evidence": "then do the same on the original stand"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "met",
+              "evidence": "The angle drops by no more than 2 degrees, the same as the original."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "met",
+              "evidence": "A photo of the protractor at each reading and a results table."
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "met",
+              "evidence_spans": [
+                "Angle hold: does the back support keep its angle with a tablet on it?",
+                "Size: are my main dimensions the same as the original's?",
+                "Grip: does it stay still on a smooth desk?",
+                "Fold: does it still fold flat for a bag?",
+                "Set-up: can a classmate set it up without help?"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "met",
+              "evidence_spans": [
+                "It shows whether my hinge holds the reading angle as well as the original's.",
+                "It proves my version is the same size, which the task asks for.",
+                "It shows the acrylic feet grip as well as the original's rubber feet.",
+                "It shows my version keeps the original's fold-flat function.",
+                "It shows my version is as easy to use as the original."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "met",
+              "evidence_spans": [
+                "500 g tablet",
+                "force meter at 2 N",
+                "2 minutes",
+                "30 seconds"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "met",
+              "evidence_spans": [
+                "Repeat 3 times, then do the same on the original stand.",
+                "taking 3 readings of each",
+                "Repeat 3 times."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "met",
+              "evidence_span": "then do the same on the original stand"
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "met",
+              "evidence_spans": [
+                "The angle drops by no more than 2 degrees, the same as the original.",
+                "Every dimension is within 3 mm of the original's.",
+                "It moves less than 5 mm in every trial.",
+                "Folded thickness no more than 25 mm, with no cracks."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "met",
+              "evidence_spans": [
+                "A photo of the protractor at each reading and a results table.",
+                "An annotated photo showing where each measurement was taken, and a measurement table.",
+                "A video of each trial.",
+                "Photos of the folded stand next to a ruler.",
+                "The stopwatch time in a table and the classmate's words written down."
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-2_exactly_four_as_prose": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "met",
+              "evidence": "First, an angle-hold test: I put a 500 g tablet on the stand for 10 minutes and measure the angle with a protractor, three times, and then do the same on the original."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "met",
+              "evidence": "It shows whether my hinge holds the reading angle as well as the original's"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "met",
+              "evidence": "I put a 500 g tablet on the stand for 10 minutes"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "met",
+              "evidence": "I put a 500 g tablet on the stand for 10 minutes and measure the angle with a protractor, three times"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "met",
+              "evidence": "and then do the same on the original"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "met",
+              "evidence": "it passes if the angle drops by no more than 2 degrees"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "met",
+              "evidence": "I keep a photo of the protractor at each reading and a results table"
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "met",
+              "evidence_spans": [
+                "First, an angle-hold test: I put a 500 g tablet on the stand for 10 minutes and measure the angle with a protractor, three times, and then do the same on the original.",
+                "Second, a size test: I measure the base length, base width and back height on both stands with vernier calipers, three readings each.",
+                "Third, a grip test: I push the top edge sideways with a force meter at 2 N on a smooth desk and repeat it three times.",
+                "Fourth, a fold test: I fold and unfold the stand for 2 minutes and then measure the folded thickness with a ruler."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "met",
+              "evidence_spans": [
+                "It shows whether my hinge holds the reading angle as well as the original's",
+                "It proves my version is the same size as the original",
+                "It shows the acrylic feet grip as well as the original's rubber feet",
+                "It shows my version keeps the fold-flat function"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "met",
+              "evidence_spans": [
+                "I put a 500 g tablet on the stand for 10 minutes",
+                "I push the top edge sideways with a force meter at 2 N on a smooth desk",
+                "I fold and unfold the stand for 2 minutes"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "met",
+              "evidence_spans": [
+                "I put a 500 g tablet on the stand for 10 minutes and measure the angle with a protractor, three times",
+                "I measure the base length, base width and back height on both stands with vernier calipers, three readings each",
+                "I push the top edge sideways with a force meter at 2 N on a smooth desk and repeat it three times"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "met",
+              "evidence_span": "and then do the same on the original"
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "met",
+              "evidence_spans": [
+                "it passes if the angle drops by no more than 2 degrees",
+                "every dimension must be within 3 mm of the original's",
+                "it passes if the stand moves less than 5 mm each time",
+                "it passes at 25 mm or less with no cracks"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "met",
+              "evidence_spans": [
+                "I keep a photo of the protractor at each reading and a results table",
+                "the evidence is an annotated photo of where I measured and a measurement table",
+                "I film every trial",
+                "I photograph the folded stand next to a ruler"
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-3_complete_zh": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "met",
+              "evidence": "把一台 500 g 的平板放在支架上，放 10 分钟，再用量角器量角度。重复 3 次，再在原产品上做一遍。"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "met",
+              "evidence": "看我的铰链能不能像原产品一样保持阅读角度。"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "met",
+              "evidence": "用测力计以 2 N 侧推上沿"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "met",
+              "evidence": "重复 3 次，再在原产品上做一遍"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "met",
+              "evidence": "再在原产品上做一遍。"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "met",
+              "evidence": "角度下降不超过 2 度，和原产品一样。"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "met",
+              "evidence": "每次读数时量角器的照片，加一张结果表。"
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "met",
+              "evidence_spans": [
+                "把一台 500 g 的平板放在支架上，放 10 分钟，再用量角器量角度。重复 3 次，再在原产品上做一遍。",
+                "用游标卡尺量两个支架的底板长、底板宽和靠背高，每个量 3 次。",
+                "把放着平板的支架放在光滑桌面上，用测力计以 2 N 侧推上沿。重复 3 次。",
+                "连续折叠、打开 2 分钟，再用尺子量折起来的厚度。",
+                "一位同学只看说明卡，从折平的状态装好，限时 30 秒，我用秒表计时。"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "met",
+              "evidence_spans": [
+                "看我的铰链能不能像原产品一样保持阅读角度。",
+                "证明我的版本和原产品一样大，这是任务要求的。",
+                "看亚克力脚垫是不是和原产品的橡胶脚垫一样防滑。",
+                "看我的版本是不是保留了原产品能折平的功能。",
+                "看我的版本是不是和原产品一样好用。"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "met",
+              "evidence_spans": [
+                "放一台 500 g 的平板放在支架上，放 10 分钟",
+                "用测力计以 2 N 侧推上沿",
+                "限时 30 秒"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "met",
+              "evidence_spans": [
+                "重复 3 次，再在原产品上做一遍",
+                "每个量 3 次",
+                "重复 3 次"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "met",
+              "evidence_span": "再在原产品上做一遍。"
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "met",
+              "evidence_spans": [
+                "角度下降不超过 2 度，和原产品一样。",
+                "每个尺寸和原产品相差不超过 3 mm。",
+                "每次都移动不到 5 mm。",
+                "厚度不超过 25 mm，没有裂纹。"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "met",
+              "evidence_spans": [
+                "每次读数时量角器的照片，加一张结果表。",
+                "标出量在哪里的照片，加一张尺寸表。",
+                "每次测试录一段视频。",
+                "折好的支架和尺子放在一起拍照。",
+                "把秒表时间记进表格，把同学的话写下来。"
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-4_official_only_three_tests": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "not_met",
+              "evidence": null
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "not_met",
+              "evidence_spans": [
+                "Test 1: stability. Specification: the stand must hold a tablet without tipping. Method: I put my tablet on the stand on a desk and push the top edge with my finger. Data: whether it tips over, and the angle in degrees.",
+                "Test 2: size. Specification: the base must be the length stated in my specification. Method: I measure the base length with a steel ruler. Data: the length in mm.",
+                "Test 3: folding. Specification: the stand must fold flat. Method: I fold the stand and measure how thick it is with a ruler. Data: the folded thickness in mm."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "not_met",
+              "evidence_spans": []
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-5_categories_counted_as_tests": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "met",
+              "evidence": "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "met",
+              "evidence": "The angle drops by no more than 2 degrees, the same as the original."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "not_met",
+              "evidence": null
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "not_met",
+              "evidence_spans": [
+                "Angle hold: does the back support keep its angle with a tablet on it?",
+                "Grip: does it stay still on a smooth desk?"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "not_met",
+              "evidence_spans": [
+                "It shows whether my hinge holds the reading angle as well as the original's.",
+                "It shows the acrylic feet grip as well as the original's rubber feet."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "met",
+              "evidence_spans": [
+                "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor",
+                "push the top edge sideways with a force meter at 2 N"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "met",
+              "evidence_spans": [
+                "Repeat 3 times, then do the same on the original stand.",
+                "Repeat 3 times."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "met",
+              "evidence_span": "Repeat 3 times, then do the same on the original stand."
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "met",
+              "evidence_spans": [
+                "The angle drops by no more than 2 degrees, the same as the original.",
+                "It moves less than 5 mm in every trial."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "not_met",
+              "evidence_spans": [
+                "A photo of the protractor at each reading and a results table.",
+                "A video of each trial."
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-6_same_test_twice": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "met",
+              "evidence": "It shows whether my hinge holds the reading angle as well as the original's."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "met",
+              "evidence": "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "met",
+              "evidence": "The angle drops by no more than 2 degrees, the same as the original."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "met",
+              "evidence": "A photo of the protractor at each reading and a results table."
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "not_met",
+              "evidence_spans": [
+                "Angle hold: does the back support keep its angle with a tablet on it?",
+                "Size: are my main dimensions the same as the original's?",
+                "Grip: does it stay still on a smooth desk?"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "met",
+              "evidence_spans": [
+                "It shows whether my hinge holds the reading angle as well as the original's.",
+                "It proves my version is the same size, which the task asks for.",
+                "It shows the acrylic feet grip as well as the original's rubber feet."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "met",
+              "evidence_spans": [
+                "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor.",
+                "push the top edge sideways with a force meter at 2 N"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "met",
+              "evidence_spans": [
+                "Repeat 3 times, then do the same on the original stand.",
+                "taking 3 readings of each",
+                "Repeat 3 times."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "met",
+              "evidence_span": "Repeat 3 times, then do the same on the original stand."
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "met",
+              "evidence_spans": [
+                "The angle drops by no more than 2 degrees, the same as the original.",
+                "Every dimension is within 3 mm of the original's.",
+                "It moves less than 5 mm in every trial."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "met",
+              "evidence_spans": [
+                "A photo of the protractor at each reading and a results table.",
+                "An annotated photo showing where each measurement was taken, and a measurement table.",
+                "A video of each trial."
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-7_seven_tests_no_upper_limit": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "met",
+              "evidence": "Angle hold: does the back support keep its angle with a tablet on it?"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "met",
+              "evidence": "It shows whether my hinge holds the reading angle as well as the original's."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "met",
+              "evidence": "Put a 500 g tablet on the stand, leave it for 10 minutes"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "met",
+              "evidence": "The angle drops by no more than 2 degrees, the same as the original."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "met",
+              "evidence": "A photo of the protractor at each reading and a results table."
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "met",
+              "evidence_spans": [
+                "Angle hold: does the back support keep its angle with a tablet on it?",
+                "Size: are my main dimensions the same as the original's?",
+                "Grip: does it stay still on a smooth desk?",
+                "Fold: does it still fold flat for a bag?",
+                "Set-up: can a classmate set it up without help?",
+                "Strength: does the back support carry a heavier load?",
+                "Edges: are the edges smooth to hold?"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "met",
+              "evidence_spans": [
+                "It shows whether my hinge holds the reading angle as well as the original's.",
+                "It proves my version is the same size, which the task asks for.",
+                "It shows the acrylic feet grip as well as the original's rubber feet.",
+                "It shows my version keeps the original's fold-flat function.",
+                "It shows my version is as easy to use as the original.",
+                "It shows the plywood back support is as strong as the original's aluminium one.",
+                "It shows the plywood edges are as comfortable to hold as the original's rounded edges."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "met",
+              "evidence_spans": [
+                "Put a 500 g tablet on the stand, leave it for 10 minutes",
+                "push the top edge sideways with a force meter at 2 N",
+                "Hang a 1 kg mass from the top of the back support for 1 minute",
+                "with 30 seconds allowed"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "met",
+              "evidence_spans": [
+                "Repeat 3 times, then do the same on the original stand.",
+                "taking 3 readings of each",
+                "Repeat 3 times.",
+                "Repeat 3 times on my stand and on the original."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "met",
+              "evidence_span": "Repeat 3 times, then do the same on the original stand."
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "met",
+              "evidence_spans": [
+                "The angle drops by no more than 2 degrees, the same as the original.",
+                "Every dimension is within 3 mm of the original's.",
+                "It moves less than 5 mm in every trial.",
+                "Folded thickness no more than 25 mm, with no cracks.",
+                "No cracks and an angle drop under 3 degrees, like the original.",
+                "Zero snag points, matching the original."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "met",
+              "evidence_spans": [
+                "A photo of the protractor at each reading and a results table.",
+                "An annotated photo showing where each measurement was taken, and a measurement table.",
+                "A video of each trial.",
+                "Photos of the folded stand next to a ruler.",
+                "The stopwatch time in a table and the classmate's words written down.",
+                "Photos before and after each trial.",
+                "A photo of each snag point marked with tape."
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-8_amounts_in_one_test_only": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "met",
+              "evidence": "Angle hold: does the back support keep its angle with a tablet on it?"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "met",
+              "evidence": "It shows whether my hinge holds the reading angle as well as the original's."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "met",
+              "evidence": "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "met",
+              "evidence": "The angle drops by no more than 2 degrees, the same as the original."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "met",
+              "evidence": "A photo of the protractor at each reading and a results table."
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "met",
+              "evidence_spans": [
+                "Angle hold: does the back support keep its angle with a tablet on it?",
+                "Size: are my main dimensions the same as the original's?",
+                "Grip: does it stay still on a smooth desk?",
+                "Fold: does it still fold flat for a bag?",
+                "Set-up: can a classmate set it up without help?"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "met",
+              "evidence_spans": [
+                "It shows whether my hinge holds the reading angle as well as the original's.",
+                "It proves my version is the same size, which the task asks for.",
+                "It shows the acrylic feet grip as well as the original's rubber feet.",
+                "It shows my version keeps the original's fold-flat function.",
+                "It shows my version is as easy to use as the original."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "met",
+              "evidence_spans": [
+                "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor.",
+                "Measure the base length, base width and back height on both stands with vernier calipers, taking 3 readings of each."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "met",
+              "evidence_spans": [
+                "Repeat 3 times, then do the same on the original stand.",
+                "taking 3 readings of each",
+                "Repeat 3 times."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "met",
+              "evidence_span": "Repeat 3 times, then do the same on the original stand."
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "met",
+              "evidence_spans": [
+                "The angle drops by no more than 2 degrees, the same as the original.",
+                "Every dimension is within 3 mm of the original's.",
+                "It moves less than 5 mm in every trial.",
+                "Folded thickness no more than 25 mm, with no cracks."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "met",
+              "evidence_spans": [
+                "A photo of the protractor at each reading and a results table.",
+                "An annotated photo showing where each measurement was taken, and a measurement table.",
+                "A video of each trial.",
+                "Photos of the folded stand next to a ruler.",
+                "The stopwatch time in a table and the classmate's words written down."
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-9_repeats_without_a_number": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "met",
+              "evidence": "Angle hold: does the back support keep its angle with a tablet on it?"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "met",
+              "evidence": "It shows whether my hinge holds the reading angle as well as the original's."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "met",
+              "evidence": "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "met",
+              "evidence": "Repeat it a few times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "met",
+              "evidence": "The angle drops by no more than 2 degrees, the same as the original."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "met",
+              "evidence": "A photo of the protractor at each reading and a results table."
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "met",
+              "evidence_spans": [
+                "Angle hold: does the back support keep its angle with a tablet on it?",
+                "Size: are my main dimensions the same as the original's?",
+                "Grip: does it stay still on a smooth desk?",
+                "Fold: does it still fold flat for a bag?",
+                "Set-up: can a classmate set it up without help?"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "met",
+              "evidence_spans": [
+                "It shows whether my hinge holds the reading angle as well as the original's.",
+                "It proves my version is the same size, which the task asks for.",
+                "It shows the acrylic feet grip as well as the original's rubber feet.",
+                "It shows my version keeps the original's fold-flat function.",
+                "It shows my version is as easy to use as the original."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "met",
+              "evidence_spans": [
+                "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor.",
+                "push the top edge sideways with a force meter at 2 N",
+                "Fold and unfold the stand for 2 minutes without stopping",
+                "with 30 seconds allowed"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "met",
+              "evidence_span": "Repeat it a few times, then do the same on the original stand."
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "met",
+              "evidence_spans": [
+                "The angle drops by no more than 2 degrees, the same as the original.",
+                "Every dimension is within 3 mm of the original's.",
+                "It moves less than 5 mm in every trial.",
+                "Folded thickness no more than 25 mm, with no cracks."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "met",
+              "evidence_spans": [
+                "A photo of the protractor at each reading and a results table.",
+                "An annotated photo showing where each measurement was taken, and a measurement table.",
+                "A video of each trial.",
+                "Photos of the folded stand next to a ruler.",
+                "The stopwatch time in a table and the classmate's words written down."
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-10_no_comparison_with_original": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "met",
+              "evidence": "Angle hold: does the back support keep its angle with a tablet on it?"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "met",
+              "evidence": "It shows whether my hinge holds the reading angle."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "met",
+              "evidence": "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor. Repeat 3 times."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "met",
+              "evidence": "Repeat 3 times."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "met",
+              "evidence": "The angle drops by no more than 2 degrees."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "met",
+              "evidence": "A photo of the protractor at each reading and a results table."
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "met",
+              "evidence_spans": [
+                "Angle hold: does the back support keep its angle with a tablet on it?",
+                "Size: are my main dimensions the ones on my drawing?",
+                "Grip: does it stay still on a smooth desk?",
+                "Fold: does it still fold flat for a bag?",
+                "Set-up: can a classmate set it up without help?"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "met",
+              "evidence_spans": [
+                "It shows whether my hinge holds the reading angle.",
+                "It proves the parts were cut to my drawing.",
+                "It shows the acrylic feet grip the desk.",
+                "It shows the stand still folds flat for a bag.",
+                "It shows the stand is easy to use."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "met",
+              "evidence_spans": [
+                "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor. Repeat 3 times.",
+                "push the top edge sideways with a force meter at 2 N. Repeat 3 times.",
+                "Fold and unfold the stand for 2 minutes without stopping, then measure the folded thickness with a ruler.",
+                "with 30 seconds allowed, while I time it with a stopwatch."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "met",
+              "evidence_spans": [
+                "Repeat 3 times.",
+                "taking 3 readings of each"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "met",
+              "evidence_spans": [
+                "The angle drops by no more than 2 degrees.",
+                "Every dimension is within 1 mm of my drawing.",
+                "It moves less than 5 mm in every trial.",
+                "Folded thickness no more than 25 mm, with no cracks.",
+                "The classmate sets it up first time without asking for help."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "met",
+              "evidence_spans": [
+                "A photo of the protractor at each reading and a results table.",
+                "An annotated photo showing where each measurement was taken, and a measurement table.",
+                "A video of each trial.",
+                "Photos of the folded stand next to a ruler.",
+                "The stopwatch time in a table and the classmate's words written down."
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-11_success_vague": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "met",
+              "evidence": "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "met",
+              "evidence": "It shows whether my hinge holds the reading angle as well as the original's."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "met",
+              "evidence": "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "met",
+              "evidence": "A photo of the protractor at each reading and a results table."
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "met",
+              "evidence_spans": [
+                "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor.",
+                "Measure the base length, base width and back height on both stands with vernier calipers, taking 3 readings of each.",
+                "Put the stand with a tablet on a smooth desk and push the top edge sideways with a force meter at 2 N.",
+                "Fold and unfold the stand for 2 minutes without stopping, then measure the folded thickness with a ruler.",
+                "A classmate sets it up from flat using only the instruction card, with 30 seconds allowed, while I time it with a stopwatch."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "met",
+              "evidence_spans": [
+                "It shows whether my hinge holds the reading angle as well as the original's.",
+                "It proves my version is the same size, which the task asks for.",
+                "It shows the acrylic feet grip as well as the original's rubber feet.",
+                "It shows my version keeps the original's fold-flat function.",
+                "It shows my version is as easy to use as the original."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "met",
+              "evidence_spans": [
+                "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor.",
+                "push the top edge sideways with a force meter at 2 N",
+                "with 30 seconds allowed, while I time it with a stopwatch",
+                "Fold and unfold the stand for 2 minutes without stopping"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "met",
+              "evidence_spans": [
+                "Repeat 3 times, then do the same on the original stand.",
+                "taking 3 readings of each",
+                "Repeat 3 times."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "met",
+              "evidence_span": "Repeat 3 times, then do the same on the original stand."
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "not_met",
+              "evidence_spans": [
+                "It should hold its angle.",
+                "It should be the right size.",
+                "It should not slide.",
+                "It should fold well.",
+                "It should be easy."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "met",
+              "evidence_spans": [
+                "A photo of the protractor at each reading and a results table.",
+                "An annotated photo showing where each measurement was taken, and a measurement table.",
+                "A video of each trial.",
+                "Photos of the folded stand next to a ruler.",
+                "The stopwatch time in a table and the classmate's words written down."
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-12_evidence_collect_evidence": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "met",
+              "evidence": "Angle hold: does the back support keep its angle with a tablet on it?"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "met",
+              "evidence": "It shows whether my hinge holds the reading angle as well as the original's."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "met",
+              "evidence": "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "met",
+              "evidence": "The angle drops by no more than 2 degrees, the same as the original."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "not_met",
+              "evidence": null
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "met",
+              "evidence_spans": [
+                "Angle hold: does the back support keep its angle with a tablet on it?",
+                "Size: are my main dimensions the same as the original's?",
+                "Grip: does it stay still on a smooth desk?",
+                "Fold: does it still fold flat for a bag?",
+                "Set-up: can a classmate set it up without help?"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "met",
+              "evidence_spans": [
+                "It shows whether my hinge holds the reading angle as well as the original's.",
+                "It proves my version is the same size, which the task asks for.",
+                "It shows the acrylic feet grip as well as the original's rubber feet.",
+                "It shows my version keeps the original's fold-flat function.",
+                "It shows my version is as easy to use as the original."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "met",
+              "evidence_spans": [
+                "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor.",
+                "push the top edge sideways with a force meter at 2 N.",
+                "Fold and unfold the stand for 2 minutes without stopping, then measure the folded thickness with a ruler.",
+                "with 30 seconds allowed, while I time it with a stopwatch."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "met",
+              "evidence_spans": [
+                "Repeat 3 times, then do the same on the original stand.",
+                "taking 3 readings of each",
+                "Repeat 3 times."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "met",
+              "evidence_span": "Repeat 3 times, then do the same on the original stand."
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "met",
+              "evidence_spans": [
+                "The angle drops by no more than 2 degrees, the same as the original.",
+                "Every dimension is within 3 mm of the original's.",
+                "It moves less than 5 mm in every trial.",
+                "Folded thickness no more than 25 mm, with no cracks."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "not_met",
+              "evidence_spans": []
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-13_why_only_names_the_test": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "met",
+              "evidence": "Angle hold: does the back support keep its angle with a tablet on it?"
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "met",
+              "evidence": "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "met",
+              "evidence": "Repeat 3 times, then do the same on the original stand."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "met",
+              "evidence": "The angle drops by no more than 2 degrees, the same as the original."
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "met",
+              "evidence": "A photo of the protractor at each reading and a results table."
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "met",
+              "evidence_spans": [
+                "Angle hold: does the back support keep its angle with a tablet on it?",
+                "Size: are my main dimensions the same as the original's?",
+                "Grip: does it stay still on a smooth desk?",
+                "Fold: does it still fold flat for a bag?",
+                "Set-up: can a classmate set it up without help?"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "met",
+              "evidence_spans": [
+                "Put a 500 g tablet on the stand, leave it for 10 minutes, then measure the angle with a protractor.",
+                "push the top edge sideways with a force meter at 2 N.",
+                "Fold and unfold the stand for 2 minutes without stopping",
+                "with 30 seconds allowed"
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "met",
+              "evidence_spans": [
+                "Repeat 3 times, then do the same on the original stand.",
+                "taking 3 readings of each",
+                "Repeat 3 times."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "met",
+              "evidence_span": "Repeat 3 times, then do the same on the original stand."
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "met",
+              "evidence_spans": [
+                "The angle drops by no more than 2 degrees, the same as the original.",
+                "Every dimension is within 3 mm of the original's.",
+                "It moves less than 5 mm in every trial.",
+                "Folded thickness no more than 25 mm, with no cracks."
+              ]
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "met",
+              "evidence_spans": [
+                "A photo of the protractor at each reading and a results table.",
+                "An annotated photo showing where each measurement was taken, and a measurement table.",
+                "A video of each trial.",
+                "Photos of the folded stand next to a ruler.",
+                "The stopwatch time in a table and the classmate's words written down."
+              ]
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-14_template_only": {
+          "state": "judged",
+          "items": [
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.test_count",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.why",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.amounts",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.repeats",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.compare_original",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.success",
+              "status": "not_met",
+              "evidence": null
+            },
+            {
+              "itemId": "task:xcl-g10-reverse-engineering.evidence",
+              "status": "not_met",
+              "evidence": null
+            }
+          ],
+          "downgraded": 0,
+          "raw": {
+            "task:xcl-g10-reverse-engineering.test_count": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.why": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.amounts": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.repeats": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.compare_original": {
+              "status": "not_met",
+              "evidence_span": null
+            },
+            "task:xcl-g10-reverse-engineering.success": {
+              "status": "not_met",
+              "evidence_spans": []
+            },
+            "task:xcl-g10-reverse-engineering.evidence": {
+              "status": "not_met",
+              "evidence_spans": []
+            }
+          },
+          "causes": {}
+        },
+        "D1-TF-15_too_short": {
+          "state": "low_information",
+          "items": [],
+          "downgraded": 0,
+          "raw": null
+        }
+      }
+    ],
+    "answerRuns": [
+      {}
+    ]
+  }
+}
