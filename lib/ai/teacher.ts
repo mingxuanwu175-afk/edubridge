@@ -14,10 +14,14 @@ import {
   buildTeacherHintJsonSchema,
   buildTeacherJsonSchema,
   buildTeacherVerdictSchema,
+  callGroupItems,
+  isCounted,
   machineItems,
+  TeacherCountedAnswerVerdictSchema,
   type TeacherAnswerVerdict,
   type TeacherVerdict,
 } from "./teacher-schema";
+import { isTemplateWording } from "@/lib/teacher-template";
 import { hintPartIds, missingPartIndexes, renderHint, type HintLang } from "@/lib/teacher-hint-parts";
 import { getUiCopy } from "@/content/registry";
 
@@ -43,6 +47,9 @@ export interface TeacherItemResult {
   evidence: string | null;
 }
 
+/** G10 fix round: why the host turned a met into not met (battle reports only; never sent to the browser) */
+export type TeacherDowngradeCause = "span_not_found" | "teacher_template_echo" | "count_short";
+
 export interface TeacherCheck {
   state: TeacherState;
   items: TeacherItemResult[];
@@ -50,6 +57,8 @@ export interface TeacherCheck {
   downgraded: number;
   /** the model's own output, for battle reports and replay; null without a call */
   raw: TeacherVerdict | null;
+  /** G10 fix round: item id → why the host refused its met; absent when nothing was refused */
+  causes?: Record<string, TeacherDowngradeCause>;
 }
 
 const MAX_TOKENS = 2000;
@@ -73,11 +82,11 @@ function surveySection(pack: TeacherPack): string {
   return `## THE SURVEY\n\n${parts.join("\n\n")}\n\n`;
 }
 
-export function buildTeacherSystemPrompt(pack: TeacherPack): string {
+export function buildTeacherSystemPrompt(pack: TeacherPack, group?: readonly string[]): string {
   const j = pack.judge;
-  const items = machineItems(pack)
-    .map((i) => `${i.id}: ${j.criteria[slugOf(i.id)]}`)
-    .join("\n\n");
+  const inCall = callGroupItems(pack, group);
+  const items = inCall.map((i) => `${i.id}: ${j.criteria[slugOf(i.id)]}`).join("\n\n");
+  const counted = inCall.filter((i) => isCounted(pack, i.id)).map((i) => i.id);
   return `${j.brief_en}
 
 ## ITEMS
@@ -86,7 +95,7 @@ Judge every item below. Each id is a key of your output object.
 
 ${items}
 
-${surveySection(pack)}## OUTPUT
+${surveySection(pack)}${counted.length ? countedOutput(counted, "student_text") : `## OUTPUT
 
 Output one JSON object and nothing else. For every item id above give:
   "status": "met" | "not_met" | "unclear"
@@ -94,7 +103,37 @@ Output one JSON object and nothing else. For every item id above give:
                    shows the item, or null.
 A "met" needs an evidence_span found verbatim in student_text; a span that is
 not found there is rejected and the item counts as not met. When genuinely
-unsure, "unclear". No other text, in any field.`;
+unsure, "unclear". No other text, in any field.`}`;
+}
+
+/**
+ * G10 fix round (the architect, 2026-11-26): the output block when some items count
+ * instances. The host does the counting; the model only quotes each instance once. A pack
+ * with no counted items never reaches this, so its prompt is the one it always had.
+ */
+function countedOutput(counted: readonly string[], source: "student_text" | "the answer"): string {
+  return `## OUTPUT
+
+Output one JSON object and nothing else. For every item give "status":
+"met" | "not_met" | "unclear", and its evidence:
+
+- These items count separate instances: ${counted.join(", ")}.
+  For each of them give "evidence_spans": a list with one EXACT, VERBATIM,
+  CONTIGUOUS substring of ${source} for EACH separate instance the item counts
+  (each test, each dimension, each reason, each step, each part), a different
+  instance in every entry and none twice; an empty list when there is none.
+- For every other item give "evidence_span": an EXACT, VERBATIM, CONTIGUOUS
+  substring of ${source} that shows the item, or null.
+
+Evidence not found verbatim in ${source} is rejected. A counted item is met only
+when enough separate instances are quoted. When genuinely unsure, "unclear".
+No other text, in any field.`;
+}
+
+/** Every prompt the draft check sends, in order: one, or one per call group. */
+export function teacherDraftPrompts(pack: TeacherPack): string[] {
+  const groups = pack.judge.call_groups;
+  return groups ? groups.map((g) => buildTeacherSystemPrompt(pack, g)) : [buildTeacherSystemPrompt(pack)];
 }
 
 export function buildTeacherUserPrompt(text: string): string {
@@ -125,7 +164,7 @@ export function teacherCacheKey(pack: TeacherPack, text: string): string {
       pack.criterion_id,
       pack.version,
       TEACHER_SCHEMA_VERSION,
-      sha256(buildTeacherSystemPrompt(pack)),
+      sha256(teacherDraftPrompts(pack).join("\0")),
       analysisModel(),
       analysisEffort(),
     ].join("\0")
@@ -149,22 +188,69 @@ function remember(key: string, value: TeacherCheck): void {
 
 // ── the parts of a check ──
 
-/** Verified: "met" survives only with a verbatim span; everything else is not_met. */
-function settle(pack: TeacherPack, text: string, raw: TeacherVerdict): { items: TeacherItemResult[]; downgraded: number } {
+/**
+ * The quotes of one counted item that the host accepts as separate instances: found verbatim
+ * in `source`, not the courseware's own wording, and none the same as (or inside) another.
+ */
+function countedInstances(spans: readonly string[] | undefined, source: string, templates: readonly string[]): { kept: string[]; template: boolean } {
+  const norm = normalizeForSpan(source);
+  const kept: string[] = [];
+  const keptNorm: string[] = [];
+  let template = false;
+  for (const s of spans ?? []) {
+    const n = normalizeForSpan(s);
+    if (n.trim().length === 0 || !norm.includes(n)) continue;
+    if (isTemplateWording(s, templates)) {
+      template = true;
+      continue;
+    }
+    if (keptNorm.some((k) => k.includes(n) || n.includes(k))) continue;
+    kept.push(s);
+    keptNorm.push(n);
+  }
+  return { kept, template };
+}
+
+/**
+ * Verified: "met" survives only with a verbatim span; everything else is not_met. G10 fix
+ * round, for a pack that declares them (a pack without changes nothing): a quote that is the
+ * courseware's own wording is refused (teacher_template_echo), and a counted item is met only
+ * with enough separate, verified instances (count_short), counted by the host.
+ */
+export function settleTeacherVerdict(pack: TeacherPack, text: string, raw: TeacherVerdict): { items: TeacherItemResult[]; downgraded: number; causes?: Record<string, TeacherDowngradeCause> } {
   const norm = normalizeForSpan(text);
+  const templates = (pack.judge.template_lines ?? []).map((t) => t.text);
+  const counts = pack.judge.counts ?? {};
+  const causes: Record<string, TeacherDowngradeCause> = {};
   let downgraded = 0;
+  // every counted item's accepted instances first: a "more than half of" rule reads another item's
+  const instances: Record<string, { kept: string[]; template: boolean }> = {};
+  for (const i of machineItems(pack)) if (isCounted(pack, i.id)) instances[slugOf(i.id)] = countedInstances(raw[i.id]?.evidence_spans, text, templates);
   const items = machineItems(pack).map((i) => {
     const v = raw[i.id];
-    const span = v?.evidence_span ?? null;
-    if (v?.status === "met") {
-      const ok = span !== null && span.trim().length > 0 && norm.includes(normalizeForSpan(span));
-      if (ok) return { itemId: i.id, status: "met" as const, evidence: span };
+    const slug = slugOf(i.id);
+    if (v?.status !== "met") return { itemId: i.id, status: "not_met" as const, evidence: null };
+    const rule = counts[slug];
+    if (rule) {
+      const got = instances[slug];
+      const base = rule.more_than_half_of ? (instances[rule.more_than_half_of]?.kept.length ?? 0) : 0;
+      const enough = got.kept.length >= rule.min && (!rule.more_than_half_of || got.kept.length * 2 > base);
+      if (enough) return { itemId: i.id, status: "met" as const, evidence: got.kept[0] };
       downgraded++;
+      causes[i.id] = got.kept.length === 0 && got.template ? "teacher_template_echo" : got.kept.length === 0 && (v.evidence_spans ?? []).length > 0 ? "span_not_found" : "count_short";
+      return { itemId: i.id, status: "not_met" as const, evidence: null };
     }
+    const span = v.evidence_span ?? null;
+    const ok = span !== null && span.trim().length > 0 && norm.includes(normalizeForSpan(span));
+    if (ok && !isTemplateWording(span, templates)) return { itemId: i.id, status: "met" as const, evidence: span };
+    downgraded++;
+    causes[i.id] = ok ? "teacher_template_echo" : "span_not_found";
     return { itemId: i.id, status: "not_met" as const, evidence: null };
   });
-  return { items, downgraded };
+  // a pack with neither field keeps its old result shape exactly (no causes key)
+  return pack.judge.counts || pack.judge.template_lines ? { items, downgraded, causes } : { items, downgraded };
 }
+const settle = settleTeacherVerdict;
 
 /**
  * The demo parachute: deterministic, no network, every quoted span a real
@@ -176,7 +262,9 @@ function mockVerdict(pack: TeacherPack, text: string): TeacherVerdict {
   return Object.fromEntries(
     machineItems(pack).map((i, n) => {
       const sentence = sentences[n % Math.max(1, sentences.length)];
-      return [i.id, n % 2 === 0 && sentence ? { status: "met", evidence_span: sentence } : { status: "not_met", evidence_span: null }];
+      const met = n % 2 === 0 && sentence;
+      if (isCounted(pack, i.id)) return [i.id, met ? { status: "met", evidence_spans: [sentence] } : { status: "not_met", evidence_spans: [] }];
+      return [i.id, met ? { status: "met", evidence_span: sentence } : { status: "not_met", evidence_span: null }];
     })
   ) as TeacherVerdict;
 }
@@ -221,55 +309,64 @@ export async function runTeacherCheck(input: {
       return hit;
     }
 
-    const client = getAnthropicClient();
-    const schema = buildTeacherVerdictSchema(pack);
-    const response = await client.messages.create(
-      {
-        model: analysisModel(),
-        max_tokens: MAX_TOKENS,
-        system: [{ type: "text" as const, text: buildTeacherSystemPrompt(pack) }],
-        output_config: {
-          effort: analysisEffort(),
-          format: { type: "json_schema" as const, schema: buildTeacherJsonSchema(pack) },
-        },
-        messages: [{ role: "user" as const, content: buildTeacherUserPrompt(text) }],
-      },
-      // Per request, leaving the shared client untouched: no retry (the
-      // official scan owns the retry budget on a shared rate limit), and a
-      // timeout well inside the route's 30s and the browser's 20s give-up.
-      { signal: input.signal, timeout: TIMEOUT_MS, maxRetries: 0 }
-    );
-    for (const block of response.content) {
-      if (block.type !== "text" || block.text.trim().length === 0) continue;
-      const parsed = schema.safeParse(safeJson(block.text));
-      if (parsed.success) {
-        const raw = parsed.data as TeacherVerdict;
-        const result: TeacherCheck = { state: "judged", ...settle(pack, text, raw), raw };
-        // ids, statuses and counts only — never student text: the footer tells
-        // students this tool doesn't save what they paste in a database, and a
-        // platform log is a store too.
-        console.info(
-          "[teacher] judged",
-          `${pack.task_id}/${pack.criterion_id}@${pack.version}`,
-          `met=${result.items.filter((i) => i.status === "met").length}/${result.items.length}`,
-          `downgraded=${result.downgraded}`
-        );
-        remember(key, result);
-        return result;
-      }
+    // G10 fix round: a pack with call_groups is judged in one call per group, side by side
+    // (each inside the same per-call timeout); one failed group fails the check.
+    const groups: Array<readonly string[] | undefined> = pack.judge.call_groups ?? [undefined];
+    const parts = await Promise.all(groups.map((g) => callTeacherDraft(pack, text, g, input.signal)));
+    if (parts.every((x): x is TeacherVerdict => x !== null)) {
+      const raw = Object.assign({}, ...parts) as TeacherVerdict;
+      const result: TeacherCheck = { state: "judged", ...settle(pack, text, raw), raw };
+      // ids, statuses and counts only — never student text: the footer tells
+      // students this tool doesn't save what they paste in a database, and a
+      // platform log is a store too.
+      console.info(
+        "[teacher] judged",
+        `${pack.task_id}/${pack.criterion_id}@${pack.version}`,
+        `met=${result.items.filter((i) => i.status === "met").length}/${result.items.length}`,
+        `downgraded=${result.downgraded}`
+      );
+      remember(key, result);
+      return result;
     }
-    console.warn(
-      "[teacher] no text block validated:",
-      `stop_reason=${response.stop_reason}`,
-      `out=${response.usage?.output_tokens}`,
-      `thinking=${(response.usage as { output_tokens_details?: { thinking_tokens?: number } } | undefined)?.output_tokens_details?.thinking_tokens}`,
-      `blocks=${response.content.map((b) => b.type).join("+")}`
-    );
     return { state: "unavailable", items: [], downgraded: 0, raw: null };
   } catch (err) {
     console.warn("[teacher] call failed:", err instanceof Error ? `${err.name}: ${err.message}` : String(err));
     return { state: "unavailable", items: [], downgraded: 0, raw: null };
   }
+}
+
+/** One draft call (the whole pack, or one call group). null when nothing valid came back; may reject. */
+async function callTeacherDraft(pack: TeacherPack, text: string, group: readonly string[] | undefined, signal?: AbortSignal): Promise<TeacherVerdict | null> {
+  const schema = buildTeacherVerdictSchema(pack, group);
+  const response = await getAnthropicClient().messages.create(
+    {
+      model: analysisModel(),
+      max_tokens: MAX_TOKENS,
+      system: [{ type: "text" as const, text: buildTeacherSystemPrompt(pack, group) }],
+      output_config: {
+        effort: analysisEffort(),
+        format: { type: "json_schema" as const, schema: buildTeacherJsonSchema(pack, group) },
+      },
+      messages: [{ role: "user" as const, content: buildTeacherUserPrompt(text) }],
+    },
+    // Per request, leaving the shared client untouched: no retry (the
+    // official scan owns the retry budget on a shared rate limit), and a
+    // timeout well inside the route's 30s and the browser's 20s give-up.
+    { signal, timeout: TIMEOUT_MS, maxRetries: 0 }
+  );
+  for (const block of response.content) {
+    if (block.type !== "text" || block.text.trim().length === 0) continue;
+    const parsed = schema.safeParse(safeJson(block.text));
+    if (parsed.success) return parsed.data as TeacherVerdict;
+  }
+  console.warn(
+    "[teacher] no text block validated:",
+    `stop_reason=${response.stop_reason}`,
+    `out=${response.usage?.output_tokens}`,
+    `thinking=${(response.usage as { output_tokens_details?: { thinking_tokens?: number } } | undefined)?.output_tokens_details?.thinking_tokens}`,
+    `blocks=${response.content.map((b) => b.type).join("+")}`
+  );
+  return null;
 }
 
 // ═══ D5: the answer mode — one teacher item, one student answer ═══
@@ -319,7 +416,18 @@ background only: evidence may come only from the answer, never from the draft.
 
 ${itemId}: ${j.criteria[slugOf(itemId)]}
 
-${surveySection(pack)}## OUTPUT
+${surveySection(pack)}${isCounted(pack, itemId) ? `## OUTPUT
+
+Output one JSON object and nothing else:
+  "status": "met" | "not_met" | "unclear"
+  "evidence_spans": a list with one EXACT, VERBATIM, CONTIGUOUS substring of the
+                    answer for EACH separate instance the item counts (each test,
+                    each dimension, each reason, each step, each part), a
+                    different instance in every entry and none twice; an empty
+                    list when there is none.
+Evidence not found verbatim in the answer, including any taken from the draft,
+is rejected. The item is met only when enough separate instances are quoted.
+When genuinely unsure, "unclear". No other text, in any field.` : `## OUTPUT
 
 Output one JSON object and nothing else:
   "status": "met" | "not_met" | "unclear"
@@ -327,7 +435,7 @@ Output one JSON object and nothing else:
                    shows the item, or null.
 A "met" needs an evidence_span found verbatim in the answer; a span that is
 not found there, including one taken from the draft, is rejected and the item
-counts as not met. When genuinely unsure, "unclear". No other text, in any field.`;
+counts as not met. When genuinely unsure, "unclear". No other text, in any field.`}`;
 }
 
 /**
@@ -387,9 +495,26 @@ function rememberAnswer(key: string, value: TeacherAnswerCheck): void {
   }
 }
 
-/** Verified against the ANSWER only: a span found only in the draft is rejected. */
+/**
+ * Verified against the ANSWER only: a span found only in the draft is rejected. G10 fix round:
+ * the courseware's own wording is refused, and a counted item needs `min` separate verified
+ * instances in the answer ("more than half of" another item has no instances to read here).
+ */
+export function settleTeacherAnswer(pack: TeacherPack, itemId: string, answer: string, raw: TeacherAnswerVerdict): { item: TeacherItemResult; downgraded: number } {
+  const templates = (pack.judge.template_lines ?? []).map((t) => t.text);
+  const rule = pack.judge.counts?.[slugOf(itemId)];
+  if (rule) {
+    if (raw.status !== "met") return { item: { itemId, status: "not_met", evidence: null }, downgraded: 0 };
+    const got = countedInstances(raw.evidence_spans, answer, templates);
+    return got.kept.length >= rule.min ? { item: { itemId, status: "met", evidence: got.kept[0] }, downgraded: 0 } : { item: { itemId, status: "not_met", evidence: null }, downgraded: 1 };
+  }
+  const span = raw.evidence_span ?? null;
+  if (raw.status === "met" && span !== null && isTemplateWording(span, templates)) return { item: { itemId, status: "not_met", evidence: null }, downgraded: 1 };
+  return settleAnswer(itemId, answer, raw);
+}
+
 function settleAnswer(itemId: string, answer: string, raw: TeacherAnswerVerdict): { item: TeacherItemResult; downgraded: number } {
-  const span = raw.evidence_span;
+  const span = raw.evidence_span ?? null;
   if (raw.status === "met") {
     if (span !== null && span.trim().length > 0 && normalizeForSpan(answer).includes(normalizeForSpan(span))) {
       return { item: { itemId, status: "met", evidence: span }, downgraded: 0 };
@@ -431,7 +556,8 @@ export async function runTeacherAnswerCheck(input: {
     if (!item || answer.trim().length === 0) return none;
     if (input.mock) {
       const raw = mockAnswerVerdict(answer);
-      return { state: "mock", ...settleAnswer(itemId, answer, raw), raw };
+      const mockRaw: TeacherAnswerVerdict = isCounted(pack, itemId) ? { status: raw.status, evidence_spans: raw.evidence_span ? [raw.evidence_span] : [] } : raw;
+      return { state: "mock", ...settleTeacherAnswer(pack, itemId, answer, mockRaw), raw: mockRaw };
     }
 
     const key = teacherAnswerCacheKey(pack, itemId, answer, scannedText);
@@ -449,7 +575,7 @@ export async function runTeacherAnswerCheck(input: {
         system: [{ type: "text" as const, text: buildTeacherAnswerSystemPrompt(pack, itemId) }],
         output_config: {
           effort: analysisEffort(),
-          format: { type: "json_schema" as const, schema: buildTeacherAnswerJsonSchema() },
+          format: { type: "json_schema" as const, schema: buildTeacherAnswerJsonSchema(isCounted(pack, itemId)) },
         },
         messages: [{ role: "user" as const, content: buildTeacherAnswerUserPrompt(item.question!.en, answer, scannedText) }],
       },
@@ -457,10 +583,10 @@ export async function runTeacherAnswerCheck(input: {
     );
     for (const block of response.content) {
       if (block.type !== "text" || block.text.trim().length === 0) continue;
-      const parsed = TeacherAnswerVerdictSchema.safeParse(safeJson(block.text));
+      const parsed = (isCounted(pack, itemId) ? TeacherCountedAnswerVerdictSchema : TeacherAnswerVerdictSchema).safeParse(safeJson(block.text));
       if (parsed.success) {
-        const raw = parsed.data;
-        const result: TeacherAnswerCheck = { state: "judged", ...settleAnswer(itemId, answer, raw), raw };
+        const raw = parsed.data as TeacherAnswerVerdict;
+        const result: TeacherAnswerCheck = { state: "judged", ...settleTeacherAnswer(pack, itemId, answer, raw), raw };
         // ids, status and a count — never the answer, the draft or the quote
         console.info(
           "[teacher] answer judged",

@@ -247,7 +247,7 @@
     "legend_green": "绿勾：官方标准的要求，已确认（是这个工具的判断，不是老师的）。",
     "legend_blue_tick": "蓝勾：老师的要求，已确认。",
     "legend_blue_ring": "蓝圈：老师的要求，还没确认。",
-    "legend_dashed": "虚线框：这个工具看不到的要求（图片这一类），你自己核对。",
+    "legend_dashed": "虚线框：本工具看不到的要求。",
     "all_clear_insert": "老师的要求还有没确认的：蓝圈的还没确认，虚线框的你自己核对。",
     "answer_button": "回答这一项",
     "answer_not_confirmed": "这一项还没确认。再答一次，或者写进草稿。",

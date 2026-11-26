@@ -1,7 +1,7 @@
 {
   "task_id": "xcl-g10-reverse-engineering",
   "criterion_id": "C1",
-  "version": "1",
+  "version": "2",
   "display": {
     "_note": "DRAFT (architect, 2026-11-26), not approved. Student-visible. Source: the G10 reverse-engineering department courseware (page numbers in the staging table). Every item is one teacher requirement beyond the official layer; basis is always 'task'. No label, question or clause here has been approved word for word by the product owner.",
     "items": [
@@ -294,7 +294,7 @@
     ]
   },
   "judge": {
-    "_note": "Model-only. NEVER enters a view model, the page chrome or any official call. This pack has no survey: survey and written_responses are omitted (needs the code change in code_change.md; under the current schema both are required).",
+    "_note": "G10 fix round (the architect's ruling, 2026-11-26): counts are checked by the host (each counted item quotes every instance; verified, distinct, at least min; more_than_half_of also needs more than half of that item's verified instances in the same reply; the answer path checks min only). template_lines are the department deck's own lines, word for word, with their slide; a quote made only of them is refused (teacher_template_echo). step_materials counts 'most of the making steps': the host cannot see how many steps use a material, so it checks a floor of two; the 'most' part stays the model's. call_groups: the original-product items and the plan items are judged in two calls (the ruling's split; item texts unchanged). Model-only. NEVER enters a view model, the page chrome or any official call. This pack has no survey: survey and written_responses are omitted (needs the code change in code_change.md; under the current schema both are required).",
     "brief_en": "You check one teacher's extra requirements for the manufacturing plan of a Grade 10 reverse-engineering design task: the student remakes an existing product (the original) with the same function and approximate dimensions in a different material, using school-workshop processes. The text may hold a summary of the original product, a translation of each part into the new material, and a step-by-step plan table. For each listed item, decide whether the student's text meets it, and quote the student's own words as evidence. You never write, rewrite or suggest content. Judge only what the text says. If you cannot quote an exact, contiguous span of the student's text that shows the item, the item is not met.",
     "criteria": {
       "original_specs": "at least two functions or specifications of the original product are stated (what it does, or what it must do or hold), as the requirements the remade version has to keep. Functions of the student's own new idea: not counted.",
@@ -307,7 +307,717 @@
       "quality_control": "the plan says what will be checked during making (a dimension, the fit of a joint, alignment, the surface finish, accuracy, the function) and how or with what it is checked (a measuring tool, a test fit, a comparison with the original), and at least one such check comes before the last making step, not only on the finished product. 'Check it is correct' with nothing on what or how: not met. If the plan makes several identical parts, it also tests one before the rest are made; a plan with repeated identical parts and no such test: not met. A plan with no repeated parts is judged on the checks alone.",
       "safety": "at least one making step that uses a machine or a tool names a hazard of that process together with the safety action for it (safety glasses at the pillar drill, clamping the material before drilling). A general line with no process ('be safe', 'be careful', 'wear safety equipment'): not met.",
       "step_materials": "most of the making steps that use a material (more than half) name that step's material or consumable specifically (its kind: plywood, acrylic, pine, PVA glue, PLA filament; not 'wood', 'materials' or 'stuff'), and the main sheet or stock material is given with its thickness or size at least once (6 mm plywood, 3 mm acrylic). A separate materials list not tied to steps: not met."
-    }
+    },
+    "counts": {
+      "original_specs": {
+        "min": 2
+      },
+      "original_dimensions": {
+        "min": 2
+      },
+      "original_components": {
+        "min": 2
+      },
+      "translation": {
+        "min": 2
+      },
+      "reasons": {
+        "min": 2
+      },
+      "step_materials": {
+        "min": 2
+      }
+    },
+    "call_groups": [
+      [
+        "original_specs",
+        "original_dimensions",
+        "original_components",
+        "new_material",
+        "translation",
+        "joints",
+        "reasons"
+      ],
+      [
+        "quality_control",
+        "safety",
+        "step_materials"
+      ]
+    ],
+    "template_lines": [
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "13"
+      },
+      {
+        "text": "You are not redesigning the product.",
+        "slide": "13"
+      },
+      {
+        "text": "You are redesigning how it is MADE.",
+        "slide": "13"
+      },
+      {
+        "text": "The new product has the following requirements:",
+        "slide": "13"
+      },
+      {
+        "text": "Same overall function/specifications",
+        "slide": "13"
+      },
+      {
+        "text": "Same approximate dimensions",
+        "slide": "13"
+      },
+      {
+        "text": "Same essential components/features/shapes",
+        "slide": "13"
+      },
+      {
+        "text": "Different material",
+        "slide": "13"
+      },
+      {
+        "text": "Must use manufacturing processes available in the school workshop which you are familiar with.",
+        "slide": "13"
+      },
+      {
+        "text": "Reverse Engineering",
+        "slide": "13"
+      },
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "16"
+      },
+      {
+        "text": "Reverse Engineering",
+        "slide": "16"
+      },
+      {
+        "text": "Write down what specifications/functions you have found the original design had from doing the product analysis. They could be listed, mind mapped etc. This is really crucial as the new product must follow this!",
+        "slide": "16"
+      },
+      {
+        "text": "The dimensions are important. Your reengineered version must have the same approximate dimensions as the original. Try to be as detailed as possible.",
+        "slide": "16"
+      },
+      {
+        "text": "Draw, sketch, describe the different components/features. Remember, components are individual parts which are then joined together.",
+        "slide": "16"
+      },
+      {
+        "text": "Plywood",
+        "slide": "16"
+      },
+      {
+        "text": "Pine",
+        "slide": "16"
+      },
+      {
+        "text": "Acrylic",
+        "slide": "16"
+      },
+      {
+        "text": "PLA (3D Print filament)",
+        "slide": "16"
+      },
+      {
+        "text": "Or a combination of two materials.",
+        "slide": "16"
+      },
+      {
+        "text": "You have lots of processes available to you but try to focus on key manufacturing processes rather than craft production. Think about Laser cutting, 3D printing etc.",
+        "slide": "16"
+      },
+      {
+        "text": "There are several different material options available to you:",
+        "slide": "16"
+      },
+      {
+        "text": "Reverse Engineering – Product analysis Summary",
+        "slide": "17"
+      },
+      {
+        "text": "Manufacturing processes available",
+        "slide": "17"
+      },
+      {
+        "text": "Function/specifications of original product",
+        "slide": "17"
+      },
+      {
+        "text": "Accurate original product dimensions",
+        "slide": "17"
+      },
+      {
+        "text": "Same essential components/features/shapes",
+        "slide": "17"
+      },
+      {
+        "text": "Potential materials",
+        "slide": "17"
+      },
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "18"
+      },
+      {
+        "text": "Reverse Engineering – Manufacturing Translations",
+        "slide": "18"
+      },
+      {
+        "text": "HOW COULD WE MAKE THIS?",
+        "slide": "18"
+      },
+      {
+        "text": "We are not creating a new product — we are deciding how to manufacture the existing function.",
+        "slide": "18"
+      },
+      {
+        "text": "DON'T ASK",
+        "slide": "18"
+      },
+      {
+        "text": "“What could I design?”",
+        "slide": "18"
+      },
+      {
+        "text": "This takes us back into Criterion B.",
+        "slide": "18"
+      },
+      {
+        "text": "ASK INSTEAD",
+        "slide": "18"
+      },
+      {
+        "text": "“How could I manufacture this feature using my new material?”",
+        "slide": "18"
+      },
+      {
+        "text": "Same function + same dimensions + different material.",
+        "slide": "18"
+      },
+      {
+        "text": "1",
+        "slide": "18"
+      },
+      {
+        "text": "FEATURE",
+        "slide": "18"
+      },
+      {
+        "text": "What part or feature",
+        "slide": "18"
+      },
+      {
+        "text": "are you looking at?",
+        "slide": "18"
+      },
+      {
+        "text": "2",
+        "slide": "18"
+      },
+      {
+        "text": "FUNCTION",
+        "slide": "18"
+      },
+      {
+        "text": "What must that",
+        "slide": "18"
+      },
+      {
+        "text": "feature do?",
+        "slide": "18"
+      },
+      {
+        "text": "3",
+        "slide": "18"
+      },
+      {
+        "text": "NEW MATERIAL",
+        "slide": "18"
+      },
+      {
+        "text": "What material will",
+        "slide": "18"
+      },
+      {
+        "text": "you use?",
+        "slide": "18"
+      },
+      {
+        "text": "4",
+        "slide": "18"
+      },
+      {
+        "text": "MANUFACTURE",
+        "slide": "18"
+      },
+      {
+        "text": "How can you",
+        "slide": "18"
+      },
+      {
+        "text": "make it?",
+        "slide": "18"
+      },
+      {
+        "text": "Example: metal divider  →  separates objects  →  plywood  →  laser-cut repeated profile",
+        "slide": "18"
+      },
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "19"
+      },
+      {
+        "text": "Reverse Engineering – Manufacturing Translations",
+        "slide": "19"
+      },
+      {
+        "text": "HOW COULD WE MAKE THIS?",
+        "slide": "19"
+      },
+      {
+        "text": "Look at the original product. How could each feature be reproduced in plywood or plastic?",
+        "slide": "19"
+      },
+      {
+        "text": "What must each feature/part/component do?",
+        "slide": "19"
+      },
+      {
+        "text": "How could it be made from your chosen  material?",
+        "slide": "19"
+      },
+      {
+        "text": "Which manufacturing process could create it?",
+        "slide": "19"
+      },
+      {
+        "text": "How could the parts be joined?",
+        "slide": "19"
+      },
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "31"
+      },
+      {
+        "text": "Reverse Engineering – Manufacturing Drawings",
+        "slide": "31"
+      },
+      {
+        "text": "ADD USEFUL ANNOTATIONS",
+        "slide": "31"
+      },
+      {
+        "text": "Every important feature should explain what you will use, how you will make it and why.",
+        "slide": "31"
+      },
+      {
+        "text": "MATERIAL",
+        "slide": "31"
+      },
+      {
+        "text": "What is it made from?",
+        "slide": "31"
+      },
+      {
+        "text": "PROCESS",
+        "slide": "31"
+      },
+      {
+        "text": "How will you shape/make it?",
+        "slide": "31"
+      },
+      {
+        "text": "JOINT",
+        "slide": "31"
+      },
+      {
+        "text": "How will parts connect?",
+        "slide": "31"
+      },
+      {
+        "text": "TOOL",
+        "slide": "31"
+      },
+      {
+        "text": "What equipment is needed?",
+        "slide": "31"
+      },
+      {
+        "text": "REASON",
+        "slide": "31"
+      },
+      {
+        "text": "Why is this a suitable choice?",
+        "slide": "31"
+      },
+      {
+        "text": "6 mm plywood  +  laser cutting  +  slot joint  +  laser cutter  +  accurate repeated parts",
+        "slide": "31"
+      },
+      {
+        "text": "Task:",
+        "slide": "31"
+      },
+      {
+        "text": "When you have finished the drawing. Check with a partner to see if they can understand your ideas and how the product will fit together accurately.",
+        "slide": "31"
+      },
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "32"
+      },
+      {
+        "text": "Reverse Engineering – Manufacturing Drawings",
+        "slide": "32"
+      },
+      {
+        "text": "WHAT DOES HIGH-QUALITY WORK LOOK LIKE?",
+        "slide": "32"
+      },
+      {
+        "text": "Use this checklist.",
+        "slide": "32"
+      },
+      {
+        "text": "My version keeps the same function and important dimensions.",
+        "slide": "32"
+      },
+      {
+        "text": "I have clearly shown the main components.",
+        "slide": "32"
+      },
+      {
+        "text": "I have identified a realistic material for each part.",
+        "slide": "32"
+      },
+      {
+        "text": "I have shown suitable manufacturing methods.",
+        "slide": "32"
+      },
+      {
+        "text": "I have explained how the parts will join together.",
+        "slide": "32"
+      },
+      {
+        "text": "My annotations use technical vocabulary and explain WHY.",
+        "slide": "32"
+      },
+      {
+        "text": "A classmate could understand how my product will be constructed.",
+        "slide": "32"
+      },
+      {
+        "text": "Aim: another student should be able to understand your manufacturing solution.",
+        "slide": "32"
+      },
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "38"
+      },
+      {
+        "text": "Reverse Engineering – Manufacturing Drawings",
+        "slide": "38"
+      },
+      {
+        "text": "WHAT MAKES A GOOD PLAN?",
+        "slide": "38"
+      },
+      {
+        "text": "LOGICAL ORDER",
+        "slide": "38"
+      },
+      {
+        "text": "Steps are in the correct sequence.",
+        "slide": "38"
+      },
+      {
+        "text": "TOOLS + RESOURCES",
+        "slide": "38"
+      },
+      {
+        "text": "You know what is needed at each stage.",
+        "slide": "38"
+      },
+      {
+        "text": "TIME",
+        "slide": "38"
+      },
+      {
+        "text": "You estimate how long each stage will take.",
+        "slide": "38"
+      },
+      {
+        "text": "QUALITY CONTROL",
+        "slide": "38"
+      },
+      {
+        "text": "You check quality during manufacture.",
+        "slide": "38"
+      },
+      {
+        "text": "NOT JUST:",
+        "slide": "38"
+      },
+      {
+        "text": "Cut → Glue → Finish",
+        "slide": "38"
+      },
+      {
+        "text": "BUT:",
+        "slide": "38"
+      },
+      {
+        "text": "Measure → Test → Make → Check → Finish → Assemble → Check",
+        "slide": "38"
+      },
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "40"
+      },
+      {
+        "text": "Reverse Engineering – Manufacturing Drawings",
+        "slide": "40"
+      },
+      {
+        "text": "Step",
+        "slide": "40"
+      },
+      {
+        "text": "The Step column shows the order in which you will manufacture your product. Your steps should follow a logical sequence. Think carefully about what needs to happen before you can move to the next stage.",
+        "slide": "40"
+      },
+      {
+        "text": "❌ Poor: Cut → Glue → Sand",
+        "slide": "40"
+      },
+      {
+        "text": "✅ Good: Measure → Test cut → Check fit → Cut remaining parts → Finish → Assemble",
+        "slide": "40"
+      },
+      {
+        "text": "Remember: The order should help you avoid mistakes and wasted material.",
+        "slide": "40"
+      },
+      {
+        "text": "What will I do?",
+        "slide": "40"
+      },
+      {
+        "text": "Explain exactly what you will do during this stage. Another student should be able to read the instruction and understand what they need to do.",
+        "slide": "40"
+      },
+      {
+        "text": "❌ Poor: Cut the wood.",
+        "slide": "40"
+      },
+      {
+        "text": "✅ Good: Laser cut one plywood rib using the prepared CAD file. Make one first so that the fit can be tested.",
+        "slide": "40"
+      },
+      {
+        "text": "Use specific manufacturing words such as measure, mark, cut, drill, sand, bend, assemble, glue and clamp.",
+        "slide": "40"
+      },
+      {
+        "text": "Materials / Resources",
+        "slide": "40"
+      },
+      {
+        "text": "Identify the materials and consumable resources required for the step. Be specific about the material where possible, including its thickness or size.",
+        "slide": "40"
+      },
+      {
+        "text": "❌ Poor: Wood",
+        "slide": "40"
+      },
+      {
+        "text": "✅ Good: 6 mm plywood and PVA adhesive",
+        "slide": "40"
+      },
+      {
+        "text": "Tools / Equipment",
+        "slide": "40"
+      },
+      {
+        "text": "Identify the specific tools, machines or equipment required to complete the manufacturing step.",
+        "slide": "40"
+      },
+      {
+        "text": "❌ Poor: Tools",
+        "slide": "40"
+      },
+      {
+        "text": "✅ Good: Laser cutter, computer and digital calipers",
+        "slide": "40"
+      },
+      {
+        "text": "Think about both the tool used to make the part and equipment used to measure or check it.",
+        "slide": "40"
+      },
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "41"
+      },
+      {
+        "text": "Reverse Engineering – Manufacturing Drawings",
+        "slide": "41"
+      },
+      {
+        "text": "Time",
+        "slide": "41"
+      },
+      {
+        "text": "Estimate how long you expect the manufacturing step to take. The times should be realistic and will help you organise your workshop lessons efficiently.",
+        "slide": "41"
+      },
+      {
+        "text": "❌ Poor: 10 minutes for every step.",
+        "slide": "41"
+      },
+      {
+        "text": "✅ Good:",
+        "slide": "41"
+      },
+      {
+        "text": "CAD preparation — 20 minutes",
+        "slide": "41"
+      },
+      {
+        "text": "Test cut — 5 minutes",
+        "slide": "41"
+      },
+      {
+        "text": "Check dimensions — 5 minutes",
+        "slide": "41"
+      },
+      {
+        "text": "Batch cutting — 15 minutes",
+        "slide": "41"
+      },
+      {
+        "text": "Assembly — 20 minutes",
+        "slide": "41"
+      },
+      {
+        "text": "Different manufacturing processes will require different amounts of time.",
+        "slide": "41"
+      },
+      {
+        "text": "Safety",
+        "slide": "41"
+      },
+      {
+        "text": "Identify any important hazards and safety actions associated with the manufacturing step. Your safety information should be specific to the process rather than simply saying \"be careful.\"",
+        "slide": "41"
+      },
+      {
+        "text": "❌ Poor: Be safe.",
+        "slide": "41"
+      },
+      {
+        "text": "✅ Good: Wear safety glasses when using the pillar drill and secure the material before drilling.",
+        "slide": "41"
+      },
+      {
+        "text": "Not every manufacturing step will have the same safety requirements.",
+        "slide": "41"
+      },
+      {
+        "text": "Quality Control",
+        "slide": "41"
+      },
+      {
+        "text": "Quality control explains what you will check and how you will check it. Checks should happen throughout manufacture, not only when the product is finished.",
+        "slide": "41"
+      },
+      {
+        "text": "❌ Poor: Check it is correct.",
+        "slide": "41"
+      },
+      {
+        "text": "✅ Good: Measure the slot using digital calipers and test-fit one rib. The rib should fit securely without needing excessive force.",
+        "slide": "41"
+      },
+      {
+        "text": "Useful checks could include:",
+        "slide": "41"
+      },
+      {
+        "text": "Dimensions",
+        "slide": "41"
+      },
+      {
+        "text": "Joint fit",
+        "slide": "41"
+      },
+      {
+        "text": "Alignment",
+        "slide": "41"
+      },
+      {
+        "text": "Surface finish",
+        "slide": "41"
+      },
+      {
+        "text": "Accuracy",
+        "slide": "41"
+      },
+      {
+        "text": "Function",
+        "slide": "41"
+      },
+      {
+        "text": "Important: If you are making several identical components, test one before making all of them.",
+        "slide": "41"
+      },
+      {
+        "text": "Visual / Evidence",
+        "slide": "41"
+      },
+      {
+        "text": "Include a visual when it will make your manufacturing instruction easier to understand. This could also provide evidence that you completed the stage.",
+        "slide": "41"
+      },
+      {
+        "text": "❌ Poor: A random photograph of the finished product.",
+        "slide": "41"
+      },
+      {
+        "text": "✅ Good: An annotated photograph showing the first rib being test-fitted into the base.",
+        "slide": "41"
+      },
+      {
+        "text": "Useful evidence could include:",
+        "slide": "41"
+      },
+      {
+        "text": "Photographs",
+        "slide": "41"
+      },
+      {
+        "text": "CAD screenshots",
+        "slide": "41"
+      },
+      {
+        "text": "Small sketches",
+        "slide": "41"
+      },
+      {
+        "text": "Joint diagrams",
+        "slide": "41"
+      },
+      {
+        "text": "Before/after photographs",
+        "slide": "41"
+      },
+      {
+        "text": "Annotated images",
+        "slide": "41"
+      }
+    ]
   },
   "notes": {
     "_note": "Internal documentation. Never rendered, never sent to a model.",

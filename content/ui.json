@@ -247,7 +247,7 @@
     "legend_green": "Green tick: an official-criteria requirement, confirmed (this tool's judgment, not your teacher's).",
     "legend_blue_tick": "Blue tick: a teacher requirement, confirmed.",
     "legend_blue_ring": "Blue ring: a teacher requirement, not confirmed yet.",
-    "legend_dashed": "Dashed box: this tool can't see this kind of requirement (pictures), so check it yourself.",
+    "legend_dashed": "Dashed box: a requirement this tool can't see.",
     "all_clear_insert": "Some of your teacher's requirements aren't confirmed yet: blue rings aren't confirmed, and dashed boxes are for you to check.",
     "answer_button": "Answer this",
     "answer_not_confirmed": "This one isn't confirmed yet. Answer again, or put it in your draft.",

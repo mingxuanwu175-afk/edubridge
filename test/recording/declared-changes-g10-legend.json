@@ -1,0 +1,18 @@
+{
+  "_note": "G10 teacher round (the architect's ruling, 2026-11-26): the dashed-box legend loses its example in brackets (it was not true of every pack) and says 本工具. Authorised to land, reviewed by the product owner after go-live. A field with no count occurs in no recording; regenerated a1/a2 recordings and replays compared IDENTICAL to the base, so this is a registration, not an admitted difference.",
+  "base": "4eeefd2",
+  "changes": [
+    {
+      "why": "G10 ruling 2026-11-26: ui.zh.json teacher.legend_dashed",
+      "count": {},
+      "from": "\"虚线框：这个工具看不到的要求（图片这一类），你自己核对。\"",
+      "to": "\"虚线框：本工具看不到的要求。\""
+    },
+    {
+      "why": "G10 ruling 2026-11-26: ui.json teacher.legend_dashed",
+      "count": {},
+      "from": "\"Dashed box: this tool can't see this kind of requirement (pictures), so check it yourself.\"",
+      "to": "\"Dashed box: a requirement this tool can't see.\""
+    }
+  ]
+}

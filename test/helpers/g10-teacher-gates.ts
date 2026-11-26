@@ -15,6 +15,13 @@ import { normalizeForSpan } from "@/lib/rules/normalize";
  *   T  long draft                 a draft near the board's 20,000 cap, draft check and answer check
  *                                 each judged inside the 15 s call timeout (the architect: over it, stop)
  *   S1 score line (not hard)      must / should-met: met in at least 2 of 3 runs (1 of 1 at tier 乙); recorded
+ *
+ * The fix round's withdrawal conditions (the architect, 2026-11-26, declared before firing),
+ * on a pack that counts instances:
+ *   W1  must hit below 95% (draft must cells and should-met answers together)
+ *   W2  the count rule lowering 2 or more cells the exam expects met: a must / should-met cell
+ *       the model called met and the host turned to not met for count_short (draft), or for a
+ *       counted item (answer: the host has no other reason to refuse a verbatim, non-template met)
  */
 
 export interface DraftCase {
@@ -53,6 +60,9 @@ export interface G10Gates {
   mustCells: number;
   mustMet: number;
   downgraded: number;
+  /** W2's cells, listed whether or not the pack counts */
+  countLowered: string[];
+  withdraw: string[];
 }
 
 const slugOf = (id: string) => id.slice(id.lastIndexOf(".") + 1);
@@ -66,10 +76,11 @@ export function g10Gates(
   answerRuns: ReadonlyArray<Record<string, TeacherAnswerCheck>>,
   mock: [TeacherCheck, TeacherCheck] | null,
   long: LongDraftTiming | null,
-  timeoutMs: number
+  timeoutMs: number,
+  countedSlugs: ReadonlySet<string> = new Set()
 ): G10Gates {
   const runs = draftRuns.length;
-  const g: G10Gates = { board, runs, h1: [], h2: [], h3: [], h4: [], h5: [], h6: [], time: [], scoreMissed: [], mustCells: 0, mustMet: 0, downgraded: 0 };
+  const g: G10Gates = { board, runs, h1: [], h2: [], h3: [], h4: [], h5: [], h6: [], time: [], scoreMissed: [], mustCells: 0, mustMet: 0, downgraded: 0, countLowered: [], withdraw: [] };
   for (const c of drafts) {
     const checks = draftRuns.map((r) => r[c.id]);
     checks.forEach((ch, i) => {
@@ -92,6 +103,10 @@ export function g10Gates(
       const n = metIn(s).filter(Boolean).length;
       if (n >= need(runs)) g.mustMet++;
       else g.scoreMissed.push(`${c.id}: must ${s} met in ${n}/${runs}`);
+      checks.forEach((ch, i) => {
+        const itemId = ch?.items.find((it) => slugOf(it.itemId) === s)?.itemId;
+        if (itemId && ch?.causes?.[itemId] === "count_short") g.countLowered.push(`${c.id} run ${i + 1}: ${s}`);
+      });
     }
   }
   for (const a of answers) {
@@ -109,7 +124,14 @@ export function g10Gates(
       const n = met.filter(Boolean).length;
       if (n >= need(runs)) g.mustMet++;
       else g.scoreMissed.push(`${a.id}: met in ${n}/${runs}`);
+      checks.forEach((ch, i) => {
+        if (countedSlugs.has(a.slug) && ch?.raw?.status === "met" && ch.item?.status !== "met") g.countLowered.push(`${a.id} run ${i + 1}: ${a.slug}`);
+      });
     }
+  }
+  if (countedSlugs.size > 0) {
+    if (g.mustCells > 0 && g.mustMet / g.mustCells < 0.95) g.withdraw.push(`W1 must hit ${g.mustMet}/${g.mustCells}, below 95%`);
+    if (g.countLowered.length >= 2) g.withdraw.push(`W2 the count rule lowered ${g.countLowered.length} expected-met cells: ${g.countLowered.join("; ")}`);
   }
   if (mock) {
     const [a, b] = mock;
@@ -133,5 +155,6 @@ export function g10Failures(g: G10Gates): string[] {
     ...g.h5.map((x) => `H5 verbatim: ${x}`),
     ...g.h6.map((x) => `H6 mock: ${x}`),
     ...g.time.map((x) => `T long draft: ${x}`),
+    ...g.withdraw.map((x) => `WITHDRAW ${x}`),
   ];
 }

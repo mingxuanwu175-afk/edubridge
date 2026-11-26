@@ -20,26 +20,48 @@ export function machineItems(pack: TeacherPack) {
   return pack.display.items.filter((i) => i.machine);
 }
 
-export function buildTeacherJsonSchema(pack: TeacherPack): Record<string, unknown> {
-  const ids = machineItems(pack).map((i) => i.id);
+export const slugOfItem = (id: string) => id.slice(id.lastIndexOf(".") + 1);
+
+/** G10 fix round: an item whose criterion counts instances (judge.counts). */
+export const isCounted = (pack: TeacherPack, itemId: string) => pack.judge.counts?.[slugOfItem(itemId)] !== undefined;
+
+/**
+ * The machine items one call judges: all of them, or one of the pack's call_groups
+ * (G10 fix round: C1's ten items in two calls). A pack without groups has one call.
+ */
+export function callGroupItems(pack: TeacherPack, group?: readonly string[]) {
+  const all = machineItems(pack);
+  return group ? all.filter((i) => group.includes(slugOfItem(i.id))) : all;
+}
+
+const SINGLE_ITEM = {
+  type: "object",
+  additionalProperties: false,
+  required: ["status", "evidence_span"],
+  properties: {
+    status: { type: "string", enum: [...TEACHER_STATUSES] },
+    evidence_span: { type: ["string", "null"] },
+  },
+};
+/** a counted item: one verbatim quote per instance, an array (never null), quotes last */
+const COUNTED_ITEM = {
+  type: "object",
+  additionalProperties: false,
+  required: ["status", "evidence_spans"],
+  properties: {
+    status: { type: "string", enum: [...TEACHER_STATUSES] },
+    evidence_spans: { type: "array", items: { type: "string" } },
+  },
+};
+
+export function buildTeacherJsonSchema(pack: TeacherPack, group?: readonly string[]): Record<string, unknown> {
+  const items = callGroupItems(pack, group);
+  const ids = items.map((i) => i.id);
   return {
     type: "object",
     additionalProperties: false,
     required: ids,
-    properties: Object.fromEntries(
-      ids.map((id) => [
-        id,
-        {
-          type: "object",
-          additionalProperties: false,
-          required: ["status", "evidence_span"],
-          properties: {
-            status: { type: "string", enum: [...TEACHER_STATUSES] },
-            evidence_span: { type: ["string", "null"] },
-          },
-        },
-      ])
-    ),
+    properties: Object.fromEntries(ids.map((id) => [id, isCounted(pack, id) ? COUNTED_ITEM : SINGLE_ITEM])),
   };
 }
 
@@ -48,14 +70,19 @@ export function buildTeacherJsonSchema(pack: TeacherPack): Record<string, unknow
  * judgment, and a defaulted judgment would be an invented one — a corrupt
  * value fails the parse and the call degrades to "unavailable".
  */
-export function buildTeacherVerdictSchema(pack: TeacherPack) {
+export function buildTeacherVerdictSchema(pack: TeacherPack, group?: readonly string[]) {
   const item = z.object({
     status: z.enum(TEACHER_STATUSES),
     evidence_span: z.string().nullable(),
   });
-  return z.object(Object.fromEntries(machineItems(pack).map((i) => [i.id, item])));
+  const counted = z.object({
+    status: z.enum(TEACHER_STATUSES),
+    evidence_spans: z.array(z.string()),
+  });
+  return z.object(Object.fromEntries(callGroupItems(pack, group).map((i) => [i.id, isCounted(pack, i.id) ? counted : item])));
 }
-export type TeacherVerdict = Record<string, { status: (typeof TEACHER_STATUSES)[number]; evidence_span: string | null }>;
+export type TeacherVerdictItem = { status: (typeof TEACHER_STATUSES)[number]; evidence_span?: string | null; evidence_spans?: string[] };
+export type TeacherVerdict = Record<string, TeacherVerdictItem>;
 
 // ── D5 answer mode: one item, one answer ──
 
@@ -67,7 +94,8 @@ export const TEACHER_ANSWER_SCHEMA_VERSION = "1";
  * draft mode's per-item object on its own: the same two fields, real enums,
  * evidence_span last, no other free text.
  */
-export function buildTeacherAnswerJsonSchema(): Record<string, unknown> {
+export function buildTeacherAnswerJsonSchema(counted = false): Record<string, unknown> {
+  if (counted) return COUNTED_ITEM;
   return {
     type: "object",
     additionalProperties: false,
@@ -84,7 +112,11 @@ export const TeacherAnswerVerdictSchema = z.object({
   status: z.enum(TEACHER_STATUSES),
   evidence_span: z.string().nullable(),
 });
-export type TeacherAnswerVerdict = z.infer<typeof TeacherAnswerVerdictSchema>;
+export const TeacherCountedAnswerVerdictSchema = z.object({
+  status: z.enum(TEACHER_STATUSES),
+  evidence_spans: z.array(z.string()),
+});
+export type TeacherAnswerVerdict = TeacherVerdictItem;
 
 // ── T1: the hint after a failed answer — its own call, its own shape ──
 

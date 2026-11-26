@@ -105,7 +105,10 @@ describe.runIf(enabled)("G10 teacher battle (real teacher calls)", () => {
       mkdirSync(dir, { recursive: true });
       const record: Record<string, unknown> = { model, effort, runs: RUNS };
       const allFailures: string[] = [];
-      for (const b of BOARDS) {
+      // the fix round fires C1 and D1 only: G10_BOARDS=C1,D1 (unset = all three)
+      const only = process.env.G10_BOARDS?.split(",").map((x) => x.trim());
+      record.boards = only ?? BOARDS.map((b) => b.id);
+      for (const b of BOARDS.filter((x) => !only || only.includes(x.id))) {
         const criterion = getContentPack(b.id)!.criterion;
         const pack = g10Pack(b.id)!;
         const draftRuns: Array<Record<string, TeacherCheck>> = [];
@@ -137,7 +140,7 @@ describe.runIf(enabled)("G10 teacher battle (real teacher calls)", () => {
         }
         const mockA = await runTeacherCheck({ criterion, pack, text: b.drafts[0].text, mock: true });
         const mockB = await runTeacherCheck({ criterion, pack, text: b.drafts[0].text, mock: true });
-        const gates = g10Gates(b.id, b.drafts, b.answers, draftRuns, answerRuns, [mockA, mockB], long, CALL_TIMEOUT_MS);
+        const gates = g10Gates(b.id, b.drafts, b.answers, draftRuns, answerRuns, [mockA, mockB], long, CALL_TIMEOUT_MS, new Set(Object.keys(pack.judge.counts ?? {})));
         const failures = g10Failures(gates);
         allFailures.push(...failures.map((f) => `${b.id} ${f}`));
         record[b.id] = { durationMs: Date.now() - startedAt, gates, failures, long, draftRuns, answerRuns };

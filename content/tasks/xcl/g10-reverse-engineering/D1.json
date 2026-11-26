@@ -1,7 +1,7 @@
 {
   "task_id": "xcl-g10-reverse-engineering",
   "criterion_id": "D1",
-  "version": "1",
+  "version": "2",
   "display": {
     "_note": "DRAFT (architect, 2026-11-26), not approved. Student-visible. Source: the G10 reverse-engineering department courseware (page numbers in the staging table). Every item is one teacher requirement beyond the official layer; basis is always 'task'. No label, question or clause here has been approved word for word by the product owner.",
     "items": [
@@ -166,7 +166,7 @@
     ]
   },
   "judge": {
-    "_note": "Model-only. NEVER enters a view model, the page chrome or any official call. This pack has no survey: survey and written_responses are omitted (needs the code change in code_change.md; under the current schema both are required).",
+    "_note": "G10 fix round (the architect's ruling, 2026-11-26): counts are checked by the host (each counted item quotes every instance; verified, distinct, at least min; more_than_half_of also needs more than half of that item's verified instances in the same reply; the answer path checks min only). template_lines are the department deck's own lines, word for word, with their slide; a quote made only of them is refused (teacher_template_echo). why, success and evidence count 'most of the tests': more than half of test_count's verified tests, and at least two (the floor the answer path checks). Model-only. NEVER enters a view model, the page chrome or any official call. This pack has no survey: survey and written_responses are omitted (needs the code change in code_change.md; under the current schema both are required).",
     "brief_en": "You check one teacher's extra requirements for the testing plan of a Grade 10 reverse-engineering design task: the student plans tests that show whether a remade version reproduces the important functions and qualities of the original product. For each listed item, decide whether the student's text meets it, and quote the student's own words as evidence. You never write, rewrite or suggest content. Judge only what the text says. If you cannot quote an exact, contiguous span of the student's text that shows the item, the item is not met.",
     "criteria": {
       "test_count": "at least four different tests are planned. A test is one thing tested with one way of testing it; the same test written twice counts once; a category named with nothing about what is done ('function', 'strength') is not a test.",
@@ -176,7 +176,412 @@
       "compare_original": "at least one test compares the student's version with the original product: the same test is run on both, or the version's result is set against a stated figure or behaviour of the original. A test of the student's version alone, with no word on the original: not met.",
       "success": "for most of the tests (more than half), the result that counts as success is stated, specific and measurable or clearly observable (a number with its unit or a count: 'stays upright in all 3 trials and moves less than 5 mm', 'within 3 mm of the original'), and tied to the original product or to what the product is for. A vague aim ('it should be stable', 'it should work well'): not counted.",
       "evidence": "for most of the tests (more than half), the evidence that will be kept and how it is recorded is stated (a photograph, an annotated photo of where measurements were taken, a measurement table, a video, a tally sheet). 'Collect evidence' with no word on what: not counted."
-    }
+    },
+    "counts": {
+      "test_count": {
+        "min": 4
+      },
+      "amounts": {
+        "min": 2
+      },
+      "repeats": {
+        "min": 2
+      },
+      "why": {
+        "min": 2,
+        "more_than_half_of": "test_count"
+      },
+      "success": {
+        "min": 2,
+        "more_than_half_of": "test_count"
+      },
+      "evidence": {
+        "min": 2,
+        "more_than_half_of": "test_count"
+      }
+    },
+    "template_lines": [
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "47"
+      },
+      {
+        "text": "Reverse Engineering – Choose useful tests",
+        "slide": "47"
+      },
+      {
+        "text": "WHAT IS WORTH TESTING?",
+        "slide": "47"
+      },
+      {
+        "text": "It is important that YOU decide which tests you think are most appropriate for your model. Choose 4–6 tests that tell you whether your reverse-engineered product successfully reproduces the IMPORTANT functions and qualities of the original.",
+        "slide": "47"
+      },
+      {
+        "text": "FUNCTION",
+        "slide": "47"
+      },
+      {
+        "text": "Does it perform the intended job? Look back at your specification and make sure you look at the functions you need to test",
+        "slide": "47"
+      },
+      {
+        "text": "Use / task test",
+        "slide": "47"
+      },
+      {
+        "text": "CAPACITY",
+        "slide": "47"
+      },
+      {
+        "text": "Can it hold the required number or size of items? Can it hold a range of different items.. Does it perform in a similar way to the original product?",
+        "slide": "47"
+      },
+      {
+        "text": "Count / size data",
+        "slide": "47"
+      },
+      {
+        "text": "DIMENSIONS",
+        "slide": "47"
+      },
+      {
+        "text": "How accurately does it reproduce key dimensions? What are the comparable dimensions?",
+        "slide": "47"
+      },
+      {
+        "text": "mm + difference",
+        "slide": "47"
+      },
+      {
+        "text": "STABILITY",
+        "slide": "47"
+      },
+      {
+        "text": "Does it remain stable during realistic use? Does the product slip, fall over?  What weight makes it fall.",
+        "slide": "47"
+      },
+      {
+        "text": "movement / tipping",
+        "slide": "47"
+      },
+      {
+        "text": "STRENGTH",
+        "slide": "47"
+      },
+      {
+        "text": "Can joints/components withstand normal use? Does it deform/bend in normal use? Did anything break?",
+        "slide": "47"
+      },
+      {
+        "text": "load / flex / failure",
+        "slide": "47"
+      },
+      {
+        "text": "ACCURACY",
+        "slide": "47"
+      },
+      {
+        "text": "Are repeated parts consistent? Does it fit together accurately? Do the pieces fit or did they need modifying? Does it need gluing?",
+        "slide": "47"
+      },
+      {
+        "text": "measure variation / check the fit",
+        "slide": "47"
+      },
+      {
+        "text": "EASE OF USE",
+        "slide": "47"
+      },
+      {
+        "text": "Can users insert/remove items easily? How does it compare to the original?",
+        "slide": "47"
+      },
+      {
+        "text": "time / rating / observation",
+        "slide": "47"
+      },
+      {
+        "text": "QUALITY",
+        "slide": "47"
+      },
+      {
+        "text": "How accurate are joints, edges and finish? Is it smooth? Do the pieces fit together?",
+        "slide": "47"
+      },
+      {
+        "text": "close-up + measurement",
+        "slide": "47"
+      },
+      {
+        "text": "Do NOT choose a test just because it is easy. Ask: “Will the result help me judge whether my reverse engineering was successful?”",
+        "slide": "47"
+      },
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "48"
+      },
+      {
+        "text": "Reverse Engineering – Write a test method",
+        "slide": "48"
+      },
+      {
+        "text": "MAKE THE TEST REPEATABLE",
+        "slide": "48"
+      },
+      {
+        "text": "Write the method like instructions for another student. Include enough detail so the test can be repeated in the SAME way. Make sure the tests are detailed and can give you data.",
+        "slide": "48"
+      },
+      {
+        "text": "A GOOD METHOD SHOULD STATE",
+        "slide": "48"
+      },
+      {
+        "text": "• What equipment/materials are needed",
+        "slide": "48"
+      },
+      {
+        "text": "• Where/how the product is positioned",
+        "slide": "48"
+      },
+      {
+        "text": "• Exactly what the tester does",
+        "slide": "48"
+      },
+      {
+        "text": "• Quantity, distance, load or time used",
+        "slide": "48"
+      },
+      {
+        "text": "• Number of repeats",
+        "slide": "48"
+      },
+      {
+        "text": "• What is measured/observed",
+        "slide": "48"
+      },
+      {
+        "text": "• How evidence will be recorded",
+        "slide": "48"
+      },
+      {
+        "text": "❌ POOR METHOD",
+        "slide": "48"
+      },
+      {
+        "text": "“Put some objects inside and see if it works.”",
+        "slide": "48"
+      },
+      {
+        "text": "Problems with the statement are:",
+        "slide": "48"
+      },
+      {
+        "text": "✅ STRONG METHOD",
+        "slide": "48"
+      },
+      {
+        "text": "“Place the product on a flat table. Insert 10 identical items one at a time from left to right. Leave fully loaded for 30 seconds. Record any bending, movement or failure. Repeat three times and photograph the fully loaded product.”",
+        "slide": "48"
+      },
+      {
+        "text": "TEST QUESTION: Could a classmate perform this exactly as intended without speaking to you?",
+        "slide": "48"
+      },
+      {
+        "text": "What objects?",
+        "slide": "48"
+      },
+      {
+        "text": "How many?",
+        "slide": "48"
+      },
+      {
+        "text": "What does ‘works’ mean?",
+        "slide": "48"
+      },
+      {
+        "text": "What will be recorded?",
+        "slide": "48"
+      },
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "49"
+      },
+      {
+        "text": "Reverse Engineering – Data & Success Criteria",
+        "slide": "49"
+      },
+      {
+        "text": "DECIDE THE DATA + SUCCESS BEFORE TESTING",
+        "slide": "49"
+      },
+      {
+        "text": "Do not test first and decide afterwards whether the result is good. Ensure you have planned what data you are going to collect and how many times you will need to repeat it for enough data",
+        "slide": "49"
+      },
+      {
+        "text": "Your success level must be written BEFORE the test.",
+        "slide": "49"
+      },
+      {
+        "text": "DATA — WHAT WILL YOU RECORD?",
+        "slide": "49"
+      },
+      {
+        "text": "Examples:",
+        "slide": "49"
+      },
+      {
+        "text": "• mm / cm",
+        "slide": "49"
+      },
+      {
+        "text": "• number of items",
+        "slide": "49"
+      },
+      {
+        "text": "• load in N or kg",
+        "slide": "49"
+      },
+      {
+        "text": "• time in seconds",
+        "slide": "49"
+      },
+      {
+        "text": "• number of failures",
+        "slide": "49"
+      },
+      {
+        "text": "• movement distance",
+        "slide": "49"
+      },
+      {
+        "text": "• user rating /5",
+        "slide": "49"
+      },
+      {
+        "text": "SUCCESS — WHAT RESULT IS ACCEPTABLE?",
+        "slide": "49"
+      },
+      {
+        "text": "Make the result specific and linked to the original/product purpose.",
+        "slide": "49"
+      },
+      {
+        "text": "❌ “It should be stable.”",
+        "slide": "49"
+      },
+      {
+        "text": "✅ “When loaded with 10 items, the product must remain upright in all 3 trials and move less than 5 mm.”",
+        "slide": "49"
+      },
+      {
+        "text": "Success criteria should be challenging but realistic — and should help you compare your version with the original.",
+        "slide": "49"
+      },
+      {
+        "text": "Use measurable or clearly observable evidence.",
+        "slide": "49"
+      },
+      {
+        "text": "Grade 10 MYP Design",
+        "slide": "50"
+      },
+      {
+        "text": "Reverse Engineering – D1 Test Plan",
+        "slide": "50"
+      },
+      {
+        "text": "COMPLETE YOUR EVALUATION PLAN",
+        "slide": "50"
+      },
+      {
+        "text": "Plan at least 4 meaningful tests from the tests slides. You do not need to begin practical testing until your methods and success criteria are clear.",
+        "slide": "50"
+      },
+      {
+        "text": "D1 QUALITY CHECK",
+        "slide": "50"
+      },
+      {
+        "text": "□ 4–6 useful tests",
+        "slide": "50"
+      },
+      {
+        "text": "□ detailed repeatable methods",
+        "slide": "50"
+      },
+      {
+        "text": "□ measurable data",
+        "slide": "50"
+      },
+      {
+        "text": "□ success decided before testing",
+        "slide": "50"
+      },
+      {
+        "text": "□ evidence method identified",
+        "slide": "50"
+      },
+      {
+        "text": "NEXT: Perform these exact tests → record the results → analyse what the evidence means.",
+        "slide": "50"
+      },
+      {
+        "text": "An example is given below:",
+        "slide": "50"
+      },
+      {
+        "text": "Test/Question",
+        "slide": "50 (template image)"
+      },
+      {
+        "text": "Why?",
+        "slide": "50 (template image)"
+      },
+      {
+        "text": "Method",
+        "slide": "50 (template image)"
+      },
+      {
+        "text": "Data",
+        "slide": "50 (template image)"
+      },
+      {
+        "text": "Success",
+        "slide": "50 (template image)"
+      },
+      {
+        "text": "Evidence",
+        "slide": "50 (template image)"
+      },
+      {
+        "text": "Dimensional Accuracy — How accurately does my product reproduce the important dimensions of the original?",
+        "slide": "50 (template image, example row)"
+      },
+      {
+        "text": "Reverse engineering requires the important proportions and dimensions to be reproduced accurately. Large dimensional differences could change capacity, function or fit.",
+        "slide": "50 (template image, example row)"
+      },
+      {
+        "text": "Identify 5 important dimensions such as overall width, height, depth, rib spacing and internal width. Measure each dimension on the original and new product using a ruler or digital calipers. Take each measurement twice and calculate the difference between the two products.",
+        "slide": "50 (template image, example row)"
+      },
+      {
+        "text": "Record in mm: • Original measurement • New measurement • Difference (+/− mm) • Percentage difference where useful",
+        "slide": "50 (template image, example row)"
+      },
+      {
+        "text": "Overall dimensions should be within ±3 mm of the original. Critical dimensions such as rib spacing should be within ±1 mm where manufacturing accuracy allows. Differences must not prevent normal use.",
+        "slide": "50 (template image, example row)"
+      },
+      {
+        "text": "• Annotated photograph showing measurement locations • Measurement table • Photos of ruler/calipers being used",
+        "slide": "50 (template image, example row)"
+      }
+    ]
   },
   "notes": {
     "_note": "Internal documentation. Never rendered, never sent to a model.",

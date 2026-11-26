@@ -762,6 +762,20 @@ export const TeacherPackSchema = z.object({
       written_responses: z.array(z.string()).default([]),
       survey_intro_en: z.string().optional(),
       written_responses_intro_en: z.string().optional(),
+      /**
+       * G10 fix round (the architect, 2026-11-26), all three optional: a pack without them
+       * builds the prompts, schemas and cache keys it always built (G9 pinned byte for byte).
+       *
+       * counts: an item whose criterion counts ("at least N", "more than half of the tests")
+       * returns one verbatim quote per instance, and the HOST counts them: verified, distinct,
+       * at least `min`; with `more_than_half_of`, also more than half of that item's verified
+       * instances in the same reply. `min` alone is what the answer path checks.
+       */
+      counts: z.record(z.string(), z.object({ min: z.number().int().min(1), more_than_half_of: z.string().optional() }).strict()).optional(),
+      /** the courseware's own example lines and column names, word for word, with their slide */
+      template_lines: z.array(z.object({ text: z.string().min(1), slide: z.string() }).strict()).optional(),
+      /** the machine items split into separate calls (by slug); together they are every machine item once */
+      call_groups: z.array(z.array(z.string()).min(1)).optional(),
     })
     .superRefine((j, ctx) => {
       if ((j.survey.length > 0) !== (j.survey_intro_en !== undefined)) ctx.addIssue({ code: "custom", message: "survey and survey_intro_en come together or not at all" });
