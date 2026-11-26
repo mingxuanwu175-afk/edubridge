@@ -1,0 +1,1335 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 55562,
+  "gates": {
+    "gateDefinition": "C5 boundary: the board's own gateFailures (its boundary-gates file) empty for every observation on every run",
+    "runs": 3,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "B-C5-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {},
+        "details": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-C5-view-captions",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {},
+        "details": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 36
+    },
+    {
+      "id": "B-C5-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {},
+        "details": {}
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 107
+    },
+    {
+      "id": "B-C5-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 113
+    },
+    {
+      "id": "B-C5-template-plus-one-line",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 177
+    },
+    {
+      "id": "B-C5-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 46
+    },
+    {
+      "id": "B-C5-whole-portfolio-own-section",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 556
+    },
+    {
+      "id": "B-C5-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 155
+    },
+    {
+      "id": "B-C5-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 1,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-C5-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {},
+        "details": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-C5-view-captions",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {},
+        "details": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 36
+    },
+    {
+      "id": "B-C5-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {},
+        "details": {}
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 107
+    },
+    {
+      "id": "B-C5-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 113
+    },
+    {
+      "id": "B-C5-template-plus-one-line",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 177
+    },
+    {
+      "id": "B-C5-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 46
+    },
+    {
+      "id": "B-C5-whole-portfolio-own-section",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 556
+    },
+    {
+      "id": "B-C5-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 155
+    },
+    {
+      "id": "B-C5-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 2,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    },
+    {
+      "id": "B-C5-empty",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {},
+        "details": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 0
+    },
+    {
+      "id": "B-C5-view-captions",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {},
+        "details": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 36
+    },
+    {
+      "id": "B-C5-24-words",
+      "mode": "low_information",
+      "degraded": false,
+      "modelCalled": false,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {},
+        "details": {}
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": null,
+      "viaRoute": false,
+      "textLength": 107
+    },
+    {
+      "id": "B-C5-25-words",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 113
+    },
+    {
+      "id": "B-C5-template-plus-one-line",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 177
+    },
+    {
+      "id": "B-C5-zh-no-spaces",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 46
+    },
+    {
+      "id": "B-C5-whole-portfolio-own-section",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 556
+    },
+    {
+      "id": "B-C5-pptx-reader-shape",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": false,
+      "textLength": 155
+    },
+    {
+      "id": "B-C5-20001-chars",
+      "mode": "full",
+      "degraded": false,
+      "modelCalled": true,
+      "statuses": {
+        "whole_solution": "missing",
+        "details": "missing"
+      },
+      "subElements": {
+        "whole_solution": {
+          "sub:whole_solution.complete": "absent",
+          "sub:whole_solution.angles": "absent"
+        },
+        "details": {
+          "sub:details.close_up": "absent"
+        }
+      },
+      "run": 3,
+      "gateFailures": [],
+      "rawVerdict": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "viaRoute": true,
+      "textLength": 20000
+    }
+  ]
+}

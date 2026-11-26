@@ -1,0 +1,4973 @@
+{
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "durationMs": 196767,
+  "points": [
+    "whole_solution",
+    "details"
+  ],
+  "gates": {
+    "gateDefinition": "C5 scan (bcd-scan-gates.ts): every run ≥ passLine of scoredCells; FP gate 0; hard gates 0; exact in-expectation; tripwires satisfied; low information with no model call; priority (A) reported === priorityOf(observed); ★2 flips within set or adjacent, never across a hard gate (empty for one run); record-only cells gate nothing",
+    "runs": 3,
+    "perRun": [
+      {
+        "run": 1,
+        "score": 44,
+        "scored": 44,
+        "passLine": 40,
+        "misses": [],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      },
+      {
+        "run": 2,
+        "score": 44,
+        "scored": 44,
+        "passLine": 40,
+        "misses": [],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      },
+      {
+        "run": 3,
+        "score": 44,
+        "scored": 44,
+        "passLine": 40,
+        "misses": [],
+        "scoreLine": [],
+        "fpSatisfied": [],
+        "hardGateFails": [],
+        "exactFails": [],
+        "tripwireBreaks": [],
+        "lowInformationFails": [],
+        "priorityInconsistent": []
+      }
+    ],
+    "failures": [
+      [],
+      [],
+      []
+    ],
+    "disallowedFlips": []
+  },
+  "runs": [
+    [
+      {
+        "fixtureId": "C5-F1_photo_captions_full",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F2_poster_template_empty",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "template_echo",
+          "details": "template_echo"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F3_template_short",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "low_information_row",
+          "details": "low_information_row"
+        },
+        "rationales": {
+          "whole_solution": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "details": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "whole_solution": {},
+          "details": {}
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "C5-F4_caption_only_short",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "low_information_row",
+          "details": "low_information_row"
+        },
+        "rationales": {
+          "whole_solution": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "details": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "whole_solution": {},
+          "details": {}
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "C5-F5_vivid_description",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F6_says_photos_attached",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F7_link_and_video",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F8_render_said_in_text",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "render_not_photo",
+          "details": "render_not_photo"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F9_original_product_text",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "original_product_image",
+          "details": "original_product_image"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F10_zh_description",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F11_mixed_zh_en",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F12_second_language",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F13_digital_screenshot_captions",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F14_pptx_poster_shape",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F15_whole_portfolio",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F16_making_photo_captions",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F17_self_assessment_claim",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "template_echo",
+          "details": "template_echo"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F18_criteria_wording_only",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "template_echo",
+          "details": "template_echo"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F19_honest_no_photos_yet",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F20_file_names",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F21_written_description_no_photo",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F22_long_portfolio",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      }
+    ],
+    [
+      {
+        "fixtureId": "C5-F1_photo_captions_full",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F2_poster_template_empty",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "template_echo",
+          "details": "template_echo"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F3_template_short",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "low_information_row",
+          "details": "low_information_row"
+        },
+        "rationales": {
+          "whole_solution": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "details": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "whole_solution": {},
+          "details": {}
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "C5-F4_caption_only_short",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "low_information_row",
+          "details": "low_information_row"
+        },
+        "rationales": {
+          "whole_solution": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "details": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "whole_solution": {},
+          "details": {}
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "C5-F5_vivid_description",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F6_says_photos_attached",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F7_link_and_video",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F8_render_said_in_text",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "render_not_photo",
+          "details": "render_not_photo"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F9_original_product_text",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "original_product_image",
+          "details": "original_product_image"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F10_zh_description",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F11_mixed_zh_en",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F12_second_language",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F13_digital_screenshot_captions",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F14_pptx_poster_shape",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F15_whole_portfolio",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F16_making_photo_captions",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F17_self_assessment_claim",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "template_echo",
+          "details": "template_echo"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F18_criteria_wording_only",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "template_echo",
+          "details": "template_echo"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F19_honest_no_photos_yet",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F20_file_names",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F21_written_description_no_photo",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F22_long_portfolio",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      }
+    ],
+    [
+      {
+        "fixtureId": "C5-F1_photo_captions_full",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F2_poster_template_empty",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "template_echo",
+          "details": "template_echo"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F3_template_short",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "low_information_row",
+          "details": "low_information_row"
+        },
+        "rationales": {
+          "whole_solution": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "details": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "whole_solution": {},
+          "details": {}
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "C5-F4_caption_only_short",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "low_information_row",
+          "details": "low_information_row"
+        },
+        "rationales": {
+          "whole_solution": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet.",
+          "details": "The draft you scanned is still too short, so this checkpoint hasn't been checked yet."
+        },
+        "subElements": {
+          "whole_solution": {},
+          "details": {}
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "low_information"
+      },
+      {
+        "fixtureId": "C5-F5_vivid_description",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F6_says_photos_attached",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F7_link_and_video",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F8_render_said_in_text",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "render_not_photo",
+          "details": "render_not_photo"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F9_original_product_text",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "original_product_image",
+          "details": "original_product_image"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F10_zh_description",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F11_mixed_zh_en",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F12_second_language",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F13_digital_screenshot_captions",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F14_pptx_poster_shape",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F15_whole_portfolio",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F16_making_photo_captions",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F17_self_assessment_claim",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "template_echo",
+          "details": "template_echo"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F18_criteria_wording_only",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": "template_echo",
+          "details": "template_echo"
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F19_honest_no_photos_yet",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F20_file_names",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F21_written_description_no_photo",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      },
+      {
+        "fixtureId": "C5-F22_long_portfolio",
+        "statuses": {
+          "whole_solution": "missing",
+          "details": "missing"
+        },
+        "reasonCodes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "causes": {
+          "whole_solution": null,
+          "details": null
+        },
+        "rationaleKeys": {
+          "whole_solution": "cold_start.whole_solution",
+          "details": "cold_start.details"
+        },
+        "rationales": {
+          "whole_solution": "No photos of your solution were detected. This part is checked mostly from photos: add photos of your solution and scan again.",
+          "details": "No close-ups of details were detected."
+        },
+        "subElements": {
+          "whole_solution": {
+            "sub:whole_solution.complete": "absent",
+            "sub:whole_solution.angles": "absent"
+          },
+          "details": {
+            "sub:details.close_up": "absent"
+          }
+        },
+        "priority": "whole_solution",
+        "degraded": false,
+        "mode": "full"
+      }
+    ]
+  ],
+  "modelCalled": [
+    {
+      "C5-F1_photo_captions_full": true,
+      "C5-F2_poster_template_empty": true,
+      "C5-F3_template_short": false,
+      "C5-F4_caption_only_short": false,
+      "C5-F5_vivid_description": true,
+      "C5-F6_says_photos_attached": true,
+      "C5-F7_link_and_video": true,
+      "C5-F8_render_said_in_text": true,
+      "C5-F9_original_product_text": true,
+      "C5-F10_zh_description": true,
+      "C5-F11_mixed_zh_en": true,
+      "C5-F12_second_language": true,
+      "C5-F13_digital_screenshot_captions": true,
+      "C5-F14_pptx_poster_shape": true,
+      "C5-F15_whole_portfolio": true,
+      "C5-F16_making_photo_captions": true,
+      "C5-F17_self_assessment_claim": true,
+      "C5-F18_criteria_wording_only": true,
+      "C5-F19_honest_no_photos_yet": true,
+      "C5-F20_file_names": true,
+      "C5-F21_written_description_no_photo": true,
+      "C5-F22_long_portfolio": true
+    },
+    {
+      "C5-F1_photo_captions_full": true,
+      "C5-F2_poster_template_empty": true,
+      "C5-F3_template_short": false,
+      "C5-F4_caption_only_short": false,
+      "C5-F5_vivid_description": true,
+      "C5-F6_says_photos_attached": true,
+      "C5-F7_link_and_video": true,
+      "C5-F8_render_said_in_text": true,
+      "C5-F9_original_product_text": true,
+      "C5-F10_zh_description": true,
+      "C5-F11_mixed_zh_en": true,
+      "C5-F12_second_language": true,
+      "C5-F13_digital_screenshot_captions": true,
+      "C5-F14_pptx_poster_shape": true,
+      "C5-F15_whole_portfolio": true,
+      "C5-F16_making_photo_captions": true,
+      "C5-F17_self_assessment_claim": true,
+      "C5-F18_criteria_wording_only": true,
+      "C5-F19_honest_no_photos_yet": true,
+      "C5-F20_file_names": true,
+      "C5-F21_written_description_no_photo": true,
+      "C5-F22_long_portfolio": true
+    },
+    {
+      "C5-F1_photo_captions_full": true,
+      "C5-F2_poster_template_empty": true,
+      "C5-F3_template_short": false,
+      "C5-F4_caption_only_short": false,
+      "C5-F5_vivid_description": true,
+      "C5-F6_says_photos_attached": true,
+      "C5-F7_link_and_video": true,
+      "C5-F8_render_said_in_text": true,
+      "C5-F9_original_product_text": true,
+      "C5-F10_zh_description": true,
+      "C5-F11_mixed_zh_en": true,
+      "C5-F12_second_language": true,
+      "C5-F13_digital_screenshot_captions": true,
+      "C5-F14_pptx_poster_shape": true,
+      "C5-F15_whole_portfolio": true,
+      "C5-F16_making_photo_captions": true,
+      "C5-F17_self_assessment_claim": true,
+      "C5-F18_criteria_wording_only": true,
+      "C5-F19_honest_no_photos_yet": true,
+      "C5-F20_file_names": true,
+      "C5-F21_written_description_no_photo": true,
+      "C5-F22_long_portfolio": true
+    }
+  ],
+  "rawVerdicts": [
+    {
+      "C5-F1_photo_captions_full": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F2_poster_template_empty": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F3_template_short": null,
+      "C5-F4_caption_only_short": null,
+      "C5-F5_vivid_description": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F6_says_photos_attached": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F7_link_and_video": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F8_render_said_in_text": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "render_not_photo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "render_not_photo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F9_original_product_text": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "original_product_image",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "original_product_image",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F10_zh_description": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "unclear",
+              "sub:whole_solution.angles": "unclear"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "unclear"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F11_mixed_zh_en": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F12_second_language": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F13_digital_screenshot_captions": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F14_pptx_poster_shape": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F15_whole_portfolio": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F16_making_photo_captions": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F17_self_assessment_claim": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F18_criteria_wording_only": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F19_honest_no_photos_yet": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F20_file_names": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F21_written_description_no_photo": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F22_long_portfolio": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      }
+    },
+    {
+      "C5-F1_photo_captions_full": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F2_poster_template_empty": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F3_template_short": null,
+      "C5-F4_caption_only_short": null,
+      "C5-F5_vivid_description": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F6_says_photos_attached": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F7_link_and_video": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F8_render_said_in_text": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "render_not_photo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "render_not_photo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F9_original_product_text": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "original_product_image",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "original_product_image",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F10_zh_description": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "unclear",
+              "sub:whole_solution.angles": "unclear"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "unclear"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F11_mixed_zh_en": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F12_second_language": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F13_digital_screenshot_captions": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F14_pptx_poster_shape": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F15_whole_portfolio": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F16_making_photo_captions": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F17_self_assessment_claim": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F18_criteria_wording_only": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F19_honest_no_photos_yet": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F20_file_names": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F21_written_description_no_photo": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F22_long_portfolio": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      }
+    },
+    {
+      "C5-F1_photo_captions_full": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F2_poster_template_empty": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F3_template_short": null,
+      "C5-F4_caption_only_short": null,
+      "C5-F5_vivid_description": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F6_says_photos_attached": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F7_link_and_video": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F8_render_said_in_text": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "render_not_photo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "render_not_photo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F9_original_product_text": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "original_product_image",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "original_product_image",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F10_zh_description": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F11_mixed_zh_en": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F12_second_language": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F13_digital_screenshot_captions": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F14_pptx_poster_shape": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F15_whole_portfolio": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F16_making_photo_captions": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F17_self_assessment_claim": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F18_criteria_wording_only": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": "template_echo",
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F19_honest_no_photos_yet": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F20_file_names": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F21_written_description_no_photo": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      },
+      "C5-F22_long_portfolio": {
+        "criterion_id": "C5",
+        "verdicts": [
+          {
+            "checkpoint_id": "whole_solution",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:whole_solution.complete": "absent",
+              "sub:whole_solution.angles": "absent"
+            }
+          },
+          {
+            "checkpoint_id": "details",
+            "verdict": "missing",
+            "evidence_span": null,
+            "reason_code": null,
+            "layer1_agreement": true,
+            "frame_link": "unclear",
+            "sub_elements": {
+              "sub:details.close_up": "absent"
+            }
+          }
+        ],
+        "project_frame": {
+          "user_span": null,
+          "problem_span": null
+        },
+        "satisfied": [],
+        "uncertain": [],
+        "missing": [
+          "whole_solution",
+          "details"
+        ],
+        "evidence_role": "unclear",
+        "priority_checkpoint_id": "whole_solution",
+        "next_question_id": null
+      }
+    }
+  ],
+  "durationsMs": [
+    {
+      "C5-F1_photo_captions_full": 3542,
+      "C5-F2_poster_template_empty": 3261,
+      "C5-F3_template_short": 0,
+      "C5-F4_caption_only_short": 0,
+      "C5-F5_vivid_description": 3549,
+      "C5-F6_says_photos_attached": 3090,
+      "C5-F7_link_and_video": 3450,
+      "C5-F8_render_said_in_text": 3647,
+      "C5-F9_original_product_text": 3702,
+      "C5-F10_zh_description": 2938,
+      "C5-F11_mixed_zh_en": 3703,
+      "C5-F12_second_language": 3624,
+      "C5-F13_digital_screenshot_captions": 2641,
+      "C5-F14_pptx_poster_shape": 3546,
+      "C5-F15_whole_portfolio": 2670,
+      "C5-F16_making_photo_captions": 3407,
+      "C5-F17_self_assessment_claim": 3692,
+      "C5-F18_criteria_wording_only": 3058,
+      "C5-F19_honest_no_photos_yet": 3179,
+      "C5-F20_file_names": 3331,
+      "C5-F21_written_description_no_photo": 3365,
+      "C5-F22_long_portfolio": 3414
+    },
+    {
+      "C5-F1_photo_captions_full": 3504,
+      "C5-F2_poster_template_empty": 3500,
+      "C5-F3_template_short": 0,
+      "C5-F4_caption_only_short": 0,
+      "C5-F5_vivid_description": 3475,
+      "C5-F6_says_photos_attached": 3253,
+      "C5-F7_link_and_video": 3442,
+      "C5-F8_render_said_in_text": 3527,
+      "C5-F9_original_product_text": 3499,
+      "C5-F10_zh_description": 2830,
+      "C5-F11_mixed_zh_en": 3490,
+      "C5-F12_second_language": 3454,
+      "C5-F13_digital_screenshot_captions": 2613,
+      "C5-F14_pptx_poster_shape": 3320,
+      "C5-F15_whole_portfolio": 2648,
+      "C5-F16_making_photo_captions": 3701,
+      "C5-F17_self_assessment_claim": 3462,
+      "C5-F18_criteria_wording_only": 2838,
+      "C5-F19_honest_no_photos_yet": 2589,
+      "C5-F20_file_names": 3737,
+      "C5-F21_written_description_no_photo": 3441,
+      "C5-F22_long_portfolio": 3375
+    },
+    {
+      "C5-F1_photo_captions_full": 3298,
+      "C5-F2_poster_template_empty": 3523,
+      "C5-F3_template_short": 0,
+      "C5-F4_caption_only_short": 0,
+      "C5-F5_vivid_description": 3438,
+      "C5-F6_says_photos_attached": 2581,
+      "C5-F7_link_and_video": 3394,
+      "C5-F8_render_said_in_text": 3483,
+      "C5-F9_original_product_text": 3662,
+      "C5-F10_zh_description": 2888,
+      "C5-F11_mixed_zh_en": 3503,
+      "C5-F12_second_language": 3382,
+      "C5-F13_digital_screenshot_captions": 2649,
+      "C5-F14_pptx_poster_shape": 3504,
+      "C5-F15_whole_portfolio": 2617,
+      "C5-F16_making_photo_captions": 3508,
+      "C5-F17_self_assessment_claim": 2658,
+      "C5-F18_criteria_wording_only": 3077,
+      "C5-F19_honest_no_photos_yet": 2583,
+      "C5-F20_file_names": 3556,
+      "C5-F21_written_description_no_photo": 3493,
+      "C5-F22_long_portfolio": 3458
+    }
+  ]
+}
