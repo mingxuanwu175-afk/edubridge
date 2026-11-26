@@ -19,6 +19,15 @@ import { scanRunFailures, scanRunGates } from "./helpers/bcd-scan-gates";
 import { imageRunFailures, imageRunGates, observe, type ImageObservation } from "./helpers/b2-image-gates";
 import { B2_DISTRACTOR, B2_IMAGE_FIXTURES, IMAGE_FILES, type ImageKey } from "./fixtures/b2-image-samples";
 import { KIT_B2 } from "./kits/b2";
+import { btKit, type ShortJudged } from "./helpers/image-battle";
+
+// declared 2026-11-26 under the architect's F32 ruling (applies to B2 too): what each short draft's words get by B2's definition
+const B2_SHORT_JUDGED: ShortJudged = {
+  // idea box titles and "Sketch here" only
+  "B2-F6a_template_box_headings": { ideas: "missing", features: "missing", feasibility: "missing" },
+  // three kites named, nothing about their parts or why they can be made: names only, so at most uncertain
+  "B2-F27_short_under_threshold": { ideas: ["uncertain", "satisfied"], features: "missing", feasibility: "missing" },
+};
 
 /**
  * The B2 picture battle (the architect's vision order, item 7; design §3.3). Paid, and run
@@ -98,7 +107,7 @@ describe.runIf(enabled)("B2 picture battle (real pipeline)", () => {
       const { model, effort } = preflight();
       const stamp = new Date().toISOString().replace(/[:.]/g, "-");
       mkdirSync(DIR, { recursive: true });
-      const bt = { ...KIT_B2, scan: { ...KIT_B2.scan, lowInformation: new Set<string>() } };
+      const bt = btKit(KIT_B2, B2_SHORT_JUDGED);
       const distractor = pictures([B2_DISTRACTOR]);
       const biRuns: ImageObservation[][] = [];
       const btRuns: FixtureRun[][] = [];

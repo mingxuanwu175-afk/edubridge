@@ -12,9 +12,10 @@ import { checkImages } from "@/lib/image-check";
 import { imageDimensions } from "@/lib/images";
 import { IMAGE_IDS, IMAGE_LONG_EDGE } from "@/lib/image-limits";
 import type { AiVerdict } from "@/lib/ai/schema";
-import type { AnalysisResult, AnalyzeImage, ImageOrigin } from "@/lib/types";
+import type { AnalysisResult, AnalyzeImage, ImageOrigin, Verdict } from "@/lib/types";
 import { loadEnvLocal } from "./env";
 import { toRun, type FixtureRun } from "./gates";
+import { expectationAllows } from "../fixtures/student-samples";
 import { scanRunFailures, scanRunGates } from "./bcd-scan-gates";
 import { imageRunFailures, imageRunGates, observe, type ImageObservation } from "./b2-image-gates";
 import type { BoardKit } from "./bcd-kit";
@@ -35,12 +36,43 @@ import type { ImageFixtureLike, PictureRef } from "../fixtures/image-exam";
  * the times only.
  */
 
+/**
+ * The architect's ruling of 2026-11-26 on B4-F32 (an expectation built wrong, not a false
+ * green): a short draft never reaches the model on the text path, so its text-exam
+ * expectation records "not judged"; with a picture beside it the draft IS judged, by design.
+ * In the BT family, therefore, every fixture of the kit's short-draft set takes as its
+ * expectation the original one united with the verdict its own words get by the board's
+ * definition, declared per board before any run (`shortJudged`). The FP gate reads that
+ * united expectation: a cell whose definition verdict is satisfied stops counting for it, and
+ * a cell whose definition verdict is not (an empty template) stays guarded. Integrity, the
+ * verbatim quote and the hard gates are untouched.
+ */
+export type ShortJudged = Record<string, Record<string, Verdict | Verdict[]>>;
+
+export function btKit(kit: BoardKit, shortJudged: ShortJudged): BoardKit {
+  const asList = (c: Verdict | Verdict[]) => (Array.isArray(c) ? c : [c]);
+  for (const id of kit.scan.lowInformation) if (!shortJudged[id]) throw new Error(`${kit.id}: short-draft fixture ${id} has no declared definition verdict`);
+  const fixtures = kit.scan.fixtures.map((f) => {
+    const judged = shortJudged[f.id];
+    if (!kit.scan.lowInformation.has(f.id) || !judged) return f;
+    const expected = { ...f.expected };
+    for (const p of kit.points) {
+      const united = [...new Set([...asList(f.expected[p] as Verdict | Verdict[]), ...asList(judged[p])])];
+      expected[p] = united.length === 1 ? united[0] : united;
+    }
+    return { ...f, expected };
+  });
+  return { ...kit, scan: { ...kit.scan, fixtures, lowInformation: new Set<string>() } };
+}
+
 export interface ImageBattleConfig {
   kit: BoardKit;
   files: Record<string, string>;
   fixtures: ImageFixtureLike[];
   distractor: PictureRef;
   falseOnPictures: readonly string[];
+  /** the by-definition verdicts of the kit's short-draft fixtures (btKit) */
+  shortJudged: ShortJudged;
   /** six picture keys for the latency measurement */
   latencySix: string[];
 }
@@ -75,6 +107,18 @@ export function registerImageBattle(cfg: ImageBattleConfig): void {
         expect(checkImages(pack.criterion, pictures(f.images)).ok, f.id).toBe(true);
         expect(Object.keys(f.expected).sort(), f.id).toEqual(ids);
       }
+    });
+    it("every short-draft fixture declares its definition verdict; the united expectation lets a definition-satisfied cell stand and keeps the rest guarded", () => {
+      const bt = btKit(cfg.kit, cfg.shortJudged);
+      for (const id of cfg.kit.scan.lowInformation) {
+        const f = bt.scan.fixtures.find((x) => x.id === id)!;
+        for (const p of cfg.kit.points) {
+          const allowsSat = expectationAllows(f.expected[p], "satisfied");
+          const declared = cfg.shortJudged[id][p];
+          expect(allowsSat, `${id}.${p}`).toBe((Array.isArray(declared) ? declared : [declared]).includes("satisfied") || expectationAllows(cfg.kit.scan.fixtures.find((x) => x.id === id)!.expected[p], "satisfied"));
+        }
+      }
+      expect(() => btKit(cfg.kit, {})).toThrow(/no declared definition verdict/);
     });
     it("bites: a sentence false on pictures, and a sentence outside its declared set, are hard failures", () => {
       const f = cfg.fixtures[0];
@@ -115,7 +159,10 @@ export function registerImageBattle(cfg: ImageBattleConfig): void {
         const { model, effort } = preflight();
         const stamp = new Date().toISOString().replace(/[:.]/g, "-");
         mkdirSync(DIR, { recursive: true });
-        const bt = { ...cfg.kit, scan: { ...cfg.kit.scan, lowInformation: new Set<string>() } };
+        const bt = btKit(cfg.kit, cfg.shortJudged);
+        // the architect's rerun of one family: RUN_<ID>_IMAGE_FAMILY=BT runs the text-with-a-picture family only
+        const family = process.env[`RUN_${id}_IMAGE_FAMILY`] ?? "all";
+        const runBI = family !== "BT";
         const distractor = pictures([cfg.distractor]);
         const biRuns: ImageObservation[][] = [];
         const btRuns: FixtureRun[][] = [];
@@ -144,7 +191,7 @@ export function registerImageBattle(cfg: ImageBattleConfig): void {
               if (result.degraded) throw new Error(`${fid} run ${i + 1}: pipeline degraded — API/key problem, battle aborted`);
               return result;
             };
-            for (const f of cfg.fixtures) {
+            for (const f of runBI ? cfg.fixtures : []) {
               const result = await scan(f.id, f.text, pictures(f.images));
               bi.push(observe(f.id, result, r[f.id] !== null));
             }
@@ -159,11 +206,12 @@ export function registerImageBattle(cfg: ImageBattleConfig): void {
           writeFileSync(join(DIR, `${low}-image-PARTIAL-${stamp}.json`), JSON.stringify({ aborted: String(err instanceof Error ? err.message : err), model, effort, biRuns, btRuns, raw, took }, null, 2), { flag: "wx" });
           throw err;
         }
-        const bi = biRuns.map((obs, i) => imageRunGates(cfg.fixtures, i + 1, obs, cfg.falseOnPictures));
+        const bi = runBI ? biRuns.map((obs, i) => imageRunGates(cfg.fixtures, i + 1, obs, cfg.falseOnPictures)) : [];
         const btg = btRuns.map((run, i) => scanRunGates(bt, i + 1, run, btCalled[i]));
         const gates = {
           gateDefinition: `BI (b2-image-gates.ts): false green 0, hard 0 (never-satisfied cells, picture ids allowed and sent, must-cause, must-sentence sets, sentences false on pictures ${JSON.stringify(cfg.falseOnPictures)}, every draft judged); score recorded. BT (bcd-scan-gates.ts, the ${id} text gates with a picture beside every draft, short-draft gate off). Tier 乙: one run.`,
           runs: RUNS,
+          family,
           bi,
           biFailures: bi.map(imageRunFailures),
           bt: btg,
