@@ -1072,6 +1072,9 @@ export type FeedbackPack = z.infer<typeof FeedbackPackSchema>;
 // content pack: ui.json (app-level copy, criterion-independent)
 // ---------------------------------------------------------------------------
 
+/** F15: one layout category's words, its label and why it can make reading harder */
+const LayoutCategoryCopy = z.object({ label: z.string(), why: z.string() }).strict();
+
 export const UiCopySchema = z.object({
   version: z.string(),
   integrity: z.object({
@@ -1121,6 +1124,49 @@ export const UiCopySchema = z.object({
         error_unreadable: z.string(),
         error_too_big: z.string(),
         error_no_text: z.string(),
+        /**
+         * F15 the layout check (design §5.2): rides in the pptx block, so it reaches only the
+         * boards that take a .pptx and /portfolio. Authorised to land, reviewed after go-live
+         * (the architect's order v1, DESIGN_LAWS §九).
+         */
+        layout: z
+          .object({
+            heading: z.string(),
+            hint: z.string(),
+            button: z.string(),
+            running: z.string(),
+            intro: z.string(),
+            scope_note: z.string(),
+            none: z.string(),
+            unreadable: z.string(),
+            stale: z.string(),
+            slide_item: z.string(),
+            slide_item_size: z.string(),
+            slide_item_contrast: z.string(),
+            slide_item_list: z.string(),
+            slide_item_words: z.string(),
+            slide_item_chars: z.string(),
+            slide_item_boxes: z.string(),
+            font_item: z.string(),
+            colour_item: z.string(),
+            more_slides: z.string(),
+            /** one per category, the same ten as LAYOUT_CATEGORIES (pinned by test/pptx-layout-copy.test.ts) */
+            categories: z
+              .object({
+                small_text: LayoutCategoryCopy,
+                low_contrast: LayoutCategoryCopy,
+                off_slide: LayoutCategoryCopy,
+                overlap: LayoutCategoryCopy,
+                picture_no_title: LayoutCategoryCopy,
+                many_fonts: LayoutCategoryCopy,
+                many_colours: LayoutCategoryCopy,
+                crowded_slide: LayoutCategoryCopy,
+                long_list: LayoutCategoryCopy,
+                many_boxes: LayoutCategoryCopy,
+              })
+              .strict(),
+          })
+          .strict(),
       })
       .strict(),
     /**
@@ -2305,3 +2351,52 @@ export const ExpressionResponseSchema = z
   })
   .strict();
 export type ExpressionResponse = z.infer<typeof ExpressionResponseSchema>;
+
+// ---------- F15 the layout check (design §4): what the browser measured in a .pptx ----------
+
+/** The ten categories, in the fixed order they are shown (design §4). */
+export const LAYOUT_CATEGORIES = [
+  "small_text",
+  "low_contrast",
+  "off_slide",
+  "overlap",
+  "picture_no_title",
+  "many_fonts",
+  "many_colours",
+  "crowded_slide",
+  "long_list",
+  "many_boxes",
+] as const;
+export type LayoutCategory = (typeof LAYOUT_CATEGORIES)[number];
+
+const LayoutHex = z.string().regex(/^#[0-9A-F]{6}$/);
+const LayoutSlide = z.number().int().min(1);
+/** A font name as the file writes it: shown as it is (red line 5: the student's own words are not filtered). */
+const LayoutFontName = z.string().min(1).max(64);
+const LayoutUses = z.array(LayoutSlide).min(1);
+
+/**
+ * One measured category. Only enums, integers, numbers, slide numbers, colour hex and font
+ * names: nothing else from the file can reach the screen (test/pptx-layout-display.test.ts).
+ */
+export const LayoutFindingSchema = z.discriminatedUnion("id", [
+  z.strictObject({ id: z.literal("small_text"), slides: z.array(z.strictObject({ slide: LayoutSlide, size: z.number().positive() })).min(1) }),
+  z.strictObject({ id: z.literal("low_contrast"), slides: z.array(z.strictObject({ slide: LayoutSlide, text: LayoutHex, fill: LayoutHex })).min(1) }),
+  z.strictObject({ id: z.literal("off_slide"), slides: z.array(z.strictObject({ slide: LayoutSlide })).min(1) }),
+  z.strictObject({ id: z.literal("overlap"), slides: z.array(z.strictObject({ slide: LayoutSlide })).min(1) }),
+  z.strictObject({ id: z.literal("picture_no_title"), slides: z.array(z.strictObject({ slide: LayoutSlide })).min(1) }),
+  z.strictObject({
+    id: z.literal("many_fonts"),
+    latin: z.number().int().min(0),
+    ea: z.number().int().min(0),
+    fonts: z.array(z.strictObject({ font: LayoutFontName, slides: LayoutUses })).min(1),
+  }),
+  z.strictObject({ id: z.literal("many_colours"), count: z.number().int().min(1), colours: z.array(z.strictObject({ hex: LayoutHex, slides: LayoutUses })).min(1) }),
+  z.strictObject({
+    id: z.literal("crowded_slide"),
+    slides: z.array(z.strictObject({ slide: LayoutSlide, unit: z.enum(["words", "chars"]), count: z.number().int().min(1) })).min(1),
+  }),
+  z.strictObject({ id: z.literal("long_list"), slides: z.array(z.strictObject({ slide: LayoutSlide, items: z.number().int().min(1) })).min(1) }),
+  z.strictObject({ id: z.literal("many_boxes"), slides: z.array(z.strictObject({ slide: LayoutSlide, boxes: z.number().int().min(1) })).min(1) }),
+]);
+export type LayoutFinding = z.infer<typeof LayoutFindingSchema>;

@@ -37,7 +37,70 @@
       "error_old_or_locked": "This file is an older .ppt, or it's locked with a password, so it can't be read here. Copy its text into the box, or save it as .pptx and choose it again.",
       "error_unreadable": "This file couldn't be read. Open it, copy the text and paste it into the box.",
       "error_too_big": "This file is over 50 MB, which is too big to read here. Copy the text into the box instead.",
-      "error_no_text": "No text was found on these slides. If your work is in pictures, type it into the box."
+      "error_no_text": "No text was found on these slides. If your work is in pictures, type it into the box.",
+      "layout": {
+        "heading": "Slide layout",
+        "hint": "Measures the sizes, colours and positions written in the .pptx file. It runs in this browser, the file isn't uploaded, and it runs only when you press the button.",
+        "button": "Measure this deck's layout",
+        "running": "Measuring the layout of this deck…",
+        "intro": "Below is only what the tool measured, on which slide, and why it can make reading harder. The tool doesn't change your file. This is about layout only: it doesn't affect your checkpoints, and it isn't your teacher's view.",
+        "scope_note": "The whole deck is measured, and hidden slides are left out. Where a size or colour can't be worked out from the file, or text sits on a picture, the tool doesn't judge it. What pictures and icons show isn't looked at.",
+        "none": "None of the things the tool measures turned up in this deck. That doesn't mean the layout is easy to read.",
+        "unreadable": "The layout of this file couldn't be read. The text on your slides can still go into the box as before.",
+        "stale": "You chose a different file. Press the button again to measure this one.",
+        "slide_item": "Slide {n}",
+        "slide_item_size": "Slide {n}: smallest {size} pt",
+        "slide_item_contrast": "Slide {n}: text {text} on {fill}",
+        "slide_item_list": "Slide {n}: one list runs to {items} items",
+        "slide_item_words": "Slide {n}: {words} words",
+        "slide_item_chars": "Slide {n}: {chars} characters",
+        "slide_item_boxes": "Slide {n}: {boxes} text boxes with words in them",
+        "font_item": "{font}: slides {slides}",
+        "colour_item": "{hex}: slides {slides}",
+        "more_slides": "and {n} more slides",
+        "categories": {
+          "small_text": {
+            "label": "Text smaller than 12 pt",
+            "why": "These slides have text smaller than 12 pt; next to each is the smallest size the tool read on that slide. Below that size, text is harder to read for people with weaker eyesight or on a small screen."
+          },
+          "low_contrast": {
+            "label": "Text close in colour to what's behind it",
+            "why": "On these slides some text is close in colour to what is behind it. By the WCAG 2.2 formula (the web accessibility standard), the contrast is below 4.5:1, or below 3:1 for text of 18 pt and up or bold text of 14 pt and up. With low contrast, people with weaker colour vision, or anyone reading a screen in bright light, struggle to make the text out."
+          },
+          "off_slide": {
+            "label": "Text boxes running off the slide",
+            "why": "On these slides a text box with words in it reaches past the edge of the slide (measured by the box, not the letters). When the deck is shown or saved as a PDF, anything outside the slide isn't shown, so words that fall there can't be seen."
+          },
+          "overlap": {
+            "label": "Text boxes on top of each other",
+            "why": "On these slides two text boxes with words in them cover a large part of each other (measured by the boxes, not the letters). If words fall where they overlap, the two layers print over each other and are hard to read."
+          },
+          "picture_no_title": {
+            "label": "Slides with only a picture and no title",
+            "why": "These slides hold only a picture, with no title and no other words. The tool doesn't read pictures, and a reader who reaches the slide has only the picture to go on for what it's there for. Microsoft's accessibility guidance lists a title on every slide as one of its items."
+          },
+          "many_fonts": {
+            "label": "Many different fonts",
+            "why": "Across the deck the tool read {latin} fonts for Latin text and {ea} for Chinese text; below is where each one is used. When fonts keep changing, a reader has to adjust on every slide, and the slides look less like one piece of work."
+          },
+          "many_colours": {
+            "label": "Text in many colours",
+            "why": "Across the deck the tool read {count} text colours; below is where each one is used. With many colours, a reader can't tell which colour carries a meaning and which is only decoration."
+          },
+          "crowded_slide": {
+            "label": "Slides with a lot of text",
+            "why": "Each of these slides has more than 250 words (or, where most of the text is Chinese, more than 700 characters). With that much on one slide, it's hard for a reader to see at a glance what the slide is mainly about."
+          },
+          "long_list": {
+            "label": "Long bullet lists",
+            "why": "On these slides one bullet list runs to 9 items or more at the same indent. With that many, it's hard for a reader to see which items matter most and how they relate."
+          },
+          "many_boxes": {
+            "label": "Slides with many text boxes",
+            "why": "Each of these slides has 8 or more text boxes with words in them. With that many, a reader has to decide which to read first, and when the tool reads the text out, the order can differ from what's on the slide."
+          }
+        }
+      }
     },
     "images": {
       "send_note": "Ticked pictures are sent to an AI along with your text to be checked; this tool doesn't save them in a database. Don't tick pictures that show anyone's face or name.",

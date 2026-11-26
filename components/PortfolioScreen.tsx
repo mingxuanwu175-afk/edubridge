@@ -10,6 +10,7 @@ import { fillTemplate } from "@/lib/viewmodel";
 import type { PortfolioChrome } from "@/lib/portfolio-view";
 import { IntegrityNotice } from "./IntegrityNotice";
 import { PortfolioSortTable } from "./PortfolioSortTable";
+import { PptxLayoutPanel } from "./PptxLayoutPanel";
 import { PortfolioRunList } from "./PortfolioRunList";
 
 const primary =
@@ -126,6 +127,7 @@ export function PortfolioScreen({ chrome, initialLang }: { chrome: PortfolioChro
               onSelect={p.setSelection}
               onAddPart={p.addPart}
             />
+            {p.source === "pptx" && p.layoutFile && <PptxLayoutPanel copy={ui.pptx.layout} file={p.layoutFile} />}
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-3">
                 <button type="button" className={primary} disabled={p.toRun.length === 0} onClick={() => void p.run()}>

@@ -102,6 +102,8 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
   const source = screen === "entry" ? null : state.source;
   const [error, setError] = useState<PptxError | null>(null);
   const [reading, setReading] = useState(false);
+  // F15: the chosen .pptx, in memory only, for the layout check; never stored, never sent
+  const [layoutFile, setLayoutFile] = useState<File | null>(null);
   const [paste, setPaste] = useState("");
   const [runs, setRuns] = useState<Record<string, RunState>>({});
   // bumped when a part's session may have changed, so its row is read again
@@ -173,6 +175,7 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
           setError(read.error);
           return;
         }
+        setLayoutFile(file);
         const pages = read.slides.map((s) => ({ position: s.position, text: s.text, title: s.title, images: s.images, hidden: s.hidden }));
         await place(splitSlides(pages, vocab), "pptx");
       } finally {
@@ -185,6 +188,7 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
   const sortPaste = useCallback(async () => {
     if (!paste.trim()) return;
     setError(null);
+    setLayoutFile(null);
     await place(splitPaste(paste, vocab), "paste");
   }, [paste, place, vocab]);
 
@@ -232,6 +236,7 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
     setRuns({});
     setPaste("");
     setError(null);
+    setLayoutFile(null);
   }, []);
 
   /** the parts that already hold a draft this run would replace: read from their own sessions, in the browser only */
@@ -269,6 +274,7 @@ export function usePortfolio(chrome: PortfolioChrome, initialLang: Lang) {
     paste,
     setPaste,
     chooseFile,
+    layoutFile,
     sortPaste,
     selectionOf,
     setSelection,

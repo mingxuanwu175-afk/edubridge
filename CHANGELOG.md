@@ -4,6 +4,11 @@ All notable changes to the EduBridge demo. Dates are 2026, timezone Asia/Singapo
 
 ## Unreleased (post-★2 product-owner rulings)
 
+### Slide layout (2026-11-26)
+
+- **Measuring a deck's layout (F15, PRD 4.7):** where a board takes a .pptx, and on /portfolio, a button measures the chosen deck in the browser: text under 12 pt, low contrast (WCAG 2.2), text boxes running off the slide or on top of each other, picture-only slides with no title, many fonts, many text colours, crowded slides, long bullet lists, slides with many text boxes. It says what it measured, on which slide and why it can make reading harder; it never says how to change it. Values the file doesn't state, colours with transforms and text on pictures are not judged. Icons are not done: choosing an icon is choosing content.
+- No model, no request, no new route; nothing stored. `lib/pptx.ts`, the judgment code, prompts, recordings and prompt pins are byte for byte unchanged, so no battle (the inertness argument, written down; the next judgment change runs its baseline first).
+
 ### Pictures on B4 and D1 (2026-11-26)
 
 - **B4:** a planning drawing, cutting list or materials list with the materials and tools written on it can confirm "What You Need to Make It"; a drawing with only views and dimensions cannot (the drawing itself is still not judged).

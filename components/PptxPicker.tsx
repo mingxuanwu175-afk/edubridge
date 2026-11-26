@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { fillTemplate } from "@/lib/viewmodel";
 import { PPTX_MAX_BYTES, readPptx, tickedText, type PptxError, type PptxSlide } from "@/lib/pptx";
 import type { UiCopy } from "@/lib/types";
+import { PptxLayoutPanel } from "./PptxLayoutPanel";
 
 /** F11: the ticked slides were just put in the box; their pictures go to the tray. */
 export type SlidesInserted = (bytes: Uint8Array, ticked: ReadonlySet<number>, slides: readonly PptxSlide[]) => void;
@@ -38,6 +39,8 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
   const fileBytes = useRef<Uint8Array | null>(null);
   const [view, setView] = useState<View>({ kind: "idle" });
   const [ticked, setTicked] = useState<Set<number>>(new Set());
+  // F15: the chosen file, in memory only, read again only when the layout button is pressed
+  const [file, setFile] = useState<File | null>(null);
 
   async function choose(file: File | undefined) {
     if (!file) return;
@@ -53,12 +56,14 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
     const result = await readPptx(bytes, (data, opts) =>
       new Promise((resolve, reject) => unzip(data, opts, (err, files) => (err ? reject(err) : resolve(files))))
     );
+    setFile(result.ok ? file : null);
     setView(result.ok ? { kind: "list", slides: result.slides, images: result.images } : { kind: "error", error: result.error });
   }
 
   const reset = () => {
     setView({ kind: "idle" });
     setTicked(new Set());
+    setFile(null);
     if (input.current) input.current.value = "";
   };
   const secondary =
@@ -153,6 +158,8 @@ export function PptxPicker({ copy, images, current, onInsert }: Props) {
           </div>
         </div>
       )}
+      {/* F15: one place for both states, so a result stays when the slides go into the box */}
+      {(view.kind === "list" || view.kind === "inserted") && file && <PptxLayoutPanel copy={copy.layout} file={file} />}
     </div>
   );
 }
