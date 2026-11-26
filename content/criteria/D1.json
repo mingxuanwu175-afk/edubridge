@@ -67,7 +67,11 @@
     "hint_template_mixed_en": "Still missing: {parts}; and any one of {group}. Answer again, or put it in the testing methods in your draft.",
     "hint_template_zh": "还差：{parts}。再答一次，或者写进草稿里的测试方法。",
     "hint_template_any_zh": "还差（任写一样就行）：{parts}。再答一次，或者写进草稿里的测试方法。",
-    "hint_template_mixed_zh": "还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿里的测试方法。"
+    "hint_template_mixed_zh": "还差：{parts}；另外，{group}里任写一样就行。再答一次，或者写进草稿里的测试方法。",
+    "provenance_teacher_en": "Green ticks go by the official criteria (this tool's judgment). Blue ticks go by your teacher's requirements.",
+    "provenance_teacher_zh": "绿勾看官方标准（本工具的判断），蓝勾看你老师的要求。",
+    "based_on_teacher_en": "Based on the official MYP Design assessment criteria, Criterion D, plus your teacher's requirements.",
+    "based_on_teacher_zh": "依据官方 MYP Design 评估标准 D，加上你老师的要求。"
   },
   "naming_policy": {
     "forbidden_display_strings": [

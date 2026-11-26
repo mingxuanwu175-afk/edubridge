@@ -1,0 +1,186 @@
+{
+  "task_id": "xcl-g10-reverse-engineering",
+  "criterion_id": "D1",
+  "version": "1",
+  "display": {
+    "_note": "DRAFT (architect, 2026-11-26), not approved. Student-visible. Source: the G10 reverse-engineering department courseware (page numbers in the staging table). Every item is one teacher requirement beyond the official layer; basis is always 'task'. No label, question or clause here has been approved word for word by the product owner.",
+    "items": [
+      {
+        "id": "task:xcl-g10-reverse-engineering.test_count",
+        "checkpoint": "target",
+        "machine": true,
+        "basis": "task",
+        "label_en": "At least four tests (Plan at least 4 meaningful tests)",
+        "label_zh": "至少 4 个测试（Plan at least 4 meaningful tests）",
+        "question": {
+          "en": "How many tests are in your plan, and what does each one test?",
+          "zh": "你的测试计划里一共有几个测试？分别测什么？",
+          "in_answer_en": "at least four tests (Plan at least 4 meaningful tests).",
+          "in_answer_zh": "至少 4 个测试（Plan at least 4 meaningful tests）。",
+          "in_answer_parts_en": [
+            "at least four tests"
+          ],
+          "in_answer_parts_zh": [
+            "至少 4 个测试"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.why",
+        "checkpoint": "target",
+        "machine": true,
+        "basis": "task",
+        "label_en": "Why each test matters (Why?: what the test will prove)",
+        "label_zh": "每个测试为什么要做（Why?：这个测试能证明什么）",
+        "question": {
+          "en": "What will each test prove?",
+          "zh": "你的每个测试，做完能证明什么？",
+          "in_answer_en": "why each test matters (Why?: what the test will prove).",
+          "in_answer_zh": "每个测试为什么要做（Why?：这个测试能证明什么）。",
+          "in_answer_parts_en": [
+            "why each test matters"
+          ],
+          "in_answer_parts_zh": [
+            "每个测试为什么要做"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.amounts",
+        "checkpoint": "method",
+        "machine": true,
+        "basis": "task",
+        "label_en": "The quantity, distance, load or time each test uses, in at least two tests",
+        "label_zh": "测试里用的数量、距离、负重或时间（Quantity, distance, load or time used），至少两个测试写到",
+        "question": {
+          "en": "How many items, how far, how heavy or how long will each test use?",
+          "zh": "做测试时，用多少东西、多远、多重或多长时间？",
+          "in_answer_en": "the quantity, distance, load or time each test uses, in at least two tests.",
+          "in_answer_zh": "测试里用的数量、距离、负重或时间（Quantity, distance, load or time used），至少两个测试写到。",
+          "in_answer_parts_en": [
+            "the quantity, distance, load or time each test uses",
+            "in at least two tests"
+          ],
+          "in_answer_parts_zh": [
+            "测试里用的数量、距离、负重或时间",
+            "至少两个测试写到"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.repeats",
+        "checkpoint": "method",
+        "machine": true,
+        "basis": "task",
+        "label_en": "How many times each test is repeated (Number of repeats), in at least two tests",
+        "label_zh": "每个测试重复几次（Number of repeats），至少两个测试写到",
+        "question": {
+          "en": "How many times will you repeat each test?",
+          "zh": "每个测试你打算重复做几次？",
+          "in_answer_en": "how many times each test is repeated (Number of repeats), in at least two tests.",
+          "in_answer_zh": "每个测试重复几次（Number of repeats），至少两个测试写到。",
+          "in_answer_parts_en": [
+            "how many times each test is repeated",
+            "in at least two tests"
+          ],
+          "in_answer_parts_zh": [
+            "每个测试重复几次",
+            "至少两个测试写到"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.compare_original",
+        "checkpoint": "method",
+        "machine": true,
+        "basis": "task",
+        "label_en": "A comparison with the original product (the same test run on the original, or the original's figures to compare against)",
+        "label_zh": "和原产品比较（original product：同一个测试也在原产品上做，或者拿原产品的数据来比）",
+        "question": {
+          "en": "Which test compares your version with the original, and how?",
+          "zh": "哪个测试会拿你的版本和原产品比？怎么比？",
+          "in_answer_en": "a comparison with the original product (the same test run on the original, or the original's figures to compare against).",
+          "in_answer_zh": "和原产品比较（original product：同一个测试也在原产品上做，或者拿原产品的数据来比）。",
+          "in_answer_parts_en": [
+            "a comparison with the original product",
+            "the same test run on the original, or the original's figures to compare against"
+          ],
+          "in_answer_parts_zh": [
+            "和原产品比较",
+            "同一个测试也在原产品上做，或者拿原产品的数据来比"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.success",
+        "checkpoint": "data",
+        "machine": true,
+        "basis": "task",
+        "label_en": "A success criterion for each test (Success: what result counts as success), specific and measurable or clearly observable, linked to the original or to the product's purpose",
+        "label_zh": "每个测试的成功标准（Success：什么结果算成功），要具体、能量出来或看得清，和原产品或产品用途挂钩",
+        "question": {
+          "en": "What result counts as success for each test?",
+          "zh": "每个测试得到什么结果，才算成功？",
+          "in_answer_en": "a success criterion for each test (Success: what result counts as success), specific and measurable or clearly observable, linked to the original or to the product's purpose.",
+          "in_answer_zh": "每个测试的成功标准（Success：什么结果算成功），要具体、能量出来或看得清，和原产品或产品用途挂钩。",
+          "in_answer_parts_en": [
+            "a success criterion for each test",
+            "specific and measurable or clearly observable",
+            "linked to the original or to the product's purpose"
+          ],
+          "in_answer_parts_zh": [
+            "每个测试的成功标准",
+            "要具体、能量出来或看得清",
+            "和原产品或产品用途挂钩"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.evidence",
+        "checkpoint": "data",
+        "machine": true,
+        "basis": "task",
+        "label_en": "The evidence you'll keep for each test (Evidence: how it's recorded and what's kept)",
+        "label_zh": "每个测试打算留下的证据（Evidence：用什么记录、留下什么）",
+        "question": {
+          "en": "What evidence will you keep from each test, and how will you record it?",
+          "zh": "每个测试做完，你会留下什么证据？用什么记录？",
+          "in_answer_en": "the evidence you'll keep for each test (Evidence: how it's recorded and what's kept).",
+          "in_answer_zh": "每个测试打算留下的证据（Evidence：用什么记录、留下什么）。",
+          "in_answer_parts_en": [
+            "the evidence you'll keep for each test"
+          ],
+          "in_answer_parts_zh": [
+            "每个测试打算留下的证据"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.success_before",
+        "checkpoint": "data",
+        "machine": false,
+        "basis": "task",
+        "label_en": "Success decided before testing (DECIDE THE DATA + SUCCESS BEFORE TESTING)",
+        "label_zh": "成功标准在测试之前就定好（DECIDE THE DATA + SUCCESS BEFORE TESTING）"
+      }
+    ]
+  },
+  "judge": {
+    "_note": "Model-only. NEVER enters a view model, the page chrome or any official call. This pack has no survey: survey and written_responses are omitted (needs the code change in code_change.md; under the current schema both are required).",
+    "brief_en": "You check one teacher's extra requirements for the testing plan of a Grade 10 reverse-engineering design task: the student plans tests that show whether a remade version reproduces the important functions and qualities of the original product. For each listed item, decide whether the student's text meets it, and quote the student's own words as evidence. You never write, rewrite or suggest content. Judge only what the text says. If you cannot quote an exact, contiguous span of the student's text that shows the item, the item is not met.",
+    "criteria": {
+      "test_count": "at least four different tests are planned. A test is one thing tested with one way of testing it; the same test written twice counts once; a category named with nothing about what is done ('function', 'strength') is not a test.",
+      "why": "for most of the tests (more than half), a reason is given why the test matters: what its result will show about the product, or about how well it reproduces the original product. Naming what is tested alone ('tests strength') is not a reason.",
+      "amounts": "at least two tests state, as a number, the quantity, distance, load or time used in the test (10 items, from 50 cm, a 2 kg load, for 30 seconds). 'Some objects' or 'a heavy load' with no number: not counted.",
+      "repeats": "at least two tests state how many times they are repeated or how many trials are run, as a number ('three times', '3 trials'). 'Repeat it' or 'several times' with no number: not counted.",
+      "compare_original": "at least one test compares the student's version with the original product: the same test is run on both, or the version's result is set against a stated figure or behaviour of the original. A test of the student's version alone, with no word on the original: not met.",
+      "success": "for most of the tests (more than half), the result that counts as success is stated, specific and measurable or clearly observable (a number with its unit or a count: 'stays upright in all 3 trials and moves less than 5 mm', 'within 3 mm of the original'), and tied to the original product or to what the product is for. A vague aim ('it should be stable', 'it should work well'): not counted.",
+      "evidence": "for most of the tests (more than half), the evidence that will be kept and how it is recorded is stated (a photograph, an annotated photo of where measurements were taken, a measurement table, a video, a tally sheet). 'Collect evidence' with no word on what: not counted."
+    }
+  },
+  "notes": {
+    "_note": "Internal documentation. Never rendered, never sent to a model.",
+    "source": "G10 reverse-engineering department courseware, text extract docs/source_extracts/Gr10_Reverse_Engineering_Dept.txt (local only).",
+    "status": "draft 2026-11-26; every item waits for the product owner's keep/withdraw ruling and word-for-word approval"
+  }
+}

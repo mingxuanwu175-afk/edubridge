@@ -1,0 +1,317 @@
+{
+  "task_id": "xcl-g10-reverse-engineering",
+  "criterion_id": "C1",
+  "version": "1",
+  "display": {
+    "_note": "DRAFT (architect, 2026-11-26), not approved. Student-visible. Source: the G10 reverse-engineering department courseware (page numbers in the staging table). Every item is one teacher requirement beyond the official layer; basis is always 'task'. No label, question or clause here has been approved word for word by the product owner.",
+    "items": [
+      {
+        "id": "task:xcl-g10-reverse-engineering.original_specs",
+        "checkpoint": null,
+        "machine": true,
+        "basis": "task",
+        "label_en": "The original product's functions or specifications (Function/specifications of original product): at least two",
+        "label_zh": "原产品的功能或规格（Function/specifications of original product），至少两条",
+        "question": {
+          "en": "Which functions or specifications of the original product does your version have to keep?",
+          "zh": "原产品有哪些功能或规格，是你的版本也要做到的？",
+          "in_answer_en": "the original product's functions or specifications (Function/specifications of original product): at least two.",
+          "in_answer_zh": "原产品的功能或规格（Function/specifications of original product），至少两条。",
+          "in_answer_parts_en": [
+            "the original product's functions or specifications",
+            "at least two"
+          ],
+          "in_answer_parts_zh": [
+            "原产品的功能或规格",
+            "至少两条"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.original_dimensions",
+        "checkpoint": null,
+        "machine": true,
+        "basis": "task",
+        "label_en": "The original product's accurate dimensions (Accurate original product dimensions): at least two, each a number with its unit",
+        "label_zh": "原产品的准确尺寸（Accurate original product dimensions），至少两个，数字加单位",
+        "question": {
+          "en": "What are the original product's dimensions?",
+          "zh": "原产品的尺寸是多少？",
+          "in_answer_en": "the original product's accurate dimensions (Accurate original product dimensions): at least two, each a number with its unit.",
+          "in_answer_zh": "原产品的准确尺寸（Accurate original product dimensions），至少两个，数字加单位。",
+          "in_answer_parts_en": [
+            "the original product's accurate dimensions",
+            "at least two",
+            "each a number with its unit"
+          ],
+          "in_answer_parts_zh": [
+            "原产品的准确尺寸",
+            "至少两个",
+            "数字加单位"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.original_components",
+        "checkpoint": null,
+        "machine": true,
+        "basis": "task",
+        "label_en": "The original product's essential components, features or shapes (Same essential components/features/shapes): at least two",
+        "label_zh": "原产品的主要部件、特征或形状（Same essential components/features/shapes），至少两样",
+        "question": {
+          "en": "Which components, features or shapes of the original will your version keep?",
+          "zh": "原产品有哪些主要部件、特征或形状，你的版本也要有？",
+          "in_answer_en": "the original product's essential components, features or shapes (Same essential components/features/shapes): at least two.",
+          "in_answer_zh": "原产品的主要部件、特征或形状（Same essential components/features/shapes），至少两样。",
+          "in_answer_parts_en": [
+            "the original product's essential components, features or shapes",
+            "at least two"
+          ],
+          "in_answer_parts_zh": [
+            "原产品的主要部件、特征或形状",
+            "至少两样"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.new_material",
+        "checkpoint": null,
+        "machine": true,
+        "basis": "task",
+        "label_en": "Your version's material, different from the original's (plywood, pine, acrylic, PLA, or a combination of two)",
+        "label_zh": "你的版本用的材料，要和原产品的不同（Plywood、Pine、Acrylic、PLA，或其中两种组合）",
+        "question": {
+          "en": "What will your version be made from, and what was the original made from?",
+          "zh": "你的版本用什么材料做？原产品是用什么做的？",
+          "in_answer_en": "your version's material, different from the original's (plywood, pine, acrylic, PLA, or a combination of two).",
+          "in_answer_zh": "你的版本用的材料，要和原产品的不同（Plywood、Pine、Acrylic、PLA，或其中两种组合）。",
+          "in_answer_parts_en": [
+            "your version's material",
+            "different from the original's",
+            "plywood, pine, acrylic, PLA, or a combination of two"
+          ],
+          "in_answer_parts_zh": [
+            "你的版本用的材料",
+            "要和原产品的不同",
+            "Plywood、Pine、Acrylic、PLA，或其中两种组合"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.translation",
+        "checkpoint": null,
+        "machine": true,
+        "basis": "task",
+        "label_en": "A manufacturing translation for each part (what the part has to do, its new material, the process that will make it; Feature → Function → New material → Manufacture), for all parts",
+        "label_zh": "每个部分的制作转换（这个部分要做到什么、用什么新材料、用哪种工艺做出来；Feature → Function → New material → Manufacture），所有部分都写",
+        "question": {
+          "en": "For each part, what does it have to do, what will it be made of, and which process will make it?",
+          "zh": "你要重做的每个部分，分别要做到什么、用什么材料、用哪种工艺做出来？",
+          "in_answer_en": "a manufacturing translation for each part (what the part has to do, its new material, the process that will make it; Feature → Function → New material → Manufacture), for all parts.",
+          "in_answer_zh": "每个部分的制作转换（这个部分要做到什么、用什么新材料、用哪种工艺做出来；Feature → Function → New material → Manufacture），所有部分都写。",
+          "in_answer_parts_en": [
+            "a manufacturing translation for each part",
+            "what the part has to do",
+            "its new material",
+            "the process that will make it",
+            "for all parts"
+          ],
+          "in_answer_parts_zh": [
+            "每个部分的制作转换",
+            "这个部分要做到什么",
+            "用什么新材料",
+            "用哪种工艺做出来",
+            "所有部分都写"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.joints",
+        "checkpoint": null,
+        "machine": true,
+        "basis": "task",
+        "label_en": "How the parts will connect and assemble (the joint or fixing, and which parts it joins)",
+        "label_zh": "部分之间怎么连接和组装（how the parts will connect and assemble：用什么连接、连的是哪几个部分）",
+        "question": {
+          "en": "How will the parts of your version join together?",
+          "zh": "你的版本里，各个部分怎么连在一起？",
+          "in_answer_en": "how the parts will connect and assemble (the joint or fixing, and which parts it joins).",
+          "in_answer_zh": "部分之间怎么连接和组装（how the parts will connect and assemble：用什么连接、连的是哪几个部分）。",
+          "in_answer_parts_en": [
+            "how the parts will connect and assemble",
+            "the joint or fixing",
+            "which parts it joins"
+          ],
+          "in_answer_parts_zh": [
+            "部分之间怎么连接和组装",
+            "用什么连接",
+            "连的是哪几个部分"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.reasons",
+        "checkpoint": null,
+        "machine": true,
+        "basis": "task",
+        "label_en": "Reasons for your choices of material and method (REASON: why it's suitable), at least two",
+        "label_zh": "选材料和做法的理由（REASON：为什么合适），至少两处",
+        "question": {
+          "en": "Why are your choices of material and method suitable?",
+          "zh": "你选的材料和做法，为什么合适？",
+          "in_answer_en": "reasons for your choices of material and method (REASON: why it's suitable), at least two.",
+          "in_answer_zh": "选材料和做法的理由（REASON：为什么合适），至少两处。",
+          "in_answer_parts_en": [
+            "reasons for your choices of material and method",
+            "at least two"
+          ],
+          "in_answer_parts_zh": [
+            "选材料和做法的理由",
+            "至少两处"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.keep_same",
+        "checkpoint": null,
+        "machine": false,
+        "basis": "task",
+        "label_en": "Your version keeps the original's function, overall dimensions, main purpose and essential features (only the material, manufacturing methods, joints and construction details change)",
+        "label_zh": "你的版本和原产品功能一样、整体尺寸一样、主要用途和主要特征一样（只换材料、制作方法、连接方式和构造细节）"
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.reality_check",
+        "checkpoint": null,
+        "machine": false,
+        "basis": "task",
+        "label_en": "Every manufacturing method passes the reality check (tools, skills, material, accuracy; one NO means changing the method), using processes in your school workshop that you know",
+        "label_zh": "每种制作方法都过了现实检查（工具设备、你会不会做、材料行不行、尺寸能不能做准；有一项不行就换方法），用的是学校工作室里有、你熟悉的工艺"
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.drawing",
+        "checkpoint": null,
+        "machine": false,
+        "basis": "task",
+        "label_en": "A manufacturing drawing on A3 paper (overall shape and important dimensions, each component, where parts connect, slots, holes, bends and fixings, repeated parts; each component labelled with its material and joint)",
+        "label_zh": "制作图（Manufacturing Drawing，画在 A3 纸上：整体形状和重要尺寸、各个部件、连接的地方、槽孔弯折和紧固件、重复的部件，每个部件标出材料和连接方式）"
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.joint_sketches",
+        "checkpoint": null,
+        "machine": false,
+        "basis": "task",
+        "label_en": "Small sketches of joints, bends, slots, fixings or repeated parts (DON'T JUST WRITE IT — SHOW IT)",
+        "label_zh": "说明连接、弯折、槽口、紧固件或重复部件的小草图（DON'T JUST WRITE IT — SHOW IT）"
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.fusion_kerf",
+        "checkpoint": null,
+        "machine": false,
+        "basis": "task",
+        "label_en": "In Fusion, parts that fit together sized for the laser's kerf (0.2 mm)",
+        "label_zh": "Fusion 里互相配合的部件，按激光切缝（kerf）0.2 mm 调好尺寸"
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.quality_control",
+        "checkpoint": "steps",
+        "machine": true,
+        "basis": "task",
+        "label_en": "Quality control (Quality Control: what you'll check and what you'll check it with), during making, not only at the end; with several identical parts, one tested before the rest are made",
+        "label_zh": "质量控制（Quality Control：查什么、用什么查），要在制作过程中查，不能只在做完后查；有好几个一样的部分时，先做一个试过再做其余的",
+        "question": {
+          "en": "While you make it, what will you check, and with what?",
+          "zh": "制作过程中，你会在哪几步检查什么？用什么查？",
+          "in_answer_en": "quality control (Quality Control: what you'll check and what you'll check it with), during making, not only at the end; with several identical parts, one tested before the rest are made.",
+          "in_answer_zh": "质量控制（Quality Control：查什么、用什么查），要在制作过程中查，不能只在做完后查；有好几个一样的部分时，先做一个试过再做其余的。",
+          "in_answer_parts_en": [
+            "quality control",
+            "what you'll check and what you'll check it with",
+            "during making, not only at the end",
+            "with several identical parts, one tested before the rest are made"
+          ],
+          "in_answer_parts_zh": [
+            "质量控制",
+            "查什么、用什么查",
+            "要在制作过程中查，不能只在做完后查",
+            "有好几个一样的部分时，先做一个试过再做其余的"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.safety",
+        "checkpoint": "steps",
+        "machine": true,
+        "basis": "task",
+        "label_en": "Safety in your making steps (Safety: the hazard of the process and the safety action for it), not just \"be careful\"",
+        "label_zh": "制作步骤里的安全事项（Safety：工序本身的危险和对应的安全做法），不能只写“注意安全”",
+        "question": {
+          "en": "Which steps carry a hazard, and what will you do to stay safe?",
+          "zh": "做哪几步时会有危险？要怎么做才安全？",
+          "in_answer_en": "safety in your making steps (Safety: the hazard of the process and the safety action for it), not just \"be careful\".",
+          "in_answer_zh": "制作步骤里的安全事项（Safety：工序本身的危险和对应的安全做法），不能只写“注意安全”。",
+          "in_answer_parts_en": [
+            "safety in your making steps",
+            "the hazard of the process and the safety action for it"
+          ],
+          "in_answer_parts_zh": [
+            "制作步骤里的安全事项",
+            "工序本身的危险和对应的安全做法"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.plan_visuals",
+        "checkpoint": "steps",
+        "machine": false,
+        "basis": "task",
+        "label_en": "A visual for a step where it helps (Visual / Evidence: an annotated photo, a CAD screenshot, a small sketch or a joint diagram, not a random photo of the finished product)",
+        "label_zh": "需要时给步骤配图（Visual / Evidence：带标注的照片、CAD 截图、小草图或连接图，不放随便一张成品照）"
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.step_materials",
+        "checkpoint": "time_resources",
+        "machine": true,
+        "basis": "task",
+        "label_en": "The materials for each step (Materials / Resources: specific, with thickness or size)",
+        "label_zh": "每一步用的材料（Materials / Resources：写具体，写出厚度或尺寸）",
+        "question": {
+          "en": "What materials does each step use, and how thick or big are they?",
+          "zh": "每一步要用到什么材料？多厚、多大？",
+          "in_answer_en": "the materials for each step (Materials / Resources: specific, with thickness or size).",
+          "in_answer_zh": "每一步用的材料（Materials / Resources：写具体，写出厚度或尺寸）。",
+          "in_answer_parts_en": [
+            "the materials for each step",
+            "specific",
+            "with thickness or size"
+          ],
+          "in_answer_parts_zh": [
+            "每一步用的材料",
+            "写具体",
+            "写出厚度或尺寸"
+          ]
+        }
+      }
+    ]
+  },
+  "judge": {
+    "_note": "Model-only. NEVER enters a view model, the page chrome or any official call. This pack has no survey: survey and written_responses are omitted (needs the code change in code_change.md; under the current schema both are required).",
+    "brief_en": "You check one teacher's extra requirements for the manufacturing plan of a Grade 10 reverse-engineering design task: the student remakes an existing product (the original) with the same function and approximate dimensions in a different material, using school-workshop processes. The text may hold a summary of the original product, a translation of each part into the new material, and a step-by-step plan table. For each listed item, decide whether the student's text meets it, and quote the student's own words as evidence. You never write, rewrite or suggest content. Judge only what the text says. If you cannot quote an exact, contiguous span of the student's text that shows the item, the item is not met.",
+    "criteria": {
+      "original_specs": "at least two functions or specifications of the original product are stated (what it does, or what it must do or hold), as the requirements the remade version has to keep. Functions of the student's own new idea: not counted.",
+      "original_dimensions": "at least two dimensions of the original product are written, each as a number with its unit (an overall width, height or depth, a part's size, a spacing). A size with no number, or a number with no unit: not counted.",
+      "original_components": "at least two essential components, features or shapes of the original product are named or described, as what the remade version keeps. A list of the new version's materials alone: not met.",
+      "new_material": "the material (or materials) the remade version will be made from is named; it is plywood, pine, acrylic or PLA (3D-print filament), or a combination of two of them; and it differs from the original product's material (the original's material is named, or the text says plainly that the new material is different). A material outside these four: not met. The same material as the original: not met.",
+      "translation": "for the parts or features of the product that the text lists for remaking (at least two), every one is written with three things: what that part must do, the material it will be made from, and the manufacturing process that will make it (laser cutting, 3D printing, cutting, drilling, bending, sanding). A listed part missing any of the three: not met. One process for the whole product with no part named ('laser cut it'): not met.",
+      "joints": "at least one joint or connection of the remade version is described: the joint or fixing (a slot, a tab, a finger joint, glue, a screw, a bolt, a press fit) together with which parts it joins. A joint named with no parts: not met. 'The parts are joined together' with no joint or fixing: not met.",
+      "reasons": "at least two choices of material, process, joint or tool in the remade version each come with a reason why the choice suits the part or the product (what it does for accuracy, strength, fit, repeated parts or the material's thickness). A reason with nothing it rests on ('it is good', 'it is the best'): not counted.",
+      "quality_control": "the plan says what will be checked during making (a dimension, the fit of a joint, alignment, the surface finish, accuracy, the function) and how or with what it is checked (a measuring tool, a test fit, a comparison with the original), and at least one such check comes before the last making step, not only on the finished product. 'Check it is correct' with nothing on what or how: not met. If the plan makes several identical parts, it also tests one before the rest are made; a plan with repeated identical parts and no such test: not met. A plan with no repeated parts is judged on the checks alone.",
+      "safety": "at least one making step that uses a machine or a tool names a hazard of that process together with the safety action for it (safety glasses at the pillar drill, clamping the material before drilling). A general line with no process ('be safe', 'be careful', 'wear safety equipment'): not met.",
+      "step_materials": "most of the making steps that use a material (more than half) name that step's material or consumable specifically (its kind: plywood, acrylic, pine, PVA glue, PLA filament; not 'wood', 'materials' or 'stuff'), and the main sheet or stock material is given with its thickness or size at least once (6 mm plywood, 3 mm acrylic). A separate materials list not tied to steps: not met."
+    }
+  },
+  "notes": {
+    "_note": "Internal documentation. Never rendered, never sent to a model.",
+    "source": "G10 reverse-engineering department courseware, text extract docs/source_extracts/Gr10_Reverse_Engineering_Dept.txt (local only).",
+    "status": "draft 2026-11-26; every item waits for the product owner's keep/withdraw ruling and word-for-word approval"
+  }
+}

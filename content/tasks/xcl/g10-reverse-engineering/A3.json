@@ -1,0 +1,183 @@
+{
+  "task_id": "xcl-g10-reverse-engineering",
+  "criterion_id": "A3",
+  "version": "1",
+  "display": {
+    "_note": "DRAFT (architect, 2026-11-26), not approved. Student-visible. Source: the G10 reverse-engineering department courseware (page numbers in the staging table). Every item is one teacher requirement beyond the official layer; basis is always 'task'. No label, question or clause here has been approved word for word by the product owner.",
+    "items": [
+      {
+        "id": "task:xcl-g10-reverse-engineering.dimensions",
+        "checkpoint": "features",
+        "machine": true,
+        "basis": "task",
+        "label_en": "Precise, detailed dimensions of the product you're analysing: at least two, always in mm",
+        "label_zh": "你分析的产品的精确尺寸（Precise, detailed dimensions），至少两个，一律用 mm",
+        "question": {
+          "en": "What dimensions did you measure on the product you're analysing?",
+          "zh": "你分析的产品，量出来的尺寸是多少？",
+          "in_answer_en": "precise, detailed dimensions of the product you're analysing: at least two, always in mm.",
+          "in_answer_zh": "你分析的产品的精确尺寸（Precise, detailed dimensions），至少两个，一律用 mm。",
+          "in_answer_parts_en": [
+            "precise, detailed dimensions of the product you're analysing",
+            "at least two",
+            "always in mm"
+          ],
+          "in_answer_parts_zh": [
+            "你分析的产品的精确尺寸",
+            "至少两个",
+            "一律用 mm"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.measure_drawing",
+        "checkpoint": "features",
+        "machine": false,
+        "basis": "task",
+        "label_en": "A measurement drawing (extra views, arrows with the dimensions; measured on the product, not the drawing)",
+        "label_zh": "量尺寸的图（多画几个视图，用箭头标出尺寸；量的是产品本身，不是图）"
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.all_parts",
+        "checkpoint": "features",
+        "machine": false,
+        "basis": "task",
+        "label_en": "Every part of the product labelled (Label ALL the parts of the design)",
+        "label_zh": "产品的所有部分都标出来（Label ALL the parts of the design）"
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.part_details",
+        "checkpoint": "features",
+        "machine": true,
+        "basis": "task",
+        "label_en": "Details of each part (how it connects, its material, texture or quantity; at least one for most parts)",
+        "label_zh": "各个部分的细节（连接方式、材料、质感或数量，大多数部分至少写一样）",
+        "question": {
+          "en": "What details does each part of the product have?",
+          "zh": "你分析的产品，各个部分有什么细节？",
+          "in_answer_en": "details of each part (how it connects, its material, texture or quantity; at least one for most parts).",
+          "in_answer_zh": "各个部分的细节（连接方式、材料、质感或数量，大多数部分至少写一样）。",
+          "in_answer_parts_en": [
+            "details of each part",
+            "how it connects, its material, texture or quantity",
+            "at least one for most parts"
+          ],
+          "in_answer_parts_zh": [
+            "各个部分的细节",
+            "连接方式、材料、质感或数量",
+            "大多数部分至少写一样"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.part_purpose",
+        "checkpoint": "analysis",
+        "machine": true,
+        "basis": "task",
+        "label_en": "The purpose of each part (Purpose: what that part does), written for most parts",
+        "label_zh": "每个部分的用途（Purpose，这个部分是干什么用的），大多数部分都要写到",
+        "question": {
+          "en": "What does each part of the product do?",
+          "zh": "你分析的产品，每个部分是干什么用的？",
+          "in_answer_en": "the purpose of each part (Purpose: what that part does), written for most parts.",
+          "in_answer_zh": "每个部分的用途（Purpose，这个部分是干什么用的），大多数部分都要写到。",
+          "in_answer_parts_en": [
+            "the purpose of each part",
+            "written for most parts"
+          ],
+          "in_answer_parts_zh": [
+            "每个部分的用途",
+            "大多数部分都要写到"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.parts_together",
+        "checkpoint": "analysis",
+        "machine": true,
+        "basis": "task",
+        "label_en": "How two or more parts work together (Complexities)",
+        "label_zh": "几个部分怎么一起起作用（Complexities）",
+        "question": {
+          "en": "Which parts of the product work together, and how?",
+          "zh": "你分析的产品里，哪几个部分是一起起作用的？它们怎么配合？",
+          "in_answer_en": "how two or more parts work together (Complexities).",
+          "in_answer_zh": "几个部分怎么一起起作用（Complexities）。",
+          "in_answer_parts_en": [
+            "how two or more parts work together"
+          ],
+          "in_answer_parts_zh": [
+            "几个部分怎么一起起作用"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.weakness_fix",
+        "checkpoint": "analysis",
+        "machine": true,
+        "basis": "task",
+        "label_en": "A challenge or weakness in the design, and how to fix it",
+        "label_zh": "设计上的一个问题或弱点（challenges or weaknesses），以及怎么改",
+        "question": {
+          "en": "What's one weakness in the product's design, and how would you fix it?",
+          "zh": "你分析的产品在设计上有什么问题或弱点？要怎么改？",
+          "in_answer_en": "a challenge or weakness in the design, and how to fix it.",
+          "in_answer_zh": "设计上的一个问题或弱点（challenges or weaknesses），以及怎么改。",
+          "in_answer_parts_en": [
+            "a challenge or weakness in the design",
+            "how to fix it"
+          ],
+          "in_answer_parts_zh": [
+            "设计上的一个问题或弱点",
+            "怎么改"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.open_questions",
+        "checkpoint": "analysis",
+        "machine": true,
+        "basis": "task",
+        "label_en": "Questions about the design that your inquiry or research couldn't answer",
+        "label_zh": "关于这个设计、你调查后还答不上来的问题（questions that cannot be answered by your inquiry or research）",
+        "question": {
+          "en": "After your analysis, what questions about the product's design are still unanswered?",
+          "zh": "分析完以后，关于这个产品的设计，你还有哪些问题答不上来？",
+          "in_answer_en": "questions about the design that your inquiry or research couldn't answer.",
+          "in_answer_zh": "关于这个设计、你调查后还答不上来的问题（questions that cannot be answered by your inquiry or research）。",
+          "in_answer_parts_en": [
+            "questions about the design that your inquiry or research couldn't answer"
+          ],
+          "in_answer_parts_zh": [
+            "关于这个设计、你调查后还答不上来的问题"
+          ]
+        }
+      },
+      {
+        "id": "task:xcl-g10-reverse-engineering.ppc_sheet",
+        "checkpoint": null,
+        "machine": false,
+        "basis": "task",
+        "label_en": "Parts–Purpose–Complexities on an A3 sheet (the product's picture in the middle; red pen for Parts, black for Purpose, blue for Complexities)",
+        "label_zh": "Parts–Purpose–Complexities 写在 A3 纸上（产品图放在纸中间；Parts 用红笔，Purpose 用黑笔，Complexities 用蓝笔）"
+      }
+    ]
+  },
+  "judge": {
+    "_note": "Model-only. NEVER enters a view model, the page chrome or any official call. This pack has no survey: survey and written_responses are omitted (needs the code change in code_change.md; under the current schema both are required).",
+    "brief_en": "You check one teacher's extra requirements for the product analysis of a Grade 10 reverse-engineering design task, in which the student analyses an existing product (its parts, the purpose of each part, and how the parts work together) before remaking it in a different material. For each listed item, decide whether the student's text meets it, and quote the student's own words as evidence. You never write, rewrite or suggest content. Judge only what the text says. If you cannot quote an exact, contiguous span of the student's text that shows the item, the item is not met.",
+    "criteria": {
+      "dimensions": "measurements of an analysed existing product or its parts are written as numbers with the unit mm, at least two of them (an overall length, width or height, a part's size, a rod's diameter). A measurement in another unit (cm, m, inches) or with no unit does not count; a size described without a number ('quite long') does not count.",
+      "part_details": "for most of the parts of an analysed existing product that the text names (more than half), at least one detail of that part is given: how it is connected to another part, what it is made of, its texture, or how many of it there are. A list of part names with no such detail for most of them: not met.",
+      "part_purpose": "for most of the parts of an analysed existing product that the text names (more than half), what that part does is stated: its purpose or function for the product or its user. Purposes for half of the named parts or fewer: not met.",
+      "parts_together": "at least once, the text says how two or more parts of an analysed existing product work together: what one part does to, with or for another part so that the product can work. One part's own function, with no other part involved: not met.",
+      "weakness_fix": "at least one challenge or weakness of an analysed existing product's design is named, together with how it could be fixed (a change to a part, material, shape, joint or size). A weakness with no fix: not met. A change with no weakness it answers: not met. Strengths alone: not met.",
+      "open_questions": "at least one question about an analysed existing product's design is written that the student has not been able to answer through their inquiry or research: as a question, or as something the student says they could not find out about the design. A question the text then answers itself: not met. Questions about the student's own design idea: not met."
+    }
+  },
+  "notes": {
+    "_note": "Internal documentation. Never rendered, never sent to a model.",
+    "source": "G10 reverse-engineering department courseware, text extract docs/source_extracts/Gr10_Reverse_Engineering_Dept.txt (local only).",
+    "status": "draft 2026-11-26; every item waits for the product owner's keep/withdraw ruling and word-for-word approval"
+  }
+}

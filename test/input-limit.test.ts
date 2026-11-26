@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getContentPack, getUiCopy, listCriterionIds } from "@/content/registry";
@@ -70,17 +72,23 @@ describe("the board's own lines (A2 fix round 2, L1)", () => {
   });
 });
 
-describe("the teacher route still cuts at 4,000 (a guard for the day a board with its own cap gets a teacher pack)", () => {
-  /** boards a teacher pack covers whose own cap the teacher route's 4,000 cut would contradict */
-  const cutWrongByTeacherRoute = (covered: Set<string>) =>
-    listCriterionIds().filter((id) => covered.has(id) && inputCharLimit(getContentPack(id)!.criterion) !== INPUT_CHAR_LIMIT);
+describe("the teacher route cuts at the board's own cap (G10 teacher order: the blue ticks read what the green ones read)", () => {
   const covered = new Set(getTaskRegistry().schools.flatMap((s) => s.tasks.flatMap((t) => t.packs)));
+  /** every truncateInput call in a route's source names the board's own cap */
+  const cutsAtBoardCap = (source: string) => {
+    const calls = source.match(/truncateInput\([^;]*?\)\.text|truncateInput\([^;]*?\);/g) ?? [];
+    return calls.length > 0 && calls.every((c) => c.includes("inputCharLimit(official.criterion)"));
+  };
+  const route = readFileSync(join(process.cwd(), "app", "api", "teacher", "route.ts"), "utf8");
 
-  it("every board a teacher pack covers keeps the site-wide cap", () => {
-    expect(covered.has("A1")).toBe(true);
-    expect(cutWrongByTeacherRoute(covered)).toEqual([]);
+  it("both teacher modes cut at inputCharLimit(official.criterion)", () => {
+    expect(cutsAtBoardCap(route)).toBe(true);
   });
-  it("it bites: a teacher pack for A2 is named", () => {
-    expect(cutWrongByTeacherRoute(new Set([...covered, "A2"]))).toEqual(["A2"]);
+  it("boards with their own cap now carry teacher packs (A3, C1, D1); A1 has none, so it stays at 4,000", () => {
+    expect(listCriterionIds().filter((id) => covered.has(id) && inputCharLimit(getContentPack(id)!.criterion) !== INPUT_CHAR_LIMIT).sort()).toEqual(["A3", "C1", "D1"]);
+    expect(inputCharLimit(getContentPack("A1")!.criterion)).toBe(INPUT_CHAR_LIMIT);
+  });
+  it("it bites: a bare cut at the site-wide 4,000 is caught", () => {
+    expect(cutsAtBoardCap(route.replace("truncateInput(parsed.data.text, inputCharLimit(official.criterion))", "truncateInput(parsed.data.text)"))).toBe(false);
   });
 });

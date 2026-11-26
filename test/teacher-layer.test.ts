@@ -70,6 +70,29 @@ describe("task registry and teacher packs", () => {
     expect(all).not.toMatch(/stock images|real photo|real quotation/i);
   });
 
+  it("the G10 reverse-engineering packs: every item kept (ruling 7), no survey, dashed boxes without a question", () => {
+    const slugs = (id: string) => getTeacherPack("xcl-g10-reverse-engineering", id)!.display.items.map((i) => [i.id.split(".").pop(), i.checkpoint, i.machine]);
+    expect(slugs("A3")).toEqual([
+      ["dimensions", "features", true], ["measure_drawing", "features", false], ["all_parts", "features", false], ["part_details", "features", true],
+      ["part_purpose", "analysis", true], ["parts_together", "analysis", true], ["weakness_fix", "analysis", true], ["open_questions", "analysis", true], ["ppc_sheet", null, false],
+    ]);
+    expect(slugs("C1")).toEqual([
+      ["original_specs", null, true], ["original_dimensions", null, true], ["original_components", null, true], ["new_material", null, true], ["translation", null, true],
+      ["joints", null, true], ["reasons", null, true], ["keep_same", null, false], ["reality_check", null, false], ["drawing", null, false], ["joint_sketches", null, false],
+      ["fusion_kerf", null, false], ["quality_control", "steps", true], ["safety", "steps", true], ["plan_visuals", "steps", false], ["step_materials", "time_resources", true],
+    ]);
+    expect(slugs("D1")).toEqual([
+      ["test_count", "target", true], ["why", "target", true], ["amounts", "method", true], ["repeats", "method", true], ["compare_original", "method", true],
+      ["success", "data", true], ["evidence", "data", true], ["success_before", "data", false],
+    ]);
+    for (const id of ["A3", "C1", "D1"]) {
+      const p = getTeacherPack("xcl-g10-reverse-engineering", id)!;
+      expect(p.judge.survey, id).toEqual([]);
+      expect(p.judge.written_responses, id).toEqual([]);
+      for (const it of p.display.items) expect(it.question !== undefined, it.id).toBe(it.machine);
+    }
+  });
+
   it("a board any teacher pack covers declares both teacher-mode lines (C21, C22), in both languages", () => {
     // Without them the footer would say "official only" beside blue ticks.
     for (const p of Object.values(packs)) {
@@ -82,7 +105,11 @@ describe("task registry and teacher packs", () => {
 
   it("no id, name or string in the teacher layer carries a real teacher name — only neutral ids", () => {
     expect(registry.schools.map((s) => s.id)).toEqual(["xcl"]);
-    expect(registry.schools[0].tasks.map((t) => t.id)).toEqual(["xcl-g9-lighting"]);
+    expect(registry.schools[0].tasks.map((t) => t.id)).toEqual(["xcl-g9-lighting", "xcl-g10-reverse-engineering"]);
+    // G10 (the architect's ruling 1, 2026-11-26): the courseware is a year group's and names no teacher, so no surname at all
+    const g10 = registry.schools[0].tasks[1];
+    expect([g10.name_en, g10.name_zh]).toEqual(["G10 Design teacher (reverse engineering project)", "G10 Design 老师（逆向工程项目）"]);
+    expect(g10.packs).toEqual(["A3", "C1", "D1"]);
   });
 });
 

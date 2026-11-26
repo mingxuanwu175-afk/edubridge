@@ -3,7 +3,7 @@ import { getContentPack } from "@/content/registry";
 import { getTeacherPack } from "@/content/tasks/loader";
 import { TeacherRequestSchema, type TeacherResponse } from "@/lib/types";
 import { isMockForced } from "@/lib/env";
-import { truncateInput } from "@/lib/limits";
+import { inputCharLimit, truncateInput } from "@/lib/limits";
 import { HINT_TIMEOUT_MS, answerableItem, runTeacherAnswerCheck, runTeacherCheck, runTeacherHint, type TeacherAnswerCheck } from "@/lib/ai/teacher";
 import { TEACHER_ANSWER_DEADLINE_MS, hintBudgetMs } from "@/lib/teacher-timing";
 
@@ -64,7 +64,8 @@ export async function POST(req: Request) {
       pack,
       itemId,
       answer,
-      scannedText: truncateInput(parsed.data.scannedText).text,
+      // the board's own cap, as its scan reads (G10: A3, C1, D1 read 20,000; A1 has none, so 4,000 as before)
+      scannedText: truncateInput(parsed.data.scannedText, inputCharLimit(official.criterion)).text,
       mock,
       signal: req.signal,
     });
@@ -97,7 +98,8 @@ export async function POST(req: Request) {
     return NextResponse.json(reply);
   }
 
-  const { text } = truncateInput(parsed.data.text);
+  // the board's own cap: the blue ticks read what the green ones read, never less
+  const { text } = truncateInput(parsed.data.text, inputCharLimit(official.criterion));
   const check = await runTeacherCheck({
     criterion: official.criterion,
     pack,
