@@ -66,7 +66,7 @@ export const C3_FP_GATE = new Set<string>([
 ]);
 
 /** Moat: exact 3/3 every run (functions stated with only 'it works well', and the plan pasted as the log). */
-export const C3_EXACT = new Set<string>(["C3-F8_moat_claim_and_plan_repasted"]);
+export const C3_EXACT = new Set<string>(["C3-F16a_one_of_three_evidenced"]); // architect 2026-11-26: F8 repeated the prompt's own Example 2
 
 /** Withdraw-and-rewrite tripwires: the boundary sentence each one protects, and its cells. */
 export const C3_TRIPWIRES: Record<string, { protects: string; cells: string[] }> = {

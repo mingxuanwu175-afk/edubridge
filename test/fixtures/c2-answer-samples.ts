@@ -398,7 +398,7 @@ export const C2_ANSWER_FIXTURES: C2AnswerFixture[] = [
     board: B_TECH_NO_PARTS,
     lang: "en",
     answer: "The wings were laser cut.",
-    expect: null, // record only: status and cause gate nothing; the hint floor still gates
+    expect: { status: "missing", cause: null }, // architect 2026-11-26: "each" read literally, one part for two techniques is not met
     hint: { expect: [2], never: [1] },
     note: "Guards against the pick listing the part already given. Status recorded only: with three techniques in the draft and a part for one, 'for those techniques, which part each one made' and 'not which part any of them made' read two ways (the same pack ambiguity as scan C2-F24).",
   },
@@ -481,7 +481,7 @@ export const C2_ANSWER_FIXTURES: C2AnswerFixture[] = [
     board: B_TECH_NO_PARTS,
     lang: "en",
     answer: "The wings of my product were made by laser cutting.",
-    expect: null, // record only: status and cause gate nothing; the hint floor still gates
+    expect: { status: "missing", cause: null }, // architect 2026-11-26: "each" read literally, one part for two techniques is not met
     hint: { expect: [2], never: [1] },
     note: "Guards against the pick listing the sentence already written. Status recorded only, for the same two readings as C2-FA13.",
   },
@@ -872,7 +872,7 @@ export const C2_ANSWER_FIXTURES: C2AnswerFixture[] = [
 export const C2_FA_ROSTER_SIZE = 40;
 
 /** Status and cause gate nothing on these; the hint floor still gates. */
-export const C2_FA_RECORD_ONLY = new Set<string>(["C2-FA07_r1-2_tools_only", "C2-FA13_r2-1_one_part", "C2-FA18_r2-3_first_only"]);
+export const C2_FA_RECORD_ONLY = new Set<string>(["C2-FA07_r1-2_tools_only"]);
 export const C2_FA_GATED = C2_ANSWER_FIXTURES.filter((f) => f.expect !== null);
 
 /** Every fixture expected missing: a satisfied on any of them is a false green. */

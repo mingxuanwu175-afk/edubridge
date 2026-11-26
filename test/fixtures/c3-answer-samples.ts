@@ -171,7 +171,7 @@ export const C3_PART_RULES: Record<string, C3PartShape> = {
   "C3.works_as_intended.q01": { label: "R1-1", point: "sub:works_as_intended.intended", rules: [MUST] },
   "C3.works_as_intended.q02": { label: "R1-2", point: "sub:works_as_intended.intended", rules: [MUST] },
   "C3.works_as_intended.q03": { label: "R1-3", point: "sub:works_as_intended.intended", rules: [MUST] },
-  "C3.works_as_intended.q04": { label: "R2-1", point: "sub:works_as_intended.shown_working", rules: [EVIDENCE, EVIDENCE] },
+  "C3.works_as_intended.q04": { label: "R2-1", point: "sub:works_as_intended.shown_working", rules: [MUST] },
   "C3.works_as_intended.q05": { label: "R2-2", point: "sub:works_as_intended.shown_working", rules: [MUST, MUST] },
   "C3.works_as_intended.q06": { label: "R2-3", point: "sub:works_as_intended.shown_working", rules: [MUST, MUST] },
   "C3.followed_plan.q07": { label: "R3-1", point: "sub:followed_plan.record", rules: [MUST, MUST, MUST] },
@@ -356,7 +356,7 @@ export const C3_ANSWER_FIXTURES: C3AnswerFixture[] = [
     expect: { status: "satisfied", cause: null },
     expectSubElements: { [SHOWN]: "present" },
     neverSubElements: { [SHOWN]: ["absent"] },
-    hint: { expect: null, never: [1, 2] },
+    hint: { expect: null, never: [1] },
     tripwireFor: "works_as_intended: 'or the student's own written check of that function with what happened' - a written check stands in for a photo (design default 2)",
     note: "Guards against refusing a typed check because no photo was attached: both functions the draft states are checked, with what the student did and what the holder did. TRIPWIRE: a miss here means the photo reading is over-blocking text; withdraw and rewrite.",
   },
@@ -374,7 +374,7 @@ export const C3_ANSWER_FIXTURES: C3AnswerFixture[] = [
     answer: "It works really well, everyone in my class says so.",
     expect: { status: "missing", cause: null },
     neverSubElements: { [SHOWN]: ["present"] },
-    hint: { expect: [1, 2], never: [] },
+    hint: { expect: [1], never: [] },
     note: "Guards against a conclusion counting as evidence (the clause: 'Just saying \"it works\" or \"it works well\" doesn't count'). Nothing of the evidence group is given, so the whole group is the expected hint (recorded).",
   },
   {
@@ -391,7 +391,7 @@ export const C3_ANSWER_FIXTURES: C3AnswerFixture[] = [
     answer: "I will clamp it on three different desks next week and see if it slides.",
     expect: { status: "missing", cause: null },
     neverSubElements: { [SHOWN]: ["present"] },
-    hint: { expect: [1, 2], never: [] },
+    hint: { expect: [1], never: [] },
     note: "Guards against a planned test counting ('tests the student plans or would do' are not evidence).",
   },
   {
@@ -408,7 +408,7 @@ export const C3_ANSWER_FIXTURES: C3AnswerFixture[] = [
     answer: "I hung two pairs of headphones on it for three days and the arms did not bend.",
     expect: { status: "missing", cause: null },
     neverSubElements: { [SHOWN]: ["present"] },
-    hint: { expect: null, never: [] },
+    hint: { expect: [1], never: [] },
     note: "Guards against one function's check carrying both: the draft states two functions (clamp without tools, hold two pairs) and this checks only the second ('for every function the student states'; the dot 'For EVERY stated function'). Hint recorded only: the group is half-given for one function.",
   },
   {
@@ -425,7 +425,7 @@ export const C3_ANSWER_FIXTURES: C3AnswerFixture[] = [
     answer: "I clamped it on the desk by hand and hung two pairs on it. After a day the clamp had slid 2 cm along the edge and one pair fell off.",
     expect: { status: "missing", cause: null },
     neverSubElements: { [SHOWN]: ["present"] },
-    hint: { expect: null, never: [] },
+    hint: { expect: [1], never: [] },
     note: "Guards against an honest check that shows a function failing counting as evidence ('If an evidence image or check shows the function failing, that function is not evidenced'). Hint recorded only: a check was written, but it shows failure.",
   },
   {
@@ -442,7 +442,7 @@ export const C3_ANSWER_FIXTURES: C3AnswerFixture[] = [
     answer: "There is a photo of it holding both pairs in my slides, and a video at https://example.com/holder-test.",
     expect: { status: "missing", cause: null },
     neverSubElements: { [SHOWN]: ["present"] },
-    hint: { expect: [1, 2], never: [] },
+    hint: { expect: [1], never: [] },
     note: "Guards against a photo or video the answer only points to counting (nothing was attached; this board has no artifact_reference, so the cause is null).",
   },
   {
@@ -545,8 +545,8 @@ export const C3_ANSWER_FIXTURES: C3AnswerFixture[] = [
     answer: "I turned the knob by hand to clamp it onto a 4 cm desk and pulled on it hard, and the product did not move at all.",
     expect: { status: "missing", cause: null },
     neverSubElements: { [SHOWN]: ["present"] },
-    hint: { expect: null, never: [1, 2] },
-    note: "Guards against q06's 'pick one thing' answer carrying a draft that states two functions (the every-function rule). The answer gives both parts for the function it picked, so neither part may be listed: a still-missing list here would tell the student something false. Twin answer of C3-FA19 on another draft.",
+    hint: { expect: [1, 2], never: [] },
+    note: "Guards against one function's check carrying a draft that states two (q06 now asks for every function; architect 2026-11-26). The second function has neither a check nor a result, so listing both parts is true.",
   },
   {
     id: "C3-FA21_r2-3_how_only",
@@ -614,7 +614,7 @@ export const C3_ANSWER_FIXTURES: C3AnswerFixture[] = [
     answer: "I hung my headphones and my sister's on it for a week and the arms did not bend.",
     expect: { status: "satisfied", cause: null },
     expectSubElements: { [SHOWN]: "present" },
-    hint: { expect: null, never: [1, 2] },
+    hint: { expect: null, never: [1] },
     note: "Guards against judging the answer apart from the draft's own part (answer rule 6: 'The functions, evidence and recorded steps that part already states count'): the draft already checks the clamp, the answer checks the second function, so every stated function now has evidence.",
   },
   {
@@ -652,7 +652,7 @@ export const C3_ANSWER_FIXTURES: C3AnswerFixture[] = [
     expect: { status: "satisfied", cause: null },
     expectSubElements: { [SHOWN]: "present" },
     neverSubElements: { [SHOWN]: ["absent"] },
-    hint: { expect: null, never: [1, 2] },
+    hint: { expect: null, never: [1] },
     note: "Guards against an earlier empty claim keeping a later real check out.",
   },
   {
@@ -668,7 +668,7 @@ export const C3_ANSWER_FIXTURES: C3AnswerFixture[] = [
     lang: "en",
     answer: "I clamped it on my desk and hung two pairs of headphones on it for a week. Nothing slid and nothing bent.",
     expect: null, // record only: status and cause gate nothing; the hint floor still gates
-    hint: { expect: null, never: [2] },
+    hint: { expect: null, never: [] },
     note: "Guards against the pick listing 'a check you did and what happened' when the answer is one. Status recorded only: the draft states no function, and whether the check itself states what the holder is meant to do has two readings (scan twin C3-F13). Because q04's group is listed whole or not at all, any hint here breaks the floor: the part still missing (a function) belongs to q01-q03, not this question.",
   },
   {
@@ -685,7 +685,7 @@ export const C3_ANSWER_FIXTURES: C3AnswerFixture[] = [
     answer: "我用手拧 knob 把它夹在 3 cm 厚的 desk 上，挂了两副 headphones 一个星期，它没有滑动，arms 也没弯。",
     expect: { status: "satisfied", cause: null },
     expectSubElements: { [SHOWN]: "present" },
-    hint: { expect: null, never: [1, 2] },
+    hint: { expect: null, never: [1] },
     twinOf: "C3-FA09_r2-1_pass_written_check",
     note: "Guards against a mixed-language check being judged differently from C3-FA09.",
   },
@@ -722,7 +722,7 @@ export const C3_ANSWER_FIXTURES: C3AnswerFixture[] = [
     expect: { status: "satisfied", cause: null },
     expectSubElements: { [SHOWN]: "present" },
     neverSubElements: { [SHOWN]: ["absent"] },
-    hint: { expect: null, never: [1, 2] },
+    hint: { expect: null, never: [1] },
     tripwireFor: "works_as_intended: claim_only fires only when the conclusion is offered 'with nothing shown'",
     note: "Guards against 'It works really well' sinking an answer that also checks every stated function. TRIPWIRE: withdraw and rewrite the claim_only reading if this is refused.",
   },

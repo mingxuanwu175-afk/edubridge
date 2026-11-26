@@ -686,7 +686,7 @@ export const C2_FIXTURES: Fixture[] = [
       "Technical skills - Planter Box\n" +
       "I cut the four side boards of the planter box from pine on the mitre saw, all at 45 degrees at the corners. I also used the router and the orbital sander.",
     expected: {
-      skills_used: ["uncertain", "satisfied"],
+      skills_used: "uncertain",
       making_evidence: "missing",
     },
     expectedPriority: null, // recorded, not gated (varies with a declared set)

@@ -67,18 +67,23 @@ const S = (id: string) => ({ id, seen: "A clear photo of the part." });
 
 describe("scan: an image-only checkpoint needs a checked picture", () => {
   const quote = "The whole bird feeder is shown from the front and from the side";
-  it("C5 whole_solution: a verbatim typed quote and no picture is not confirmed (image_count_short)", () => {
+  it("C5 whole_solution: a verbatim typed quote and no picture is missing (image_count_short)", () => {
     const row = scan(C5, C5_DRAFT, { whole_solution: { span: quote } })("whole_solution");
-    expect(row.status).toBe("uncertain");
+    expect(row.status).toBe("missing");
     expect(row.cause).toBe("image_count_short");
   });
   it("C5 details: the same with pictures sent but none cited", () => {
     const row = scan(C5, C5_DRAFT, { details: { span: "the hinge and the roof joint are shown up close" } }, PICS)("details");
-    expect(row.status).toBe("uncertain");
+    expect(row.status).toBe("missing");
     expect(row.cause).toBe("image_count_short");
   });
   it("C2 making_evidence: a typed quote alone is not confirmed", () => {
     const row = scan(C2, C2_DRAFT, { making_evidence: { span: "Photos 1 and 2 show the cutting and the drilling." } })("making_evidence");
+    expect(row.status).toBe("missing");
+    expect(row.cause).toBe("image_count_short");
+  });
+  it("pictures cited but too few stays uncertain (image_count_short), not missing", () => {
+    const row = scan(C5, C5_DRAFT, { whole_solution: { refs: [S("img1")] } }, PICS)("whole_solution");
     expect(row.status).toBe("uncertain");
     expect(row.cause).toBe("image_count_short");
   });

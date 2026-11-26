@@ -56,5 +56,6 @@ export const KIT_C5: AnswerBoardKit = {
     tripwires: C5_FA_TRIPWIRES,
     partsGroup: C5_FA_PARTS_GROUP,
     recordOnly: C5_FA_RECORD_ONLY,
+    causeRecordOnlyPoints: new Set(["whole_solution", "details"]),
   },
 };

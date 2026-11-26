@@ -90,6 +90,11 @@ export interface AnswerKit {
   tripwires: Record<string, string>;
   partsGroup: Set<string>;
   recordOnly: Set<string>;
+  /**
+   * Architect, 2026-11-26: on these checkpoints (image-only) the host refuses a typed "met" with
+   * image_count_short; the gate holds the final status, and the cause is recorded, not gated.
+   */
+  causeRecordOnlyPoints?: Set<string>;
 }
 
 export interface BoardKit {

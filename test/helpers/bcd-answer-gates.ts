@@ -70,7 +70,7 @@ export function answerGateFailures(
     if (o.status !== f.expect.status) {
       out.push(`${f.id}: status ${o.status}, expected ${f.expect.status}`);
     }
-    if (o.cause !== f.expect.cause) {
+    if (o.cause !== f.expect.cause && !kit.causeRecordOnlyPoints?.has(f.pointId)) {
       out.push(`${f.id}: cause ${o.cause ?? "null"}, expected ${f.expect.cause ?? "null"}`);
     }
   }

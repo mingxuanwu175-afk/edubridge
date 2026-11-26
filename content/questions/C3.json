@@ -78,28 +78,22 @@
         "id": "C3.works_as_intended.q04",
         "en": "For each thing you wrote your product should do, how can someone tell it really does it? Add a photo of it doing that, or write how you checked it and what happened.",
         "zh": "你写的每一项功能，怎么看得出产品真的做到了？放一张它正在这样工作的照片，或者写下你怎么检查的、结果怎样。",
-        "in_answer_en": "for each thing you wrote it should do: a photo of the product doing it, or a check you did and what happened. Just saying \"it works\" or \"it works well\" doesn't count.",
-        "in_answer_zh": "对你写出的每一项功能：一张产品正在这样工作的照片，或者你做过的检查和结果。光说\"能用\"\"效果很好\"不算。",
+        "in_answer_en": "evidence for every function you wrote: a photo of it working, or a check you wrote down and what happened. Just saying \"it works\" or \"it works well\" doesn't count.",
+        "in_answer_zh": "每项写出的功能都要有一个证据：工作中的照片，或者写下的检查和结果。光说\"能用\"\"效果很好\"不算。",
         "primary_target": "sub:works_as_intended.shown_working",
         "targets": [
           "sub:works_as_intended.shown_working"
         ],
         "in_answer_parts_en": [
-          "a photo of the product doing it",
-          "a check you did and what happened"
+          "evidence for every function you wrote: a photo of it working, or a check you wrote down and what happened"
         ],
         "in_answer_parts_zh": [
-          "一张产品正在这样工作的照片",
-          "你做过的检查和结果"
+          "每项写出的功能都要有一个证据：工作中的照片，或者写下的检查和结果"
         ],
         "in_answer_parts_rules": [
           {
-            "rule": "any_of",
-            "group": "evidence"
-          },
-          {
-            "rule": "any_of",
-            "group": "evidence"
+            "rule": "must",
+            "group": null
           }
         ]
       },
@@ -134,21 +128,21 @@
       },
       {
         "id": "C3.works_as_intended.q06",
-        "en": "Pick one thing your product should do and finish this sentence: \"I … (how you checked it), and the product ….\"",
-        "zh": "选一项功能，补完这句：「我……（怎么检查的），结果产品……。」",
-        "in_answer_en": "① how you checked it ② what the product did.",
-        "in_answer_zh": "① 你怎么检查这项功能的 ② 结果产品做到了什么。",
+        "en": "For each thing you wrote your product should do, finish this sentence: \"I … (how you checked it), and the product ….\"",
+        "zh": "你写出的每一项功能，都补完这句：「我……（怎么检查的），结果产品……。」",
+        "in_answer_en": "① how you checked each one ② what the product did each time.",
+        "in_answer_zh": "① 每一项功能你怎么检查的 ② 每一次检查后产品做到了什么。",
         "primary_target": "sub:works_as_intended.shown_working",
         "targets": [
           "sub:works_as_intended.shown_working"
         ],
         "in_answer_parts_en": [
-          "how you checked it",
-          "what the product did"
+          "how you checked each one",
+          "what the product did each time"
         ],
         "in_answer_parts_zh": [
-          "你怎么检查这项功能的",
-          "结果产品做到了什么"
+          "每一项功能你怎么检查的",
+          "每一次检查后产品做到了什么"
         ],
         "in_answer_parts_rules": [
           {

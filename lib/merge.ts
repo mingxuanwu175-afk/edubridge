@@ -238,16 +238,17 @@ export function mergeVerdicts(input: MergeInput): AnalysisResult {
       span = null;
     }
 
-    // Architect's ruling, 2026-11-26 (C packs only): a checkpoint only a picture can confirm
-    // does not stand on a typed quote. No checked picture holds it, so it is not confirmed;
-    // "fewer than N could be counted" is true of zero. A board that declares no
-    // image_only_checkpoints never enters this branch.
+    // Architect's rulings, 2026-11-26 (C packs only): a checkpoint only a picture can confirm
+    // does not stand on a typed quote. With no checked picture at all it is missing, as the
+    // definition's last sentence says ("If no image ... is submitted, it is missing"); pictures
+    // cited but too few stay uncertain (the multi branch above). "Fewer than N could be
+    // counted" is true of zero. A board that declares no image_only_checkpoints never enters here.
     if (
       status === "satisfied" &&
       images === undefined &&
       criterion.input_images?.image_only_checkpoints?.includes(cp.id) === true
     ) {
-      status = "uncertain";
+      status = "missing";
       source = "ai_downgraded";
       span = null;
       if (mayOverwrite(cause, "image_count_short")) cause = "image_count_short";
